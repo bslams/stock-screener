@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-07-20 10:06 UTC",
+  "threshold": 70.0,
+  "interval": "1wk",
+  "count_total": 5,
+  "count_matches": 1,
+  "matches": [
+    {
+      "symbol": "PYPL",
+      "name": "PYPL",
+      "sector": "",
+      "peak": 291.48,
+      "peak_date": "2021-06-01",
+      "current": 56.56,
+      "drawdown_pct": 80.6
+    }
+  ],
+  "all": [
+    {
+      "symbol": "PYPL",
+      "name": "PYPL",
+      "sector": "",
+      "peak": 291.48,
+      "peak_date": "2021-06-01",
+      "current": 56.56,
+      "drawdown_pct": 80.6
+    },
+    {
+      "symbol": "MSFT",
+      "name": "MSFT",
+      "sector": "",
+      "peak": 506.69,
+      "peak_date": "2025-06-01",
+      "current": 393.82,
+      "drawdown_pct": 22.28
+    },
+    {
+      "symbol": "INTC",
+      "name": "INTC",
+      "sector": "",
+      "peak": 114.68,
+      "peak_date": "2026-03-01",
+      "current": 95.04,
+      "drawdown_pct": 17.13
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVDA",
+      "sector": "",
+      "peak": 211.14,
+      "peak_date": "2026-05-01",
+      "current": 202.81,
+      "drawdown_pct": 3.95
+    },
+    {
+      "symbol": "AAPL",
+      "name": "AAPL",
+      "sector": "",
+      "peak": 333.74,
+      "peak_date": "2026-06-01",
+      "current": 333.74,
+      "drawdown_pct": 0.0
+    }
+  ]
+}

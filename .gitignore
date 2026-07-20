@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.log
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Data cache (raw). Generated JSON in data/ is committed by the job.
+jobs/.cache/
+*.sqlite
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
