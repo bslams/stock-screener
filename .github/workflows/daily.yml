@@ -2,8 +2,8 @@ name: Daily Screener & Notify
 
 on:
   schedule:
-    # 06:30 UTC every day (after US market close previous day)
-    - cron: "30 6 * * *"
+    # 06:00 Thailand time (UTC+7) = 23:00 previous day UTC
+    - cron: "0 23 * * *"
   workflow_dispatch:
     inputs:
       symbols:
