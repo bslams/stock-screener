@@ -7,9 +7,9 @@ export async function fetchScreener() {
   return res.json();
 }
 
-export async function fetchChart(symbol) {
-  const res = await fetch(`${BASE}/charts/${symbol}.json`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`chart for ${symbol} not found`);
+export async function fetchChart(symbol, tf = "1wk") {
+  const res = await fetch(`${BASE}/charts/${symbol}_${tf}.json`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`chart for ${symbol} (${tf}) not found`);
   return res.json();
 }
 
@@ -22,4 +22,3 @@ export async function fetchNews() {
     return null;
   }
 }
-

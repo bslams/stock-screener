@@ -9,7 +9,9 @@ Usage:
 """
 import json
 import re
-from typing import List, Dict
+import time
+from datetime import datetime, timezone, timedelta
+from typing import List, Dict, Optional
 
 import feedparser
 
@@ -67,16 +69,120 @@ def summarize(text: str, max_words: int = config.SUMMARY_MAX_WORDS) -> str:
     return text
 
 
-def fetch_feed(url: str, source: str, limit: int) -> List[Dict]:
-    items: List[Dict] = []
+# Named finance sources. Investing.com and Yahoo are the primary two; the rest
+# are surfaced as their own "other" sections AND used as a popularity signal
+# (a story covered by many outlets on the same day is the day's most popular).
+NAMED_FEEDS = [
+    ("Investing.com", config.INVESTING_RSS),
+    ("Yahoo Finance", config.YAHOO_RSS),
+    ("MarketWatch", config.MARKETWATCH_RSS),
+    ("CNBC", config.CNBC_RSS),
+    ("Google News", config.GOOGLE_NEWS_RSS),
+]
+
+# Feeds used to build the cross-source popularity index (all named sources).
+POPULARITY_FEEDS = [url for _name, url in NAMED_FEEDS]
+
+_STOPWORDS = set("""
+a an and the of to in on for with from at by as is are was were be been being this that these those
+it its it's you your we our they their he she his her not no yes will would can could should may might
+after before over under up down out about into than then them what which who whom how why when where
+new says say said report reports update stock stocks market markets shares share today week day year
+""".split())
+
+_TICKER_RE = re.compile(r"\b[A-Z]{2,5}\b")
+
+
+def _entry_time(entry) -> Optional[datetime]:
+    """Return the entry's publish time as an aware UTC datetime, if available."""
+    for key in ("published_parsed", "updated_parsed"):
+        st = entry.get(key)
+        if st:
+            try:
+                return datetime.fromtimestamp(time.mktime(st), tz=timezone.utc)
+            except Exception:  # noqa: BLE001
+                pass
+    return None
+
+
+def _within_lookback(entry, hours: int) -> bool:
+    """Keep items published within the lookback window (or with no date)."""
+    dt = _entry_time(entry)
+    if dt is None:
+        return True  # don't drop items that simply lack a timestamp
+    return dt >= datetime.now(timezone.utc) - timedelta(hours=hours)
+
+
+def _keywords(title: str) -> set:
+    words = re.findall(r"[A-Za-z][A-Za-z'&-]+", title.lower())
+    kws = {w for w in words if len(w) > 3 and w not in _STOPWORDS}
+    # Uppercase tokens in the original title are likely tickers/companies -> strong signal.
+    kws |= {t.lower() for t in _TICKER_RE.findall(title)}
+    return kws
+
+
+def _build_popularity_index(lookback_hours: int) -> Dict[str, int]:
+    """Document-frequency of keywords across many feeds = 'trending' strength."""
+    df: Dict[str, int] = {}
+    for url in POPULARITY_FEEDS:
+        try:
+            feed = feedparser.parse(url)
+        except Exception:  # noqa: BLE001
+            continue
+        for entry in feed.entries:
+            if not _within_lookback(entry, lookback_hours):
+                continue
+            title = _strip_html(entry.get("title", ""))
+            for kw in _keywords(title):
+                df[kw] = df.get(kw, 0) + 1
+    return df
+
+
+def _popularity_score(title: str, df: Dict[str, int]) -> int:
+    return sum(df.get(kw, 0) for kw in _keywords(title))
+
+
+def fetch_feed(url: str, source: str, limit: int,
+               df: Dict[str, int], lookback_hours: int) -> List[Dict]:
+    """Fetch a feed, keep same-day items, rank by popularity, take top `limit`."""
     feed = feedparser.parse(url)
-    for entry in feed.entries[:limit]:
+    candidates = []
+    for entry in feed.entries:
+        if not _within_lookback(entry, lookback_hours):
+            continue
+        title = _strip_html(entry.get("title", "")).strip()
+        if not title:
+            continue
+        dt = _entry_time(entry)
+        candidates.append({
+            "entry": entry,
+            "title": title,
+            "score": _popularity_score(title, df),
+            "ts": dt.timestamp() if dt else 0.0,
+        })
+
+    # Fallback: if date filtering removed everything (feed lacks timestamps or
+    # is quiet), use the raw newest items so we always return content.
+    if not candidates:
+        for entry in feed.entries[: limit * 2]:
+            title = _strip_html(entry.get("title", "")).strip()
+            if title:
+                candidates.append({"entry": entry, "title": title,
+                                   "score": _popularity_score(title, df), "ts": 0.0})
+
+    # Most popular first, then most recent as a tie-breaker.
+    candidates.sort(key=lambda c: (c["score"], c["ts"]), reverse=True)
+
+    items: List[Dict] = []
+    for c in candidates[:limit]:
+        entry = c["entry"]
         body = entry.get("summary", "") or entry.get("description", "")
         items.append({
             "source": source,
-            "title": _strip_html(entry.get("title", "")).strip(),
+            "title": c["title"],
             "link": entry.get("link", ""),
             "published": entry.get("published", ""),
+            "popularity": c["score"],
             "summary": summarize(body),
         })
     return items
@@ -84,15 +190,25 @@ def fetch_feed(url: str, source: str, limit: int) -> List[Dict]:
 
 def gather_news() -> Dict:
     _ensure_nltk()
-    investing = fetch_feed(config.INVESTING_RSS, "Investing.com",
-                           config.NEWS_PER_SOURCE)
-    yahoo = fetch_feed(config.YAHOO_RSS, "Yahoo Finance",
-                       config.NEWS_PER_SOURCE)
+    lookback = config.NEWS_LOOKBACK_HOURS
+    df = _build_popularity_index(lookback)
+
+    sections = []
+    for name, url in NAMED_FEEDS:
+        items = fetch_feed(url, name, config.NEWS_PER_SOURCE, df, lookback)
+        sections.append({"source": name, "items": items})
+
+    # Convenience aliases (Investing.com / Yahoo) for any consumer that still
+    # references them directly.
+    by_source = {s["source"]: s["items"] for s in sections}
+
     import pandas as pd
     return {
         "generated_at": pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
-        "investing": investing,
-        "yahoo": yahoo,
+        "ranking": "most-popular (cross-source coverage, last {}h)".format(lookback),
+        "sections": sections,
+        "investing": by_source.get("Investing.com", []),
+        "yahoo": by_source.get("Yahoo Finance", []),
     }
 
 
@@ -100,8 +216,9 @@ def main() -> None:
     config.ensure_dirs()
     data = gather_news()
     config.NEWS_JSON.write_text(json.dumps(data, indent=2), encoding="utf-8")
-    print("[news] Investing.com: {} topics, Yahoo: {} topics".format(
-        len(data["investing"]), len(data["yahoo"])))
+    counts = ", ".join("{}: {}".format(s["source"], len(s["items"]))
+                       for s in data["sections"])
+    print("[news] " + counts)
 
 
 if __name__ == "__main__":

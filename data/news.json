@@ -1,132 +1,546 @@
 {
-  "generated_at": "2026-07-20 11:43 UTC",
+  "generated_at": "2026-07-21 07:53 UTC",
+  "ranking": "most-popular (cross-source coverage, last 30h)",
+  "sections": [
+    {
+      "source": "Investing.com",
+      "items": [
+        {
+          "source": "Investing.com",
+          "title": "European shares inch higher as oil prices ease; earnings in focus",
+          "link": "https://www.investing.com/news/stock-market-news/european-shares-inch-higher-as-oil-prices-ease-earnings-in-focus-4802002",
+          "published": "2026-07-21 07:31:11",
+          "popularity": 36,
+          "summary": ""
+        },
+        {
+          "source": "Investing.com",
+          "title": "Top Electrical & AI Infrastructure Stocks, According to Baird",
+          "link": "https://www.investing.com/news/stock-market-news/top-electrical--ai-infrastructure-stocks-according-to-baird-93CH-4802003",
+          "published": "2026-07-21 07:31:55",
+          "popularity": 32,
+          "summary": ""
+        },
+        {
+          "source": "Investing.com",
+          "title": "Japan stocks higher at close of trade; Nikkei 225 up 3.29%",
+          "link": "https://www.investing.com/news/stock-market-news/japan-stocks-higher-at-close-of-trade-nikkei-225-up-329-4801960",
+          "published": "2026-07-21 07:05:04",
+          "popularity": 27,
+          "summary": ""
+        },
+        {
+          "source": "Investing.com",
+          "title": "UK\u2019s Burnham targets lower energy bills in first move as PM",
+          "link": "https://www.investing.com/news/stock-market-news/new-pm-andy-burnham-sets-out-first-steps-to-reshape-britain-4801865",
+          "published": "2026-07-21 07:30:32",
+          "popularity": 20,
+          "summary": ""
+        },
+        {
+          "source": "Investing.com",
+          "title": "European shares cautious as new Houthi shipping threat counters US-Iran diplomacy",
+          "link": "https://www.investing.com/news/stock-market-news/european-shares-cautious-as-new-houthi-shipping-threat-counters-usiran-diplomacy-4801873",
+          "published": "2026-07-21 07:32:56",
+          "popularity": 17,
+          "summary": ""
+        },
+        {
+          "source": "Investing.com",
+          "title": "Nissan to recall about 168,000 US vehicles over incorrect weight rating labels",
+          "link": "https://www.investing.com/news/stock-market-news/nissan-to-recall-about-168000-us-vehicles-over-incorrect-weight-rating-labels-4802000",
+          "published": "2026-07-21 07:30:52",
+          "popularity": 12,
+          "summary": ""
+        },
+        {
+          "source": "Investing.com",
+          "title": "Revolution Beauty reports business improvement in Q2 fiscal 2027",
+          "link": "https://www.investing.com/news/stock-market-news/revolution-beauty-reports-business-improvement-in-q2-fiscal-2027-93CH-4801976",
+          "published": "2026-07-21 07:18:16",
+          "popularity": 10,
+          "summary": ""
+        },
+        {
+          "source": "Investing.com",
+          "title": "Frasers raises Hugo Boss stake to 30.28% in takeover push",
+          "link": "https://www.investing.com/news/stock-market-news/frasers-raises-hugo-boss-stake-to-3028-in-takeover-push-93CH-4801975",
+          "published": "2026-07-21 07:18:09",
+          "popularity": 10,
+          "summary": ""
+        },
+        {
+          "source": "Investing.com",
+          "title": "Var Energi stock jumps on BlueNord acquisition agreement, Q2 revenue beat",
+          "link": "https://www.investing.com/news/stock-market-news/var-energi-stock-jumps-on-bluenord-acquisition-agreement-q2-revenue-beat-4802018",
+          "published": "2026-07-21 07:40:48",
+          "popularity": 8,
+          "summary": ""
+        },
+        {
+          "source": "Investing.com",
+          "title": "Why is IQE stock surging today?",
+          "link": "https://www.investing.com/news/stock-market-news/why-is-iqe-stock-surging-today-93CH-4802023",
+          "published": "2026-07-21 07:43:03",
+          "popularity": 2,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "source": "Yahoo Finance",
+      "items": [
+        {
+          "source": "Yahoo Finance",
+          "title": "Gold prices today, Monday, July 20, 2026: Gold holds above $4,000 despite continued violence in the Middle East",
+          "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-prices-today-monday-july-20-2026-gold-holds-above-4000-despite-continued-violence-in-the-middle-east-152926843.html",
+          "published": "2026-07-20T15:29:26Z",
+          "popularity": 47,
+          "summary": ""
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Bitcoin and ethereum prices today, Monday, July 20, 2026: Crypto prices mixed as second half 2026 outlooks conflict",
+          "link": "https://finance.yahoo.com/personal-finance/investing/article/bitcoin-and-ethereum-prices-today-monday-july-20-2026-crypto-prices-mixed-as-second-half-2026-outlooks-conflict-151956982.html",
+          "published": "2026-07-20T15:19:56Z",
+          "popularity": 39,
+          "summary": ""
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Silver prices today, Monday, July 20, 2026: Silver ticks up after violent weekend in Middle East",
+          "link": "https://finance.yahoo.com/personal-finance/investing/article/silver-prices-today-monday-july-20-2026-silver-ticks-up-after-violent-weekend-in-middle-east-152445143.html",
+          "published": "2026-07-20T15:24:45Z",
+          "popularity": 37,
+          "summary": ""
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Mortgage and refinance rates today, Monday, July 20, 2026: Purchase rates move higher than refi rates",
+          "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-rates-today-monday-july-20-2026-purchase-rates-move-higher-than-refi-rates-100000822.html",
+          "published": "2026-07-20T10:00:00Z",
+          "popularity": 37,
+          "summary": ""
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "HELOC and home equity loan rates today, Monday, July 20, 2026: Rates are incredibly close",
+          "link": "https://finance.yahoo.com/personal-finance/mortgages/article/heloc-and-home-equity-loan-rates-today-monday-july-20-2026-rates-are-incredibly-close-100000883.html",
+          "published": "2026-07-20T10:00:00Z",
+          "popularity": 36,
+          "summary": ""
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Best high-yield savings interest rates today, Monday, July 20, 2026: Earn up to 4.10% APY",
+          "link": "https://finance.yahoo.com/personal-finance/banking/article/best-high-yield-savings-interest-rates-today-monday-july-20-2026-earn-up-to-410-apy-100000162.html",
+          "published": "2026-07-20T10:00:00Z",
+          "popularity": 33,
+          "summary": ""
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Best CD rates today, Monday, July 20, 2026: Lock in up to 4.20% APY",
+          "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-monday-july-20-2026-lock-in-up-to-420-apy-100000197.html",
+          "published": "2026-07-20T10:00:00Z",
+          "popularity": 29,
+          "summary": ""
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Daily Spotlight: Three Signals from Dividend Growth",
+          "link": "https://finance.yahoo.com/research/reports/ARGUS_47665_MarketOutlook_1784547115000?yptr=yahoo&ncid=yahooproperties_plusresear_nm5q6ze1cei",
+          "published": "2026-07-20T11:31:55Z",
+          "popularity": 17,
+          "summary": ""
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Average retirement savings by state: Where are Americans saving the most \u2014 and least?",
+          "link": "https://finance.yahoo.com/personal-finance/banking/article/average-retirement-savings-by-state-214302912.html",
+          "published": "2026-07-20T21:43:02Z",
+          "popularity": 13,
+          "summary": ""
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "How to file a renters insurance claim \u2014 and what to do if a claim is denied",
+          "link": "https://finance.yahoo.com/personal-finance/insurance/article/how-to-file-a-renters-insurance-claim-165131785.html",
+          "published": "2026-07-20T16:51:31Z",
+          "popularity": 8,
+          "summary": ""
+        }
+      ]
+    },
+    {
+      "source": "MarketWatch",
+      "items": [
+        {
+          "source": "MarketWatch",
+          "title": "Why cheap Chinese AI models could actually be a boon for Nvidia, Micron and other chip stocks",
+          "link": "https://www.marketwatch.com/story/why-cheap-chinese-ai-models-could-actually-be-a-boon-for-nvidia-micron-and-other-chip-stocks-8dd4baba?mod=mw_rss_topstories",
+          "published": "Mon, 20 Jul 2026 22:21:00 GMT",
+          "popularity": 48,
+          "summary": "Moonshot AI\u2019s Kimi K3 could encourage a surge in enterprise workloads and provide a long-term tailwind to chip demand."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Global oil prices settle at one-month high despite new Iran ceasefire proposal, as blockade on Saudi Arabia by Yemen\u2019s Houthis keeps market on edge",
+          "link": "https://www.marketwatch.com/story/oil-prices-surge-stock-futures-dip-as-fighting-between-u-s-and-iran-intensifies-6fb37c79?mod=mw_rss_topstories",
+          "published": "Mon, 20 Jul 2026 21:11:00 GMT",
+          "popularity": 43,
+          "summary": "Oil prices settled at one-month highs in volatile trading on Monday as traders weighed escalating geopolitical tensions following a fresh barrage of strikes across the Middle East over the weekend against reports of a new ceasefire proposal between the U.S. and Iran."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "U.S. hits Canada with stiff new tariffs, escalating trade tensions",
+          "link": "https://www.marketwatch.com/story/u-s-hits-canada-with-stiff-new-tariffs-escalating-trade-tensions-4a97065f?mod=mw_rss_topstories",
+          "published": "Tue, 21 Jul 2026 00:13:00 GMT",
+          "popularity": 21,
+          "summary": "The Trump administration on Monday said it would slap 50% tariffs on some goods imported from Canada, in an effort to end what it sees as discriminatory trade practices by Ottawa against the U.S. automobile, dairy and alcohol industries."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Why are gasoline prices rising faster than oil prices? Blame it on the \u2018crack.\u2019",
+          "link": "https://www.marketwatch.com/story/why-are-gasoline-prices-rising-faster-than-oil-prices-blame-it-on-the-crack-22b454e7?mod=mw_rss_topstories",
+          "published": "Mon, 20 Jul 2026 22:55:00 GMT",
+          "popularity": 15,
+          "summary": "The spread between the cost of barrels of gasoline and crude oil \u2014 known as the \u201ccrack spread\u201d \u2014 has widened sharply."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Jamie Dimon says he wouldn\u2019t buy Treasurys. \u2018I don\u2019t understand the upside.\u2019",
+          "link": "https://www.marketwatch.com/story/jamie-dimon-says-he-wouldnt-buy-treasurys-i-dont-understand-the-upside-dfcdf012?mod=mw_rss_topstories",
+          "published": "Tue, 21 Jul 2026 07:51:00 GMT",
+          "popularity": 14,
+          "summary": "Jamie Dimon \u2014 long considered a potential candidate to be treasury secretary, and the person in charge of one of the nation\u2019s primary dealers of Treasury securities \u2014 says he wouldn\u2019t buy American debt."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Americans are skipping lettuce and salads as investigation into cyclospora outbreak continues",
+          "link": "https://www.marketwatch.com/story/americans-are-skipping-lettuce-and-salads-as-investigation-into-cyclospora-outbreak-continues-562499b6?mod=mw_rss_topstories",
+          "published": "Mon, 20 Jul 2026 21:44:00 GMT",
+          "popularity": 12,
+          "summary": "Shares of salad chains like Cava, Chipotle and Sweetgreen closed lower on Monday."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Your healthcare could now cost $185,500 in retirement \u2014 and that doesn\u2019t include long-term care",
+          "link": "https://www.marketwatch.com/story/your-healthcare-could-now-cost-185-500-in-retirement-and-that-doesnt-include-long-term-care-5f4f6da8?mod=mw_rss_topstories",
+          "published": "Tue, 21 Jul 2026 04:01:00 GMT",
+          "popularity": 11,
+          "summary": "Rising prices for care and managing chronic conditions helped drive up the forecast."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "I will claim Social Security early. Why do so few people talk about the elephant in the room?",
+          "link": "https://www.marketwatch.com/story/i-will-claim-social-security-early-why-do-so-few-people-talk-about-the-elephant-in-the-room-64820675?mod=mw_rss_topstories",
+          "published": "Mon, 20 Jul 2026 22:30:00 GMT",
+          "popularity": 9,
+          "summary": "\u201cThe strongest argument for claiming benefits earlier goes beyond the traditional break-even analyses.\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "We have $8 million in traditional IRAs. Should we tap them to buy a house \u2014 and take the tax hit?",
+          "link": "https://www.marketwatch.com/story/we-have-8-million-in-traditional-iras-should-we-tap-them-to-buy-a-house-and-take-the-tax-hit-c2478daa?mod=mw_rss_topstories",
+          "published": "Mon, 20 Jul 2026 22:00:00 GMT",
+          "popularity": 9,
+          "summary": "\u201cWe would rather pay taxes upfront than pay mortgage interest.\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "I racked up $35,000 in credit-card debt. Should I file for bankruptcy?",
+          "link": "https://www.marketwatch.com/story/i-have-racked-up-35-000-in-credit-card-debt-should-i-file-for-bankruptcy-4c92d9e5?mod=mw_rss_topstories",
+          "published": "Mon, 20 Jul 2026 23:15:00 GMT",
+          "popularity": 6,
+          "summary": "\u201cI\u2019m also considering working with a credit-counseling agency or enrolling in a hardship program.\u201d"
+        }
+      ]
+    },
+    {
+      "source": "CNBC",
+      "items": [
+        {
+          "source": "CNBC",
+          "title": "Alphabet stock pops on report it's developing a more efficient AI chip",
+          "link": "https://www.cnbc.com/2026/07/20/alphabet-googl-stock-ai-chip-report.html",
+          "published": "Mon, 20 Jul 2026 20:44:46 GMT",
+          "popularity": 42,
+          "summary": "The new AI chip, called \"Frozen v2,\" would embed parts of Gemini's architecture directly into the silicon, according to the report."
+        },
+        {
+          "source": "CNBC",
+          "title": "AMD launches Helios, its first rack AI system to rival Nvidia, adding Microsoft as newest buyer",
+          "link": "https://www.cnbc.com/2026/07/20/amd-helios-microsoft-ai-nvidia.html",
+          "published": "Mon, 20 Jul 2026 16:16:18 GMT",
+          "popularity": 42,
+          "summary": "AMD is taking aim at Nvidia with Helios, its first AI rack system, and has landed Microsoft as a new customer, joining Meta, OpenAI and Oracle."
+        },
+        {
+          "source": "CNBC",
+          "title": "Jim Cramer says it's time to look beyond tech as AI uncertainty rattles the market",
+          "link": "https://www.cnbc.com/2026/07/20/jim-cramer-look-beyond-tech-ai-uncertainty.html",
+          "published": "Mon, 20 Jul 2026 22:20:22 GMT",
+          "popularity": 41,
+          "summary": "CNBC's Jim Cramer says the AI trade has become too unpredictable, making this a better time to put new money into high-quality companies outside of technology."
+        },
+        {
+          "source": "CNBC",
+          "title": "Samsung Electronics shares rise as robotics move highlights push into physical AI",
+          "link": "https://www.cnbc.com/2026/07/21/samsung-electronics-sets-up-robotics-unit-amid-push-into-physical-ai-.html",
+          "published": "Tue, 21 Jul 2026 06:30:00 GMT",
+          "popularity": 39,
+          "summary": "Samsung Electronics shares rose as the company set up a robotics division in a push into physical AI."
+        },
+        {
+          "source": "CNBC",
+          "title": "Here's our advice for investors looking to buy the dip in volatile AI stocks",
+          "link": "https://www.cnbc.com/2026/07/20/jim-cramers-advice-for-investors-looking-to-buy-ai-stocks.html",
+          "published": "Mon, 20 Jul 2026 19:28:29 GMT",
+          "popularity": 35,
+          "summary": "When trading in a sector, industry, or stock changes dramatically, as it has with the hyperscalers and AI stocks in recent days, you must change your scales."
+        },
+        {
+          "source": "CNBC",
+          "title": "Trump administration's head of AI safety agency resigns after 3 months on job",
+          "link": "https://www.cnbc.com/2026/07/20/trumps-head-of-ai-safety-agency-caisi-resigns-after-months-on-job.html",
+          "published": "Mon, 20 Jul 2026 20:26:20 GMT",
+          "popularity": 34,
+          "summary": "Arvind Raman, the director of National Institute of Standards and Technology, will serve as acting director of CAISI, according to a spokesperson"
+        },
+        {
+          "source": "CNBC",
+          "title": "Inflation fears are back in the spotlight as the Middle East conflict keeps oil prices elevated, analysts say",
+          "link": "https://www.cnbc.com/2026/07/21/inflation-fears-return-as-iran-war-keeps-oil-prices-high-analysts.html",
+          "published": "Tue, 21 Jul 2026 04:01:09 GMT",
+          "popularity": 32,
+          "summary": "Inflation fears are back in focus amid worries over escalating tensions between the U.S. and Iran in the Middle East conflict which has kept oil prices elevated"
+        },
+        {
+          "source": "CNBC",
+          "title": "TSMC is accelerating Arizona factory build-out to capitalize on AI 'megatrend,' CFO says",
+          "link": "https://www.cnbc.com/2026/07/20/tsmc-arizona-fab-capacity-ai-chip-demand.html",
+          "published": "Mon, 20 Jul 2026 12:34:57 GMT",
+          "popularity": 32,
+          "summary": "Speaking in an interview with CNBC, TSMC's Wendell Huang said the fresh investment comes on the back of robust customer demand."
+        },
+        {
+          "source": "CNBC",
+          "title": "General Motors is set to report earnings before the bell. Here's what Wall Street expects",
+          "link": "https://www.cnbc.com/2026/07/21/general-motors-gm-earnings-q2-2026.html",
+          "published": "Tue, 21 Jul 2026 04:01:01 GMT",
+          "popularity": 30,
+          "summary": "Wall Street analysts expect General Motors to report adjusted earnings per share of $3.20 and revenue of $47.01 billion."
+        },
+        {
+          "source": "CNBC",
+          "title": "Jamie Dimon says markets underestimate risks and he wouldn't buy stocks or Treasurys at current prices",
+          "link": "https://www.cnbc.com/2026/07/20/jpmorgan-chase-ceo-jamie-dimon-market-risk.html",
+          "published": "Mon, 20 Jul 2026 23:01:01 GMT",
+          "popularity": 27,
+          "summary": "Comments from JPMorgan Chase CEO Jamie Dimon contrast with investors' recent willingness to look past wars, tariffs and other shocks."
+        }
+      ]
+    },
+    {
+      "source": "Google News",
+      "items": [
+        {
+          "source": "Google News",
+          "title": "Nasdaq, S&P 500 Futures Rise As Chip Rally Counters Iran Jitters Ahead Of Big Tech Earnings: Why IREN, ACHR, TSLA, BA Stocks Are Drawing Focus - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZVdHM3NvMmRXc2dnUVFSVlRWcWJpN3U2bDU5Nk9fSThfWEJOekQweW8ta3FIRnZqUlh2bTVSSWlHUjJibktRbEN2aG9ybkNMV1NRSFQ0X1VDWUJ3MTBnZjd2aUhUcXo0Rmpfcnk4d29lb0pid1kxemVHTlNHamMxa0lvNUV1VmVVRC1LaVNiQ1ZNa1Va?oc=5",
+          "published": "Tue, 21 Jul 2026 01:43:00 GMT",
+          "popularity": 132,
+          "summary": "Nasdaq, S&amp;P 500 Futures Rise As Chip Rally Counters Iran Jitters Ahead Of Big Tech Earnings: Why IREN, ACHR, TSLA, BA Stocks Are Drawing Focus &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Stock market today: Dow, S&P 500, Nasdaq mixed as chip stocks rise in wait for Big Tech earnings - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPT2ZVWlFvSkNRM3pBSzN6Vy1scXBZQzNfUGZXenUzTHNSSWtTVURVVUk1S1RQYWxTVEJOb2t6WG1LOEFMVXNuVWVndUdYZnNfb21KSVdmT2tJQ1lRXzVuWVliX3YwLWk3VDVGdU9BMUJYR3YxM0xOSHlwUlgtRDB3cjEzdWJ4ejRneUpxM2ZsMGRDMDVTODdWTlNERERUaGc3R2E2cHNwaUQ?oc=5",
+          "published": "Mon, 20 Jul 2026 17:29:00 GMT",
+          "popularity": 110,
+          "summary": "Stock market today: Dow, S&amp;P 500, Nasdaq mixed as chip stocks rise in wait for Big Tech earnings &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Tech stocks live: Chip stocks recover from last week's losses on Google, AMD news - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQMzJLRTBoNkN1TmIzS3BHcTFzMHJfejVJQkdTTTRiY0ZTSzlzaXVBTVppWTJwS2w5M1RmQ2E4ZzhiQm9lbnhaendkclJ3QTFoazBJWVJWVVBQVEZxRG93UWJTNkVRUnh6aVlSX1RyZ2k3WUszWnJPQ2lFUi1wa2s5d0piWHl2Wl9GYWRrazAzSlFPb3QwWlhGT2RoeHNBV2VnZmhTVWUwdnAxN1VwVlR4Z3l1V0pXdkdnTS1YaTB2alk0eU1IT0RuSw?oc=5",
+          "published": "Mon, 20 Jul 2026 16:43:34 GMT",
+          "popularity": 110,
+          "summary": "Tech stocks live: Chip stocks recover from last week's losses on Google, AMD news &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Got $1,000 to Invest? Here Are 2 Magnificent Artificial Intelligence (AI) Stocks Down 12% to 30% to Buy Hand Over Fist Before July Is Over - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZWJUQklTN0pyX2c4S3ZRSUllVmhkV3dBYmRFM3JkVHU4ODZzZnpDdnVXY1VwTkJPRTF4ZXR6NmhQM0JjSHU0alRyZnUzdFVEeFhxMHp2Q2V0S0NVZXNudnNXY1hXX0VySG1ORnRfMENWSnZrb2JyMjFzWklLQy0tS1JYRHZFSGxiZjNz?oc=5",
+          "published": "Mon, 20 Jul 2026 17:15:00 GMT",
+          "popularity": 105,
+          "summary": "Got $1,000 to Invest? Here Are 2 Magnificent Artificial Intelligence (AI) Stocks Down 12% to 30% to Buy Hand Over Fist Before July Is Over &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Stocks fall as oil gains; Iran tensions, earnings in focus - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUDVvdGVfMEJFSV9pS29ldVlrVmNxVWhZMDBZX1JLUzNja21icjQwT3YtbjExOHlCc0tHdFVTNkZvSE41d0dtMU42WUpfd0pNR0RkQWZPcDRYT1o2ekNVRmlUTHZqemxFb2pLY2xTd29hQ2dKa0MtaEx2LW5TWVFwTW1fN2RoYkVSTmJjM2tDXzNNTk9JTm5KLWs4Y2U?oc=5",
+          "published": "Mon, 20 Jul 2026 22:26:20 GMT",
+          "popularity": 98,
+          "summary": "Stocks fall as oil gains; Iran tensions, earnings in focus &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Quanta Services (PWR) Stock Looks Pricey On Cash Flow And Earnings - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdkdFbDUtVFlaeDRwQlo1TmxGaEdRWEZZREVYZXhOdkplbHh6SHpJVzllMEZ5bWstazhINlpSRVhBcDFHbHRISjFUNmxwcFpxa2YtdDBJNHNYYVBDRkpvUm9sTGljcWx4Yy11YlFmSU9kMFVwbmpwWXp1ZkNwVm9BZGtMeGU0bFZkSlBpUEdTZ2Q5bmZHaXNLeGVwNEc?oc=5",
+          "published": "Tue, 21 Jul 2026 07:09:42 GMT",
+          "popularity": 95,
+          "summary": "Quanta Services (PWR) Stock Looks Pricey On Cash Flow And Earnings &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Goldman Sachs picks 36 market winners that aren't AI stocks - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOM0xsVklLSmUzb1otd3lXNmZoemNqVTVIdmlyR1dVdWFNVTRCbGlRNU53WWI4cnR0UF9rakEwVFlNV2VXaFV4QW9scDFHNU5IRW11U2YwUWVQWFh5dGFEVXFhX1lfOExWakFYT1NXdXZWNlBXUnVaSkdtSTVTSTlQajVGbmViZU83dDlVN2NHZ3lPc3NzY2FPVmxFdjJOYkN0UmhVWU5aMElpVlBQM0ZYM3JIUS1TVnRUUlJ3WVJaZw?oc=5",
+          "published": "Mon, 20 Jul 2026 15:10:02 GMT",
+          "popularity": 94,
+          "summary": "Goldman Sachs picks 36 market winners that aren't AI stocks &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Element Solutions (ESI) Stock Looks Overvalued Despite Cash Flow Upside - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPa0lqWlZLZDl6SUp3cmQxcUhWXzZpeGh3UWNlbnlJZ0dwQmdjcGllZWNGU3lWTTdPQTFxOXh0dnFUSUFjZmNURWViQ011VUIyUk1FaXk4S0p2YVV0a09rRkdBVzhFclRER3JLa2J1MFdSLXVSLTkxNV9lOUZHUVFVLWpzeVVwdWNoUTMyR3ZHYUxRRTdOVTAxTzJXSEFpSjA?oc=5",
+          "published": "Tue, 21 Jul 2026 04:31:00 GMT",
+          "popularity": 90,
+          "summary": "Element Solutions (ESI) Stock Looks Overvalued Despite Cash Flow Upside &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "YETI (YETI) Stock Looks Above Fair Value Despite A 48% Fall - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdW1uTlh6MzhsUW02X2pHSDFRT1A2X3Fmd3A3SXNRVXZITG9oV2lJdzVYRm5KdnJhYWFRZHc1VHpSOGk5cDRKV1VOVzgwQ3lvMjlEalFUNl9HSzZVbmg0NkctV2FGZGRvOG9za3BuNV9lQ2lCQ0g3VmYyUHRwMC0zMGNHY3Myc2VTME5QTDJUZTdLeVlLRkdF?oc=5",
+          "published": "Tue, 21 Jul 2026 04:30:00 GMT",
+          "popularity": 90,
+          "summary": "YETI (YETI) Stock Looks Above Fair Value Despite A 48% Fall &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Planet Fitness (PLNT) Stock May Be A Bargain On Cash Flow And Earnings - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQWWd0MXRfS0piMjNoelA4QjZuRWdMYWEtOEM5c0lzUFhkVElLQTBSNXE0ZDNRYmxwNHdWZU5JSHY5aHZpcGVRY3hWaVpRQ0QtUlcyRzdTcVhHMnQ4dWZNTmQxckZaaTJDcE9KbTgtZmJoWEk5ZURBV3NZcHRkZWMya1dZQ2xCamhrYjFjWmlySVhPSWstajhtX2p3?oc=5",
+          "published": "Tue, 21 Jul 2026 06:10:00 GMT",
+          "popularity": 88,
+          "summary": "Planet Fitness (PLNT) Stock May Be A Bargain On Cash Flow And Earnings &nbsp;&nbsp; Yahoo Finance"
+        }
+      ]
+    }
+  ],
   "investing": [
     {
       "source": "Investing.com",
-      "title": "Morgan Stanley sees emerging catalysts across Latin America",
-      "link": "https://www.investing.com/news/stock-market-news/morgan-stanley-sees-emerging-catalysts-across-latin-america-93CH-4800626",
-      "published": "2026-07-20 11:27:31",
+      "title": "European shares inch higher as oil prices ease; earnings in focus",
+      "link": "https://www.investing.com/news/stock-market-news/european-shares-inch-higher-as-oil-prices-ease-earnings-in-focus-4802002",
+      "published": "2026-07-21 07:31:11",
+      "popularity": 36,
       "summary": ""
     },
     {
       "source": "Investing.com",
-      "title": "Morgan Stanley raises Texas Instruments estimates on chip demand",
-      "link": "https://www.investing.com/news/stock-market-news/morgan-stanley-raises-texas-instruments-estimates-on-chip-demand-93CH-4800618",
-      "published": "2026-07-20 11:24:52",
+      "title": "Top Electrical & AI Infrastructure Stocks, According to Baird",
+      "link": "https://www.investing.com/news/stock-market-news/top-electrical--ai-infrastructure-stocks-according-to-baird-93CH-4802003",
+      "published": "2026-07-21 07:31:55",
+      "popularity": 32,
       "summary": ""
     },
     {
       "source": "Investing.com",
-      "title": "How PayPal went from Wall Street favorite to unwilling merger target",
-      "link": "https://www.investing.com/news/stock-market-news/how-paypal-went-from-wall-street-favorite-to-unwilling-merger-target-4800279",
-      "published": "2026-07-20 11:24:41",
+      "title": "Japan stocks higher at close of trade; Nikkei 225 up 3.29%",
+      "link": "https://www.investing.com/news/stock-market-news/japan-stocks-higher-at-close-of-trade-nikkei-225-up-329-4801960",
+      "published": "2026-07-21 07:05:04",
+      "popularity": 27,
       "summary": ""
     },
     {
       "source": "Investing.com",
-      "title": "Why is AMC Entertainment stock surging today?",
-      "link": "https://www.investing.com/news/stock-market-news/why-is-amc-entertainment-stock-surging-today-93CH-4800615",
-      "published": "2026-07-20 11:24:36",
+      "title": "UK\u2019s Burnham targets lower energy bills in first move as PM",
+      "link": "https://www.investing.com/news/stock-market-news/new-pm-andy-burnham-sets-out-first-steps-to-reshape-britain-4801865",
+      "published": "2026-07-21 07:30:32",
+      "popularity": 20,
       "summary": ""
     },
     {
       "source": "Investing.com",
-      "title": "As Starmer bows out, Andy Burnham set to become UK prime minister",
-      "link": "https://www.investing.com/news/stock-market-news/andy-burnham-to-become-prime-minister-pledging-to-rewire-britain-4800029",
-      "published": "2026-07-20 11:24:27",
+      "title": "European shares cautious as new Houthi shipping threat counters US-Iran diplomacy",
+      "link": "https://www.investing.com/news/stock-market-news/european-shares-cautious-as-new-houthi-shipping-threat-counters-usiran-diplomacy-4801873",
+      "published": "2026-07-21 07:32:56",
+      "popularity": 17,
       "summary": ""
     },
     {
       "source": "Investing.com",
-      "title": "Why is Broadcom stock climbing today?",
-      "link": "https://www.investing.com/news/stock-market-news/why-is-broadcom-stock-climbing-today-93CH-4800613",
-      "published": "2026-07-20 11:22:51",
+      "title": "Nissan to recall about 168,000 US vehicles over incorrect weight rating labels",
+      "link": "https://www.investing.com/news/stock-market-news/nissan-to-recall-about-168000-us-vehicles-over-incorrect-weight-rating-labels-4802000",
+      "published": "2026-07-21 07:30:52",
+      "popularity": 12,
       "summary": ""
     },
     {
       "source": "Investing.com",
-      "title": "Morgan Stanley cuts Clariant on Catalyst earnings risk, legal overhang",
-      "link": "https://www.investing.com/news/stock-market-news/morgan-stanley-cuts-clariant-on-catalyst-earnings-risk-legal-overhang-4800612",
-      "published": "2026-07-20 11:21:32",
+      "title": "Revolution Beauty reports business improvement in Q2 fiscal 2027",
+      "link": "https://www.investing.com/news/stock-market-news/revolution-beauty-reports-business-improvement-in-q2-fiscal-2027-93CH-4801976",
+      "published": "2026-07-21 07:18:16",
+      "popularity": 10,
       "summary": ""
     },
     {
       "source": "Investing.com",
-      "title": "LXP Industrial Trust agrees to $5.2 billion deal by Brookfield, CPP Investments",
-      "link": "https://www.investing.com/news/stock-market-news/lxp-industrial-trust-agrees-to-52-billion-deal-by-brookfield-cpp-investments-4800600",
-      "published": "2026-07-20 11:18:27",
+      "title": "Frasers raises Hugo Boss stake to 30.28% in takeover push",
+      "link": "https://www.investing.com/news/stock-market-news/frasers-raises-hugo-boss-stake-to-3028-in-takeover-push-93CH-4801975",
+      "published": "2026-07-21 07:18:09",
+      "popularity": 10,
       "summary": ""
     },
     {
       "source": "Investing.com",
-      "title": "Reformation launches IPO on NYSE at $15-$17 per share",
-      "link": "https://www.investing.com/news/stock-market-news/reformation-launches-ipo-on-nyse-at-1517-per-share-432SI-4800587",
-      "published": "2026-07-20 11:14:02",
+      "title": "Var Energi stock jumps on BlueNord acquisition agreement, Q2 revenue beat",
+      "link": "https://www.investing.com/news/stock-market-news/var-energi-stock-jumps-on-bluenord-acquisition-agreement-q2-revenue-beat-4802018",
+      "published": "2026-07-21 07:40:48",
+      "popularity": 8,
       "summary": ""
     },
     {
       "source": "Investing.com",
-      "title": "Boxabl stock surges 20% on first day of Nasdaq trading",
-      "link": "https://www.investing.com/news/stock-market-news/boxabl-stock-surges-20-on-first-day-of-nasdaq-trading-93CH-4800582",
-      "published": "2026-07-20 11:13:17",
+      "title": "Why is IQE stock surging today?",
+      "link": "https://www.investing.com/news/stock-market-news/why-is-iqe-stock-surging-today-93CH-4802023",
+      "published": "2026-07-21 07:43:03",
+      "popularity": 2,
       "summary": ""
     }
   ],
   "yahoo": [
     {
       "source": "Yahoo Finance",
-      "title": "Major car dealer cuts 40% of its locations, issues serious warning",
-      "link": "https://finance.yahoo.com/small-business/articles/major-car-dealer-cuts-40-014700349.html",
-      "published": "2026-07-19T16:54:17Z",
+      "title": "Gold prices today, Monday, July 20, 2026: Gold holds above $4,000 despite continued violence in the Middle East",
+      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-prices-today-monday-july-20-2026-gold-holds-above-4000-despite-continued-violence-in-the-middle-east-152926843.html",
+      "published": "2026-07-20T15:29:26Z",
+      "popularity": 47,
       "summary": ""
     },
     {
       "source": "Yahoo Finance",
-      "title": "Stock market today: Dow, S&P 500, Nasdaq futures edge up as oil turns lower in wait for Big Tech earnings",
-      "link": "https://finance.yahoo.com/markets/live/stock-market-today-monday-july-20-dow-sp-500-nasdaq-111429441.html",
-      "published": "2026-07-20T11:14:29Z",
+      "title": "Bitcoin and ethereum prices today, Monday, July 20, 2026: Crypto prices mixed as second half 2026 outlooks conflict",
+      "link": "https://finance.yahoo.com/personal-finance/investing/article/bitcoin-and-ethereum-prices-today-monday-july-20-2026-crypto-prices-mixed-as-second-half-2026-outlooks-conflict-151956982.html",
+      "published": "2026-07-20T15:19:56Z",
+      "popularity": 39,
       "summary": ""
     },
     {
       "source": "Yahoo Finance",
-      "title": "Hut 8 signs $9.8 billion AI data center lease, fully commercializes Texas campus",
-      "link": "https://finance.yahoo.com/technology/ai/articles/hut-8-signs-9-8-103741725.html",
-      "published": "2026-07-20T10:40:01Z",
+      "title": "Silver prices today, Monday, July 20, 2026: Silver ticks up after violent weekend in Middle East",
+      "link": "https://finance.yahoo.com/personal-finance/investing/article/silver-prices-today-monday-july-20-2026-silver-ticks-up-after-violent-weekend-in-middle-east-152445143.html",
+      "published": "2026-07-20T15:24:45Z",
+      "popularity": 37,
       "summary": ""
     },
     {
       "source": "Yahoo Finance",
-      "title": "Meta faces Tennessee trial over allegations Instagram was designed to be addictive",
-      "link": "https://finance.yahoo.com/news/meta-faces-tennessee-trial-over-101458167.html",
-      "published": "2026-07-20T10:27:18Z",
-      "summary": ""
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Middle-market Davids are outslinging PE's Goliaths",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/middle-market-davids-outslinging-pes-101900989.html",
-      "published": "2026-07-20T10:19:00Z",
-      "summary": ""
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Amazon closes another major facility, nearly 500 workers affected",
-      "link": "https://finance.yahoo.com/small-business/articles/amazon-closes-another-major-facility-214700424.html",
-      "published": "2026-07-19T21:47:00Z",
-      "summary": ""
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "How PayPal went from Wall Street favorite to unwilling merger target",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/paypal-went-wall-street-favorite-100330987.html",
-      "published": "2026-07-20T10:03:30Z",
-      "summary": ""
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Chipmakers head for big profit gains, but will it be enough?",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/chipmakers-head-big-profit-gains-100309114.html",
-      "published": "2026-07-20T10:03:09Z",
+      "title": "Mortgage and refinance rates today, Monday, July 20, 2026: Purchase rates move higher than refi rates",
+      "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-rates-today-monday-july-20-2026-purchase-rates-move-higher-than-refi-rates-100000822.html",
+      "published": "2026-07-20T10:00:00Z",
+      "popularity": 37,
       "summary": ""
     },
     {
@@ -134,6 +548,7 @@
       "title": "HELOC and home equity loan rates today, Monday, July 20, 2026: Rates are incredibly close",
       "link": "https://finance.yahoo.com/personal-finance/mortgages/article/heloc-and-home-equity-loan-rates-today-monday-july-20-2026-rates-are-incredibly-close-100000883.html",
       "published": "2026-07-20T10:00:00Z",
+      "popularity": 36,
       "summary": ""
     },
     {
@@ -141,6 +556,39 @@
       "title": "Best high-yield savings interest rates today, Monday, July 20, 2026: Earn up to 4.10% APY",
       "link": "https://finance.yahoo.com/personal-finance/banking/article/best-high-yield-savings-interest-rates-today-monday-july-20-2026-earn-up-to-410-apy-100000162.html",
       "published": "2026-07-20T10:00:00Z",
+      "popularity": 33,
+      "summary": ""
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "Best CD rates today, Monday, July 20, 2026: Lock in up to 4.20% APY",
+      "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-monday-july-20-2026-lock-in-up-to-420-apy-100000197.html",
+      "published": "2026-07-20T10:00:00Z",
+      "popularity": 29,
+      "summary": ""
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "Daily Spotlight: Three Signals from Dividend Growth",
+      "link": "https://finance.yahoo.com/research/reports/ARGUS_47665_MarketOutlook_1784547115000?yptr=yahoo&ncid=yahooproperties_plusresear_nm5q6ze1cei",
+      "published": "2026-07-20T11:31:55Z",
+      "popularity": 17,
+      "summary": ""
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "Average retirement savings by state: Where are Americans saving the most \u2014 and least?",
+      "link": "https://finance.yahoo.com/personal-finance/banking/article/average-retirement-savings-by-state-214302912.html",
+      "published": "2026-07-20T21:43:02Z",
+      "popularity": 13,
+      "summary": ""
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "How to file a renters insurance claim \u2014 and what to do if a claim is denied",
+      "link": "https://finance.yahoo.com/personal-finance/insurance/article/how-to-file-a-renters-insurance-claim-165131785.html",
+      "published": "2026-07-20T16:51:31Z",
+      "popularity": 8,
       "summary": ""
     }
   ]

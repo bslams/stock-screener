@@ -23,6 +23,31 @@ def _load(path) -> Dict:
     return {}
 
 
+def _fmt(v, suffix=""):
+    return ("{:.2f}".format(v) + suffix) if isinstance(v, (int, float)) else "-"
+
+
+def _fmt_money(v):
+    if not isinstance(v, (int, float)):
+        return "-"
+    a = abs(v)
+    if a >= 1e12:
+        return "{:.2f}T".format(v / 1e12)
+    if a >= 1e9:
+        return "{:.2f}B".format(v / 1e9)
+    if a >= 1e6:
+        return "{:.1f}M".format(v / 1e6)
+    return "{:.0f}".format(v)
+
+
+def _cell(m, suffix="", money=False):
+    """Render 'current (5y-avg)' for a fundamentals metric dict."""
+    m = m or {}
+    fmt = _fmt_money if money else (lambda x: _fmt(x, suffix))
+    return "{} <span style='color:#888'>({})</span>".format(
+        fmt(m.get("current")), fmt(m.get("avg5")))
+
+
 def build_html(screener: Dict, news: Dict) -> str:
     matches = screener.get("matches", [])
     threshold = screener.get("threshold", config.DRAWDOWN_THRESHOLD)
@@ -34,16 +59,31 @@ def build_html(screener: Dict, news: Dict) -> str:
 
     if matches:
         parts.append("<table border='1' cellpadding='6' cellspacing='0' "
-                     "style='border-collapse:collapse;font-family:Arial'>")
-        parts.append("<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th>"
-                     "<th>Drawdown %</th><th>Peak</th><th>Current</th></tr>")
+                     "style='border-collapse:collapse;font-family:Arial;font-size:13px'>")
+        parts.append(
+            "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th>"
+            "<th>Drawdown %</th><th>Price</th>"
+            "<th>P/E (5y)</th><th>D/E (5y)</th><th>ROE% (5y)</th>"
+            "<th>ROA% (5y)</th><th>Net Profit (5y)</th></tr>")
         for m in matches:
+            f = m.get("fundamentals") or {}
             parts.append(
                 "<tr><td>{symbol}</td><td>{name}</td>"
-                "<td style='color:#c00;text-align:right'>{drawdown_pct}%</td>"
-                "<td style='text-align:right'>{peak}</td>"
-                "<td style='text-align:right'>{current}</td></tr>".format(**m))
+                "<td style='color:#c00;text-align:right'>{dd}%</td>"
+                "<td style='text-align:right'>{price}</td>"
+                "<td style='text-align:right'>{pe}</td>"
+                "<td style='text-align:right'>{de}</td>"
+                "<td style='text-align:right'>{roe}</td>"
+                "<td style='text-align:right'>{roa}</td>"
+                "<td style='text-align:right'>{np}</td></tr>".format(
+                    symbol=m["symbol"], name=m["name"],
+                    dd=m["drawdown_pct"], price=m["current"],
+                    pe=_cell(f.get("pe")), de=_cell(f.get("de")),
+                    roe=_cell(f.get("roe"), "%"), roa=_cell(f.get("roa"), "%"),
+                    np=_cell(f.get("net_profit"), money=True)))
         parts.append("</table>")
+        parts.append("<p style='color:#888;font-size:11px'>Fundamental cells show "
+                     "current (5-year average).</p>")
     else:
         parts.append("<p>No stocks met the drawdown threshold today.</p>")
 
@@ -58,10 +98,19 @@ def build_html(screener: Dict, news: Dict) -> str:
         return "".join(block)
 
     parts.append("<hr><h2>Market News Digest</h2>")
-    parts.append(news_block("Investing.com — Top Topics",
-                            news.get("investing", [])))
-    parts.append(news_block("Yahoo Finance — Top Topics",
-                            news.get("yahoo", [])))
+    parts.append("<p style='color:#666;font-size:12px'>Ranked by {}</p>".format(
+        news.get("ranking", "recency")))
+
+    # Prefer the per-source sections; fall back to the investing/yahoo aliases.
+    sections = news.get("sections")
+    if not sections:
+        sections = [
+            {"source": "Investing.com", "items": news.get("investing", [])},
+            {"source": "Yahoo Finance", "items": news.get("yahoo", [])},
+        ]
+    for sec in sections:
+        parts.append(news_block("{} — Top Topics".format(sec["source"]),
+                                sec.get("items", [])))
 
     return ("<html><body style='font-family:Arial,sans-serif'>"
             + "".join(parts) + "</body></html>")
@@ -101,4 +150,3 @@ def main(argv) -> None:
 
 if __name__ == "__main__":
     main(sys.argv[1:])
-

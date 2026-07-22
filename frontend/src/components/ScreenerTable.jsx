@@ -1,19 +1,23 @@
 import React, { useState, useMemo } from "react";
 
 const COLS = [
-  { key: "symbol", label: "Symbol" },
-  { key: "drawdown_pct", label: "DD %", num: true },
-  { key: "current", label: "Price", num: true },
-  { key: "peak", label: "Peak", num: true },
+  { key: "symbol", label: "Symbol", get: (r) => r.symbol },
+  { key: "drawdown_pct", label: "DD %", get: (r) => r.drawdown_pct },
+  { key: "dilution_date", label: "Dilution", get: (r) => r.dilution_date || "" },
+  { key: "peak", label: "High", get: (r) => r.peak },
+  { key: "peak_date", label: "High Date", get: (r) => r.peak_date },
+  { key: "current", label: "Price", get: (r) => r.current },
 ];
 
 export default function ScreenerTable({ rows, selected, onSelect }) {
   const [sort, setSort] = useState({ key: "drawdown_pct", dir: -1 });
 
   const sorted = useMemo(() => {
+    const col = COLS.find((c) => c.key === sort.key) || COLS[1];
     const r = [...rows];
     r.sort((a, b) => {
-      const av = a[sort.key], bv = b[sort.key];
+      const av = col.get(a);
+      const bv = col.get(b);
       if (av < bv) return -sort.dir;
       if (av > bv) return sort.dir;
       return 0;
@@ -24,6 +28,8 @@ export default function ScreenerTable({ rows, selected, onSelect }) {
   const toggle = (key) =>
     setSort((s) => (s.key === key ? { key, dir: -s.dir } : { key, dir: -1 }));
 
+  const arrow = (key) => (sort.key === key ? (sort.dir === -1 ? " ▼" : " ▲") : "");
+
   return (
     <div className="screener-table">
       <table>
@@ -32,7 +38,7 @@ export default function ScreenerTable({ rows, selected, onSelect }) {
             {COLS.map((c) => (
               <th key={c.key} onClick={() => toggle(c.key)}>
                 {c.label}
-                {sort.key === c.key ? (sort.dir === -1 ? " ▼" : " ▲") : ""}
+                {arrow(c.key)}
               </th>
             ))}
           </tr>
@@ -46,13 +52,17 @@ export default function ScreenerTable({ rows, selected, onSelect }) {
             >
               <td title={r.name}>{r.symbol}</td>
               <td className="dd">{r.drawdown_pct}%</td>
-              <td className="num">{r.current}</td>
+              <td className="muted-col">{r.dilution_date || "–"}</td>
               <td className="num">{r.peak}</td>
+              <td className="num">{r.peak_date}</td>
+              <td className="num">{r.current}</td>
             </tr>
           ))}
           {sorted.length === 0 && (
             <tr>
-              <td colSpan={4} className="meta">No stocks match the current threshold.</td>
+              <td colSpan={COLS.length} className="meta">
+                No stocks match the current criteria.
+              </td>
             </tr>
           )}
         </tbody>
@@ -60,4 +70,3 @@ export default function ScreenerTable({ rows, selected, onSelect }) {
     </div>
   );
 }
-

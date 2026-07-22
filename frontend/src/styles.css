@@ -20,8 +20,8 @@ body {
 .app { display: flex; height: 100vh; overflow: hidden; }
 
 .sidebar {
-  width: 380px;
-  min-width: 320px;
+  width: 340px;
+  min-width: 300px;
   background: var(--panel);
   border-right: 1px solid var(--border);
   display: flex;
@@ -33,6 +33,13 @@ body {
 .sidebar .meta { padding: 8px 16px; color: var(--muted); font-size: 12px; }
 
 .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.content { flex: 1; overflow-y: auto; }
+.results-section { border-top: 1px solid var(--border); }
+.section-title {
+  padding: 8px 16px; font-size: 13px; color: var(--accent);
+  background: var(--panel); border-bottom: 1px solid var(--border);
+}
 
 .criteria {
   display: flex;
@@ -59,15 +66,16 @@ body {
 
 .charts { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
 
-.screener-table { overflow-y: auto; flex: 1; }
+.screener-table { overflow: auto; flex: 1; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+th, td { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
 th { position: sticky; top: 0; background: var(--panel); cursor: pointer; user-select: none; }
 tbody tr { cursor: pointer; }
 tbody tr:hover { background: #1f2630; }
 tbody tr.active { background: #243044; }
 .dd { color: var(--danger); font-weight: 600; text-align: right; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
+.muted-col { color: var(--muted); }
 
 .news { padding: 10px 16px; border-top: 1px solid var(--border); max-height: 40%; overflow-y: auto; }
 .news h3 { font-size: 13px; margin: 12px 0 6px; color: var(--accent); }
@@ -80,4 +88,3 @@ tbody tr.active { background: #243044; }
 .tabbtn { background: none; border: none; color: var(--muted); cursor: pointer; padding: 8px 14px; font-size: 13px; }
 .tabbtn.active { color: var(--text); border-bottom: 2px solid var(--accent); }
 .tabs { display: flex; border-bottom: 1px solid var(--border); background: var(--panel); }
-

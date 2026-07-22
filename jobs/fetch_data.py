@@ -12,12 +12,29 @@ from typing import List, Dict, Optional
 
 import pandas as pd
 import requests
+import urllib3
 
 from . import config
 
 WIKI_URL = "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies"
 CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; StockScreener/1.0)"}
+
+# Verify TLS by default; auto-fall back to unverified if a corporate MITM proxy
+# presents a self-signed certificate (common on locked-down networks).
+_VERIFY = True
+
+
+def _get(url: str, **kwargs):
+    """requests.get with automatic fallback to unverified TLS behind MITM proxies."""
+    global _VERIFY
+    timeout = kwargs.pop("timeout", 30)
+    try:
+        return requests.get(url, timeout=timeout, verify=_VERIFY, **kwargs)
+    except requests.exceptions.SSLError:
+        _VERIFY = False
+        urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+        return requests.get(url, timeout=timeout, verify=False, **kwargs)
 
 # Map yfinance-style periods to Yahoo chart API "range" values.
 _PERIOD_TO_RANGE = {
@@ -34,7 +51,7 @@ def get_sp500_tickers() -> List[Dict[str, str]]:
     """
     cache_file = config.CACHE_DIR / "sp500_tickers.json"
     try:
-        resp = requests.get(WIKI_URL, headers=HEADERS, timeout=30)
+        resp = _get(WIKI_URL, headers=HEADERS, timeout=30)
         resp.raise_for_status()
         tables = pd.read_html(io.StringIO(resp.text))
         df = tables[0]
@@ -57,22 +74,24 @@ def get_sp500_tickers() -> List[Dict[str, str]]:
         raise
 
 
-def fetch_history(symbol: str) -> Optional[pd.DataFrame]:
-    """Download weekly OHLCV history for a single symbol via Yahoo's chart API.
+def fetch_history(symbol: str, interval: Optional[str] = None,
+                  rng: Optional[str] = None) -> Optional[pd.DataFrame]:
+    """Download OHLCV history for a symbol/interval via Yahoo's chart API.
 
     Uses a plain HTTPS request (no yfinance) for reliability across
     environments. Returns a DataFrame indexed by date with the columns
     Open, High, Low, Close, Adj Close, Volume.
     """
-    rng = _PERIOD_TO_RANGE.get(config.HISTORY_PERIOD, "max")
+    interval = interval or config.INTERVAL
+    rng = rng or _PERIOD_TO_RANGE.get(config.HISTORY_PERIOD, "max")
     params = {
         "range": rng,
-        "interval": config.INTERVAL,
+        "interval": interval,
         "includeAdjustedClose": "true",
         "events": "div,splits",
     }
     try:
-        resp = requests.get(
+        resp = _get(
             CHART_URL.format(symbol=symbol),
             params=params, headers=HEADERS, timeout=30,
         )
@@ -104,22 +123,33 @@ def fetch_history(symbol: str) -> Optional[pd.DataFrame]:
             return None
         return df
     except Exception as exc:  # noqa: BLE001
-        print("[fetch_data] {} failed: {}".format(symbol, exc))
+        print("[fetch_data] {} ({}) failed: {}".format(symbol, interval, exc))
         return None
 
 
-def cache_history(symbol: str, df: pd.DataFrame) -> None:
+def cache_history(symbol: str, df: pd.DataFrame, interval: str) -> None:
     """Persist raw history to the local cache as parquet-free CSV."""
     config.ensure_dirs()
-    out = config.CACHE_DIR / "{}.csv".format(symbol)
+    out = config.CACHE_DIR / "{}_{}.csv".format(symbol, interval)
     df.to_csv(out)
 
 
-def load_cached_history(symbol: str) -> Optional[pd.DataFrame]:
-    path = config.CACHE_DIR / "{}.csv".format(symbol)
+def load_cached_history(symbol: str, interval: str) -> Optional[pd.DataFrame]:
+    path = config.CACHE_DIR / "{}_{}.csv".format(symbol, interval)
     if path.exists():
         return pd.read_csv(path, index_col=0, parse_dates=True)
     return None
+
+
+def get_history(symbol: str, tf_key: str) -> Optional[pd.DataFrame]:
+    """Load cached history for a timeframe, fetching + caching if absent."""
+    tf = config.TIMEFRAMES[tf_key]
+    df = load_cached_history(symbol, tf["interval"])
+    if df is None:
+        df = fetch_history(symbol, tf["interval"], tf["range"])
+        if df is not None:
+            cache_history(symbol, df, tf["interval"])
+    return df
 
 
 def main(argv: List[str]) -> None:
@@ -129,18 +159,20 @@ def main(argv: List[str]) -> None:
         tickers = [{"symbol": s, "name": s, "sector": ""} for s in symbols]
     else:
         tickers = get_sp500_tickers()
-    print("[fetch_data] Fetching {} symbols...".format(len(tickers)))
+    print("[fetch_data] Fetching {} symbols x {} timeframes...".format(
+        len(tickers), len(config.TIMEFRAMES)))
     for i, t in enumerate(tickers, 1):
         sym = t["symbol"]
-        df = fetch_history(sym)
-        if df is not None:
-            cache_history(sym, df)
-            print("  [{}/{}] {} -> {} rows".format(i, len(tickers), sym, len(df)))
-        else:
-            print("  [{}/{}] {} -> no data".format(i, len(tickers), sym))
-        time.sleep(0.2)  # be polite to the data source
+        got = []
+        for tf_key, tf in config.TIMEFRAMES.items():
+            df = fetch_history(sym, tf["interval"], tf["range"])
+            if df is not None:
+                cache_history(sym, df, tf["interval"])
+                got.append("{}:{}".format(tf["label"], len(df)))
+            time.sleep(0.15)  # be polite to the data source
+        status = ", ".join(got) if got else "no data"
+        print("  [{}/{}] {} -> {}".format(i, len(tickers), sym, status))
 
 
 if __name__ == "__main__":
     main(sys.argv[1:])
-

@@ -127,9 +127,16 @@ export default function ChartView({ data, criteria }) {
   return (
     <div className="charts">
       <div className="meta" style={{ padding: "6px 16px" }}>
-        <b>{data.symbol}</b> — {data.name} · Drawdown{" "}
+        <b>{data.symbol}</b> — {data.name} · {data.timeframe_label || "Week"} ·
+        Drawdown{" "}
         <span style={{ color: "#ff6b6b" }}>{data.stats?.drawdown_pct}%</span>{" "}
         (peak {data.stats?.peak} on {data.stats?.peak_date})
+        {data.stats?.dilution_date && (
+          <span style={{ color: "#f5c518" }}>
+            {" "}
+            · post-dilution since {data.stats.dilution_date}
+          </span>
+        )}
       </div>
       <div style={{ position: "relative" }}>
         <div ref={priceRef} />
@@ -174,4 +181,3 @@ function drawVPVR(o, canvas, container, criteria, data) {
     ctx.fillRect(0, y - barH / 2, barW, barH);
   }
 }
-

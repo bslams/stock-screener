@@ -11,6 +11,11 @@ function Section({ title, items }) {
             <a href={it.link} target="_blank" rel="noreferrer">
               {it.title}
             </a>
+            {typeof it.popularity === "number" && (
+              <span className="badge" style={{ marginLeft: 6 }}>
+                🔥 {it.popularity}
+              </span>
+            )}
             <br />
             {it.summary}
           </p>
@@ -21,11 +26,30 @@ function Section({ title, items }) {
 
 export default function NewsPanel({ news }) {
   if (!news) return null;
+
+  // Prefer per-source sections; fall back to legacy investing/yahoo keys.
+  const sections =
+    news.sections && news.sections.length
+      ? news.sections
+      : [
+          { source: "Investing.com", items: news.investing },
+          { source: "Yahoo Finance", items: news.yahoo },
+        ];
+
   return (
     <div className="news">
-      <Section title="Investing.com — Top Topics" items={news.investing} />
-      <Section title="Yahoo Finance — Top Topics" items={news.yahoo} />
+      {news.ranking && (
+        <p style={{ fontSize: 11, color: "var(--muted)" }}>
+          Ranked by {news.ranking}
+        </p>
+      )}
+      {sections.map((sec) => (
+        <Section
+          key={sec.source}
+          title={`${sec.source} — Top Topics`}
+          items={sec.items}
+        />
+      ))}
     </div>
   );
 }
-

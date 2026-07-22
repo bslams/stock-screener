@@ -41,9 +41,19 @@ NEWS_JSON = DATA_DIR / "news.json"
 # --- Screener defaults -----------------------------------------------------
 DRAWDOWN_THRESHOLD = _get_float("DRAWDOWN_THRESHOLD", 70)
 
+
 # Data window & timeframe
 HISTORY_PERIOD = _get("HISTORY_PERIOD", "max")   # yfinance-style period
-INTERVAL = _get("INTERVAL", "1wk")               # weekly candles
+INTERVAL = _get("INTERVAL", "1wk")               # weekly candles (drawdown basis)
+
+# Chart timeframes generated per ticker. Each maps a key -> Yahoo interval,
+# history range, and display label. Daily is capped to keep file sizes small.
+TIMEFRAMES = {
+    "1d": {"interval": "1d", "range": _get("DAY_RANGE", "2y"), "label": "Day"},
+    "1wk": {"interval": "1wk", "range": _get("WEEK_RANGE", "max"), "label": "Week"},
+    "1mo": {"interval": "1mo", "range": _get("MONTH_RANGE", "max"), "label": "Month"},
+}
+DEFAULT_TIMEFRAME = _get("DEFAULT_TIMEFRAME", "1wk")
 
 # --- Indicator defaults ----------------------------------------------------
 EMA_FAST = _get_int("EMA_FAST", 50)
@@ -60,6 +70,21 @@ SUMMARY_MAX_WORDS = _get_int("SUMMARY_MAX_WORDS", 100)
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 YAHOO_RSS = _get("YAHOO_RSS", "https://finance.yahoo.com/news/rssindex")
+MARKETWATCH_RSS = _get(
+    "MARKETWATCH_RSS",
+    "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+)
+CNBC_RSS = _get(
+    "CNBC_RSS",
+    "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+)
+GOOGLE_NEWS_RSS = _get(
+    "GOOGLE_NEWS_RSS",
+    "https://news.google.com/rss/search?q=stocks+when:1d&hl=en-US&gl=US&ceid=US:en",
+)
+
+# Only keep news published within this many hours ("news of the day").
+NEWS_LOOKBACK_HOURS = _get_int("NEWS_LOOKBACK_HOURS", 30)
 
 # SMTP (read from environment / GitHub secrets)
 SMTP_HOST = _get("SMTP_HOST", "smtp.gmail.com")
