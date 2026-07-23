@@ -119,6 +119,13 @@ def fetch_history(symbol: str, interval: Optional[str] = None,
             "Volume": quote.get("volume"),
         }, index=index)
         df = df.dropna(subset=["Close"])
+        # Attach any events (dividends, splits) to the DataFrame attrs so callers
+        # can inspect corporate actions without re-fetching the raw payload.
+        try:
+            df.attrs["events"] = result.get("events", {}) or {}
+        except Exception:
+            # attrs may not be available in very old pandas versions; ignore
+            pass
         if df.empty:
             return None
         return df
@@ -150,6 +157,62 @@ def get_history(symbol: str, tf_key: str) -> Optional[pd.DataFrame]:
         if df is not None:
             cache_history(symbol, df, tf["interval"])
     return df
+
+
+def fetch_history_with_events(symbol: str, interval: Optional[str] = None,
+                              rng: Optional[str] = None):
+    """Fetch history and also return raw events dict (splits/dividends).
+
+    Returns a tuple (DataFrame or None, events dict).
+    """
+    interval = interval or config.INTERVAL
+    rng = rng or _PERIOD_TO_RANGE.get(config.HISTORY_PERIOD, "max")
+    params = {
+        "range": rng,
+        "interval": interval,
+        "includeAdjustedClose": "true",
+        "events": "div,splits",
+    }
+    try:
+        resp = _get(
+            CHART_URL.format(symbol=symbol),
+            params=params, headers=HEADERS, timeout=30,
+        )
+        resp.raise_for_status()
+        payload = resp.json()
+        result = (payload.get("chart", {}).get("result") or [None])[0]
+        if not result:
+            return None, {}
+        timestamps = result.get("timestamp")
+        if not timestamps:
+            return None, result.get("events", {}) or {}
+        quote = result["indicators"]["quote"][0]
+        adj = None
+        adjblock = result["indicators"].get("adjclose")
+        if adjblock:
+            adj = adjblock[0].get("adjclose")
+
+        index = pd.to_datetime(timestamps, unit="s").normalize()
+        df = pd.DataFrame({
+            "Open": quote.get("open"),
+            "High": quote.get("high"),
+            "Low": quote.get("low"),
+            "Close": quote.get("close"),
+            "Adj Close": adj if adj is not None else quote.get("close"),
+            "Volume": quote.get("volume"),
+        }, index=index)
+        df = df.dropna(subset=["Close"])
+        events = result.get("events", {}) or {}
+        try:
+            df.attrs["events"] = events
+        except Exception:
+            pass
+        if df.empty:
+            return None, events
+        return df, events
+    except Exception as exc:  # noqa: BLE001
+        print("[fetch_data] {} ({}) failed: {}".format(symbol, interval, exc))
+        return None, {}
 
 
 def main(argv: List[str]) -> None:

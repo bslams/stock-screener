@@ -10,6 +10,9 @@ Usage:
 import sys
 import json
 import smtplib
+import html
+import re
+from datetime import datetime, timedelta
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from typing import Dict
@@ -38,6 +41,73 @@ def _fmt_money(v):
     if a >= 1e6:
         return "{:.1f}M".format(v / 1e6)
     return "{:.0f}".format(v)
+
+
+def _parse_date(date_str):
+    """Parse date string (YYYY-MM-DD format) to datetime object."""
+    if not date_str:
+        return None
+    try:
+        return datetime.strptime(str(date_str), "%Y-%m-%d").date()
+    except (ValueError, TypeError):
+        return None
+
+
+def _calculate_duration(date_str):
+    """Calculate duration from a date string (YYYY-MM-DD) to today.
+
+    Returns:
+        Formatted string like "1yr 2m 25d", skipping zero values.
+        Returns "-" if date_str is invalid.
+    """
+    peak_date = _parse_date(date_str)
+    if not peak_date:
+        return "-"
+
+    today = datetime.now().date()
+
+    # Calculate year, month, day differences
+    years = 0
+    months = 0
+    days = 0
+
+    if peak_date >= today:
+        return "-"
+
+    # Calculate years
+    years = today.year - peak_date.year
+
+    # Calculate months (accounting for year boundary)
+    months = today.month - peak_date.month
+    if months < 0:
+        years -= 1
+        months += 12
+
+    # Calculate days
+    days = today.day - peak_date.day
+    if days < 0:
+        months -= 1
+        if months < 0:
+            years -= 1
+            months += 12
+        # Get last day of previous month
+        if today.month == 1:
+            prev_month_days = 31
+        else:
+            prev_month_last = (today.replace(day=1) - timedelta(days=1))
+            prev_month_days = prev_month_last.day
+        days += prev_month_days
+
+    # Build result string, skipping zero values
+    parts = []
+    if years > 0:
+        parts.append(f"{years}yr")
+    if months > 0:
+        parts.append(f"{months}m")
+    if days > 0:
+        parts.append(f"{days}d")
+
+    return " ".join(parts) if parts else "0d"
 
 
 def _cell(m, suffix="", money=False, higher_is_better=None):
@@ -89,24 +159,27 @@ def build_html(screener: Dict, news: Dict) -> str:
         parts.append("<table border='1' cellpadding='6' cellspacing='0' "
                      "style='border-collapse:collapse;font-family:Arial;font-size:13px'>")
         parts.append(
-            "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th>"
-            "<th>Drawdown %</th><th>Price</th>"
+            "<tr style='background:#f0f0f0'><th>Symbol</th><th>Sector</th><th>Name</th>"
+            "<th>Drawdown %</th><th>Price</th><th>High Date</th><th>Duration Since High</th>"
             "<th>P/E (5y)</th><th>D/E (5y)</th><th>ROE% (5y)</th>"
             "<th>ROA% (5y)</th><th>Revenue (5y)</th><th>Net Profit (5y)</th></tr>")
         for m in matches:
             f = m.get("fundamentals") or {}
             parts.append(
-                "<tr><td>{symbol}</td><td>{name}</td>"
+                "<tr><td>{symbol}</td><td>{sector}</td><td>{name}</td>"
                 "<td style='color:#c00;text-align:right'>{dd}%</td>"
                 "<td style='text-align:right'>{price}</td>"
+                "<td style='text-align:right'>{peak_date}</td>"
+                "<td style='text-align:right'>{duration}</td>"
                 "<td style='text-align:right'>{pe}</td>"
                 "<td style='text-align:right'>{de}</td>"
                 "<td style='text-align:right'>{roe}</td>"
                 "<td style='text-align:right'>{roa}</td>"
                 "<td style='text-align:right'>{rev}</td>"
                 "<td style='text-align:right'>{np}</td></tr>".format(
-                    symbol=m["symbol"], name=m["name"],
-                    dd=m["drawdown_pct"], price=m["current"],
+                    symbol=m.get("symbol", ""), sector=m.get("sector", ""), name=m.get("name", ""),
+                    dd=m.get("drawdown_pct", ""), price=m.get("current", ""),
+                    peak_date=m.get("peak_date", ""), duration=_calculate_duration(m.get("peak_date")),
                     pe=_cell(f.get("pe"), higher_is_better=False),
                     de=_cell(f.get("de"), higher_is_better=False),
                     roe=_cell(f.get("roe"), "%", higher_is_better=True),
@@ -120,13 +193,29 @@ def build_html(screener: Dict, news: Dict) -> str:
         parts.append("<p>No stocks met the drawdown threshold today.</p>")
 
     def news_block(title, items):
+        def normalize_text(text):
+            """Normalize text for comparison: decode HTML entities, remove punctuation, collapse whitespace."""
+            # Decode HTML entities like &nbsp;
+            text = html.unescape(text)
+            # Remove all punctuation and collapse whitespace
+            text = re.sub(r'[^\w\s]', ' ', text)
+            text = re.sub(r'\s+', ' ', text)
+            return text.strip()
+
         block = ["<h3>{}</h3>".format(title)]
         if not items:
             block.append("<p>No items.</p>")
         for it in items:
+            link_html = "<a href='{link}'>{title}</a>".format(**it)
+            # Only show summary if it's different from the title
+            summary_text = it.get("summary", "").strip()
+            title_text = it.get("title", "").strip()
+            summary_html = ""
+            # Use normalized comparison to detect duplicate content (ignoring punctuation and HTML entities)
+            if summary_text and normalize_text(summary_text) != normalize_text(title_text):
+                summary_html = "<br><span style='color:#444'>{}</span>".format(summary_text)
             block.append(
-                "<p style='margin:8px 0'><a href='{link}'>{title}</a><br>"
-                "<span style='color:#444'>{summary}</span></p>".format(**it))
+                "<p style='margin:8px 0'>{}{}</p>".format(link_html, summary_html))
         return "".join(block)
 
     parts.append("<hr><h2>Market News Digest</h2>")
@@ -140,7 +229,10 @@ def build_html(screener: Dict, news: Dict) -> str:
             {"source": "Investing.com", "items": news.get("investing", [])},
             {"source": "Yahoo Finance", "items": news.get("yahoo", [])},
         ]
-    for sec in sections:
+    for i, sec in enumerate(sections):
+        # add a subtle divider between sources for readability
+        if i > 0:
+            parts.append("<hr style='border:none;border-top:1px solid #ddd;margin:10px 0' />")
         parts.append(news_block("{} — Top Topics".format(sec["source"]),
                                 sec.get("items", [])))
 

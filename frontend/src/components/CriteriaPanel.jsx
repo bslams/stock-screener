@@ -18,6 +18,13 @@ export default function CriteriaPanel({ criteria, onChange }) {
   return (
     <div className="criteria">
       <label>
+        Search
+        <input type="text" placeholder="symbol, name, or sector" value={criteria.search} onChange={set("search")} />
+      </label>
+
+      <span style={{ borderLeft: "1px solid var(--border)", height: 32, margin: "0 2px" }} />
+
+      <label>
         Drawdown ≥ %
         <input type="number" step="0.01" min="0" max="100" inputMode="decimal" value={criteria.threshold} onChange={set("threshold")} />
       </label>

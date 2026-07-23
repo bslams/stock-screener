@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { fetchScreener, fetchChart, fetchNews } from "./api.js";
+import { useResizer, useVerticalResizer } from "./hooks/useResizer.js";
 import CriteriaPanel from "./components/CriteriaPanel.jsx";
 import ScreenerTable from "./components/ScreenerTable.jsx";
 import ResultsTable from "./components/ResultsTable.jsx";
@@ -19,6 +20,8 @@ const DEFAULT_CRITERIA = {
   roeMin: "",
   roaMin: "",
   netProfitMin: "", // in $ billions
+  // Search filter
+  search: "",
 };
 
 function fnum(v) {
@@ -34,6 +37,14 @@ function passMin(val, bound) {
   if (!fnum(val)) return false;
   return val >= Number(bound);
 }
+function matchesSearch(row, searchTerm) {
+  if (!searchTerm) return true;
+  const term = searchTerm.toLowerCase();
+  const symbol = (row.symbol || "").toLowerCase();
+  const name = (row.name || "").toLowerCase();
+  const sector = (row.sector || "").toLowerCase();
+  return symbol.includes(term) || name.includes(term) || sector.includes(term);
+}
 
 export default function App() {
   const [screener, setScreener] = useState(null);
@@ -44,6 +55,15 @@ export default function App() {
   const [chart, setChart] = useState(null);
   const [chartError, setChartError] = useState(null);
 
+  // Horizontal resizer (sidebar width)
+  const sidebarResizer = useResizer(750, 250, null);
+
+  // Vertical resizer (chart height)
+  const chartResizer = useVerticalResizer("60%", 150);
+
+  // Vertical resizer (screener table vs news panel in sidebar)
+  const sidebarTableResizer = useVerticalResizer("20%", 100);
+
   useEffect(() => {
     fetchScreener().then(setScreener).catch((e) => setError(e.message));
     fetchNews().then(setNews).catch(() => {});
@@ -52,6 +72,7 @@ export default function App() {
   const rows = useMemo(() => {
     if (!screener) return [];
     return screener.all.filter((r) => {
+      if (!matchesSearch(r, criteria.search)) return false;
       if (r.drawdown_pct < criteria.threshold) return false;
       const f = r.fundamentals || {};
       const pe = f.pe && f.pe.current;
@@ -91,7 +112,14 @@ export default function App() {
 
   return (
     <div className="app">
-      <aside className="sidebar">
+      <aside
+        className="sidebar"
+        style={{
+          flex: `0 0 ${sidebarResizer.size}px`,
+          borderRightColor: sidebarResizer.isDragging ? "var(--accent)" : "var(--border)",
+        }}
+        ref={sidebarResizer.elementRef}
+      >
         <h1>
           S&amp;P 500 Screener{" "}
           {screener && <span className="badge">{rows.length} matches</span>}
@@ -101,23 +129,81 @@ export default function App() {
             ? `Generated ${screener.generated_at} · ${screener.interval} · scanned ${screener.count_total}`
             : "Loading screener..."}
         </div>
-        <ScreenerTable rows={rows} selected={selected} onSelect={setSelected} />
-        <NewsPanel news={news} />
+
+        {/* ScreenerTable with vertical resize */}
+        <div
+          style={{
+            flex: `0 0 ${sidebarTableResizer.size}`,
+            overflow: "hidden",
+            display: "flex",
+            flexDirection: "column",
+          }}
+          ref={sidebarTableResizer.elementRef}
+        >
+          <ScreenerTable rows={rows} selected={selected} onSelect={setSelected} />
+        </div>
+
+        {/* Vertical divider for screener/news resize */}
+        <div
+          style={{
+            flex: "0 0 3px",
+            background: "var(--border)",
+            cursor: "row-resize",
+            transition: sidebarTableResizer.isDragging ? "none" : "background 0.2s",
+            backgroundColor: sidebarTableResizer.isDragging ? "var(--accent)" : "var(--border)",
+          }}
+          onMouseDown={sidebarTableResizer.onMouseDown}
+        />
+
+        {/* NewsPanel fills remaining space */}
+        <div style={{ flex: "1 1 auto", overflow: "hidden" }}>
+          <NewsPanel news={news} />
+        </div>
       </aside>
+
+      {/* Horizontal divider for sidebar resize */}
+      <div
+        style={{
+          flex: "0 0 4px",
+          background: "var(--border)",
+          cursor: "col-resize",
+          transition: sidebarResizer.isDragging ? "none" : "background 0.2s",
+          backgroundColor: sidebarResizer.isDragging ? "var(--accent)" : "var(--border)",
+        }}
+        onMouseDown={sidebarResizer.onMouseDown}
+      />
 
       <main className="main">
         <CriteriaPanel criteria={criteria} onChange={setCriteria} />
         <div className="content">
           {chartError && <div className="error">Chart: {chartError}</div>}
-          {chart ? (
-            <ChartView data={chart} criteria={criteria} />
-          ) : (
-            !chartError && (
-              <div className="meta">Select a stock to view chart…</div>
-            )
-          )}
+          <div
+            className="charts"
+            style={{ flex: `0 0 ${chartResizer.size}`, overflow: "hidden" }}
+            ref={chartResizer.elementRef}
+          >
+            {chart ? (
+              <ChartView data={chart} criteria={criteria} />
+            ) : (
+              !chartError && (
+                <div className="meta">Select a stock to view chart…</div>
+              )
+            )}
+          </div>
 
-          <div className="results-section">
+          {/* Vertical divider for chart/results resize */}
+          <div
+            style={{
+              flex: "0 0 4px",
+              background: "var(--border)",
+              cursor: "row-resize",
+              transition: chartResizer.isDragging ? "none" : "background 0.2s",
+              backgroundColor: chartResizer.isDragging ? "var(--accent)" : "var(--border)",
+            }}
+            onMouseDown={chartResizer.onMouseDown}
+          />
+
+          <div className="results-section" style={{ flex: "1 1 auto", overflow: "hidden" }}>
             <div className="section-title">
               Screener Results ({rows.length}) — current &amp; 5-year average
             </div>
