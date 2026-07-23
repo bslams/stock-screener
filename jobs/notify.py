@@ -40,12 +40,40 @@ def _fmt_money(v):
     return "{:.0f}".format(v)
 
 
-def _cell(m, suffix="", money=False):
-    """Render 'current (5y-avg)' for a fundamentals metric dict."""
+def _cell(m, suffix="", money=False, higher_is_better=None):
+    """Render 'current (5y-avg)' for a fundamentals metric dict.
+
+    Args:
+        m: metric dict with 'current' and 'avg5' keys
+        suffix: suffix to append to formatted values
+        money: whether to use money formatting
+        higher_is_better: None (no coloring), True (green if current > avg5),
+                         False (green if current < avg5)
+
+    Returns:
+        HTML string with colored current value and gray avg5 in parentheses.
+    """
     m = m or {}
     fmt = _fmt_money if money else (lambda x: _fmt(x, suffix))
+    current = m.get("current")
+    avg5 = m.get("avg5")
+
+    # Determine color based on comparison
+    color = None
+    if higher_is_better is not None and isinstance(current, (int, float)) and isinstance(avg5, (int, float)):
+        if higher_is_better:
+            # For metrics where higher is better (ROE, ROA, profit)
+            color = "#080" if current > avg5 else "#c00"
+        else:
+            # For metrics where lower is better (P/E, D/E)
+            color = "#080" if current < avg5 else "#c00"
+
+    current_html = fmt(current)
+    if color:
+        current_html = "<span style='color:{}'>{}</span>".format(color, current_html)
+
     return "{} <span style='color:#888'>({})</span>".format(
-        fmt(m.get("current")), fmt(m.get("avg5")))
+        current_html, fmt(avg5))
 
 
 def build_html(screener: Dict, news: Dict) -> str:
@@ -64,7 +92,7 @@ def build_html(screener: Dict, news: Dict) -> str:
             "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th>"
             "<th>Drawdown %</th><th>Price</th>"
             "<th>P/E (5y)</th><th>D/E (5y)</th><th>ROE% (5y)</th>"
-            "<th>ROA% (5y)</th><th>Net Profit (5y)</th></tr>")
+            "<th>ROA% (5y)</th><th>Revenue (5y)</th><th>Net Profit (5y)</th></tr>")
         for m in matches:
             f = m.get("fundamentals") or {}
             parts.append(
@@ -75,12 +103,16 @@ def build_html(screener: Dict, news: Dict) -> str:
                 "<td style='text-align:right'>{de}</td>"
                 "<td style='text-align:right'>{roe}</td>"
                 "<td style='text-align:right'>{roa}</td>"
+                "<td style='text-align:right'>{rev}</td>"
                 "<td style='text-align:right'>{np}</td></tr>".format(
                     symbol=m["symbol"], name=m["name"],
                     dd=m["drawdown_pct"], price=m["current"],
-                    pe=_cell(f.get("pe")), de=_cell(f.get("de")),
-                    roe=_cell(f.get("roe"), "%"), roa=_cell(f.get("roa"), "%"),
-                    np=_cell(f.get("net_profit"), money=True)))
+                    pe=_cell(f.get("pe"), higher_is_better=False),
+                    de=_cell(f.get("de"), higher_is_better=False),
+                    roe=_cell(f.get("roe"), "%", higher_is_better=True),
+                    roa=_cell(f.get("roa"), "%", higher_is_better=True),
+                    rev=_cell(f.get("revenue"), money=True, higher_is_better=True),
+                    np=_cell(f.get("net_profit"), money=True, higher_is_better=True)))
         parts.append("</table>")
         parts.append("<p style='color:#888;font-size:11px'>Fundamental cells show "
                      "current (5-year average).</p>")

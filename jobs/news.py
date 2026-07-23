@@ -46,6 +46,20 @@ def _ensure_nltk():
 def _strip_html(text: str) -> str:
     text = re.sub(r"<[^>]+>", " ", text or "")
     text = re.sub(r"\s+", " ", text)
+    # Remove common UI navigation/metadata text from feeds
+    text = re.sub(r"Screeners? Calendar Stock Comparison Advanced Chart Currency Converter", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"All / [A-Za-z ]+ Argus", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"Download Full Report Summary", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"Exclusive reports,.*?to the next level Upgrade", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"Related Reports.*?(?=\n|$)", "", text, flags=re.IGNORECASE | re.DOTALL)
+    # Remove date artifacts like "• Jul 22, 2026" at start
+    text = re.sub(r"^[•\s]*\w+ \d{1,2}, \d{4}\s+", "", text, flags=re.IGNORECASE)
+    # Remove metadata like "Symbols", "Sector(s)", "Rating", "Price Target" lines
+    text = re.sub(r"Symbols \w+\s+", "", text)
+    text = re.sub(r"Sector\(s\)[^•]*", "", text)
+    text = re.sub(r"Rating[^•]*", "", text)
+    text = re.sub(r"Current Price[^•]*Estimate[^•]*Price Target", "", text)
+    text = re.sub(r"Market Outlook\s+\w+\s*-\s*\w+\s+", "", text, flags=re.IGNORECASE)
     return text.strip()
 
 
@@ -59,7 +73,7 @@ def summarize(text: str, max_words: int = config.SUMMARY_MAX_WORDS) -> str:
             summarizer = LexRankSummarizer()
             sentences = summarizer(parser.document, 3)
             summary = " ".join(str(s) for s in sentences).strip()
-            if summary:
+            if summary and len(summary) > 10:  # Only use if meaningful
                 text = summary
         except Exception:  # noqa: BLE001
             pass
@@ -67,6 +81,60 @@ def summarize(text: str, max_words: int = config.SUMMARY_MAX_WORDS) -> str:
     if len(words) > max_words:
         text = " ".join(words[:max_words]).rstrip(",.;:") + "..."
     return text
+
+
+def _get_article_summary(url: str, title: str) -> str:
+    """Try to fetch and summarize article content from URL if available."""
+    if not url or not title:
+        return ""
+    try:
+        import requests as req_module
+        # Add sophisticated headers to bypass blocking
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.9",
+            "Accept-Encoding": "gzip, deflate",
+            "Cache-Control": "no-cache",
+            "Pragma": "no-cache",
+            "Referer": "https://www.google.com/",
+        }
+        resp = req_module.get(url, timeout=5, headers=headers)
+
+        # Skip if rate-limited or forbidden (fallback to title)
+        if resp.status_code in (403, 429):
+            return title
+
+        if resp.status_code == 200:
+            from bs4 import BeautifulSoup
+            soup = BeautifulSoup(resp.content, "html.parser")
+            # Remove script and style elements
+            for elem in soup(["script", "style"]):
+                elem.decompose()
+
+            # Try common content selectors - more comprehensive list
+            selectors = (
+                "article", "main", "[role='main']", ".article-content", ".content",
+                ".article-body", ".story-body", ".entry-content", ".post-content",
+                "div.news-wrapper", "div.article", "[data-content]", ".text"
+            )
+            for selector in selectors:
+                elem = soup.select_one(selector)
+                if elem:
+                    text = elem.get_text(separator=" ", strip=True)
+                    if text and len(text) > 50:  # Only use if substantial content
+                        return summarize(text)
+
+            # Fallback: try to extract all paragraphs
+            paragraphs = soup.find_all("p")
+            if paragraphs:
+                text = " ".join(p.get_text(strip=True) for p in paragraphs[:10])
+                if text and len(text) > 50:
+                    return summarize(text)
+    except Exception:  # noqa: BLE001
+        pass
+    # Final fallback: use title as summary (ensures non-empty content)
+    return title
 
 
 # Named finance sources. Investing.com and Yahoo are the primary two; the rest
@@ -177,13 +245,29 @@ def fetch_feed(url: str, source: str, limit: int,
     for c in candidates[:limit]:
         entry = c["entry"]
         body = entry.get("summary", "") or entry.get("description", "")
+        summary = ""
+
+        # Try to summarize RSS body first
+        if body and len(_strip_html(body)) > 50:
+            summary = summarize(body)
+
+        # If RSS summary is missing or too short, try to fetch from URL
+        if not summary or len(summary) < 30:
+            link = entry.get("link", "")
+            if link:
+                summary = _get_article_summary(link, c["title"])
+
+        # Final fallback: if still empty, use the title as summary
+        if not summary:
+            summary = c["title"]
+
         items.append({
             "source": source,
             "title": c["title"],
             "link": entry.get("link", ""),
             "published": entry.get("published", ""),
             "popularity": c["score"],
-            "summary": summarize(body),
+            "summary": summary,
         })
     return items
 

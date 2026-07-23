@@ -137,6 +137,7 @@ def _timeseries(symbol: str, years: int) -> Dict[str, List[Tuple[str, float]]]:
     """Fetch annual financial-statement series for the last `years`+ years."""
     return _fetch_series(symbol, [
         "annualNetIncome",
+        "annualTotalRevenue",
         "annualStockholdersEquity",
         "annualTotalAssets",
         "annualTotalDebt",
@@ -217,10 +218,12 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
     roa_cur = _raw(fd.get("returnOnAssets"))       # fraction
     roa_cur = roa_cur * 100.0 if roa_cur is not None else None
     np_cur = _raw(fd.get("netIncomeToCommon"))     # absolute $
+    rev_cur = _raw(fd.get("totalRevenue"))         # absolute $
 
     # --- Historical annual series -> N-year averages ----------------------
     ts = _timeseries(symbol, years)
     ni = _by_date(ts.get("annualNetIncome", []))
+    rev = _by_date(ts.get("annualTotalRevenue", []))
     eq = _by_date(ts.get("annualStockholdersEquity", []))
     ta = _by_date(ts.get("annualTotalAssets", []))
     td = _by_date(ts.get("annualTotalDebt", []))
@@ -228,9 +231,10 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
 
     dates = sorted(ni.keys())[-years:] if ni else []
 
-    roe_hist, roa_hist, de_hist, np_hist, pe_hist = [], [], [], [], []
+    roe_hist, roa_hist, de_hist, np_hist, pe_hist, rev_hist = [], [], [], [], [], []
     for d in dates:
         n = ni.get(d)
+        r = rev.get(d)
         e = eq.get(d)
         a = ta.get(d)
         debt = td.get(d)
@@ -241,6 +245,8 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
                 roe_hist.append(n / e * 100.0)
             if a:
                 roa_hist.append(n / a * 100.0)
+        if r is not None:
+            rev_hist.append(r)
         if debt is not None and e:
             de_hist.append(debt / e)
         price = _price_on(price_df, d)
@@ -251,6 +257,8 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
     recent = dates[-1] if dates else None
     if np_cur is None and recent is not None:
         np_cur = ni.get(recent)
+    if rev_cur is None and recent is not None:
+        rev_cur = rev.get(recent)
     if de_cur is None and de_hist:
         de_cur = de_hist[-1]
     if roe_cur is None and roe_hist:
@@ -269,6 +277,7 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
         "de": pack(de_cur, _mean(de_hist)),
         "roe": pack(roe_cur, _mean(roe_hist)),
         "roa": pack(roa_cur, _mean(roa_hist)),
+        "revenue": pack(rev_cur, _mean(rev_hist)),
         "net_profit": pack(np_cur, _mean(np_hist)),
         "years": len(dates),
     }
