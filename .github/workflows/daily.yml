@@ -2,7 +2,7 @@ name: Daily Screener & Notify
 
 on:
   schedule:
-    # 06:00 Thailand time (UTC+7) = 23:00 previous day UTC
+    # 06:00 Thailand time (UTC+7) = 23:00 previous day UTC 
     - cron: "0 22 * * *"
     - cron: "30 12 * * *"
   workflow_dispatch:
