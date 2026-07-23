@@ -5,9 +5,7 @@ const COLS = [
   { key: "name", label: "Name", get: (r) => r.name || "–" },
   { key: "sector", label: "Sector", get: (r) => r.sector || "–" },
   { key: "drawdown_pct", label: "DD %", get: (r) => r.drawdown_pct },
-  { key: "dilution_date", label: "Dilution Date", get: (r) => r.dilution_date || "" },
   { key: "duration_since_high", label: "Duration Since High", get: (r) => calculateDurationSince(r.peak_date) },
-  { key: "split_date", label: "Split Date", get: (r) => r.split_date || "" },
   { key: "peak", label: "High", get: (r) => r.peak },
   { key: "peak_date", label: "High Date", get: (r) => r.peak_date },
   { key: "current", label: "Price", get: (r) => r.current },
@@ -57,20 +55,51 @@ function calculateDurationSince(dateStr) {
 
 export default function ScreenerTable({ rows, selected, onSelect }) {
   const [sort, setSort] = useState({ key: "drawdown_pct", dir: -1 });
+  const [colWidths, setColWidths] = useState({
+    symbol: 80,
+    name: 200,
+    sector: 100,
+    drawdown_pct: 80,
+    duration_since_high: 80,
+    peak: 100,
+    peak_date: 100,
+    current: 100,
+  });
+  const [resizing, setResizing] = useState(null);
+  const [resizeStart, setResizeStart] = useState(0);
 
-  // column width layout (percentages) to keep header and data cells aligned
-  const COL_WIDTHS = {
-    symbol: "10%",
-    name: "24%",
-    sector: "12%",
-    drawdown_pct: "10%",
-    duration_since_high: "10%",
-    dilution_date: "12%",
-    split_date: "12%",
-    peak: "12%",
-    peak_date: "12%",
-    current: "12%",
+  // Handle column resize start
+  const handleMouseDown = (key, e) => {
+    e.preventDefault();
+    setResizing(key);
+    setResizeStart(e.clientX);
   };
+
+  // Handle column resize during drag
+  React.useEffect(() => {
+    const handleMouseMove = (e) => {
+      if (!resizing) return;
+      const diff = e.clientX - resizeStart;
+      setColWidths((prev) => ({
+        ...prev,
+        [resizing]: Math.max(50, prev[resizing] + diff),
+      }));
+      setResizeStart(e.clientX);
+    };
+
+    const handleMouseUp = () => {
+      setResizing(null);
+    };
+
+    if (resizing) {
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
+      return () => {
+        document.removeEventListener("mousemove", handleMouseMove);
+        document.removeEventListener("mouseup", handleMouseUp);
+      };
+    }
+  }, [resizing, resizeStart]);
 
   const baseCellStyle = {
     overflow: "hidden",
@@ -102,12 +131,11 @@ export default function ScreenerTable({ rows, selected, onSelect }) {
   const arrow = (key) => (sort.key === key ? (sort.dir === -1 ? " ▼" : " ▲") : "");
 
   return (
-    <div className="screener-table">
-      <table style={{ width: "100%", tableLayout: "fixed" }}>
-        {/* colgroup ensures header and body columns share the same width/scaling */}
+    <div className="screener-table" style={{ overflow: "auto" }}>
+      <table style={{ borderCollapse: "collapse" }}>
         <colgroup>
           {COLS.map((c) => (
-            <col key={c.key} style={{ width: COL_WIDTHS[c.key] || undefined }} />
+            <col key={c.key} style={{ width: colWidths[c.key] }} />
           ))}
         </colgroup>
         <thead>
@@ -116,10 +144,28 @@ export default function ScreenerTable({ rows, selected, onSelect }) {
               <th
                 key={c.key}
                 onClick={() => toggle(c.key)}
-                style={baseCellStyle}
+                style={{
+                  ...baseCellStyle,
+                  position: "relative",
+                  userSelect: "none",
+                  cursor: "pointer",
+                }}
               >
                 {c.label}
                 {arrow(c.key)}
+                {/* Resize handle */}
+                <div
+                  style={{
+                    position: "absolute",
+                    right: 0,
+                    top: 0,
+                    height: "100%",
+                    width: "8px",
+                    cursor: "col-resize",
+                    userSelect: "none",
+                  }}
+                  onMouseDown={(e) => handleMouseDown(c.key, e)}
+                />
               </th>
             ))}
           </tr>
@@ -145,12 +191,6 @@ export default function ScreenerTable({ rows, selected, onSelect }) {
               </td>
               <td className="num" style={baseCellStyle} title={r.peak_date}>
                 {calculateDurationSince(r.peak_date)}
-              </td>
-              <td className="muted-col" style={baseCellStyle}>
-                {r.dilution_date || "–"}
-              </td>
-              <td className="muted-col" style={baseCellStyle}>
-                {r.split_date || "–"}
               </td>
               <td className="num" style={baseCellStyle}>
                 {r.peak}

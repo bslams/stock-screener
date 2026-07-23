@@ -438,6 +438,7 @@ export default function ChartView({ data, criteria }) {
 }
 
 // Draws horizontal VPVR bars on an overlay canvas aligned to the price scale.
+// Green bars = bullish volume, Red bars = bearish volume, stacked horizontally
 function drawVPVR(o, canvas, container, criteria, data) {
   if (!o.candleSeries || !canvas || !container) return;
   const w = container.clientWidth;
@@ -456,12 +457,29 @@ function drawVPVR(o, canvas, container, criteria, data) {
   if (!bins.length || !max) return;
 
   const maxBarW = w * 0.22; // occupy left ~22% of the chart width
-  ctx.fillStyle = "rgba(88,166,255,0.28)";
+
   for (const b of bins) {
     const y = o.candleSeries.priceToCoordinate(b.price);
     if (y == null) continue;
-    const barW = (b.volume / max) * maxBarW;
+
     const barH = Math.max(1, (h / bins.length) * 0.9);
-    ctx.fillRect(0, y - barH / 2, barW, barH);
+    if (!b.volume) continue;
+
+    let xPos = 0; // current x position for stacking
+
+    // Draw bullish (up) volume in green
+    if (b.upVol > 0) {
+      const barW = (b.upVol / max) * maxBarW;
+      ctx.fillStyle = "#26a269"; // bullish green, solid
+      ctx.fillRect(xPos, y - barH / 2, barW, barH);
+      xPos += barW;
+    }
+
+    // Draw bearish (down) volume in red, stacked right after green
+    if (b.downVol > 0) {
+      const barW = (b.downVol / max) * maxBarW;
+      ctx.fillStyle = "#e01b24"; // bearish red, solid
+      ctx.fillRect(xPos, y - barH / 2, barW, barH);
+    }
   }
 }

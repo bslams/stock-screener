@@ -56,7 +56,7 @@ export default function App() {
   const [chartError, setChartError] = useState(null);
 
   // Horizontal resizer (sidebar width)
-  const sidebarResizer = useResizer(750, 250, null);
+  const sidebarResizer = useResizer(770, 250, null);
 
   // Vertical resizer (chart height)
   const chartResizer = useVerticalResizer("60%", 150);

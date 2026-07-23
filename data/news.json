@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-07-23 09:43 UTC",
+  "generated_at": "2026-07-23 11:38 UTC",
   "ranking": "most-popular (cross-source coverage, last 30h)",
   "sections": [
     {
@@ -7,83 +7,83 @@
       "items": [
         {
           "source": "Investing.com",
-          "title": "ServiceNow climbs premarket after earnings beat, annual outlook lift",
-          "link": "https://www.investing.com/news/stock-market-news/servicenow-raises-annual-outlook-after-strong-secondquarter-aifueled-growth-4807026",
-          "published": "2026-07-23 09:02:17",
-          "popularity": 32,
-          "summary": "ServiceNow climbs premarket after earnings beat, annual outlook lift"
+          "title": "Wall St futures ease as Big Tech earnings rekindle AI spending worries, oil jumps",
+          "link": "https://www.investing.com/news/stock-market-news/wall-st-futures-ease-as-big-tech-results-revive-ai-spending-worries-oil-jumps-4808085",
+          "published": "2026-07-23 11:20:38",
+          "popularity": 67,
+          "summary": "Wall St futures ease as Big Tech earnings rekindle AI spending worries, oil jumps"
         },
         {
           "source": "Investing.com",
-          "title": "Huhtamaki shares surge on strong second quarter earnings beat",
-          "link": "https://www.investing.com/news/stock-market-news/huhtamaki-second-quarter-profit-beats-estimates-on-flexibles-93CH-4807619",
-          "published": "2026-07-23 09:17:33",
-          "popularity": 24,
-          "summary": "Huhtamaki shares surge on strong second quarter earnings beat"
+          "title": "Honeywell Technologies raises 2026 profit forecast in first post-split earnings",
+          "link": "https://www.investing.com/news/stock-market-news/honeywell-technologies-profit-rises-in-first-postbreakup-results-4808056",
+          "published": "2026-07-23 11:37:36",
+          "popularity": 27,
+          "summary": "Honeywell Technologies raises 2026 profit forecast in first post-split earnings"
         },
         {
           "source": "Investing.com",
-          "title": "China\u2019s Geely to make electric SUVs at Ford Spain plant, jointly develop model for Europe",
-          "link": "https://www.investing.com/news/stock-market-news/chinas-geely-to-make-electric-suvs-at-ford-spain-plant-jointly-develop-model-for-europe-4807939",
-          "published": "2026-07-23 09:36:43",
-          "popularity": 17,
-          "summary": "China\u2019s Geely to make electric SUVs at Ford Spain plant, jointly develop model for Europe"
+          "title": "Hyundai Motor misses Q2 forecast, keeps outlook as it plans new model launches",
+          "link": "https://www.investing.com/news/stock-market-news/hyundai-motor-reports-21-drop-in-q2-operating-profit-misses-forecasts-4807510",
+          "published": "2026-07-23 11:20:58",
+          "popularity": 15,
+          "summary": "Hyundai Motor misses Q2 forecast, keeps outlook as it plans new model launches"
         },
         {
           "source": "Investing.com",
-          "title": "Founder says DeepSeek prioritises AGI over profit, likely to keep top models open-source, Yicai reports",
-          "link": "https://www.investing.com/news/stock-market-news/founder-says-deepseek-prioritises-agi-over-profit-likely-to-keep-top-models-opensource-yicai-reports-4807929",
-          "published": "2026-07-23 09:24:45",
-          "popularity": 14,
-          "summary": "Founder says DeepSeek prioritises AGI over profit, likely to keep top models open-source, Yicai reports"
+          "title": "Nasdaq tops profit estimates on high-profile listings, robust data revenue",
+          "link": "https://www.investing.com/news/stock-market-news/nasdaq-profit-rises-on-highprofile-listings-robust-data-revenue-4808382",
+          "published": "2026-07-23 11:37:19",
+          "popularity": 13,
+          "summary": "Nasdaq tops profit estimates on high-profile listings, robust data revenue"
         },
         {
           "source": "Investing.com",
-          "title": "Why is Inter Parfums stock sliding today?",
-          "link": "https://www.investing.com/news/stock-market-news/why-is-inter-parfums-stock-sliding-today-93CH-4807927",
-          "published": "2026-07-23 09:22:26",
+          "title": "RTX lifts 2026 forecasts on aircraft repair, defense demand",
+          "link": "https://www.investing.com/news/stock-market-news/rtx-lifts-2026-forecasts-on-aircraft-repair-defense-demand-4808008",
+          "published": "2026-07-23 11:31:31",
+          "popularity": 12,
+          "summary": "RTX lifts 2026 forecasts on aircraft repair, defense demand"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Why is Amazon stock sliding today?",
+          "link": "https://www.investing.com/news/stock-market-news/why-is-amazon-stock-sliding-today-93CH-4808496",
+          "published": "2026-07-23 11:34:51",
+          "popularity": 8,
+          "summary": "Why is Amazon stock sliding today?"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Why is American Airlines stock sliding today?",
+          "link": "https://www.investing.com/news/stock-market-news/why-is-american-airlines-stock-sliding-today-93CH-4808417",
+          "published": "2026-07-23 11:23:25",
+          "popularity": 8,
+          "summary": "Why is American Airlines stock sliding today?"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Domo stock surges 21% on $400M Progress Software deal",
+          "link": "https://www.investing.com/news/stock-market-news/domo-stock-surges-21-on-400m-progress-software-deal-93CH-4808439",
+          "published": "2026-07-23 11:28:48",
+          "popularity": 7,
+          "summary": "Domo stock surges 21% on $400M Progress Software deal"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Why is Mitchells & Butlers stock sliding today?",
+          "link": "https://www.investing.com/news/stock-market-news/why-is-mitchells--butlers-stock-sliding-today-93CH-4808419",
+          "published": "2026-07-23 11:24:21",
+          "popularity": 6,
+          "summary": "Why is Mitchells & Butlers stock sliding today?"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Why is Mobileye stock sliding today?",
+          "link": "https://www.investing.com/news/stock-market-news/why-is-mobileye-stock-sliding-today-93CH-4808509",
+          "published": "2026-07-23 11:37:23",
           "popularity": 5,
-          "summary": "Why is Inter Parfums stock sliding today?"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Why is Galderma stock sliding today?",
-          "link": "https://www.investing.com/news/stock-market-news/why-is-galderma-stock-sliding-today-93CH-4807925",
-          "published": "2026-07-23 09:20:57",
-          "popularity": 4,
-          "summary": "Why is Galderma stock sliding today?"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Why is Relx stock climbing today?",
-          "link": "https://www.investing.com/news/stock-market-news/why-is-relx-stock-climbing-today-93CH-4807928",
-          "published": "2026-07-23 09:24:20",
-          "popularity": 2,
-          "summary": "Why is Relx stock climbing today?"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Why is Repsol stock gaining today?",
-          "link": "https://www.investing.com/news/stock-market-news/why-is-repsol-stock-gaining-today-93CH-4807926",
-          "published": "2026-07-23 09:21:32",
-          "popularity": 2,
-          "summary": "Why is Repsol stock gaining today?"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Why is Daetwyl stock dropping today?",
-          "link": "https://www.investing.com/news/stock-market-news/why-is-daetwyl-stock-dropping-today-93CH-4807908",
-          "published": "2026-07-23 09:13:39",
-          "popularity": 2,
-          "summary": "Why is Daetwyl stock dropping today?"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Why is Videndum stock collapsing today?",
-          "link": "https://www.investing.com/news/stock-market-news/why-is-videndum-stock-collapsing-today-93CH-4807859",
-          "published": "2026-07-23 08:56:59",
-          "popularity": 2,
-          "summary": "Why is Videndum stock collapsing today?"
+          "summary": "Why is Mobileye stock sliding today?"
         }
       ]
     },
@@ -92,43 +92,19 @@
       "items": [
         {
           "source": "Yahoo Finance",
-          "title": "Gold prices today, Wednesday, July 22: Renewed safe-haven demand pushes gold price higher",
-          "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-prices-today-wednesday-july-22-renewed-safe-haven-demand-pushes-gold-price-higher-152629042.html",
-          "published": "2026-07-22T15:26:29Z",
-          "popularity": 25,
-          "summary": "Physical gold pros and cons The advantages of physical gold include: Readily accessible for use: If you keep your physical gold at home, it is easily available to use as a medium of exchange in an economic emergency. Learn more: How to invest in gold in 4 steps Gold mining stocks Gold mining stocks are equity positions in gold miners. How to invest in gold in 7 steps Learn how to invest in gold by considering gold's strengths, historical behavior, and the pros and cons of physical gold versus gold mining stocks and ETFs."
+          "title": "Best CD rates today, Thursday, July 23, 2026: Lock in up to 4.20% APY",
+          "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-thursday-july-23-2026-lock-in-up-to-420-apy-100000568.html",
+          "published": "2026-07-23T10:00:00Z",
+          "popularity": 19,
+          "summary": "That's why now may be a good time to put your money in a CD and lock in today's best rates. Read more: Step-by-step instructions for opening a CD Read More The best CD rates for July 2026: Earn up to 4.1% APY We identified the best CD rates and accounts available today based on interest rates, fees, and more. See which banks have the best 2-year CD rates today."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Best CD rates today, Wednesday, July 22, 2026: Earn up to 4.20% APY",
-          "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-wednesday-july-22-2026-earn-up-to-420-apy-100000605.html",
-          "published": "2026-07-22T10:00:00Z",
-          "popularity": 17,
-          "summary": "Best 2-year CD rates for July 2026: Lock in up to 4.1% through 2028 A 2-year CD allows you to lock in a guaranteed rate on your savings for the next 24 months. See which banks have the best 2-year CD rates today. Best 1-year CD rates for July 2026: Lock in up to 4.1% APY for the next 12 months Compare today's best 1-year CD rates, see which banks offer the highest yields, and learn how to lock in a guaranteed return on your savings."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "What is options trading?",
-          "link": "https://finance.yahoo.com/personal-finance/investing/article/what-is-options-trading-130100763.html",
-          "published": "2026-07-22T13:01:00Z",
+          "title": "Mortgage and refinance interest rates today, Thursday, July 23, 2026: Interest ticks down",
+          "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-thursday-july-23-2026-interest-ticks-down-100000013.html",
+          "published": "2026-07-23T10:00:00Z",
           "popularity": 16,
-          "summary": "What it means You profit when Most you can lose Buying a call Paying for the ability to buy 100 shares at the strike price The stock rises well above the strike price The premium paid Buying a put Paying for the ability to sell 100 shares at the strike price The stock falls well below the strike price The premium paid Selling a call Collecting a premium and promising to deliver shares if asked The stock stays below the strike price Unlimited if you don't own the shares Selling a put Collecting a premium and promising to buy shares..."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Best student loan refinance companies of 2026",
-          "link": "https://finance.yahoo.com/personal-finance/student-loans/article/best-student-loan-refinance-companies-104900001.html",
-          "published": "2026-07-22T10:49:00Z",
-          "popularity": 9,
-          "summary": "Read more: How to refinance your student loans Best lenders to refinance student loans\u200b SoFi: Best overall Our take: SoFi is an all-around solid lender for refinancing your student loans. If you have a better credit history or higher income than when you first applied for your student loan, you may save a significant amount throughout the repayment term with a lower interest rate. Funding process: After you apply and get approved for a refinanced student loan, it can take time for your new lender to pay off the old loan and for the payment to process."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "What are stock options, and how do they work?",
-          "link": "https://finance.yahoo.com/personal-finance/investing/article/what-are-stock-options-130200693.html",
-          "published": "2026-07-22T13:02:00Z",
-          "popularity": 3,
-          "summary": "The holder can sell the contract for a gain or exercise the options and purchase the stock to hold or resell. You can buy stock options to control large blocks of shares for a budget-friendly price, or write them for extra income on the shares you already own. On a put option, the holder would sell shares at the strike price."
+          "summary": "The amount you pay as a down payment can influence your mortgage interest rate. For example, if you get a 30-year mortgage with a 6% interest rate, your rate will remain at 6% for the entire 30 years. A 15-year mortgage can be a good choice because it has a lower rate than you'll get with longer terms, so you'll pay less in interest over the years."
         }
       ]
     },
@@ -137,67 +113,75 @@
       "items": [
         {
           "source": "MarketWatch",
+          "title": "AI stocks are echoing a 1990s market split. JPMorgan warns the next few weeks are critical.",
+          "link": "https://www.marketwatch.com/story/ai-stocks-are-echoing-a-1990s-market-split-jpmorgan-warns-the-next-few-weeks-are-critical-408ed725?mod=mw_rss_topstories",
+          "published": "Thu, 23 Jul 2026 11:01:00 GMT",
+          "popularity": 38,
+          "summary": "The different price action between artificial-intelligence hyperscalers and chip and infrastructure stocks is a throwback to a setup in the late 1990s, argues JPMorgan."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "My second husband and I have kids from previous relationships. Should my house go to him or my children if I die first?",
+          "link": "https://www.marketwatch.com/story/i-have-children-from-my-first-marriage-should-my-second-husband-inherit-my-house-if-i-die-d9bd8687?mod=mw_rss_topstories",
+          "published": "Thu, 23 Jul 2026 10:00:00 GMT",
+          "popularity": 27,
+          "summary": "\u201cWe live in a house that I purchased entirely with money I had before we were married.\u201d"
+        },
+        {
+          "source": "MarketWatch",
           "title": "\u2018It would feel like a burden\u2019: My stepmother, 96, owns the house I grew up in. Is it wrong to tell her I don\u2019t want to inherit it?",
           "link": "https://www.marketwatch.com/story/it-would-feel-like-a-burden-my-stepmother-96-owns-the-house-i-grew-up-in-is-it-wrong-to-tell-her-i-dont-want-to-inherit-it-9d5810c2?mod=mw_rss_topstories",
           "published": "Thu, 23 Jul 2026 09:31:00 GMT",
-          "popularity": 30,
+          "popularity": 27,
           "summary": "\u201cI would likely be the one responsible for dealing with the house.\u201d"
         },
         {
           "source": "MarketWatch",
-          "title": "ServiceNow\u2019s stock rises as earnings show momentum in cybersecurity",
-          "link": "https://www.marketwatch.com/story/servicenows-stock-gains-as-earnings-show-momentum-in-cybersecurity-86e7a038?mod=mw_rss_topstories",
-          "published": "Thu, 23 Jul 2026 00:18:00 GMT",
+          "title": "T-Mobile earnings rise as customers pour into premium plans",
+          "link": "https://www.marketwatch.com/story/t-mobile-earnings-rise-as-customers-pour-into-premium-plans-dbed96b8?mod=mw_rss_topstories",
+          "published": "Thu, 23 Jul 2026 10:39:00 GMT",
+          "popularity": 24,
+          "summary": "The wireless carrier has focused on amassing \u201chigher quality accounts\u201d after introducing new plans last year."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Why beat-and-raise earnings reports are no longer enough to push the stock market higher",
+          "link": "https://www.marketwatch.com/story/why-beat-and-raise-earnings-reports-are-no-longer-enough-to-push-the-stock-market-higher-d6b2cae4?mod=mw_rss_topstories",
+          "published": "Thu, 23 Jul 2026 09:48:00 GMT",
           "popularity": 22,
-          "summary": "Against a gloomy backdrop for software sentiment, ServiceNow just topped revenue expectations."
+          "summary": "The changing inflation landscape could spell trouble for corporate America."
         },
         {
           "source": "MarketWatch",
-          "title": "The bull market faces higher likelihood of a Fed rate hike as Iran crisis intensifies",
-          "link": "https://www.marketwatch.com/story/the-bull-market-faces-higher-likelihood-of-a-fed-rate-hike-as-iran-crisis-intensifies-58f268e8?mod=mw_rss_topstories",
-          "published": "Thu, 23 Jul 2026 00:27:00 GMT",
-          "popularity": 18,
-          "summary": "Treasury yields are approaching the highest levels seen since the Iran war started in February as oil prices rise"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "I want to transfer $17,000 in credit-card debt. Why did Wells Fargo offer me only a $4,000 credit limit?",
-          "link": "https://www.marketwatch.com/story/i-wanted-to-transfer-17-000-in-credit-card-debt-why-did-wells-fargo-offer-me-only-a-4-000-credit-limit-7ad0a3f0?mod=mw_rss_topstories",
-          "published": "Wed, 22 Jul 2026 22:46:00 GMT",
-          "popularity": 15,
-          "summary": "\u201cI asked why the limit was so low, but they couldn\u2019t give me an explanation.\u201d"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "Texas Instruments shares are sliding, and its rival is doing even worse. What\u2019s going on in the world of analog semiconductors.",
-          "link": "https://www.marketwatch.com/story/texas-instruments-shares-are-sliding-and-its-rival-is-doing-even-worse-whats-going-on-in-the-world-of-analog-semiconductors-e999a8ac?mod=mw_rss_topstories",
-          "published": "Thu, 23 Jul 2026 08:36:00 GMT",
-          "popularity": 14,
-          "summary": "Texas Instruments shares were falling while STMicroelectronics stock was diving on Thursday, after both makers of analog semiconductors struggled to meet heightened expectations after reporting strong demand in the second quarter."
+          "title": "Oil nears $100 a barrel after Houthis claim strikes on Saudi Arabian tankers",
+          "link": "https://www.marketwatch.com/story/oil-nears-100-a-barrel-after-houthis-claim-strikes-on-saudi-arabian-tankers-4d9949c2?mod=mw_rss_topstories",
+          "published": "Thu, 23 Jul 2026 11:07:00 GMT",
+          "popularity": 17,
+          "summary": "Brent crude rose to over $98 a barrel following the news that the rebel group attacked the vessels in the Red Sea."
         },
         {
           "source": "MarketWatch",
           "title": "Surging IPO activity is one of the four horsemen of a market bubble, according to this portfolio manager",
           "link": "https://www.marketwatch.com/story/surging-ipo-activity-is-one-of-the-fourhorsemen-of-a-market-bubble-according-to-this-portfolio-manager-35a1ab02?mod=mw_rss_topstories",
           "published": "Thu, 23 Jul 2026 09:34:00 GMT",
-          "popularity": 13,
+          "popularity": 14,
           "summary": "Strategists conclude the IPO wave doesn\u2019t necessarily portend a dangerous market bubble \u2013 yet"
         },
         {
           "source": "MarketWatch",
-          "title": "IBM just cut its outlook, but not by as much as investors feared",
-          "link": "https://www.marketwatch.com/story/ibm-just-cut-its-outlook-why-its-stock-is-bouncing-anyway-9d36e22a?mod=mw_rss_topstories",
-          "published": "Thu, 23 Jul 2026 00:17:00 GMT",
-          "popularity": 13,
-          "summary": "IBM\u2019s official earnings report comes after a bruising profit warning last week."
+          "title": "I want to transfer $17,000 in credit-card debt. Why did Wells Fargo offer me only a $4,000 credit limit?",
+          "link": "https://www.marketwatch.com/story/i-wanted-to-transfer-17-000-in-credit-card-debt-why-did-wells-fargo-offer-me-only-a-4-000-credit-limit-7ad0a3f0?mod=mw_rss_topstories",
+          "published": "Thu, 23 Jul 2026 11:00:00 GMT",
+          "popularity": 12,
+          "summary": "\u201cI asked why the limit was so low, but they couldn\u2019t give me an explanation.\u201d"
         },
         {
           "source": "MarketWatch",
-          "title": "I will definitely claim Social Security early. Why do so few people talk about the elephant in the room?",
-          "link": "https://www.marketwatch.com/story/i-will-claim-social-security-early-why-do-so-few-people-talk-about-the-elephant-in-the-room-64820675?mod=mw_rss_topstories",
-          "published": "Thu, 23 Jul 2026 09:00:00 GMT",
-          "popularity": 11,
-          "summary": "\u201cThe strongest argument for claiming benefits earlier goes beyond the traditional break-even analyses.\u201d"
+          "title": "The U.S. premium for SK Hynix is set to stay after Korean regulatory ruling",
+          "link": "https://www.marketwatch.com/story/the-u-s-premium-for-sk-hynix-is-set-to-stay-after-korean-regulatory-ruling-bde1ddb6?mod=mw_rss_topstories",
+          "published": "Thu, 23 Jul 2026 11:04:00 GMT",
+          "popularity": 9,
+          "summary": "The huge premium commanded by SK Hynix \u2018s American depository receipts over its domestically-listed ordinary shares is likely to remain, after restrictions were put in place on the number of ADRs that can be created by converting local shares."
         },
         {
           "source": "MarketWatch",
@@ -206,14 +190,6 @@
           "published": "Thu, 23 Jul 2026 09:01:00 GMT",
           "popularity": 9,
           "summary": "Late \u201cDawson\u2019s Creek\u201d star James Van Der Beek\u2019s former Beverly Hills home has been offered up for rent\u2014five months after the actor died following a battle with cancer."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "\u2018I have a $2,000 deductible\u2019: I reported a cracked windshield on my Hertz rental car. Can they charge me?",
-          "link": "https://www.marketwatch.com/story/i-have-a-2-000-deductible-i-reported-a-cracked-windshield-on-my-hertz-rental-car-can-they-charge-me-1e07d28a?mod=mw_rss_topstories",
-          "published": "Wed, 22 Jul 2026 23:00:00 GMT",
-          "popularity": 8,
-          "summary": "\u2018I have a $2,000 deductible\u2019: I reported a cracked windshield on my Hertz rental car. Can they charge me?"
         }
       ]
     },
@@ -222,27 +198,19 @@
       "items": [
         {
           "source": "CNBC",
-          "title": "Tesla and Alphabet shares slump in premarket trading as AI spending concerns spook investors",
-          "link": "https://www.cnbc.com/2026/07/23/tesla-tsla-alphabet-googl-stock-today.html",
-          "published": "Thu, 23 Jul 2026 08:34:29 GMT",
-          "popularity": 66,
-          "summary": "Both Tesla and Alphabet signaled higher spending as they invest in artificial intelligence."
-        },
-        {
-          "source": "CNBC",
-          "title": "House advances bill barring sitting Congress members from buying stocks",
-          "link": "https://www.cnbc.com/2026/07/22/house-congressional-stock-trading.html",
-          "published": "Wed, 22 Jul 2026 20:59:04 GMT",
-          "popularity": 55,
-          "summary": "The House on Wednesday advanced a bill that would bar members of Congress from purchasing additional stocks while in office."
-        },
-        {
-          "source": "CNBC",
           "title": "Alphabet and Tesla test Wall Street's patience as AI spending overshadows growth",
           "link": "https://www.cnbc.com/2026/07/22/alphabet-tesla-test-investor-patience-ai-spending-overshadows-growth.html",
           "published": "Thu, 23 Jul 2026 01:48:22 GMT",
-          "popularity": 50,
+          "popularity": 53,
           "summary": "Shares of Alphabet and Tesla dipped after the companies reported massive spending increases in their quarterly earnings reports."
+        },
+        {
+          "source": "CNBC",
+          "title": "Moonshot AI accessed Nvidia's chips despite Chinese export ban, White House official says",
+          "link": "https://www.cnbc.com/2026/07/23/moonshot-kimi-nvidia-ai-chips-export-ban.html",
+          "published": "Thu, 23 Jul 2026 11:13:44 GMT",
+          "popularity": 46,
+          "summary": "A White House official said Moonshot AI, which released the powerful Kimi K3 model last week, accessed Nvidia's GB300 chips in Thailand."
         },
         {
           "source": "CNBC",
@@ -257,47 +225,55 @@
           "title": "ServiceNow CEO defends the company's relevancy, touting a kill switch for rogue AI agents",
           "link": "https://www.cnbc.com/2026/07/22/servicenow-ceo-kill-switch-rogue-ai.html",
           "published": "Wed, 22 Jul 2026 22:56:13 GMT",
-          "popularity": 32,
+          "popularity": 33,
           "summary": "ServiceNow CEO Bill McDermott said the company is becoming increasingly important as businesses deploy more autonomous AI agents."
-        },
-        {
-          "source": "CNBC",
-          "title": "Senate panel advances China auto bill that could bar Mercedes-Benz from U.S.",
-          "link": "https://www.cnbc.com/2026/07/22/ted-cruz-china-auto-bill-mercedes-benz-gm.html",
-          "published": "Wed, 22 Jul 2026 21:16:56 GMT",
-          "popularity": 28,
-          "summary": "Mercedes-Benz\u2019s largest individual shareholder is Chinese state-owned BAIC. Cruz warned the bill could hurt Mercedes and accused GM of backing it."
-        },
-        {
-          "source": "CNBC",
-          "title": "Senate crypto bill would ban federal officials \u2014 including presidents \u2014 from issuing digital assets",
-          "link": "https://www.cnbc.com/2026/07/22/senate-crypto-bill-would-ban-federal-officials-from-issuing-digital-assets.html",
-          "published": "Wed, 22 Jul 2026 20:43:35 GMT",
-          "popularity": 28,
-          "summary": "A new version of the Clarity Act would impose the first limits on federal officials sponsoring or issuing cryptocurrency."
-        },
-        {
-          "source": "CNBC",
-          "title": "Southwest Airlines' third-quarter forecast falls short as fuel bill climbs",
-          "link": "https://www.cnbc.com/2026/07/22/southwest-airlines-luv-2q-2026-earnings.html",
-          "published": "Wed, 22 Jul 2026 23:25:25 GMT",
-          "popularity": 27,
-          "summary": "Southwest Airlines reported a more than 9% increase in second-quarter profit as higher fares are increasingly helping the airline cover its fuel tab."
         },
         {
           "source": "CNBC",
           "title": "Tesla misses on earnings, as free cash flow turns negative and margins slide",
           "link": "https://www.cnbc.com/2026/07/22/tesla-tsla-q2-2026-earnings-report.html",
           "published": "Wed, 22 Jul 2026 22:30:40 GMT",
-          "popularity": 27,
+          "popularity": 30,
           "summary": "Tesla's earnings report lands in the midst of a slide in the company's stock price even as its core auto business is rebounding."
+        },
+        {
+          "source": "CNBC",
+          "title": "American Airlines slashes 2026 earnings outlook as fuel costs spike",
+          "link": "https://www.cnbc.com/2026/07/23/american-airlines-aal-2q-2026-earnings.html",
+          "published": "Thu, 23 Jul 2026 11:34:35 GMT",
+          "popularity": 26,
+          "summary": "American Airlines further cut its 2026 earnings outlook, citing higher fuel costs."
+        },
+        {
+          "source": "CNBC",
+          "title": "Comcast earnings highlight NBCUniversal strength ahead of planned split",
+          "link": "https://www.cnbc.com/2026/07/23/comcast-earnings-nbcuniversal-strength-split.html",
+          "published": "Thu, 23 Jul 2026 11:17:21 GMT",
+          "popularity": 26,
+          "summary": "Comcast said earlier this year it would split the cable businesses from the media business, creating two separate publicly traded companies."
+        },
+        {
+          "source": "CNBC",
+          "title": "IBM lowers full-year forecast after earnings warning",
+          "link": "https://www.cnbc.com/2026/07/22/ibm-q2-earnings-report-2026.html",
+          "published": "Thu, 23 Jul 2026 00:17:38 GMT",
+          "popularity": 25,
+          "summary": "IBM is now looking to improve productivity with artificial intelligence, including with a new coding tool called Bob."
+        },
+        {
+          "source": "CNBC",
+          "title": "Houthis claim strikes on Saudi oil tankers as Rubio says Iran not ready to make a deal",
+          "link": "https://www.cnbc.com/2026/07/23/iran-war-us-trump-houthis-red-sea-oil.html",
+          "published": "Thu, 23 Jul 2026 11:25:40 GMT",
+          "popularity": 23,
+          "summary": "Yemen's Houthis said they had targeted two Saudi oil tankers with drones and missiles for allegedly violating its maritime blockade."
         },
         {
           "source": "CNBC",
           "title": "Hedge funds circle UK stocks as new PM Andy Burnham pledges 'new economic model'",
           "link": "https://www.cnbc.com/2026/07/23/andy-burnham-labour-hedge-funds-short-selling-uk.html",
           "published": "Thu, 23 Jul 2026 05:06:41 GMT",
-          "popularity": 22,
+          "popularity": 23,
           "summary": "Prime Minister Andy Burnham's overhaul of Britain's domestic policy could fuel a range of trading opportunities in U.K. stocks."
         }
       ]
@@ -307,10 +283,26 @@
       "items": [
         {
           "source": "Google News",
+          "title": "European semiconductor stocks diverge as investors weigh AI demand, growth expectations - Yahoo Finance UK",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTW8xWEVyTjBMUGl2SEhCREx2WDJCV3p6Qk5jeUhBdFRCaW5GVnpwM2lZZllfWmF1Y3VyWXVrVWxXSWVqcVUxcUlmanhQWDFWNWJKbVR3Mm05OTlHZHBJcXl5SGh4am5DV1IwU1V1aWhWRDBxeG5aSHRTcDFlV0V3MDFielVyQURHU3U1TDZxOUFwbXg0QmtNQnB5dXY?oc=5",
+          "published": "Thu, 23 Jul 2026 10:36:00 GMT",
+          "popularity": 133,
+          "summary": "European semiconductor stocks diverge as investors weigh AI demand, growth expectations &nbsp;&nbsp; Yahoo Finance UK"
+        },
+        {
+          "source": "Google News",
+          "title": "Nancy Pelosi\u2019s Family Turned $30 Million Into $278 Million Trading Stocks. Congress Just Voted to Ban It During Her Final Term. - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOMEV3NnVMdkVBVHRKT1E0bTFwWG4tVkVDOGQ5VkhKRktKOFdMUGpWY2Uwc1dsYXo3aTZjNy02SFd1WWtLQ1JjTVQ1aDNQWE9xR2JVQmFLUjdMTzRYRzlJN2N1aXU2NEo4TDNjUHVEWjhvNElaemJYRGFyNTRnbDJwRGUxY2h2cGsyb0xFcGVjUXZZa3J4dnBTVWVn?oc=5",
+          "published": "Thu, 23 Jul 2026 10:13:24 GMT",
+          "popularity": 113,
+          "summary": "Nancy Pelosi\u2019s Family Turned $30 Million Into $278 Million Trading Stocks. Congress Just Voted to Ban It During Her Final Term. &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
           "title": "Stock market today: Dow, S&P 500, Nasdaq futures slip as markets weigh AI capex, widening Mideast attacks - Yahoo Finance",
           "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPSFJSYlNkdmkteEZHVnV5VFh1QXdtSXJPSTRld1M3V1UtUXFDeTJvQW96VnI5aXVhc2xrZ1J3cGI5NDVJX0pBSkxfVFB0dFdURnZGc1MtMUdLNjR4aldFTzRkVy1nWlJzY2F2YWhEQnUwRmM2bEpEUVI1MnJ5M2owcnhPMzNjaUdTQXNud3l5Sm9fTHhfZDVFTFlfWENIaGQwSUlpMVZDTkttUkFzUGExTTdKdEh2YlhSWlJ5cE44b25LT3ZveEJkTFNsRm9uUWRjYmY3WEdESnZiNy1xekxGa25za0JOblB1bGc?oc=5",
           "published": "Thu, 23 Jul 2026 08:44:44 GMT",
-          "popularity": 88,
+          "popularity": 112,
           "summary": "Stock market today: Dow, S&amp;P 500, Nasdaq futures slip as markets weigh AI capex, widening Mideast attacks &nbsp;&nbsp; Yahoo Finance"
         },
         {
@@ -318,72 +310,56 @@
           "title": "European shares slip after STMicro, Alphabet results weigh on tech stocks - Yahoo! Finance Canada",
           "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMTZZbFBHU0VOdHBqTGxyX0E1dTUyQ2ZiWkZlNUJuclQxby0wcVFnUzJvbDJycjcwckhoTTdBV0p0dkFieGlPeTZCS1laM2tBTlBXVi02WngyRlFtcTlwZmJDdzRqQVRsTml3R3NXRnJkSmFNZEkxMlVDXzMzc0NPVjZSekFkLVREU1hKSlhuOA?oc=5",
           "published": "Thu, 23 Jul 2026 07:17:55 GMT",
-          "popularity": 84,
+          "popularity": 110,
           "summary": "European shares slip after STMicro, Alphabet results weigh on tech stocks &nbsp;&nbsp; Yahoo! Finance Canada"
+        },
+        {
+          "source": "Google News",
+          "title": "European stocks retreat as higher bond yields and ECB decision keep investors cautious: DAX, CAC, FTSE100 - Yahoo Finance UK",
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQWtDS00zV2FNcnJnVllFQmh3eFpuZ1lMM3c0UGlnMS03T1dSUEFOVUh0NVM2QWpOc2ktQm5obDFyN1NJd3JHNjdsdEZjVGh4V1YzQkhyM2Z6WGFhSmFCY0ZTRHVfYkpsTVRpUFduMEN4T0RNR0hJYzFmbHpTR0FRWFBSc2hENmtQeHVnSA?oc=5",
+          "published": "Thu, 23 Jul 2026 09:53:18 GMT",
+          "popularity": 108,
+          "summary": "European stocks retreat as higher bond yields and ECB decision keep investors cautious: DAX, CAC, FTSE100 &nbsp;&nbsp; Yahoo Finance UK"
         },
         {
           "source": "Google News",
           "title": "MU, SNDK, SKHY Stocks Jump: Google's AI Hunger, Elon Musk's Micron Shoutout Send Memory Bulls Charging - Yahoo Finance",
           "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPaGFmRWN1bHF5OVZSZVlMakI5aU1nYmtIX2Y4QWZFQUdWaXRTZTA4RktvRHl6eUtLZlBYN21oSUFwZEFrcWttdUtCMjJ1X0lmWkkzN1ZWZzlaRUoxOWRBdzJDM1FqYU5sV3JjVWY5OUJTS3NZdGlJSzZTQUl3TjdDTFlfdVpKRFBlb0JONVFwZFc4VXM?oc=5",
           "published": "Thu, 23 Jul 2026 02:18:00 GMT",
-          "popularity": 82,
+          "popularity": 106,
           "summary": "MU, SNDK, SKHY Stocks Jump: Google's AI Hunger, Elon Musk's Micron Shoutout Send Memory Bulls Charging &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "SoundHound AI (SOUN) Stock Could Trade At A Premium Despite Gartner Recognition - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMkEwU3N0R3dpV3ZvMHhaTkg3ODRmdkROYXhSazNKdEdPWmNNekQwY1ZVNEdobVFjdVNmTUpubk5XMXU4WmpHRl9iOUNEM3RXbEpSYk1LSTJCSG0yQVZZTjM1c2ZaUTR1blNkQkR5dVVrR3NMdmNVcDNVcmU4TjJHQUhneVZYbmljU0VmcE1STFp0NE5uOFJPOXgxTQ?oc=5",
-          "published": "Thu, 23 Jul 2026 08:13:15 GMT",
-          "popularity": 79,
-          "summary": "SoundHound AI (SOUN) Stock Could Trade At A Premium Despite Gartner Recognition &nbsp;&nbsp; Yahoo Finance"
+          "title": "Tech bounce lifts Asia stocks, oil extends gains on US-Iran fears - Yahoo Finance UK",
+          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTjRocmRMY2tkNnBfa0lwbVUxbWdHMy1vLVF6dThvNlk2V1RLazAxZTVGbUs4d3cyUHpndDM2bE1NZ1FYSF9IVkZ1R08xSGhqV1VGa0hYM2JfQ3R6ODlRQnlXdmY3UzNWdzZQLXE5cXFxTDRrZVMtUjZWeFhYemdHQkhPSl8?oc=5",
+          "published": "Thu, 23 Jul 2026 08:25:37 GMT",
+          "popularity": 101,
+          "summary": "Tech bounce lifts Asia stocks, oil extends gains on US-Iran fears &nbsp;&nbsp; Yahoo Finance UK"
         },
         {
           "source": "Google News",
-          "title": "COHR, AAOI, LITE, POET: Photonic Stocks Join Google Capex-Fueled AI Rally - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcXh3ZWlfZFdnZFdURlp5VUJWVTBYcl9reURjRTJsSWRvYXJoT1ZqU1hMc1NGWGg2aUp3RXlfd242R0VKSTJFSlZBWk1WLUJVYW1MaU1yT0drNWFwMjk0Z3NKRldyRC1KdU44NGpHOFVvUDBmYUJ3WWxwLW5kTE1Jenp2YmJhbUdKd3Jxekx3SVRaWlM2NnMw?oc=5",
-          "published": "Thu, 23 Jul 2026 04:08:00 GMT",
-          "popularity": 79,
-          "summary": "COHR, AAOI, LITE, POET: Photonic Stocks Join Google Capex-Fueled AI Rally &nbsp;&nbsp; Yahoo Finance"
+          "title": "Why Is NOW Stock Soaring In Premarket Trading Today? - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOcTBFSGh1QldJb281czNiT0JFdXNZcUE3NWVFNXhPWjI0SFZzTHNxZlUxc3ltN3VHUXVIVUxEdXRhNlRsbnNBOTFXLVNNUTNqYW1aWjBCNGh0dEJXTGpadTdwMFNUNW54YWJITG5iaDd5M3lmSnlGaUF2V1I1MGFyMjVrRGp1TnJFMjg1Z1VNX2ZQSGx5WVRBQ3pWeUM?oc=5",
+          "published": "Thu, 23 Jul 2026 09:32:49 GMT",
+          "popularity": 91,
+          "summary": "Why Is NOW Stock Soaring In Premarket Trading Today? &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Tesla and Alphabet shares slump in premarket trading as AI spending concerns spook investors - CNBC",
-          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9OYTJ6UVVqeUZ4Y041NlUtOUdGbkVlRkdCZVlVQWI5WXBqaWpITFpYcUxFNjdaWHFwbG5MU25seGtDS0M5YW42aHBUXzJhSGI2Z0UybWt4Z2o1U1JSNHpnY3BDcnNyeTVDOWNmMFRYZFdKekQyVVBVNUo3eW8wN2vSAYQBQVVfeXFMUDRiSjU2XzJhdG91Q1RDOEppaldaeXFvbGxLZkN6cEZfdFRnYW5hdEY3akpzUXg1aXNHN3F0ZFpDb21CZ0VSa21ZUjhNTGczRU02a0VWX240YU80SXhaeVZHRDJzejZKeVZ6dDJsbGtfWkowMGF1Z3VnYTFqb2dPamcyMGpp?oc=5",
-          "published": "Thu, 23 Jul 2026 08:25:50 GMT",
-          "popularity": 75,
-          "summary": "Tesla and Alphabet shares slump in premarket trading as AI spending concerns spook investors &nbsp;&nbsp; CNBC"
-        },
-        {
-          "source": "Google News",
-          "title": "CVB Financial (CVBF) Stock May Be 27% Undervalued As Returns Face A Fair Value Test - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPeHJud1A2NUxfMDFjbzFhQXpFTW1salFJTTlDQXdDVEZVSlFwRWVEQ3hWajUzUFF2Y3hwWC1pOEpfZGRIMUR2bTZ0NE9nbmxKLS1VRWNnWDhWMFVSZVRzelNUSklqckszVlRMOW96Y3E4aXFBSEJWMWp3VjZvVjFXc1JIeXk1QWN2Nmt6bnE5aVVqd3E0Rk1kVw?oc=5",
-          "published": "Thu, 23 Jul 2026 06:10:00 GMT",
-          "popularity": 66,
-          "summary": "CVB Financial (CVBF) Stock May Be 27% Undervalued As Returns Face A Fair Value Test &nbsp;&nbsp; Yahoo Finance"
+          "title": "Redwire Stock Is Down 42% Over the Last Year. Trading Under $10, Is Now the Time to Buy the Stock? - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTXM4dWQ2WHZKYW1CbUJ2UHFoWlliWGhEZDhjZDV5TTZlSFR3ZFBhTVFpMDhVWjVaR0Qzd1hLWlJEQk16T1FIMjAydWJQMHlIVk1jdjQ1WEhaRkRGN1luRlJwZExWMnplX3BBNmU2SXR4NmpNbHpFU1FEZVMyMHpKN19jQUxGMEJXaHREODh6OVk3UTRkZ0E?oc=5",
+          "published": "Thu, 23 Jul 2026 10:25:00 GMT",
+          "popularity": 90,
+          "summary": "Redwire Stock Is Down 42% Over the Last Year. Trading Under $10, Is Now the Time to Buy the Stock? &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
           "title": "US Stock Market Today: S&P 500 Futures Edge Lower On Rising Yields And Energy Jitters - Yahoo Finance",
           "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPWHk0dEdnMXZKQ1pGS3BtOEtRVG1FRmtWZHFudW9WV2JOVFAzMXhtQy1OM3lxUlhfV1JMSVBwT0ZpWmpDMWxDNnVWUG1URlVLalRmUWp3S0xDSFJHSkNpdFdaQWtINXA4S2ROS1lYRGtubnp1ZURneXNOMVZMWU9UeEFmMFBXa2V0UloydkpjZlFjUQ?oc=5",
           "published": "Thu, 23 Jul 2026 08:13:01 GMT",
-          "popularity": 65,
+          "popularity": 89,
           "summary": "US Stock Market Today: S&amp;P 500 Futures Edge Lower On Rising Yields And Energy Jitters &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "House advances bill barring sitting Congress members from buying stocks - CNBC",
-          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE83UTNNXzZ4aDZrTUIxZnRTbDJZbTBlVkd4NjhnRGVTZ0VTZjNpaGpfUUkySU96QmMwSTlKdHlZZVk2VTJCMlNkRDJnR3NLOWFNZmpzdjdWZHlvcmhGUzNwYmNQVmJzWl9Ga1BxME4wU2VoWFVSQmVUVFJR0gF_QVVfeXFMUEtETWkwaG1vN0JPd1owUjR3TExKS0c3QlFlUC10SUVDQVlUUTVoelNDQkhqMHA5NjBzZ1BlTXBwRUxfM2dLZTZyN2xZb0VaZW1QMjRQZV96bmh3eENwbFZsbUxnckctQlFLOFVBeUUtQkF4SENBbXBkQlZ0OXlLOA?oc=5",
-          "published": "Wed, 22 Jul 2026 15:38:01 GMT",
-          "popularity": 64,
-          "summary": "House advances bill barring sitting Congress members from buying stocks &nbsp;&nbsp; CNBC"
-        },
-        {
-          "source": "Google News",
-          "title": "Weatherford (WFRD) Stock Looks Fairly Priced Following Mixed Q2 Results - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWm82M3FIR190Rlhrd0kwVkZEQ3BuRElTdXF6V3VPYnh3Yy1DZDU4bHJsX3JYeEhldW1yNjVxOThHYlR1RTg3ak5acGpNdDl2Nk5yWlNQbDJDZWpMOUpvYi1ONnJjVzRrQTVqTndMVjlvS2hvTVgwS19IZzBNZW9NNlhKWkpBeGctdDEydDZtUW9MSkFqY2tzd0gwSEdaUFQ3dEE?oc=5",
-          "published": "Thu, 23 Jul 2026 06:09:00 GMT",
-          "popularity": 63,
-          "summary": "Weatherford (WFRD) Stock Looks Fairly Priced Following Mixed Q2 Results &nbsp;&nbsp; Yahoo Finance"
         }
       ]
     }
@@ -391,125 +367,101 @@
   "investing": [
     {
       "source": "Investing.com",
-      "title": "ServiceNow climbs premarket after earnings beat, annual outlook lift",
-      "link": "https://www.investing.com/news/stock-market-news/servicenow-raises-annual-outlook-after-strong-secondquarter-aifueled-growth-4807026",
-      "published": "2026-07-23 09:02:17",
-      "popularity": 32,
-      "summary": "ServiceNow climbs premarket after earnings beat, annual outlook lift"
+      "title": "Wall St futures ease as Big Tech earnings rekindle AI spending worries, oil jumps",
+      "link": "https://www.investing.com/news/stock-market-news/wall-st-futures-ease-as-big-tech-results-revive-ai-spending-worries-oil-jumps-4808085",
+      "published": "2026-07-23 11:20:38",
+      "popularity": 67,
+      "summary": "Wall St futures ease as Big Tech earnings rekindle AI spending worries, oil jumps"
     },
     {
       "source": "Investing.com",
-      "title": "Huhtamaki shares surge on strong second quarter earnings beat",
-      "link": "https://www.investing.com/news/stock-market-news/huhtamaki-second-quarter-profit-beats-estimates-on-flexibles-93CH-4807619",
-      "published": "2026-07-23 09:17:33",
-      "popularity": 24,
-      "summary": "Huhtamaki shares surge on strong second quarter earnings beat"
+      "title": "Honeywell Technologies raises 2026 profit forecast in first post-split earnings",
+      "link": "https://www.investing.com/news/stock-market-news/honeywell-technologies-profit-rises-in-first-postbreakup-results-4808056",
+      "published": "2026-07-23 11:37:36",
+      "popularity": 27,
+      "summary": "Honeywell Technologies raises 2026 profit forecast in first post-split earnings"
     },
     {
       "source": "Investing.com",
-      "title": "China\u2019s Geely to make electric SUVs at Ford Spain plant, jointly develop model for Europe",
-      "link": "https://www.investing.com/news/stock-market-news/chinas-geely-to-make-electric-suvs-at-ford-spain-plant-jointly-develop-model-for-europe-4807939",
-      "published": "2026-07-23 09:36:43",
-      "popularity": 17,
-      "summary": "China\u2019s Geely to make electric SUVs at Ford Spain plant, jointly develop model for Europe"
+      "title": "Hyundai Motor misses Q2 forecast, keeps outlook as it plans new model launches",
+      "link": "https://www.investing.com/news/stock-market-news/hyundai-motor-reports-21-drop-in-q2-operating-profit-misses-forecasts-4807510",
+      "published": "2026-07-23 11:20:58",
+      "popularity": 15,
+      "summary": "Hyundai Motor misses Q2 forecast, keeps outlook as it plans new model launches"
     },
     {
       "source": "Investing.com",
-      "title": "Founder says DeepSeek prioritises AGI over profit, likely to keep top models open-source, Yicai reports",
-      "link": "https://www.investing.com/news/stock-market-news/founder-says-deepseek-prioritises-agi-over-profit-likely-to-keep-top-models-opensource-yicai-reports-4807929",
-      "published": "2026-07-23 09:24:45",
-      "popularity": 14,
-      "summary": "Founder says DeepSeek prioritises AGI over profit, likely to keep top models open-source, Yicai reports"
+      "title": "Nasdaq tops profit estimates on high-profile listings, robust data revenue",
+      "link": "https://www.investing.com/news/stock-market-news/nasdaq-profit-rises-on-highprofile-listings-robust-data-revenue-4808382",
+      "published": "2026-07-23 11:37:19",
+      "popularity": 13,
+      "summary": "Nasdaq tops profit estimates on high-profile listings, robust data revenue"
     },
     {
       "source": "Investing.com",
-      "title": "Why is Inter Parfums stock sliding today?",
-      "link": "https://www.investing.com/news/stock-market-news/why-is-inter-parfums-stock-sliding-today-93CH-4807927",
-      "published": "2026-07-23 09:22:26",
+      "title": "RTX lifts 2026 forecasts on aircraft repair, defense demand",
+      "link": "https://www.investing.com/news/stock-market-news/rtx-lifts-2026-forecasts-on-aircraft-repair-defense-demand-4808008",
+      "published": "2026-07-23 11:31:31",
+      "popularity": 12,
+      "summary": "RTX lifts 2026 forecasts on aircraft repair, defense demand"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Why is Amazon stock sliding today?",
+      "link": "https://www.investing.com/news/stock-market-news/why-is-amazon-stock-sliding-today-93CH-4808496",
+      "published": "2026-07-23 11:34:51",
+      "popularity": 8,
+      "summary": "Why is Amazon stock sliding today?"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Why is American Airlines stock sliding today?",
+      "link": "https://www.investing.com/news/stock-market-news/why-is-american-airlines-stock-sliding-today-93CH-4808417",
+      "published": "2026-07-23 11:23:25",
+      "popularity": 8,
+      "summary": "Why is American Airlines stock sliding today?"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Domo stock surges 21% on $400M Progress Software deal",
+      "link": "https://www.investing.com/news/stock-market-news/domo-stock-surges-21-on-400m-progress-software-deal-93CH-4808439",
+      "published": "2026-07-23 11:28:48",
+      "popularity": 7,
+      "summary": "Domo stock surges 21% on $400M Progress Software deal"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Why is Mitchells & Butlers stock sliding today?",
+      "link": "https://www.investing.com/news/stock-market-news/why-is-mitchells--butlers-stock-sliding-today-93CH-4808419",
+      "published": "2026-07-23 11:24:21",
+      "popularity": 6,
+      "summary": "Why is Mitchells & Butlers stock sliding today?"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Why is Mobileye stock sliding today?",
+      "link": "https://www.investing.com/news/stock-market-news/why-is-mobileye-stock-sliding-today-93CH-4808509",
+      "published": "2026-07-23 11:37:23",
       "popularity": 5,
-      "summary": "Why is Inter Parfums stock sliding today?"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Why is Galderma stock sliding today?",
-      "link": "https://www.investing.com/news/stock-market-news/why-is-galderma-stock-sliding-today-93CH-4807925",
-      "published": "2026-07-23 09:20:57",
-      "popularity": 4,
-      "summary": "Why is Galderma stock sliding today?"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Why is Relx stock climbing today?",
-      "link": "https://www.investing.com/news/stock-market-news/why-is-relx-stock-climbing-today-93CH-4807928",
-      "published": "2026-07-23 09:24:20",
-      "popularity": 2,
-      "summary": "Why is Relx stock climbing today?"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Why is Repsol stock gaining today?",
-      "link": "https://www.investing.com/news/stock-market-news/why-is-repsol-stock-gaining-today-93CH-4807926",
-      "published": "2026-07-23 09:21:32",
-      "popularity": 2,
-      "summary": "Why is Repsol stock gaining today?"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Why is Daetwyl stock dropping today?",
-      "link": "https://www.investing.com/news/stock-market-news/why-is-daetwyl-stock-dropping-today-93CH-4807908",
-      "published": "2026-07-23 09:13:39",
-      "popularity": 2,
-      "summary": "Why is Daetwyl stock dropping today?"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Why is Videndum stock collapsing today?",
-      "link": "https://www.investing.com/news/stock-market-news/why-is-videndum-stock-collapsing-today-93CH-4807859",
-      "published": "2026-07-23 08:56:59",
-      "popularity": 2,
-      "summary": "Why is Videndum stock collapsing today?"
+      "summary": "Why is Mobileye stock sliding today?"
     }
   ],
   "yahoo": [
     {
       "source": "Yahoo Finance",
-      "title": "Gold prices today, Wednesday, July 22: Renewed safe-haven demand pushes gold price higher",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-prices-today-wednesday-july-22-renewed-safe-haven-demand-pushes-gold-price-higher-152629042.html",
-      "published": "2026-07-22T15:26:29Z",
-      "popularity": 25,
-      "summary": "Physical gold pros and cons The advantages of physical gold include: Readily accessible for use: If you keep your physical gold at home, it is easily available to use as a medium of exchange in an economic emergency. Learn more: How to invest in gold in 4 steps Gold mining stocks Gold mining stocks are equity positions in gold miners. How to invest in gold in 7 steps Learn how to invest in gold by considering gold's strengths, historical behavior, and the pros and cons of physical gold versus gold mining stocks and ETFs."
+      "title": "Best CD rates today, Thursday, July 23, 2026: Lock in up to 4.20% APY",
+      "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-thursday-july-23-2026-lock-in-up-to-420-apy-100000568.html",
+      "published": "2026-07-23T10:00:00Z",
+      "popularity": 19,
+      "summary": "That's why now may be a good time to put your money in a CD and lock in today's best rates. Read more: Step-by-step instructions for opening a CD Read More The best CD rates for July 2026: Earn up to 4.1% APY We identified the best CD rates and accounts available today based on interest rates, fees, and more. See which banks have the best 2-year CD rates today."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Best CD rates today, Wednesday, July 22, 2026: Earn up to 4.20% APY",
-      "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-wednesday-july-22-2026-earn-up-to-420-apy-100000605.html",
-      "published": "2026-07-22T10:00:00Z",
-      "popularity": 17,
-      "summary": "Best 2-year CD rates for July 2026: Lock in up to 4.1% through 2028 A 2-year CD allows you to lock in a guaranteed rate on your savings for the next 24 months. See which banks have the best 2-year CD rates today. Best 1-year CD rates for July 2026: Lock in up to 4.1% APY for the next 12 months Compare today's best 1-year CD rates, see which banks offer the highest yields, and learn how to lock in a guaranteed return on your savings."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "What is options trading?",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/what-is-options-trading-130100763.html",
-      "published": "2026-07-22T13:01:00Z",
+      "title": "Mortgage and refinance interest rates today, Thursday, July 23, 2026: Interest ticks down",
+      "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-thursday-july-23-2026-interest-ticks-down-100000013.html",
+      "published": "2026-07-23T10:00:00Z",
       "popularity": 16,
-      "summary": "What it means You profit when Most you can lose Buying a call Paying for the ability to buy 100 shares at the strike price The stock rises well above the strike price The premium paid Buying a put Paying for the ability to sell 100 shares at the strike price The stock falls well below the strike price The premium paid Selling a call Collecting a premium and promising to deliver shares if asked The stock stays below the strike price Unlimited if you don't own the shares Selling a put Collecting a premium and promising to buy shares..."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Best student loan refinance companies of 2026",
-      "link": "https://finance.yahoo.com/personal-finance/student-loans/article/best-student-loan-refinance-companies-104900001.html",
-      "published": "2026-07-22T10:49:00Z",
-      "popularity": 9,
-      "summary": "Read more: How to refinance your student loans Best lenders to refinance student loans\u200b SoFi: Best overall Our take: SoFi is an all-around solid lender for refinancing your student loans. If you have a better credit history or higher income than when you first applied for your student loan, you may save a significant amount throughout the repayment term with a lower interest rate. Funding process: After you apply and get approved for a refinanced student loan, it can take time for your new lender to pay off the old loan and for the payment to process."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "What are stock options, and how do they work?",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/what-are-stock-options-130200693.html",
-      "published": "2026-07-22T13:02:00Z",
-      "popularity": 3,
-      "summary": "The holder can sell the contract for a gain or exercise the options and purchase the stock to hold or resell. You can buy stock options to control large blocks of shares for a budget-friendly price, or write them for extra income on the shares you already own. On a put option, the holder would sell shares at the strike price."
+      "summary": "The amount you pay as a down payment can influence your mortgage interest rate. For example, if you get a 30-year mortgage with a 6% interest rate, your rate will remain at 6% for the entire 30 years. A 15-year mortgage can be a good choice because it has a lower rate than you'll get with longer terms, so you'll pay less in interest over the years."
     }
   ]
 }

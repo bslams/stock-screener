@@ -19,7 +19,6 @@ from typing import Dict
 
 from . import config
 
-
 def _load(path) -> Dict:
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
@@ -146,6 +145,52 @@ def _cell(m, suffix="", money=False, higher_is_better=None):
         current_html, fmt(avg5))
 
 
+def _table_header() -> str:
+    """Return the HTML header row for the screener table."""
+    return (
+        "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th><th>Sector</th>"
+        "<th>Drawdown %</th><th>Price</th><th>High</th><th>High Date</th><th>Duration Since High</th>"
+        "<th>P/E (5y)</th><th>D/E (5y)</th><th>ROE% (5y)</th>"
+        "<th>ROA% (5y)</th><th>Revenue (5y)</th><th>Net Profit (5y)</th></tr>"
+    )
+
+
+def _render_row(m: Dict, f: Dict) -> str:
+    """Render a single table row for match `m` using fundamentals `f`.
+
+    This extracts row formatting out of build_html to reduce its complexity.
+    """
+    return (
+        "<tr><td>{symbol}</td><td>{name}</td><td>{sector}</td>"
+        "<td style='color:#c00;text-align:right'>{dd}%</td>"
+        "<td style='text-align:right'>{price}</td>"
+        "<td style='text-align:right'>{peak}</td>"
+        "<td style='text-align:right'>{peak_date}</td>"
+        "<td style='text-align:right'>{duration}</td>"
+        "<td style='text-align:right'>{pe}</td>"
+        "<td style='text-align:right'>{de}</td>"
+        "<td style='text-align:right'>{roe}</td>"
+        "<td style='text-align:right'>{roa}</td>"
+        "<td style='text-align:right'>{rev}</td>"
+        "<td style='text-align:right'>{np}</td></tr>"
+    ).format(
+        symbol=m.get("symbol", ""),
+        name=m.get("name", ""),
+        sector=m.get("sector", ""),
+        dd=m.get("drawdown_pct", ""),
+        price=m.get("current", ""),
+        peak=m.get("peak", ""),
+        peak_date=m.get("peak_date", ""),
+        duration=_calculate_duration(m.get("peak_date")),
+        pe=_cell(f.get("pe"), higher_is_better=False),
+        de=_cell(f.get("de"), higher_is_better=False),
+        roe=_cell(f.get("roe"), "%", higher_is_better=True),
+        roa=_cell(f.get("roa"), "%", higher_is_better=True),
+        rev=_cell(f.get("revenue"), money=True, higher_is_better=True),
+        np=_cell(f.get("net_profit"), money=True, higher_is_better=True),
+    )
+
+
 def build_html(screener: Dict, news: Dict) -> str:
     matches = screener.get("matches", [])
     threshold = screener.get("threshold", config.DRAWDOWN_THRESHOLD)
@@ -158,34 +203,10 @@ def build_html(screener: Dict, news: Dict) -> str:
     if matches:
         parts.append("<table border='1' cellpadding='6' cellspacing='0' "
                      "style='border-collapse:collapse;font-family:Arial;font-size:13px'>")
-        parts.append(
-            "<tr style='background:#f0f0f0'><th>Symbol</th><th>Sector</th><th>Name</th>"
-            "<th>Drawdown %</th><th>Price</th><th>High Date</th><th>Duration Since High</th>"
-            "<th>P/E (5y)</th><th>D/E (5y)</th><th>ROE% (5y)</th>"
-            "<th>ROA% (5y)</th><th>Revenue (5y)</th><th>Net Profit (5y)</th></tr>")
+        parts.append(_table_header())
         for m in matches:
             f = m.get("fundamentals") or {}
-            parts.append(
-                "<tr><td>{symbol}</td><td>{sector}</td><td>{name}</td>"
-                "<td style='color:#c00;text-align:right'>{dd}%</td>"
-                "<td style='text-align:right'>{price}</td>"
-                "<td style='text-align:right'>{peak_date}</td>"
-                "<td style='text-align:right'>{duration}</td>"
-                "<td style='text-align:right'>{pe}</td>"
-                "<td style='text-align:right'>{de}</td>"
-                "<td style='text-align:right'>{roe}</td>"
-                "<td style='text-align:right'>{roa}</td>"
-                "<td style='text-align:right'>{rev}</td>"
-                "<td style='text-align:right'>{np}</td></tr>".format(
-                    symbol=m.get("symbol", ""), sector=m.get("sector", ""), name=m.get("name", ""),
-                    dd=m.get("drawdown_pct", ""), price=m.get("current", ""),
-                    peak_date=m.get("peak_date", ""), duration=_calculate_duration(m.get("peak_date")),
-                    pe=_cell(f.get("pe"), higher_is_better=False),
-                    de=_cell(f.get("de"), higher_is_better=False),
-                    roe=_cell(f.get("roe"), "%", higher_is_better=True),
-                    roa=_cell(f.get("roa"), "%", higher_is_better=True),
-                    rev=_cell(f.get("revenue"), money=True, higher_is_better=True),
-                    np=_cell(f.get("net_profit"), money=True, higher_is_better=True)))
+            parts.append(_render_row(m, f))
         parts.append("</table>")
         parts.append("<p style='color:#888;font-size:11px'>Fundamental cells show "
                      "current (5-year average).</p>")

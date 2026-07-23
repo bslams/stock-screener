@@ -20,3 +20,4 @@ jobs/.cache/
 .idea/
 .vscode/
 
+*.orig
