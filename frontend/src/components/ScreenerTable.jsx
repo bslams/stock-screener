@@ -5,12 +5,55 @@ const COLS = [
   { key: "name", label: "Name", get: (r) => r.name || "–" },
   { key: "sector", label: "Sector", get: (r) => r.sector || "–" },
   { key: "drawdown_pct", label: "DD %", get: (r) => r.drawdown_pct },
-  { key: "dilution_date", label: "Dilution", get: (r) => r.dilution_date || "" },
-  { key: "split_date", label: "Split", get: (r) => r.split_date || "" },
+  { key: "dilution_date", label: "Dilution Date", get: (r) => r.dilution_date || "" },
+  { key: "duration_since_high", label: "Duration Since High", get: (r) => calculateDurationSince(r.peak_date) },
+  { key: "split_date", label: "Split Date", get: (r) => r.split_date || "" },
   { key: "peak", label: "High", get: (r) => r.peak },
   { key: "peak_date", label: "High Date", get: (r) => r.peak_date },
   { key: "current", label: "Price", get: (r) => r.current },
 ];
+
+// parse YYYY-MM-DD to Date or null
+function parseDateISO(dateStr) {
+  if (!dateStr) return null;
+  const parts = String(dateStr).split("-");
+  if (parts.length !== 3) return null;
+  const [y, m, d] = parts.map((p) => parseInt(p, 10));
+  if (Number.isNaN(y) || Number.isNaN(m) || Number.isNaN(d)) return null;
+  const dt = new Date(y, m - 1, d);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+  return dt;
+}
+
+// Calculate duration from dateStr (YYYY-MM-DD) to today.
+// Returns strings like "1yr 2m 3d", skips zero parts, returns "-" for invalid/future
+function calculateDurationSince(dateStr) {
+  const peak = parseDateISO(dateStr);
+  if (!peak) return "-";
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (peak.getTime() >= today.getTime()) return "-";
+
+  let years = today.getFullYear() - peak.getFullYear();
+  let months = today.getMonth() - peak.getMonth();
+  let days = today.getDate() - peak.getDate();
+
+  if (days < 0) {
+    months -= 1;
+    const prevMonthLastDay = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+    days += prevMonthLastDay;
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  const parts = [];
+  if (years > 0) parts.push(`${years}yr`);
+  if (months > 0) parts.push(`${months}m`);
+  if (days > 0) parts.push(`${days}d`);
+  return parts.length ? parts.join(" ") : "0d";
+}
 
 export default function ScreenerTable({ rows, selected, onSelect }) {
   const [sort, setSort] = useState({ key: "drawdown_pct", dir: -1 });
@@ -21,11 +64,12 @@ export default function ScreenerTable({ rows, selected, onSelect }) {
     name: "24%",
     sector: "12%",
     drawdown_pct: "10%",
+    duration_since_high: "10%",
     dilution_date: "12%",
     split_date: "12%",
     peak: "12%",
-    peak_date: "15%",
-    current: "15%",
+    peak_date: "12%",
+    current: "12%",
   };
 
   const baseCellStyle = {
@@ -41,6 +85,10 @@ export default function ScreenerTable({ rows, selected, onSelect }) {
     r.sort((a, b) => {
       const av = col.get(a);
       const bv = col.get(b);
+      // handle null/undefined gracefully
+      if (av == null && bv == null) return 0;
+      if (av == null) return -sort.dir;
+      if (bv == null) return sort.dir;
       if (av < bv) return -sort.dir;
       if (av > bv) return sort.dir;
       return 0;
@@ -94,6 +142,9 @@ export default function ScreenerTable({ rows, selected, onSelect }) {
               </td>
               <td className="dd" style={baseCellStyle}>
                 {r.drawdown_pct}%
+              </td>
+              <td className="num" style={baseCellStyle} title={r.peak_date}>
+                {calculateDurationSince(r.peak_date)}
               </td>
               <td className="muted-col" style={baseCellStyle}>
                 {r.dilution_date || "–"}
