@@ -58,6 +58,25 @@ export default function App() {
   // Horizontal resizer (sidebar width)
   const sidebarResizer = useResizer(770, 250, null);
 
+  // Detect small screens so inline px width doesn't break CSS media queries
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const m = window.matchMedia("(max-width: 768px)");
+    const onChange = (e) => setIsMobile(e.matches);
+
+    if (m.addEventListener) {
+      m.addEventListener("change", onChange);
+      return () => m.removeEventListener("change", onChange);
+    } else {
+      m.addListener(onChange);
+      return () => m.removeListener(onChange);
+    }
+  }, []);
+
   // Vertical resizer (chart height)
   const chartResizer = useVerticalResizer("60%", 150);
 
@@ -110,13 +129,17 @@ export default function App() {
 
   if (error) return <div className="error">Error: {error}</div>;
 
+  // Use full-width sidebar on small screens so media queries can take effect
+  const sidebarFlexBasis = isMobile ? "100%" : `${sidebarResizer.size}px`;
+
   return (
     <div className="app">
       <aside
         className="sidebar"
         style={{
-          flex: `0 0 ${sidebarResizer.size}px`,
+          flex: `0 0 ${sidebarFlexBasis}`,
           borderRightColor: sidebarResizer.isDragging ? "var(--accent)" : "var(--border)",
+          cursor: isMobile ? "default" : undefined,
         }}
         ref={sidebarResizer.elementRef}
       >
@@ -166,11 +189,11 @@ export default function App() {
         style={{
           flex: "0 0 4px",
           background: "var(--border)",
-          cursor: "col-resize",
+          cursor: isMobile ? "default" : "col-resize",
           transition: sidebarResizer.isDragging ? "none" : "background 0.2s",
           backgroundColor: sidebarResizer.isDragging ? "var(--accent)" : "var(--border)",
         }}
-        onMouseDown={sidebarResizer.onMouseDown}
+        onMouseDown={isMobile ? undefined : sidebarResizer.onMouseDown}
       />
 
       <main className="main">

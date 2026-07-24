@@ -12,10 +12,11 @@ import json
 import smtplib
 import html
 import re
+import math
 from datetime import datetime, timedelta
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
-from typing import Dict
+from typing import Dict, Optional, Tuple
 
 from . import config
 
@@ -149,6 +150,7 @@ def _table_header() -> str:
     """Return the HTML header row for the screener table."""
     return (
         "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th><th>Sector</th>"
+        "<th>Score</th>"
         "<th>Drawdown %</th><th>Price</th><th>High</th><th>High Date</th><th>Duration Since High</th>"
         "<th>P/E (5y)</th><th>D/E (5y)</th><th>ROE% (5y)</th>"
         "<th>ROA% (5y)</th><th>Revenue (5y)</th><th>Net Profit (5y)</th></tr>"
@@ -160,8 +162,13 @@ def _render_row(m: Dict, f: Dict) -> str:
 
     This extracts row formatting out of build_html to reduce its complexity.
     """
+    # compute an internal heuristic score and short rationale
+    score_val, rationale = score_stock(m, f)
+    score_html = format_score_html(score_val, rationale)
+
     return (
         "<tr><td>{symbol}</td><td>{name}</td><td>{sector}</td>"
+        "<td style='text-align:right'>{score}</td>"
         "<td style='color:#c00;text-align:right'>{dd}%</td>"
         "<td style='text-align:right'>{price}</td>"
         "<td style='text-align:right'>{peak}</td>"
@@ -177,6 +184,7 @@ def _render_row(m: Dict, f: Dict) -> str:
         symbol=m.get("symbol", ""),
         name=m.get("name", ""),
         sector=m.get("sector", ""),
+        score=score_html,
         dd=m.get("drawdown_pct", ""),
         price=m.get("current", ""),
         peak=m.get("peak", ""),
@@ -189,6 +197,117 @@ def _render_row(m: Dict, f: Dict) -> str:
         rev=_cell(f.get("revenue"), money=True, higher_is_better=True),
         np=_cell(f.get("net_profit"), money=True, higher_is_better=True),
     )
+
+
+def _normalize(value, min_v, max_v):
+    """Clamp then normalize value to 0..1"""
+    try:
+        v = float(value)
+    except Exception:
+        return 0.0
+    if math.isnan(v) or math.isinf(v):
+        return 0.0
+    if v <= min_v:
+        return 0.0
+    if v >= max_v:
+        return 1.0
+    return (v - min_v) / (max_v - min_v)
+
+
+def score_stock(m: Dict, f: Dict) -> Tuple[float, str]:
+    """
+    Internal heuristic scoring returning (score_0_10, short_rationale).
+
+    We combine several components:
+      - fundamentals (ROE, ROA, revenue, net profit): weight 0.5
+      - valuation & balance (PE low is better, D/E low is better): weight 0.25
+      - drawdown opportunity (bigger drawdown up to a point is more attractive): weight 0.25
+
+    Returns:
+        (score, rationale) where score is float 0..10 and rationale is a short text.
+    """
+    # Safely extract numbers from fundamentals dicts
+    def cur(k):
+        try:
+            v = (f.get(k) or {}).get("current")
+            return float(v) if v is not None else None
+        except Exception:
+            return None
+
+    roe = cur("roe")  # percent
+    roa = cur("roa")  # percent
+    rev = cur("revenue")  # absolute (money)
+    npf = cur("net_profit")  # absolute (money)
+    pe = cur("pe")  # absolute
+    de = cur("de")  # ratio
+
+    # Fundamentals sub-score (0..1)
+    roe_score = _normalize(roe if roe is not None else 0.0, 0.0, 30.0)
+    roa_score = _normalize(roa if roa is not None else 0.0, 0.0, 10.0)
+    rev_score = 1.0 if (isinstance(rev, (int, float)) and rev > 0) else 0.0
+    np_score = 1.0 if (isinstance(npf, (int, float)) and npf > 0) else 0.0
+    fundamentals = (0.5 * roe_score + 0.3 * roa_score + 0.1 * rev_score + 0.1 * np_score)
+
+    # Valuation sub-score (0..1): lower PE better up to some max; D/E lower better
+    pe_score = 1.0 - _normalize(pe if pe is not None else 100.0, 5.0, 50.0)
+    de_for_norm = de if (isinstance(de, (int, float)) and not math.isnan(de)) else 5.0
+    de_score = 1.0 - _normalize(de_for_norm, 0.0, 3.0)
+    valuation = max(0.0, min(1.0, 0.7 * pe_score + 0.3 * de_score))
+
+    # Drawdown: prefer some drawdown as opportunity but penalize extremely large drawdowns
+    try:
+        dd = float(m.get("drawdown_pct", 0.0))
+    except Exception:
+        dd = 0.0
+    dd_clamped = max(0.0, min(100.0, dd))
+    if dd_clamped <= 10:
+        dd_score = dd_clamped / 50.0
+    elif dd_clamped <= 50:
+        dd_score = 0.2 + (dd_clamped - 10) / 40.0 * 0.6
+    elif dd_clamped <= 80:
+        dd_score = 0.8 + (80 - dd_clamped) / 30.0 * 0.2
+    else:
+        dd_score = 0.2 * max(0.0, (100.0 - dd_clamped) / 20.0)
+    dd_score = max(0.0, min(1.0, dd_score))
+
+    # Combine with weights
+    total = 0.50 * fundamentals + 0.25 * valuation + 0.25 * dd_score
+    score_0_10 = round(total * 10.0, 1)
+
+    # Short rationale
+    rationale_parts = []
+    if roe is not None:
+        try:
+            rationale_parts.append(f"ROE {roe:.0f}%")
+        except Exception:
+            rationale_parts.append(f"ROE {roe}")
+    if pe is not None:
+        try:
+            rationale_parts.append(f"PE {pe:.0f}")
+        except Exception:
+            rationale_parts.append(f"PE {pe}")
+    rationale_parts.append(f"DD {dd:.0f}%")
+    rationale = ", ".join(rationale_parts[:3])
+
+    return float(score_0_10), rationale
+
+
+def format_score_html(score: float, rationale: str) -> str:
+    """Return an HTML fragment for the score with color and tooltip."""
+    try:
+        s = float(score)
+    except Exception:
+        s = 0.0
+    if s >= 8.0:
+        color = "#006400"
+    elif s >= 6.0:
+        color = "#228B22"
+    elif s >= 4.0:
+        color = "#DAA520"
+    else:
+        color = "#c00"
+    return "<span title='{}' style='color:{};font-weight:600'>{:.1f}</span>".format(
+        html.escape(rationale), color, s)
 
 
 def build_html(screener: Dict, news: Dict) -> str:
