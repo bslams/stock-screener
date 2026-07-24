@@ -99,10 +99,107 @@ function cellWithHighlight(m, suffix = "", money = false, higher_is_better = nul
   return `${currentHTML} <span style="color:#888">(${avg5Display})</span>`;
 }
 
+// Normalize value to 0..1 range
+function _normalize(value, minV, maxV) {
+  try {
+    const v = Number(value);
+    if (!Number.isFinite(v)) return 0.0;
+    if (v <= minV) return 0.0;
+    if (v >= maxV) return 1.0;
+    return (v - minV) / (maxV - minV);
+  } catch {
+    return 0.0;
+  }
+}
+
+// Compute 0-10 score for a stock based on fundamentals and valuation
+function scoreStock(row) {
+  // Safely extract metrics
+  function cur(k) {
+    try {
+      const v = row.fundamentals && row.fundamentals[k] && row.fundamentals[k].current;
+      return typeof v === "number" ? v : null;
+    } catch {
+      return null;
+    }
+  }
+
+  const roe = cur("roe");
+  const roa = cur("roa");
+  const rev = cur("revenue");
+  const npf = cur("net_profit");
+  const pe = cur("pe");
+  const pbv = cur("pbv");
+  const de = cur("de");
+  const dd = typeof row.drawdown_pct === "number" ? row.drawdown_pct : 0.0;
+
+  // Fundamentals sub-score (0..1)
+  const roeScore = _normalize(roe !== null ? roe : 0.0, 0.0, 30.0);
+  const roaScore = _normalize(roa !== null ? roa : 0.0, 0.0, 10.0);
+  const revScore = typeof rev === "number" && rev > 0 ? 1.0 : 0.0;
+  const npScore = typeof npf === "number" && npf > 0 ? 1.0 : 0.0;
+  const fundamentals = 0.5 * roeScore + 0.3 * roaScore + 0.1 * revScore + 0.1 * npScore;
+
+  // Valuation sub-score (0..1)
+  const peScore = 1.0 - _normalize(pe !== null ? pe : 100.0, 5.0, 50.0);
+  const pbvScore = 1.0 - _normalize(pbv !== null ? pbv : 5.0, 0.0, 5.0);
+  const deForNorm = typeof de === "number" && Number.isFinite(de) ? de : 5.0;
+  const deScore = 1.0 - _normalize(deForNorm, 0.0, 3.0);
+  const valuation = Math.max(0.0, Math.min(1.0, 0.6 * peScore + 0.3 * pbvScore + 0.1 * deScore));
+
+  // Drawdown sub-score (0..1)
+  const ddClamped = Math.max(0.0, Math.min(100.0, dd));
+  let ddScore;
+  if (ddClamped <= 10) {
+    ddScore = ddClamped / 50.0;
+  } else if (ddClamped <= 50) {
+    ddScore = 0.2 + ((ddClamped - 10) / 40.0) * 0.6;
+  } else if (ddClamped <= 80) {
+    ddScore = 0.8 + ((80 - ddClamped) / 30.0) * 0.2;
+  } else {
+    ddScore = 0.2 * Math.max(0.0, (100.0 - ddClamped) / 20.0);
+  }
+  ddScore = Math.max(0.0, Math.min(1.0, ddScore));
+
+  // Combine with weights
+  const total = 0.5 * fundamentals + 0.25 * valuation + 0.25 * ddScore;
+  const score010 = Math.round(total * 10.0 * 10) / 10;
+
+  // Short rationale
+  const rationaleParts = [];
+  if (roe !== null) {
+    rationaleParts.push(`ROE ${roe.toFixed(0)}%`);
+  }
+  if (pe !== null) {
+    rationaleParts.push(`PE ${pe.toFixed(0)}`);
+  }
+  rationaleParts.push(`DD ${dd.toFixed(0)}%`);
+  const rationale = rationaleParts.slice(0, 3).join(", ");
+
+  return { score: score010, rationale };
+}
+
+// Format score with color and tooltip
+function formatScoreCell(row) {
+  const { score, rationale } = scoreStock(row);
+  let color;
+  if (score >= 8.0) {
+    color = "#006400";
+  } else if (score >= 6.0) {
+    color = "#228B22";
+  } else if (score >= 4.0) {
+    color = "#DAA520";
+  } else {
+    color = "#c00";
+  }
+  return `<span title="${rationale.replace(/"/g, "&quot;")}" style="color:${color};font-weight:600">${score.toFixed(1)}</span>`;
+}
+
 const COLS = [
   { key: "symbol", label: "Symbol", cls: "", cell: (r) => r.symbol, sort: (r) => r.symbol },
   { key: "name", label: "Name", cls: "", cell: (r) => r.name || "–", sort: (r) => (r.name || "").toLowerCase() },
   { key: "sector", label: "Sector", cls: "muted-col", cell: (r) => r.sector || "–", sort: (r) => (r.sector || "").toLowerCase() },
+  { key: "score", label: "Score", cls: "num", html: true, cell: (r) => formatScoreCell(r), sort: (r) => scoreStock(r).score },
   { key: "drawdown_pct", label: "DD %", cls: "dd", cell: (r) => (typeof r.drawdown_pct === "number" ? r.drawdown_pct + "%" : "–"), sort: (r) => r.drawdown_pct },
   { key: "current", label: "Price", cls: "num", cell: (r) => r.current, sort: (r) => r.current },
   { key: "peak", label: "High", cls: "num", cell: (r) => r.peak, sort: (r) => r.peak },
@@ -113,6 +210,9 @@ const COLS = [
   { key: "pe5", label: "P/E (5y)", cls: "num muted-col", html: true,
     cell: (r) => cellWithHighlight(metric(r, "pe"), "", false, false),
     sort: (r) => mval(r, "pe", "current") },
+  { key: "pbv5", label: "P/BV (5y)", cls: "num muted-col", html: true,
+    cell: (r) => cellWithHighlight(metric(r, "pbv"), "", false, false),
+    sort: (r) => mval(r, "pbv", "current") },
   { key: "de5", label: "D/E (5y)", cls: "num muted-col", html: true,
     cell: (r) => cellWithHighlight(metric(r, "de"), "", false, false),
     sort: (r) => mval(r, "de", "current") },
@@ -136,6 +236,7 @@ export default function ResultsTable({ rows, selected, onSelect }) {
     symbol: 80,
     name: 150,
     sector: 100,
+    score: 80,
     drawdown_pct: 80,
     current: 80,
     peak: 80,
@@ -144,6 +245,7 @@ export default function ResultsTable({ rows, selected, onSelect }) {
     dilution_date: 100,
     split_date: 100,
     pe5: 120,
+    pbv5: 120,
     de5: 120,
     roe5: 120,
     roa5: 120,

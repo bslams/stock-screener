@@ -152,7 +152,7 @@ def _table_header() -> str:
         "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th><th>Sector</th>"
         "<th>Score</th>"
         "<th>Drawdown %</th><th>Price</th><th>High</th><th>High Date</th><th>Duration Since High</th>"
-        "<th>P/E (5y)</th><th>D/E (5y)</th><th>ROE% (5y)</th>"
+        "<th>P/E (5y)</th><th>P/BV (5y)</th><th>D/E (5y)</th><th>ROE% (5y)</th>"
         "<th>ROA% (5y)</th><th>Revenue (5y)</th><th>Net Profit (5y)</th></tr>"
     )
 
@@ -175,6 +175,7 @@ def _render_row(m: Dict, f: Dict) -> str:
         "<td style='text-align:right'>{peak_date}</td>"
         "<td style='text-align:right'>{duration}</td>"
         "<td style='text-align:right'>{pe}</td>"
+        "<td style='text-align:right'>{pbv}</td>"
         "<td style='text-align:right'>{de}</td>"
         "<td style='text-align:right'>{roe}</td>"
         "<td style='text-align:right'>{roa}</td>"
@@ -191,6 +192,7 @@ def _render_row(m: Dict, f: Dict) -> str:
         peak_date=m.get("peak_date", ""),
         duration=_calculate_duration(m.get("peak_date")),
         pe=_cell(f.get("pe"), higher_is_better=False),
+        pbv=_cell(f.get("pbv"), higher_is_better=False),
         de=_cell(f.get("de"), higher_is_better=False),
         roe=_cell(f.get("roe"), "%", higher_is_better=True),
         roa=_cell(f.get("roa"), "%", higher_is_better=True),
@@ -248,11 +250,15 @@ def score_stock(m: Dict, f: Dict) -> Tuple[float, str]:
     np_score = 1.0 if (isinstance(npf, (int, float)) and npf > 0) else 0.0
     fundamentals = (0.5 * roe_score + 0.3 * roa_score + 0.1 * rev_score + 0.1 * np_score)
 
-    # Valuation sub-score (0..1): lower PE better up to some max; D/E lower better
+    # Valuation sub-score (0..1): lower PE and lower P/BV better up to some max; D/E lower better
     pe_score = 1.0 - _normalize(pe if pe is not None else 100.0, 5.0, 50.0)
+    # P/BV: lower is better; normalize against 0..5 (values >5 considered poor)
+    pbv = cur("pbv")
+    pbv_score = 1.0 - _normalize(pbv if pbv is not None else 5.0, 0.0, 5.0)
     de_for_norm = de if (isinstance(de, (int, float)) and not math.isnan(de)) else 5.0
     de_score = 1.0 - _normalize(de_for_norm, 0.0, 3.0)
-    valuation = max(0.0, min(1.0, 0.7 * pe_score + 0.3 * de_score))
+    # Combine PE, P/BV, and D/E with weights (PE heavier)
+    valuation = max(0.0, min(1.0, 0.6 * pe_score + 0.3 * pbv_score + 0.1 * de_score))
 
     # Drawdown: prefer some drawdown as opportunity but penalize extremely large drawdowns
     try:
