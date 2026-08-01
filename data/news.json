@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-01 13:10 UTC",
+  "generated_at": "2026-08-01 23:17 UTC",
   "ranking": "most-popular (cross-source coverage, last 30h)",
   "sections": [
     {
@@ -7,58 +7,42 @@
       "items": [
         {
           "source": "Investing.com",
-          "title": "After FIVE 50%+ wins in July, a new list of AI picks for August IS LIVE NOW",
-          "link": "https://www.investing.com/news/stock-market-news/after-five-50-wins-in-july-a-new-list-of-ai-picks-for-august-is-live-now-4829572",
-          "published": "2026-08-01 07:37:58",
-          "popularity": 31,
-          "summary": "After FIVE 50%+ wins in July, a new list of AI picks for August IS LIVE NOW"
-        },
-        {
-          "source": "Investing.com",
-          "title": "With Situational Awareness AI deal, Citadel\u2019s Griffin rides to the rescue again",
-          "link": "https://www.investing.com/news/stock-market-news/with-situational-awareness-ai-deal-citadels-griffin-rides-to-the-rescue-again-4829437",
-          "published": "2026-08-01 10:00:32",
-          "popularity": 25,
-          "summary": "With Situational Awareness AI deal, Citadel\u2019s Griffin rides to the rescue again"
-        },
-        {
-          "source": "Investing.com",
           "title": "European stocks: Is the AI momentum unwind coming to an end?",
           "link": "https://www.investing.com/news/stock-market-news/european-stocks-is-the-ai-momentum-unwind-coming-to-an-end-4829621",
           "published": "2026-08-01 12:03:08",
-          "popularity": 19,
+          "popularity": 22,
           "summary": "European stocks: Is the AI momentum unwind coming to an end?"
         },
         {
           "source": "Investing.com",
-          "title": "Will SpaceX paint its rocket pink? Investor questions go beyond Moon and Mars ahead of first results",
-          "link": "https://www.investing.com/news/stock-market-news/will-spacex-paint-its-rocket-pink-investor-questions-go-beyond-moon-and-mars-ahead-of-first-results-4829589",
-          "published": "2026-08-01 10:06:54",
+          "title": "US bars imports from 43 more companies over China\u2019s alleged forced labor involving Uyghurs",
+          "link": "https://www.investing.com/news/stock-market-news/us-bars-imports-from-43-more-companies-over-chinas-alleged-forced-labor-involving-uyghurs-4829635",
+          "published": "2026-08-01 14:24:36",
+          "popularity": 21,
+          "summary": "US bars imports from 43 more companies over China\u2019s alleged forced labor involving Uyghurs"
+        },
+        {
+          "source": "Investing.com",
+          "title": "US Justice Department subpoenas New York Times freelancer over North Korea story, paper says",
+          "link": "https://www.investing.com/news/stock-market-news/us-justice-department-subpoenas-new-york-times-freelancer-over-north-korea-story-paper-says-4829645",
+          "published": "2026-08-01 19:12:30",
           "popularity": 17,
-          "summary": "Will SpaceX paint its rocket pink? Investor questions go beyond Moon and Mars ahead of first results"
+          "summary": "US Justice Department subpoenas New York Times freelancer over North Korea story, paper says"
         },
         {
           "source": "Investing.com",
-          "title": "Soccer-Infantino\u2019s FIFA future in jeopardy after private equity gamble backfires",
-          "link": "https://www.investing.com/news/stock-market-news/soccerinfantinos-fifa-future-in-jeopardy-after-private-equity-gamble-backfires-4829585",
-          "published": "2026-08-01 09:54:31",
-          "popularity": 13,
-          "summary": "Soccer-Infantino\u2019s FIFA future in jeopardy after private equity gamble backfires"
-        },
-        {
-          "source": "Investing.com",
-          "title": "BofA\u2019s Hartnett calls Fed \u2019nakedly dovish,\u2019 urges retreat from risk assets",
-          "link": "https://www.investing.com/news/stock-market-news/bofas-hartnett-calls-fed-nakedly-dovish-urges-retreat-from-risk-assets-4829583",
-          "published": "2026-08-01 09:45:18",
-          "popularity": 12,
-          "summary": "BofA\u2019s Hartnett calls Fed \u2019nakedly dovish,\u2019 urges retreat from risk assets"
+          "title": "What does the China reset mean for the Nike business?",
+          "link": "https://www.investing.com/news/stock-market-news/what-does-the-china-reset-mean-for-the-nike-business-4829652",
+          "published": "2026-08-01 20:22:51",
+          "popularity": 16,
+          "summary": "What does the China reset mean for the Nike business?"
         },
         {
           "source": "Investing.com",
           "title": "History suggests rotational volatility should slow down in coming weeks: GS",
           "link": "https://www.investing.com/news/stock-market-news/history-suggests-rotational-volatility-should-slow-down-in-coming-weeks-gs-4829590",
           "published": "2026-08-01 10:19:46",
-          "popularity": 10,
+          "popularity": 11,
           "summary": "History suggests rotational volatility should slow down in coming weeks: GS"
         },
         {
@@ -74,16 +58,32 @@
           "title": "BYD\u2019s sales rise for third month, buoyed by exports",
           "link": "https://www.investing.com/news/stock-market-news/byds-sales-rise-for-third-month-buoyed-by-exports-4829603",
           "published": "2026-08-01 11:06:41",
-          "popularity": 8,
+          "popularity": 9,
           "summary": "BYD\u2019s sales rise for third month, buoyed by exports"
         },
         {
           "source": "Investing.com",
-          "title": "Should you invest in the stock market now? UBS weighs in",
-          "link": "https://www.investing.com/news/stock-market-news/should-you-invest-in-the-stock-market-now-ubs-weighs-in-4829574",
-          "published": "2026-08-01 07:58:04",
-          "popularity": 3,
-          "summary": "Should you invest in the stock market now? UBS weighs in"
+          "title": "CTA Nasdaq de-risking appears largely complete: BofA",
+          "link": "https://www.investing.com/news/stock-market-news/cta-nasdaq-derisking-appears-largely-complete-bofa-4829628",
+          "published": "2026-08-01 13:56:30",
+          "popularity": 8,
+          "summary": "CTA Nasdaq de-risking appears largely complete: BofA"
+        },
+        {
+          "source": "Investing.com",
+          "title": "How will adjustment in Japanese stocks impact the USD/JPY?",
+          "link": "https://www.investing.com/news/stock-market-news/how-will-adjustment-in-japanese-stocks-impact-the-usdjpy-4829655",
+          "published": "2026-08-01 23:01:59",
+          "popularity": 7,
+          "summary": "How will adjustment in Japanese stocks impact the USD/JPY?"
+        },
+        {
+          "source": "Investing.com",
+          "title": "WestJet begins flight cancellations ahead of strike",
+          "link": "https://www.investing.com/news/stock-market-news/westjet-begins-flight-cancellations-ahead-of-strike-4829644",
+          "published": "2026-08-01 18:54:30",
+          "popularity": 7,
+          "summary": "WestJet begins flight cancellations ahead of strike"
         }
       ]
     },
@@ -92,83 +92,83 @@
       "items": [
         {
           "source": "Yahoo Finance",
-          "title": "Mortgage and refinance interest rates today, Friday, July 31, 2026: Mortgage rates find more room to fall",
-          "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-friday-july-31-2026-mortgage-rates-find-more-room-to-fall-100000678.html",
-          "published": "2026-07-31T10:00:00Z",
+          "title": "Microsoft\u2019s AI Cybersecurity Push Could Become a Major Growth Driver for MSFT Stock",
+          "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-ai-cybersecurity-push-could-160912618.html",
+          "published": "2026-08-01T16:09:12Z",
+          "popularity": 35,
+          "summary": "Hackers are using AI to create faster and more effective attacks. The company's new security technology uses AI agents that can watch for risks, investigate possible attacks, and help firms fix security problems. In Q4, the company posted revenue of $90 billion, well above analysts' expectations of $87.62 billion."
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Warren Buffett's Berkshire Could Buy Almost Any S&P 500 Company With Its $397 Billion Cash Pile, but Keeps Waiting for a Better Price",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/warren-buffetts-berkshire-could-buy-220500371.html",
+          "published": "2026-08-01T22:05:00Z",
+          "popularity": 34,
+          "summary": "Should you buy stock in Berkshire Hathaway right now? Before you buy stock in Berkshire Hathaway, consider this: The Motley Fool Stock Advisor analyst team just identified what they believe are the 10 best stocks for investors to buy now\u2026 and Berkshire Hathaway wasn't one of them. The Motley Fool has positions in and recommends Berkshire Hathaway."
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Dow Jones Futures: Market Rebounds, Now Watch For This; SpaceX, AMD, Sandisk, Eli Lilly Earnings Loom",
+          "link": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-spacex-amd-sandisk-eli-lilly-earnings-loom/?src=A00220&yptr=yahoo",
+          "published": "2026-08-01T21:58:20Z",
+          "popularity": 33,
+          "summary": "Dow Jones Futures: Market Rebounds, Now Watch For This; SpaceX, AMD, Sandisk, Eli Lilly Earnings Loom"
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "GE Aerospace, AI Play Lead Five Stocks Near Buy Points",
+          "link": "https://www.investors.com/news/ge-aerospace-ai-play-netapp-lead-5-stocks-near-buy-points/?src=A00220&yptr=yahoo",
+          "published": "2026-08-01T15:22:10Z",
+          "popularity": 33,
+          "summary": "GE Aerospace, AI Play Lead Five Stocks Near Buy Points"
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Google Piles On Off-Balance-Sheet Risk to Fuel Its AI Chip Push",
+          "link": "https://finance.yahoo.com/technology/ai/articles/google-piles-off-balance-sheet-153002569.html",
+          "published": "2026-08-01T15:30:02Z",
           "popularity": 31,
-          "summary": "A 30-year fixed-rate mortgage is a good choice if you want a lower mortgage payment and the predictability that comes with having a fixed rate. Just know that your rate will be higher than if you choose a shorter term, and you will pay significantly more in interest over the years. With today's high mortgage rates and home prices, it is a good time to get a VA loan."
+          "summary": "Story Continues The Commitments Keep Growing The guarantees are only one piece of Google's expanding AI infrastructure commitments. Taken together, Alphabet's off-balance-sheet commitments tied to its AI infrastructure buildout now exceed $150 billion ( Nikkei puts the figure closer to $250 billion). With roughly $185 billion in annual operating cash flow, Alphabet has the financial strength to support these commitments, and the guarantees help accelerate TPU adoption in an increasingly competitive AI market."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Host Hotels & Resorts Stock Outlook: Is Wall Street Bullish or Bearish?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/host-hotels-resorts-stock-outlook-113433837.html",
-          "published": "2026-07-31T11:34:33Z",
+          "title": "Why This High-Yield Stock Fund Should Replace Covered Call ETFs\u2026 At Least for a While",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/why-high-yield-stock-fund-150002183.html",
+          "published": "2026-08-01T15:00:02Z",
           "popularity": 29,
-          "summary": "Host Hotels & Resorts Stock Outlook: Is Wall Street Bullish or Bearish? www.barchart.com Host Hotels & Resorts has outperformed the broader market over the past year as investors cheered the company's exposure to the 2026 FIFA World Cup travel boom. On July 23, Wells Fargo analyst James Feldman maintained a \"Buy\" rating on Host Hotels & Resorts and raised his price target to $26 from $25."
+          "summary": "However, I now have a real case to make for rotating out of covered call ETFs (JEPI, DIVO, XYLD) and into a low-volatility, pure-dividend vehicle like the Global X SuperDividend U.S. ETF (DIV). In a market like this, income is not likely to be as stable as usual. Take a look at DIV as a potential differentiator versus covered call ETFs."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Gold prices today, Friday, July 31, 2026: Gold price finally breaks above $4,100 as U.S. paused airstrikes overnight",
-          "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-prices-today-friday-july-31-2026-gold-price-finally-breaks-above-4100-as-us-paused-airstrikes-overnight-123436216.html",
-          "published": "2026-07-31T12:34:36Z",
-          "popularity": 28,
-          "summary": "Your risk tolerance and current mix of financial versus hard assets can guide you to an appropriate allocation, according to Winmill. If you have no home equity and your wealth is primarily in financial assets, you can set your gold allocation higher. Learn the difference, the historical price of gold, and the current dynamics."
+          "title": "XLV vs. IBBQ: Is Broad Healthcare Exposure or Biotech Growth the Better ETF Buy?",
+          "link": "https://finance.yahoo.com/healthcare/articles/xlv-vs-ibbq-broad-healthcare-213101526.html",
+          "published": "2026-08-01T21:31:01Z",
+          "popularity": 25,
+          "summary": "XLV vs. IBBQ: Is Broad Healthcare Exposure or Biotech Growth the Better ETF Buy? What's inside Launched in 1998, XLV tracks the Health Care Select Sector Index, giving investors broad exposure to the healthcare industry within the S&P 500. XLV vs. IBBQ: Is Broad Healthcare Exposure or Biotech Growth the Better ETF Buy?"
         },
         {
           "source": "Yahoo Finance",
-          "title": "Newmont Stock Outlook: Is Wall Street Bullish or Bearish?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/newmont-stock-outlook-wall-street-110048605.html",
-          "published": "2026-07-31T11:00:48Z",
-          "popularity": 27,
-          "summary": "Newmont Stock Outlook: Is Wall Street Bullish or Bearish? Newmont has glittered over the past year, delivering standout gains that have comfortably outpaced both the broader market and its industry benchmark. Recently, Barclays reaffirmed its \"Overweight\" rating on Newmont while trimming its price target slightly to $124 from $125, citing the company's continued strong shareholder returns."
+          "title": "3 High-Yield Energy Stocks to Buy With $1,000 Right Now and Hold Through 2030",
+          "link": "https://finance.yahoo.com/energy/articles/3-high-yield-energy-stocks-213500144.html",
+          "published": "2026-08-01T21:35:00Z",
+          "popularity": 24,
+          "summary": "Demand for energy is more important to their financial performance than commodity prices. Enbridge's dividend yield is 4.9%. Before you buy stock in Enterprise Products Partners, consider this: The Motley Fool Stock Advisor analyst team just identified what they believe are the 10 best stocks for investors to buy now\u2026 and Enterprise Products Partners wasn't one of them."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Do Wall Street Analysts Like Baxter International Stock?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-baxter-international-112329216.html",
-          "published": "2026-07-31T11:23:29Z",
-          "popularity": 26,
-          "summary": "Do Wall Street Analysts Like Baxter International Stock? Worldwide sales grew 5% on both a reported and organic basis to $2.96 billion, with growth across all segments and divisions led by strength in Infusion Therapies & Platforms and Advanced Surgery. www.barchart.com The consensus has been consistent over the past months."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Are Wall Street Analysts Predicting United Airlines Stock Will Climb or Sink?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-predicting-united-110815253.html",
-          "published": "2026-07-31T11:08:15Z",
-          "popularity": 26,
-          "summary": "Are Wall Street Analysts Predicting United Airlines Stock Will Climb or Sink? UAL stock has rallied 36.9% over the past 52 weeks and 10.5% on a YTD basis. Encouraged by the solid performance, the company raised its full-year 2026 adjusted EPS guidance to a range of $9 to $11, while highlighting continued investments in its customer experience and network."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Do Wall Street Analysts Like Invitation Homes Stock?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-invitation-homes-105524639.html",
-          "published": "2026-07-31T10:55:24Z",
-          "popularity": 26,
-          "summary": "Learn more Invitation Homes company logo By piter2121 Valued at a market cap of $17.9 billion, Invitation Homes Inc. (INVH) is the largest owner and operator of single-family rental homes in the United States. Shares of this residential REIT found themselves on the wrong side of the market over the past year, declining 5.5%, while the broader S&P 500 Index ($SPX) has surged 16.9%. On the date of publication, Kritika Sarmah did not have (either directly or indirectly) positions in any of the securities mentioned in this article."
+          "title": "Hoping for Lower Prices at the Gas Pump? After Exxon Doubles Profits, CEO Darren Woods Says \u2018I Wouldn\u2019t Hold My Breath.\u2019",
+          "link": "https://finance.yahoo.com/energy/articles/hoping-lower-prices-gas-pump-151502283.html",
+          "published": "2026-08-01T15:15:02Z",
+          "popularity": 23,
+          "summary": "During Q2 of 2026, profits at Exxon more than doubled, while Chevron's profits more than quadrupled. But while oil companies are raking in profits, ExxonMobil CEO Darren Woods warns that US consumers \u2013 who have been feeling the pinch of gas prices hovering around $4 per gallon \u2013 shouldn't anticipate relief at the pump anytime soon. The US-Iran conflict, now in its sixth month, has severely disrupted oil flows through the Strait of Hormuz, which previously handled roughly one-fifth of global crude (CLU26) and natural gas (NGU26) shipments."
         },
         {
           "source": "Yahoo Finance",
           "title": "Mortgage and refinance interest rates today, Saturday, August 1, 2026: Rates higher than Friday",
           "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-saturday-august-1-2026-rates-higher-than-friday-100000052.html",
           "published": "2026-08-01T10:00:00Z",
-          "popularity": 25,
+          "popularity": 23,
           "summary": "Read more: Weekly survey of mortgage lenders with the lowest rates: Pushing higher Today's mortgage rates Here are the current mortgage rates today, Saturday, August 1, 2026 , according to the latest Zillow data: 30-year fixed: 6.65% 20-year fixed: 6.33% 15-year fixed: 6.01% 5/1 ARM: 6.65% 7/1 ARM: 6.18% 30-year VA: 6.11% 15-year VA: 5.83% 5/1 VA: 5.95% Remember, these are the national averages and are rounded to the nearest hundredth. A 30-year fixed term comes with a higher rate than a shorter fixed term, and it's higher than the intro rate to a 30-year ARM. The main advantage is..."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Silver prices today, Friday, July 31, 2026: Silver briefly rises above $59 after U.S. pauses airstrikes",
-          "link": "https://finance.yahoo.com/personal-finance/investing/article/silver-prices-today-friday-july-31-2026-silver-briefly-rises-above-59-after-us-pauses-airstrikes-124419446.html",
-          "published": "2026-07-31T12:44:19Z",
-          "popularity": 25,
-          "summary": "Learn more: How to avoid taxes when investing in silver Price of silver chart Whether you're tracking the price of silver since last month or last year, the price-of-silver chart below shows the precious metal's value journey so far this year. ( SI=F ) Go deeper with AlphaSpace 57.79 -1.23 (-2.09%) At close: July 31 at 4:59:48 PM EDT More silver coverage from the Yahoo Finance team: 5 ways to invest in silver for beginners Silver price volatility: What to know and how to invest in 2026 Silver vs. gold: Which metal made investors more money in the last 50..."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Arista Networks\u2019 Huge AI Sales, Upcoming Earnings Lift Shares",
-          "link": "https://finance.yahoo.com/technology/ai/articles/arista-networks-huge-ai-sales-110555078.html",
-          "published": "2026-07-31T11:05:55Z",
-          "popularity": 25,
-          "summary": "Arista Networks has been a top-rated stock at MoneyFlows for years. The blue bar below shows when ANET was a top pick in the last five years\u2026this is a Big Money outlier: ANET's last five years are littered with outlier inflow signals, producing a return of 376% since the signal on Nov. 9, 2021. Big Money buying in the shares is signaling to take notice."
         }
       ]
     },
@@ -177,83 +177,83 @@
       "items": [
         {
           "source": "MarketWatch",
-          "title": "3 Wall Street strategists on the question every investor is asking: Is the worst over for the stock market?",
-          "link": "https://www.marketwatch.com/story/3-wall-street-strategists-on-the-question-every-investor-is-asking-is-the-worst-over-for-the-stock-market-0c06aac4?mod=mw_rss_topstories",
-          "published": "Sat, 01 Aug 2026 12:00:00 GMT",
-          "popularity": 25,
-          "summary": "Wall Street just limped through its roughest stretch in months, and every investor is asking the same nervous question: Is the worst over in the stock market, or is the selloff just getting started?"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "Loyalists may miss the old Southwest. Wall Street loves the new one.",
-          "link": "https://www.marketwatch.com/story/loyalists-may-miss-the-old-southwest-wall-street-loves-the-new-one-fab88537?mod=mw_rss_topstories",
-          "published": "Sat, 01 Aug 2026 12:00:00 GMT",
-          "popularity": 22,
-          "summary": "The airline is \u2018getting on with the times,\u2019 one fund manager says"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "How much should an AI agent cost? No one can agree \u2014 and it\u2019s creating chaos.",
-          "link": "https://www.marketwatch.com/story/how-much-should-an-ai-agent-cost-no-one-can-agree-and-its-creating-chaos-288d741e?mod=mw_rss_topstories",
-          "published": "Sat, 01 Aug 2026 12:30:00 GMT",
+          "title": "My girlfriend is 62. Can she claim her late husband\u2019s full Social Security benefit \u2014 or does she have to wait?",
+          "link": "https://www.marketwatch.com/story/my-girlfriend-is-62-can-she-claim-her-late-husbands-full-social-security-benefit-or-does-she-have-to-wait-315c0fa1?mod=mw_rss_topstories",
+          "published": "Sat, 01 Aug 2026 22:00:00 GMT",
           "popularity": 21,
-          "summary": "Enterprise software providers are navigating uncharted waters as they experiment with different monetization methods."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "The Iran war sent investors into fertilizer stocks \u2014 but here\u2019s the China risk everyone\u2019s missing",
-          "link": "https://www.marketwatch.com/story/the-iran-war-sent-investors-into-fertilizer-stocks-but-heres-the-china-risk-everyones-missing-7be93b9d?mod=mw_rss_topstories",
-          "published": "Sat, 01 Aug 2026 11:30:00 GMT",
-          "popularity": 20,
-          "summary": "The fertilizer trade as it relates to the Iran war and the Strait of Hormuz is really three trades pointed in different directions."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "Here\u2019s what\u2019s worth streaming in August 2026 on Netflix, Hulu, HBO Max and more",
-          "link": "https://www.marketwatch.com/story/heres-whats-worth-streaming-in-august-2026-on-netflix-hulu-hbo-max-and-more-21b78a08?mod=mw_rss_topstories",
-          "published": "Sat, 01 Aug 2026 13:01:00 GMT",
-          "popularity": 18,
-          "summary": "Turn off your brain and enjoy new seasons of Apple\u2019s \u2018Ted Lasso,\u2019 Amazon\u2019s \u2018Reacher,\u2019 Netflix\u2019s \u2018Outer Banks\u2019 and much more"
+          "summary": "\u201cHer husband passed away 10 years ago. They had been married for more than 20 years.\u201d"
         },
         {
           "source": "MarketWatch",
           "title": "If Social Security\u2019s funding crisis is the elephant in the room, this is the mouse everyone has overlooked. You have been warned.",
           "link": "https://www.marketwatch.com/story/if-social-securitys-funding-crisis-is-the-elephant-in-the-room-this-is-the-mouse-everyone-has-overlooked-you-have-been-warned-b95c450d?mod=mw_rss_topstories",
-          "published": "Sat, 01 Aug 2026 11:15:00 GMT",
-          "popularity": 16,
+          "published": "Sat, 01 Aug 2026 21:15:00 GMT",
+          "popularity": 19,
           "summary": "\u201cDelaying Social Security until 70 results in an increased monthly payment \u2014 and that comes with proportionally higher cost-of-living adjustments.\u201d"
         },
         {
           "source": "MarketWatch",
-          "title": "My girlfriend is 62. Can she claim her late husband\u2019s full Social Security benefit \u2014 or does she have to wait?",
-          "link": "https://www.marketwatch.com/story/my-girlfriend-is-62-can-she-claim-her-late-husbands-full-social-security-benefit-or-does-she-have-to-wait-315c0fa1?mod=mw_rss_topstories",
-          "published": "Sat, 01 Aug 2026 12:15:00 GMT",
+          "title": "I\u2019m 75 and afraid to let my retirement fund dip below $1 million. Am I being too conservative?",
+          "link": "https://www.marketwatch.com/story/im-75-and-afraid-to-let-my-retirement-fund-dip-below-1-million-am-i-being-too-aggressive-6b780ef9?mod=mw_rss_topstories",
+          "published": "Sat, 01 Aug 2026 16:41:00 GMT",
+          "popularity": 16,
+          "summary": "Spending down assets can be unsettling after a lifetime of saving."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "My financial adviser says I don\u2019t need a tax-efficient withdrawal plan for my $2.3 million portfolio. Is that madness?",
+          "link": "https://www.marketwatch.com/story/its-a-high-price-to-pay-my-adviser-says-i-dont-need-a-withdrawal-plan-for-my-2-3-million-portfolio-is-he-right-06cb1eb2?mod=mw_rss_topstories",
+          "published": "Sat, 01 Aug 2026 17:15:00 GMT",
+          "popularity": 15,
+          "summary": "\u201cHis proposal involves a proprietary equity hedge strategy to manage $700,000 of my assets.\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "\u2018We have always been civil\u2019: My sister refuses to replace me as executor. Can I step down before she dies?",
+          "link": "https://www.marketwatch.com/story/we-have-always-been-civil-my-sister-refuses-to-replace-me-as-executor-can-i-step-down-before-she-dies-84a835a9?mod=mw_rss_topstories",
+          "published": "Sat, 01 Aug 2026 21:00:00 GMT",
           "popularity": 14,
-          "summary": "\u201cHer husband passed away 10 years ago. They had been married for more than 20 years.\u201d"
+          "summary": "\u201cI haven\u2019t seen my sister since our mother\u2019s funeral more than 20 years ago.\u201d"
         },
         {
           "source": "MarketWatch",
-          "title": "How to plan for the high cost of having your first kid in your 40s",
-          "link": "https://www.marketwatch.com/story/how-to-plan-for-the-high-cost-of-having-your-first-kid-in-your-40s-bfe0c28a?mod=mw_rss_topstories",
-          "published": "Sat, 01 Aug 2026 13:00:00 GMT",
-          "popularity": 9,
-          "summary": "Older parenthood is on the rise \u2014 but it comes with a tough new set of financial rules."
+          "title": "Rising Medicare Part D premiums could drive more people into Medicare Advantage plans",
+          "link": "https://www.marketwatch.com/story/rising-part-d-premiums-could-drive-more-people-into-medicare-advantage-plans-32c2a392?mod=mw_rss_topstories",
+          "published": "Sat, 01 Aug 2026 18:06:00 GMT",
+          "popularity": 14,
+          "summary": "Medicare Advantage plans could be the winners of a decision by the Trump administration to put an early end to a program that kept the cost of Medicare prescription drug plans lower."
         },
         {
           "source": "MarketWatch",
-          "title": "Many boomers are desperate to move but can\u2019t afford to",
-          "link": "https://www.marketwatch.com/story/many-boomers-are-desperate-to-move-but-cant-afford-to-6c9907ea?mod=mw_rss_topstories",
-          "published": "Sat, 01 Aug 2026 12:00:00 GMT",
-          "popularity": 6,
-          "summary": "Older homeowners may have more space than they need or want."
+          "title": "Americans are living longer than our retirement system can handle \u2014 and many of us are unprepared",
+          "link": "https://www.marketwatch.com/story/americans-are-living-longer-than-our-retirement-system-can-handle-and-many-of-us-are-unprepared-76c50a35?mod=mw_rss_topstories",
+          "published": "Sat, 01 Aug 2026 17:32:00 GMT",
+          "popularity": 13,
+          "summary": "Americans are living longer than our retirement system can handle \u2014 and many of us are unprepared"
         },
         {
           "source": "MarketWatch",
-          "title": "Is the government lying to us about inflation?",
-          "link": "https://www.marketwatch.com/story/is-the-government-lying-to-us-about-inflation-a399e467?mod=mw_rss_topstories",
-          "published": "Sat, 01 Aug 2026 11:00:00 GMT",
-          "popularity": 5,
-          "summary": "The concern is understandable, since the consumer-price index affects everything from Social Security\u2019s annual cost-of-living adjustment to the interest rate earned by investors in Treasury Inflation-Protected Securities."
+          "title": "\u2018Don\u2019t get suckered like I did\u2019: I paid $185 to the wrong passport website. Can I get my money back?",
+          "link": "https://www.marketwatch.com/story/dont-get-suckered-like-i-did-i-paid-185-to-the-wrong-passport-website-can-i-get-my-money-back-3a781412?mod=mw_rss_topstories",
+          "published": "Sat, 01 Aug 2026 18:15:00 GMT",
+          "popularity": 12,
+          "summary": "\u201cI will file a complaint with the Better Business Bureau.\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Health savings accounts can be a great retirement tool \u2013 if you\u2019re healthy or wealthy",
+          "link": "https://www.marketwatch.com/story/hsas-can-be-a-great-retirement-tool-if-youre-healthy-or-wealthy-5a3e2991?mod=mw_rss_topstories",
+          "published": "Sat, 01 Aug 2026 17:09:00 GMT",
+          "popularity": 12,
+          "summary": "HSAs can offset healthcare costs in your old age. But most people can\u2019t afford to wait."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Let\u2019s elect candidates who will make the wealthy pay taxes",
+          "link": "https://www.marketwatch.com/story/lets-elect-candidates-who-will-make-the-wealthy-pay-taxes-15f53a4a?mod=mw_rss_topstories",
+          "published": "Sat, 01 Aug 2026 18:30:00 GMT",
+          "popularity": 8,
+          "summary": "We can use some of those revenues to make Social Security contributions more equitable."
         }
       ]
     },
@@ -265,7 +265,7 @@
           "title": "Fintech broker Clear Street offers investors pre-IPO access to $188 billion AI giant Databricks",
           "link": "https://www.cnbc.com/2026/07/31/clear-street-pre-ipo-platform-databricks.html",
           "published": "Fri, 31 Jul 2026 21:49:40 GMT",
-          "popularity": 42,
+          "popularity": 41,
           "summary": "Fintech brokerage Clear Street is launching a private markets platform, beginning with Databricks stakes, to give investors more access to late-stage startups."
         },
         {
@@ -273,135 +273,200 @@
           "title": "How Leopold Aschenbrenner built a $45 billion AI hedge fund \u2014 and lost most of it in days",
           "link": "https://www.cnbc.com/2026/07/31/leopold-aschenbrenner-situational-awareness-fund-fire-sale.html",
           "published": "Fri, 31 Jul 2026 20:19:03 GMT",
-          "popularity": 26,
+          "popularity": 34,
           "summary": "Leopold Aschenbrenner, a former OpenAI researcher-turned-hedge fund manager, saw a dramatic decline this week in his AI-focused fund, Situational Awareness."
-        },
-        {
-          "source": "CNBC",
-          "title": "OpenAI's Hugging Face hack confirmed months of AI cyber warnings: 'Pandora's box is open'",
-          "link": "https://www.cnbc.com/2026/08/01/open-ai-hugging-face-hack-cyber-warnings.html",
-          "published": "Sat, 01 Aug 2026 12:00:01 GMT",
-          "popularity": 24,
-          "summary": "The wake-up call to the cyber industry comes as industry experts descend on Black Hat, a major cybersecurity conference."
         },
         {
           "source": "CNBC",
           "title": "Dwindling cash and soaring memory costs: Tech's AI buildout has ballooning price tag",
           "link": "https://www.cnbc.com/2026/07/31/tech-earnings-cash-memory-ai.html",
           "published": "Fri, 31 Jul 2026 19:55:13 GMT",
-          "popularity": 24,
+          "popularity": 34,
           "summary": "Amazon, Alphabet and Tesla all reported negative cash flow in the latest quarter, while Meta's cash generation plummeted by 91%."
+        },
+        {
+          "source": "CNBC",
+          "title": "OpenAI's Hugging Face hack confirmed months of AI cyber warnings: 'Pandora's box is open'",
+          "link": "https://www.cnbc.com/2026/08/01/open-ai-hugging-face-hack-cyber-warnings.html",
+          "published": "Sat, 01 Aug 2026 12:00:01 GMT",
+          "popularity": 27,
+          "summary": "The wake-up call to the cyber industry comes as industry experts descend on Black Hat, a major cybersecurity conference."
         },
         {
           "source": "CNBC",
           "title": "Trump's AI executive order nears key deadline as regulation debate intensifies",
           "link": "https://www.cnbc.com/2026/07/31/trump-ai-executive-order-nears-key-deadline-regulation-debate-heats-up.html",
           "published": "Fri, 31 Jul 2026 21:46:32 GMT",
-          "popularity": 23,
+          "popularity": 25,
           "summary": "OpenAI's Sam Altman and Nvidia's Jensen Huang were among tech leaders in Washington, D.C., ahead of a deadline the White House set in its AI executive order."
+        },
+        {
+          "source": "CNBC",
+          "title": "U.S. Embassies warn Americans of travel risk amid signs of possible U.S.-Iran military action in the coming days",
+          "link": "https://www.cnbc.com/2026/08/01/tankers-near-oman-come-under-fire.html",
+          "published": "Sat, 01 Aug 2026 23:17:02 GMT",
+          "popularity": 24,
+          "summary": "The latest attacks come amid U.S. media reports that U.S. President Donald Trump is preparing a fresh round of strikes against Iran."
         },
         {
           "source": "CNBC",
           "title": "Investors may want to focus on front end of yield curve \u2014 as Street anticipates next Fed meetings",
           "link": "https://www.cnbc.com/2026/07/31/top-investment-ideas-as-interest-rate-uncertainty-grips-market-.html",
           "published": "Fri, 31 Jul 2026 18:46:45 GMT",
-          "popularity": 23,
+          "popularity": 22,
           "summary": "Bond market investors may want to focus on the front of the yield curve, according to Allspring Global Investments\u2019 Noah Wise."
         },
         {
           "source": "CNBC",
-          "title": "U.S. lawmakers request information from DoorDash on use of Chinese AI models",
-          "link": "https://www.cnbc.com/2026/07/31/us-lawmakers-doordash-chinese-ai-models.html",
-          "published": "Fri, 31 Jul 2026 16:50:38 GMT",
-          "popularity": 21,
-          "summary": "The food delivery company is the latest to be asked to share details of AI use by two House committee conducting a joint investigation."
-        },
-        {
-          "source": "CNBC",
-          "title": "GM to launch proprietary in-vehicle AI system later this year",
-          "link": "https://www.cnbc.com/2026/07/31/gm-in-vehicle-ai-system.html",
-          "published": "Fri, 31 Jul 2026 18:13:39 GMT",
+          "title": "Buying a condo with a mortgage may soon get more complicated. Here's why",
+          "link": "https://www.cnbc.com/2026/08/01/condo-buyers-mortgage-rules-fannie-mae-freddie-mac.html",
+          "published": "Sat, 01 Aug 2026 13:30:01 GMT",
           "popularity": 20,
-          "summary": "General Motors plans to launch a proprietary in-vehicle artificial intelligence system that's better tailored for its customers later this year."
+          "summary": "New policies that apply to mortgages for condos take effect Aug. 3, and some experts are sounding the alarm that buyers may see delays or denials."
         },
         {
           "source": "CNBC",
-          "title": "Fed officials who voted to hike rates say action is needed now against inflation",
-          "link": "https://www.cnbc.com/2026/07/31/fed-officials-who-voted-to-hike-rates-say-action-is-needed-now-against-inflation.html",
-          "published": "Fri, 31 Jul 2026 14:35:52 GMT",
-          "popularity": 16,
-          "summary": "Kashkari and Hammack joined Dallas Fed President Lorie Logan in dissenting against holding the Fed's key overnight borrowing rate steady."
+          "title": "Trump Media's new paid data service goes live, giving clients faster access to Trump\u2019s posts",
+          "link": "https://www.cnbc.com/2026/08/01/trump-medias-new-data-service-gives-faster-access-to-trumps-posts.html",
+          "published": "Sat, 01 Aug 2026 14:17:57 GMT",
+          "popularity": 18,
+          "summary": "Trump Media and Technology Group's new paid data service launched Aug. 1, selling faster access to top Truth Social posts from President Donald Trump and more."
         },
         {
           "source": "CNBC",
-          "title": "Iran's overlapping power centers make ending the war more complicated",
-          "link": "https://www.cnbc.com/2026/08/01/iran-ceasefire-power-structure.html",
-          "published": "Sat, 01 Aug 2026 06:52:42 GMT",
-          "popularity": 15,
-          "summary": "Iran\u2019s power structure complicates efforts to enforce any ceasefire with the U.S., from the Supreme Leader to the Revolutionary Guards."
+          "title": "Trump lashes out at Pirro after she moves to drop Reflecting Pool vandalism case, saying 'flawed installation' to blame",
+          "link": "https://www.cnbc.com/2026/07/31/trump-pirro-reflecting-pool-olympian-david-hearn.html",
+          "published": "Sat, 01 Aug 2026 22:48:05 GMT",
+          "popularity": 17,
+          "summary": "President Donald Trump had touted the Reflecting Pool update, one of many renovations in D.C. he ordered ahead of America's 250th birthday celebrations."
         }
       ]
     },
     {
       "source": "Google News",
-      "items": []
+      "items": [
+        {
+          "source": "Google News",
+          "title": "Both Berkshire Hathaway and Micron Stocks Look Cheap on the Surface. But I Like 1 Better Than the Other. - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNdkpyWlQyMUlfR0hYQkVRd0k4Y1Z2b3RaRmt0SFd3azV4YXpvRFpwVkpWUFRxcnZkWTF1dHRkYko0MHFPS2wwSWJMc2pnaFJXVmFwY3pFa2JpN2o2SVU1QlJYeFpmOU8zZVZ6eXJXZWJpejVHenJpZ0dLTW1seHdnY05yNmV2X21iUzRNUndhWjJOWUhJMEsyRjV6a1NVWXlMcWtWeg?oc=5",
+          "published": "Sat, 01 Aug 2026 12:43:00 GMT",
+          "popularity": 109,
+          "summary": "Both Berkshire Hathaway and Micron Stocks Look Cheap on the Surface. But I Like 1 Better Than the Other. &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Luckin Coffee (OTCPK:LKNC.Y) Stock Trades Below Fair Value Despite New York Push - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxORFREcmJ3TndxLXhvYWtCMi1HTVVPZENldkFXR3cxUkZWUlpaaU9DQWZfcDJkY3o4YnRrR0ZLQmNSS1lxNVh5TkY0QzBxUVppeGhPUDhnU2N2Ym5vZGoyZXFXMlB4MDF0bk5LS1ZyTnd3SDZObE9TVzMyZ1huRVhHMzBmWWNVTVdBNnNNT0NlWUZOSWNpSHc?oc=5",
+          "published": "Sat, 01 Aug 2026 22:11:26 GMT",
+          "popularity": 103,
+          "summary": "Luckin Coffee (OTCPK:LKNC.Y) Stock Trades Below Fair Value Despite New York Push &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Why This High-Yield Stock Fund Should Replace Covered Call ETFs\u2026 At Least for a While - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRnFaSnNrcS16ZEI2Ym5IOUE2ZkUtQjA4N29RdDVIQ08xalNodS15ZS13Y3pwUUJLSl9jMEdDa1Z4MmVCNFVnYU9KQlkwT2hUcjFUbUhDTWt0VDU2ZDhPY2RvV185UkZhVkt4YnZtVXZCUUJ1UmhrWGtsanBqcGNYTTFVX3NnUmxEU0JJMGhBNlBNVWZB?oc=5",
+          "published": "Sat, 01 Aug 2026 15:00:02 GMT",
+          "popularity": 103,
+          "summary": "Why This High-Yield Stock Fund Should Replace Covered Call ETFs\u2026 At Least for a While &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "2 High-Yield Dividend Stocks Worth Buying Before 2026 Ends - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPaDBMVXJ2REV1S09wbXBFcXR4WWI5WG5wYWtTWUJNNWdmaENmUlhIX3YxOVlERFpOTVZmalh2cGpnWkVCSnQxY0U2TzVpRUdJYmtNblVRZEdqemppcWZqeEwzX3NYbkRNcElJZDBQdG1qQUhqYkJqOGNkU29VV3JpN3BvcnMyUmRBSjAxMzJQeDdqaGJjbmNnNA?oc=5",
+          "published": "Sat, 01 Aug 2026 13:35:00 GMT",
+          "popularity": 102,
+          "summary": "2 High-Yield Dividend Stocks Worth Buying Before 2026 Ends &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Delta (DAL) Stock Looks Cheap On Earnings But Pricey After 125% Return - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdFFVTlNjM2NJTW9EN1hBc3dVTUNGbkVTLTl5VXFUc0ZJb0hFLWIwNjhPOTV5Tmw4NzVZeDBCd2g1b25oQ0VfeWRTUXM2aURKcmxDVGdRUXRIM0oxVXAyQVRtQlc1ZTQyZUdiWDQzSEJsNWZRWnRpZlZwWFJnZ0ZDMHloc01ZMW4xWkl0VU42bnJSbE9jSmtZ?oc=5",
+          "published": "Sat, 01 Aug 2026 13:11:41 GMT",
+          "popularity": 99,
+          "summary": "Delta (DAL) Stock Looks Cheap On Earnings But Pricey After 125% Return &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "3 High-Yield Energy Stocks to Buy With $1,000 Right Now and Hold Through 2030 - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQUllOQTU1eXF2aVJkZEpFX2ZXS0lDcjJXdnk5ajVGUE02YVV2TmQ3aGZMai15S2JMV2wxRlhPVk1jYW5jd0VwOWR2cjA5NmY3MWx2SGNGei1QNGh0LU16R2pOWWlNRHhMay1rcHFfSFdJeXppZGhMU2V2WlpFRUVXOFA2TUZpaWFkWWE0?oc=5",
+          "published": "Sat, 01 Aug 2026 21:35:00 GMT",
+          "popularity": 98,
+          "summary": "3 High-Yield Energy Stocks to Buy With $1,000 Right Now and Hold Through 2030 &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "MYR Group (MYRG) Stock Sees Modest Fair Value Cut As Analysts Split On Upside - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNaHpaZ2U3N01zTUVtMG55X09Yd0tGalo5dHZGcEVCUlgwUnp5R0QzTW5GckVjSXBPanJNMkpiUk9teXhUVmx4SmFsd1pSZXQ5TXpQS1VJVWgwSmJmSXYxVERCWGg4X1pwSG9NWHVsOU93RllMRk1EMVBuX2xqcEN5c1c1aE9sNXVQRmUzM2wycy02Q1Fw?oc=5",
+          "published": "Sat, 01 Aug 2026 16:11:14 GMT",
+          "popularity": 95,
+          "summary": "MYR Group (MYRG) Stock Sees Modest Fair Value Cut As Analysts Split On Upside &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "3 Stocks Smart Quantum Computing Investors Are Buying - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWk03dVU4SUs2YWQ0UmF2YjAzemhLX2tpS2hYUXotWHd3WHhrSGk3SWZTMEJNRmxTUzJoamFTYU5fSWEyaElTZTA0ZndJTmJuWk5ycWFkNGFwX3UxUm1rcjY1TUYxRzFFODdMa055THVVYy02Z3pnMG1QTWtybHBIbURzZ0pfak9veWprYlhiV3M3cDIybmNCcEZuZ3I2dw?oc=5",
+          "published": "Sat, 01 Aug 2026 19:55:00 GMT",
+          "popularity": 94,
+          "summary": "3 Stocks Smart Quantum Computing Investors Are Buying &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "SpaceX stock's post-IPO slide: Robinhood CFO discusses what's next in IPO access - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxON3NGM1BaLXh4elNWWFlTZkdsX0tjNDJWT1VuVXU3ZUlIdkhUMHZEVWpBX00ybWFMeW5xamhKV3FVMDV6U2NDd1B6Q2R1R3VYNmc4S09ZS0tSOTRTTnNpZFpSMG94engtOXpoT3M4UEM1Vmx3SXRhR1VaMXk1M1ZFbQ?oc=5",
+          "published": "Sat, 01 Aug 2026 18:00:00 GMT",
+          "popularity": 93,
+          "summary": "SpaceX stock's post-IPO slide: Robinhood CFO discusses what's next in IPO access &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Prediction: The Stock Market Will Hit Big Trouble in August. Here's How Much the S&P 500 Will Drop if History Repeats. - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNektHRE12cGVDZFc4R29sWnd3YWJTTEFTcFNSVGtVQjI5RXRyUDE3VzF0MUJxMTVDX2RTOFg0RjB3V3pOMkNBOGxDYm5qeHJqTXAxOHlFU0dFV0M1RW5PZUl2dXdqb2F5TG9nT2c2aGJ4bW9zaWJoTzlzUGUxSUVKYmpKQ3VhVnNwUjV4ZWsyYWt1d1loWDZ5UWJEejc?oc=5",
+          "published": "Sat, 01 Aug 2026 09:08:00 GMT",
+          "popularity": 93,
+          "summary": "Prediction: The Stock Market Will Hit Big Trouble in August. Here's How Much the S&amp;P 500 Will Drop if History Repeats. &nbsp;&nbsp; Yahoo Finance"
+        }
+      ]
     }
   ],
   "investing": [
     {
       "source": "Investing.com",
-      "title": "After FIVE 50%+ wins in July, a new list of AI picks for August IS LIVE NOW",
-      "link": "https://www.investing.com/news/stock-market-news/after-five-50-wins-in-july-a-new-list-of-ai-picks-for-august-is-live-now-4829572",
-      "published": "2026-08-01 07:37:58",
-      "popularity": 31,
-      "summary": "After FIVE 50%+ wins in July, a new list of AI picks for August IS LIVE NOW"
-    },
-    {
-      "source": "Investing.com",
-      "title": "With Situational Awareness AI deal, Citadel\u2019s Griffin rides to the rescue again",
-      "link": "https://www.investing.com/news/stock-market-news/with-situational-awareness-ai-deal-citadels-griffin-rides-to-the-rescue-again-4829437",
-      "published": "2026-08-01 10:00:32",
-      "popularity": 25,
-      "summary": "With Situational Awareness AI deal, Citadel\u2019s Griffin rides to the rescue again"
-    },
-    {
-      "source": "Investing.com",
       "title": "European stocks: Is the AI momentum unwind coming to an end?",
       "link": "https://www.investing.com/news/stock-market-news/european-stocks-is-the-ai-momentum-unwind-coming-to-an-end-4829621",
       "published": "2026-08-01 12:03:08",
-      "popularity": 19,
+      "popularity": 22,
       "summary": "European stocks: Is the AI momentum unwind coming to an end?"
     },
     {
       "source": "Investing.com",
-      "title": "Will SpaceX paint its rocket pink? Investor questions go beyond Moon and Mars ahead of first results",
-      "link": "https://www.investing.com/news/stock-market-news/will-spacex-paint-its-rocket-pink-investor-questions-go-beyond-moon-and-mars-ahead-of-first-results-4829589",
-      "published": "2026-08-01 10:06:54",
+      "title": "US bars imports from 43 more companies over China\u2019s alleged forced labor involving Uyghurs",
+      "link": "https://www.investing.com/news/stock-market-news/us-bars-imports-from-43-more-companies-over-chinas-alleged-forced-labor-involving-uyghurs-4829635",
+      "published": "2026-08-01 14:24:36",
+      "popularity": 21,
+      "summary": "US bars imports from 43 more companies over China\u2019s alleged forced labor involving Uyghurs"
+    },
+    {
+      "source": "Investing.com",
+      "title": "US Justice Department subpoenas New York Times freelancer over North Korea story, paper says",
+      "link": "https://www.investing.com/news/stock-market-news/us-justice-department-subpoenas-new-york-times-freelancer-over-north-korea-story-paper-says-4829645",
+      "published": "2026-08-01 19:12:30",
       "popularity": 17,
-      "summary": "Will SpaceX paint its rocket pink? Investor questions go beyond Moon and Mars ahead of first results"
+      "summary": "US Justice Department subpoenas New York Times freelancer over North Korea story, paper says"
     },
     {
       "source": "Investing.com",
-      "title": "Soccer-Infantino\u2019s FIFA future in jeopardy after private equity gamble backfires",
-      "link": "https://www.investing.com/news/stock-market-news/soccerinfantinos-fifa-future-in-jeopardy-after-private-equity-gamble-backfires-4829585",
-      "published": "2026-08-01 09:54:31",
-      "popularity": 13,
-      "summary": "Soccer-Infantino\u2019s FIFA future in jeopardy after private equity gamble backfires"
-    },
-    {
-      "source": "Investing.com",
-      "title": "BofA\u2019s Hartnett calls Fed \u2019nakedly dovish,\u2019 urges retreat from risk assets",
-      "link": "https://www.investing.com/news/stock-market-news/bofas-hartnett-calls-fed-nakedly-dovish-urges-retreat-from-risk-assets-4829583",
-      "published": "2026-08-01 09:45:18",
-      "popularity": 12,
-      "summary": "BofA\u2019s Hartnett calls Fed \u2019nakedly dovish,\u2019 urges retreat from risk assets"
+      "title": "What does the China reset mean for the Nike business?",
+      "link": "https://www.investing.com/news/stock-market-news/what-does-the-china-reset-mean-for-the-nike-business-4829652",
+      "published": "2026-08-01 20:22:51",
+      "popularity": 16,
+      "summary": "What does the China reset mean for the Nike business?"
     },
     {
       "source": "Investing.com",
       "title": "History suggests rotational volatility should slow down in coming weeks: GS",
       "link": "https://www.investing.com/news/stock-market-news/history-suggests-rotational-volatility-should-slow-down-in-coming-weeks-gs-4829590",
       "published": "2026-08-01 10:19:46",
-      "popularity": 10,
+      "popularity": 11,
       "summary": "History suggests rotational volatility should slow down in coming weeks: GS"
     },
     {
@@ -417,98 +482,114 @@
       "title": "BYD\u2019s sales rise for third month, buoyed by exports",
       "link": "https://www.investing.com/news/stock-market-news/byds-sales-rise-for-third-month-buoyed-by-exports-4829603",
       "published": "2026-08-01 11:06:41",
-      "popularity": 8,
+      "popularity": 9,
       "summary": "BYD\u2019s sales rise for third month, buoyed by exports"
     },
     {
       "source": "Investing.com",
-      "title": "Should you invest in the stock market now? UBS weighs in",
-      "link": "https://www.investing.com/news/stock-market-news/should-you-invest-in-the-stock-market-now-ubs-weighs-in-4829574",
-      "published": "2026-08-01 07:58:04",
-      "popularity": 3,
-      "summary": "Should you invest in the stock market now? UBS weighs in"
+      "title": "CTA Nasdaq de-risking appears largely complete: BofA",
+      "link": "https://www.investing.com/news/stock-market-news/cta-nasdaq-derisking-appears-largely-complete-bofa-4829628",
+      "published": "2026-08-01 13:56:30",
+      "popularity": 8,
+      "summary": "CTA Nasdaq de-risking appears largely complete: BofA"
+    },
+    {
+      "source": "Investing.com",
+      "title": "How will adjustment in Japanese stocks impact the USD/JPY?",
+      "link": "https://www.investing.com/news/stock-market-news/how-will-adjustment-in-japanese-stocks-impact-the-usdjpy-4829655",
+      "published": "2026-08-01 23:01:59",
+      "popularity": 7,
+      "summary": "How will adjustment in Japanese stocks impact the USD/JPY?"
+    },
+    {
+      "source": "Investing.com",
+      "title": "WestJet begins flight cancellations ahead of strike",
+      "link": "https://www.investing.com/news/stock-market-news/westjet-begins-flight-cancellations-ahead-of-strike-4829644",
+      "published": "2026-08-01 18:54:30",
+      "popularity": 7,
+      "summary": "WestJet begins flight cancellations ahead of strike"
     }
   ],
   "yahoo": [
     {
       "source": "Yahoo Finance",
-      "title": "Mortgage and refinance interest rates today, Friday, July 31, 2026: Mortgage rates find more room to fall",
-      "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-friday-july-31-2026-mortgage-rates-find-more-room-to-fall-100000678.html",
-      "published": "2026-07-31T10:00:00Z",
+      "title": "Microsoft\u2019s AI Cybersecurity Push Could Become a Major Growth Driver for MSFT Stock",
+      "link": "https://finance.yahoo.com/technology/ai/articles/microsoft-ai-cybersecurity-push-could-160912618.html",
+      "published": "2026-08-01T16:09:12Z",
+      "popularity": 35,
+      "summary": "Hackers are using AI to create faster and more effective attacks. The company's new security technology uses AI agents that can watch for risks, investigate possible attacks, and help firms fix security problems. In Q4, the company posted revenue of $90 billion, well above analysts' expectations of $87.62 billion."
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "Warren Buffett's Berkshire Could Buy Almost Any S&P 500 Company With Its $397 Billion Cash Pile, but Keeps Waiting for a Better Price",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/warren-buffetts-berkshire-could-buy-220500371.html",
+      "published": "2026-08-01T22:05:00Z",
+      "popularity": 34,
+      "summary": "Should you buy stock in Berkshire Hathaway right now? Before you buy stock in Berkshire Hathaway, consider this: The Motley Fool Stock Advisor analyst team just identified what they believe are the 10 best stocks for investors to buy now\u2026 and Berkshire Hathaway wasn't one of them. The Motley Fool has positions in and recommends Berkshire Hathaway."
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "Dow Jones Futures: Market Rebounds, Now Watch For This; SpaceX, AMD, Sandisk, Eli Lilly Earnings Loom",
+      "link": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-spacex-amd-sandisk-eli-lilly-earnings-loom/?src=A00220&yptr=yahoo",
+      "published": "2026-08-01T21:58:20Z",
+      "popularity": 33,
+      "summary": "Dow Jones Futures: Market Rebounds, Now Watch For This; SpaceX, AMD, Sandisk, Eli Lilly Earnings Loom"
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "GE Aerospace, AI Play Lead Five Stocks Near Buy Points",
+      "link": "https://www.investors.com/news/ge-aerospace-ai-play-netapp-lead-5-stocks-near-buy-points/?src=A00220&yptr=yahoo",
+      "published": "2026-08-01T15:22:10Z",
+      "popularity": 33,
+      "summary": "GE Aerospace, AI Play Lead Five Stocks Near Buy Points"
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "Google Piles On Off-Balance-Sheet Risk to Fuel Its AI Chip Push",
+      "link": "https://finance.yahoo.com/technology/ai/articles/google-piles-off-balance-sheet-153002569.html",
+      "published": "2026-08-01T15:30:02Z",
       "popularity": 31,
-      "summary": "A 30-year fixed-rate mortgage is a good choice if you want a lower mortgage payment and the predictability that comes with having a fixed rate. Just know that your rate will be higher than if you choose a shorter term, and you will pay significantly more in interest over the years. With today's high mortgage rates and home prices, it is a good time to get a VA loan."
+      "summary": "Story Continues The Commitments Keep Growing The guarantees are only one piece of Google's expanding AI infrastructure commitments. Taken together, Alphabet's off-balance-sheet commitments tied to its AI infrastructure buildout now exceed $150 billion ( Nikkei puts the figure closer to $250 billion). With roughly $185 billion in annual operating cash flow, Alphabet has the financial strength to support these commitments, and the guarantees help accelerate TPU adoption in an increasingly competitive AI market."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Host Hotels & Resorts Stock Outlook: Is Wall Street Bullish or Bearish?",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/host-hotels-resorts-stock-outlook-113433837.html",
-      "published": "2026-07-31T11:34:33Z",
+      "title": "Why This High-Yield Stock Fund Should Replace Covered Call ETFs\u2026 At Least for a While",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/why-high-yield-stock-fund-150002183.html",
+      "published": "2026-08-01T15:00:02Z",
       "popularity": 29,
-      "summary": "Host Hotels & Resorts Stock Outlook: Is Wall Street Bullish or Bearish? www.barchart.com Host Hotels & Resorts has outperformed the broader market over the past year as investors cheered the company's exposure to the 2026 FIFA World Cup travel boom. On July 23, Wells Fargo analyst James Feldman maintained a \"Buy\" rating on Host Hotels & Resorts and raised his price target to $26 from $25."
+      "summary": "However, I now have a real case to make for rotating out of covered call ETFs (JEPI, DIVO, XYLD) and into a low-volatility, pure-dividend vehicle like the Global X SuperDividend U.S. ETF (DIV). In a market like this, income is not likely to be as stable as usual. Take a look at DIV as a potential differentiator versus covered call ETFs."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Gold prices today, Friday, July 31, 2026: Gold price finally breaks above $4,100 as U.S. paused airstrikes overnight",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-prices-today-friday-july-31-2026-gold-price-finally-breaks-above-4100-as-us-paused-airstrikes-overnight-123436216.html",
-      "published": "2026-07-31T12:34:36Z",
-      "popularity": 28,
-      "summary": "Your risk tolerance and current mix of financial versus hard assets can guide you to an appropriate allocation, according to Winmill. If you have no home equity and your wealth is primarily in financial assets, you can set your gold allocation higher. Learn the difference, the historical price of gold, and the current dynamics."
+      "title": "XLV vs. IBBQ: Is Broad Healthcare Exposure or Biotech Growth the Better ETF Buy?",
+      "link": "https://finance.yahoo.com/healthcare/articles/xlv-vs-ibbq-broad-healthcare-213101526.html",
+      "published": "2026-08-01T21:31:01Z",
+      "popularity": 25,
+      "summary": "XLV vs. IBBQ: Is Broad Healthcare Exposure or Biotech Growth the Better ETF Buy? What's inside Launched in 1998, XLV tracks the Health Care Select Sector Index, giving investors broad exposure to the healthcare industry within the S&P 500. XLV vs. IBBQ: Is Broad Healthcare Exposure or Biotech Growth the Better ETF Buy?"
     },
     {
       "source": "Yahoo Finance",
-      "title": "Newmont Stock Outlook: Is Wall Street Bullish or Bearish?",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/newmont-stock-outlook-wall-street-110048605.html",
-      "published": "2026-07-31T11:00:48Z",
-      "popularity": 27,
-      "summary": "Newmont Stock Outlook: Is Wall Street Bullish or Bearish? Newmont has glittered over the past year, delivering standout gains that have comfortably outpaced both the broader market and its industry benchmark. Recently, Barclays reaffirmed its \"Overweight\" rating on Newmont while trimming its price target slightly to $124 from $125, citing the company's continued strong shareholder returns."
+      "title": "3 High-Yield Energy Stocks to Buy With $1,000 Right Now and Hold Through 2030",
+      "link": "https://finance.yahoo.com/energy/articles/3-high-yield-energy-stocks-213500144.html",
+      "published": "2026-08-01T21:35:00Z",
+      "popularity": 24,
+      "summary": "Demand for energy is more important to their financial performance than commodity prices. Enbridge's dividend yield is 4.9%. Before you buy stock in Enterprise Products Partners, consider this: The Motley Fool Stock Advisor analyst team just identified what they believe are the 10 best stocks for investors to buy now\u2026 and Enterprise Products Partners wasn't one of them."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Do Wall Street Analysts Like Baxter International Stock?",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-baxter-international-112329216.html",
-      "published": "2026-07-31T11:23:29Z",
-      "popularity": 26,
-      "summary": "Do Wall Street Analysts Like Baxter International Stock? Worldwide sales grew 5% on both a reported and organic basis to $2.96 billion, with growth across all segments and divisions led by strength in Infusion Therapies & Platforms and Advanced Surgery. www.barchart.com The consensus has been consistent over the past months."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Are Wall Street Analysts Predicting United Airlines Stock Will Climb or Sink?",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-predicting-united-110815253.html",
-      "published": "2026-07-31T11:08:15Z",
-      "popularity": 26,
-      "summary": "Are Wall Street Analysts Predicting United Airlines Stock Will Climb or Sink? UAL stock has rallied 36.9% over the past 52 weeks and 10.5% on a YTD basis. Encouraged by the solid performance, the company raised its full-year 2026 adjusted EPS guidance to a range of $9 to $11, while highlighting continued investments in its customer experience and network."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Do Wall Street Analysts Like Invitation Homes Stock?",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/wall-street-analysts-invitation-homes-105524639.html",
-      "published": "2026-07-31T10:55:24Z",
-      "popularity": 26,
-      "summary": "Learn more Invitation Homes company logo By piter2121 Valued at a market cap of $17.9 billion, Invitation Homes Inc. (INVH) is the largest owner and operator of single-family rental homes in the United States. Shares of this residential REIT found themselves on the wrong side of the market over the past year, declining 5.5%, while the broader S&P 500 Index ($SPX) has surged 16.9%. On the date of publication, Kritika Sarmah did not have (either directly or indirectly) positions in any of the securities mentioned in this article."
+      "title": "Hoping for Lower Prices at the Gas Pump? After Exxon Doubles Profits, CEO Darren Woods Says \u2018I Wouldn\u2019t Hold My Breath.\u2019",
+      "link": "https://finance.yahoo.com/energy/articles/hoping-lower-prices-gas-pump-151502283.html",
+      "published": "2026-08-01T15:15:02Z",
+      "popularity": 23,
+      "summary": "During Q2 of 2026, profits at Exxon more than doubled, while Chevron's profits more than quadrupled. But while oil companies are raking in profits, ExxonMobil CEO Darren Woods warns that US consumers \u2013 who have been feeling the pinch of gas prices hovering around $4 per gallon \u2013 shouldn't anticipate relief at the pump anytime soon. The US-Iran conflict, now in its sixth month, has severely disrupted oil flows through the Strait of Hormuz, which previously handled roughly one-fifth of global crude (CLU26) and natural gas (NGU26) shipments."
     },
     {
       "source": "Yahoo Finance",
       "title": "Mortgage and refinance interest rates today, Saturday, August 1, 2026: Rates higher than Friday",
       "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-saturday-august-1-2026-rates-higher-than-friday-100000052.html",
       "published": "2026-08-01T10:00:00Z",
-      "popularity": 25,
+      "popularity": 23,
       "summary": "Read more: Weekly survey of mortgage lenders with the lowest rates: Pushing higher Today's mortgage rates Here are the current mortgage rates today, Saturday, August 1, 2026 , according to the latest Zillow data: 30-year fixed: 6.65% 20-year fixed: 6.33% 15-year fixed: 6.01% 5/1 ARM: 6.65% 7/1 ARM: 6.18% 30-year VA: 6.11% 15-year VA: 5.83% 5/1 VA: 5.95% Remember, these are the national averages and are rounded to the nearest hundredth. A 30-year fixed term comes with a higher rate than a shorter fixed term, and it's higher than the intro rate to a 30-year ARM. The main advantage is..."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Silver prices today, Friday, July 31, 2026: Silver briefly rises above $59 after U.S. pauses airstrikes",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/silver-prices-today-friday-july-31-2026-silver-briefly-rises-above-59-after-us-pauses-airstrikes-124419446.html",
-      "published": "2026-07-31T12:44:19Z",
-      "popularity": 25,
-      "summary": "Learn more: How to avoid taxes when investing in silver Price of silver chart Whether you're tracking the price of silver since last month or last year, the price-of-silver chart below shows the precious metal's value journey so far this year. ( SI=F ) Go deeper with AlphaSpace 57.79 -1.23 (-2.09%) At close: July 31 at 4:59:48 PM EDT More silver coverage from the Yahoo Finance team: 5 ways to invest in silver for beginners Silver price volatility: What to know and how to invest in 2026 Silver vs. gold: Which metal made investors more money in the last 50..."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Arista Networks\u2019 Huge AI Sales, Upcoming Earnings Lift Shares",
-      "link": "https://finance.yahoo.com/technology/ai/articles/arista-networks-huge-ai-sales-110555078.html",
-      "published": "2026-07-31T11:05:55Z",
-      "popularity": 25,
-      "summary": "Arista Networks has been a top-rated stock at MoneyFlows for years. The blue bar below shows when ANET was a top pick in the last five years\u2026this is a Big Money outlier: ANET's last five years are littered with outlier inflow signals, producing a return of 376% since the signal on Nov. 9, 2021. Big Money buying in the shares is signaling to take notice."
     }
   ]
 }
