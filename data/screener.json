@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-02 13:09 UTC",
+  "generated_at": "2026-08-02 23:32 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -12337,7 +12337,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 7.8662,
+          "current": 7.8724,
           "avg5": 9.8586
         },
         "de": {
