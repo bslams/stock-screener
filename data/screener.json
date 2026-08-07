@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-07 01:52 UTC",
+  "generated_at": "2026-08-07 12:49 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -99,7 +99,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.5488,
+          "current": 21.0357,
           "avg5": 200.0729
         },
         "de": {
@@ -137,11 +137,11 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 167.5714,
+          "current": null,
           "avg5": 18.3577
         },
         "de": {
-          "current": 0.5033,
+          "current": 0.5225,
           "avg5": 0.3663
         },
         "roe": {
@@ -149,7 +149,7 @@
           "avg5": 11.2993
         },
         "roa": {
-          "current": 1.163,
+          "current": 1.239,
           "avg5": 5.8374
         },
         "revenue": {
@@ -213,7 +213,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.3006,
+          "current": 10.9487,
           "avg5": 20.5627
         },
         "de": {
@@ -331,19 +331,19 @@
           "avg5": 57.9187
         },
         "de": {
-          "current": 0.9968,
+          "current": 0.9363,
           "avg5": 0.8978
         },
         "roe": {
-          "current": -1.957,
+          "current": -2.754,
           "avg5": -4.2911
         },
         "roa": {
-          "current": 2.306,
+          "current": 2.517,
           "avg5": -1.6771
         },
         "revenue": {
-          "current": 14562599936.0,
+          "current": 14737300480.0,
           "avg5": 15182200000.0
         },
         "net_profit": {
@@ -365,7 +365,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 9.1712,
+          "current": 10.3659,
           "avg5": 28.2605
         },
         "de": {
@@ -517,7 +517,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.4088,
+          "current": 12.2302,
           "avg5": 16.2002
         },
         "de": {
@@ -555,7 +555,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 10.0024,
+          "current": 10.0996,
           "avg5": 31.1477
         },
         "de": {
@@ -593,7 +593,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.0,
+          "current": 20.1923,
           "avg5": 27.034
         },
         "de": {
@@ -631,23 +631,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.4963,
+          "current": 30.6768,
           "avg5": 26.4253
         },
         "de": {
-          "current": 0.8599,
+          "current": 0.891,
           "avg5": 0.598
         },
         "roe": {
-          "current": 6.312,
+          "current": 5.1,
           "avg5": 7.0753
         },
         "roa": {
-          "current": 3.614,
+          "current": 2.991,
           "avg5": 3.3499
         },
         "revenue": {
-          "current": 16944000000.0,
+          "current": 20089999360.0,
           "avg5": 15206250000.0
         },
         "net_profit": {
@@ -669,7 +669,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.9502,
+          "current": 21.2385,
           "avg5": 41.5734
         },
         "de": {
@@ -719,7 +719,7 @@
           "avg5": 0.5417
         },
         "roa": {
-          "current": 3.591,
+          "current": 3.63,
           "avg5": 0.4328
         },
         "revenue": {
@@ -745,23 +745,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 8.5152,
+          "current": 8.0819,
           "avg5": 5.9224
         },
         "de": {
-          "current": 0.6131,
+          "current": 0.4712,
           "avg5": 4.301
         },
         "roe": {
-          "current": 26.217,
+          "current": 26.659,
           "avg5": 249.5762
         },
         "roa": {
-          "current": 9.611,
+          "current": 11.577,
           "avg5": 14.5905
         },
         "revenue": {
-          "current": 8370999808.0,
+          "current": 8572000256.0,
           "avg5": 9502750000.0
         },
         "net_profit": {
@@ -863,19 +863,19 @@
           "avg5": 962.3909
         },
         "de": {
-          "current": 0.3751,
+          "current": 0.3258,
           "avg5": 0.3671
         },
         "roe": {
-          "current": 3.743,
+          "current": 1.612,
           "avg5": 4.1036
         },
         "roa": {
-          "current": 2.053,
+          "current": 2.01,
           "avg5": 2.371
         },
         "revenue": {
-          "current": 24478734336.0,
+          "current": 25041963008.0,
           "avg5": 21940486500.0
         },
         "net_profit": {
@@ -975,7 +975,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.5488,
+          "current": 21.0357,
           "avg5": 200.0729
         },
         "de": {
@@ -1013,11 +1013,11 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 167.5714,
+          "current": null,
           "avg5": 18.3577
         },
         "de": {
-          "current": 0.5033,
+          "current": 0.5225,
           "avg5": 0.3663
         },
         "roe": {
@@ -1025,7 +1025,7 @@
           "avg5": 11.2993
         },
         "roa": {
-          "current": 1.163,
+          "current": 1.239,
           "avg5": 5.8374
         },
         "revenue": {
@@ -1089,7 +1089,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.3006,
+          "current": 10.9487,
           "avg5": 20.5627
         },
         "de": {
@@ -1207,19 +1207,19 @@
           "avg5": 57.9187
         },
         "de": {
-          "current": 0.9968,
+          "current": 0.9363,
           "avg5": 0.8978
         },
         "roe": {
-          "current": -1.957,
+          "current": -2.754,
           "avg5": -4.2911
         },
         "roa": {
-          "current": 2.306,
+          "current": 2.517,
           "avg5": -1.6771
         },
         "revenue": {
-          "current": 14562599936.0,
+          "current": 14737300480.0,
           "avg5": 15182200000.0
         },
         "net_profit": {
@@ -1241,7 +1241,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 9.1712,
+          "current": 10.3659,
           "avg5": 28.2605
         },
         "de": {
@@ -1393,7 +1393,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.4088,
+          "current": 12.2302,
           "avg5": 16.2002
         },
         "de": {
@@ -1431,7 +1431,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 10.0024,
+          "current": 10.0996,
           "avg5": 31.1477
         },
         "de": {
@@ -1469,7 +1469,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.0,
+          "current": 20.1923,
           "avg5": 27.034
         },
         "de": {
@@ -1507,23 +1507,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.4963,
+          "current": 30.6768,
           "avg5": 26.4253
         },
         "de": {
-          "current": 0.8599,
+          "current": 0.891,
           "avg5": 0.598
         },
         "roe": {
-          "current": 6.312,
+          "current": 5.1,
           "avg5": 7.0753
         },
         "roa": {
-          "current": 3.614,
+          "current": 2.991,
           "avg5": 3.3499
         },
         "revenue": {
-          "current": 16944000000.0,
+          "current": 20089999360.0,
           "avg5": 15206250000.0
         },
         "net_profit": {
@@ -1545,7 +1545,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.9502,
+          "current": 21.2385,
           "avg5": 41.5734
         },
         "de": {
@@ -1595,7 +1595,7 @@
           "avg5": 0.5417
         },
         "roa": {
-          "current": 3.591,
+          "current": 3.63,
           "avg5": 0.4328
         },
         "revenue": {
@@ -1621,23 +1621,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 8.5152,
+          "current": 8.0819,
           "avg5": 5.9224
         },
         "de": {
-          "current": 0.6131,
+          "current": 0.4712,
           "avg5": 4.301
         },
         "roe": {
-          "current": 26.217,
+          "current": 26.659,
           "avg5": 249.5762
         },
         "roa": {
-          "current": 9.611,
+          "current": 11.577,
           "avg5": 14.5905
         },
         "revenue": {
-          "current": 8370999808.0,
+          "current": 8572000256.0,
           "avg5": 9502750000.0
         },
         "net_profit": {
@@ -1739,19 +1739,19 @@
           "avg5": 962.3909
         },
         "de": {
-          "current": 0.3751,
+          "current": 0.3258,
           "avg5": 0.3671
         },
         "roe": {
-          "current": 3.743,
+          "current": 1.612,
           "avg5": 4.1036
         },
         "roa": {
-          "current": 2.053,
+          "current": 2.01,
           "avg5": 2.371
         },
         "revenue": {
-          "current": 24478734336.0,
+          "current": 25041963008.0,
           "avg5": 21940486500.0
         },
         "net_profit": {
@@ -1887,7 +1887,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.6672,
+          "current": 12.7089,
           "avg5": 30.5637
         },
         "de": {
@@ -1895,15 +1895,15 @@
           "avg5": 1.8439
         },
         "roe": {
-          "current": 67.748,
+          "current": 80.2462,
           "avg5": 56.8157
         },
         "roa": {
-          "current": 15.525,
+          "current": 17.282,
           "avg5": 16.3288
         },
         "revenue": {
-          "current": 9530999808.0,
+          "current": 9525000192.0,
           "avg5": 8836750000.0
         },
         "net_profit": {
@@ -1925,7 +1925,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 38.5606,
+          "current": 39.1538,
           "avg5": 39.0242
         },
         "de": {
@@ -1963,7 +1963,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 16.7561,
+          "current": 16.6056,
           "avg5": 32.7213
         },
         "de": {
@@ -2001,7 +2001,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.8721,
+          "current": 17.7346,
           "avg5": 26.0769
         },
         "de": {
@@ -2077,7 +2077,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 82.3977,
+          "current": 78.8152,
           "avg5": 15.0162
         },
         "de": {
@@ -2153,7 +2153,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.0084,
+          "current": 9.3717,
           "avg5": 7.617
         },
         "de": {
@@ -2191,7 +2191,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 30.0884,
+          "current": 30.5796,
           "avg5": 36.5788
         },
         "de": {
@@ -2229,7 +2229,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 40.0507,
+          "current": 41.3066,
           "avg5": 29.288
         },
         "de": {
@@ -2267,7 +2267,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 34.6321,
+          "current": 34.8125,
           "avg5": 18.3013
         },
         "de": {
@@ -2305,7 +2305,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 14.8879,
+          "current": 14.8794,
           "avg5": 35.4713
         },
         "de": {
@@ -2343,7 +2343,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.6287,
+          "current": 19.9944,
           "avg5": 60.7333
         },
         "de": {
@@ -2381,7 +2381,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 26.1351,
+          "current": 25.009,
           "avg5": 1101.5551
         },
         "de": {
@@ -2461,19 +2461,19 @@
           "avg5": -11.121
         },
         "de": {
-          "current": 0.6257,
+          "current": 0.7407,
           "avg5": 0.5225
         },
         "roe": {
-          "current": -18.081,
+          "current": -19.466,
           "avg5": -1.633
         },
         "roa": {
-          "current": 4.492,
+          "current": 3.662,
           "avg5": -0.5458
         },
         "revenue": {
-          "current": 11187800064.0,
+          "current": 11083499520.0,
           "avg5": 11292725000.0
         },
         "net_profit": {
@@ -2647,7 +2647,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.425,
+          "current": 13.648,
           "avg5": 24.063
         },
         "de": {
@@ -2735,7 +2735,7 @@
           "avg5": 4.0461
         },
         "roa": {
-          "current": 1.496,
+          "current": 1.513,
           "avg5": 1.6732
         },
         "revenue": {
@@ -2799,23 +2799,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 464.5185,
+          "current": 447.9286,
           "avg5": -2.983
         },
         "de": {
-          "current": 0.1984,
+          "current": 0.1898,
           "avg5": 0.3947
         },
         "roe": {
-          "current": -1.82,
+          "current": 2.648,
           "avg5": 8.3043
         },
         "roa": {
-          "current": 1.605,
+          "current": 3.165,
           "avg5": 3.9488
         },
         "revenue": {
-          "current": 5494582784.0,
+          "current": 5907904000.0,
           "avg5": 6864391500.0
         },
         "net_profit": {
@@ -2837,7 +2837,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.9543,
+          "current": 22.0,
           "avg5": 74.2986
         },
         "de": {
@@ -2875,7 +2875,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 17.9074,
+          "current": 18.0186,
           "avg5": 32.189
         },
         "de": {
@@ -2942,7 +2942,7 @@
     {
       "symbol": "APP",
       "name": "AppLovin",
-      "sector": "Information Technology",
+      "sector": "Communication Services",
       "peak": 721.37,
       "peak_date": "2025-12-15",
       "current": 335.67,
@@ -2951,23 +2951,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.1523,
+          "current": 25.7811,
           "avg5": 40.3092
         },
         "de": {
-          "current": 1.6289,
+          "current": 1.1113,
           "avg5": 2.2938
         },
         "roe": {
-          "current": 266.444,
+          "current": 203.686,
           "avg5": 79.8585
         },
         "roa": {
-          "current": 44.236,
+          "current": 46.46,
           "avg5": 19.052
         },
         "revenue": {
-          "current": 6164192256.0,
+          "current": 6829124096.0,
           "avg5": 3340898750.0
         },
         "net_profit": {
@@ -2989,7 +2989,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 25.26,
+          "current": 24.7042,
           "avg5": 11.6353
         },
         "de": {
@@ -3065,7 +3065,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 134.1395,
+          "current": 135.0368,
           "avg5": 101.3784
         },
         "de": {
@@ -3103,7 +3103,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 23.0544,
+          "current": 23.0335,
           "avg5": 36.3864
         },
         "de": {
@@ -3141,7 +3141,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 37.6011,
+          "current": 36.9946,
           "avg5": 233.8939
         },
         "de": {
@@ -3217,7 +3217,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.0,
+          "current": 19.1822,
           "avg5": 16.7823
         },
         "de": {
@@ -3331,7 +3331,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.621,
+          "current": 12.4432,
           "avg5": -595.1858
         },
         "de": {
@@ -3369,7 +3369,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 28.7412,
+          "current": 28.407,
           "avg5": 55.1467
         },
         "de": {
@@ -3483,7 +3483,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 26.9277,
+          "current": 27.0909,
           "avg5": 20.9898
         },
         "de": {
@@ -3521,7 +3521,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 36.7046,
+          "current": 36.6394,
           "avg5": 19.8591
         },
         "de": {
@@ -3635,7 +3635,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.0269,
+          "current": 17.9507,
           "avg5": 18.5525
         },
         "de": {
@@ -3711,7 +3711,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 29.9185,
+          "current": 29.8493,
           "avg5": 57.9456
         },
         "de": {
@@ -3749,7 +3749,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 8.6988,
+          "current": 8.7425,
           "avg5": 26.102
         },
         "de": {
@@ -3863,23 +3863,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 46.0849,
+          "current": 17.0655,
           "avg5": -4.0062
         },
         "de": {
-          "current": 0.015,
+          "current": 0.2216,
           "avg5": 0.1552
         },
         "roe": {
-          "current": 39.297,
+          "current": 91.64,
           "avg5": -11.9349
         },
         "roa": {
-          "current": 22.823,
+          "current": 43.911,
           "avg5": -8.8066
         },
         "revenue": {
-          "current": 13184000000.0,
+          "current": 20248000512.0,
           "avg5": 6701333333.3333
         },
         "net_profit": {
@@ -3901,23 +3901,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.8754,
+          "current": 16.531,
           "avg5": 18.3122
         },
         "de": {
-          "current": 0.4199,
+          "current": 0.3451,
           "avg5": 0.7044
         },
         "roe": {
-          "current": 4.053,
+          "current": 10.629,
           "avg5": 18.7867
         },
         "roa": {
-          "current": 2.497,
+          "current": 4.683,
           "avg5": 7.7519
         },
         "revenue": {
-          "current": 21119000576.0,
+          "current": 23925999616.0,
           "avg5": 25850500000.0
         },
         "net_profit": {
@@ -3943,19 +3943,19 @@
           "avg5": 1.8394
         },
         "de": {
-          "current": 0.4397,
+          "current": 0.4482,
           "avg5": 0.6414
         },
         "roe": {
-          "current": 1.828,
+          "current": -5.548,
           "avg5": -7.2408
         },
         "roa": {
-          "current": 1.918,
+          "current": 2.27,
           "avg5": -3.5301
         },
         "revenue": {
-          "current": 9143000064.0,
+          "current": 10780999680.0,
           "avg5": 11573250000.0
         },
         "net_profit": {
@@ -3977,7 +3977,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 7.5994,
+          "current": 7.8251,
           "avg5": 3.8753
         },
         "de": {
@@ -4167,7 +4167,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 73.805,
+          "current": 73.3438,
           "avg5": 143.3234
         },
         "de": {
@@ -4217,7 +4217,7 @@
           "avg5": 52.5793
         },
         "roa": {
-          "current": 6.514,
+          "current": 6.585,
           "avg5": 7.6993
         },
         "revenue": {
@@ -4331,7 +4331,7 @@
           "avg5": 5.7329
         },
         "roa": {
-          "current": 3.996,
+          "current": 3.984,
           "avg5": 3.2864
         },
         "revenue": {
@@ -4369,7 +4369,7 @@
           "avg5": -11.9452
         },
         "roa": {
-          "current": 2.703,
+          "current": 2.749,
           "avg5": -4.2171
         },
         "revenue": {
@@ -4407,7 +4407,7 @@
           "avg5": 5.4772
         },
         "roa": {
-          "current": 4.761,
+          "current": 4.807,
           "avg5": 2.8759
         },
         "revenue": {
@@ -4471,7 +4471,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.1684,
+          "current": 30.8404,
           "avg5": 46.9912
         },
         "de": {
@@ -4509,7 +4509,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 11.5467,
+          "current": 11.4076,
           "avg5": 13.3987
         },
         "de": {
@@ -4547,7 +4547,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.3316,
+          "current": 25.6054,
           "avg5": 127.0017
         },
         "de": {
@@ -4585,7 +4585,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 53.2,
+          "current": 52.8696,
           "avg5": 33.0188
         },
         "de": {
@@ -4623,7 +4623,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 39.4189,
+          "current": 39.0731,
           "avg5": 32.0924
         },
         "de": {
@@ -4661,7 +4661,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.0886,
+          "current": 27.6129,
           "avg5": 48.4781
         },
         "de": {
@@ -4703,7 +4703,7 @@
           "avg5": 225.7688
         },
         "de": {
-          "current": 1.0482,
+          "current": 1.0505,
           "avg5": 0.8731
         },
         "roe": {
@@ -4711,7 +4711,7 @@
           "avg5": 6.3171
         },
         "roa": {
-          "current": 4.661,
+          "current": 4.107,
           "avg5": 2.5752
         },
         "revenue": {
@@ -4737,7 +4737,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.8029,
+          "current": 47.5593,
           "avg5": null
         },
         "de": {
@@ -4753,7 +4753,7 @@
           "avg5": 13.394
         },
         "revenue": {
-          "current": 17681999872.0,
+          "current": 17915000832.0,
           "avg5": 15546333333.3333
         },
         "net_profit": {
@@ -4775,7 +4775,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 23.1293,
+          "current": 23.7762,
           "avg5": 19.154
         },
         "de": {
@@ -4840,44 +4840,6 @@
       }
     },
     {
-      "symbol": "VRSK",
-      "name": "Verisk Analytics",
-      "sector": "Industrials",
-      "peak": 314.14,
-      "peak_date": "2025-05-01",
-      "current": 189.75,
-      "drawdown_pct": 39.6,
-      "dilution_date": null,
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 28.9695,
-          "avg5": 40.5629
-        },
-        "de": {
-          "current": 15.8589,
-          "avg5": 15.1327
-        },
-        "roe": {
-          "current": 293.9482,
-          "avg5": 375.8096
-        },
-        "roa": {
-          "current": 18.958,
-          "avg5": 16.2234
-        },
-        "revenue": {
-          "current": 3136000000.0,
-          "avg5": 2783200000.0
-        },
-        "net_profit": {
-          "current": 908300000.0,
-          "avg5": 858625000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "BA",
       "name": "Boeing",
       "sector": "Industrials",
@@ -4889,7 +4851,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 86.316,
+          "current": 83.2222,
           "avg5": -4.0168
         },
         "de": {
@@ -4927,7 +4889,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 41.0452,
+          "current": 40.1372,
           "avg5": 13.716
         },
         "de": {
@@ -4965,7 +4927,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 33.3248,
+          "current": 33.3553,
           "avg5": 36.1365
         },
         "de": {
@@ -5003,7 +4965,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 35.1531,
+          "current": 36.0105,
           "avg5": 15.2676
         },
         "de": {
@@ -5041,7 +5003,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 36.5479,
+          "current": 36.9133,
           "avg5": 38.4536
         },
         "de": {
@@ -5117,7 +5079,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 55.1884,
+          "current": 54.9231,
           "avg5": 39.8081
         },
         "de": {
@@ -5197,19 +5159,19 @@
           "avg5": 173.3748
         },
         "de": {
-          "current": 0.5207,
+          "current": 0.5036,
           "avg5": 0.4748
         },
         "roe": {
-          "current": 6.765,
+          "current": 6.221,
           "avg5": 10.6261
         },
         "roa": {
-          "current": 0.084,
+          "current": 0.509,
           "avg5": 5.1288
         },
         "revenue": {
-          "current": 2983247872.0,
+          "current": 3219098880.0,
           "avg5": 1902476000.0
         },
         "net_profit": {
@@ -5231,7 +5193,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.2082,
+          "current": 11.9768,
           "avg5": 16.5404
         },
         "de": {
@@ -5269,7 +5231,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 24.6089,
+          "current": 24.6512,
           "avg5": 35.7409
         },
         "de": {
@@ -5307,7 +5269,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.3307,
+          "current": 20.7906,
           "avg5": 26.1597
         },
         "de": {
@@ -5345,7 +5307,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.0213,
+          "current": 18.3094,
           "avg5": 19.8497
         },
         "de": {
@@ -5421,11 +5383,11 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.3979,
+          "current": 16.3936,
           "avg5": 14.3339
         },
         "de": {
-          "current": 0.3098,
+          "current": 0.3215,
           "avg5": 0.2586
         },
         "roe": {
@@ -5497,7 +5459,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.0372,
+          "current": 17.1615,
           "avg5": 28.341
         },
         "de": {
@@ -5611,7 +5573,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 42.9552,
+          "current": 42.9059,
           "avg5": null
         },
         "de": {
@@ -5649,7 +5611,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.0975,
+          "current": 19.1211,
           "avg5": 20.3312
         },
         "de": {
@@ -5687,7 +5649,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.9048,
+          "current": 15.6913,
           "avg5": 18.2838
         },
         "de": {
@@ -5763,7 +5725,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.842,
+          "current": 19.34,
           "avg5": 23.1578
         },
         "de": {
@@ -5839,7 +5801,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 37.8783,
+          "current": 38.617,
           "avg5": 53.1859
         },
         "de": {
@@ -5991,23 +5953,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 48.9188,
+          "current": 45.4783,
           "avg5": 52.0754
         },
         "de": {
-          "current": 0.0116,
+          "current": 0.0108,
           "avg5": 0.0038
         },
         "roe": {
-          "current": 36.466,
+          "current": 36.566,
           "avg5": 42.4298
         },
         "roa": {
-          "current": 25.188,
+          "current": 25.811,
           "avg5": 37.9947
         },
         "revenue": {
-          "current": 839025024.0,
+          "current": 897540992.0,
           "avg5": 700757500.0
         },
         "net_profit": {
@@ -6067,7 +6029,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 34.678,
+          "current": 34.7108,
           "avg5": 21.5988
         },
         "de": {
@@ -6143,7 +6105,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 24.4487,
+          "current": 24.1392,
           "avg5": 99.5542
         },
         "de": {
@@ -6181,7 +6143,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 93.3287,
+          "current": 91.6433,
           "avg5": 49.4063
         },
         "de": {
@@ -6219,7 +6181,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 16.5519,
+          "current": 16.5588,
           "avg5": 30.0056
         },
         "de": {
@@ -6295,7 +6257,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.6817,
+          "current": 23.5241,
           "avg5": 23.556
         },
         "de": {
@@ -6345,7 +6307,7 @@
           "avg5": 2.1016
         },
         "roa": {
-          "current": 2.97,
+          "current": 2.915,
           "avg5": 1.147
         },
         "revenue": {
@@ -6523,7 +6485,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.0507,
+          "current": 30.3965,
           "avg5": 26.1659
         },
         "de": {
@@ -6599,7 +6561,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 24.6159,
+          "current": 23.8202,
           "avg5": 28.3475
         },
         "de": {
@@ -6675,7 +6637,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 35.6471,
+          "current": 35.5836,
           "avg5": 35.8447
         },
         "de": {
@@ -6713,7 +6675,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.7863,
+          "current": 18.9794,
           "avg5": 25.2279
         },
         "de": {
@@ -6751,7 +6713,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 63.6728,
+          "current": 64.5654,
           "avg5": 77.4158
         },
         "de": {
@@ -6793,7 +6755,7 @@
           "avg5": 20.2861
         },
         "de": {
-          "current": 0.6702,
+          "current": 0.6851,
           "avg5": 0.7012
         },
         "roe": {
@@ -6801,7 +6763,7 @@
           "avg5": 1.0623
         },
         "roa": {
-          "current": 1.573,
+          "current": 1.591,
           "avg5": 0.1755
         },
         "revenue": {
@@ -6827,7 +6789,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 29.7879,
+          "current": 30.3986,
           "avg5": 47.512
         },
         "de": {
@@ -6903,7 +6865,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.8333,
+          "current": 22.5647,
           "avg5": 28.657
         },
         "de": {
@@ -6911,15 +6873,15 @@
           "avg5": 0.6163
         },
         "roe": {
-          "current": 15.701,
+          "current": 13.6554,
           "avg5": 12.3718
         },
         "roa": {
-          "current": 7.072,
+          "current": 5.4292,
           "avg5": 5.7458
         },
         "revenue": {
-          "current": 15292000256.0,
+          "current": 15408000000.0,
           "avg5": 15243250000.0
         },
         "net_profit": {
@@ -6941,7 +6903,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 24.9686,
+          "current": 25.0027,
           "avg5": 30.2349
         },
         "de": {
@@ -7021,19 +6983,19 @@
           "avg5": -4.7456
         },
         "de": {
-          "current": 0.1781,
+          "current": 0.1187,
           "avg5": 0.6738
         },
         "roe": {
-          "current": 85.921,
+          "current": 130.853,
           "avg5": 6.1989
         },
         "roa": {
-          "current": 14.648,
+          "current": 20.632,
           "avg5": 2.2547
         },
         "revenue": {
-          "current": 11777000448.0,
+          "current": 12919000064.0,
           "avg5": 10221250000.0
         },
         "net_profit": {
@@ -7093,7 +7055,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 37.6278,
+          "current": 34.621,
           "avg5": 52.9011
         },
         "de": {
@@ -7131,7 +7093,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.3657,
+          "current": 23.2448,
           "avg5": 26.691
         },
         "de": {
@@ -7207,7 +7169,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.1217,
+          "current": 21.097,
           "avg5": 21.8658
         },
         "de": {
@@ -7359,7 +7321,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.9382,
+          "current": 19.1524,
           "avg5": 16.7047
         },
         "de": {
@@ -7473,7 +7435,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 41.8173,
+          "current": 41.6788,
           "avg5": 45.7505
         },
         "de": {
@@ -7485,7 +7447,7 @@
           "avg5": 8.7132
         },
         "roa": {
-          "current": 2.332,
+          "current": 2.317,
           "avg5": 2.2938
         },
         "revenue": {
@@ -7549,7 +7511,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 45.3865,
+          "current": 46.0396,
           "avg5": 10.2602
         },
         "de": {
@@ -7625,7 +7587,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.5898,
+          "current": 25.625,
           "avg5": 25.469
         },
         "de": {
@@ -7663,7 +7625,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 6.9273,
+          "current": 6.9245,
           "avg5": 12.6053
         },
         "de": {
@@ -7701,7 +7663,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 62.2557,
+          "current": 62.1151,
           "avg5": 132.8849
         },
         "de": {
@@ -7739,7 +7701,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 16.8476,
+          "current": 16.6618,
           "avg5": 16.9916
         },
         "de": {
@@ -7777,7 +7739,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.1919,
+          "current": 18.1442,
           "avg5": 25.6515
         },
         "de": {
@@ -7815,7 +7777,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 10.5543,
+          "current": 10.437,
           "avg5": 9.5149
         },
         "de": {
@@ -7891,7 +7853,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.1632,
+          "current": 16.2005,
           "avg5": 18.7206
         },
         "de": {
@@ -8081,7 +8043,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 17.4056,
+          "current": 16.0027,
           "avg5": 13.0915
         },
         "de": {
@@ -8119,7 +8081,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.1802,
+          "current": 33.4292,
           "avg5": null
         },
         "de": {
@@ -8127,15 +8089,15 @@
           "avg5": 0.5339
         },
         "roe": {
-          "current": 28.9044,
+          "current": 69.093,
           "avg5": 51.5049
         },
         "roa": {
-          "current": 17.4004,
+          "current": 5.669,
           "avg5": 24.2905
         },
         "revenue": {
-          "current": 8684000256.0,
+          "current": 8794999808.0,
           "avg5": 9465000000.0
         },
         "net_profit": {
@@ -8271,7 +8233,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 48.4982,
+          "current": 47.6321,
           "avg5": 24.7424
         },
         "de": {
@@ -8309,7 +8271,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 11.1845,
+          "current": 11.3881,
           "avg5": 17.8981
         },
         "de": {
@@ -8347,7 +8309,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.2185,
+          "current": 22.1767,
           "avg5": 22.6133
         },
         "de": {
@@ -8385,7 +8347,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 338.0,
+          "current": 354.0953,
           "avg5": -1125.1747
         },
         "de": {
@@ -8423,7 +8385,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.0026,
+          "current": 31.4116,
           "avg5": 4.4462
         },
         "de": {
@@ -8461,7 +8423,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 13.9057,
+          "current": 13.9323,
           "avg5": 9.9516
         },
         "de": {
@@ -8499,7 +8461,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.5899,
+          "current": 21.5067,
           "avg5": 34.3644
         },
         "de": {
@@ -8537,7 +8499,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 35.4488,
+          "current": 35.0897,
           "avg5": 53.6868
         },
         "de": {
@@ -8613,7 +8575,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.7119,
+          "current": 13.735,
           "avg5": 14.2305
         },
         "de": {
@@ -8651,7 +8613,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 44.7497,
+          "current": 44.6351,
           "avg5": 39.6694
         },
         "de": {
@@ -8727,7 +8689,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 24.6496,
+          "current": 24.9378,
           "avg5": 40.0799
         },
         "de": {
@@ -8803,7 +8765,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.4304,
+          "current": 15.5302,
           "avg5": 4.5513
         },
         "de": {
@@ -8841,7 +8803,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 34.273,
+          "current": 34.9385,
           "avg5": 27.9373
         },
         "de": {
@@ -8879,7 +8841,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 17.66,
+          "current": 17.2544,
           "avg5": 16.2407
         },
         "de": {
@@ -8955,7 +8917,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 41.5201,
+          "current": 41.4909,
           "avg5": 49.1122
         },
         "de": {
@@ -8993,7 +8955,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.0579,
+          "current": 17.7308,
           "avg5": 22.5061
         },
         "de": {
@@ -9031,7 +8993,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.6497,
+          "current": 20.8489,
           "avg5": 1.4516
         },
         "de": {
@@ -9069,7 +9031,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 38.0256,
+          "current": 38.3142,
           "avg5": 43.5567
         },
         "de": {
@@ -9145,23 +9107,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 101.0711,
+          "current": 111.0729,
           "avg5": 150.8702
         },
         "de": {
-          "current": 0.3219,
+          "current": 0.3328,
           "avg5": 0.1372
         },
         "roe": {
-          "current": 9.922,
+          "current": 8.887,
           "avg5": -4.3783
         },
         "roa": {
-          "current": 3.309,
+          "current": 2.972,
           "avg5": -3.3447
         },
         "revenue": {
-          "current": 14721000448.0,
+          "current": 15891000320.0,
           "avg5": 9914250000.0
         },
         "net_profit": {
@@ -9187,19 +9149,19 @@
           "avg5": 48.23
         },
         "de": {
-          "current": 0.7347,
+          "current": 0.7309,
           "avg5": 0.6871
         },
         "roe": {
-          "current": 2.831,
+          "current": 3.225,
           "avg5": 2.6441
         },
         "roa": {
-          "current": 2.313,
+          "current": 2.361,
           "avg5": 1.4912
         },
         "revenue": {
-          "current": 5929241088.0,
+          "current": 6068261888.0,
           "avg5": 4610798250.0
         },
         "net_profit": {
@@ -9221,7 +9183,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.1794,
+          "current": 20.2021,
           "avg5": 20.5516
         },
         "de": {
@@ -9411,7 +9373,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 34.9987,
+          "current": 34.976,
           "avg5": 24.9965
         },
         "de": {
@@ -9449,7 +9411,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 24.1484,
+          "current": 24.9377,
           "avg5": -77.5093
         },
         "de": {
@@ -9487,11 +9449,11 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.2042,
+          "current": 19.057,
           "avg5": 23.7795
         },
         "de": {
-          "current": 1.5835,
+          "current": 1.5865,
           "avg5": 1.5198
         },
         "roe": {
@@ -9563,7 +9525,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 28.6841,
+          "current": 29.0988,
           "avg5": 40.9822
         },
         "de": {
@@ -9601,7 +9563,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.4615,
+          "current": 18.4459,
           "avg5": 20.2801
         },
         "de": {
@@ -9639,7 +9601,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 36.8426,
+          "current": 36.9061,
           "avg5": 20.1388
         },
         "de": {
@@ -9651,7 +9613,7 @@
           "avg5": 48.0778
         },
         "roa": {
-          "current": 8.889,
+          "current": 9.03,
           "avg5": 10.3263
         },
         "revenue": {
@@ -9677,7 +9639,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 28.3246,
+          "current": 28.3815,
           "avg5": 29.8026
         },
         "de": {
@@ -9715,23 +9677,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 30.9023,
+          "current": 30.688,
           "avg5": 31.7214
         },
         "de": {
-          "current": 0.716,
+          "current": 0.6884,
           "avg5": 0.6958
         },
         "roe": {
-          "current": 6.672,
+          "current": 6.607,
           "avg5": 6.496
         },
         "roa": {
-          "current": 4.383,
+          "current": 4.655,
           "avg5": 3.0454
         },
         "revenue": {
-          "current": 22226999296.0,
+          "current": 22484000768.0,
           "avg5": 20065000000.0
         },
         "net_profit": {
@@ -9753,7 +9715,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 44.8302,
+          "current": 44.4112,
           "avg5": 30.7316
         },
         "de": {
@@ -9943,7 +9905,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 30.0272,
+          "current": 29.687,
           "avg5": 29.8971
         },
         "de": {
@@ -9981,7 +9943,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 6.9381,
+          "current": 7.0546,
           "avg5": 21.6167
         },
         "de": {
@@ -10019,7 +9981,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 38.4969,
+          "current": 38.2622,
           "avg5": 24.9889
         },
         "de": {
@@ -10057,7 +10019,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 28.8733,
+          "current": 28.9092,
           "avg5": 30.6367
         },
         "de": {
@@ -10095,7 +10057,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 30.9889,
+          "current": 31.3378,
           "avg5": 32.315
         },
         "de": {
@@ -10171,7 +10133,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.438,
+          "current": 22.4762,
           "avg5": 23.7448
         },
         "de": {
@@ -10247,23 +10209,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.4475,
+          "current": 16.0911,
           "avg5": 13.1756
         },
         "de": {
-          "current": 0.6787,
+          "current": 0.5592,
           "avg5": 0.7141
         },
         "roe": {
-          "current": 15.2,
+          "current": 14.291,
           "avg5": 13.8734
         },
         "roa": {
-          "current": 8.713,
+          "current": 9.567,
           "avg5": 6.9214
         },
         "revenue": {
-          "current": 16200999936.0,
+          "current": 17125999616.0,
           "avg5": 14791750000.0
         },
         "net_profit": {
@@ -10285,23 +10247,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.6846,
+          "current": 25.498,
           "avg5": -20.5348
         },
         "de": {
-          "current": 0.6643,
+          "current": 0.7642,
           "avg5": 0.6574
         },
         "roe": {
-          "current": 16.105,
+          "current": 15.055,
           "avg5": 14.4632
         },
         "roa": {
-          "current": 4.196,
+          "current": 3.739,
           "avg5": 3.4977
         },
         "revenue": {
-          "current": 29866999808.0,
+          "current": 31270000640.0,
           "avg5": 24614750000.0
         },
         "net_profit": {
@@ -10323,23 +10285,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.7395,
+          "current": 14.4193,
           "avg5": 12.2395
         },
         "de": {
-          "current": 0.6787,
+          "current": 0.5592,
           "avg5": 0.7141
         },
         "roe": {
-          "current": 15.2,
+          "current": 14.291,
           "avg5": 13.8734
         },
         "roa": {
-          "current": 8.713,
+          "current": 9.567,
           "avg5": 6.9214
         },
         "revenue": {
-          "current": 16200999936.0,
+          "current": 17125999616.0,
           "avg5": 14791750000.0
         },
         "net_profit": {
@@ -10361,7 +10323,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 65.486,
+          "current": 65.7158,
           "avg5": 2336.0857
         },
         "de": {
@@ -10399,7 +10361,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.046,
+          "current": 32.0532,
           "avg5": 33.701
         },
         "de": {
@@ -10437,7 +10399,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 11.8894,
+          "current": 11.9722,
           "avg5": 35.4947
         },
         "de": {
@@ -10479,7 +10441,7 @@
           "avg5": 31.6784
         },
         "de": {
-          "current": 0.897,
+          "current": 0.9144,
           "avg5": 1.0469
         },
         "roe": {
@@ -10487,7 +10449,7 @@
           "avg5": 84.2744
         },
         "roa": {
-          "current": 6.228,
+          "current": 6.247,
           "avg5": 6.479
         },
         "revenue": {
@@ -10513,7 +10475,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.6667,
+          "current": 18.807,
           "avg5": 21.1496
         },
         "de": {
@@ -10551,11 +10513,11 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 81.9711,
+          "current": 82.6691,
           "avg5": 49.5845
         },
         "de": {
-          "current": 0.0057,
+          "current": 0.0049,
           "avg5": 0.0034
         },
         "roe": {
@@ -10665,7 +10627,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 156.1776,
+          "current": 158.3981,
           "avg5": -48.2999
         },
         "de": {
@@ -10703,7 +10665,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.1674,
+          "current": 22.2345,
           "avg5": 24.9345
         },
         "de": {
@@ -10779,7 +10741,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.0471,
+          "current": 31.0641,
           "avg5": 40.4933
         },
         "de": {
@@ -10817,7 +10779,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 26.1467,
+          "current": 25.3879,
           "avg5": 26.8998
         },
         "de": {
@@ -10855,23 +10817,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 573.225,
+          "current": 458.58,
           "avg5": 279.4151
         },
         "de": {
-          "current": 0.3222,
+          "current": 0.2926,
           "avg5": 0.5152
         },
         "roe": {
-          "current": 3.93,
+          "current": 4.696,
           "avg5": 2.1245
         },
         "roa": {
-          "current": -0.216,
+          "current": 0.167,
           "avg5": 1.0906
         },
         "revenue": {
-          "current": 3672030976.0,
+          "current": 3966725120.0,
           "avg5": 2478723000.0
         },
         "net_profit": {
@@ -10893,7 +10855,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 17.8981,
+          "current": 17.7848,
           "avg5": 19.0149
         },
         "de": {
@@ -10931,7 +10893,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.9711,
+          "current": 12.7602,
           "avg5": 10.8606
         },
         "de": {
@@ -11045,7 +11007,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.2748,
+          "current": 15.0803,
           "avg5": 138.103
         },
         "de": {
@@ -11083,7 +11045,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 35.0031,
+          "current": 34.9668,
           "avg5": 45.2027
         },
         "de": {
@@ -11197,8 +11159,8 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.0112,
-          "avg5": 25.0176
+          "current": 19.3151,
+          "avg5": 24.9237
         },
         "de": {
           "current": 1.6168,
@@ -11235,7 +11197,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 42.155,
+          "current": 42.7332,
           "avg5": 25.2655
         },
         "de": {
@@ -11311,7 +11273,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 61.4971,
+          "current": 60.4368,
           "avg5": 34.1558
         },
         "de": {
@@ -11421,11 +11383,11 @@
       "peak_date": "2026-03-01",
       "current": 157.18,
       "drawdown_pct": 13.24,
-      "dilution_date": null,
+      "dilution_date": "2026-06-30",
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 72.7685,
+          "current": 72.4332,
           "avg5": 59.5244
         },
         "de": {
@@ -11463,23 +11425,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 28.6905,
+          "current": 28.7884,
           "avg5": 22.7243
         },
         "de": {
-          "current": 0.8527,
+          "current": 0.8466,
           "avg5": 1.101
         },
         "roe": {
-          "current": 5.689,
+          "current": 6.679,
           "avg5": 8.3926
         },
         "roa": {
-          "current": 1.809,
+          "current": 1.927,
           "avg5": 2.7207
         },
         "revenue": {
-          "current": 13555000320.0,
+          "current": 13552000000.0,
           "avg5": 14511500000.0
         },
         "net_profit": {
@@ -11539,7 +11501,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 28.6455,
+          "current": 28.6537,
           "avg5": 50.9303
         },
         "de": {
@@ -11577,23 +11539,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 29.3392,
+          "current": 28.335,
           "avg5": 75.554
         },
         "de": {
-          "current": 0.29,
+          "current": 0.2622,
           "avg5": 0.4239
         },
         "roe": {
-          "current": 11.368,
+          "current": 11.389,
           "avg5": 6.9907
         },
         "roa": {
-          "current": 6.652,
+          "current": 6.799,
           "avg5": 4.4381
         },
         "revenue": {
-          "current": 5935900160.0,
+          "current": 6037499904.0,
           "avg5": 5267591500.0
         },
         "net_profit": {
@@ -11615,7 +11577,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.3585,
+          "current": 21.045,
           "avg5": 21.3786
         },
         "de": {
@@ -11657,7 +11619,7 @@
           "avg5": 26.7711
         },
         "de": {
-          "current": 3.6193,
+          "current": 4.4652,
           "avg5": -1.4779
         },
         "roe": {
@@ -11665,7 +11627,7 @@
           "avg5": -32.9906
         },
         "roa": {
-          "current": 3.401,
+          "current": 3.559,
           "avg5": 2.5179
         },
         "revenue": {
@@ -11691,7 +11653,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.6738,
+          "current": 15.0565,
           "avg5": 15.726
         },
         "de": {
@@ -11805,7 +11767,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.1725,
+          "current": 31.2619,
           "avg5": 24.3155
         },
         "de": {
@@ -11843,7 +11805,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.887,
+          "current": 19.8432,
           "avg5": 25.6926
         },
         "de": {
@@ -11881,7 +11843,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.6804,
+          "current": 23.3614,
           "avg5": 21.7288
         },
         "de": {
@@ -11893,11 +11855,11 @@
           "avg5": -180.5331
         },
         "roa": {
-          "current": 4.992,
+          "current": 4.743,
           "avg5": 5.0833
         },
         "revenue": {
-          "current": 403430014976.0,
+          "current": 410983006208.0,
           "avg5": 337035750000.0
         },
         "net_profit": {
@@ -11919,7 +11881,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.8237,
+          "current": 20.2367,
           "avg5": 13.3779
         },
         "de": {
@@ -11957,7 +11919,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.9125,
+          "current": 26.6298,
           "avg5": 28.674
         },
         "de": {
@@ -11995,7 +11957,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 61.3192,
+          "current": 61.3633,
           "avg5": 32.9841
         },
         "de": {
@@ -12033,7 +11995,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.279,
+          "current": 22.4237,
           "avg5": 27.0782
         },
         "de": {
@@ -12071,7 +12033,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 43.1377,
+          "current": 43.0838,
           "avg5": 18.0322
         },
         "de": {
@@ -12189,7 +12151,7 @@
           "avg5": 19.9021
         },
         "de": {
-          "current": 1.4631,
+          "current": 1.4665,
           "avg5": 1.6313
         },
         "roe": {
@@ -12197,7 +12159,7 @@
           "avg5": 9.4611
         },
         "roa": {
-          "current": 3.225,
+          "current": 3.242,
           "avg5": 2.5725
         },
         "revenue": {
@@ -12227,19 +12189,19 @@
           "avg5": 9.146
         },
         "de": {
-          "current": 0.4385,
+          "current": 0.405,
           "avg5": 0.6516
         },
         "roe": {
-          "current": 27.3,
+          "current": 29.867,
           "avg5": 36.8567
         },
         "roa": {
-          "current": 11.338,
+          "current": 12.821,
           "avg5": 13.7786
         },
         "revenue": {
-          "current": 7407000064.0,
+          "current": 7738999808.0,
           "avg5": 7709250000.0
         },
         "net_profit": {
@@ -12337,7 +12299,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 67.4143,
+          "current": 67.1468,
           "avg5": 70.3555
         },
         "de": {
@@ -12375,7 +12337,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.1788,
+          "current": 19.203,
           "avg5": 26.0897
         },
         "de": {
@@ -12387,7 +12349,7 @@
           "avg5": -18.9911
         },
         "roa": {
-          "current": 22.558,
+          "current": 22.694,
           "avg5": 22.3511
         },
         "revenue": {
@@ -12413,7 +12375,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 25.1456,
+          "current": 25.1926,
           "avg5": 19.3163
         },
         "de": {
@@ -12489,7 +12451,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.9383,
+          "current": 19.9202,
           "avg5": 36.8406
         },
         "de": {
@@ -12565,7 +12527,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 42.1818,
+          "current": 42.3744,
           "avg5": 29.6243
         },
         "de": {
@@ -12641,12 +12603,12 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 26.0673,
+          "current": 26.0235,
           "avg5": 12.8116
         },
         "de": {
           "current": 0.1592,
-          "avg5": 0.1908
+          "avg5": 0.185
         },
         "roe": {
           "current": 12.584,
@@ -12717,7 +12679,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.2303,
+          "current": 17.9535,
           "avg5": 15.2096
         },
         "de": {
@@ -12831,7 +12793,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 10.5992,
+          "current": 10.6075,
           "avg5": 10.3778
         },
         "de": {
@@ -12869,7 +12831,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.1671,
+          "current": 31.0503,
           "avg5": 32.2523
         },
         "de": {
@@ -12907,7 +12869,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 29.9829,
+          "current": 30.6829,
           "avg5": 40.3992
         },
         "de": {
@@ -13010,44 +12972,6 @@
       }
     },
     {
-      "symbol": "ROK",
-      "name": "Rockwell Automation",
-      "sector": "Industrials",
-      "peak": 480.98,
-      "peak_date": "2026-06-01",
-      "current": 441.8,
-      "drawdown_pct": 8.15,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 45.9252,
-          "avg5": 35.8644
-        },
-        "de": {
-          "current": 1.0335,
-          "avg5": 1.1592
-        },
-        "roe": {
-          "current": 30.629,
-          "avg5": 31.0428
-        },
-        "roa": {
-          "current": 9.99,
-          "avg5": 9.2913
-        },
-        "revenue": {
-          "current": 8972999680.0,
-          "avg5": 8356100000.0
-        },
-        "net_profit": {
-          "current": 869000000.0,
-          "avg5": 1035300000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "DTE",
       "name": "DTE Energy",
       "sector": "Utilities",
@@ -13097,7 +13021,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.4982,
+          "current": 20.5227,
           "avg5": 21.4797
         },
         "de": {
@@ -13173,7 +13097,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.0058,
+          "current": 20.965,
           "avg5": 21.232
         },
         "de": {
@@ -13249,7 +13173,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.4458,
+          "current": 21.3814,
           "avg5": 20.4876
         },
         "de": {
@@ -13287,7 +13211,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 32.7272,
+          "current": 32.6772,
           "avg5": 25.5725
         },
         "de": {
@@ -13325,7 +13249,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.0877,
+          "current": 21.1456,
           "avg5": 20.5299
         },
         "de": {
@@ -13363,7 +13287,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 144.9931,
+          "current": 147.0281,
           "avg5": 62.7221
         },
         "de": {
@@ -13477,7 +13401,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 33.2111,
+          "current": 33.7686,
           "avg5": 37.9989
         },
         "de": {
@@ -13515,7 +13439,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 17.9026,
+          "current": 17.8847,
           "avg5": 24.118
         },
         "de": {
@@ -13553,7 +13477,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 25.4946,
+          "current": 25.4331,
           "avg5": 20.2036
         },
         "de": {
@@ -13629,7 +13553,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 36.7589,
+          "current": 36.6142,
           "avg5": 31.1048
         },
         "de": {
@@ -13667,7 +13591,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.1874,
+          "current": 20.7888,
           "avg5": 19.701
         },
         "de": {
@@ -13743,7 +13667,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 32.5508,
+          "current": 32.2064,
           "avg5": 25.4379
         },
         "de": {
@@ -13781,7 +13705,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 41.5344,
+          "current": 40.6558,
           "avg5": 30.9707
         },
         "de": {
@@ -13793,7 +13717,7 @@
           "avg5": 29.6252
         },
         "roa": {
-          "current": 16.034,
+          "current": 15.775,
           "avg5": 22.8152
         },
         "revenue": {
@@ -13819,7 +13743,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 69.8613,
+          "current": 69.9775,
           "avg5": 64.6867
         },
         "de": {
@@ -13971,7 +13895,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.5792,
+          "current": 31.6404,
           "avg5": 33.0448
         },
         "de": {
@@ -14009,7 +13933,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 25.1415,
+          "current": 24.3113,
           "avg5": 18.5285
         },
         "de": {
@@ -14047,23 +13971,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.7898,
+          "current": 15.4649,
           "avg5": 12.5195
         },
         "de": {
-          "current": 0.3614,
+          "current": 0.3564,
           "avg5": 0.3675
         },
         "roe": {
-          "current": 11.284,
+          "current": 14.18,
           "avg5": 21.9509
         },
         "roa": {
-          "current": 5.865,
+          "current": 7.311,
           "avg5": 11.3529
         },
         "revenue": {
-          "current": 59377999872.0,
+          "current": 64014000128.0,
           "avg5": 62081000000.0
         },
         "net_profit": {
@@ -14112,6 +14036,44 @@
       }
     },
     {
+      "symbol": "DELL",
+      "name": "Dell Technologies",
+      "sector": "Information Technology",
+      "peak": 462.7,
+      "peak_date": "2026-08-01",
+      "current": 437.65,
+      "drawdown_pct": 5.41,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 34.8447,
+          "avg5": 15.0478
+        },
+        "de": {
+          "current": -12.7543,
+          "avg5": -12.6202
+        },
+        "roe": {
+          "current": -240.3239,
+          "avg5": -195.1319
+        },
+        "roa": {
+          "current": 7.004,
+          "avg5": 4.6173
+        },
+        "revenue": {
+          "current": 134001999872.0,
+          "avg5": 99957750000.0
+        },
+        "net_profit": {
+          "current": 5936000000.0,
+          "avg5": 4089500000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "FERG",
       "name": "Ferguson Enterprises",
       "sector": "Industrials",
@@ -14123,7 +14085,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 24.938,
+          "current": 25.1359,
           "avg5": 22.5953
         },
         "de": {
@@ -14161,7 +14123,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.0,
+          "current": 22.2109,
           "avg5": 20.0434
         },
         "de": {
@@ -14199,7 +14161,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.6596,
+          "current": 18.5757,
           "avg5": 23.89
         },
         "de": {
@@ -14237,7 +14199,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 125.4564,
+          "current": 123.5556,
           "avg5": 158.0557
         },
         "de": {
@@ -14275,7 +14237,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.4393,
+          "current": 12.0899,
           "avg5": 10.8433
         },
         "de": {
@@ -14313,7 +14275,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 28.2069,
+          "current": 28.174,
           "avg5": -28.0484
         },
         "de": {
@@ -14351,7 +14313,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 60.4248,
+          "current": 60.2658,
           "avg5": 33.5618
         },
         "de": {
@@ -14389,7 +14351,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 86.4964,
+          "current": 90.3407,
           "avg5": 119.7283
         },
         "de": {
@@ -14401,11 +14363,11 @@
           "avg5": 30.9961
         },
         "roa": {
-          "current": 4.557,
+          "current": 4.634,
           "avg5": 1.538
         },
         "revenue": {
-          "current": 7245357056.0,
+          "current": 7562470912.0,
           "avg5": 5908877250.0
         },
         "net_profit": {
@@ -14427,7 +14389,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.1391,
+          "current": 22.1101,
           "avg5": 20.386
         },
         "de": {
@@ -14465,7 +14427,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 47.744,
+          "current": 47.3864,
           "avg5": 45.0511
         },
         "de": {
@@ -14503,7 +14465,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.1968,
+          "current": 19.0616,
           "avg5": null
         },
         "de": {
@@ -14541,7 +14503,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.3855,
+          "current": 22.4396,
           "avg5": 21.3166
         },
         "de": {
@@ -14579,7 +14541,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 37.7013,
+          "current": 37.2715,
           "avg5": 27.2065
         },
         "de": {
@@ -14644,77 +14606,39 @@
       }
     },
     {
-      "symbol": "DLR",
-      "name": "Digital Realty",
-      "sector": "Real Estate",
-      "peak": 200.94,
-      "peak_date": "2026-04-01",
-      "current": 192.56,
-      "drawdown_pct": 4.17,
-      "dilution_date": null,
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 243.7468,
-          "avg5": 290.4204
-        },
-        "de": {
-          "current": 0.6794,
-          "avg5": 0.9302
-        },
-        "roe": {
-          "current": 2.912,
-          "avg5": 3.9106
-        },
-        "roa": {
-          "current": 1.476,
-          "avg5": 1.7601
-        },
-        "revenue": {
-          "current": 6757036032.0,
-          "avg5": 5459138750.0
-        },
-        "net_profit": {
-          "current": 1308589000.0,
-          "avg5": 809400250.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "AMZN",
-      "name": "Amazon",
+      "symbol": "EXPE",
+      "name": "Expedia Group",
       "sector": "Consumer Discretionary",
-      "peak": 284.02,
+      "peak": 319.66,
       "peak_date": "2026-08-01",
-      "current": 272.26,
-      "drawdown_pct": 4.14,
+      "current": 306.57,
+      "drawdown_pct": 4.09,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.9035,
-          "avg5": -46.7132
+          "current": 19.269,
+          "avg5": 29.6633
         },
         "de": {
-          "current": 0.4562,
-          "avg5": 0.6153
+          "current": 2.3007,
+          "avg5": 4.0854
         },
         "roe": {
-          "current": 30.558,
-          "avg5": 13.2051
+          "current": 89.489,
+          "avg5": 61.8519
         },
         "roa": {
-          "current": 6.589,
-          "avg5": 6.0379
+          "current": 6.241,
+          "avg5": 4.0298
         },
         "revenue": {
-          "current": 775680032768.0,
-          "avg5": 610912750000.0
+          "current": 15699999744.0,
+          "avg5": 13232500000.0
         },
         "net_profit": {
-          "current": 77670000000.0,
-          "avg5": 41155250000.0
+          "current": 1294000000.0,
+          "avg5": 919250000.0
         },
         "years": 4
       }
@@ -14722,7 +14646,7 @@
     {
       "symbol": "DD",
       "name": "DuPont",
-      "sector": "Materials",
+      "sector": "Industrials",
       "peak": 150.12,
       "peak_date": "2025-12-01",
       "current": 144.05,
@@ -14731,7 +14655,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 61.824,
+          "current": 63.1798,
           "avg5": 6.7588
         },
         "de": {
@@ -14769,7 +14693,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 32.9065,
+          "current": 33.2291,
           "avg5": 25.9406
         },
         "de": {
@@ -14883,7 +14807,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 54.0867,
+          "current": 54.3484,
           "avg5": 32.1748
         },
         "de": {
@@ -14921,23 +14845,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.1542,
+          "current": 10.7045,
           "avg5": 16.6087
         },
         "de": {
-          "current": 1.0648,
+          "current": 1.1031,
           "avg5": 1.4719
         },
         "roe": {
-          "current": 34.795,
+          "current": 33.961,
           "avg5": 17.4938
         },
         "roa": {
-          "current": 2.747,
+          "current": 2.699,
           "avg5": 8.433
         },
         "revenue": {
-          "current": 8262000128.0,
+          "current": 8310000128.0,
           "avg5": 8226500000.0
         },
         "net_profit": {
@@ -14986,6 +14910,44 @@
       }
     },
     {
+      "symbol": "EMR",
+      "name": "Emerson Electric",
+      "sector": "Industrials",
+      "peak": 162.47,
+      "peak_date": "2026-06-01",
+      "current": 156.91,
+      "drawdown_pct": 3.42,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 35.5805,
+          "avg5": 23.3154
+        },
+        "de": {
+          "current": 0.6768,
+          "avg5": 0.6274
+        },
+        "roe": {
+          "current": 12.8,
+          "avg5": 28.8677
+        },
+        "roa": {
+          "current": 6.897,
+          "avg5": 12.4735
+        },
+        "revenue": {
+          "current": 18635999232.0,
+          "avg5": 16119250000.0
+        },
+        "net_profit": {
+          "current": 2293000000.0,
+          "avg5": 5177750000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "EBAY",
       "name": "eBay Inc.",
       "sector": "Consumer Discretionary",
@@ -14997,23 +14959,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 25.4365,
+          "current": 25.614,
           "avg5": 6.4821
         },
         "de": {
-          "current": 1.6333,
+          "current": 1.5033,
           "avg5": 1.5487
         },
         "roe": {
-          "current": 42.875,
+          "current": 46.611,
           "avg5": 25.2334
         },
         "roa": {
-          "current": 8.593,
+          "current": 9.145,
           "avg5": 7.111
         },
         "revenue": {
-          "current": 11603999744.0,
+          "current": 12007999488.0,
           "avg5": 10322500000.0
         },
         "net_profit": {
@@ -15035,23 +14997,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 37.557,
+          "current": 36.6296,
           "avg5": 41.0326
         },
         "de": {
-          "current": 0.3156,
+          "current": 0.3063,
           "avg5": 0.4361
         },
         "roe": {
-          "current": 6.524,
+          "current": 7.979,
           "avg5": 6.5374
         },
         "roa": {
-          "current": 4.113,
+          "current": 4.598,
           "avg5": 3.4259
         },
         "revenue": {
-          "current": 8800000000.0,
+          "current": 9027999744.0,
           "avg5": 8775250000.0
         },
         "net_profit": {
@@ -15073,7 +15035,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.6218,
+          "current": 15.437,
           "avg5": 18.8095
         },
         "de": {
@@ -15095,44 +15057,6 @@
         "net_profit": {
           "current": 4627612000.0,
           "avg5": 2855292250.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "CASY",
-      "name": "Casey's",
-      "sector": "Consumer Staples",
-      "peak": 860.37,
-      "peak_date": "2026-07-01",
-      "current": 832.42,
-      "drawdown_pct": 3.25,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 44.6577,
-          "avg5": 31.306
-        },
-        "de": {
-          "current": 0.7351,
-          "avg5": 0.697
-        },
-        "roe": {
-          "current": 19.153,
-          "avg5": 16.7729
-        },
-        "roa": {
-          "current": 7.608,
-          "avg5": 7.5194
-        },
-        "revenue": {
-          "current": 17561100288.0,
-          "avg5": 15864847000.0
-        },
-        "net_profit": {
-          "current": 714448000.0,
-          "avg5": 552407750.0
         },
         "years": 4
       }
@@ -15187,7 +15111,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 43.0833,
+          "current": 42.7594,
           "avg5": 33.3475
         },
         "de": {
@@ -15263,7 +15187,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.1728,
+          "current": 27.0297,
           "avg5": 24.4524
         },
         "de": {
@@ -15301,7 +15225,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 68.6958,
+          "current": 68.8898,
           "avg5": 63.1298
         },
         "de": {
@@ -15328,6 +15252,120 @@
       }
     },
     {
+      "symbol": "IBKR",
+      "name": "Interactive Brokers",
+      "sector": "Financials",
+      "peak": 88.74,
+      "peak_date": "2026-08-01",
+      "current": 86.02,
+      "drawdown_pct": 3.07,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 34.1349,
+          "avg5": 22.094
+        },
+        "de": {
+          "current": 2.0415,
+          "avg5": 0.0045
+        },
+        "roe": {
+          "current": 24.019,
+          "avg5": 16.518
+        },
+        "roa": {
+          "current": 2.284,
+          "avg5": 0.4462
+        },
+        "revenue": {
+          "current": 6834999808.0,
+          "avg5": 7879250000.0
+        },
+        "net_profit": {
+          "current": 984000000.0,
+          "avg5": 679750000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "CCL",
+      "name": "Carnival Corporation",
+      "sector": "Consumer Discretionary",
+      "peak": 29.67,
+      "peak_date": "2026-07-01",
+      "current": 28.79,
+      "drawdown_pct": 2.97,
+      "dilution_date": "2026-02-28",
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 12.9685,
+          "avg5": -69.5344
+        },
+        "de": {
+          "current": 2.0156,
+          "avg5": 3.7781
+        },
+        "roe": {
+          "current": 26.689,
+          "avg5": -11.038
+        },
+        "roa": {
+          "current": 5.367,
+          "avg5": -0.6724
+        },
+        "revenue": {
+          "current": 27310999552.0,
+          "avg5": 21351000000.0
+        },
+        "net_profit": {
+          "current": 2760000000.0,
+          "avg5": -372750000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "HON",
+      "name": "Honeywell Technologies",
+      "sector": "Industrials",
+      "peak": 248.12,
+      "peak_date": "2026-07-01",
+      "current": 240.74,
+      "drawdown_pct": 2.97,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 9.2592,
+          "avg5": 13.3808
+        },
+        "de": {
+          "current": 1.8537,
+          "avg5": 1.7172
+        },
+        "roe": {
+          "current": 46.577,
+          "avg5": 32.5195
+        },
+        "roa": {
+          "current": 5.72,
+          "avg5": 7.7939
+        },
+        "revenue": {
+          "current": 38057000960.0,
+          "avg5": 35158500000.0
+        },
+        "net_profit": {
+          "current": 4729000000.0,
+          "avg5": 5264500000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "PSX",
       "name": "Phillips 66",
       "sector": "Energy",
@@ -15339,23 +15377,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.9922,
+          "current": 11.7373,
           "avg5": 11.9661
         },
         "de": {
-          "current": 0.9139,
+          "current": 0.6288,
           "avg5": 0.6564
         },
         "roe": {
-          "current": 15.1342,
+          "current": 23.453,
           "avg5": 20.7932
         },
         "roa": {
-          "current": 5.9758,
+          "current": 6.036,
           "avg5": 8.1513
         },
         "revenue": {
-          "current": 153668993024.0,
+          "current": 152167006208.0,
           "avg5": 148229500000.0
         },
         "net_profit": {
@@ -15453,7 +15491,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 67.7952,
+          "current": 67.5777,
           "avg5": 82.5318
         },
         "de": {
@@ -15491,7 +15529,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 103.5242,
+          "current": 102.696,
           "avg5": 206.8409
         },
         "de": {
@@ -15518,6 +15556,82 @@
       }
     },
     {
+      "symbol": "GS",
+      "name": "Goldman Sachs",
+      "sector": "Financials",
+      "peak": 1060.38,
+      "peak_date": "2026-08-01",
+      "current": 1032.58,
+      "drawdown_pct": 2.62,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 16.3668,
+          "avg5": 14.8859
+        },
+        "de": {
+          "current": 7.2538,
+          "avg5": 2.8787
+        },
+        "roe": {
+          "current": 16.902,
+          "avg5": 10.5849
+        },
+        "roa": {
+          "current": 1.072,
+          "avg5": 0.7752
+        },
+        "revenue": {
+          "current": 67569999872.0,
+          "avg5": 51353500000.0
+        },
+        "net_profit": {
+          "current": 17176000000.0,
+          "avg5": 12807250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "VRSK",
+      "name": "Verisk Analytics",
+      "sector": "Industrials",
+      "peak": 194.85,
+      "peak_date": "2026-07-01",
+      "current": 189.75,
+      "drawdown_pct": 2.62,
+      "dilution_date": "2026-06-30",
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 28.9695,
+          "avg5": 40.5629
+        },
+        "de": {
+          "current": 15.8589,
+          "avg5": 15.1327
+        },
+        "roe": {
+          "current": 293.9482,
+          "avg5": 375.8096
+        },
+        "roa": {
+          "current": 18.958,
+          "avg5": 16.2234
+        },
+        "revenue": {
+          "current": 3136000000.0,
+          "avg5": 2783200000.0
+        },
+        "net_profit": {
+          "current": 908300000.0,
+          "avg5": 858625000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "HLT",
       "name": "Hilton Worldwide",
       "sector": "Consumer Discretionary",
@@ -15529,7 +15643,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 47.2111,
+          "current": 47.142,
           "avg5": 39.2844
         },
         "de": {
@@ -15594,6 +15708,44 @@
       }
     },
     {
+      "symbol": "ANET",
+      "name": "Arista Networks",
+      "sector": "Information Technology",
+      "peak": 197.31,
+      "peak_date": "2026-08-01",
+      "current": 192.32,
+      "drawdown_pct": 2.53,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 61.054,
+          "avg5": 40.3558
+        },
+        "de": {
+          "current": 0.009,
+          "avg5": 0.009
+        },
+        "roe": {
+          "current": 31.476,
+          "avg5": 28.379
+        },
+        "roa": {
+          "current": 14.119,
+          "avg5": 19.8221
+        },
+        "revenue": {
+          "current": 10540800000.0,
+          "avg5": 6562577500.0
+        },
+        "net_profit": {
+          "current": 3511400000.0,
+          "avg5": 2450811500.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "NDAQ",
       "name": "Nasdaq, Inc.",
       "sector": "Financials",
@@ -15632,6 +15784,44 @@
       }
     },
     {
+      "symbol": "GM",
+      "name": "General Motors",
+      "sector": "Consumer Discretionary",
+      "peak": 89.16,
+      "peak_date": "2026-08-01",
+      "current": 86.94,
+      "drawdown_pct": 2.49,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 39.8807,
+          "avg5": 10.9065
+        },
+        "de": {
+          "current": 2.0234,
+          "avg5": 1.9587
+        },
+        "roe": {
+          "current": 3.164,
+          "avg5": 11.0863
+        },
+        "roa": {
+          "current": 2.247,
+          "avg5": 2.6443
+        },
+        "revenue": {
+          "current": 185527992320.0,
+          "avg5": 175259500000.0
+        },
+        "net_profit": {
+          "current": 2697000000.0,
+          "avg5": 7191500000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "AMP",
       "name": "Ameriprise Financial",
       "sector": "Financials",
@@ -15643,7 +15833,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.9467,
+          "current": 13.5517,
           "avg5": 14.2215
         },
         "de": {
@@ -15670,39 +15860,77 @@
       }
     },
     {
-      "symbol": "HON",
-      "name": "Honeywell Technologies",
-      "sector": "Industrials",
-      "peak": 246.77,
-      "peak_date": "2026-07-01",
-      "current": 240.74,
-      "drawdown_pct": 2.44,
+      "symbol": "FTNT",
+      "name": "Fortinet",
+      "sector": "Information Technology",
+      "peak": 164.13,
+      "peak_date": "2026-08-01",
+      "current": 160.11,
+      "drawdown_pct": 2.45,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 9.2592,
-          "avg5": 13.3808
+          "current": 56.576,
+          "avg5": 40.2078
         },
         "de": {
-          "current": 1.8537,
-          "avg5": 1.7172
+          "current": 0.3619,
+          "avg5": -1.0469
         },
         "roe": {
-          "current": 46.577,
-          "avg5": 32.5195
+          "current": 117.442,
+          "avg5": -71.3827
         },
         "roa": {
-          "current": 5.72,
-          "avg5": 7.7939
+          "current": 14.166,
+          "avg5": 16.3232
         },
         "revenue": {
-          "current": 38057000960.0,
-          "avg5": 35158500000.0
+          "current": 7527399936.0,
+          "avg5": 5619400000.0
         },
         "net_profit": {
-          "current": 4729000000.0,
-          "avg5": 5264500000.0
+          "current": 1853400000.0,
+          "avg5": 1400925000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "CASY",
+      "name": "Casey's",
+      "sector": "Consumer Staples",
+      "peak": 852.86,
+      "peak_date": "2026-07-01",
+      "current": 832.42,
+      "drawdown_pct": 2.4,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 43.4911,
+          "avg5": 31.306
+        },
+        "de": {
+          "current": 0.7351,
+          "avg5": 0.697
+        },
+        "roe": {
+          "current": 19.153,
+          "avg5": 16.7729
+        },
+        "roa": {
+          "current": 7.608,
+          "avg5": 7.5194
+        },
+        "revenue": {
+          "current": 17561100288.0,
+          "avg5": 15864847000.0
+        },
+        "net_profit": {
+          "current": 714448000.0,
+          "avg5": 552407750.0
         },
         "years": 4
       }
@@ -15719,7 +15947,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 34.8747,
+          "current": 34.7171,
           "avg5": 18.1897
         },
         "de": {
@@ -15757,7 +15985,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 27.3051,
+          "current": 27.2353,
           "avg5": 22.8344
         },
         "de": {
@@ -15784,229 +16012,39 @@
       }
     },
     {
-      "symbol": "IBKR",
-      "name": "Interactive Brokers",
-      "sector": "Financials",
-      "peak": 87.99,
-      "peak_date": "2026-07-01",
-      "current": 86.02,
-      "drawdown_pct": 2.24,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 34.1349,
-          "avg5": 22.094
-        },
-        "de": {
-          "current": 2.0415,
-          "avg5": 0.0045
-        },
-        "roe": {
-          "current": 24.019,
-          "avg5": 16.518
-        },
-        "roa": {
-          "current": 2.284,
-          "avg5": 0.4462
-        },
-        "revenue": {
-          "current": 6834999808.0,
-          "avg5": 7879250000.0
-        },
-        "net_profit": {
-          "current": 984000000.0,
-          "avg5": 679750000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "GM",
-      "name": "General Motors",
-      "sector": "Consumer Discretionary",
-      "peak": 88.86,
-      "peak_date": "2026-07-01",
-      "current": 86.94,
-      "drawdown_pct": 2.16,
-      "dilution_date": null,
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 38.8125,
-          "avg5": 10.9065
-        },
-        "de": {
-          "current": 2.0234,
-          "avg5": 1.9587
-        },
-        "roe": {
-          "current": 3.164,
-          "avg5": 11.0863
-        },
-        "roa": {
-          "current": 2.247,
-          "avg5": 2.6443
-        },
-        "revenue": {
-          "current": 185527992320.0,
-          "avg5": 175259500000.0
-        },
-        "net_profit": {
-          "current": 2697000000.0,
-          "avg5": 7191500000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "VRSN",
-      "name": "Verisign",
-      "sector": "Information Technology",
-      "peak": 298.89,
-      "peak_date": "2026-08-01",
-      "current": 292.53,
-      "drawdown_pct": 2.13,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 31.7622,
-          "avg5": 28.1101
-        },
-        "de": {
-          "current": -0.8346,
-          "avg5": -1.0102
-        },
-        "roe": {
-          "current": -38.3298,
-          "avg5": -43.3263
-        },
-        "roa": {
-          "current": 45.124,
-          "avg5": 50.9388
-        },
-        "revenue": {
-          "current": 1707900032.0,
-          "avg5": 1533000000.0
-        },
-        "net_profit": {
-          "current": 825700000.0,
-          "avg5": 775700000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "NWS",
-      "name": "News Corp (Class B)",
-      "sector": "Communication Services",
-      "peak": 34.55,
-      "peak_date": "2025-09-01",
-      "current": 33.87,
-      "drawdown_pct": 1.97,
-      "dilution_date": null,
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 42.8734,
-          "avg5": 42.3179
-        },
-        "de": {
-          "current": 0.3156,
-          "avg5": 0.4361
-        },
-        "roe": {
-          "current": 6.524,
-          "avg5": 6.5374
-        },
-        "roa": {
-          "current": 4.113,
-          "avg5": 3.4259
-        },
-        "revenue": {
-          "current": 8800000000.0,
-          "avg5": 8775250000.0
-        },
-        "net_profit": {
-          "current": 1180000000.0,
-          "avg5": 554500000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "FTNT",
-      "name": "Fortinet",
-      "sector": "Information Technology",
-      "peak": 163.21,
-      "peak_date": "2026-08-01",
-      "current": 160.11,
-      "drawdown_pct": 1.9,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 56.7766,
-          "avg5": 40.2078
-        },
-        "de": {
-          "current": 0.3619,
-          "avg5": -1.0469
-        },
-        "roe": {
-          "current": 117.442,
-          "avg5": -71.3827
-        },
-        "roa": {
-          "current": 14.166,
-          "avg5": 16.3232
-        },
-        "revenue": {
-          "current": 7527399936.0,
-          "avg5": 5619400000.0
-        },
-        "net_profit": {
-          "current": 1853400000.0,
-          "avg5": 1400925000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "DAL",
-      "name": "Delta Air Lines",
+      "symbol": "ROK",
+      "name": "Rockwell Automation",
       "sector": "Industrials",
-      "peak": 93.66,
-      "peak_date": "2026-06-01",
-      "current": 91.98,
-      "drawdown_pct": 1.79,
+      "peak": 451.06,
+      "peak_date": "2026-03-01",
+      "current": 441.8,
+      "drawdown_pct": 2.05,
       "dilution_date": null,
-      "split_date": null,
+      "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.2537,
-          "avg5": 10.4933
+          "current": 41.3283,
+          "avg5": 35.8644
         },
         "de": {
-          "current": 0.9665,
-          "avg5": 2.3921
+          "current": 1.0335,
+          "avg5": 1.1592
         },
         "roe": {
-          "current": 20.125,
-          "avg5": 27.0336
+          "current": 30.629,
+          "avg5": 31.0428
         },
         "roa": {
-          "current": 4.019,
-          "avg5": 4.7058
+          "current": 9.99,
+          "avg5": 9.2913
         },
         "revenue": {
-          "current": 68287000576.0,
-          "avg5": 58409250000.0
+          "current": 8972999680.0,
+          "avg5": 8356100000.0
         },
         "net_profit": {
-          "current": 5005000000.0,
-          "avg5": 3597250000.0
+          "current": 869000000.0,
+          "avg5": 1035300000.0
         },
         "years": 4
       }
@@ -16015,15 +16053,15 @@
       "symbol": "JBHT",
       "name": "J.B. Hunt",
       "sector": "Industrials",
-      "peak": 271.75,
-      "peak_date": "2026-05-01",
+      "peak": 272.66,
+      "peak_date": "2026-08-01",
       "current": 267.25,
-      "drawdown_pct": 1.66,
+      "drawdown_pct": 1.98,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 38.0156,
+          "current": 38.7881,
           "avg5": 28.3202
         },
         "de": {
@@ -16050,6 +16088,234 @@
       }
     },
     {
+      "symbol": "NWS",
+      "name": "News Corp (Class B)",
+      "sector": "Communication Services",
+      "peak": 34.55,
+      "peak_date": "2025-09-01",
+      "current": 33.87,
+      "drawdown_pct": 1.97,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 32.8835,
+          "avg5": 42.3179
+        },
+        "de": {
+          "current": 0.3063,
+          "avg5": 0.4361
+        },
+        "roe": {
+          "current": 7.979,
+          "avg5": 6.5374
+        },
+        "roa": {
+          "current": 4.598,
+          "avg5": 3.4259
+        },
+        "revenue": {
+          "current": 9027999744.0,
+          "avg5": 8775250000.0
+        },
+        "net_profit": {
+          "current": 1180000000.0,
+          "avg5": 554500000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "DAL",
+      "name": "Delta Air Lines",
+      "sector": "Industrials",
+      "peak": 93.66,
+      "peak_date": "2026-06-01",
+      "current": 91.98,
+      "drawdown_pct": 1.79,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 15.4588,
+          "avg5": 10.4933
+        },
+        "de": {
+          "current": 0.9665,
+          "avg5": 2.3921
+        },
+        "roe": {
+          "current": 20.125,
+          "avg5": 27.0336
+        },
+        "roa": {
+          "current": 4.019,
+          "avg5": 4.7058
+        },
+        "revenue": {
+          "current": 68287000576.0,
+          "avg5": 58409250000.0
+        },
+        "net_profit": {
+          "current": 5005000000.0,
+          "avg5": 3597250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "GE",
+      "name": "GE Aerospace",
+      "sector": "Industrials",
+      "peak": 381.22,
+      "peak_date": "2026-07-01",
+      "current": 374.55,
+      "drawdown_pct": 1.75,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 44.273,
+          "avg5": 280.4805
+        },
+        "de": {
+          "current": 1.1322,
+          "avg5": 0.9047
+        },
+        "roe": {
+          "current": 48.232,
+          "avg5": 29.0243
+        },
+        "roa": {
+          "current": 5.065,
+          "avg5": 4.415
+        },
+        "revenue": {
+          "current": 50638999552.0,
+          "avg5": 37261000000.0
+        },
+        "net_profit": {
+          "current": 8704000000.0,
+          "avg5": 6269500000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "FCX",
+      "name": "Freeport-McMoRan",
+      "sector": "Materials",
+      "peak": 69.39,
+      "peak_date": "2026-08-01",
+      "current": 68.18,
+      "drawdown_pct": 1.74,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 33.4216,
+          "avg5": 27.966
+        },
+        "de": {
+          "current": 0.3215,
+          "avg5": 0.6008
+        },
+        "roe": {
+          "current": 14.755,
+          "avg5": 13.943
+        },
+        "roa": {
+          "current": 7.585,
+          "avg5": 4.3851
+        },
+        "revenue": {
+          "current": 25867999232.0,
+          "avg5": 24251250000.0
+        },
+        "net_profit": {
+          "current": 2204000000.0,
+          "avg5": 2352250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "AIZ",
+      "name": "Assurant",
+      "sector": "Financials",
+      "peak": 301.57,
+      "peak_date": "2026-08-01",
+      "current": 296.4,
+      "drawdown_pct": 1.71,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 14.1818,
+          "avg5": 16.9589
+        },
+        "de": {
+          "current": 0.3621,
+          "avg5": 0.43
+        },
+        "roe": {
+          "current": 18.342,
+          "avg5": 12.4123
+        },
+        "roa": {
+          "current": 2.564,
+          "avg5": 1.8302
+        },
+        "revenue": {
+          "current": 13456199680.0,
+          "avg5": 11504100000.0
+        },
+        "net_profit": {
+          "current": 872700000.0,
+          "avg5": 638000000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "STLD",
+      "name": "Steel Dynamics",
+      "sector": "Materials",
+      "peak": 265.96,
+      "peak_date": "2026-08-01",
+      "current": 261.48,
+      "drawdown_pct": 1.68,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 23.7493,
+          "avg5": 11.3843
+        },
+        "de": {
+          "current": 0.4692,
+          "avg5": 0.389
+        },
+        "roe": {
+          "current": 17.568,
+          "avg5": 26.398
+        },
+        "roa": {
+          "current": 7.87,
+          "avg5": 15.3077
+        },
+        "revenue": {
+          "current": 20538677248.0,
+          "avg5": 19193265250.0
+        },
+        "net_profit": {
+          "current": 1185595000.0,
+          "avg5": 2259071250.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "BRK-B",
       "name": "Berkshire Hathaway",
       "sector": "Financials",
@@ -16061,7 +16327,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.457,
+          "current": 15.6227,
           "avg5": 1.3318
         },
         "de": {
@@ -16088,6 +16354,82 @@
       }
     },
     {
+      "symbol": "CFG",
+      "name": "Citizens Financial Group",
+      "sector": "Financials",
+      "peak": 73.6,
+      "peak_date": "2026-08-01",
+      "current": 72.43,
+      "drawdown_pct": 1.59,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 15.78,
+          "avg5": 12.4412
+        },
+        "de": {
+          "current": 0.4287,
+          "avg5": 0.5462
+        },
+        "roe": {
+          "current": 8.27,
+          "avg5": 7.1339
+        },
+        "roa": {
+          "current": 0.94,
+          "avg5": 0.7853
+        },
+        "revenue": {
+          "current": 8160999936.0,
+          "avg5": 8075250000.0
+        },
+        "net_profit": {
+          "current": 1831000000.0,
+          "avg5": 1755250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "EXPD",
+      "name": "Expeditors International",
+      "sector": "Industrials",
+      "peak": 181.41,
+      "peak_date": "2026-06-01",
+      "current": 178.56,
+      "drawdown_pct": 1.57,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 25.9913,
+          "avg5": 20.3558
+        },
+        "de": {
+          "current": 0.2675,
+          "avg5": 0.2214
+        },
+        "roe": {
+          "current": 42.67,
+          "avg5": 36.4957
+        },
+        "roa": {
+          "current": 15.23,
+          "avg5": 18.6301
+        },
+        "revenue": {
+          "current": 12036001792.0,
+          "avg5": 12010229500.0
+        },
+        "net_profit": {
+          "current": 810332000.0,
+          "avg5": 932671750.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "WTW",
       "name": "Willis Towers Watson",
       "sector": "Financials",
@@ -16099,7 +16441,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.0402,
+          "current": 21.0533,
           "avg5": -63.6513
         },
         "de": {
@@ -16121,6 +16463,44 @@
         "net_profit": {
           "current": 1605000000.0,
           "avg5": 892750000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "HSIC",
+      "name": "Henry Schein",
+      "sector": "Health Care",
+      "peak": 89.59,
+      "peak_date": "2026-08-01",
+      "current": 88.23,
+      "drawdown_pct": 1.52,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 26.1035,
+          "avg5": 22.5469
+        },
+        "de": {
+          "current": 0.8073,
+          "avg5": 0.7723
+        },
+        "roe": {
+          "current": 8.855,
+          "avg5": 12.6883
+        },
+        "roa": {
+          "current": 4.392,
+          "avg5": 4.3877
+        },
+        "revenue": {
+          "current": 13601999872.0,
+          "avg5": 12710750000.0
+        },
+        "net_profit": {
+          "current": 398000000.0,
+          "avg5": 435500000.0
         },
         "years": 4
       }
@@ -16164,44 +16544,6 @@
       }
     },
     {
-      "symbol": "VLO",
-      "name": "Valero Energy",
-      "sector": "Energy",
-      "peak": 307.54,
-      "peak_date": "2026-07-01",
-      "current": 302.99,
-      "drawdown_pct": 1.48,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 12.6351,
-          "avg5": 11.3444
-        },
-        "de": {
-          "current": 0.4015,
-          "avg5": 0.4959
-        },
-        "roe": {
-          "current": 27.637,
-          "avg5": 25.915
-        },
-        "roa": {
-          "current": 10.558,
-          "avg5": 10.3925
-        },
-        "revenue": {
-          "current": 132429996032.0,
-          "avg5": 143429250000.0
-        },
-        "net_profit": {
-          "current": 2348000000.0,
-          "avg5": 6370250000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "PM",
       "name": "Philip Morris International",
       "sector": "Consumer Staples",
@@ -16214,7 +16556,7 @@
       "fundamentals": {
         "pe": {
           "current": 25.9022,
-          "avg5": 169.644
+          "avg5": 21.2055
         },
         "de": {
           "current": -4.8864,
@@ -16251,28 +16593,66 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 26.2313,
+          "current": 24.942,
           "avg5": 19.1268
         },
         "de": {
-          "current": 1.0591,
+          "current": 1.0963,
           "avg5": 1.0919
         },
         "roe": {
-          "current": 34.664,
+          "current": 37.537,
           "avg5": 27.4258
         },
         "roa": {
-          "current": 10.882,
+          "current": 11.044,
           "avg5": 10.0471
         },
         "revenue": {
-          "current": 8114500096.0,
+          "current": 8355200000.0,
           "avg5": 7067125000.0
         },
         "net_profit": {
           "current": 941100000.0,
           "avg5": 713250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "HBAN",
+      "name": "Huntington Bancshares",
+      "sector": "Financials",
+      "peak": 17.6,
+      "peak_date": "2026-06-01",
+      "current": 17.36,
+      "drawdown_pct": 1.36,
+      "dilution_date": "2026-03-31",
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 13.3538,
+          "avg5": 11.667
+        },
+        "de": {
+          "current": 0.7584,
+          "avg5": 0.7194
+        },
+        "roe": {
+          "current": 9.002,
+          "avg5": 10.4035
+        },
+        "roa": {
+          "current": 0.982,
+          "avg5": 1.0465
+        },
+        "revenue": {
+          "current": 9176999936.0,
+          "avg5": 7530500000.0
+        },
+        "net_profit": {
+          "current": 2211000000.0,
+          "avg5": 2085000000.0
         },
         "years": 4
       }
@@ -16290,7 +16670,7 @@
       "fundamentals": {
         "pe": {
           "current": 27.8629,
-          "avg5": 33.3812
+          "avg5": 33.3786
         },
         "de": {
           "current": 0.2912,
@@ -16327,7 +16707,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 167.7455,
+          "current": 170.8519,
           "avg5": -105.1433
         },
         "de": {
@@ -16354,115 +16734,115 @@
       }
     },
     {
-      "symbol": "GRMN",
-      "name": "Garmin",
-      "sector": "Consumer Discretionary",
-      "peak": 304.76,
-      "peak_date": "2026-08-01",
-      "current": 301.87,
-      "drawdown_pct": 0.95,
+      "symbol": "AME",
+      "name": "Ametek",
+      "sector": "Industrials",
+      "peak": 254.76,
+      "peak_date": "2026-07-01",
+      "current": 251.38,
+      "drawdown_pct": 1.33,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.2495,
-          "avg5": 22.3344
+          "current": 36.7515,
+          "avg5": 29.8618
         },
         "de": {
-          "current": 0.0251,
-          "avg5": 0.0175
+          "current": 0.2052,
+          "avg5": 0.2883
         },
         "roe": {
-          "current": 21.887,
-          "avg5": 17.6529
+          "current": 14.562,
+          "avg5": 14.6823
         },
         "roa": {
-          "current": 12.174,
-          "avg5": 14.3433
+          "current": 8.162,
+          "avg5": 9.1715
         },
         "revenue": {
-          "current": 7671437824.0,
-          "avg5": 5907740000.0
+          "current": 7863923200.0,
+          "avg5": 6772444000.0
         },
         "net_profit": {
-          "current": 1663887000.0,
-          "avg5": 1334636000.0
+          "current": 1480142000.0,
+          "avg5": 1332249000.0
         },
         "years": 4
       }
     },
     {
-      "symbol": "TRGP",
-      "name": "Targa Resources",
-      "sector": "Energy",
-      "peak": 270.37,
-      "peak_date": "2026-07-01",
-      "current": 268.23,
-      "drawdown_pct": 0.79,
+      "symbol": "AMAT",
+      "name": "Applied Materials",
+      "sector": "Information Technology",
+      "peak": 534.24,
+      "peak_date": "2026-06-01",
+      "current": 527.48,
+      "drawdown_pct": 1.27,
       "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 50.2362,
+          "avg5": 20.6549
+        },
+        "de": {
+          "current": 0.304,
+          "avg5": 0.3845
+        },
+        "roe": {
+          "current": 39.692,
+          "avg5": 41.8739
+        },
+        "roa": {
+          "current": 14.858,
+          "avg5": 21.7156
+        },
+        "revenue": {
+          "current": 29024000000.0,
+          "avg5": 26961500000.0
+        },
+        "net_profit": {
+          "current": 6998000000.0,
+          "avg5": 6889000000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "DLR",
+      "name": "Digital Realty",
+      "sector": "Real Estate",
+      "peak": 194.93,
+      "peak_date": "2026-08-01",
+      "current": 192.56,
+      "drawdown_pct": 1.22,
+      "dilution_date": "2026-06-30",
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.4264,
-          "avg5": 23.6117
+          "current": 243.7468,
+          "avg5": 290.4204
         },
         "de": {
-          "current": 5.8525,
-          "avg5": 5.0753
+          "current": 0.6794,
+          "avg5": 0.9302
         },
         "roe": {
-          "current": 74.098,
-          "avg5": 51.816
+          "current": 2.912,
+          "avg5": 3.9106
         },
         "roa": {
-          "current": 9.126,
-          "avg5": 6.5048
+          "current": 1.476,
+          "avg5": 1.7601
         },
         "revenue": {
-          "current": 16561500160.0,
-          "avg5": 17599975000.0
+          "current": 6757036032.0,
+          "avg5": 5459138750.0
         },
         "net_profit": {
-          "current": 1923000000.0,
-          "avg5": 1444100000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "TSLA",
-      "name": "Tesla, Inc.",
-      "sector": "Consumer Discretionary",
-      "peak": 322.08,
-      "peak_date": "2026-08-01",
-      "current": 319.53,
-      "drawdown_pct": 0.79,
-      "dilution_date": "2026-06-30",
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 293.1468,
-          "avg5": 176.5119
-        },
-        "de": {
-          "current": 0.1837,
-          "avg5": 0.1619
-        },
-        "roe": {
-          "current": 4.667,
-          "avg5": 16.6231
-        },
-        "roa": {
-          "current": 1.93,
-          "avg5": 9.486
-        },
-        "revenue": {
-          "current": 103619002368.0,
-          "avg5": 92688000000.0
-        },
-        "net_profit": {
-          "current": 3794000000.0,
-          "avg5": 9626500000.0
+          "current": 1308589000.0,
+          "avg5": 809400250.0
         },
         "years": 4
       }
@@ -16471,10 +16851,10 @@
       "symbol": "HUBB",
       "name": "Hubbell Incorporated",
       "sector": "Industrials",
-      "peak": 511.63,
-      "peak_date": "2025-12-01",
+      "peak": 513.58,
+      "peak_date": "2026-06-01",
       "current": 507.73,
-      "drawdown_pct": 0.76,
+      "drawdown_pct": 1.14,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
@@ -16501,6 +16881,386 @@
         "net_profit": {
           "current": 887100000.0,
           "avg5": 740850000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "STT",
+      "name": "State Street Corporation",
+      "sector": "Financials",
+      "peak": 187.05,
+      "peak_date": "2026-06-01",
+      "current": 184.92,
+      "drawdown_pct": 1.14,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 16.3069,
+          "avg5": 12.8291
+        },
+        "de": {
+          "current": 1.0403,
+          "avg5": 0.9929
+        },
+        "roe": {
+          "current": 12.437,
+          "avg5": 10.092
+        },
+        "roa": {
+          "current": 0.869,
+          "avg5": 0.7849
+        },
+        "revenue": {
+          "current": 15022999552.0,
+          "avg5": 12738500000.0
+        },
+        "net_profit": {
+          "current": 2945000000.0,
+          "avg5": 2587500000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "FITB",
+      "name": "Fifth Third Bancorp",
+      "sector": "Financials",
+      "peak": 57.6,
+      "peak_date": "2026-06-01",
+      "current": 56.96,
+      "drawdown_pct": 1.11,
+      "dilution_date": "2026-03-31",
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 19.1785,
+          "avg5": 12.3396
+        },
+        "de": {
+          "current": 0.6426,
+          "avg5": 0.9029
+        },
+        "roe": {
+          "current": 8.438,
+          "avg5": 12.4393
+        },
+        "roa": {
+          "current": 0.92,
+          "avg5": 1.1342
+        },
+        "revenue": {
+          "current": 10094999552.0,
+          "avg5": 8406500000.0
+        },
+        "net_profit": {
+          "current": 2522000000.0,
+          "avg5": 2407750000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "NUE",
+      "name": "Nucor",
+      "sector": "Materials",
+      "peak": 274.74,
+      "peak_date": "2026-06-01",
+      "current": 272.0,
+      "drawdown_pct": 1.0,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 21.6906,
+          "avg5": 14.0675
+        },
+        "de": {
+          "current": 0.3051,
+          "avg5": 0.3432
+        },
+        "roe": {
+          "current": 14.549,
+          "avg5": 20.3093
+        },
+        "roa": {
+          "current": 7.32,
+          "avg5": 11.7914
+        },
+        "revenue": {
+          "current": 36101001216.0,
+          "avg5": 34863500000.0
+        },
+        "net_profit": {
+          "current": 1744000000.0,
+          "avg5": 3975750000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "PCAR",
+      "name": "Paccar",
+      "sector": "Industrials",
+      "peak": 133.34,
+      "peak_date": "2026-06-01",
+      "current": 132.06,
+      "drawdown_pct": 0.96,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 27.8021,
+          "avg5": 16.6851
+        },
+        "de": {
+          "current": 0.7291,
+          "avg5": 0.8718
+        },
+        "roe": {
+          "current": 12.756,
+          "avg5": 21.9882
+        },
+        "roa": {
+          "current": 4.116,
+          "avg5": 8.8162
+        },
+        "revenue": {
+          "current": 27815800832.0,
+          "avg5": 31513925000.0
+        },
+        "net_profit": {
+          "current": 2375800000.0,
+          "avg5": 3537550000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "ITW",
+      "name": "Illinois Tool Works",
+      "sector": "Industrials",
+      "peak": 297.32,
+      "peak_date": "2026-06-01",
+      "current": 294.7,
+      "drawdown_pct": 0.88,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 26.6697,
+          "avg5": 25.2571
+        },
+        "de": {
+          "current": 3.3485,
+          "avg5": 2.6613
+        },
+        "roe": {
+          "current": 104.618,
+          "avg5": 99.1705
+        },
+        "roa": {
+          "current": 16.924,
+          "avg5": 20.2163
+        },
+        "revenue": {
+          "current": 16469000192.0,
+          "avg5": 15995250000.0
+        },
+        "net_profit": {
+          "current": 3066000000.0,
+          "avg5": 3136250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "PANW",
+      "name": "Palo Alto Networks",
+      "sector": "Information Technology",
+      "peak": 362.66,
+      "peak_date": "2026-08-01",
+      "current": 359.49,
+      "drawdown_pct": 0.87,
+      "dilution_date": "2026-04-30",
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 312.6,
+          "avg5": 41.0544
+        },
+        "de": {
+          "current": 0.077,
+          "avg5": 5.1063
+        },
+        "roe": {
+          "current": 4.831,
+          "avg5": -9.4106
+        },
+        "roa": {
+          "current": 1.772,
+          "avg5": 4.6392
+        },
+        "revenue": {
+          "current": 10606499840.0,
+          "avg5": 7410800000.0
+        },
+        "net_profit": {
+          "current": 1133900000.0,
+          "avg5": 971050000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "CSX",
+      "name": "CSX Corporation",
+      "sector": "Industrials",
+      "peak": 51.12,
+      "peak_date": "2026-08-01",
+      "current": 50.7,
+      "drawdown_pct": 0.82,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 29.4767,
+          "avg5": 19.5091
+        },
+        "de": {
+          "current": 1.3807,
+          "avg5": 1.5118
+        },
+        "roe": {
+          "current": 24.357,
+          "avg5": 28.2366
+        },
+        "roa": {
+          "current": 7.383,
+          "avg5": 8.3083
+        },
+        "revenue": {
+          "current": 14512000000.0,
+          "avg5": 14535500000.0
+        },
+        "net_profit": {
+          "current": 2889000000.0,
+          "avg5": 3535250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "JPM",
+      "name": "JPMorgan Chase",
+      "sector": "Financials",
+      "peak": 359.24,
+      "peak_date": "2026-06-01",
+      "current": 356.3,
+      "drawdown_pct": 0.82,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 15.2656,
+          "avg5": 12.9302
+        },
+        "de": {
+          "current": 1.3795,
+          "avg5": 1.2978
+        },
+        "roe": {
+          "current": 17.789,
+          "avg5": 15.1753
+        },
+        "roa": {
+          "current": 1.36,
+          "avg5": 1.2641
+        },
+        "revenue": {
+          "current": 186328006656.0,
+          "avg5": 158491250000.0
+        },
+        "net_profit": {
+          "current": 57048000000.0,
+          "avg5": 50686750000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "TRGP",
+      "name": "Targa Resources",
+      "sector": "Energy",
+      "peak": 270.37,
+      "peak_date": "2026-07-01",
+      "current": 268.23,
+      "drawdown_pct": 0.79,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 25.6434,
+          "avg5": 23.6117
+        },
+        "de": {
+          "current": 5.8525,
+          "avg5": 5.0753
+        },
+        "roe": {
+          "current": 62.6813,
+          "avg5": 51.816
+        },
+        "roa": {
+          "current": 7.6254,
+          "avg5": 6.5048
+        },
+        "revenue": {
+          "current": 16741499904.0,
+          "avg5": 17599975000.0
+        },
+        "net_profit": {
+          "current": 1923000000.0,
+          "avg5": 1444100000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "AMGN",
+      "name": "Amgen",
+      "sector": "Health Care",
+      "peak": 407.83,
+      "peak_date": "2026-06-01",
+      "current": 404.85,
+      "drawdown_pct": 0.73,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 25.1304,
+          "avg5": 27.27
+        },
+        "de": {
+          "current": 4.9028,
+          "avg5": 9.3847
+        },
+        "roe": {
+          "current": 91.473,
+          "avg5": 111.3513
+        },
+        "roa": {
+          "current": 8.667,
+          "avg5": 7.4852
+        },
+        "revenue": {
+          "current": 38094999552.0,
+          "avg5": 31172000000.0
+        },
+        "net_profit": {
+          "current": 7711000000.0,
+          "avg5": 6267500000.0
         },
         "years": 4
       }
@@ -16544,6 +17304,44 @@
       }
     },
     {
+      "symbol": "MTB",
+      "name": "M&T Bank",
+      "sector": "Financials",
+      "peak": 251.94,
+      "peak_date": "2026-06-01",
+      "current": 250.14,
+      "drawdown_pct": 0.71,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 13.2419,
+          "avg5": 12.0444
+        },
+        "de": {
+          "current": 0.4459,
+          "avg5": 0.4218
+        },
+        "roe": {
+          "current": 10.742,
+          "avg5": 9.1808
+        },
+        "roa": {
+          "current": 1.408,
+          "avg5": 1.2218
+        },
+        "revenue": {
+          "current": 9450999808.0,
+          "avg5": 9068500000.0
+        },
+        "net_profit": {
+          "current": 2851000000.0,
+          "avg5": 2543000000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "FFIV",
       "name": "F5, Inc.",
       "sector": "Information Technology",
@@ -16555,7 +17353,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 32.9402,
+          "current": 32.8094,
           "avg5": 25.6278
         },
         "de": {
@@ -16582,13 +17380,317 @@
       }
     },
     {
+      "symbol": "RJF",
+      "name": "Raymond James Financial",
+      "sector": "Financials",
+      "peak": 180.55,
+      "peak_date": "2026-07-01",
+      "current": 179.33,
+      "drawdown_pct": 0.68,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 15.6211,
+          "avg5": 14.0352
+        },
+        "de": {
+          "current": 0.4759,
+          "avg5": 0.3154
+        },
+        "roe": {
+          "current": 18.416,
+          "avg5": 16.9431
+        },
+        "roa": {
+          "current": 2.576,
+          "avg5": 2.2487
+        },
+        "revenue": {
+          "current": 15239999488.0,
+          "avg5": 12200000000.0
+        },
+        "net_profit": {
+          "current": 2135000000.0,
+          "avg5": 1862750000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "CAH",
+      "name": "Cardinal Health",
+      "sector": "Health Care",
+      "peak": 239.23,
+      "peak_date": "2026-08-01",
+      "current": 237.66,
+      "drawdown_pct": 0.66,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 36.5069,
+          "avg5": 31.7455
+        },
+        "de": {
+          "current": -3.0662,
+          "avg5": -3.4342
+        },
+        "roe": {
+          "current": -56.1309,
+          "avg5": 9.6237
+        },
+        "roa": {
+          "current": 3.601,
+          "avg5": 0.8626
+        },
+        "revenue": {
+          "current": 250735001600.0,
+          "avg5": 208927500000.0
+        },
+        "net_profit": {
+          "current": 1561000000.0,
+          "avg5": 451250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "USB",
+      "name": "U.S. Bancorp",
+      "sector": "Financials",
+      "peak": 64.21,
+      "peak_date": "2026-08-01",
+      "current": 63.81,
+      "drawdown_pct": 0.62,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 12.8133,
+          "avg5": 12.7378
+        },
+        "de": {
+          "current": 1.0494,
+          "avg5": 1.1686
+        },
+        "roe": {
+          "current": 12.623,
+          "avg5": 10.9138
+        },
+        "roa": {
+          "current": 1.16,
+          "avg5": 0.9259
+        },
+        "revenue": {
+          "current": 27320999936.0,
+          "avg5": 27018000000.0
+        },
+        "net_profit": {
+          "current": 7570000000.0,
+          "avg5": 6280750000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "HWM",
+      "name": "Howmet Aerospace",
+      "sector": "Industrials",
+      "peak": 291.42,
+      "peak_date": "2026-08-01",
+      "current": 289.72,
+      "drawdown_pct": 0.58,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 67.5338,
+          "avg5": 39.8154
+        },
+        "de": {
+          "current": 0.7852,
+          "avg5": 0.875
+        },
+        "roe": {
+          "current": 34.732,
+          "avg5": 21.3768
+        },
+        "roa": {
+          "current": 12.707,
+          "avg5": 9.0948
+        },
+        "revenue": {
+          "current": 9116999680.0,
+          "avg5": 6996250000.0
+        },
+        "net_profit": {
+          "current": 1508000000.0,
+          "avg5": 974250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "LRCX",
+      "name": "Lam Research",
+      "sector": "Information Technology",
+      "peak": 307.42,
+      "peak_date": "2026-08-01",
+      "current": 305.77,
+      "drawdown_pct": 0.54,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 53.4563,
+          "avg5": 22.8844
+        },
+        "de": {
+          "current": 0.2995,
+          "avg5": 0.6115
+        },
+        "roe": {
+          "current": 65.066,
+          "avg5": 56.8634
+        },
+        "roa": {
+          "current": 22.841,
+          "avg5": 24.0807
+        },
+        "revenue": {
+          "current": 23232690176.0,
+          "avg5": 16999133000.0
+        },
+        "net_profit": {
+          "current": 5358217000.0,
+          "avg5": 4575551500.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "WELL",
+      "name": "Welltower",
+      "sector": "Real Estate",
+      "peak": 237.25,
+      "peak_date": "2026-06-01",
+      "current": 236.0,
+      "drawdown_pct": 0.53,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 106.3063,
+          "avg5": 158.3718
+        },
+        "de": {
+          "current": 0.4138,
+          "avg5": 0.6009
+        },
+        "roe": {
+          "current": 3.836,
+          "avg5": 1.8091
+        },
+        "roa": {
+          "current": 0.825,
+          "avg5": 1.1004
+        },
+        "revenue": {
+          "current": 12763214848.0,
+          "avg5": 7693763250.0
+        },
+        "net_profit": {
+          "current": 936845000.0,
+          "avg5": 592458250.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "CSCO",
+      "name": "Cisco",
+      "sector": "Information Technology",
+      "peak": 121.5,
+      "peak_date": "2026-08-01",
+      "current": 120.88,
+      "drawdown_pct": 0.51,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 40.2933,
+          "avg5": 19.5497
+        },
+        "de": {
+          "current": 0.6754,
+          "avg5": 0.4274
+        },
+        "roe": {
+          "current": 25.229,
+          "avg5": 25.6428
+        },
+        "roa": {
+          "current": 7.337,
+          "avg5": 10.3922
+        },
+        "revenue": {
+          "current": 60745998336.0,
+          "avg5": 54753000000.0
+        },
+        "net_profit": {
+          "current": 10180000000.0,
+          "avg5": 11231250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "BAC",
+      "name": "Bank of America",
+      "sector": "Financials",
+      "peak": 63.25,
+      "peak_date": "2026-08-01",
+      "current": 63.0,
+      "drawdown_pct": 0.4,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 14.5497,
+          "avg5": 12.6378
+        },
+        "de": {
+          "current": 1.2066,
+          "avg5": 1.1432
+        },
+        "roe": {
+          "current": 11.199,
+          "avg5": 9.5831
+        },
+        "roa": {
+          "current": 0.969,
+          "avg5": 0.8627
+        },
+        "revenue": {
+          "current": 113931001856.0,
+          "avg5": 104168000000.0
+        },
+        "net_profit": {
+          "current": 30509000000.0,
+          "avg5": 27828750000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "WAB",
       "name": "Wabtec",
       "sector": "Industrials",
-      "peak": 296.47,
+      "peak": 296.31,
       "peak_date": "2026-08-01",
       "current": 295.23,
-      "drawdown_pct": 0.42,
+      "drawdown_pct": 0.36,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
@@ -16620,77 +17722,229 @@
       }
     },
     {
-      "symbol": "CFG",
-      "name": "Citizens Financial Group",
+      "symbol": "SCHW",
+      "name": "Charles Schwab Corporation",
       "sector": "Financials",
-      "peak": 72.7,
-      "peak_date": "2026-08-01",
-      "current": 72.43,
-      "drawdown_pct": 0.37,
+      "peak": 108.02,
+      "peak_date": "2026-06-01",
+      "current": 107.66,
+      "drawdown_pct": 0.33,
       "dilution_date": null,
-      "split_date": null,
+      "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.78,
-          "avg5": 12.4412
+          "current": 19.6819,
+          "avg5": 23.9065
         },
         "de": {
-          "current": 0.4287,
-          "avg5": 0.5462
+          "current": 0.7405,
+          "avg5": 1.0091
         },
         "roe": {
-          "current": 8.27,
-          "avg5": 7.1339
+          "current": 20.283,
+          "avg5": 15.5464
         },
         "roa": {
-          "current": 0.94,
-          "avg5": 0.7853
+          "current": 2.068,
+          "avg5": 1.3426
         },
         "revenue": {
-          "current": 8160999936.0,
-          "avg5": 8075250000.0
+          "current": 26025000960.0,
+          "avg5": 20781500000.0
         },
         "net_profit": {
-          "current": 1831000000.0,
-          "avg5": 1755250000.0
+          "current": 8852000000.0,
+          "avg5": 6761000000.0
         },
         "years": 4
       }
     },
     {
-      "symbol": "WFC",
-      "name": "Wells Fargo",
-      "sector": "Financials",
-      "peak": 87.89,
+      "symbol": "MNST",
+      "name": "Monster Beverage",
+      "sector": "Consumer Staples",
+      "peak": 94.46,
       "peak_date": "2026-06-01",
-      "current": 87.59,
-      "drawdown_pct": 0.34,
+      "current": 94.16,
+      "drawdown_pct": 0.32,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.7311,
-          "avg5": 13.5
+          "current": 43.5926,
+          "avg5": 40.4281
         },
         "de": {
-          "current": 1.0658,
-          "avg5": 1.0782
+          "current": 0.0108,
+          "avg5": 0.0628
         },
         "roe": {
-          "current": 12.575,
-          "avg5": 10.1717
+          "current": 26.654,
+          "avg5": 21.2993
         },
         "roa": {
-          "current": 1.077,
-          "avg5": 0.9332
+          "current": 17.725,
+          "avg5": 17.4579
         },
         "revenue": {
-          "current": 83026001920.0,
-          "avg5": 80740000000.0
+          "current": 8793075712.0,
+          "avg5": 7309532250.0
         },
         "net_profit": {
-          "current": 21338000000.0,
-          "avg5": 18469750000.0
+          "current": 1905432000.0,
+          "avg5": 1559273000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "JNJ",
+      "name": "Johnson & Johnson",
+      "sector": "Health Care",
+      "peak": 257.59,
+      "peak_date": "2026-07-01",
+      "current": 256.98,
+      "drawdown_pct": 0.24,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 29.8467,
+          "avg5": 20.3531
+        },
+        "de": {
+          "current": 0.5771,
+          "avg5": 0.5107
+        },
+        "roe": {
+          "current": 25.742,
+          "avg5": 31.7548
+        },
+        "roa": {
+          "current": 8.595,
+          "avg5": 12.9549
+        },
+        "revenue": {
+          "current": 97929003008.0,
+          "avg5": 87040750000.0
+        },
+        "net_profit": {
+          "current": 26804000000.0,
+          "avg5": 23491000000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "GRMN",
+      "name": "Garmin",
+      "sector": "Consumer Discretionary",
+      "peak": 302.55,
+      "peak_date": "2026-08-01",
+      "current": 301.87,
+      "drawdown_pct": 0.22,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 31.1527,
+          "avg5": 22.3344
+        },
+        "de": {
+          "current": 0.0251,
+          "avg5": 0.0175
+        },
+        "roe": {
+          "current": 21.887,
+          "avg5": 17.6529
+        },
+        "roa": {
+          "current": 12.174,
+          "avg5": 14.3433
+        },
+        "revenue": {
+          "current": 7671437824.0,
+          "avg5": 5907740000.0
+        },
+        "net_profit": {
+          "current": 1663887000.0,
+          "avg5": 1334636000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon",
+      "sector": "Consumer Discretionary",
+      "peak": 272.65,
+      "peak_date": "2026-08-01",
+      "current": 272.26,
+      "drawdown_pct": 0.14,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 21.8859,
+          "avg5": -46.7132
+        },
+        "de": {
+          "current": 0.4562,
+          "avg5": 0.6153
+        },
+        "roe": {
+          "current": 30.558,
+          "avg5": 13.2051
+        },
+        "roa": {
+          "current": 6.589,
+          "avg5": 6.0379
+        },
+        "revenue": {
+          "current": 775680032768.0,
+          "avg5": 610912750000.0
+        },
+        "net_profit": {
+          "current": 77670000000.0,
+          "avg5": 41155250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "NVDA",
+      "name": "Nvidia",
+      "sector": "Information Technology",
+      "peak": 219.22,
+      "peak_date": "2026-08-01",
+      "current": 218.99,
+      "drawdown_pct": 0.1,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 33.536,
+          "avg5": 60.9578
+        },
+        "de": {
+          "current": 0.0655,
+          "avg5": 0.2494
+        },
+        "roe": {
+          "current": 114.288,
+          "avg5": 64.3037
+        },
+        "roa": {
+          "current": 52.727,
+          "avg5": 44.8117
+        },
+        "revenue": {
+          "current": 253491003392.0,
+          "avg5": 108582750000.0
+        },
+        "net_profit": {
+          "current": 120067000000.0,
+          "avg5": 56768750000.0
         },
         "years": 4
       }
@@ -16699,31 +17953,31 @@
       "symbol": "EVRG",
       "name": "Evergy",
       "sector": "Utilities",
-      "peak": 83.23,
+      "peak": 83.06,
       "peak_date": "2026-08-01",
       "current": 83.02,
-      "drawdown_pct": 0.25,
+      "drawdown_pct": 0.05,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.0798,
+          "current": 21.1247,
           "avg5": 18.2677
         },
         "de": {
-          "current": 1.5555,
+          "current": 1.6055,
           "avg5": 1.3826
         },
         "roe": {
-          "current": 8.867,
+          "current": 9.254,
           "avg5": 8.1625
         },
         "roa": {
-          "current": 2.897,
+          "current": 2.906,
           "avg5": 2.5348
         },
         "revenue": {
-          "current": 6030799872.0,
+          "current": 6093899776.0,
           "avg5": 5794050000.0
         },
         "net_profit": {
@@ -16734,94 +17988,18 @@
       }
     },
     {
-      "symbol": "L",
-      "name": "Loews Corporation",
-      "sector": "Financials",
-      "peak": 116.25,
-      "peak_date": "2026-06-01",
-      "current": 115.98,
-      "drawdown_pct": 0.23,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 14.2132,
-          "avg5": 14.3359
-        },
-        "de": {
-          "current": 0.4461,
-          "avg5": 0.5584
-        },
-        "roe": {
-          "current": 9.313,
-          "avg5": 8.0167
-        },
-        "roa": {
-          "current": 1.909,
-          "avg5": 1.6387
-        },
-        "revenue": {
-          "current": 18694000640.0,
-          "avg5": 16285750000.0
-        },
-        "net_profit": {
-          "current": 1667000000.0,
-          "avg5": 1334250000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "USB",
-      "name": "U.S. Bancorp",
-      "sector": "Financials",
-      "peak": 63.94,
-      "peak_date": "2026-08-01",
-      "current": 63.81,
-      "drawdown_pct": 0.2,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 12.7365,
-          "avg5": 12.7378
-        },
-        "de": {
-          "current": 1.0494,
-          "avg5": 1.1686
-        },
-        "roe": {
-          "current": 12.623,
-          "avg5": 10.9138
-        },
-        "roa": {
-          "current": 1.16,
-          "avg5": 0.9259
-        },
-        "revenue": {
-          "current": 27320999936.0,
-          "avg5": 27018000000.0
-        },
-        "net_profit": {
-          "current": 7570000000.0,
-          "avg5": 6280750000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "AFL",
       "name": "Aflac",
       "sector": "Financials",
-      "peak": 126.71,
-      "peak_date": "2026-06-01",
+      "peak": 126.66,
+      "peak_date": "2026-08-06",
       "current": 126.66,
-      "drawdown_pct": 0.04,
+      "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 14.4754,
+          "current": 13.6634,
           "avg5": 12.0345
         },
         "de": {
@@ -16848,44 +18026,6 @@
       }
     },
     {
-      "symbol": "KO",
-      "name": "Coca-Cola Company (The)",
-      "sector": "Consumer Staples",
-      "peak": 86.86,
-      "peak_date": "2026-07-01",
-      "current": 86.85,
-      "drawdown_pct": 0.01,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 26.0811,
-          "avg5": 25.3024
-        },
-        "de": {
-          "current": 1.1552,
-          "avg5": 1.6127
-        },
-        "roe": {
-          "current": 42.054,
-          "avg5": 41.1003
-        },
-        "roa": {
-          "current": 9.401,
-          "avg5": 11.0825
-        },
-        "revenue": {
-          "current": 50128998400.0,
-          "avg5": 45940000000.0
-        },
-        "net_profit": {
-          "current": 13107000000.0,
-          "avg5": 10998500000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "ALL",
       "name": "Allstate",
       "sector": "Financials",
@@ -16901,100 +18041,24 @@
           "avg5": -31.4527
         },
         "de": {
-          "current": 0.2372,
+          "current": 0.2226,
           "avg5": 0.381
         },
         "roe": {
-          "current": 45.221,
+          "current": 46.114,
           "avg5": 11.7318
         },
         "roa": {
-          "current": 7.521,
+          "current": 8.678,
           "avg5": 2.8174
         },
         "revenue": {
-          "current": 68174000128.0,
+          "current": 70137004032.0,
           "avg5": 59448000000.0
         },
         "net_profit": {
           "current": 10282000000.0,
           "avg5": 3368000000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "AME",
-      "name": "Ametek",
-      "sector": "Industrials",
-      "peak": 251.38,
-      "peak_date": "2026-08-06",
-      "current": 251.38,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 36.8053,
-          "avg5": 29.8618
-        },
-        "de": {
-          "current": 0.2052,
-          "avg5": 0.2883
-        },
-        "roe": {
-          "current": 14.562,
-          "avg5": 14.6823
-        },
-        "roa": {
-          "current": 8.162,
-          "avg5": 9.1715
-        },
-        "revenue": {
-          "current": 7863923200.0,
-          "avg5": 6772444000.0
-        },
-        "net_profit": {
-          "current": 1480142000.0,
-          "avg5": 1332249000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "AMGN",
-      "name": "Amgen",
-      "sector": "Health Care",
-      "peak": 404.85,
-      "peak_date": "2026-08-06",
-      "current": 404.85,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 25.319,
-          "avg5": 27.27
-        },
-        "de": {
-          "current": 4.9028,
-          "avg5": 9.3847
-        },
-        "roe": {
-          "current": 91.473,
-          "avg5": 111.3513
-        },
-        "roa": {
-          "current": 8.869,
-          "avg5": 7.4852
-        },
-        "revenue": {
-          "current": 38094999552.0,
-          "avg5": 31172000000.0
-        },
-        "net_profit": {
-          "current": 7711000000.0,
-          "avg5": 6267500000.0
         },
         "years": 4
       }
@@ -17011,7 +18075,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 35.868,
+          "current": 35.8268,
           "avg5": 32.9071
         },
         "de": {
@@ -17033,158 +18097,6 @@
         "net_profit": {
           "current": 112010000000.0,
           "avg5": 100636000000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "AMAT",
-      "name": "Applied Materials",
-      "sector": "Information Technology",
-      "peak": 527.48,
-      "peak_date": "2026-08-06",
-      "current": 527.48,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 50.2362,
-          "avg5": 20.6549
-        },
-        "de": {
-          "current": 0.304,
-          "avg5": 0.3845
-        },
-        "roe": {
-          "current": 39.692,
-          "avg5": 41.8739
-        },
-        "roa": {
-          "current": 14.858,
-          "avg5": 21.7156
-        },
-        "revenue": {
-          "current": 29024000000.0,
-          "avg5": 26961500000.0
-        },
-        "net_profit": {
-          "current": 6998000000.0,
-          "avg5": 6889000000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "ANET",
-      "name": "Arista Networks",
-      "sector": "Information Technology",
-      "peak": 192.32,
-      "peak_date": "2026-08-06",
-      "current": 192.32,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 60.8608,
-          "avg5": 40.3558
-        },
-        "de": {
-          "current": 0.009,
-          "avg5": 0.009
-        },
-        "roe": {
-          "current": 31.476,
-          "avg5": 28.379
-        },
-        "roa": {
-          "current": 14.119,
-          "avg5": 19.8221
-        },
-        "revenue": {
-          "current": 10540800000.0,
-          "avg5": 6562577500.0
-        },
-        "net_profit": {
-          "current": 3511400000.0,
-          "avg5": 2450811500.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "AIZ",
-      "name": "Assurant",
-      "sector": "Financials",
-      "peak": 296.4,
-      "peak_date": "2026-08-06",
-      "current": 296.4,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 14.4304,
-          "avg5": 16.9589
-        },
-        "de": {
-          "current": 0.3621,
-          "avg5": 0.43
-        },
-        "roe": {
-          "current": 18.342,
-          "avg5": 12.4123
-        },
-        "roa": {
-          "current": 2.564,
-          "avg5": 1.8302
-        },
-        "revenue": {
-          "current": 13456199680.0,
-          "avg5": 11504100000.0
-        },
-        "net_profit": {
-          "current": 872700000.0,
-          "avg5": 638000000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "BAC",
-      "name": "Bank of America",
-      "sector": "Financials",
-      "peak": 63.0,
-      "peak_date": "2026-08-06",
-      "current": 63.0,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 14.5833,
-          "avg5": 12.6378
-        },
-        "de": {
-          "current": 1.2066,
-          "avg5": 1.1432
-        },
-        "roe": {
-          "current": 11.199,
-          "avg5": 9.5831
-        },
-        "roa": {
-          "current": 0.969,
-          "avg5": 0.8627
-        },
-        "revenue": {
-          "current": 113931001856.0,
-          "avg5": 104168000000.0
-        },
-        "net_profit": {
-          "current": 30509000000.0,
-          "avg5": 27828750000.0
         },
         "years": 4
       }
@@ -17228,132 +18140,18 @@
       }
     },
     {
-      "symbol": "CAH",
-      "name": "Cardinal Health",
-      "sector": "Health Care",
-      "peak": 237.66,
-      "peak_date": "2026-08-06",
-      "current": 237.66,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 36.284,
-          "avg5": 31.7455
-        },
-        "de": {
-          "current": -3.0662,
-          "avg5": -3.4342
-        },
-        "roe": {
-          "current": -56.1309,
-          "avg5": 9.6237
-        },
-        "roa": {
-          "current": 3.601,
-          "avg5": 0.8626
-        },
-        "revenue": {
-          "current": 250735001600.0,
-          "avg5": 208927500000.0
-        },
-        "net_profit": {
-          "current": 1561000000.0,
-          "avg5": 451250000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "CCL",
-      "name": "Carnival Corporation",
-      "sector": "Consumer Discretionary",
-      "peak": 28.79,
-      "peak_date": "2026-08-06",
-      "current": 28.79,
-      "drawdown_pct": 0.0,
-      "dilution_date": "2026-02-28",
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 13.3907,
-          "avg5": -69.5344
-        },
-        "de": {
-          "current": 2.0156,
-          "avg5": 3.7781
-        },
-        "roe": {
-          "current": 26.689,
-          "avg5": -11.038
-        },
-        "roa": {
-          "current": 5.367,
-          "avg5": -0.6724
-        },
-        "revenue": {
-          "current": 27310999552.0,
-          "avg5": 21351000000.0
-        },
-        "net_profit": {
-          "current": 2760000000.0,
-          "avg5": -372750000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "SCHW",
-      "name": "Charles Schwab Corporation",
-      "sector": "Financials",
-      "peak": 107.66,
-      "peak_date": "2026-08-06",
-      "current": 107.66,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 19.6102,
-          "avg5": 23.9065
-        },
-        "de": {
-          "current": 0.7405,
-          "avg5": 1.0091
-        },
-        "roe": {
-          "current": 20.283,
-          "avg5": 15.5464
-        },
-        "roa": {
-          "current": 2.068,
-          "avg5": 1.3426
-        },
-        "revenue": {
-          "current": 26025000960.0,
-          "avg5": 20781500000.0
-        },
-        "net_profit": {
-          "current": 8852000000.0,
-          "avg5": 6761000000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "CB",
       "name": "Chubb Limited",
       "sector": "Financials",
       "peak": 354.03,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 354.03,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.5543,
+          "current": 12.5011,
           "avg5": 13.0935
         },
         "de": {
@@ -17418,39 +18216,39 @@
       }
     },
     {
-      "symbol": "CSCO",
-      "name": "Cisco",
-      "sector": "Information Technology",
-      "peak": 120.88,
+      "symbol": "KO",
+      "name": "Coca-Cola Company (The)",
+      "sector": "Consumer Staples",
+      "peak": 86.85,
       "peak_date": "2026-08-06",
-      "current": 120.88,
+      "current": 86.85,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 40.4281,
-          "avg5": 19.5497
+          "current": 26.0811,
+          "avg5": 25.3024
         },
         "de": {
-          "current": 0.6754,
-          "avg5": 0.4274
+          "current": 1.1552,
+          "avg5": 1.6127
         },
         "roe": {
-          "current": 25.229,
-          "avg5": 25.6428
+          "current": 42.054,
+          "avg5": 41.1003
         },
         "roa": {
-          "current": 7.337,
-          "avg5": 10.3922
+          "current": 9.401,
+          "avg5": 11.0825
         },
         "revenue": {
-          "current": 60745998336.0,
-          "avg5": 54753000000.0
+          "current": 50128998400.0,
+          "avg5": 45940000000.0
         },
         "net_profit": {
-          "current": 10180000000.0,
-          "avg5": 11231250000.0
+          "current": 13107000000.0,
+          "avg5": 10998500000.0
         },
         "years": 4
       }
@@ -17467,23 +18265,23 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.8634,
+          "current": 24.2115,
           "avg5": 20.1114
         },
         "de": {
-          "current": 2.7134,
+          "current": 2.7226,
           "avg5": 2.4883
         },
         "roe": {
-          "current": 32.124,
+          "current": 29.215,
           "avg5": 31.7892
         },
         "roa": {
-          "current": 6.187,
+          "current": 5.709,
           "avg5": 5.6897
         },
         "revenue": {
-          "current": 4783723008.0,
+          "current": 5020502016.0,
           "avg5": 3921960000.0
         },
         "net_profit": {
@@ -17532,82 +18330,6 @@
       }
     },
     {
-      "symbol": "CSX",
-      "name": "CSX Corporation",
-      "sector": "Industrials",
-      "peak": 50.7,
-      "peak_date": "2026-08-06",
-      "current": 50.7,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 29.4767,
-          "avg5": 19.5091
-        },
-        "de": {
-          "current": 1.3807,
-          "avg5": 1.5118
-        },
-        "roe": {
-          "current": 24.357,
-          "avg5": 28.2366
-        },
-        "roa": {
-          "current": 7.383,
-          "avg5": 8.3083
-        },
-        "revenue": {
-          "current": 14512000000.0,
-          "avg5": 14535500000.0
-        },
-        "net_profit": {
-          "current": 2889000000.0,
-          "avg5": 3535250000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "DELL",
-      "name": "Dell Technologies",
-      "sector": "Information Technology",
-      "peak": 437.65,
-      "peak_date": "2026-08-06",
-      "current": 437.65,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 34.9003,
-          "avg5": 15.0478
-        },
-        "de": {
-          "current": -12.7543,
-          "avg5": -12.6202
-        },
-        "roe": {
-          "current": -240.3239,
-          "avg5": -195.1319
-        },
-        "roa": {
-          "current": 7.004,
-          "avg5": 4.6173
-        },
-        "revenue": {
-          "current": 134001999872.0,
-          "avg5": 99957750000.0
-        },
-        "net_profit": {
-          "current": 5936000000.0,
-          "avg5": 4089500000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "ETN",
       "name": "Eaton Corporation",
       "sector": "Industrials",
@@ -17619,7 +18341,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 45.4554,
+          "current": 45.6405,
           "avg5": 32.8435
         },
         "de": {
@@ -17650,14 +18372,14 @@
       "name": "Ecolab",
       "sector": "Materials",
       "peak": 283.46,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 283.46,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 38.0483,
+          "current": 38.3054,
           "avg5": 38.6755
         },
         "de": {
@@ -17679,120 +18401,6 @@
         "net_profit": {
           "current": 2075600000.0,
           "avg5": 1663000000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "EMR",
-      "name": "Emerson Electric",
-      "sector": "Industrials",
-      "peak": 156.91,
-      "peak_date": "2026-08-06",
-      "current": 156.91,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 34.3348,
-          "avg5": 23.3154
-        },
-        "de": {
-          "current": 0.6768,
-          "avg5": 0.6274
-        },
-        "roe": {
-          "current": 12.8,
-          "avg5": 28.8677
-        },
-        "roa": {
-          "current": 6.897,
-          "avg5": 12.4735
-        },
-        "revenue": {
-          "current": 18635999232.0,
-          "avg5": 16119250000.0
-        },
-        "net_profit": {
-          "current": 2293000000.0,
-          "avg5": 5177750000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "EXPE",
-      "name": "Expedia Group",
-      "sector": "Consumer Discretionary",
-      "peak": 306.57,
-      "peak_date": "2026-08-06",
-      "current": 306.57,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 28.2553,
-          "avg5": 29.6633
-        },
-        "de": {
-          "current": 2.5654,
-          "avg5": 4.0854
-        },
-        "roe": {
-          "current": 71.494,
-          "avg5": 61.8519
-        },
-        "roa": {
-          "current": 5.825,
-          "avg5": 4.0298
-        },
-        "revenue": {
-          "current": 15171000320.0,
-          "avg5": 13232500000.0
-        },
-        "net_profit": {
-          "current": 1294000000.0,
-          "avg5": 919250000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "EXPD",
-      "name": "Expeditors International",
-      "sector": "Industrials",
-      "peak": 178.56,
-      "peak_date": "2026-08-06",
-      "current": 178.56,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 25.9535,
-          "avg5": 20.3558
-        },
-        "de": {
-          "current": 0.2675,
-          "avg5": 0.2214
-        },
-        "roe": {
-          "current": 42.67,
-          "avg5": 36.4957
-        },
-        "roa": {
-          "current": 14.91,
-          "avg5": 18.6301
-        },
-        "revenue": {
-          "current": 12036001792.0,
-          "avg5": 12010229500.0
-        },
-        "net_profit": {
-          "current": 810332000.0,
-          "avg5": 932671750.0
         },
         "years": 4
       }
@@ -17840,14 +18448,14 @@
       "name": "FedEx",
       "sector": "Industrials",
       "peak": 315.87,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-07-01",
       "current": 315.87,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 17.028,
+          "current": 17.0372,
           "avg5": 13.68
         },
         "de": {
@@ -17874,132 +18482,18 @@
       }
     },
     {
-      "symbol": "FITB",
-      "name": "Fifth Third Bancorp",
-      "sector": "Financials",
-      "peak": 56.96,
-      "peak_date": "2026-08-06",
-      "current": 56.96,
-      "drawdown_pct": 0.0,
-      "dilution_date": "2026-03-31",
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 19.3742,
-          "avg5": 12.3396
-        },
-        "de": {
-          "current": 0.6426,
-          "avg5": 0.9029
-        },
-        "roe": {
-          "current": 8.447,
-          "avg5": 12.4393
-        },
-        "roa": {
-          "current": 0.92,
-          "avg5": 1.1342
-        },
-        "revenue": {
-          "current": 10072999936.0,
-          "avg5": 8406500000.0
-        },
-        "net_profit": {
-          "current": 2522000000.0,
-          "avg5": 2407750000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "FCX",
-      "name": "Freeport-McMoRan",
-      "sector": "Materials",
-      "peak": 68.18,
-      "peak_date": "2026-08-06",
-      "current": 68.18,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 34.09,
-          "avg5": 27.966
-        },
-        "de": {
-          "current": 0.3215,
-          "avg5": 0.6008
-        },
-        "roe": {
-          "current": 14.755,
-          "avg5": 13.943
-        },
-        "roa": {
-          "current": 7.585,
-          "avg5": 4.3851
-        },
-        "revenue": {
-          "current": 25867999232.0,
-          "avg5": 24251250000.0
-        },
-        "net_profit": {
-          "current": 2204000000.0,
-          "avg5": 2352250000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "GE",
-      "name": "GE Aerospace",
-      "sector": "Industrials",
-      "peak": 374.55,
-      "peak_date": "2026-08-06",
-      "current": 374.55,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 45.018,
-          "avg5": 280.4805
-        },
-        "de": {
-          "current": 1.1322,
-          "avg5": 0.9047
-        },
-        "roe": {
-          "current": 48.232,
-          "avg5": 29.0243
-        },
-        "roa": {
-          "current": 5.065,
-          "avg5": 4.415
-        },
-        "revenue": {
-          "current": 50638999552.0,
-          "avg5": 37261000000.0
-        },
-        "net_profit": {
-          "current": 8704000000.0,
-          "avg5": 6269500000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "GD",
       "name": "General Dynamics",
       "sector": "Industrials",
       "peak": 386.92,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-07-01",
       "current": 386.92,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 23.5927,
+          "current": 23.4213,
           "avg5": 20.7697
         },
         "de": {
@@ -18049,7 +18543,7 @@
           "avg5": 4.4883
         },
         "roa": {
-          "current": 1.937,
+          "current": 2.334,
           "avg5": 2.0433
         },
         "revenue": {
@@ -18075,7 +18569,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.3684,
+          "current": 12.2221,
           "avg5": 11.8764
         },
         "de": {
@@ -18102,56 +18596,18 @@
       }
     },
     {
-      "symbol": "GS",
-      "name": "Goldman Sachs",
-      "sector": "Financials",
-      "peak": 1032.58,
-      "peak_date": "2026-08-06",
-      "current": 1032.58,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 15.9373,
-          "avg5": 14.8859
-        },
-        "de": {
-          "current": 7.2538,
-          "avg5": 2.8787
-        },
-        "roe": {
-          "current": 16.902,
-          "avg5": 10.5849
-        },
-        "roa": {
-          "current": 1.072,
-          "avg5": 0.7752
-        },
-        "revenue": {
-          "current": 67569999872.0,
-          "avg5": 51353500000.0
-        },
-        "net_profit": {
-          "current": 17176000000.0,
-          "avg5": 12807250000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "HIG",
       "name": "Hartford (The)",
       "sector": "Financials",
       "peak": 144.51,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 144.51,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 9.9869,
+          "current": 9.98,
           "avg5": 11.235
         },
         "de": {
@@ -18178,49 +18634,11 @@
       }
     },
     {
-      "symbol": "HSIC",
-      "name": "Henry Schein",
-      "sector": "Health Care",
-      "peak": 88.23,
-      "peak_date": "2026-08-06",
-      "current": 88.23,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 25.723,
-          "avg5": 22.5469
-        },
-        "de": {
-          "current": 0.8073,
-          "avg5": 0.7723
-        },
-        "roe": {
-          "current": 8.855,
-          "avg5": 12.6883
-        },
-        "roa": {
-          "current": 4.392,
-          "avg5": 4.3877
-        },
-        "revenue": {
-          "current": 13601999872.0,
-          "avg5": 12710750000.0
-        },
-        "net_profit": {
-          "current": 398000000.0,
-          "avg5": 435500000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "HPE",
       "name": "Hewlett Packard Enterprise",
       "sector": "Information Technology",
       "peak": 52.43,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 52.43,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -18254,158 +18672,6 @@
       }
     },
     {
-      "symbol": "HWM",
-      "name": "Howmet Aerospace",
-      "sector": "Industrials",
-      "peak": 289.72,
-      "peak_date": "2026-08-06",
-      "current": 289.72,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 67.2204,
-          "avg5": 39.8154
-        },
-        "de": {
-          "current": 0.8779,
-          "avg5": 0.875
-        },
-        "roe": {
-          "current": 33.818,
-          "avg5": 21.3768
-        },
-        "roa": {
-          "current": 11.918,
-          "avg5": 9.0948
-        },
-        "revenue": {
-          "current": 8622999552.0,
-          "avg5": 6996250000.0
-        },
-        "net_profit": {
-          "current": 1508000000.0,
-          "avg5": 974250000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "HBAN",
-      "name": "Huntington Bancshares",
-      "sector": "Financials",
-      "peak": 17.36,
-      "peak_date": "2026-06-01",
-      "current": 17.36,
-      "drawdown_pct": 0.0,
-      "dilution_date": "2026-03-31",
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 13.3538,
-          "avg5": 11.667
-        },
-        "de": {
-          "current": 0.7584,
-          "avg5": 0.7194
-        },
-        "roe": {
-          "current": 9.002,
-          "avg5": 10.4035
-        },
-        "roa": {
-          "current": 0.982,
-          "avg5": 1.0465
-        },
-        "revenue": {
-          "current": 9176999936.0,
-          "avg5": 7530500000.0
-        },
-        "net_profit": {
-          "current": 2211000000.0,
-          "avg5": 2085000000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "ITW",
-      "name": "Illinois Tool Works",
-      "sector": "Industrials",
-      "peak": 294.7,
-      "peak_date": "2026-08-06",
-      "current": 294.7,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 26.9625,
-          "avg5": 25.2571
-        },
-        "de": {
-          "current": 3.3485,
-          "avg5": 2.6613
-        },
-        "roe": {
-          "current": 104.618,
-          "avg5": 99.1705
-        },
-        "roa": {
-          "current": 16.924,
-          "avg5": 20.2163
-        },
-        "revenue": {
-          "current": 16469000192.0,
-          "avg5": 15995250000.0
-        },
-        "net_profit": {
-          "current": 3066000000.0,
-          "avg5": 3136250000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "JNJ",
-      "name": "Johnson & Johnson",
-      "sector": "Health Care",
-      "peak": 256.98,
-      "peak_date": "2026-08-06",
-      "current": 256.98,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 29.8467,
-          "avg5": 20.3531
-        },
-        "de": {
-          "current": 0.5771,
-          "avg5": 0.5107
-        },
-        "roe": {
-          "current": 25.742,
-          "avg5": 31.7548
-        },
-        "roa": {
-          "current": 8.595,
-          "avg5": 12.9549
-        },
-        "revenue": {
-          "current": 97929003008.0,
-          "avg5": 87040750000.0
-        },
-        "net_profit": {
-          "current": 26804000000.0,
-          "avg5": 23491000000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "JCI",
       "name": "Johnson Controls",
       "sector": "Industrials",
@@ -18417,7 +18683,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 43.2913,
+          "current": 43.5352,
           "avg5": 26.5918
         },
         "de": {
@@ -18444,44 +18710,6 @@
       }
     },
     {
-      "symbol": "JPM",
-      "name": "JPMorgan Chase",
-      "sector": "Financials",
-      "peak": 356.3,
-      "peak_date": "2026-08-06",
-      "current": 356.3,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 15.3843,
-          "avg5": 12.9302
-        },
-        "de": {
-          "current": 1.3795,
-          "avg5": 1.2978
-        },
-        "roe": {
-          "current": 17.789,
-          "avg5": 15.1753
-        },
-        "roa": {
-          "current": 1.36,
-          "avg5": 1.2641
-        },
-        "revenue": {
-          "current": 186328006656.0,
-          "avg5": 158491250000.0
-        },
-        "net_profit": {
-          "current": 57048000000.0,
-          "avg5": 50686750000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "LH",
       "name": "Labcorp",
       "sector": "Health Care",
@@ -18497,7 +18725,7 @@
           "avg5": 28.0142
         },
         "de": {
-          "current": 0.7846,
+          "current": 0.7912,
           "avg5": 0.7588
         },
         "roe": {
@@ -18520,44 +18748,6 @@
       }
     },
     {
-      "symbol": "LRCX",
-      "name": "Lam Research",
-      "sector": "Information Technology",
-      "peak": 305.77,
-      "peak_date": "2026-08-06",
-      "current": 305.77,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 53.1774,
-          "avg5": 22.8844
-        },
-        "de": {
-          "current": 0.2995,
-          "avg5": 0.6115
-        },
-        "roe": {
-          "current": 65.066,
-          "avg5": 56.8634
-        },
-        "roa": {
-          "current": 22.841,
-          "avg5": 24.0807
-        },
-        "revenue": {
-          "current": 23232690176.0,
-          "avg5": 16999133000.0
-        },
-        "net_profit": {
-          "current": 5358217000.0,
-          "avg5": 4575551500.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "LLY",
       "name": "Lilly (Eli)",
       "sector": "Health Care",
@@ -18569,19 +18759,19 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 39.9578,
+          "current": 39.998,
           "avg5": 75.439
         },
         "de": {
-          "current": 1.3901,
+          "current": 1.6207,
           "avg5": 1.9564
         },
         "roe": {
-          "current": 77.7841,
+          "current": 102.286,
           "avg5": 64.817
         },
         "roa": {
-          "current": 18.3506,
+          "current": 20.357,
           "avg5": 13.1523
         },
         "revenue": {
@@ -18596,39 +18786,39 @@
       }
     },
     {
-      "symbol": "MTB",
-      "name": "M&T Bank",
+      "symbol": "L",
+      "name": "Loews Corporation",
       "sector": "Financials",
-      "peak": 250.14,
+      "peak": 115.98,
       "peak_date": "2026-08-06",
-      "current": 250.14,
+      "current": 115.98,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 13.2349,
-          "avg5": 12.0444
+          "current": 14.2307,
+          "avg5": 14.3359
         },
         "de": {
-          "current": 0.4459,
-          "avg5": 0.4218
+          "current": 0.4461,
+          "avg5": 0.5584
         },
         "roe": {
-          "current": 10.742,
-          "avg5": 9.1808
+          "current": 9.313,
+          "avg5": 8.0167
         },
         "roa": {
-          "current": 1.408,
-          "avg5": 1.2218
+          "current": 1.909,
+          "avg5": 1.6387
         },
         "revenue": {
-          "current": 9450999808.0,
-          "avg5": 9068500000.0
+          "current": 18694000640.0,
+          "avg5": 16285750000.0
         },
         "net_profit": {
-          "current": 2851000000.0,
-          "avg5": 2543000000.0
+          "current": 1667000000.0,
+          "avg5": 1334250000.0
         },
         "years": 4
       }
@@ -18645,7 +18835,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.3327,
+          "current": 19.1475,
           "avg5": 22.7657
         },
         "de": {
@@ -18672,56 +18862,18 @@
       }
     },
     {
-      "symbol": "MNST",
-      "name": "Monster Beverage",
-      "sector": "Consumer Staples",
-      "peak": 94.16,
-      "peak_date": "2026-08-06",
-      "current": 94.16,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 45.4879,
-          "avg5": 40.4281
-        },
-        "de": {
-          "current": 0.0108,
-          "avg5": 0.0628
-        },
-        "roe": {
-          "current": 26.654,
-          "avg5": 21.2993
-        },
-        "roa": {
-          "current": 17.725,
-          "avg5": 17.4579
-        },
-        "revenue": {
-          "current": 8793075712.0,
-          "avg5": 7309532250.0
-        },
-        "net_profit": {
-          "current": 1905432000.0,
-          "avg5": 1559273000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "MS",
       "name": "Morgan Stanley",
       "sector": "Financials",
       "peak": 213.75,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 213.75,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 17.2658,
+          "current": 17.6361,
           "avg5": 16.257
         },
         "de": {
@@ -18763,19 +18915,19 @@
           "avg5": 36.0428
         },
         "de": {
-          "current": 3.7413,
+          "current": 3.5785,
           "avg5": 18.355
         },
         "roe": {
-          "current": 99.289,
+          "current": 91.567,
           "avg5": 398.2572
         },
         "roa": {
-          "current": 11.216,
+          "current": 11.25,
           "avg5": 11.3416
         },
         "revenue": {
-          "current": 11868000256.0,
+          "current": 12236999680.0,
           "avg5": 10397250000.0
         },
         "net_profit": {
@@ -18797,7 +18949,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 30.1543,
+          "current": 30.1069,
           "avg5": 16.5526
         },
         "de": {
@@ -18828,7 +18980,7 @@
       "name": "Nordson Corporation",
       "sector": "Industrials",
       "peak": 308.98,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-06-01",
       "current": 308.98,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -18873,7 +19025,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 29.2201,
+          "current": 29.2451,
           "avg5": 23.4292
         },
         "de": {
@@ -18904,14 +19056,14 @@
       "name": "Northern Trust",
       "sector": "Financials",
       "peak": 184.14,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-06-01",
       "current": 184.14,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.8332,
+          "current": 15.8468,
           "avg5": 14.8342
         },
         "de": {
@@ -18938,87 +19090,11 @@
       }
     },
     {
-      "symbol": "NUE",
-      "name": "Nucor",
-      "sector": "Materials",
-      "peak": 272.0,
-      "peak_date": "2026-08-06",
-      "current": 272.0,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 21.7079,
-          "avg5": 14.0675
-        },
-        "de": {
-          "current": 0.3051,
-          "avg5": 0.3432
-        },
-        "roe": {
-          "current": 14.549,
-          "avg5": 20.3093
-        },
-        "roa": {
-          "current": 7.32,
-          "avg5": 11.7914
-        },
-        "revenue": {
-          "current": 36101001216.0,
-          "avg5": 34863500000.0
-        },
-        "net_profit": {
-          "current": 1744000000.0,
-          "avg5": 3975750000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "NVDA",
-      "name": "Nvidia",
-      "sector": "Information Technology",
-      "peak": 218.99,
-      "peak_date": "2026-08-06",
-      "current": 218.99,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 33.536,
-          "avg5": 60.9578
-        },
-        "de": {
-          "current": 0.0655,
-          "avg5": 0.2494
-        },
-        "roe": {
-          "current": 114.288,
-          "avg5": 64.3037
-        },
-        "roa": {
-          "current": 52.727,
-          "avg5": 44.8117
-        },
-        "revenue": {
-          "current": 253491003392.0,
-          "avg5": 108582750000.0
-        },
-        "net_profit": {
-          "current": 120067000000.0,
-          "avg5": 56768750000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "OMC",
       "name": "Omnicom Group",
       "sector": "Communication Services",
       "peak": 82.51,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-06-01",
       "current": 82.51,
       "drawdown_pct": 0.0,
       "dilution_date": "2025-12-31",
@@ -19052,56 +19128,18 @@
       }
     },
     {
-      "symbol": "PCAR",
-      "name": "Paccar",
-      "sector": "Industrials",
-      "peak": 132.06,
-      "peak_date": "2026-06-01",
-      "current": 132.06,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 28.0979,
-          "avg5": 16.6851
-        },
-        "de": {
-          "current": 0.7291,
-          "avg5": 0.8718
-        },
-        "roe": {
-          "current": 12.756,
-          "avg5": 21.9882
-        },
-        "roa": {
-          "current": 4.116,
-          "avg5": 8.8162
-        },
-        "revenue": {
-          "current": 27815800832.0,
-          "avg5": 31513925000.0
-        },
-        "net_profit": {
-          "current": 2375800000.0,
-          "avg5": 3537550000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "PKG",
       "name": "Packaging Corporation of America",
       "sector": "Materials",
       "peak": 252.75,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 252.75,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.7821,
+          "current": 33.2129,
           "avg5": 20.0136
         },
         "de": {
@@ -19128,44 +19166,6 @@
       }
     },
     {
-      "symbol": "PANW",
-      "name": "Palo Alto Networks",
-      "sector": "Information Technology",
-      "peak": 359.49,
-      "peak_date": "2026-08-06",
-      "current": 359.49,
-      "drawdown_pct": 0.0,
-      "dilution_date": "2026-04-30",
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 312.6,
-          "avg5": 41.0544
-        },
-        "de": {
-          "current": 0.077,
-          "avg5": 5.1063
-        },
-        "roe": {
-          "current": 4.831,
-          "avg5": -9.4106
-        },
-        "roa": {
-          "current": 1.772,
-          "avg5": 4.6392
-        },
-        "revenue": {
-          "current": 10606499840.0,
-          "avg5": 7410800000.0
-        },
-        "net_profit": {
-          "current": 1133900000.0,
-          "avg5": 971050000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "PH",
       "name": "Parker Hannifin",
       "sector": "Industrials",
@@ -19177,23 +19177,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 36.7629,
+          "current": 37.5896,
           "avg5": 26.9341
         },
         "de": {
-          "current": 0.6555,
+          "current": 0.5528,
           "avg5": 1.0168
         },
         "roe": {
-          "current": 24.842,
+          "current": 25.076,
           "avg5": 21.1015
         },
         "roa": {
-          "current": 9.541,
+          "current": 9.595,
           "avg5": 8.4254
         },
         "revenue": {
-          "current": 20987000832.0,
+          "current": 21499000832.0,
           "avg5": 18676652000.0
         },
         "net_profit": {
@@ -19208,14 +19208,14 @@
       "name": "PNC Financial Services",
       "sector": "Financials",
       "peak": 252.76,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 252.76,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 13.9185,
+          "current": 13.9262,
           "avg5": 12.963
         },
         "de": {
@@ -19246,7 +19246,7 @@
       "name": "Principal Financial Group",
       "sector": "Financials",
       "peak": 115.41,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 115.41,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -19291,7 +19291,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 25.3454,
+          "current": 25.3185,
           "avg5": 19.3717
         },
         "de": {
@@ -19318,49 +19318,11 @@
       }
     },
     {
-      "symbol": "RJF",
-      "name": "Raymond James Financial",
-      "sector": "Financials",
-      "peak": 179.33,
-      "peak_date": "2026-08-06",
-      "current": 179.33,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 15.7445,
-          "avg5": 14.0352
-        },
-        "de": {
-          "current": 0.4848,
-          "avg5": 0.3154
-        },
-        "roe": {
-          "current": 17.0759,
-          "avg5": 16.9431
-        },
-        "roa": {
-          "current": 2.4198,
-          "avg5": 2.2487
-        },
-        "revenue": {
-          "current": 15253999616.0,
-          "avg5": 12200000000.0
-        },
-        "net_profit": {
-          "current": 2135000000.0,
-          "avg5": 1862750000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "RTX",
       "name": "RTX Corporation",
       "sector": "Industrials",
       "peak": 223.25,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-07-01",
       "current": 223.25,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -19405,7 +19367,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 35.4686,
+          "current": 35.3208,
           "avg5": 26.1443
         },
         "de": {
@@ -19436,14 +19398,14 @@
       "name": "Snap-on",
       "sector": "Industrials",
       "peak": 414.68,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 414.68,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.1571,
+          "current": 21.1464,
           "avg5": 16.881
         },
         "de": {
@@ -19470,87 +19432,11 @@
       }
     },
     {
-      "symbol": "STT",
-      "name": "State Street Corporation",
-      "sector": "Financials",
-      "peak": 184.92,
-      "peak_date": "2026-08-06",
-      "current": 184.92,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 16.496,
-          "avg5": 12.8291
-        },
-        "de": {
-          "current": 1.0403,
-          "avg5": 0.9929
-        },
-        "roe": {
-          "current": 12.437,
-          "avg5": 10.092
-        },
-        "roa": {
-          "current": 0.869,
-          "avg5": 0.7849
-        },
-        "revenue": {
-          "current": 15022999552.0,
-          "avg5": 12738500000.0
-        },
-        "net_profit": {
-          "current": 2945000000.0,
-          "avg5": 2587500000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "STLD",
-      "name": "Steel Dynamics",
-      "sector": "Materials",
-      "peak": 261.48,
-      "peak_date": "2026-08-06",
-      "current": 261.48,
-      "drawdown_pct": 0.0,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 23.7493,
-          "avg5": 11.3843
-        },
-        "de": {
-          "current": 0.4692,
-          "avg5": 0.389
-        },
-        "roe": {
-          "current": 17.568,
-          "avg5": 26.398
-        },
-        "roa": {
-          "current": 7.87,
-          "avg5": 15.3077
-        },
-        "revenue": {
-          "current": 20538677248.0,
-          "avg5": 19193265250.0
-        },
-        "net_profit": {
-          "current": 1185595000.0,
-          "avg5": 2259071250.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "TPR",
       "name": "Tapestry, Inc.",
       "sector": "Consumer Discretionary",
       "peak": 162.0,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 162.0,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -19595,7 +19481,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 33.294,
+          "current": 33.2296,
           "avg5": 25.5875
         },
         "de": {
@@ -19626,14 +19512,14 @@
       "name": "Teradyne",
       "sector": "Information Technology",
       "peak": 384.89,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 384.89,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 52.8695,
+          "current": 53.4569,
           "avg5": 40.956
         },
         "de": {
@@ -19660,6 +19546,44 @@
       }
     },
     {
+      "symbol": "TSLA",
+      "name": "Tesla, Inc.",
+      "sector": "Consumer Discretionary",
+      "peak": 319.53,
+      "peak_date": "2026-08-01",
+      "current": 319.53,
+      "drawdown_pct": 0.0,
+      "dilution_date": "2026-06-30",
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 293.1468,
+          "avg5": 176.5119
+        },
+        "de": {
+          "current": 0.1837,
+          "avg5": 0.1619
+        },
+        "roe": {
+          "current": 4.667,
+          "avg5": 16.6231
+        },
+        "roa": {
+          "current": 1.93,
+          "avg5": 9.486
+        },
+        "revenue": {
+          "current": 103619002368.0,
+          "avg5": 92688000000.0
+        },
+        "net_profit": {
+          "current": 3794000000.0,
+          "avg5": 9626500000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "TJX",
       "name": "TJX Companies",
       "sector": "Consumer Discretionary",
@@ -19671,7 +19595,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.1654,
+          "current": 31.5292,
           "avg5": 28.4892
         },
         "de": {
@@ -19702,14 +19626,14 @@
       "name": "Trane Technologies",
       "sector": "Industrials",
       "peak": 478.66,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-06-01",
       "current": 478.66,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 35.6146,
+          "current": 35.7209,
           "avg5": 30.9915
         },
         "de": {
@@ -19740,7 +19664,7 @@
       "name": "Travelers Companies (The)",
       "sector": "Financials",
       "peak": 386.0,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 386.0,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -19778,7 +19702,7 @@
       "name": "Union Pacific Corporation",
       "sector": "Industrials",
       "peak": 295.38,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-07-01",
       "current": 295.38,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -19823,7 +19747,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.9486,
+          "current": 27.9351,
           "avg5": 16.8523
         },
         "de": {
@@ -19850,18 +19774,94 @@
       }
     },
     {
+      "symbol": "VLO",
+      "name": "Valero Energy",
+      "sector": "Energy",
+      "peak": 302.99,
+      "peak_date": "2026-07-01",
+      "current": 302.99,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 12.6088,
+          "avg5": 11.3444
+        },
+        "de": {
+          "current": 0.4015,
+          "avg5": 0.4959
+        },
+        "roe": {
+          "current": 27.637,
+          "avg5": 25.915
+        },
+        "roa": {
+          "current": 10.558,
+          "avg5": 10.3925
+        },
+        "revenue": {
+          "current": 132429996032.0,
+          "avg5": 143429250000.0
+        },
+        "net_profit": {
+          "current": 2348000000.0,
+          "avg5": 6370250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "VRSN",
+      "name": "Verisign",
+      "sector": "Information Technology",
+      "peak": 292.53,
+      "peak_date": "2026-08-01",
+      "current": 292.53,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 31.7622,
+          "avg5": 28.1101
+        },
+        "de": {
+          "current": -0.8346,
+          "avg5": -1.0102
+        },
+        "roe": {
+          "current": -38.3298,
+          "avg5": -43.3263
+        },
+        "roa": {
+          "current": 45.124,
+          "avg5": 50.9388
+        },
+        "revenue": {
+          "current": 1707900032.0,
+          "avg5": 1533000000.0
+        },
+        "net_profit": {
+          "current": 825700000.0,
+          "avg5": 775700000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "V",
       "name": "Visa Inc.",
       "sector": "Financials",
       "peak": 370.47,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 370.47,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.5025,
+          "current": 31.3426,
           "avg5": 28.721
         },
         "de": {
@@ -19892,7 +19892,7 @@
       "name": "Waters Corporation",
       "sector": "Health Care",
       "peak": 399.7,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-08-01",
       "current": 399.7,
       "drawdown_pct": 0.0,
       "dilution_date": "2026-03-31",
@@ -19926,39 +19926,39 @@
       }
     },
     {
-      "symbol": "WELL",
-      "name": "Welltower",
-      "sector": "Real Estate",
-      "peak": 236.0,
-      "peak_date": "2026-08-06",
-      "current": 236.0,
+      "symbol": "WFC",
+      "name": "Wells Fargo",
+      "sector": "Financials",
+      "peak": 87.59,
+      "peak_date": "2026-06-01",
+      "current": 87.59,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 105.8296,
-          "avg5": 158.3718
+          "current": 12.7311,
+          "avg5": 13.5
         },
         "de": {
-          "current": 0.4138,
-          "avg5": 0.6009
+          "current": 1.0658,
+          "avg5": 1.0782
         },
         "roe": {
-          "current": 3.836,
-          "avg5": 1.8091
+          "current": 12.575,
+          "avg5": 10.1717
         },
         "roa": {
-          "current": 0.825,
-          "avg5": 1.1004
+          "current": 1.077,
+          "avg5": 0.9332
         },
         "revenue": {
-          "current": 12763214848.0,
-          "avg5": 7693763250.0
+          "current": 83026001920.0,
+          "avg5": 80740000000.0
         },
         "net_profit": {
-          "current": 936845000.0,
-          "avg5": 592458250.0
+          "current": 21338000000.0,
+          "avg5": 18469750000.0
         },
         "years": 4
       }
@@ -19968,14 +19968,14 @@
       "name": "Williams-Sonoma, Inc.",
       "sector": "Consumer Discretionary",
       "peak": 246.89,
-      "peak_date": "2026-08-06",
+      "peak_date": "2026-07-01",
       "current": 246.89,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 27.8657,
+          "current": 27.7093,
           "avg5": 16.9725
         },
         "de": {
