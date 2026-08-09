@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-09 12:40 UTC",
+  "generated_at": "2026-08-09 22:56 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -3970,7 +3970,7 @@
       "name": "Bio-Techne",
       "sector": "Health Care",
       "peak": 130.9125,
-      "peak_date": "2021-10-01",
+      "peak_date": "2021-08-01",
       "current": 72.29,
       "drawdown_pct": 44.78,
       "dilution_date": null,
@@ -3978,7 +3978,7 @@
       "fundamentals": {
         "pe": {
           "current": 103.2714,
-          "avg5": 69.6875
+          "avg5": 75.5452
         },
         "de": {
           "current": 0.1392,
@@ -11160,7 +11160,7 @@
       "fundamentals": {
         "pe": {
           "current": 85.4598,
-          "avg5": 49.5845
+          "avg5": 49.4325
         },
         "de": {
           "current": 0.0049,
@@ -11328,7 +11328,7 @@
         },
         "revenue": {
           "current": 19232000000.0,
-          "avg5": 14784250000.0
+          "avg5": 14795250000.0
         },
         "net_profit": {
           "current": 4399000000.0,
