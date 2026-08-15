@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-14 22:46 UTC",
+  "generated_at": "2026-08-15 12:26 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -593,7 +593,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.4774,
+          "current": 30.575,
           "avg5": 39.4118
         },
         "de": {
@@ -1393,7 +1393,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.4774,
+          "current": 30.575,
           "avg5": 39.4118
         },
         "de": {
@@ -1811,7 +1811,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 16.2704,
+          "current": 16.2851,
           "avg5": 32.7213
         },
         "de": {
@@ -1925,7 +1925,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 78.8152,
+          "current": 79.6813,
           "avg5": 15.0162
         },
         "de": {
@@ -2191,7 +2191,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.1128,
+          "current": 15.1041,
           "avg5": 35.4713
         },
         "de": {
@@ -2343,7 +2343,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.1399,
+          "current": 14.1286,
           "avg5": 27.0708
         },
         "de": {
@@ -2419,7 +2419,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 24.246,
+          "current": 24.2646,
           "avg5": 40.3092
         },
         "de": {
@@ -2495,7 +2495,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 50.4138,
+          "current": 50.53,
           "avg5": 34.3891
         },
         "de": {
@@ -2647,7 +2647,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.0208,
+          "current": 21.9751,
           "avg5": 68.2432
         },
         "de": {
@@ -2799,7 +2799,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 24.956,
+          "current": 25.0172,
           "avg5": 11.6353
         },
         "de": {
@@ -2837,7 +2837,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 23.2085,
+          "current": 23.2507,
           "avg5": 36.3864
         },
         "de": {
@@ -2875,7 +2875,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.9784,
+          "current": 20.0,
           "avg5": 42.6396
         },
         "de": {
@@ -3027,7 +3027,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.4371,
+          "current": 17.4618,
           "avg5": 18.5525
         },
         "de": {
@@ -3141,7 +3141,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 28.0575,
+          "current": 28.3837,
           "avg5": 55.1467
         },
         "de": {
@@ -3255,7 +3255,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 37.3363,
+          "current": 37.4696,
           "avg5": 19.8591
         },
         "de": {
@@ -3369,7 +3369,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 142.4485,
+          "current": 146.839,
           "avg5": 101.3784
         },
         "de": {
@@ -3445,7 +3445,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 13.2552,
+          "current": 13.2679,
           "avg5": -595.1858
         },
         "de": {
@@ -3483,7 +3483,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 43.2421,
+          "current": 43.1286,
           "avg5": 86.3762
         },
         "de": {
@@ -3749,7 +3749,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.4354,
+          "current": 31.4445,
           "avg5": 57.9456
         },
         "de": {
@@ -3939,7 +3939,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.7095,
+          "current": 22.7358,
           "avg5": 236.9316
         },
         "de": {
@@ -4053,7 +4053,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.6629,
+          "current": 18.6875,
           "avg5": 33.24
         },
         "de": {
@@ -4167,7 +4167,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 39.0322,
+          "current": 39.2618,
           "avg5": 32.0924
         },
         "de": {
@@ -4509,7 +4509,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 28.3194,
+          "current": 28.0928,
           "avg5": 48.4781
         },
         "de": {
@@ -4547,7 +4547,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 83.0358,
+          "current": 83.3345,
           "avg5": -4.0168
         },
         "de": {
@@ -4623,7 +4623,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.6187,
+          "current": 19.641,
           "avg5": 26.1597
         },
         "de": {
@@ -4775,7 +4775,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 35.9074,
+          "current": 34.8323,
           "avg5": 13.6739
         },
         "de": {
@@ -4851,7 +4851,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.7477,
+          "current": 18.7643,
           "avg5": 23.1578
         },
         "de": {
@@ -4927,7 +4927,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 16.3481,
+          "current": 16.3716,
           "avg5": 24.6587
         },
         "de": {
@@ -5155,7 +5155,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 42.2832,
+          "current": 44.0369,
           "avg5": 13.716
         },
         "de": {
@@ -5193,7 +5193,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.4094,
+          "current": 16.3936,
           "avg5": 14.3339
         },
         "de": {
@@ -5231,7 +5231,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.649,
+          "current": 33.0134,
           "avg5": 91.7084
         },
         "de": {
@@ -5497,7 +5497,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 45.7296,
+          "current": 45.6713,
           "avg5": 52.0754
         },
         "de": {
@@ -5535,7 +5535,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 62.0875,
+          "current": 61.7019,
           "avg5": 33.0188
         },
         "de": {
@@ -5573,7 +5573,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 55.6612,
+          "current": 57.0644,
           "avg5": 43.1499
         },
         "de": {
@@ -5649,7 +5649,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.1215,
+          "current": 19.2019,
           "avg5": 33.7089
         },
         "de": {
@@ -5687,7 +5687,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 16.6322,
+          "current": 16.6392,
           "avg5": 30.0056
         },
         "de": {
@@ -5725,7 +5725,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.898,
+          "current": 19.9622,
           "avg5": 20.3312
         },
         "de": {
@@ -5763,7 +5763,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 36.5417,
+          "current": 36.8964,
           "avg5": 15.2676
         },
         "de": {
@@ -5877,7 +5877,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 25.8181,
+          "current": 25.8347,
           "avg5": 26.1659
         },
         "de": {
@@ -5915,7 +5915,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 45.2939,
+          "current": 45.242,
           "avg5": null
         },
         "de": {
@@ -6029,7 +6029,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 14.5247,
+          "current": 14.9302,
           "avg5": 49.8859
         },
         "de": {
@@ -6105,7 +6105,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 96.6743,
+          "current": 96.2329,
           "avg5": 49.4063
         },
         "de": {
@@ -6219,7 +6219,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.2343,
+          "current": 20.7028,
           "avg5": -4.0062
         },
         "de": {
@@ -6295,7 +6295,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.8147,
+          "current": 20.7904,
           "avg5": 21.8658
         },
         "de": {
@@ -6447,7 +6447,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 36.7375,
+          "current": 36.7722,
           "avg5": 21.5988
         },
         "de": {
@@ -6523,7 +6523,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 24.9798,
+          "current": 24.6883,
           "avg5": 23.9258
         },
         "de": {
@@ -6789,7 +6789,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 66.0642,
+          "current": 66.3687,
           "avg5": 77.4158
         },
         "de": {
@@ -6827,7 +6827,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.283,
+          "current": 25.2483,
           "avg5": 25.469
         },
         "de": {
@@ -6903,7 +6903,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 46.662,
+          "current": 46.112,
           "avg5": 21.2774
         },
         "de": {
@@ -6941,7 +6941,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 38.7182,
+          "current": 38.7727,
           "avg5": 49.1122
         },
         "de": {
@@ -6979,7 +6979,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 43.2948,
+          "current": 44.807,
           "avg5": 53.1859
         },
         "de": {
@@ -7017,7 +7017,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.0163,
+          "current": 23.0398,
           "avg5": -77.5093
         },
         "de": {
@@ -7093,7 +7093,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 562.625,
+          "current": 519.3462,
           "avg5": 77.5817
         },
         "de": {
@@ -7169,7 +7169,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.442,
+          "current": 21.412,
           "avg5": 33.8604
         },
         "de": {
@@ -7207,7 +7207,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 255.3458,
+          "current": 256.4142,
           "avg5": 173.3748
         },
         "de": {
@@ -7397,7 +7397,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.1651,
+          "current": 19.1579,
           "avg5": 20.5516
         },
         "de": {
@@ -7473,7 +7473,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.2464,
+          "current": 15.2723,
           "avg5": 13.0915
         },
         "de": {
@@ -7511,7 +7511,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 16.0037,
+          "current": 15.7989,
           "avg5": 14.2055
         },
         "de": {
@@ -7587,7 +7587,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 13.4295,
+          "current": 13.417,
           "avg5": 32.0482
         },
         "de": {
@@ -7625,7 +7625,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.2713,
+          "current": 32.1272,
           "avg5": 47.512
         },
         "de": {
@@ -7663,7 +7663,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.3136,
+          "current": 21.0643,
           "avg5": 26.6917
         },
         "de": {
@@ -7701,7 +7701,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.428,
+          "current": 18.4522,
           "avg5": 25.6515
         },
         "de": {
@@ -7815,7 +7815,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.5753,
+          "current": 13.5708,
           "avg5": 14.2305
         },
         "de": {
@@ -8043,7 +8043,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.4179,
+          "current": 21.5,
           "avg5": 34.3644
         },
         "de": {
@@ -8081,7 +8081,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 44.6829,
+          "current": 44.6258,
           "avg5": 39.6694
         },
         "de": {
@@ -8119,7 +8119,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 34.3128,
+          "current": 34.709,
           "avg5": null
         },
         "de": {
@@ -8309,7 +8309,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 38.0533,
+          "current": 38.1688,
           "avg5": 43.5567
         },
         "de": {
@@ -8347,7 +8347,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.7689,
+          "current": 20.8023,
           "avg5": 1.4516
         },
         "de": {
@@ -8461,7 +8461,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.9793,
+          "current": 17.0185,
           "avg5": 18.7206
         },
         "de": {
@@ -8499,7 +8499,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 24.0668,
+          "current": 24.0326,
           "avg5": 24.0778
         },
         "de": {
@@ -8537,7 +8537,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.8099,
+          "current": 20.7915,
           "avg5": 39.7677
         },
         "de": {
@@ -8613,7 +8613,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 66.4796,
+          "current": 66.6304,
           "avg5": 132.8849
         },
         "de": {
@@ -8727,7 +8727,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.9642,
+          "current": 20.0789,
           "avg5": -4.7456
         },
         "de": {
@@ -8803,7 +8803,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 36.6851,
+          "current": 36.7387,
           "avg5": 53.6868
         },
         "de": {
@@ -8841,7 +8841,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 34.438,
+          "current": 34.8703,
           "avg5": 44.0386
         },
         "de": {
@@ -8879,7 +8879,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 114.2211,
+          "current": 113.623,
           "avg5": 150.8702
         },
         "de": {
@@ -8955,7 +8955,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.625,
+          "current": 12.5596,
           "avg5": 11.0239
         },
         "de": {
@@ -8993,7 +8993,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.4675,
+          "current": 18.4831,
           "avg5": 20.2801
         },
         "de": {
@@ -9031,7 +9031,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 25.4745,
+          "current": 25.5055,
           "avg5": 40.0799
         },
         "de": {
@@ -9069,7 +9069,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 50.0925,
+          "current": 49.9149,
           "avg5": 10.2602
         },
         "de": {
@@ -9107,7 +9107,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 36.8417,
+          "current": 36.9052,
           "avg5": 20.1388
         },
         "de": {
@@ -9183,7 +9183,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.6345,
+          "current": 18.6227,
           "avg5": 22.5061
         },
         "de": {
@@ -9221,7 +9221,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 23.7958,
+          "current": 23.7138,
           "avg5": 28.3551
         },
         "de": {
@@ -9259,7 +9259,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 35.6725,
+          "current": 35.4647,
           "avg5": 24.9965
         },
         "de": {
@@ -9297,7 +9297,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 51.0036,
+          "current": 50.8214,
           "avg5": 24.7424
         },
         "de": {
@@ -9525,23 +9525,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 79.085,
+          "current": 79.2774,
           "avg5": -48.2999
         },
         "de": {
-          "current": 0.3109,
+          "current": 0.3149,
           "avg5": 0.5561
         },
         "roe": {
-          "current": 4.718,
+          "current": 7.981,
           "avg5": 0.0781
         },
         "roa": {
-          "current": 3.142,
+          "current": 3.695,
           "avg5": 0.0884
         },
         "revenue": {
-          "current": 6602083840.0,
+          "current": 7118199808.0,
           "avg5": 4748629750.0
         },
         "net_profit": {
@@ -9601,7 +9601,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 38.7866,
+          "current": 39.0245,
           "avg5": 24.9889
         },
         "de": {
@@ -9643,19 +9643,19 @@
           "avg5": 34.9924
         },
         "de": {
-          "current": 5.7491,
+          "current": 5.7161,
           "avg5": 2.6108
         },
         "roe": {
-          "current": 60.914,
+          "current": 197.135,
           "avg5": 32.021
         },
         "roa": {
-          "current": 16.443,
+          "current": 17.543,
           "avg5": 8.4533
         },
         "revenue": {
-          "current": 7850800128.0,
+          "current": 8004199936.0,
           "avg5": 6756825000.0
         },
         "net_profit": {
@@ -9753,7 +9753,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.8353,
+          "current": 21.8024,
           "avg5": 24.9345
         },
         "de": {
@@ -9867,7 +9867,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.6753,
+          "current": 31.7301,
           "avg5": 31.7214
         },
         "de": {
@@ -9905,7 +9905,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.4098,
+          "current": 31.4799,
           "avg5": 32.315
         },
         "de": {
@@ -9943,7 +9943,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 24.9506,
+          "current": 24.9279,
           "avg5": 30.5993
         },
         "de": {
@@ -9981,7 +9981,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 29.4353,
+          "current": 29.3988,
           "avg5": 30.6367
         },
         "de": {
@@ -10019,7 +10019,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.8504,
+          "current": 18.8272,
           "avg5": 13.3779
         },
         "de": {
@@ -10057,7 +10057,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 23.2632,
+          "current": 23.315,
           "avg5": 26.7711
         },
         "de": {
@@ -10095,7 +10095,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.9032,
+          "current": 22.8838,
           "avg5": 23.7448
         },
         "de": {
@@ -10171,7 +10171,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 29.7655,
+          "current": 29.8253,
           "avg5": 29.8026
         },
         "de": {
@@ -10247,7 +10247,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.1233,
+          "current": 12.2069,
           "avg5": 1.3024
         },
         "de": {
@@ -10285,7 +10285,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.117,
+          "current": 31.4436,
           "avg5": 40.4933
         },
         "de": {
@@ -10437,7 +10437,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 35.1513,
+          "current": 35.2243,
           "avg5": 45.2027
         },
         "de": {
@@ -10475,7 +10475,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 41.9271,
+          "current": 42.2156,
           "avg5": 52.9011
         },
         "de": {
@@ -10513,7 +10513,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 64.7052,
+          "current": 64.5765,
           "avg5": 70.3555
         },
         "de": {
@@ -10665,7 +10665,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 150.0345,
+          "current": 148.7521,
           "avg5": 210.298
         },
         "de": {
@@ -10703,7 +10703,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 85.7498,
+          "current": 85.4884,
           "avg5": 49.4325
         },
         "de": {
@@ -10741,7 +10741,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.6158,
+          "current": 19.605,
           "avg5": 25.6926
         },
         "de": {
@@ -10817,7 +10817,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.3265,
+          "current": 15.307,
           "avg5": 138.103
         },
         "de": {
@@ -10855,7 +10855,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 7.7238,
+          "current": 7.6698,
           "avg5": 9.8586
         },
         "de": {
@@ -10893,7 +10893,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.1633,
+          "current": 22.1813,
           "avg5": 27.0782
         },
         "de": {
@@ -11007,7 +11007,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.199,
+          "current": 21.1783,
           "avg5": 21.3786
         },
         "de": {
@@ -11045,7 +11045,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 28.4835,
+          "current": 28.8356,
           "avg5": 75.554
         },
         "de": {
@@ -11083,7 +11083,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.0705,
+          "current": 155.9474,
           "avg5": 24.3155
         },
         "de": {
@@ -11121,7 +11121,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 65.2807,
+          "current": 65.3893,
           "avg5": 64.6867
         },
         "de": {
@@ -11159,7 +11159,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 23.3163,
+          "current": 23.3101,
           "avg5": 21.7288
         },
         "de": {
@@ -11273,7 +11273,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.8283,
+          "current": 25.9155,
           "avg5": 28.674
         },
         "de": {
@@ -11311,7 +11311,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.6772,
+          "current": 18.6537,
           "avg5": 26.0897
         },
         "de": {
@@ -11349,7 +11349,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.6265,
+          "current": 12.5392,
           "avg5": 35.4947
         },
         "de": {
@@ -11425,7 +11425,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.0639,
+          "current": 23.0998,
           "avg5": 33.3813
         },
         "de": {
@@ -11577,7 +11577,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 43.6961,
+          "current": 43.6638,
           "avg5": 25.2655
         },
         "de": {
@@ -11615,7 +11615,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 40.5528,
+          "current": 40.6354,
           "avg5": 45.3322
         },
         "de": {
@@ -11653,7 +11653,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 34.9794,
+          "current": 34.7409,
           "avg5": 32.7669
         },
         "de": {
@@ -11767,7 +11767,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 17.2546,
+          "current": 17.2373,
           "avg5": 24.118
         },
         "de": {
@@ -11843,7 +11843,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 7.8198,
+          "current": 7.8181,
           "avg5": 12.0164
         },
         "de": {
@@ -11881,7 +11881,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 33.0968,
+          "current": 33.1273,
           "avg5": 33.5615
         },
         "de": {
@@ -11919,7 +11919,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.6681,
+          "current": 21.6226,
           "avg5": 6.4821
         },
         "de": {
@@ -11957,7 +11957,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 14.8687,
+          "current": 14.8499,
           "avg5": -14.0932
         },
         "de": {
@@ -11995,7 +11995,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.2286,
+          "current": 20.2527,
           "avg5": 21.4797
         },
         "de": {
@@ -12071,7 +12071,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 8.776,
+          "current": 8.7825,
           "avg5": 9.146
         },
         "de": {
@@ -12109,7 +12109,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 42.4249,
+          "current": 42.554,
           "avg5": 29.6243
         },
         "de": {
@@ -12147,7 +12147,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 24.132,
+          "current": 24.0846,
           "avg5": 22.5953
         },
         "de": {
@@ -12185,7 +12185,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 23.5622,
+          "current": 23.5361,
           "avg5": 29.4314
         },
         "de": {
@@ -12261,7 +12261,7 @@
       "split_date": "1969-12-31",
       "fundamentals": {
         "pe": {
-          "current": 21.7678,
+          "current": 108.2759,
           "avg5": 18.5363
         },
         "de": {
@@ -12299,7 +12299,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 25.0387,
+          "current": 25.069,
           "avg5": 20.2036
         },
         "de": {
@@ -12565,7 +12565,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 30.5181,
+          "current": 30.1204,
           "avg5": 50.9303
         },
         "de": {
@@ -12717,7 +12717,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 33.6386,
+          "current": 34.1529,
           "avg5": 19.5497
         },
         "de": {
@@ -12755,7 +12755,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 16.7608,
+          "current": 16.5736,
           "avg5": 17.9077
         },
         "de": {
@@ -12869,7 +12869,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.6247,
+          "current": 21.6531,
           "avg5": 20.386
         },
         "de": {
@@ -12983,7 +12983,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.1646,
+          "current": 31.1445,
           "avg5": 33.0448
         },
         "de": {
@@ -13021,7 +13021,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 59.5623,
+          "current": 59.248,
           "avg5": 33.5618
         },
         "de": {
@@ -13059,7 +13059,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.9063,
+          "current": 27.9492,
           "avg5": 40.5629
         },
         "de": {
@@ -13135,7 +13135,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 40.5712,
+          "current": 40.6493,
           "avg5": 30.9707
         },
         "de": {
@@ -13173,7 +13173,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.7564,
+          "current": 20.7942,
           "avg5": 19.701
         },
         "de": {
@@ -13211,7 +13211,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 26.0608,
+          "current": 26.0445,
           "avg5": 19.3163
         },
         "de": {
@@ -13249,7 +13249,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.5256,
+          "current": 12.5325,
           "avg5": 22.9219
         },
         "de": {
@@ -13287,7 +13287,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 30.7326,
+          "current": 30.7716,
           "avg5": 40.3992
         },
         "de": {
@@ -13325,7 +13325,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 32.24,
+          "current": 32.2565,
           "avg5": 25.9406
         },
         "de": {
@@ -13363,7 +13363,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 58.0313,
+          "current": 57.773,
           "avg5": 46.3522
         },
         "de": {
@@ -13401,7 +13401,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 29.5934,
+          "current": 29.9429,
           "avg5": 28.4892
         },
         "de": {
@@ -13439,7 +13439,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 45.3875,
+          "current": 45.4443,
           "avg5": 18.0322
         },
         "de": {
@@ -13477,7 +13477,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 78.3749,
+          "current": 76.8812,
           "avg5": 50.1406
         },
         "de": {
@@ -13515,7 +13515,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.6049,
+          "current": 20.6314,
           "avg5": 12.8116
         },
         "de": {
@@ -13591,7 +13591,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.6832,
+          "current": 12.7538,
           "avg5": 1.3318
         },
         "de": {
@@ -13743,23 +13743,23 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 43.7224,
+          "current": 43.6848,
           "avg5": 20.6549
         },
         "de": {
-          "current": 0.304,
+          "current": 0.2554,
           "avg5": 0.3845
         },
         "roe": {
-          "current": 39.692,
+          "current": 41.068,
           "avg5": 41.8739
         },
         "roa": {
-          "current": 14.858,
+          "current": 15.482,
           "avg5": 21.7156
         },
         "revenue": {
-          "current": 29024000000.0,
+          "current": 30837000192.0,
           "avg5": 26961500000.0
         },
         "net_profit": {
@@ -13857,7 +13857,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 36.9275,
+          "current": 36.8893,
           "avg5": 27.2065
         },
         "de": {
@@ -13895,7 +13895,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.3403,
+          "current": 19.5042,
           "avg5": 21.4346
         },
         "de": {
@@ -14009,7 +14009,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 510.92,
+          "current": 500.902,
           "avg5": 279.4151
         },
         "de": {
@@ -14161,7 +14161,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.2797,
+          "current": 31.3486,
           "avg5": 35.6362
         },
         "de": {
@@ -14199,7 +14199,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 33.7064,
+          "current": 33.6721,
           "avg5": 25.5725
         },
         "de": {
@@ -14237,7 +14237,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.4961,
+          "current": 15.6285,
           "avg5": 18.8095
         },
         "de": {
@@ -14275,7 +14275,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.6749,
+          "current": 22.8623,
           "avg5": 23.7988
         },
         "de": {
@@ -14351,7 +14351,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.5446,
+          "current": 20.5319,
           "avg5": -63.6513
         },
         "de": {
@@ -14465,7 +14465,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 22.3418,
+          "current": 22.2013,
           "avg5": 20.0434
         },
         "de": {
@@ -14492,44 +14492,6 @@
       }
     },
     {
-      "symbol": "CRWD",
-      "name": "CrowdStrike",
-      "sector": "Information Technology",
-      "peak": 225.53,
-      "peak_date": "2026-08-10",
-      "current": 216.95,
-      "drawdown_pct": 3.8,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": null,
-          "avg5": -1244.5618
-        },
-        "de": {
-          "current": 0.1757,
-          "avg5": 0.3263
-        },
-        "roe": {
-          "current": -0.249,
-          "avg5": -3.3803
-        },
-        "roa": {
-          "current": -1.003,
-          "avg5": -1.0501
-        },
-        "revenue": {
-          "current": 5094199808.0,
-          "avg5": 3515605000.0
-        },
-        "net_profit": {
-          "current": -162502000.0,
-          "avg5": -72201750.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "COST",
       "name": "Costco",
       "sector": "Consumer Staples",
@@ -14541,7 +14503,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 48.2722,
+          "current": 48.3208,
           "avg5": 45.0511
         },
         "de": {
@@ -14579,7 +14541,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.2865,
+          "current": 19.1853,
           "avg5": null
         },
         "de": {
@@ -14655,7 +14617,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 34.5153,
+          "current": 34.4762,
           "avg5": 18.1897
         },
         "de": {
@@ -14693,7 +14655,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.3445,
+          "current": 11.3548,
           "avg5": 5.086
         },
         "de": {
@@ -14731,7 +14693,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.1303,
+          "current": 21.1473,
           "avg5": -46.7132
         },
         "de": {
@@ -14807,7 +14769,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 24.4912,
+          "current": 24.5066,
           "avg5": 19.1268
         },
         "de": {
@@ -14845,7 +14807,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 32.1019,
+          "current": 32.1788,
           "avg5": 25.6278
         },
         "de": {
@@ -14921,7 +14883,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 8.3077,
+          "current": 8.2067,
           "avg5": 43.9412
         },
         "de": {
@@ -15187,7 +15149,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 34.3161,
+          "current": 34.2682,
           "avg5": 26.1443
         },
         "de": {
@@ -15225,7 +15187,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 27.6143,
+          "current": 27.7069,
           "avg5": 33.5098
         },
         "de": {
@@ -15339,7 +15301,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 37.0121,
+          "current": 37.0617,
           "avg5": 38.6755
         },
         "de": {
@@ -15377,7 +15339,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 34.3305,
+          "current": 34.3799,
           "avg5": 29.1379
         },
         "de": {
@@ -15415,7 +15377,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 29.4898,
+          "current": 29.507,
           "avg5": -28.0484
         },
         "de": {
@@ -15491,7 +15453,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 30.8286,
+          "current": 30.8621,
           "avg5": 28.1101
         },
         "de": {
@@ -15529,7 +15491,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 35.0435,
+          "current": 35.0837,
           "avg5": 32.9071
         },
         "de": {
@@ -15681,7 +15643,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.3706,
+          "current": 25.386,
           "avg5": 20.1114
         },
         "de": {
@@ -15719,7 +15681,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.6108,
+          "current": 20.5793,
           "avg5": 16.881
         },
         "de": {
@@ -15795,7 +15757,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 38.5657,
+          "current": 38.6393,
           "avg5": 12.8216
         },
         "de": {
@@ -15833,7 +15795,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 43.441,
+          "current": 43.4923,
           "avg5": 280.4805
         },
         "de": {
@@ -15909,7 +15871,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 18.0302,
+          "current": 18.0496,
           "avg5": 13.68
         },
         "de": {
@@ -15947,7 +15909,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 26.2917,
+          "current": 26.3135,
           "avg5": 28.0142
         },
         "de": {
@@ -15985,7 +15947,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 57.7014,
+          "current": 57.8017,
           "avg5": 31.7815
         },
         "de": {
@@ -16099,7 +16061,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.4613,
+          "current": 21.7389,
           "avg5": 14.0675
         },
         "de": {
@@ -16251,7 +16213,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 28.5333,
+          "current": 28.8284,
           "avg5": 23.4292
         },
         "de": {
@@ -16327,7 +16289,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 48.1191,
+          "current": 48.0485,
           "avg5": 39.2844
         },
         "de": {
@@ -16365,7 +16327,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 39.788,
+          "current": 39.8447,
           "avg5": 28.3202
         },
         "de": {
@@ -16479,7 +16441,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 44.2704,
+          "current": 44.2473,
           "avg5": 31.306
         },
         "de": {
@@ -16555,7 +16517,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.767,
+          "current": 13.7537,
           "avg5": 142.2147
         },
         "de": {
@@ -16593,7 +16555,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 28.1133,
+          "current": 28.0931,
           "avg5": 24.4524
         },
         "de": {
@@ -16745,7 +16707,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 25.8055,
+          "current": 25.7734,
           "avg5": 27.27
         },
         "de": {
@@ -16859,7 +16821,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 33.1362,
+          "current": 33.2224,
           "avg5": 20.0136
         },
         "de": {
@@ -16935,7 +16897,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 37.25,
+          "current": 37.3045,
           "avg5": 29.8618
         },
         "de": {
@@ -16973,7 +16935,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.9794,
+          "current": 32.0455,
           "avg5": 22.3344
         },
         "de": {
@@ -17011,7 +16973,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 30.9388,
+          "current": 31.0443,
           "avg5": 28.721
         },
         "de": {
@@ -17049,7 +17011,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 27.1312,
+          "current": 27.0917,
           "avg5": 20.3558
         },
         "de": {
@@ -17125,7 +17087,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 17.5573,
+          "current": 17.5432,
           "avg5": 16.257
         },
         "de": {
@@ -17163,7 +17125,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 32.9829,
+          "current": 33.1245,
           "avg5": 28.6924
         },
         "de": {
@@ -17201,7 +17163,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 45.8852,
+          "current": 46.0725,
           "avg5": 32.8435
         },
         "de": {
@@ -17315,7 +17277,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 14.2541,
+          "current": 14.2422,
           "avg5": 11.3444
         },
         "de": {
@@ -17353,7 +17315,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 27.083,
+          "current": 27.1134,
           "avg5": 16.9725
         },
         "de": {
@@ -17429,7 +17391,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 103.8212,
+          "current": 104.0833,
           "avg5": 32.379
         },
         "de": {
@@ -17467,7 +17429,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.0528,
+          "current": 16.0503,
           "avg5": 14.8859
         },
         "de": {
@@ -17505,7 +17467,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 37.0734,
+          "current": 37.0344,
           "avg5": 26.9341
         },
         "de": {
@@ -17543,7 +17505,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.3281,
+          "current": 12.3624,
           "avg5": 9.1397
         },
         "de": {
@@ -17619,7 +17581,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.8661,
+          "current": 32.8979,
           "avg5": 25.5875
         },
         "de": {
@@ -17657,7 +17619,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.7637,
+          "current": 15.7775,
           "avg5": 14.0352
         },
         "de": {
@@ -17695,7 +17657,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 15.5392,
+          "current": 15.5525,
           "avg5": 12.9302
         },
         "de": {
@@ -17733,7 +17695,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 26.3654,
+          "current": 26.3176,
           "avg5": 25.2571
         },
         "de": {
@@ -17809,7 +17771,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 30.2777,
+          "current": 30.2956,
           "avg5": 27.64
         },
         "de": {
@@ -17847,7 +17809,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 13.1156,
+          "current": 13.1014,
           "avg5": 12.0345
         },
         "de": {
@@ -17999,7 +17961,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 32.482,
+          "current": 32.572,
           "avg5": 31.7455
         },
         "de": {
@@ -18030,7 +17992,7 @@
       "name": "Carvana",
       "sector": "Consumer Discretionary",
       "peak": 75.59,
-      "peak_date": "2026-08-14",
+      "peak_date": "2026-08-10",
       "current": 75.59,
       "drawdown_pct": 0.0,
       "dilution_date": "2026-06-30",
@@ -18151,7 +18113,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.281,
+          "current": 16.1404,
           "avg5": 12.4412
         },
         "de": {
@@ -18254,6 +18216,44 @@
       }
     },
     {
+      "symbol": "CRWD",
+      "name": "CrowdStrike",
+      "sector": "Information Technology",
+      "peak": 216.95,
+      "peak_date": "2026-08-10",
+      "current": 216.95,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": null,
+          "avg5": -1244.5618
+        },
+        "de": {
+          "current": 0.1757,
+          "avg5": 0.3263
+        },
+        "roe": {
+          "current": -0.249,
+          "avg5": -3.3803
+        },
+        "roa": {
+          "current": -1.003,
+          "avg5": -1.0501
+        },
+        "revenue": {
+          "current": 5094199808.0,
+          "avg5": 3515605000.0
+        },
+        "net_profit": {
+          "current": -162502000.0,
+          "avg5": -72201750.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "DRI",
       "name": "Darden Restaurants",
       "sector": "Consumer Discretionary",
@@ -18265,7 +18265,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.5766,
+          "current": 21.5973,
           "avg5": 20.3334
         },
         "de": {
@@ -18341,7 +18341,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 253.3544,
+          "current": 256.6026,
           "avg5": 290.4204
         },
         "de": {
@@ -18379,7 +18379,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 70.7836,
+          "current": 70.9202,
           "avg5": 82.5318
         },
         "de": {
@@ -18455,7 +18455,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.9371,
+          "current": 20.9239,
           "avg5": 29.6633
         },
         "de": {
@@ -18493,7 +18493,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 19.5488,
+          "current": 19.4832,
           "avg5": 12.3396
         },
         "de": {
@@ -18569,7 +18569,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 12.0426,
+          "current": 12.0346,
           "avg5": 11.8764
         },
         "de": {
@@ -18607,7 +18607,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 62.3233,
+          "current": 1701.0587,
           "avg5": 39.8154
         },
         "de": {
@@ -18759,7 +18759,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 43.4011,
+          "current": 43.2789,
           "avg5": 26.5918
         },
         "de": {
@@ -18797,7 +18797,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 57.8061,
+          "current": 57.435,
           "avg5": 32.1748
         },
         "de": {
@@ -18987,7 +18987,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 13.451,
+          "current": 13.4582,
           "avg5": 12.0444
         },
         "de": {
@@ -19101,7 +19101,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 21.9535,
+          "current": 21.9783,
           "avg5": 36.8406
         },
         "de": {
@@ -19177,7 +19177,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 36.7331,
+          "current": 36.762,
           "avg5": 36.0428
         },
         "de": {
@@ -19215,7 +19215,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 32.611,
+          "current": 32.5598,
           "avg5": 16.5526
         },
         "de": {
@@ -19443,7 +19443,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 69.9813,
+          "current": 69.931,
           "avg5": 32.9841
         },
         "de": {
@@ -19474,14 +19474,14 @@
       "name": "Solventum",
       "sector": "Health Care",
       "peak": 88.59,
-      "peak_date": "2026-08-14",
+      "peak_date": "2026-08-10",
       "current": 88.59,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.8301,
+          "current": 10.5716,
           "avg5": 16.6087
         },
         "de": {
@@ -19519,7 +19519,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 16.9232,
+          "current": 16.7459,
           "avg5": 12.8291
         },
         "de": {
@@ -19557,7 +19557,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 26.3662,
+          "current": 26.3914,
           "avg5": 23.6117
         },
         "de": {
@@ -19595,7 +19595,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 57.6052,
+          "current": 57.4472,
           "avg5": 40.956
         },
         "de": {
@@ -19633,7 +19633,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 314.0092,
+          "current": 311.1545,
           "avg5": 176.5119
         },
         "de": {
@@ -19671,7 +19671,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 35.7824,
+          "current": 35.8358,
           "avg5": 30.9915
         },
         "de": {
@@ -19747,7 +19747,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.7563,
+          "current": 27.7764,
           "avg5": 16.8523
         },
         "de": {
@@ -19861,7 +19861,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 105.6144,
+          "current": 105.1429,
           "avg5": 158.3718
         },
         "de": {
