@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-15 22:46 UTC",
+  "generated_at": "2026-08-16 12:26 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -8731,7 +8731,7 @@
           "avg5": -4.7456
         },
         "de": {
-          "current": 0.1187,
+          "current": 0.1344,
           "avg5": 0.6738
         },
         "roe": {
@@ -8739,7 +8739,7 @@
           "avg5": 6.1989
         },
         "roa": {
-          "current": 20.632,
+          "current": 20.758,
           "avg5": 2.2547
         },
         "revenue": {
@@ -9529,7 +9529,7 @@
           "avg5": -48.2999
         },
         "de": {
-          "current": 0.3149,
+          "current": 0.3161,
           "avg5": 0.5561
         },
         "roe": {
@@ -9537,11 +9537,11 @@
           "avg5": 0.0781
         },
         "roa": {
-          "current": 3.695,
+          "current": 3.393,
           "avg5": 0.0884
         },
         "revenue": {
-          "current": 7118199808.0,
+          "current": 7118180864.0,
           "avg5": 4748629750.0
         },
         "net_profit": {
@@ -13861,7 +13861,7 @@
           "avg5": 21.4346
         },
         "de": {
-          "current": 1.1874,
+          "current": 1.2829,
           "avg5": 1.6582
         },
         "roe": {
@@ -13869,7 +13869,7 @@
           "avg5": 17.2296
         },
         "roa": {
-          "current": 3.703,
+          "current": 3.567,
           "avg5": 4.1449
         },
         "revenue": {
