@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-22 22:46 UTC",
+  "generated_at": "2026-08-23 12:30 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -4167,7 +4167,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 37.3846,
+          "current": 36.498,
           "avg5": 80.0187
         },
         "de": {
@@ -4509,7 +4509,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.8174,
+          "current": 19.3793,
           "avg5": 26.1597
         },
         "de": {
@@ -4737,7 +4737,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 24.9259,
+          "current": 25.2375,
           "avg5": 42.7272
         },
         "de": {
@@ -9787,7 +9787,7 @@
       "peak_date": "2026-03-01",
       "current": 149.84,
       "drawdown_pct": 17.29,
-      "dilution_date": null,
+      "dilution_date": "2026-06-30",
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
@@ -10666,7 +10666,7 @@
       "fundamentals": {
         "pe": {
           "current": 18.7978,
-          "avg5": 25.0176
+          "avg5": 24.9237
         },
         "de": {
           "current": 1.6168,
@@ -12983,7 +12983,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 8.206,
+          "current": 8.2975,
           "avg5": 13.3808
         },
         "de": {
@@ -13135,7 +13135,7 @@
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 31.9491,
+          "current": 32.5903,
           "avg5": 37.9989
         },
         "de": {
@@ -14530,44 +14530,6 @@
       }
     },
     {
-      "symbol": "DLR",
-      "name": "Digital Realty",
-      "sector": "Real Estate",
-      "peak": 200.94,
-      "peak_date": "2026-04-01",
-      "current": 190.62,
-      "drawdown_pct": 5.14,
-      "dilution_date": null,
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 92.534,
-          "avg5": 290.4204
-        },
-        "de": {
-          "current": 0.6794,
-          "avg5": 0.9302
-        },
-        "roe": {
-          "current": 2.912,
-          "avg5": 3.9106
-        },
-        "roa": {
-          "current": 1.476,
-          "avg5": 1.7601
-        },
-        "revenue": {
-          "current": 6757036032.0,
-          "avg5": 5459138750.0
-        },
-        "net_profit": {
-          "current": 1308589000.0,
-          "avg5": 809400250.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "MAR",
       "name": "Marriott International",
       "sector": "Consumer Discretionary",
@@ -15457,7 +15419,7 @@
           "avg5": 23.7988
         },
         "de": {
-          "current": 5.614,
+          "current": 5.6459,
           "avg5": 7.1694
         },
         "roe": {
@@ -15465,7 +15427,7 @@
           "avg5": 97.8548
         },
         "roa": {
-          "current": 8.107,
+          "current": 7.968,
           "avg5": 7.1457
         },
         "revenue": {
@@ -16521,7 +16483,7 @@
           "avg5": 26.9341
         },
         "de": {
-          "current": 0.5528,
+          "current": 0.5666,
           "avg5": 1.0168
         },
         "roe": {
@@ -16529,7 +16491,7 @@
           "avg5": 21.1015
         },
         "roa": {
-          "current": 9.421,
+          "current": 9.787,
           "avg5": 8.4254
         },
         "revenue": {
@@ -17641,6 +17603,44 @@
         "net_profit": {
           "current": 1664000000.0,
           "avg5": 3132750000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "DLR",
+      "name": "Digital Realty",
+      "sector": "Real Estate",
+      "peak": 190.62,
+      "peak_date": "2026-08-01",
+      "current": 190.62,
+      "drawdown_pct": 0.0,
+      "dilution_date": "2026-06-30",
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 92.534,
+          "avg5": 290.4204
+        },
+        "de": {
+          "current": 0.6794,
+          "avg5": 0.9302
+        },
+        "roe": {
+          "current": 2.912,
+          "avg5": 3.9106
+        },
+        "roa": {
+          "current": 1.476,
+          "avg5": 1.7601
+        },
+        "revenue": {
+          "current": 6757036032.0,
+          "avg5": 5459138750.0
+        },
+        "net_profit": {
+          "current": 1308589000.0,
+          "avg5": 809400250.0
         },
         "years": 4
       }
