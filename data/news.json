@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-24 12:34 UTC",
+  "generated_at": "2026-08-24 22:52 UTC",
   "ranking": "most-popular (cross-source coverage, last 30h)",
   "sections": [
     {
@@ -7,83 +7,83 @@
       "items": [
         {
           "source": "Investing.com",
-          "title": "Treasury\u2019s $950B cash account seen funding bond buyback surge",
-          "link": "https://www.investing.com/news/stock-market-news/treasurys-950b-cash-account-seen-funding-bond-buyback-surge-4873381",
-          "published": "2026-08-24 12:02:46",
-          "popularity": 22,
-          "summary": "Treasury\u2019s $950B cash account seen funding bond buyback surge"
+          "title": "Mexico stocks higher at close of trade; S&P/BMV IPC up 0.06%",
+          "link": "https://www.investing.com/news/stock-market-news/mexico-stocks-higher-at-close-of-trade-spbmv-ipc-up-006-4874243",
+          "published": "2026-08-24 21:30:03",
+          "popularity": 24,
+          "summary": "Mexico stocks higher at close of trade; S&P/BMV IPC up 0.06%"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Colombia stocks higher at close of trade; COLCAP up 2.09%",
+          "link": "https://www.investing.com/news/stock-market-news/colombia-stocks-higher-at-close-of-trade-colcap-up-209-4874238",
+          "published": "2026-08-24 21:25:03",
+          "popularity": 23,
+          "summary": "Colombia stocks higher at close of trade; COLCAP up 2.09%"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Russia stocks lower at close of trade; MOEX Russia Index down 2.66%",
+          "link": "https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-down-266-4874232",
+          "published": "2026-08-24 21:20:03",
+          "popularity": 23,
+          "summary": "Russia stocks lower at close of trade; MOEX Russia Index down 2.66%"
+        },
+        {
+          "source": "Investing.com",
+          "title": "US SEC investigating Situational Awareness trades that led to July meltdown, source says",
+          "link": "https://www.investing.com/news/stock-market-news/us-sec-investigating-situational-awareness-trades-that-led-to-july-meltdown-source-says-4874231",
+          "published": "2026-08-24 21:25:33",
+          "popularity": 19,
+          "summary": "US SEC investigating Situational Awareness trades that led to July meltdown, source says"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Oura targets up to $3B in US IPO at a valuation exceeding $16B - Bloomberg",
+          "link": "https://www.investing.com/news/stock-market-news/oura-targets-up-to-3b-in-us-ipo-at-a-valuation-exceeding-16b--bloomberg-4874250",
+          "published": "2026-08-24 21:34:44",
+          "popularity": 18,
+          "summary": "Oura targets up to $3B in US IPO at a valuation exceeding $16B - Bloomberg"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Boeing awarded contract with ceiling value of $131.2 billion for F-15 program",
+          "link": "https://www.investing.com/news/stock-market-news/boeing-awarded-contract-with-ceiling-value-of-1312-billion-for-f15-program-4874267",
+          "published": "2026-08-24 22:24:50",
+          "popularity": 16,
+          "summary": "Boeing awarded contract with ceiling value of $131.2 billion for F-15 program"
+        },
+        {
+          "source": "Investing.com",
+          "title": "General Dynamics wins $54 million Army contract",
+          "link": "https://www.investing.com/news/stock-market-news/general-dynamics-wins-54-million-army-contract-93CH-4874233",
+          "published": "2026-08-24 21:20:12",
+          "popularity": 16,
+          "summary": "General Dynamics wins $54 million Army contract"
+        },
+        {
+          "source": "Investing.com",
+          "title": "JPMorgan and Santander lead financing for Argentina LNG project - Bloomberg",
+          "link": "https://www.investing.com/news/stock-market-news/jpmorgan-and-santander-lead-financing-for-argentina-lng-project--bloomberg-93CH-4874239",
+          "published": "2026-08-24 21:25:11",
+          "popularity": 14,
+          "summary": "JPMorgan and Santander lead financing for Argentina LNG project - Bloomberg"
         },
         {
           "source": "Investing.com",
           "title": "Altria, Philip Morris International sign contract manufacturing deals",
           "link": "https://www.investing.com/news/stock-market-news/altria-philip-morris-international-sign-contract-manufacturing-deals-4873428",
-          "published": "2026-08-24 12:12:28",
-          "popularity": 10,
+          "published": "2026-08-24 22:30:26",
+          "popularity": 13,
           "summary": "Altria, Philip Morris International sign contract manufacturing deals"
         },
         {
           "source": "Investing.com",
-          "title": "Roche and Eli Lilly receive FDA clearance for Alzheimer\u2019s test",
-          "link": "https://www.investing.com/news/stock-market-news/roche-and-eli-lilly-receive-fda-clearance-for-alzheimers-test-93CH-4873388",
-          "published": "2026-08-24 12:03:06",
-          "popularity": 10,
-          "summary": "Roche and Eli Lilly receive FDA clearance for Alzheimer\u2019s test"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Alcoa begins work on gallium plant in Western Australia",
-          "link": "https://www.investing.com/news/stock-market-news/alcoa-begins-work-on-gallium-plant-in-western-australia-93CH-4873445",
-          "published": "2026-08-24 12:17:01",
-          "popularity": 7,
-          "summary": "Alcoa begins work on gallium plant in Western Australia"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Baird downgrades Chipotle, Domino\u2019s as restaurant divergence widens",
-          "link": "https://www.investing.com/news/stock-market-news/baird-downgrades-chipotle-dominos-as-restaurant-divergence-widens-4873443",
-          "published": "2026-08-24 12:15:41",
-          "popularity": 7,
-          "summary": "Baird downgrades Chipotle, Domino\u2019s as restaurant divergence widens"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Is a sharp pullback in optical stocks a buying opportunity?",
-          "link": "https://www.investing.com/news/stock-market-news/is-a-sharp-pullback-in-optical-stocks-a-buying-opportunity-93CH-4873425",
-          "published": "2026-08-24 12:11:55",
-          "popularity": 7,
-          "summary": "Is a sharp pullback in optical stocks a buying opportunity?"
-        },
-        {
-          "source": "Investing.com",
-          "title": "IEA not discussing second strategic oil reserve release",
-          "link": "https://www.investing.com/news/stock-market-news/iea-not-discussing-second-strategic-oil-reserve-release-93CH-4873397",
-          "published": "2026-08-24 12:04:31",
-          "popularity": 7,
-          "summary": "IEA not discussing second strategic oil reserve release"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Why is Roche AG Participation stock sliding today?",
-          "link": "https://www.investing.com/news/stock-market-news/why-is-roche-ag-participation-stock-sliding-today-93CH-4873368",
-          "published": "2026-08-24 12:00:24",
-          "popularity": 7,
-          "summary": "Why is Roche AG Participation stock sliding today?"
-        },
-        {
-          "source": "Investing.com",
-          "title": "H.B. Fuller stock flat as board rejects Ancora\u2019s adhesives bid",
-          "link": "https://www.investing.com/news/stock-market-news/hb-fuller-stock-flat-as-board-rejects-ancoras-adhesives-bid-93CH-4873444",
-          "published": "2026-08-24 12:16:18",
-          "popularity": 6,
-          "summary": "H.B. Fuller stock flat as board rejects Ancora\u2019s adhesives bid"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Why is Century Aluminum stock rallying today?",
-          "link": "https://www.investing.com/news/stock-market-news/why-is-century-aluminum-stock-rallying-today-93CH-4873386",
-          "published": "2026-08-24 12:02:54",
-          "popularity": 3,
-          "summary": "Why is Century Aluminum stock rallying today?"
+          "title": "Boeing wins $131B F-15 contract from Department of War",
+          "link": "https://www.investing.com/news/stock-market-news/boeing-wins-131b-f15-contract-from-department-of-war-93CH-4874229",
+          "published": "2026-08-24 21:18:51",
+          "popularity": 9,
+          "summary": "Boeing wins $131B F-15 contract from Department of War"
         }
       ]
     },
@@ -92,27 +92,19 @@
       "items": [
         {
           "source": "Yahoo Finance",
+          "title": "Bitcoin and ethereum prices today, Monday, August 24, 2026: Prices rising, as investors look for more Fed clues this week",
+          "link": "https://finance.yahoo.com/personal-finance/investing/article/bitcoin-and-ethereum-prices-today-monday-august-24-2026-prices-rising-as-investors-look-for-more-fed-clues-this-week-130538704.html",
+          "published": "2026-08-24T13:05:38Z",
+          "popularity": 45,
+          "summary": "How to buy ethereum \u2014 and what to know before you do How to buy solana: A step-by-step guide Read More Ethereum vs. Bitcoin: Understanding the key differences Compare Ethereum and Bitcoin. What is Ethereum? What is Ethereum?"
+        },
+        {
+          "source": "Yahoo Finance",
           "title": "Best high-yield savings interest rates today, Monday, August 24, 2026: Earn up to 4.15% APY",
           "link": "https://finance.yahoo.com/personal-finance/banking/article/best-high-yield-savings-interest-rates-today-monday-august-24-2026-earn-up-to-415-apy-100000361.html",
           "published": "2026-08-24T10:00:00Z",
-          "popularity": 38,
+          "popularity": 34,
           "summary": "Where to find the best savings interest rates today The average interest rate on a traditional savings account is only 0.38%, according to the FDIC. Here is a look at some of the best savings rates available today: How much interest can I earn with a high-yield savings account? If you're saving for a long-term goal like retirement, a savings account probably isn't the best place to put your money, since your balance won't grow at a pace that will allow you to reach your target."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Mortgage and refinance interest rates today, Sunday, August 23, 2026: Higher than last weekend as prime selling season wraps up",
-          "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-sunday-august-23-2026-higher-than-last-weekend-as-prime-selling-season-wraps-up-100000382.html",
-          "published": "2026-08-23T10:00:00Z",
-          "popularity": 37,
-          "summary": "Read more: Weekly survey of mortgage lenders with the lowest rates: Small moves in rates and fees Today's mortgage rates Here are the current mortgage rates today, Sunday, August 23, 2026 , according to the latest Zillow data: 30-year fixed: 6.64% 20-year fixed: 6.37% 15-year fixed: 5.88% 5/1 ARM: 6.74% 7/1 ARM: 6.30% 30-year VA: 6.14% 15-year VA: 5.59% 5/1 VA: 5.84% Remember, these are the national averages and are rounded to the nearest hundredth. If you get that same $300,000 mortgage with a 15-year term and a 5.80% rate, for example, your monthly payment would jump to $2,499.27. The..."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Best CD rates today, Monday, August 24, 2026: Lock in up to 4.35% APY",
-          "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-monday-august-24-2026-lock-in-up-to-435-apy-100000203.html",
-          "published": "2026-08-24T10:00:00Z",
-          "popularity": 36,
-          "summary": "Best CD rates today, Monday, August 24, 2026: Lock in up to 4.35% APY Today's CD rates still hover well above the national average. Here's a look at today's best CD rates and where you can find the best offers. Best 1-year CD rates for August 2026: Lock in up to 4.1% APY for the next 12 months Compare today's best 1-year CD rates, see which banks offer the highest yields, and learn how to lock in a guaranteed return on your savings."
         },
         {
           "source": "Yahoo Finance",
@@ -124,51 +116,51 @@
         },
         {
           "source": "Yahoo Finance",
-          "title": "Best CD rates today, Sunday, August 23, 2026: Lock in up to 4.35% APY",
-          "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-sunday-august-23-2026-lock-in-up-to-435-apy-100000353.html",
-          "published": "2026-08-23T10:00:00Z",
-          "popularity": 32,
-          "summary": "Here's a look at some of the common types of CDs you can consider beyond traditional CDs: Bump-up CD : This type of CD allows you to request a higher interest rate if your bank's rates go up during the account's term. Read More The best CD rates for August 2026: Earn up to 4.25% APY We identified the best CD rates and accounts available today based on interest rates, fees, and more. Best 6-month CD rates for August 2026: Earn up to 4.15% APY A 6-month CD allows you to lock in a guaranteed rate on your savings without..."
+          "title": "Best CD rates today, Monday, August 24, 2026: Lock in up to 4.35% APY",
+          "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-monday-august-24-2026-lock-in-up-to-435-apy-100000203.html",
+          "published": "2026-08-24T10:00:00Z",
+          "popularity": 31,
+          "summary": "Best CD rates today, Monday, August 24, 2026: Lock in up to 4.35% APY Today's CD rates still hover well above the national average. Here's a look at today's best CD rates and where you can find the best offers. Best 1-year CD rates for August 2026: Lock in up to 4.1% APY for the next 12 months Compare today's best 1-year CD rates, see which banks offer the highest yields, and learn how to lock in a guaranteed return on your savings."
         },
         {
           "source": "Yahoo Finance",
           "title": "HELOC and home equity loan rates today, Monday, August 24, 2026: A 19-basis-point differential",
           "link": "https://finance.yahoo.com/personal-finance/mortgages/article/heloc-and-home-equity-loan-rates-today-monday-august-24-2026-a-19-basis-point-differential-100000242.html",
           "published": "2026-08-24T10:00:00Z",
-          "popularity": 30,
+          "popularity": 31,
           "summary": "As with a HELOC, the prime rate usually impacts your home equity loan rates, and lenders incorporate a margin into your rate. Learn more: HELOC and home equity loan interest rates: How they work and what you can expect to pay How to qualify for a HELOC or home equity loan Specific loan requirements vary by lender, but generally, home equity loans and HELOCs require a borrower to: Have a FICO credit score of 680 or higher Show a history of good credit and proof of sufficient monthly income Obtain an appraisal to determine the current market value of the..."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Treasury eyes $950B cash account to fund bond buybacks",
-          "link": "https://finance.yahoo.com/economy/policy/articles/treasury-eyes-950b-cash-account-120527032.html",
-          "published": "2026-08-24T12:05:27Z",
-          "popularity": 28,
-          "summary": "Treasury Secretary Scott Bessent built the balance to its current level, and officials said it is funded with existing tax collections. Should the Treasury choose to hold the TGA near its current level after using some funds for buybacks, it would need to conduct additional debt sales to restore the account. Treasury's announcement last week that it would at least double per-operation buyback sizes for longer-dated securities \u2014 raising the ceiling from $2 billion to at least $4 billion for 10-to-30-year securities \u2014 caught markets off guard, arriving two weeks after Treasury had published its quarterly buyback schedule."
+          "title": "Gold prices today, Monday, August 24, 2026: 'Gold to stay hot through the end of the month'",
+          "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-prices-today-monday-august-24-2026-gold-to-stay-hot-through-the-end-of-the-month-123911561.html",
+          "published": "2026-08-24T12:39:11Z",
+          "popularity": 30,
+          "summary": "Learn more: How to invest in gold in 4 steps The spot price The spot price of gold is the current market price per ounce for physical gold as a raw material, sometimes called spot gold. The spot price is more like a wholesale price, and the spot price plus the gold premium is the retail price. Factors that affect gold prices Supply and demand determine gold spot prices and gold futures prices."
         },
         {
           "source": "Yahoo Finance",
-          "title": "U.S. Steel Stocks Nucor, Steel Dynamics Rally As Canada Trade Talks Collapse",
-          "link": "https://www.investors.com/news/u-s-steel-stocks-nucor-steel-dynamics-canada-trade-talks-collapse/?src=A00220&yptr=yahoo",
-          "published": "2026-08-24T11:36:40Z",
+          "title": "Silver prices today, Monday, August 24, 2026: Why silver remains on a roll, up over 18% month-over-month",
+          "link": "https://finance.yahoo.com/personal-finance/investing/article/silver-prices-today-monday-august-24-2026-why-silver-remains-on-a-roll-up-over-18-month-over-month-124600654.html",
+          "published": "2026-08-24T12:46:00Z",
           "popularity": 27,
-          "summary": "News U.S. Steel Stocks Nucor, Steel Dynamics Rally As Canada Trade Talks Collapse Licensing ED CARSON Updated 08:10 AM ET 08/24/2026 Nucor, Steel Dynamics, Cleveland-Cliffs and Century Aluminum are likely winners from the breakdown of U.S.-Canada trade talks. All four stocks moved higher early Monday after tumbling last week on the prospect of a Canada trade deal that would lower U.S. tariffs on steel and aluminum. New 50% tariffs on $20 billion worth of Canadian goods, including liquor, electrical equipment and\u2026 Copyright \u00a92026 Investor's Business Daily, LLC."
+          "summary": "Keep reading: Why gold and silver prices have added $5 trillion in value Current price of silver The opening price of silver futures on Monday, August 24, 2026 , was 0.3% lower compared to Friday's closing price. More silver coverage from the Yahoo Finance team: Silver price volatility: What to know and how to invest in 2026 Silver vs. gold: Which metal made investors more money in the last 50 years? Read More Silver price volatility: What to know and how to invest in 2026 Silver prices have more than tripled over the past year despite their recent sell-off."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Here Are Monday\u2019s Top Wall Street Analyst Research Calls: AstraZeneca, Celestica, Chipotle Mexican Grill, Domino\u2019s Pizza, Fortune Brands, Golar LNG, Jersey Mike\u2019s Subs, Roku, and More",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/monday-top-wall-street-analyst-114922746.html",
-          "published": "2026-08-24T11:49:22Z",
-          "popularity": 26,
-          "summary": "The small-cap Russell 2000 also had a strong session on Friday, closing up 0.85% at 3,017, and still leads all of the major indices up 21% in 2026. Treasury bond buybacks, combined with technical strength and momentum, provided the tailwind the bullion needed as Gold closed the day at $4,602, up 1.87%, while Silver ended trading at $68.86, up 1.32%. Domino's Pizza ( NYSE: DPZ ) was downgraded to Neutral from Outperform at Baird, with an unchanged $350 target price."
+          "title": "Gemini crypto exchange review 2026: Bank-grade security comes at a price",
+          "link": "https://finance.yahoo.com/personal-finance/investing/review/gemini-crypto-review-130000290.html",
+          "published": "2026-08-24T13:00:00Z",
+          "popularity": 9,
+          "summary": "Gemini at a glance Gemini Our rating 4 out of 5 \u2b50 Best for Security-conscious investors Summary A fully regulated, security-focused exchange that covers all 50 states, though it comes with higher simple order costs and a limited token lineup Founded 2014 Beginner trading fees 1.47% trading fee plus 1% spread Base advanced trading fees 0.60% maker and 1.20% taker fees Fiat deposit and withdrawal fees Free ACH bank transfers 3.49% debit card deposit fee Crypto deposit and withdrawal fees Free deposits Withdrawals only carry a dynamic network fee Insurance coverage Federal deposit insurance on U.S. dollars up to $250,000..."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Alibaba raises $10 billion in Hong Kong share sale for AI",
-          "link": "https://finance.yahoo.com/technology/ai/articles/alibaba-raises-10-billion-hong-113019173.html",
-          "published": "2026-08-24T11:30:19Z",
-          "popularity": 24,
-          "summary": "Learn more Alibaba Group raised HK$80 billion ($10.2 billion) in Hong Kong's largest follow-on share offering, with the company saying it will use all net proceeds to invest in its AI infrastructure. That transaction, which closed Sunday, marks Hong Kong's largest share sale since Prosus NV, the technology-investment firm, divested $14.7 billion worth of Tencent Holdings stock in 2021, according to Bloomberg . Under the terms of the deal, Alibaba cannot sell additional shares for 90 days."
+          "title": "How to buy travel insurance (and when to skip it)",
+          "link": "https://finance.yahoo.com/news/how-to-buy-travel-insurance-202029737.html",
+          "published": "2026-08-24T20:20:29Z",
+          "popularity": 4,
+          "summary": "Other travel insurance coverage options Before you buy a standalone travel insurance policy, it pays to check what protection you already have. If the card already covers trip and baggage delays, you might only need to shop for a standalone travel medical policy to fill in that gap. How to buy travel insurance: Step by step When shopping for travel insurance, the goal isn't to buy the most expensive policy or the cheapest one."
         }
       ]
     },
@@ -177,83 +169,83 @@
       "items": [
         {
           "source": "MarketWatch",
-          "title": "This market shift resembles the post\u2013World War II era \u2014 and bond yields could have room to go higher, says Morgan Stanley",
-          "link": "https://www.marketwatch.com/story/the-post-world-war-ii-market-shift-is-here-and-bond-yields-could-have-higher-to-go-says-morgan-stanley-9381532c?mod=mw_rss_topstories",
-          "published": "Mon, 24 Aug 2026 12:10:00 GMT",
-          "popularity": 32,
-          "summary": "Morgan Stanley recommends quality stocks with large market capitalizations, adopters of artificial intelligence and the S&amp;P 500."
+          "title": "Trump\u2019s trade war with Canada could lead the U.S. back to quantitative easing",
+          "link": "https://www.marketwatch.com/story/trumps-canada-trade-war-could-lead-the-u-s-back-to-quantitative-easing-eef9be8b?mod=mw_rss_topstories",
+          "published": "Mon, 24 Aug 2026 19:03:00 GMT",
+          "popularity": 35,
+          "summary": "That\u2019s good for gold, stocks and long bonds. Eventually."
         },
         {
           "source": "MarketWatch",
-          "title": "Here are two trades to make ahead of a critical week for markets as Nvidia results and Jackson Hole loom",
-          "link": "https://www.marketwatch.com/story/here-are-two-trades-to-make-ahead-of-a-critical-week-for-markets-as-nvidia-results-and-jackson-hole-loom-8ac3653c?mod=mw_rss_topstories",
-          "published": "Mon, 24 Aug 2026 10:40:00 GMT",
-          "popularity": 30,
-          "summary": "There\u2019s a way to play more interest rate angst or an Nvidia inspired tech bounce says Evercore ISI"
+          "title": "Bessent\u2019s sweeping sanctions against Iran send oil prices to their biggest drop in 3 weeks, while fueling hopes of de-escalation",
+          "link": "https://www.marketwatch.com/story/oil-trades-lower-even-as-bessent-promises-economic-d-day-announcement-on-iran-a90d862e?mod=mw_rss_topstories",
+          "published": "Mon, 24 Aug 2026 19:40:00 GMT",
+          "popularity": 33,
+          "summary": "What matters more for oil prices is how hard U.S. sanctions hit China, Iran\u2019s biggest oil buyer, and whether Beijing pushes back."
         },
         {
           "source": "MarketWatch",
-          "title": "They\u2019re the highest they\u2019ve been in years but are bond yields cheap enough to buy? Two strategists disagree.",
-          "link": "https://www.marketwatch.com/story/theyre-the-highest-theyve-been-in-years-but-are-bonds-cheap-enough-to-buy-here-two-strategists-disagree-348fe330?mod=mw_rss_topstories",
-          "published": "Mon, 24 Aug 2026 11:59:00 GMT",
-          "popularity": 21,
-          "summary": "Bond yields are driven by the market\u2019s estimate of the average federal funds rate over the next 10 years, plus some compensation for the risks associated with predicting that. Barclays finds bonds at fair value but not cheap yet."
+          "title": "Visa and Mastercard stocks hit fresh records, underscoring a resilient U.S. consumer",
+          "link": "https://www.marketwatch.com/story/visa-and-mastercard-shares-hit-fresh-records-underscoring-a-resilient-u-s-consumer-ef328548?mod=mw_rss_topstories",
+          "published": "Mon, 24 Aug 2026 21:55:00 GMT",
+          "popularity": 18,
+          "summary": "Aggregate spending has been strong, even if American shoppers are getting choosier about what they buy."
         },
         {
           "source": "MarketWatch",
-          "title": "5 things to know about the Chinese e-commerce juggernaut Shein ahead of its IPO",
-          "link": "https://www.marketwatch.com/story/5-things-to-know-about-the-chinese-e-commerce-juggernaut-shein-ahead-of-its-ipo-ee73d6b1?mod=mw_rss_topstories",
-          "published": "Mon, 24 Aug 2026 10:25:00 GMT",
-          "popularity": 16,
-          "summary": "The fast-fashion giant is aiming to list shares in Hong Kong on Sept. 1. It\u2019s been trying to go public for four years."
+          "title": "SpaceX plans to put Nvidia-powered AI satellites in orbit next year",
+          "link": "https://www.marketwatch.com/story/spacex-plans-to-put-nvidia-powered-ai-satellites-in-orbit-next-year-ab57083c?mod=mw_rss_topstories",
+          "published": "Mon, 24 Aug 2026 21:26:00 GMT",
+          "popularity": 18,
+          "summary": "Elon Musk\u2019s company now plans to launch orbital data centers by the end of next year."
         },
         {
           "source": "MarketWatch",
-          "title": "\u2018The estrangement isn\u2019t about politics\u2019: My daughter hasn\u2019t spoken to me for 4 years. Do I leave her a monthly annuity?",
-          "link": "https://www.marketwatch.com/story/its-truly-a-tragedy-my-daughter-hasnt-spoken-to-me-for-4-years-but-it-has-nothing-to-do-with-politics-86c4bcf6?mod=mw_rss_topstories",
-          "published": "Mon, 24 Aug 2026 12:15:00 GMT",
-          "popularity": 13,
-          "summary": "\u201cYou\u2019ll have to trust me when I tell you that she had love, support and opportunities.\u201d"
+          "title": "It\u2019s time to bet big on Nvidia\u2019s stock, says this analyst who thinks the market has it all wrong",
+          "link": "https://www.marketwatch.com/story/its-time-to-bet-big-on-nvidias-stock-says-this-analyst-who-thinks-the-market-has-it-all-wrong-4388d3a6?mod=mw_rss_topstories",
+          "published": "Mon, 24 Aug 2026 20:50:00 GMT",
+          "popularity": 15,
+          "summary": "Nvidia\u2019s controversial financial plays could actually keep the company on top, according to this analysis."
         },
         {
           "source": "MarketWatch",
-          "title": "Think Medicare Advantage provides better care for chronic conditions? A new study suggests otherwise.",
-          "link": "https://www.marketwatch.com/story/think-medicare-advantage-provides-better-care-for-chronic-conditions-a-new-study-suggests-otherwise-276c7ffd?mod=mw_rss_topstories",
-          "published": "Mon, 24 Aug 2026 11:19:00 GMT",
-          "popularity": 13,
-          "summary": "Medicare Advantage enrollees with diabetes aren\u2019t healthier than Americans on traditional Medicare \u2014 despite the grocery and gym perks."
+          "title": "Bitcoin has beaten stocks and gold over six months. Now it\u2019s closing in on $80,000.",
+          "link": "https://www.marketwatch.com/story/bitcoin-has-beaten-stocks-and-gold-over-six-months-now-its-closing-in-on-80-000-b8aa48f9?mod=mw_rss_topstories",
+          "published": "Mon, 24 Aug 2026 20:53:00 GMT",
+          "popularity": 14,
+          "summary": "Bitcoin was rising Monday near the $80,000 level that it last touched in May, after the cryptocurrency surged last week on the Treasury Department\u2019s plans to buy back longer-dated Treasurys."
         },
         {
           "source": "MarketWatch",
-          "title": "\u2018She looked into COBRA\u2019: My friend was laid off and lost her health insurance. How can she find affordable coverage?",
-          "link": "https://www.marketwatch.com/story/shes-desperate-my-friend-was-laid-off-and-lost-her-health-insurance-how-can-she-find-affordable-coverage-3b17b553?mod=mw_rss_topstories",
-          "published": "Mon, 24 Aug 2026 11:15:00 GMT",
-          "popularity": 13,
-          "summary": "\u2018She looked into COBRA\u2019: My friend was laid off and lost her health insurance. Would she qualify for an Affordable Care Act Marketplace plan through a special enrollment period because she lost her job and employer-sponsored coverage? Intraday Data provided byFACTSETand subject toterms of use."
+          "title": "My son does not work, yet pays $500 for Affordable Care Act health insurance. Is that fair?",
+          "link": "https://www.marketwatch.com/story/my-son-does-not-work-yet-he-pays-500-for-aca-health-insurance-how-is-that-fair-92f578c4?mod=mw_rss_topstories",
+          "published": "Mon, 24 Aug 2026 19:00:00 GMT",
+          "popularity": 14,
+          "summary": "\u201cI see people who have a lot of money but little or no taxable income who still qualify for ACA Marketplace subsidies.\u201d"
         },
         {
           "source": "MarketWatch",
-          "title": "Temu owner\u2019s shares rise as results beat estimates despite tumbling profits",
-          "link": "https://www.marketwatch.com/story/temu-owners-shares-rise-as-results-beat-estimates-despite-tumbling-profits-18cf74ea?mod=mw_rss_topstories",
-          "published": "Mon, 24 Aug 2026 12:18:00 GMT",
-          "popularity": 12,
-          "summary": "PDD Holdings reported a 12% decline in net profits in the three months ended June 30, surpassing Wall Street consensus."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "\u2018My main goal is to help people\u2019: I\u2019m single, 74, with $10 million burning a hole in my pocket. What should I do?",
-          "link": "https://www.marketwatch.com/story/my-main-goal-is-to-help-people-im-single-74-with-10-million-burning-a-hole-in-my-pocket-what-should-i-do-0e6112e1?mod=mw_rss_topstories",
-          "published": "Mon, 24 Aug 2026 10:15:00 GMT",
-          "popularity": 12,
-          "summary": "\u201cI also own my home and an SUV outright, with no outstanding debt.\u201d"
+          "title": "Ford\u2019s $3 billion Canadian bet is getting caught in trade-war crosshairs",
+          "link": "https://www.marketwatch.com/story/u-s-automakers-and-home-builders-are-among-the-big-losers-as-trump-launches-a-trade-war-against-canada-063c1d4c?mod=mw_rss_topstories",
+          "published": "Mon, 24 Aug 2026 20:22:00 GMT",
+          "popularity": 11,
+          "summary": "While certain U.S. sectors are facing headwinds from the new tariffs on Canadian goods, analysts have said the broad economic effects of the new 50% U.S. levies could be modest for the U.S. overall."
         },
         {
           "source": "MarketWatch",
           "title": "My father-in-law passed away, leaving a house with tenants. Do I evict them?",
           "link": "https://www.marketwatch.com/story/my-father-in-law-passed-away-leaving-a-house-with-tenants-do-i-evict-them-f974428c?mod=mw_rss_topstories",
-          "published": "Mon, 24 Aug 2026 09:16:00 GMT",
+          "published": "Mon, 24 Aug 2026 19:30:00 GMT",
           "popularity": 8,
           "summary": "\u201cWe don\u2019t know whether they have signed leases or are renting month to month.\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Here\u2019s how overvalued the stock market really is",
+          "link": "https://www.marketwatch.com/story/heres-how-overvalued-the-stock-market-really-is-f26540c5?mod=mw_rss_topstories",
+          "published": "Mon, 24 Aug 2026 20:54:00 GMT",
+          "popularity": 5,
+          "summary": "Valuations today are so stretched that it may not take much more straw to break the camel\u2019s back."
         }
       ]
     },
@@ -262,83 +254,83 @@
       "items": [
         {
           "source": "CNBC",
-          "title": "Bessent could tap near $1 trillion Treasury General Account to fund bond buybacks, sources said",
-          "link": "https://www.cnbc.com/2026/08/24/bessent-1-trillion-treasury-general-account-bond-buybacks.html",
-          "published": "Mon, 24 Aug 2026 12:32:52 GMT",
-          "popularity": 32,
-          "summary": "Using the TGA would provide the Treasury with considerable firepower to influence long-term bond yields."
+          "title": "Trump\u2019s oil and gas stocks gained up to $15.5 million amid Iran war, congressional Democrats say",
+          "link": "https://www.cnbc.com/2026/08/24/trump-oil-gas-stocks-iran-war-investments-democrats.html",
+          "published": "Mon, 24 Aug 2026 21:25:32 GMT",
+          "popularity": 33,
+          "summary": "Trump\u2019s stock trading could face heightened congressional scrutiny if Democrats retake either chamber in the midterms."
         },
         {
           "source": "CNBC",
-          "title": "Alibaba plunges after announcing $10.2 billion share placement to fund AI push",
-          "link": "https://www.cnbc.com/2026/08/24/alibaba-share-placement-drop-ai-hong-kong.html",
-          "published": "Mon, 24 Aug 2026 08:21:17 GMT",
-          "popularity": 31,
-          "summary": "Alibaba shares plunged 10% after the tech giant priced a $10.2 billion share placement to fund its growing AI investments."
+          "title": "Trump says U.S. will hike Canada auto tariffs to 50% as trade war escalates",
+          "link": "https://www.cnbc.com/2026/08/24/trump-canada-auto-tariffs-trade-war.html",
+          "published": "Mon, 24 Aug 2026 19:08:56 GMT",
+          "popularity": 33,
+          "summary": "President Donald Trump said the U.S. will raise tariffs on imports of cars, trucks and auto parts from Canada to 50% on Jan. 1, 2027."
         },
         {
           "source": "CNBC",
           "title": "Trump Media CEO defends selling faster access to president's Truth Social posts, says more have signed up",
           "link": "https://www.cnbc.com/2026/08/24/trump-media-ceo-truth-api.html",
-          "published": "Mon, 24 Aug 2026 12:15:30 GMT",
-          "popularity": 27,
+          "published": "Mon, 24 Aug 2026 18:07:43 GMT",
+          "popularity": 33,
           "summary": "Trump Media interim CEO Kevin McGurn defended his company offering faster access to President Donald Trump's Truth Social posts."
         },
         {
           "source": "CNBC",
-          "title": "After 10 years at United, CEO Scott Kirby is thinking big about the future of his airline from JFK to AI",
-          "link": "https://www.cnbc.com/2026/08/23/united-airlines-ceo-scott-kirby.html",
-          "published": "Sun, 23 Aug 2026 12:00:01 GMT",
-          "popularity": 26,
-          "summary": "United Airlines CEO Scott Kirby talked to CNBC in a wide-ranging interview about his proposed airline megadeals, AI and the future of the carrier."
+          "title": "U.S. Trade Rep Greer blames Canada for failed tariff talks: 'They wanted more'",
+          "link": "https://www.cnbc.com/2026/08/24/trump-canada-trade-tariffs-greer.html",
+          "published": "Mon, 24 Aug 2026 15:45:27 GMT",
+          "popularity": 27,
+          "summary": "Canadian negotiators left Washington on Friday without a deal to prevent President Trump from enacting new 50% tariffs on about $20 billion worth of goods."
         },
         {
           "source": "CNBC",
-          "title": "Paramount, California AG office reportedly plan to meet Monday to discuss settling WBD lawsuit",
-          "link": "https://www.cnbc.com/2026/08/22/paramount-california-ag-said-to-plan-meeting-on-settling-wbd-suit-.html",
-          "published": "Sun, 23 Aug 2026 17:30:14 GMT",
-          "popularity": 23,
-          "summary": "Paramount and the California A.G. office are set to meet Monday to discuss a settlement of the antitrust lawsuit over Paramount's Warner Bros. Discovery deal."
+          "title": "Supreme Court allows some Trump vote-by-mail limits ahead of midterm election",
+          "link": "https://www.cnbc.com/2026/08/24/supreme-court-mail-voting-trump.html",
+          "published": "Mon, 24 Aug 2026 21:38:59 GMT",
+          "popularity": 25,
+          "summary": "The unsigned order lifted an injunction covering 23 states and Washington, D.C.; the court\u2019s three liberal justices dissented."
         },
         {
           "source": "CNBC",
-          "title": "France, UK step up missile support for Ukraine as European leaders meet",
-          "link": "https://www.cnbc.com/2026/08/24/ukraine-coalition-support-russia-strikes.html",
-          "published": "Mon, 24 Aug 2026 11:00:01 GMT",
-          "popularity": 19,
-          "summary": "France and the U.K. are boosting their missile support for Ukraine following deadly Russian drone strikes."
+          "title": "Prediction market traders doubtful Bessent\u2019s bond interventions will push yields lower",
+          "link": "https://www.cnbc.com/2026/08/24/prediction-market-traders-skeptical-bessent-will-send-yields-lower.html",
+          "published": "Mon, 24 Aug 2026 18:40:41 GMT",
+          "popularity": 25,
+          "summary": "Speculators still see yields hitting new highs in 2026 and ending the year at levels elevated from where they're currently trading."
         },
         {
           "source": "CNBC",
-          "title": "What's bogging down the data center trade has nothing to do with demand",
-          "link": "https://www.cnbc.com/2026/08/23/whats-bogging-down-the-data-center-trade-has-nothing-to-do-with-demand.html",
-          "published": "Sun, 23 Aug 2026 22:55:14 GMT",
-          "popularity": 19,
-          "summary": "The stakes are incredibly high for the U.S. to maintain its lead in data centers. It seems to be getting harder and harder in this election year."
+          "title": "Yields decline on CNBC report Treasury could use General Account to fund buybacks",
+          "link": "https://www.cnbc.com/2026/08/24/treasury-yields-warsh-jackson-hole.html",
+          "published": "Mon, 24 Aug 2026 20:22:16 GMT",
+          "popularity": 24,
+          "summary": "Treasury yields fell Monday as investors await Federal Reserve Chair Kevin Warsh's keynote speech at Jackson Hole later this week."
         },
         {
           "source": "CNBC",
-          "title": "Small UK power generator shut down after cyberattack linked to Iran: Telegraph",
-          "link": "https://www.cnbc.com/2026/08/23/small-uk-power-plant-shut-down-after-iran-linked-cyberattack-report.html",
-          "published": "Sun, 23 Aug 2026 12:46:01 GMT",
-          "popularity": 19,
-          "summary": "The U.K. government says the incident did not pose a risk to the country's energy system, adding that it briefed CEOs of companies in the sector with advice."
+          "title": "Bessent could tap near $1 trillion Treasury General Account to fund bond buybacks, sources said",
+          "link": "https://www.cnbc.com/2026/08/24/bessent-1-trillion-treasury-general-account-bond-buybacks.html",
+          "published": "Mon, 24 Aug 2026 13:17:35 GMT",
+          "popularity": 24,
+          "summary": "Using the TGA would provide the Treasury with considerable firepower to influence long-term bond yields."
         },
         {
           "source": "CNBC",
-          "title": "UPS is investing $2 billion in international, healthcare and supply chain businesses",
-          "link": "https://www.cnbc.com/2026/08/24/ups-global-logistics-investment.html",
-          "published": "Mon, 24 Aug 2026 11:00:01 GMT",
-          "popularity": 18,
-          "summary": "UPS told CNBC exclusively that the company is investing more than $2 billion into its international, healthcare and supply chain businesses."
+          "title": "A massive trade just happened in gold. The options market is buzzing",
+          "link": "https://www.cnbc.com/2026/08/24/a-massive-trade-just-happened-in-gold-the-options-market-is-buzzing.html",
+          "published": "Mon, 24 Aug 2026 18:41:44 GMT",
+          "popularity": 22,
+          "summary": "Twenty minutes after the market opened Monday, someone sold almost 116,000 420-strike calls in the SPDR Gold Shares ETF (GLD) expiring Sept. 18."
         },
         {
           "source": "CNBC",
-          "title": "'They asked too much': Canadian dollar slides as Ottawa and Washington head for all-out trade war",
-          "link": "https://www.cnbc.com/2026/08/24/canada-us-trade-war-deal.html",
-          "published": "Mon, 24 Aug 2026 11:42:34 GMT",
-          "popularity": 17,
-          "summary": "\"As a smaller, more open economy, Canada has more to lose from this,\" ING strategists said Monday."
+          "title": "Trump admin unveils anti-Iran global sanctions plan, signals China not exempt",
+          "link": "https://www.cnbc.com/2026/08/24/trump-iran-economy-sanctions-china-bessent.html",
+          "published": "Mon, 24 Aug 2026 18:32:36 GMT",
+          "popularity": 22,
+          "summary": "The Trump administration unveiled a plan to isolate Iran's economy by threatening to impose secondary sanctions on the Islamic Republic's \"enablers.\""
         }
       ]
     },
@@ -347,83 +339,83 @@
       "items": [
         {
           "source": "Google News",
-          "title": "Stocks Down Pre-Bell as Investors Await Key Inflation Data, Warsh Speech, Nvidia Earnings - Yahoo! Finance Canada",
-          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNYXJNNU83aTh5d3dWNS1aU1ZXZGQydS1sTUdRQjNhTWNGSHdPbDR1Vlk5SXNWWEhRcERaNkdoUjlOamNUdnVlNHFwajFhdDlDLVVVUFVFS1BkWFRJRktBQ0pybUtFZ21IbVI0WXpubEZ2cjhmbkNOVmV3N1YzamNfYVBPNk1JQQ?oc=5",
-          "published": "Mon, 24 Aug 2026 12:08:04 GMT",
-          "popularity": 146,
-          "summary": "Stocks Down Pre-Bell as Investors Await Key Inflation Data, Warsh Speech, Nvidia Earnings &nbsp;&nbsp; Yahoo! Finance Canada"
+          "title": "Semiconductor Stocks Slide Ahead of NVIDIA Earnings: Intel Falls 5%, AMD Slides 4%, Taiwan Semiconductor Slips 3% - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOaDBmM0FRUG1yQU9HbC1CQmkycUNUTkp2XzVpY0F6ZW01c2F2RTdxOC1LSHNsMW9weUtDLU9jZVY0aFlBMi1MLXBUV2p3TmFMa2JjMzYtUXhZVHFYVGFDUC1CSVRmRkRBeHRpc0p3ZnowV0xOU1Bqak1kNXdjZm5EZHNBSU90ekdadElkMEprbEJyTVJFVE94N2pMWXpGZ3N0QWNwM1lzVQ?oc=5",
+          "published": "Mon, 24 Aug 2026 14:43:50 GMT",
+          "popularity": 144,
+          "summary": "Semiconductor Stocks Slide Ahead of NVIDIA Earnings: Intel Falls 5%, AMD Slides 4%, Taiwan Semiconductor Slips 3% &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "US Stock Market Today S&P 500 Futures Rise As Higher Yields Test Growth - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOWTNDVUx1bUh5SjhVRkNMWFVsZlY3d2JVUVB1MDNzYVNWWW1NZktxTUxNUUdFMVd2eTJIOTdVUHB4cjg2a2lCR2RkZC1EZHdPbVROVmhpX0cxQ1BZdE5wa08yTDU0YlVqZjZtRFJRRllFcWgwNGl4NlM0dmJNUXFNZFdJLVpOUm1ubjAwMUVPdV9ZZw?oc=5",
-          "published": "Mon, 24 Aug 2026 08:08:48 GMT",
-          "popularity": 131,
-          "summary": "US Stock Market Today S&amp;P 500 Futures Rise As Higher Yields Test Growth &nbsp;&nbsp; Yahoo Finance"
+          "title": "A Look Back at Online Marketplace Stocks\u2019 Q2 Earnings: Instacart (NASDAQ:CART) Vs The Rest Of The Pack - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPRGRIUnpzNlAydlYzR29qOGc0cXcydl9pS3Q0bVJGaTlBMzU5RHphYVo3RjZrVVJtQ0xrU3lNTHUtcGhWR1d6c3dPXzJaVzJWSVhFXzAtcXp0R01RcnZRRU9QS3RKbnVhWjVkVF9ibHctQ3pLMEJtQ1hKZ0lSVXkwS29jeUR0V2I1RGhNWUNWdV9Ya1phdFVmYVVZbG1nX2RiUFE?oc=5",
+          "published": "Mon, 24 Aug 2026 17:13:36 GMT",
+          "popularity": 135,
+          "summary": "A Look Back at Online Marketplace Stocks\u2019 Q2 Earnings: Instacart (NASDAQ:CART) Vs The Rest Of The Pack &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "2 Profitable Stocks with Exciting Potential and 1 Facing Headwinds - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNSlFkV0tKN1BSTUNwZ25sLTBwWUdoaU83OFRWb3NVT2hob09tZ1daVDBrN2RYcHBwb2ZmLVpSbnk0MUpMMkE1MVMxZy1sRlk4OWstekxlRUZYUTVjWkQtcUdHT3JRUURjT2taRThJNmF4NF92WExvUVVZY2JzeVdjc0xXMXFMTEk1UGNxY0toQVZvMExnMWplWVYtZE5YNjlHa25Ed2xn?oc=5",
-          "published": "Mon, 24 Aug 2026 10:41:36 GMT",
-          "popularity": 130,
-          "summary": "2 Profitable Stocks with Exciting Potential and 1 Facing Headwinds &nbsp;&nbsp; Yahoo Finance"
+          "title": "A Look Back at Consumer Subscription Stocks\u2019 Q2 Earnings: Coursera (NYSE:COUR) Vs The Rest Of The Pack - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNelJBRjhBTXNoaE1UcVhJQW1uQ1F2THFYZmRxQWNnUnItc3M2TUdzUHZnMWVJTF9ZRU5lb3dZbnpVV295alVRcDk0T1pDUnQ5OUwzYTI5azl1SVNnLU1uejNYT1JKcHpTU3NUVWo0Vy1tcG1lTHVxYWRBOHVyZnZxQ0h0bkxSc0NZZjBjVzFxTmVET0tYQ3hLV25lVjBEcmR6ZklSekJR?oc=5",
+          "published": "Mon, 24 Aug 2026 18:09:36 GMT",
+          "popularity": 128,
+          "summary": "A Look Back at Consumer Subscription Stocks\u2019 Q2 Earnings: Coursera (NYSE:COUR) Vs The Rest Of The Pack &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Best Growth Stocks to Buy for August 24th - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNNEo0OTJ6RnQ3TTJBa1FZT1R4MVU1OHR2QmFfdlIteFhIZ0ZpWnh0Q2I5MUZwUTA5eUJ5SVpOVWRmUmYxVy13SmlKbFJWWUtMdy10bXFpV2M1UHFhQ29sSVlJNms3dGNkd0s3aUEyeVRwSFVsR3h0clNlejRjNVU4eWE1UHhsLVNQSlBRQTFMWkFiNk1NZDRPUkZR?oc=5",
-          "published": "Mon, 24 Aug 2026 10:03:00 GMT",
-          "popularity": 126,
-          "summary": "Best Growth Stocks to Buy for August 24th &nbsp;&nbsp; Yahoo Finance"
+          "title": "Q2 Earnings Outperformers: CDW (NASDAQ:CDW) And The Rest Of The IT Distribution & Solutions Stocks - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYXdnWGlwdzM4QUwzNDA0TlF5OVpLUzJvR0Q5N3NSeFJlcklzZ0JWTkZWWVpraXRYbmNGb0xpSzRRRGRNNGM2NFROajBMOUlKSFF2X3djRURzaVp1LTdmaVYzQ1BGYzZZSkNZSk1lZjh4dk9tdmwxbHBTeHdGdXBEWGk2MkNGX1JzVGg0al9jdWVpSmh4aHpHd2h3eTc1elRTNUN3?oc=5",
+          "published": "Mon, 24 Aug 2026 18:57:36 GMT",
+          "popularity": 127,
+          "summary": "Q2 Earnings Outperformers: CDW (NASDAQ:CDW) And The Rest Of The IT Distribution & Solutions Stocks &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "3 Hyped Up Stocks with Questionable Fundamentals - Yahoo Finance UK",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNclBseG03cFNRX3NubEJuRC1TdGZocUMtUVNnSV9KeWloM1hneXNtam1DU3Y3QnI3aGg4MVZ0NHRVRFM3cjRHRnJHSzZPTFhJYzVwekY0M0ZPNzFVeFh3NlZhWjd0WE1Uanl2OG1GZlNJVzZSNG1MbHFmZzJoWUlwd0NVQ0hMSWdwV1ZyWmYzNGlER1U?oc=5",
-          "published": "Mon, 24 Aug 2026 09:37:36 GMT",
+          "title": "Reflecting On Financial Exchanges & Data Stocks\u2019 Q2 Earnings: CME Group (NASDAQ:CME) - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQVFFYZnF4RkpSeVBZeVV1TzZUeHUxRkUtbWpBMUNqbzlyT3hsWDhDQUJjVVUtTFprTm5xMmVlbTQ3TENPaEtVOUIzWjQxVVFYQlZnV3ZlMnAwNHBDMks2VU9NTU9XSm53TDc4WW8yYjVQZnBVVU9rTzJqZ05KUXlCelVpdEtsX21jQk5qSUpCaTBKTkt6UUwySXJtVFNVUzUzRTVYMFRDVXFhLWs?oc=5",
+          "published": "Mon, 24 Aug 2026 17:45:36 GMT",
+          "popularity": 127,
+          "summary": "Reflecting On Financial Exchanges & Data Stocks\u2019 Q2 Earnings: CME Group (NASDAQ:CME) &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "S&P 500, Nasdaq end down on tech stocks, investors weigh Iran moves - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPb1hieGRGemVPQWtlRDVnWlBTaVd6Rk9Jd2J2eXp2ZUwwV2VyZEVGb01rdndZM0FRUGNlOVc1Z092eU9RNERjeUF2bDE2ZDdaM3NnMkZpQVVGMmlfRlpTU3FKVE15NDRKTndjQ0tzLTNnbTRnQXd3M0lhVWZwMmc3UnJjTE13RC1DUkp1cnRmOHRhOGt1VWo4a1hB?oc=5",
+          "published": "Mon, 24 Aug 2026 20:09:01 GMT",
+          "popularity": 125,
+          "summary": "S&amp;P 500, Nasdaq end down on tech stocks, investors weigh Iran moves &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Reflecting On Payment Processing Stocks\u2019 Q2 Earnings: Jack Henry (NASDAQ:JKHY) - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYmFoWEhHTjZfUkRxdVA2enZNSnFVRTNVTjNET3JXR0hJV0VOZ3prdXppNHNtTHFjMzZxaVpNd2RPZkItY1YwNE5iemZVcWV1cG9za0RRUjFibDRmYmtMSWlMQnFyNEZRck1pRjJhYkFWR3A1THNsbk5xRlR6Q1BhdkxaNnYwRVhIQ1dISlJObF9FV3hrMTdNX3lJRi1objVBYmJYLTFfQQ?oc=5",
+          "published": "Mon, 24 Aug 2026 17:21:36 GMT",
           "popularity": 124,
-          "summary": "3 Hyped Up Stocks with Questionable Fundamentals &nbsp;&nbsp; Yahoo Finance UK"
+          "summary": "Reflecting On Payment Processing Stocks\u2019 Q2 Earnings: Jack Henry (NASDAQ:JKHY) &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "1 Unpopular Stock That Should Get More Attention and 2 Facing Challenges - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSDJlaGkteGJXYVFIQlNBRG1vTDVqeThRZEhoUFZrRFlWdVlMYmtyTTRfODIzRy1RZEdHcVE4RTVPbTdaNmtmSUZHN3hjTUlxbGJVN0lpbktLOXppYUtYc19TNDVwemRmX0ZscDZqR2xvcmY4WEI5NWZrQ1ZaSFVCWjJpYXdPTzBrR2l5MG9Sc2JHMXJRdVByeVhlWW1MUQ?oc=5",
-          "published": "Mon, 24 Aug 2026 07:29:36 GMT",
-          "popularity": 124,
-          "summary": "1 Unpopular Stock That Should Get More Attention and 2 Facing Challenges &nbsp;&nbsp; Yahoo Finance"
+          "title": "Regional Banks Stocks Q2 Teardown: UMB Financial (NASDAQ:UMBF) Vs The Rest - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNR3czNFJMRV9ubXVPOXNQcVF6MWRscnlQY0lxakMxQzRYQnFGbW1MSXY5MW5fYmFCekpqajZNbTdaTTJVQW5LbTVOVFNUcGxKR2ZDblB2eUxXRlhTbHRFV043NlFHX3VhR3A5RXVMUEFBU2psTEpuSWxDRlV0Zm1fZThXTjF2Z3NmbmJ5WW14Si1oZ1NuZ3h5ZWFXU3ZLclk?oc=5",
+          "published": "Mon, 24 Aug 2026 18:49:36 GMT",
+          "popularity": 121,
+          "summary": "Regional Banks Stocks Q2 Teardown: UMB Financial (NASDAQ:UMBF) Vs The Rest &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "2 Mid-Cap Stocks with Solid Fundamentals and 1 Facing Challenges - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdmFfRmNFQnRDaHppeUJPRDZERGlCVXdCSHUxYWVEQ1UtODdqQWY2a2trM3pNX3VkaDcxeXhFaUUzeERRenF5VENjX09mRkprV1RlVGFhMHIxOTlhdE1kMms4NmhLSVdtN2lxVFdQSGJnNzZObmhLMUY3VlRBQ1VlZ2d1NW1INGwwVlBYUS1Id3M?oc=5",
-          "published": "Mon, 24 Aug 2026 10:01:36 GMT",
-          "popularity": 123,
-          "summary": "2 Mid-Cap Stocks with Solid Fundamentals and 1 Facing Challenges &nbsp;&nbsp; Yahoo Finance"
+          "title": "Analog Semiconductors Stocks Q2 Teardown: Microchip Technology (NASDAQ:MCHP) Vs The Rest - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWjNhRG51TlVyM19HdHR6UkRueVdrakV3ejRxSFpYZWp0VVZVNFE3TXc4YzBHT2NmY19WVDRvcmJhR01qa2NSajVQa2dxaUFwWkZGd0JIRG9fSEJVUkp4UVZ6c2x4aFdDeVg0b1ItQUN6MkVJTmttb3JJZHhwMnNQOUtOOWQzdzJCc0tPQnktOW5UVHczSkZ1WlBOeVdDd0w5MjVRLVFSeV8?oc=5",
+          "published": "Mon, 24 Aug 2026 18:01:36 GMT",
+          "popularity": 117,
+          "summary": "Analog Semiconductors Stocks Q2 Teardown: Microchip Technology (NASDAQ:MCHP) Vs The Rest &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Best Value Stocks to Buy for August 24th - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUS14N0YwV01wanNJVTBJMGM2ejZRaVZSZndHRnd3bTZKZVlzMkpNWl94NnZXWko3TlhHV29QR0hQRkwxQ0ZKR1g1RG5GM21PTXJjMnFjaWVYZE9NRjdfUEFaNFdENWE1RW9NZmMxNDJ5NEZhZ3o2ZTdVMjFRenRib3lhM05qODlzS1ZFcHR1d3hHYmQ5MElyTg?oc=5",
-          "published": "Mon, 24 Aug 2026 09:53:00 GMT",
-          "popularity": 123,
-          "summary": "Best Value Stocks to Buy for August 24th &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "3 Market-Beating Stocks with Competitive Advantages - Yahoo! Finance Canada",
-          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQVjFDTERJcU1IZUgtYnBtQ2tUYlJ6YURuTURRT1c1Sk93bWZWTTR6Skg5VnRJbTMwbzhnZDJfbHdxYWZpT2tkQ3Y2RkdTOVhpcG9wdWZYZVFjWTZXVlZRRnhOOWo1RzZfVUw4c3hTLVY4NWFFYlpmYmRiVmVDUGw2TjZlcWxjTFpDYlp2bQ?oc=5",
-          "published": "Mon, 24 Aug 2026 09:45:36 GMT",
-          "popularity": 122,
-          "summary": "3 Market-Beating Stocks with Competitive Advantages &nbsp;&nbsp; Yahoo! Finance Canada"
-        },
-        {
-          "source": "Google News",
-          "title": "2 Small-Cap Stocks with Exciting Potential and 1 That Underwhelm - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSnVxeGFWNHc0bFlIME9DNU9CYUJoU0EtM29WdFItT1Z3SWNVUXBxeFdSaFktM3N4eHp6TWhHelI2aG42eVlRc1BCWmpSaVpHTE5femhnMlVnZTgzMV9jbFpNMk5LeGpJS2xrX3E0Szc0ci02NXBzUGZfbU9Hb2U0N1Eza1E4YnJQTy1ST2VxYjJsTGYwTy13?oc=5",
-          "published": "Mon, 24 Aug 2026 08:17:36 GMT",
-          "popularity": 122,
-          "summary": "2 Small-Cap Stocks with Exciting Potential and 1 That Underwhelm &nbsp;&nbsp; Yahoo Finance"
+          "title": "Samsung Just Authorized Its Largest Shareholder Return Ever. Every Major Memory Stock Fell Monday. - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV0ZMTDFyZHJUMnNfLTlFSlN3OXg0SDNBczl5SkpSSkFPT2E2U1VoajNpWk5HYzF1RE9PTXhDRjlzQkNKc1hramY3aWtXSnZnQ1VTeVRQcmNmc2JObzY1Y3NvTDVTRGgtX1hqTE00RXhXRmN5MjZZV1lCV1JfaU1MQlpLOURrcmNtLVc2aExFbWNQM3ZsU09QdHpOZHRUYnp1czd0N2pjTDdvMjNn?oc=5",
+          "published": "Mon, 24 Aug 2026 21:46:01 GMT",
+          "popularity": 116,
+          "summary": "Samsung Just Authorized Its Largest Shareholder Return Ever. Every Major Memory Stock Fell Monday. &nbsp;&nbsp; Yahoo Finance"
         }
       ]
     }
@@ -431,109 +423,101 @@
   "investing": [
     {
       "source": "Investing.com",
-      "title": "Treasury\u2019s $950B cash account seen funding bond buyback surge",
-      "link": "https://www.investing.com/news/stock-market-news/treasurys-950b-cash-account-seen-funding-bond-buyback-surge-4873381",
-      "published": "2026-08-24 12:02:46",
-      "popularity": 22,
-      "summary": "Treasury\u2019s $950B cash account seen funding bond buyback surge"
+      "title": "Mexico stocks higher at close of trade; S&P/BMV IPC up 0.06%",
+      "link": "https://www.investing.com/news/stock-market-news/mexico-stocks-higher-at-close-of-trade-spbmv-ipc-up-006-4874243",
+      "published": "2026-08-24 21:30:03",
+      "popularity": 24,
+      "summary": "Mexico stocks higher at close of trade; S&P/BMV IPC up 0.06%"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Colombia stocks higher at close of trade; COLCAP up 2.09%",
+      "link": "https://www.investing.com/news/stock-market-news/colombia-stocks-higher-at-close-of-trade-colcap-up-209-4874238",
+      "published": "2026-08-24 21:25:03",
+      "popularity": 23,
+      "summary": "Colombia stocks higher at close of trade; COLCAP up 2.09%"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Russia stocks lower at close of trade; MOEX Russia Index down 2.66%",
+      "link": "https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-down-266-4874232",
+      "published": "2026-08-24 21:20:03",
+      "popularity": 23,
+      "summary": "Russia stocks lower at close of trade; MOEX Russia Index down 2.66%"
+    },
+    {
+      "source": "Investing.com",
+      "title": "US SEC investigating Situational Awareness trades that led to July meltdown, source says",
+      "link": "https://www.investing.com/news/stock-market-news/us-sec-investigating-situational-awareness-trades-that-led-to-july-meltdown-source-says-4874231",
+      "published": "2026-08-24 21:25:33",
+      "popularity": 19,
+      "summary": "US SEC investigating Situational Awareness trades that led to July meltdown, source says"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Oura targets up to $3B in US IPO at a valuation exceeding $16B - Bloomberg",
+      "link": "https://www.investing.com/news/stock-market-news/oura-targets-up-to-3b-in-us-ipo-at-a-valuation-exceeding-16b--bloomberg-4874250",
+      "published": "2026-08-24 21:34:44",
+      "popularity": 18,
+      "summary": "Oura targets up to $3B in US IPO at a valuation exceeding $16B - Bloomberg"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Boeing awarded contract with ceiling value of $131.2 billion for F-15 program",
+      "link": "https://www.investing.com/news/stock-market-news/boeing-awarded-contract-with-ceiling-value-of-1312-billion-for-f15-program-4874267",
+      "published": "2026-08-24 22:24:50",
+      "popularity": 16,
+      "summary": "Boeing awarded contract with ceiling value of $131.2 billion for F-15 program"
+    },
+    {
+      "source": "Investing.com",
+      "title": "General Dynamics wins $54 million Army contract",
+      "link": "https://www.investing.com/news/stock-market-news/general-dynamics-wins-54-million-army-contract-93CH-4874233",
+      "published": "2026-08-24 21:20:12",
+      "popularity": 16,
+      "summary": "General Dynamics wins $54 million Army contract"
+    },
+    {
+      "source": "Investing.com",
+      "title": "JPMorgan and Santander lead financing for Argentina LNG project - Bloomberg",
+      "link": "https://www.investing.com/news/stock-market-news/jpmorgan-and-santander-lead-financing-for-argentina-lng-project--bloomberg-93CH-4874239",
+      "published": "2026-08-24 21:25:11",
+      "popularity": 14,
+      "summary": "JPMorgan and Santander lead financing for Argentina LNG project - Bloomberg"
     },
     {
       "source": "Investing.com",
       "title": "Altria, Philip Morris International sign contract manufacturing deals",
       "link": "https://www.investing.com/news/stock-market-news/altria-philip-morris-international-sign-contract-manufacturing-deals-4873428",
-      "published": "2026-08-24 12:12:28",
-      "popularity": 10,
+      "published": "2026-08-24 22:30:26",
+      "popularity": 13,
       "summary": "Altria, Philip Morris International sign contract manufacturing deals"
     },
     {
       "source": "Investing.com",
-      "title": "Roche and Eli Lilly receive FDA clearance for Alzheimer\u2019s test",
-      "link": "https://www.investing.com/news/stock-market-news/roche-and-eli-lilly-receive-fda-clearance-for-alzheimers-test-93CH-4873388",
-      "published": "2026-08-24 12:03:06",
-      "popularity": 10,
-      "summary": "Roche and Eli Lilly receive FDA clearance for Alzheimer\u2019s test"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Alcoa begins work on gallium plant in Western Australia",
-      "link": "https://www.investing.com/news/stock-market-news/alcoa-begins-work-on-gallium-plant-in-western-australia-93CH-4873445",
-      "published": "2026-08-24 12:17:01",
-      "popularity": 7,
-      "summary": "Alcoa begins work on gallium plant in Western Australia"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Baird downgrades Chipotle, Domino\u2019s as restaurant divergence widens",
-      "link": "https://www.investing.com/news/stock-market-news/baird-downgrades-chipotle-dominos-as-restaurant-divergence-widens-4873443",
-      "published": "2026-08-24 12:15:41",
-      "popularity": 7,
-      "summary": "Baird downgrades Chipotle, Domino\u2019s as restaurant divergence widens"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Is a sharp pullback in optical stocks a buying opportunity?",
-      "link": "https://www.investing.com/news/stock-market-news/is-a-sharp-pullback-in-optical-stocks-a-buying-opportunity-93CH-4873425",
-      "published": "2026-08-24 12:11:55",
-      "popularity": 7,
-      "summary": "Is a sharp pullback in optical stocks a buying opportunity?"
-    },
-    {
-      "source": "Investing.com",
-      "title": "IEA not discussing second strategic oil reserve release",
-      "link": "https://www.investing.com/news/stock-market-news/iea-not-discussing-second-strategic-oil-reserve-release-93CH-4873397",
-      "published": "2026-08-24 12:04:31",
-      "popularity": 7,
-      "summary": "IEA not discussing second strategic oil reserve release"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Why is Roche AG Participation stock sliding today?",
-      "link": "https://www.investing.com/news/stock-market-news/why-is-roche-ag-participation-stock-sliding-today-93CH-4873368",
-      "published": "2026-08-24 12:00:24",
-      "popularity": 7,
-      "summary": "Why is Roche AG Participation stock sliding today?"
-    },
-    {
-      "source": "Investing.com",
-      "title": "H.B. Fuller stock flat as board rejects Ancora\u2019s adhesives bid",
-      "link": "https://www.investing.com/news/stock-market-news/hb-fuller-stock-flat-as-board-rejects-ancoras-adhesives-bid-93CH-4873444",
-      "published": "2026-08-24 12:16:18",
-      "popularity": 6,
-      "summary": "H.B. Fuller stock flat as board rejects Ancora\u2019s adhesives bid"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Why is Century Aluminum stock rallying today?",
-      "link": "https://www.investing.com/news/stock-market-news/why-is-century-aluminum-stock-rallying-today-93CH-4873386",
-      "published": "2026-08-24 12:02:54",
-      "popularity": 3,
-      "summary": "Why is Century Aluminum stock rallying today?"
+      "title": "Boeing wins $131B F-15 contract from Department of War",
+      "link": "https://www.investing.com/news/stock-market-news/boeing-wins-131b-f15-contract-from-department-of-war-93CH-4874229",
+      "published": "2026-08-24 21:18:51",
+      "popularity": 9,
+      "summary": "Boeing wins $131B F-15 contract from Department of War"
     }
   ],
   "yahoo": [
     {
       "source": "Yahoo Finance",
+      "title": "Bitcoin and ethereum prices today, Monday, August 24, 2026: Prices rising, as investors look for more Fed clues this week",
+      "link": "https://finance.yahoo.com/personal-finance/investing/article/bitcoin-and-ethereum-prices-today-monday-august-24-2026-prices-rising-as-investors-look-for-more-fed-clues-this-week-130538704.html",
+      "published": "2026-08-24T13:05:38Z",
+      "popularity": 45,
+      "summary": "How to buy ethereum \u2014 and what to know before you do How to buy solana: A step-by-step guide Read More Ethereum vs. Bitcoin: Understanding the key differences Compare Ethereum and Bitcoin. What is Ethereum? What is Ethereum?"
+    },
+    {
+      "source": "Yahoo Finance",
       "title": "Best high-yield savings interest rates today, Monday, August 24, 2026: Earn up to 4.15% APY",
       "link": "https://finance.yahoo.com/personal-finance/banking/article/best-high-yield-savings-interest-rates-today-monday-august-24-2026-earn-up-to-415-apy-100000361.html",
       "published": "2026-08-24T10:00:00Z",
-      "popularity": 38,
+      "popularity": 34,
       "summary": "Where to find the best savings interest rates today The average interest rate on a traditional savings account is only 0.38%, according to the FDIC. Here is a look at some of the best savings rates available today: How much interest can I earn with a high-yield savings account? If you're saving for a long-term goal like retirement, a savings account probably isn't the best place to put your money, since your balance won't grow at a pace that will allow you to reach your target."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Mortgage and refinance interest rates today, Sunday, August 23, 2026: Higher than last weekend as prime selling season wraps up",
-      "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-sunday-august-23-2026-higher-than-last-weekend-as-prime-selling-season-wraps-up-100000382.html",
-      "published": "2026-08-23T10:00:00Z",
-      "popularity": 37,
-      "summary": "Read more: Weekly survey of mortgage lenders with the lowest rates: Small moves in rates and fees Today's mortgage rates Here are the current mortgage rates today, Sunday, August 23, 2026 , according to the latest Zillow data: 30-year fixed: 6.64% 20-year fixed: 6.37% 15-year fixed: 5.88% 5/1 ARM: 6.74% 7/1 ARM: 6.30% 30-year VA: 6.14% 15-year VA: 5.59% 5/1 VA: 5.84% Remember, these are the national averages and are rounded to the nearest hundredth. If you get that same $300,000 mortgage with a 15-year term and a 5.80% rate, for example, your monthly payment would jump to $2,499.27. The..."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Best CD rates today, Monday, August 24, 2026: Lock in up to 4.35% APY",
-      "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-monday-august-24-2026-lock-in-up-to-435-apy-100000203.html",
-      "published": "2026-08-24T10:00:00Z",
-      "popularity": 36,
-      "summary": "Best CD rates today, Monday, August 24, 2026: Lock in up to 4.35% APY Today's CD rates still hover well above the national average. Here's a look at today's best CD rates and where you can find the best offers. Best 1-year CD rates for August 2026: Lock in up to 4.1% APY for the next 12 months Compare today's best 1-year CD rates, see which banks offer the highest yields, and learn how to lock in a guaranteed return on your savings."
     },
     {
       "source": "Yahoo Finance",
@@ -545,51 +529,51 @@
     },
     {
       "source": "Yahoo Finance",
-      "title": "Best CD rates today, Sunday, August 23, 2026: Lock in up to 4.35% APY",
-      "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-sunday-august-23-2026-lock-in-up-to-435-apy-100000353.html",
-      "published": "2026-08-23T10:00:00Z",
-      "popularity": 32,
-      "summary": "Here's a look at some of the common types of CDs you can consider beyond traditional CDs: Bump-up CD : This type of CD allows you to request a higher interest rate if your bank's rates go up during the account's term. Read More The best CD rates for August 2026: Earn up to 4.25% APY We identified the best CD rates and accounts available today based on interest rates, fees, and more. Best 6-month CD rates for August 2026: Earn up to 4.15% APY A 6-month CD allows you to lock in a guaranteed rate on your savings without..."
+      "title": "Best CD rates today, Monday, August 24, 2026: Lock in up to 4.35% APY",
+      "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-monday-august-24-2026-lock-in-up-to-435-apy-100000203.html",
+      "published": "2026-08-24T10:00:00Z",
+      "popularity": 31,
+      "summary": "Best CD rates today, Monday, August 24, 2026: Lock in up to 4.35% APY Today's CD rates still hover well above the national average. Here's a look at today's best CD rates and where you can find the best offers. Best 1-year CD rates for August 2026: Lock in up to 4.1% APY for the next 12 months Compare today's best 1-year CD rates, see which banks offer the highest yields, and learn how to lock in a guaranteed return on your savings."
     },
     {
       "source": "Yahoo Finance",
       "title": "HELOC and home equity loan rates today, Monday, August 24, 2026: A 19-basis-point differential",
       "link": "https://finance.yahoo.com/personal-finance/mortgages/article/heloc-and-home-equity-loan-rates-today-monday-august-24-2026-a-19-basis-point-differential-100000242.html",
       "published": "2026-08-24T10:00:00Z",
-      "popularity": 30,
+      "popularity": 31,
       "summary": "As with a HELOC, the prime rate usually impacts your home equity loan rates, and lenders incorporate a margin into your rate. Learn more: HELOC and home equity loan interest rates: How they work and what you can expect to pay How to qualify for a HELOC or home equity loan Specific loan requirements vary by lender, but generally, home equity loans and HELOCs require a borrower to: Have a FICO credit score of 680 or higher Show a history of good credit and proof of sufficient monthly income Obtain an appraisal to determine the current market value of the..."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Treasury eyes $950B cash account to fund bond buybacks",
-      "link": "https://finance.yahoo.com/economy/policy/articles/treasury-eyes-950b-cash-account-120527032.html",
-      "published": "2026-08-24T12:05:27Z",
-      "popularity": 28,
-      "summary": "Treasury Secretary Scott Bessent built the balance to its current level, and officials said it is funded with existing tax collections. Should the Treasury choose to hold the TGA near its current level after using some funds for buybacks, it would need to conduct additional debt sales to restore the account. Treasury's announcement last week that it would at least double per-operation buyback sizes for longer-dated securities \u2014 raising the ceiling from $2 billion to at least $4 billion for 10-to-30-year securities \u2014 caught markets off guard, arriving two weeks after Treasury had published its quarterly buyback schedule."
+      "title": "Gold prices today, Monday, August 24, 2026: 'Gold to stay hot through the end of the month'",
+      "link": "https://finance.yahoo.com/personal-finance/investing/article/gold-prices-today-monday-august-24-2026-gold-to-stay-hot-through-the-end-of-the-month-123911561.html",
+      "published": "2026-08-24T12:39:11Z",
+      "popularity": 30,
+      "summary": "Learn more: How to invest in gold in 4 steps The spot price The spot price of gold is the current market price per ounce for physical gold as a raw material, sometimes called spot gold. The spot price is more like a wholesale price, and the spot price plus the gold premium is the retail price. Factors that affect gold prices Supply and demand determine gold spot prices and gold futures prices."
     },
     {
       "source": "Yahoo Finance",
-      "title": "U.S. Steel Stocks Nucor, Steel Dynamics Rally As Canada Trade Talks Collapse",
-      "link": "https://www.investors.com/news/u-s-steel-stocks-nucor-steel-dynamics-canada-trade-talks-collapse/?src=A00220&yptr=yahoo",
-      "published": "2026-08-24T11:36:40Z",
+      "title": "Silver prices today, Monday, August 24, 2026: Why silver remains on a roll, up over 18% month-over-month",
+      "link": "https://finance.yahoo.com/personal-finance/investing/article/silver-prices-today-monday-august-24-2026-why-silver-remains-on-a-roll-up-over-18-month-over-month-124600654.html",
+      "published": "2026-08-24T12:46:00Z",
       "popularity": 27,
-      "summary": "News U.S. Steel Stocks Nucor, Steel Dynamics Rally As Canada Trade Talks Collapse Licensing ED CARSON Updated 08:10 AM ET 08/24/2026 Nucor, Steel Dynamics, Cleveland-Cliffs and Century Aluminum are likely winners from the breakdown of U.S.-Canada trade talks. All four stocks moved higher early Monday after tumbling last week on the prospect of a Canada trade deal that would lower U.S. tariffs on steel and aluminum. New 50% tariffs on $20 billion worth of Canadian goods, including liquor, electrical equipment and\u2026 Copyright \u00a92026 Investor's Business Daily, LLC."
+      "summary": "Keep reading: Why gold and silver prices have added $5 trillion in value Current price of silver The opening price of silver futures on Monday, August 24, 2026 , was 0.3% lower compared to Friday's closing price. More silver coverage from the Yahoo Finance team: Silver price volatility: What to know and how to invest in 2026 Silver vs. gold: Which metal made investors more money in the last 50 years? Read More Silver price volatility: What to know and how to invest in 2026 Silver prices have more than tripled over the past year despite their recent sell-off."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Here Are Monday\u2019s Top Wall Street Analyst Research Calls: AstraZeneca, Celestica, Chipotle Mexican Grill, Domino\u2019s Pizza, Fortune Brands, Golar LNG, Jersey Mike\u2019s Subs, Roku, and More",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/monday-top-wall-street-analyst-114922746.html",
-      "published": "2026-08-24T11:49:22Z",
-      "popularity": 26,
-      "summary": "The small-cap Russell 2000 also had a strong session on Friday, closing up 0.85% at 3,017, and still leads all of the major indices up 21% in 2026. Treasury bond buybacks, combined with technical strength and momentum, provided the tailwind the bullion needed as Gold closed the day at $4,602, up 1.87%, while Silver ended trading at $68.86, up 1.32%. Domino's Pizza ( NYSE: DPZ ) was downgraded to Neutral from Outperform at Baird, with an unchanged $350 target price."
+      "title": "Gemini crypto exchange review 2026: Bank-grade security comes at a price",
+      "link": "https://finance.yahoo.com/personal-finance/investing/review/gemini-crypto-review-130000290.html",
+      "published": "2026-08-24T13:00:00Z",
+      "popularity": 9,
+      "summary": "Gemini at a glance Gemini Our rating 4 out of 5 \u2b50 Best for Security-conscious investors Summary A fully regulated, security-focused exchange that covers all 50 states, though it comes with higher simple order costs and a limited token lineup Founded 2014 Beginner trading fees 1.47% trading fee plus 1% spread Base advanced trading fees 0.60% maker and 1.20% taker fees Fiat deposit and withdrawal fees Free ACH bank transfers 3.49% debit card deposit fee Crypto deposit and withdrawal fees Free deposits Withdrawals only carry a dynamic network fee Insurance coverage Federal deposit insurance on U.S. dollars up to $250,000..."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Alibaba raises $10 billion in Hong Kong share sale for AI",
-      "link": "https://finance.yahoo.com/technology/ai/articles/alibaba-raises-10-billion-hong-113019173.html",
-      "published": "2026-08-24T11:30:19Z",
-      "popularity": 24,
-      "summary": "Learn more Alibaba Group raised HK$80 billion ($10.2 billion) in Hong Kong's largest follow-on share offering, with the company saying it will use all net proceeds to invest in its AI infrastructure. That transaction, which closed Sunday, marks Hong Kong's largest share sale since Prosus NV, the technology-investment firm, divested $14.7 billion worth of Tencent Holdings stock in 2021, according to Bloomberg . Under the terms of the deal, Alibaba cannot sell additional shares for 90 days."
+      "title": "How to buy travel insurance (and when to skip it)",
+      "link": "https://finance.yahoo.com/news/how-to-buy-travel-insurance-202029737.html",
+      "published": "2026-08-24T20:20:29Z",
+      "popularity": 4,
+      "summary": "Other travel insurance coverage options Before you buy a standalone travel insurance policy, it pays to check what protection you already have. If the card already covers trip and baggage delays, you might only need to shop for a standalone travel medical policy to fill in that gap. How to buy travel insurance: Step by step When shopping for travel insurance, the goal isn't to buy the most expensive policy or the cheapest one."
     }
   ]
 }
