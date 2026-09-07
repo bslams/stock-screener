@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-06 14:48 UTC",
+  "generated_at": "2026-09-07 00:00 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -13661,13 +13661,13 @@
       "sector": "Utilities",
       "peak": 82.95,
       "peak_date": "2026-02-01",
-      "current": 75.72,
-      "drawdown_pct": 8.72,
+      "current": 75.7238,
+      "drawdown_pct": 8.71,
       "dilution_date": "2025-12-31",
       "split_date": "1970-01-01",
       "fundamentals": {
         "pe": {
-          "current": 20.7452,
+          "current": 20.7462,
           "avg5": 20.5299
         },
         "de": {
