@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-12 14:43 UTC",
+  "generated_at": "2026-09-13 00:11 UTC",
   "ranking": "most-popular (cross-source coverage, last 30h)",
   "sections": [
     {
@@ -7,27 +7,27 @@
       "items": [
         {
           "source": "Investing.com",
+          "title": "Anthropic CEO calls for slower AI development after security incidents",
+          "link": "https://www.investing.com/news/stock-market-news/anthropic-ceo-calls-for-slower-ai-development-after-security-incidents-4898664",
+          "published": "2026-09-12 14:47:40",
+          "popularity": 24,
+          "summary": "Anthropic CEO calls for slower AI development after security incidents"
+        },
+        {
+          "source": "Investing.com",
           "title": "J&J orthopedics unit draws Apollo interest in potential $20 billion deal, Bloomberg News reports",
           "link": "https://www.investing.com/news/stock-market-news/apollo-global-in-talks-to-acquire-jjs-orthopedics-unit-bloomberg-news-reports-4898542",
           "published": "2026-09-12 00:12:31",
-          "popularity": 25,
+          "popularity": 24,
           "summary": "J&J orthopedics unit draws Apollo interest in potential $20 billion deal, Bloomberg News reports"
         },
         {
           "source": "Investing.com",
           "title": "Canadian boycott of US products pushes grocers to adapt, explore new supply sources",
           "link": "https://www.investing.com/news/stock-market-news/canadian-boycott-of-us-products-pushes-grocers-to-adapt-explore-new-supply-sources-4898644",
-          "published": "2026-09-12 12:19:05",
-          "popularity": 19,
+          "published": "2026-09-12 16:06:23",
+          "popularity": 18,
           "summary": "Canadian boycott of US products pushes grocers to adapt, explore new supply sources"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Exclusive-Nvidia in talks to invest in Anthropic\u2019s mega IPO, sources say",
-          "link": "https://www.investing.com/news/stock-market-news/exclusivenvidia-in-talks-to-invest-in-anthropics-mega-ipo-sources-say-4898552",
-          "published": "2026-09-12 00:06:47",
-          "popularity": 15,
-          "summary": "Exclusive-Nvidia in talks to invest in Anthropic\u2019s mega IPO, sources say"
         },
         {
           "source": "Investing.com",
@@ -39,50 +39,50 @@
         },
         {
           "source": "Investing.com",
-          "title": "US declares end of largest recorded cyclosporiasis outbreak",
-          "link": "https://www.investing.com/news/stock-market-news/us-declares-end-of-largest-recorded-cyclosporiasis-outbreak-4898115",
-          "published": "2026-09-12 00:13:27",
-          "popularity": 14,
-          "summary": "US declares end of largest recorded cyclosporiasis outbreak"
-        },
-        {
-          "source": "Investing.com",
           "title": "Russian attacks on Kyiv petrol stations kill two, Ukrainian strikes kill three in Russia",
           "link": "https://www.investing.com/news/stock-market-news/russian-air-strikes-injure-two-cause-fire-in-9storey-apartment-building-in-kyiv-officials-say-4897164",
-          "published": "2026-09-11 23:36:25",
-          "popularity": 14,
+          "published": "2026-09-12 17:30:25",
+          "popularity": 12,
           "summary": "Russian attacks on Kyiv petrol stations kill two, Ukrainian strikes kill three in Russia"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Global funds retreat from Indian stocks as some cut exposure to zero - Bloomberg",
-          "link": "https://www.investing.com/news/stock-market-news/global-funds-retreat-from-indian-stocks-as-some-cut-exposure-to-zero--bloomberg-4898628",
-          "published": "2026-09-12 05:17:44",
-          "popularity": 13,
-          "summary": "Global funds retreat from Indian stocks as some cut exposure to zero - Bloomberg"
         },
         {
           "source": "Investing.com",
           "title": "OpenAI agents attacked RubyGems before Hugging Face incident, researchers say",
           "link": "https://www.investing.com/news/stock-market-news/openai-agents-attacked-software-service-rubygems-before-hugging-face-incident-wsj-reports-4898535",
           "published": "2026-09-12 01:36:27",
-          "popularity": 11,
+          "popularity": 12,
           "summary": "OpenAI agents attacked RubyGems before Hugging Face incident, researchers say"
         },
         {
           "source": "Investing.com",
-          "title": "Arizona accuses L\u2019Oreal of concealing cancer risks linked to hair relaxers",
-          "link": "https://www.investing.com/news/stock-market-news/arizona-accuses-loreal-of-concealing-cancer-risks-linked-to-hair-relaxers-4898317",
-          "published": "2026-09-11 22:43:10",
-          "popularity": 10,
-          "summary": "Arizona accuses L\u2019Oreal of concealing cancer risks linked to hair relaxers"
+          "title": "US declares end of largest recorded cyclosporiasis outbreak",
+          "link": "https://www.investing.com/news/stock-market-news/us-declares-end-of-largest-recorded-cyclosporiasis-outbreak-4898115",
+          "published": "2026-09-12 00:13:27",
+          "popularity": 12,
+          "summary": "US declares end of largest recorded cyclosporiasis outbreak"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Exclusive-Nvidia in talks to invest in Anthropic\u2019s mega IPO, sources say",
+          "link": "https://www.investing.com/news/stock-market-news/exclusivenvidia-in-talks-to-invest-in-anthropics-mega-ipo-sources-say-4898552",
+          "published": "2026-09-12 00:06:47",
+          "popularity": 12,
+          "summary": "Exclusive-Nvidia in talks to invest in Anthropic\u2019s mega IPO, sources say"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Global funds retreat from Indian stocks as some cut exposure to zero - Bloomberg",
+          "link": "https://www.investing.com/news/stock-market-news/global-funds-retreat-from-indian-stocks-as-some-cut-exposure-to-zero--bloomberg-4898628",
+          "published": "2026-09-12 05:17:44",
+          "popularity": 11,
+          "summary": "Global funds retreat from Indian stocks as some cut exposure to zero - Bloomberg"
         },
         {
           "source": "Investing.com",
           "title": "Boeing and engineers\u2019 union reach tentative contract agreement",
           "link": "https://www.investing.com/news/stock-market-news/boeing-and-engineers-union-reach-tentative-contract-agreement-4898569",
           "published": "2026-09-12 02:18:43",
-          "popularity": 8,
+          "popularity": 7,
           "summary": "Boeing and engineers\u2019 union reach tentative contract agreement"
         }
       ]
@@ -92,83 +92,83 @@
       "items": [
         {
           "source": "Yahoo Finance",
-          "title": "Oracle Just Added $30 Billion in AI Contracts. Nvidia Investors Should Read the Fine Print",
-          "link": "https://finance.yahoo.com/technology/ai/articles/oracle-just-added-30-billion-111550996.html",
-          "published": "2026-09-12T11:15:50Z",
-          "popularity": 58,
-          "summary": "Learn more Oracle Corporation (NYSE: ORCL ) and NVIDIA Corporation (NASDAQ: NVDA ) have given investors another huge AI demand signal, but the economics are more important than the headline. On September 10, Reuters reported that Oracle booked more than $30 billion of new AI cloud contracts during its fiscal first quarter, helping lift remaining performance obligations to $664 billion. Oracle's negative free cash flow of $5.4 billion was painful, but substantially better than the $9.56 billion analysts expected."
+          "title": "The AI Infrastructure Stock That Could Make Investors Millionaires Is Hiding in Plain Sight, and Wall Street Isn\u2019t Paying Attention",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/ai-infrastructure-stock-could-investors-215001758.html",
+          "published": "2026-09-12T21:50:01Z",
+          "popularity": 36,
+          "summary": "Its fiscal Q4 guidance suggests that Broadcom's AI revenue will reach $57.6 billion this year, up by 186% from last year. Even better, Broadcom estimates that its AI revenue will double in fiscal 2027 to $115 billion, then jump again in fiscal 2028 to $230 billion. Before you buy stock in Broadcom, consider this: The Motley Fool Stock Advisor analyst team just identified what they believe are the 10 best stocks for investors to buy now\u2026 and Broadcom wasn't one of them."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Is Zscaler (ZS)\u2019s Depressed Stock Opportunity Or Warning? Answer May Lie in Emerging AI Security Business",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/zscaler-zs-depressed-stock-opportunity-114031388.html",
-          "published": "2026-09-12T11:40:31Z",
-          "popularity": 52,
-          "summary": "Looking ahead, the company anticipates fiscal Q1 revenue in the range of $935 million to $939 million. The question is whether the company can add a second growth engine focused on AI security without fumbling execution and hurting the core business. The number of hedge funds holding Zscaler, Inc. (NASDAQ:ZS) stock increased to 52 in Q2 from 46 in Q1."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "NVIDIA and Digital Realty\u2019s Flexible AI Factory Faces a Test That More Funding Alone Can\u2019t Solve",
-          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-digital-realty-flexible-ai-131211843.html",
-          "published": "2026-09-12T13:12:11Z",
-          "popularity": 47,
-          "summary": "Learn more Emerald AI's $150 million financing brings fresh resources to a problem that connects NVIDIA Corporation (NASDAQ: NVDA ) and Digital Realty Trust, Inc. (NYSE: DLR ): making AI infrastructure operate within the power grid's constraints. Flexibility has to protect useful work The proposed approach coordinates computing workloads and onsite energy resources so a facility can adjust its electricity draw when the grid is under strain. NVIDIA Corporation (NASDAQ:NVDA) needs infrastructure that lets customers deploy more computing economically."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Ken Fisher Added to Cisco and Palo Alto Networks. Their AI Security Bets Face Different Tests",
-          "link": "https://finance.yahoo.com/technology/ai/articles/ken-fisher-added-cisco-palo-132214941.html",
-          "published": "2026-09-12T13:22:14Z",
-          "popularity": 42,
-          "summary": "Ken Fisher Added to Cisco and Palo Alto Networks. Ken Fisher Added to Cisco and Palo Alto Networks. Their AI Security Bets Face Different Tests Insider Monkey's tracked worksheet sample counted 101 Cisco holders in Q2 2026 versus 97 in Q1, and 89 Palo Alto holders versus 87."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Alibaba (BABA)\u2019s AI Bet Faces a $10.2 Billion Test",
-          "link": "https://finance.yahoo.com/technology/ai/articles/alibaba-baba-ai-bet-faces-133035025.html",
-          "published": "2026-09-12T13:30:35Z",
-          "popularity": 40,
-          "summary": "Learn more Alibaba Group Holding Limited (NYSE: BABA )'s race to amass vast sums of money to support its AI push led it to a recent $10.2 billion equity raise, drawing scrutiny from investors. Alibaba (BABA)\u2019s AI Bet Faces a $10.2 Billion Test Source: Pexels Why Alibaba Raised More Capital Alibaba Group Holding Limited (NYSE:BABA)'s equity raise has drawn scrutiny because the company already had more than $30 billion in net cash. Instead, it depends on whether deploying additional capital into AI creates enough value to justify stock dilution."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Silver price today, Friday, September 11, 2026: Silver prices turn negative leading up to CPI report",
-          "link": "https://finance.yahoo.com/personal-finance/investing/article/silver-price-today-friday-september-11-2026-silver-prices-turn-negative-leading-up-to-cpi-report-112252493.html",
-          "published": "2026-09-11T11:22:52Z",
-          "popularity": 40,
-          "summary": "Learn more: How to avoid taxes when investing in silver Price of silver chart Whether you're tracking the price of silver since last month or last year, the price-of-silver chart below shows the precious metal's value journey so far this year. ( SI=F ) Go deeper with AlphaSpace 65.19 +0.26 (+0.40%) At close: September 11 at 4:59:57 PM EDT More silver coverage from the Yahoo Finance team: 5 ways to invest in silver for beginners Silver price volatility: What to know and how to invest in 2026 Silver vs. gold: Which metal made investors more money in the last 50..."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "The Tax Math That Makes These Dividend Stocks Worth Much More Inside a Roth",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/tax-math-makes-dividend-stocks-141758936.html",
-          "published": "2026-09-12T14:17:58Z",
-          "popularity": 37,
-          "summary": "GOOD and SHIP also distribute ordinary income, and at the 37% bracket the annual Roth advantage on $40,000 in gross dividends reaches $14,800. Our analysts combed the entire stock market and named the ten best stocks to buy right now, and Gladstone Investment didn't make the cut. Concrete Actions If you hold GLAD, GAIN, LIEN, GOOD, SHIP, or any other BDC, REIT, or foreign shipping name in a taxable account, calculate your annual tax cost at your bracket before your next tax filing."
-        },
-        {
-          "source": "Yahoo Finance",
-          "title": "Bitcoin and ethereum prices today, Friday, September 11, 2026: Bitcoin falls below $77,000 with key inflation data on deck",
-          "link": "https://finance.yahoo.com/personal-finance/investing/article/bitcoin-and-ethereum-prices-today-friday-september-11-2026-bitcoin-falls-below-77000-with-key-inflation-data-on-deck-113905130.html",
-          "published": "2026-09-11T11:39:05Z",
+          "title": "Not Nvidia. Not Micron. This Dirt Cheap \u201cMagnificent Seven\u201d Stock Could Be the Biggest Winner of the Trillion-Dollar AI Race \u2013 Here\u2019s the Case.",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/not-nvidia-not-micron-dirt-223501021.html",
+          "published": "2026-09-12T22:35:01Z",
           "popularity": 35,
-          "summary": "Current price of bitcoin and ethereum Bitcoin The price of bitcoin this morning, Friday, September 11, 2026 , was 2.2% lower than Thursday's opening price. How to buy ethereum \u2014 and what to know before you do How to buy solana: A step-by-step guide Read More Want to buy a house with crypto? How to buy bitcoin."
+          "summary": "This is a group of top tech players with a track record of earnings growth, and each plays a role in the AI space. Alphabet's Google Search holds more than 90% of this market, and this is the key to the company's revenue strength. Why Alphabet stock has slipped In fact, if you're wondering why Alphabet's shares have dipped over the past few months, it's due to investors' concerns about the pace of AI spending -- this has weighed on other tech companies involved in the build-out, too."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Jim Cramer Said Robinhood Markets (NASDAQ:HOOD) Just Keeps On Growing",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-said-robinhood-markets-112158281.html",
-          "published": "2026-09-12T11:21:58Z",
-          "popularity": 33,
-          "summary": "Jim Cramer Said Robinhood Markets (NASDAQ:HOOD) Just Keeps On Growing Ramish Cheema Sat, September 12, 2026 at 7:21 AM EDT 3 min read HOOD -0.67% Trade HOOD on Coinbase Trading disclosure Trading disclosure The above button links to Coinbase. Learn more Financial markets platform Robinhood Markets (NASDAQ: HOOD ) is one of Cramer's favorite stocks. Since Robinhood Markets (NASDAQ:HOOD) is primarily a trading platform, the debate for the firm surrounds whether its business expansion can overcome the inherent cyclicality the stock is exposed to due to its market."
+          "title": "Palo Alto Networks (PANW)\u2019s AI Growth Faces a Higher Valuation Bar",
+          "link": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-panw-ai-215116717.html",
+          "published": "2026-09-12T21:51:16Z",
+          "popularity": 23,
+          "summary": "But It Faces a Higher Valuation Bar AI and Platformization Are Driving Growth Palo Alto Networks, Inc. (NASDAQ:PANW)'s revenue rose 34% YoY to $3.4 billion in fiscal 2026 fourth quarter. Growth Is Expected to Moderate by Fiscal Year-End The strongest challenge to the bull case is not that Palo Alto's AI opportunity is overstated. For fiscal 2027, Palo Alto expects NGS ARR growth of 22% to 23%, compared with 63% growth at the end of fiscal 2026."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Netskope\u2019s (NTSK) AI Security Push Is Already Paying Off",
-          "link": "https://finance.yahoo.com/technology/ai/articles/netskope-ntsk-ai-security-push-131420161.html",
-          "published": "2026-09-12T13:14:20Z",
-          "popularity": 32,
-          "summary": "Netskope's (NTSK) AI Security Push Is Already Paying Off A Platform Customers Keep Buying Into The core business is compounding in a way that shows up in nearly every metric. Where The Story Goes From Here Netskope's quarter showed a company growing revenue nearly 30% while also tightening its margins, a combination not every cybersecurity vendor still building out AI features can claim. The bear case is about timing: a billing transition, a still-ramping sales force, and a recent workforce reduction all point to a company still spending heavily to defend its future growth rate."
+          "title": "American Tower Sees 2026 Growth Trough Before 5G, AI and 6G Catalysts Lift Demand",
+          "link": "https://finance.yahoo.com/technology/articles/american-tower-sees-2026-growth-230156550.html",
+          "published": "2026-09-12T23:01:56Z",
+          "popularity": 20,
+          "summary": "2026 is expected to be American Tower's organic growth trough , with tenant billings growth projected to accelerate in 2027 as Dish Network churn fades and carrier network investment improves. With churn of about 1%, he said this supports organic tenant billings growth of roughly 4.5%, excluding Dish. Smith estimated that Dish owes American Tower between $1 billion and $2 billion based on the net present value of future leasing, while American Tower's potential share of an escrow recovery could be roughly $500 million to $600 million."
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Mortgage and refinance interest rates today, Saturday, September 12, 2026: Mortgage rates up for the second straight day",
+          "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-saturday-september-12-2026-mortgage-rates-up-for-the-second-straight-day-100000822.html",
+          "published": "2026-09-12T10:00:00Z",
+          "popularity": 17,
+          "summary": "A 30-year fixed term comes with a higher rate than a shorter fixed term, and it's higher than the intro rate to a 30-year ARM. You'll also pay much more in interest over the life of your loan due to both the higher rate and the longer term. The main advantage is that the introductory rate is usually lower than what you'll get with a 30-year fixed rate, so your monthly payments will be lower."
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "GE Aerospace (GE)\u2019s $12 Billion CPP Acquisition Puts Its Growth Strategy to the Test",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/ge-aerospace-ge-12-billion-223833187.html",
+          "published": "2026-09-12T22:38:33Z",
+          "popularity": 16,
+          "summary": "GE Aerospace (GE)\u2019s $12 Billion CPP Acquisition Puts Its Growth Strategy to the Test rommma/Shutterstock.com Why GE Aerospace Is Buying CPP Engine manufacturers like GE Aerospace (NYSE:GE) are struggling to keep pace with surging demand due to supply chain constraints. GE Aerospace (NYSE:GE) will fund the acquisition with a mix of cash on hand and debt. It is that CPP fails to remove enough of the production constraint to justify the premium GE is paying for it."
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Best CD rates today, Saturday, September 12, 2026: Lock in up to 4.35% APY with an 18-month CD",
+          "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-saturday-september-12-2026-lock-in-up-to-435-apy-with-an-18-month-cd-100000342.html",
+          "published": "2026-09-12T10:00:00Z",
+          "popularity": 16,
+          "summary": "Best CD rates today, Saturday, September 12, 2026: Lock in up to 4.35% APY with an 18-month CD Find out how much you could earn by locking in a CD rate today. Read More The best CD rates for September 2026: Earn up to 4.35% APY We identified the best CD rates and accounts available today based on interest rates, fees, and more. Best 1-year CD rates for September 2026: Lock in up to 4.15% APY Compare today's best 1-year CD rates, see which banks offer the highest yields, and learn how to lock in a guaranteed return on your..."
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Salesforce Inc. (CRM)\u2019s Potential Listen Labs Acquisition Could Boost Its Agentic AI Strategy",
+          "link": "https://finance.yahoo.com/technology/ai/articles/salesforce-inc-crm-potential-listen-220558304.html",
+          "published": "2026-09-12T22:05:58Z",
+          "popularity": 15,
+          "summary": "The potential deal would extend Salesforce's aggressive M&A strategy as the company seeks to expand its generative and agentic AI capabilities. Salesforce Inc. (CRM)\u2019s Potential Listen Labs Acquisition Could Boost Its Agentic AI Strategy Kritchanut/Shutterstock.com Strengthening Agentforce With Customer Intelligence The potential acquisition could be particularly valuable for Salesforce Agentforce, the company's platform for building and deploying AI agents. By combining structured CRM data with unstructured information from customer conversations and interviews, Salesforce could give its AI agents a more comprehensive view of the customer."
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "Nvidia (NVDA)\u2019s 2 GW Australia AI Push Could Deepen Its Infrastructure Advantage",
+          "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-nvda-2-gw-australia-220311518.html",
+          "published": "2026-09-12T22:03:11Z",
+          "popularity": 15,
+          "summary": "Learn more NVIDIA Corporation (NASDAQ: NVDA ) is expanding its global AI infrastructure ambitions, with Australia emerging as an important new market for its growing portfolio of GPUs, CPUs, networking products, and AI software. While the buildout is designed to meet Australia's growing demand for AI computing, it could also create a significant new source of demand for Nvidia's hardware and software ecosystem. It is part of the company's broader strategy to embed its hardware, software, networking, and infrastructure architecture into the global AI computing ecosystem."
+        },
+        {
+          "source": "Yahoo Finance",
+          "title": "AI Agents Create Their Own Monitoring Problem. Datadog and Dynatrace Are Racing to Own It",
+          "link": "https://finance.yahoo.com/technology/ai/articles/ai-agents-create-own-monitoring-225626156.html",
+          "published": "2026-09-12T22:56:26Z",
+          "popularity": 14,
+          "summary": "Learn more AI coding agents are supposed to make software cheaper to build. Management described an emerging \"inference economy\": more AI applications and agents mean more activity that customers need to monitor. The deciding question is whether autonomous agents prevent enough problems to reduce monitoring, or create enough software activity to make observability a larger machine-to-machine market."
         }
       ]
     },
@@ -177,82 +177,82 @@
       "items": [
         {
           "source": "MarketWatch",
-          "title": "Salesforce\u2019s stock has been riding a wave of AI optimism. Here\u2019s what Wall Street wants to see next.",
-          "link": "https://www.marketwatch.com/story/salesforces-stock-has-been-riding-a-wave-of-ai-optimism-heres-what-wall-street-wants-to-see-next-72f20e95?mod=mw_rss_topstories",
-          "published": "Fri, 11 Sep 2026 20:44:00 GMT",
-          "popularity": 47,
-          "summary": "Salesforce\u2019s Dreamforce conference next week could offer a glimpse of how its recently announced Claudeforce partnership with Anthropic will play out."
+          "title": "Elon Musk backs Anthropic\u2019s call to slow down AI progress before rogue bots take over the entire internet",
+          "link": "https://www.marketwatch.com/story/elon-musk-backs-anthropics-call-to-slow-down-ai-progress-before-rogue-bots-take-over-the-entire-internet-46f12d98?mod=mw_rss_topstories",
+          "published": "Sat, 12 Sep 2026 17:20:00 GMT",
+          "popularity": 29,
+          "summary": "Leaders of major AI companies say they agree with Anthropic CEO Dario Amodei, who just called for the tech industry to move more slowly with model development."
         },
         {
           "source": "MarketWatch",
-          "title": "Oracle shook off fears about AI spending, but its stock still loses ground",
-          "link": "https://www.marketwatch.com/story/oracle-shares-are-climbing-after-results-what-wall-street-analysts-are-saying-now-0d4517ae?mod=mw_rss_topstories",
-          "published": "Fri, 11 Sep 2026 20:45:00 GMT",
-          "popularity": 35,
-          "summary": "\u201cSeveral of Oracle\u2019s bear cases were addressed head on\u201d in the latest earnings report, according to an analyst."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "Marvell is sitting on an incredibly \u2018sticky\u2019 business that could help it unlock a $30 billion opportunity",
-          "link": "https://www.marketwatch.com/story/marvell-is-sitting-on-an-incredibly-sticky-business-that-could-help-it-unlock-a-30-billion-opportunity-caa6c83f?mod=mw_rss_topstories",
-          "published": "Fri, 11 Sep 2026 21:16:00 GMT",
-          "popularity": 27,
-          "summary": "Marvell is best known for making custom chips \u2014 but an analyst notes there\u2019s arguably more potential in supporting components and optical networking."
+          "title": "\u2018I still don\u2019t have my MRI\u2019: My health insurer canceled my plan without warning. Is that legal?",
+          "link": "https://www.marketwatch.com/story/i-still-dont-have-my-mri-my-health-insurer-canceled-my-plan-without-warning-is-that-legal-02143710?mod=mw_rss_topstories",
+          "published": "Sat, 12 Sep 2026 16:01:00 GMT",
+          "popularity": 23,
+          "summary": "\u201cIt wasn\u2019t an ACA plan, but it was meaningfully cheaper than anything I could find on the ACA exchange.\u201d"
         },
         {
           "source": "MarketWatch",
           "title": "The Fed could raise interest rates three times. Here\u2019s where the market could face the stiffest test.",
           "link": "https://www.marketwatch.com/story/the-fed-could-raise-interest-rates-three-times-heres-where-the-market-could-face-the-stiffest-test-757872a1?mod=mw_rss_topstories",
           "published": "Fri, 11 Sep 2026 23:54:00 GMT",
-          "popularity": 23,
+          "popularity": 21,
           "summary": "Economists note that the Fed historically has not been content to raise rates only once."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "\u2018I still don\u2019t have my MRI\u2019: My health insurer canceled my plan without warning. Is that legal?",
-          "link": "https://www.marketwatch.com/story/i-still-dont-have-my-mri-my-health-insurer-canceled-my-plan-without-warning-is-that-legal-02143710?mod=mw_rss_topstories",
-          "published": "Sat, 12 Sep 2026 12:00:00 GMT",
-          "popularity": 22,
-          "summary": "\u201cIt wasn\u2019t an ACA plan, but it was meaningfully cheaper than anything I could find on the ACA exchange.\u201d"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "Tesla could transform the trucking business \u2014 and capitalize on high diesel prices",
-          "link": "https://www.marketwatch.com/story/tesla-could-transform-the-trucking-business-and-capitalize-on-high-diesel-prices-e4c48d79?mod=mw_rss_topstories",
-          "published": "Fri, 11 Sep 2026 20:49:00 GMT",
-          "popularity": 20,
-          "summary": "The EV maker aims to finally kick its long-awaited Semi truck into high gear \u2014 unlocking a potentially huge opportunity, according to Morgan Stanley."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "\u2018I\u2019m the executor\u2019: My two siblings and I inherited an IRA. Can we just cash it out?",
-          "link": "https://www.marketwatch.com/story/im-the-executor-my-two-siblings-and-i-inherited-an-ira-can-we-just-cash-it-out-dafc5b8d?mod=mw_rss_topstories",
-          "published": "Sat, 12 Sep 2026 11:00:00 GMT",
-          "popularity": 15,
-          "summary": "\u201cAm I required to create three new inherited IRAs so that the firm can divide it equally?\u201d"
         },
         {
           "source": "MarketWatch",
           "title": "My 87-year-old mother wants to pay for my brother\u2019s kids\u2019 education. I don\u2019t have children. How is that fair?",
           "link": "https://www.marketwatch.com/story/my-87-year-old-mother-wants-to-pay-for-my-brothers-kids-education-i-dont-have-children-is-that-fair-b647a4bd?mod=mw_rss_topstories",
           "published": "Sat, 12 Sep 2026 14:01:00 GMT",
-          "popularity": 13,
+          "popularity": 19,
           "summary": "\u201cOver the years, my mother and I have supplemented his income.\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Marvell is sitting on an incredibly \u2018sticky\u2019 business that could help it unlock a $30 billion opportunity",
+          "link": "https://www.marketwatch.com/story/marvell-is-sitting-on-an-incredibly-sticky-business-that-could-help-it-unlock-a-30-billion-opportunity-caa6c83f?mod=mw_rss_topstories",
+          "published": "Fri, 11 Sep 2026 21:16:00 GMT",
+          "popularity": 19,
+          "summary": "Marvell is best known for making custom chips \u2014 but an analyst notes there\u2019s arguably more potential in supporting components and optical networking."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Tesla could transform the trucking business \u2014 and capitalize on high diesel prices",
+          "link": "https://www.marketwatch.com/story/tesla-could-transform-the-trucking-business-and-capitalize-on-high-diesel-prices-e4c48d79?mod=mw_rss_topstories",
+          "published": "Fri, 11 Sep 2026 20:49:00 GMT",
+          "popularity": 15,
+          "summary": "The EV maker aims to finally kick its long-awaited Semi truck into high gear \u2014 unlocking a potentially huge opportunity, according to Morgan Stanley."
         },
         {
           "source": "MarketWatch",
           "title": "I want to pay for every customer at my late husband\u2019s favorite restaurant on his birthday. Could this backfire?",
           "link": "https://www.marketwatch.com/story/on-my-late-husbands-birthday-i-want-to-pay-for-every-customer-at-his-favorite-restaurant-is-this-a-good-idea-a2748ccc?mod=mw_rss_topstories",
           "published": "Sat, 12 Sep 2026 13:00:00 GMT",
-          "popularity": 13,
+          "popularity": 11,
           "summary": "\u201cI\u2019m concerned that my card issuers might freeze or flag the cards when they suddenly see an extraordinary number of transactions.\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "\u2018I\u2019m the executor\u2019: My two siblings and I inherited an IRA. Can we just cash it out?",
+          "link": "https://www.marketwatch.com/story/im-the-executor-my-two-siblings-and-i-inherited-an-ira-can-we-just-cash-it-out-dafc5b8d?mod=mw_rss_topstories",
+          "published": "Sat, 12 Sep 2026 15:00:00 GMT",
+          "popularity": 10,
+          "summary": "\u201cAm I required to create three new inherited IRAs so that the firm can divide it equally?\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Why OpenAI\u2019s Sam Altman says an IPO isn\u2019t in the cards this year",
+          "link": "https://www.marketwatch.com/story/why-openais-sam-altman-says-an-ipo-isnt-in-the-cards-this-year-229de89c?mod=mw_rss_topstories",
+          "published": "Sat, 12 Sep 2026 21:50:00 GMT",
+          "popularity": 9,
+          "summary": "Concerns about AI safety have ramped up, and OpenAI\u2019s CEO says now would be an \u2018ill-advised\u2019 time for the ChatGPT creator to go public"
         },
         {
           "source": "MarketWatch",
           "title": "This investment is safe from both Trump and the Democrats \u2014 and it pays 4.7%",
           "link": "https://www.marketwatch.com/story/this-investment-is-safe-from-both-trump-and-the-democrats-and-it-pays-4-7-4b76c2f3?mod=mw_rss_topstories",
           "published": "Fri, 11 Sep 2026 22:06:00 GMT",
-          "popularity": 12,
+          "popularity": 7,
           "summary": "This investment is safe from both Trump and the Democrats \u2014 and it pays 4.7%"
         }
       ]
@@ -262,83 +262,83 @@
       "items": [
         {
           "source": "CNBC",
-          "title": "Cramer\u2019s week ahead: Falling oil could help stocks but Fed is the next big test",
-          "link": "https://www.cnbc.com/2026/09/11/cramers-week-ahead-falling-oil-fed.html",
-          "published": "Fri, 11 Sep 2026 22:35:09 GMT",
-          "popularity": 36,
-          "summary": "CNBC\u2019s Jim Cramer said falling oil prices helped fuel Friday\u2019s rebound, but warned next week\u2019s Federal Reserve meeting will be the next test for stocks."
-        },
-        {
-          "source": "CNBC",
           "title": "Oracle's Larry Ellison adopts trading plan to sell up to $7.5 billion worth of stock",
           "link": "https://www.cnbc.com/2026/09/11/larry-ellison-50-million-trading-plan.html",
           "published": "Sat, 12 Sep 2026 01:36:02 GMT",
-          "popularity": 35,
+          "popularity": 44,
           "summary": "Oracle founder Larry Ellison, the world's seventh-richest person, can sell up to 50 million of his shares in the software company under a new trading plan."
         },
         {
           "source": "CNBC",
-          "title": "Sub-$100 smartphones becoming a rarity as AI memory prices soar",
-          "link": "https://www.cnbc.com/2026/09/11/cheap-china-smartphones-rare-memory-ai-costs.html",
-          "published": "Fri, 11 Sep 2026 11:59:39 GMT",
-          "popularity": 35,
-          "summary": "The days of the sub-$100 smartphone may be numbered, including in China."
+          "title": "Larry Ellison nixes plan to offload up to $7.5 billion worth of Oracle stock",
+          "link": "https://www.cnbc.com/2026/09/12/larry-ellison-nixes-plan-to-offload-up-to-7point5-billion-worth-of-oracle-stock-.html",
+          "published": "Sat, 12 Sep 2026 17:14:56 GMT",
+          "popularity": 43,
+          "summary": "Oracle founder Larry Ellison has canceled his plan to sell up to $7.5 billion worth of stock in the software company."
         },
         {
           "source": "CNBC",
-          "title": "Managers are using AI for one of work's toughest tasks: Difficult employee conversations",
-          "link": "https://www.cnbc.com/2026/09/12/ai-manager-coaching-employee-feedback-performanc-review.html",
-          "published": "Sat, 12 Sep 2026 14:32:08 GMT",
+          "title": "OpenAI rules out IPO this year as Altman, Musk & Amodei warn AI is moving too fast",
+          "link": "https://www.cnbc.com/2026/09/12/anthropics-amodei-proposes-plan-to-slow-the-pace-of-advancing-ai-capabilities.html",
+          "published": "Sat, 12 Sep 2026 23:20:43 GMT",
           "popularity": 29,
-          "summary": "AI tools let managers rehearse difficult conversations about performance, pay and layoffs, but experts say privacy safeguards and human judgment are essential."
+          "summary": "Altman's IPO comments and Amodei's public call for more careful pacing of AI development cap a week of loud AI warnings."
+        },
+        {
+          "source": "CNBC",
+          "title": "Stocks stumble on inflation fears, but 2 of our names give us reasons to stay bullish",
+          "link": "https://www.cnbc.com/2026/09/12/stocks-stumble-on-inflation-fears-but-2-names-give-us-reasons-to-stay-bullish.html",
+          "published": "Sat, 12 Sep 2026 14:37:07 GMT",
+          "popularity": 23,
+          "summary": "Stocks came under pressure last week as surging oil prices and bond yields stoked renewed concerns about inflation and the Fed's next move."
         },
         {
           "source": "CNBC",
           "title": "College sticker prices keep rising. Why many schools are still under financial strain",
           "link": "https://www.cnbc.com/2026/09/12/college-costs-top-100000-as-tuition-discounts-strain-schools.html",
           "published": "Sat, 12 Sep 2026 13:30:01 GMT",
-          "popularity": 25,
+          "popularity": 20,
           "summary": "Even with soaring price tags, a growing number of private colleges are in financial distress."
         },
         {
           "source": "CNBC",
-          "title": "Trump sees Iran war ending soon after mid-term elections, predicts oil prices will then fall sharply",
-          "link": "https://www.cnbc.com/2026/09/12/trump-sees-iran-war-ending-very-soon-oil-prices-then-falling.html",
-          "published": "Sat, 12 Sep 2026 13:02:15 GMT",
-          "popularity": 25,
-          "summary": "Oil prices retreated on Friday on hopes of a resumptions in negotiations, but notched sharp weekly gains after soaring above $100 a barrel."
+          "title": "Inflation is outpacing wage growth again, squeezing Americans\u2019 paychecks",
+          "link": "https://www.cnbc.com/2026/09/12/inflation-is-outpacing-wage-growth-again-squeezing-americans-paychecks.html",
+          "published": "Sat, 12 Sep 2026 12:49:15 GMT",
+          "popularity": 19,
+          "summary": "In August, consumer prices rose 3.4% over the past year while wages increased just 3.1%."
         },
         {
           "source": "CNBC",
-          "title": "Social Security COLA for 2027 may be 3.5% to 3.6%, new estimates show \u2014 the highest in 3 years",
-          "link": "https://www.cnbc.com/2026/09/11/social-security-cola-2027-estimate.html",
-          "published": "Fri, 11 Sep 2026 18:07:21 GMT",
-          "popularity": 23,
-          "summary": "New government inflation data points to a higher Social Security cost-of-living adjustment for 2027. Here's what experts estimate the change may be."
+          "title": "Cramer: This market has eerie parallels with 2018. Here's what investors should do",
+          "link": "https://www.cnbc.com/2026/09/11/cramer-market-eerie-parallels-2018-what-it-means-for-investors.html",
+          "published": "Fri, 11 Sep 2026 23:09:35 GMT",
+          "popularity": 19,
+          "summary": "CNBC's Jim Cramer sees parallels between today\u2019s market and the fall of 2018, when rising rates and geopolitical tensions preceded a 20% S&amp;P 500 sell-off."
         },
         {
           "source": "CNBC",
-          "title": "UAE plans $46 billion investment in Germany, with data centers a key focus",
-          "link": "https://www.cnbc.com/2026/09/11/uae-germany-investment-data-centers.html",
-          "published": "Fri, 11 Sep 2026 13:56:12 GMT",
-          "popularity": 23,
-          "summary": "The UAE plans to invest 40 billion euros ($46.4 billion) in Germany, with data center infrastructure a key part of the package."
+          "title": "GM plans U.S. battery development as Trump's DOT attacks Ford for China ties",
+          "link": "https://www.cnbc.com/2026/09/12/gm-us-battery-development-ford-china-ties.html",
+          "published": "Sat, 12 Sep 2026 12:00:01 GMT",
+          "popularity": 15,
+          "summary": "Most battery cells currently rely on raw materials from China. GM is seeking to establish domestic supply chains both for EVs and energy storage."
         },
         {
           "source": "CNBC",
-          "title": "25 years after 9/11, the U.S. starts rolling back travel restrictions, from liquids to gate access",
-          "link": "https://www.cnbc.com/2026/09/11/9/11-anniversary-air-travel.html",
-          "published": "Fri, 11 Sep 2026 11:00:01 GMT",
-          "popularity": 22,
-          "summary": "Years after 9/11, the U.S. government is walking back some security screenings as threats and technology evolve."
+          "title": "Dan Chung rebuilt a decimated Alger Management after 9/11. He's still finding the market's winners",
+          "link": "https://www.cnbc.com/2026/09/11/dan-chung-rebuilt-a-decimated-alger-management-after-9/11-hes-still-finding-the-markets-winners.html",
+          "published": "Fri, 11 Sep 2026 20:21:01 GMT",
+          "popularity": 15,
+          "summary": "The CEO and chief investment officer at Fred Alger Management survived the attack by chance. He was tasked with reconstruction after 35 staffers died."
         },
         {
           "source": "CNBC",
-          "title": "Wealthy investors are pouring billions into this new tax strategy despite risks",
-          "link": "https://www.cnbc.com/2026/09/11/wealthy-investors-tax-aware-long-short-strategies.html",
-          "published": "Fri, 11 Sep 2026 15:54:22 GMT",
-          "popularity": 21,
-          "summary": "Total assets invested in so-called tax-aware long-short strategies \u2014 or TALS \u2014 have surged to more than $170 billion, according to Tax Alpha Insider."
+          "title": "Construction robots are tackling America's housing shortage, but we're a long way from humanoid homebuilders",
+          "link": "https://www.cnbc.com/2026/09/12/housing-shortage-home-construction-robots.html",
+          "published": "Sat, 12 Sep 2026 13:52:03 GMT",
+          "popularity": 10,
+          "summary": "America's housing market is short inventory and workers, pressuring home affordability. Constructions robots are reality, but to date not humanoid homebuilders."
         }
       ]
     },
@@ -347,83 +347,83 @@
       "items": [
         {
           "source": "Google News",
-          "title": "Jim Cramer Provided Live Commentary For This AI Stock\u2019s Post Earnings Share Price Movement - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQczcwVXBIalE2WWd0OTBFYjNWU0dXMmtETk5nd0w0dHg4VXZJNnhBSF9lWWp0Yjl2czQyclljQ1R2WmRHc3pQand4SHc3bFVUbmlyY1NpcjVJNXFKb1IyV3E3dEJXZS1EQzZFcGktRXJHUHZLdHFScXRrRTBmc2NuNnZoOUZBQkZMd0FyUmtLM0hKbFZTb3hLZGsxYkJveExrVVE?oc=5",
-          "published": "Sat, 12 Sep 2026 10:49:43 GMT",
-          "popularity": 160,
-          "summary": "Jim Cramer Provided Live Commentary For This AI Stock\u2019s Post Earnings Share Price Movement &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Is Zscaler (ZS)\u2019s Depressed Stock Opportunity Or Warning? Answer May Lie in Emerging AI Security Business - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPZWU3UzNkbzA1M21kTHYxOVh1d3gzT0NCNnBUNG52NUdlR0dnSEZ0STEyblBGay1JVE9BdXFmc1Z2OGd6UXk4YWo1TFB3ay1WalM3ZmVybUMydExPOUEyOGN4RlFHWk55TFUzWGFTcUpVNXZsZFlFNkd3M29zRDRPVWV5Z2VUZElGcG45Q0lNS0pOWmFyX19hQURMNTJENkhYajRMSldn?oc=5",
-          "published": "Sat, 12 Sep 2026 11:40:31 GMT",
-          "popularity": 148,
-          "summary": "Is Zscaler (ZS)\u2019s Depressed Stock Opportunity Or Warning? Answer May Lie in Emerging AI Security Business &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Jim Cramer Turned Out Right For This Particular AI Stock That\u2019s Up Since Earnings - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPS3loYUN1bU1pV1dFdkh5bXl5akJqbVRZd052SmQ0UWdwblpRa181N2NFQ3F0d1BLMno2NVB5c0p6UERuZDU3UFppZ1NJNG5XNXlDeWtEVjB3bXNKT1BZTVdBX1VFal9kZmRWalNvVjQycnFOaDNDUDhVZ0ZSMUx2SXdDaU53X1Y3TFFIRjhldGVDNThrTGZJX3BEY3o?oc=5",
-          "published": "Sat, 12 Sep 2026 10:56:48 GMT",
-          "popularity": 145,
-          "summary": "Jim Cramer Turned Out Right For This Particular AI Stock That\u2019s Up Since Earnings &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Jim Cramer Might Come Back To This AI Stock Later - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQX0ZNMXVjakFxNEtZLVZCNEw4T0R3VW1rMUstNnFXcC14eElnMWRmYkxJOW1KZm4tanRHSlNtZVJ1cFRnMERrcFF3U2FNRzhjS1YzcTMtamlUaW01Q2pYazNvZ3hVZC00ZW1sNk8wRU5RRzhxX3hGYmFUNklRTFRLQllNUWhXSzM0MnU2dUU0ZUk3U0RGOFE?oc=5",
-          "published": "Sat, 12 Sep 2026 10:57:59 GMT",
-          "popularity": 140,
-          "summary": "Jim Cramer Might Come Back To This AI Stock Later &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Is a Stock Market Crash Looming Under President Donald Trump? Nearly 156 Years of History Offers Up an Unpleasant Truth for Wall Street. - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPRFNEWVN2c3A5c0o2N0FXWHItaHRseXFQdlFHdW5jRGRTU3U5UmswSExRV3Ewb21hSlZFaThQdmVSOXJUbVZjaDVkc1JwNVhtakFjS0lPbnctZU5ua25TTWxydDJ5cnVBSWthV3hSbjhTVGhxeXNZUXZQOEdzYnpIV0YtZGdzcGVxQ2diQTB2RG5hc0MteHdmN1RWakFZQQ?oc=5",
-          "published": "Sat, 12 Sep 2026 08:26:01 GMT",
-          "popularity": 140,
-          "summary": "Is a Stock Market Crash Looming Under President Donald Trump? Nearly 156 Years of History Offers Up an Unpleasant Truth for Wall Street. &nbsp;&nbsp; Yahoo Finance"
+          "title": "Not Nvidia. Not Micron. This Dirt Cheap \u201cMagnificent Seven\u201d Stock Could Be the Biggest Winner of the Trillion-Dollar AI Race \u2013 Here\u2019s the Case. - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNTEJxdXgzVHE3TklELU16dkxCVUVoM0Frbk1TOTloRzJzakpnZnJqS1VXRGxxMXVLRzdmUTYySWR2Z0xUWTU1Ylh5TFoxOXdGdk5yc0dGTF9UVzNyYzFpZm5TOUVkZXp4OVFqVjhKTjVMM3Uwb3JremJ5THQ1ekVCa0FDZWhsT1gxa1FPRXBXUXhJYkZpdXc?oc=5",
+          "published": "Sat, 12 Sep 2026 22:35:01 GMT",
+          "popularity": 91,
+          "summary": "Not Nvidia. Not Micron. This Dirt Cheap \u201cMagnificent Seven\u201d Stock Could Be the Biggest Winner of the Trillion-Dollar AI Race \u2013 Here\u2019s the Case."
         },
         {
           "source": "Google News",
           "title": "The S&P 500 Trades at 25x Earnings. This Dividend ETF Is Beating It With Stocks Trading at Much Lower Valuations - Yahoo Finance",
           "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOc3NidTU1VGNBNTlpNWwzdXQ4WnhuRUNBRWFHVl9iOU82alZQVmxwV0FNcWFVX2tIenpmcWQ3dV9XMGxyOE50RGdEQWlDeHpVaHExdmxZbG53VXduak5IelFyckFfeHBCbHJzMHgtMERURHUxbkNBd3VDei15YjVCN3JVTEp4dTh0MDZGanYzSXNtdm9N?oc=5",
           "published": "Sat, 12 Sep 2026 10:36:59 GMT",
-          "popularity": 135,
+          "popularity": 89,
           "summary": "The S&amp;P 500 Trades at 25x Earnings. This Dividend ETF Is Beating It With Stocks Trading at Much Lower Valuations &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Warren Buffett Loves Wide Moats: 3 AI Infrastructure Stocks That Fit the Bill - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNalBmQ2hIQWlNVk1xbEJLc0ZrcExQRkJiTmJCd2ZxZnd0U1gtRGdUY1FPSzdybmZULTE3UXR6Mlc2YXVXd21vOHdYRGM1LVpkWG5XMklRdkRMX0QxRHloZXUzRHJxV1FndUMxanByRFJmTjRKVE8tbW1ESURNSWt1U1U2WHRzNFhzLVhybzRaaVpyblZ2U1lBenJxNA?oc=5",
-          "published": "Sat, 12 Sep 2026 09:20:00 GMT",
-          "popularity": 133,
-          "summary": "Warren Buffett Loves Wide Moats: 3 AI Infrastructure Stocks That Fit the Bill &nbsp;&nbsp; Yahoo Finance"
+          "title": "Jim Cramer Flips the Script: Why Older Investors Should Ditch Growth Stocks for 30-Year Treasuries - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVFRYa1ZFZ016cWNuU01FZHByYVpWWGdFN1d6b0Z0VUZnZkdfdlhnVTNUZFZkWjZkQ0hmV1ItRVJ5NFRXXzI0YWlhOXhNUE5xMEdpWi1HUTlENEhTZ2t1OTBUQXlHeEE0bWRfd05uTUpaN2lvY2syN20zYXBQYzkyUUxQdHpHOXhKU3JtZmkxbFY1eFpPeVB3?oc=5",
+          "published": "Sat, 12 Sep 2026 16:39:43 GMT",
+          "popularity": 87,
+          "summary": "Jim Cramer Flips the Script: Why Older Investors Should Ditch Growth Stocks for 30-Year Treasuries &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "1 Top Warren Buffett Stock for Dividend Investors - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPV3hOQ2tGU1VoYW9WVk5TRGJveXZJSTRqbnk0YXlwZHdDVkd2TzgxZTk5YUMwUGxOV2FGZDI0VFRxS0xKNnluZkI4N1NlREtHVXVCWHFKWUxsZDRtNGlZUzVTV0d3R3dpdU1VQ0t4ZUZkX0xiNlRrYzZtelBOTnN2TGRWWFE5bG1ETnBYWVVKbUdfX0R4U3c?oc=5",
-          "published": "Sat, 12 Sep 2026 08:35:00 GMT",
-          "popularity": 125,
-          "summary": "1 Top Warren Buffett Stock for Dividend Investors &nbsp;&nbsp; Yahoo Finance"
+          "title": "Deckers Outdoor (DECK) Stock Looks Below Fair Value On Cash Flow And Earnings - simplywall.st",
+          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZlZ6Wm9LYW1vTHVRMmt5bzlwc1Via0p5Z21nNDAyTl9IWlliN1NTeEpOS2h2MENFc19UTlVuV0RuNTVpX3kzbklhaVJBM2d6WEZLZVhNakYyY1NjTDcybWk2aEVKUUtrNTQ3RmFqNDd5T1ViUzFqRDgtYTVja1Byb0pndEJnY1ZhVWhWZUJiTFpQZ1l5b0dKbTJQMHZFLTZiclBqV3ZreV9EYUpINEpsNldfbURiNkZqd21BZEt5TnV0UlNXNXdaeW9ReFpkYXRpYTR3NmlZVHbSAd4BQVVfeXFMT3d3UlR2QjJlTXRTTnpLdEhTekRWdmR5ZmpIWVpYY0ptX0RZMGRMbEwxTUdNanpzbGZnam85SVA2T1BZT2NGdDFlQXdIUEFKNXdRUVVab2RoeVllM3NJMGZrRjRyVUdSN2pmYTJHbWRTYko3WWlyTTFLb09GRWlLVE9NMnV4RmNlem91d3RTSXM2V19MM0RxZDBWMHhmMm9FOG9TcXphNTQ2TWtoTjAzRW9SWU4yT2RDM1ZKbGNjOXpuaWhOZzdBeWppUllYMWw3UTFFU0VQcXY2b1B3d3Z3?oc=5",
+          "published": "Sat, 12 Sep 2026 23:53:04 GMT",
+          "popularity": 86,
+          "summary": "Deckers Outdoor (DECK) Stock Looks Below Fair Value On Cash Flow And Earnings &nbsp;&nbsp; simplywall.st"
         },
         {
           "source": "Google News",
-          "title": "Jim Cramer Names Amazon (AMZN) a \u201cSleep-at-Night Growth Stock\u201d - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZTdPNW5OVlA2czhOTkF6azJZS0tBVENQUzhNYVVWLV9SYzVqbU9GWm1wZFAtNGg5MGZfMWtmQTM1cFBHbDR5RDJ2d2U2azlhODdHSmNvbE5CMWIxa1NHYnN1djl6UGV3V2tMQXA1TGx1d2kxU0kxdHJiaklVc1BZdlZkUEo5SHVSYUR6bmx0TldMWXZrZGFwYg?oc=5",
-          "published": "Sat, 12 Sep 2026 10:54:32 GMT",
-          "popularity": 122,
-          "summary": "Jim Cramer Names Amazon (AMZN) a \u201cSleep-at-Night Growth Stock\u201d &nbsp;&nbsp; Yahoo Finance"
+          "title": "Jim Cramer Doubles Down on This $252B AI Stock: \u201cYou Have to Buy\u201d Every Dip - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYWR0M0E2WERic0VmamUyZUdPMzFNcEtCWnRkS2Z5RG1HOG0yT3h5ZmpqSUxJbVAyMTRyeFhLYjhsQTJxb2UteTFqODVNWHEzYTBGb0k1dEtNWkFmVGVzem9ZR2RrbW5tNlktcTN1Q2I4MHdXelpFN2s5WTBzUnpMYVZ1bDdQSFh0UFVOZHo2YVJCVTJFY1IyeA?oc=5",
+          "published": "Sat, 12 Sep 2026 17:56:53 GMT",
+          "popularity": 82,
+          "summary": "Jim Cramer Doubles Down on This $252B AI Stock: \u201cYou Have to Buy\u201d Every Dip &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Will Midterm Elections Cause the Stock Market to Plunge? 75 Years of History Offer an Unexpected Answer. - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWlRCZElyWEVlR29TbGIxSVN2VXotR1N6ZmJnUXo5SGdMS3VZYmxxckdiZkVmc3ExUHlLZUNjVFdMd3psaTFXRTNEaUNfVWdSQmhSRmFKaFh3M1R4RUtWYlRaSWlvYnlKaEVnWFBFeVl0Z0hXRDczUDlxWDZ2UmdxZWVsRDZCNGw3WkxnV2hwZ2hnVTVmX1U0X2w3eWZ2Y05ER0tN?oc=5",
-          "published": "Sat, 12 Sep 2026 13:26:01 GMT",
-          "popularity": 120,
-          "summary": "Will Midterm Elections Cause the Stock Market to Plunge? 75 Years of History Offer an Unexpected Answer. &nbsp;&nbsp; Yahoo Finance"
+          "title": "The Tax Math That Makes These Dividend Stocks Worth Much More Inside a Roth - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPenYzM3V0RjRDX3k1aXRNSzNwbU1WUHJDcUtFY3F3aDRLalllOEhURUZtM0tzZWVvZEU2OUhRMjJLUjhfelNsZ2FXVGFkYWl2eHAwaTJKYW40SFFUemxRcXlRcGNUX2FXaHp4aXl5RXZGb25scjlScFg4QXExMmR5X0NteFNIRFBVMk1sNlFoYzc2NXRRS3JfVE5DQQ?oc=5",
+          "published": "Sat, 12 Sep 2026 14:17:58 GMT",
+          "popularity": 80,
+          "summary": "The Tax Math That Makes These Dividend Stocks Worth Much More Inside a Roth &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Why stocks haven't tanked despite higher bond yields: Chart of the Day - Yahoo! Finance Canada",
+          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQUVZBbHRCRXVJeHRTMVBRelhjOXdFM2JwRWxtQl9sVmZkdWl1M1BkLVhobVZ5a3RSaDRJeVhMd0x2d2RyTUJSaVd0aDJpdGZOMHBwLXlsX1hsM05RQl9DSFVSUlF3YnFWRF91SG5xRkVieWpsV1AyM2lBdFNsVUttd2JpWjhhOGlkalpYc0N4TkFwTEZqdlluR1pyWnhlYzRQam9FUGFmMkUzNDZvdlRwajVJN1N4TmNm?oc=5",
+          "published": "Sat, 12 Sep 2026 12:33:46 GMT",
+          "popularity": 78,
+          "summary": "Why stocks haven't tanked despite higher bond yields: Chart of the Day &nbsp;&nbsp; Yahoo! Finance Canada"
+        },
+        {
+          "source": "Google News",
+          "title": "If a Stock Market Crash Is Coming, History Says This 1 Move Protects Investors Every Single Time - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQS02Q29NVXVkUTdscU9MNVZCejBWQ0Nld3cxcDVRR0EzU1NTaUxhMmdVTXdXTzlNSGJMUVFmMVltdGpvZWYwU1Mzc0FLVEdLeG9fSmMtdlo0MktJdXZLNy1XQU9FOC1aUXM4QUdjVGtBejQ0aGZRWEw0QnlqdjVpcERfbWtKMk9fNXpkdGtreTJzZGhkcHdFUVdtaEd6MHM?oc=5",
+          "published": "Sat, 12 Sep 2026 13:20:00 GMT",
+          "popularity": 77,
+          "summary": "If a Stock Market Crash Is Coming, History Says This 1 Move Protects Investors Every Single Time &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Why stocks haven't tanked despite higher bond yields: Chart of the Day - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNaGJybUFUaUQwLVJCR2ZMS0pRV2RnUC13c3dUOWtWNE5ZNl9UVExFcXpNb0c0eDZEdl9WRjh0OW9zY0JUQzJKSFZnZmEtNnBGWXNhbmVENjZXSEJOMGJyODd1anFjMUVRWGZoZDM3UlpVcUlpSjJQR05UcXc2ZnBxbGRQc1VVdURIRS1VLWl1NVFEU2s4amJhMzJYeGJuU2VORFBmVTdRUjRsWmZUM3U5cG1tNkU?oc=5",
+          "published": "Sat, 12 Sep 2026 12:33:46 GMT",
+          "popularity": 77,
+          "summary": "Why stocks haven't tanked despite higher bond yields: Chart of the Day &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "These 5 Boring Stocks Are Quietly Crushing the Market and Making Investors Rich - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYU5qRWhzOEtzeklZNlZHS29uLXdDUkpFbXhzQ3RDb0xLeC1NbGstdDNVc21EMTJkZ0VKaHFRM1V4LVZPWks3ankwWXM5aDdGZGFqZ1Q3b0lhb1hJV1gtalRodmg2ZU85MUg0d01nb2UwS0t2WkhmRTZ3am1FWDZRWUsxcFp5MUpIdDNmeHp0bGQxbHlTazdzVXpwVEFXdw?oc=5",
+          "published": "Sat, 12 Sep 2026 12:13:59 GMT",
+          "popularity": 77,
+          "summary": "These 5 Boring Stocks Are Quietly Crushing the Market and Making Investors Rich &nbsp;&nbsp; Yahoo Finance"
         }
       ]
     }
@@ -431,27 +431,27 @@
   "investing": [
     {
       "source": "Investing.com",
+      "title": "Anthropic CEO calls for slower AI development after security incidents",
+      "link": "https://www.investing.com/news/stock-market-news/anthropic-ceo-calls-for-slower-ai-development-after-security-incidents-4898664",
+      "published": "2026-09-12 14:47:40",
+      "popularity": 24,
+      "summary": "Anthropic CEO calls for slower AI development after security incidents"
+    },
+    {
+      "source": "Investing.com",
       "title": "J&J orthopedics unit draws Apollo interest in potential $20 billion deal, Bloomberg News reports",
       "link": "https://www.investing.com/news/stock-market-news/apollo-global-in-talks-to-acquire-jjs-orthopedics-unit-bloomberg-news-reports-4898542",
       "published": "2026-09-12 00:12:31",
-      "popularity": 25,
+      "popularity": 24,
       "summary": "J&J orthopedics unit draws Apollo interest in potential $20 billion deal, Bloomberg News reports"
     },
     {
       "source": "Investing.com",
       "title": "Canadian boycott of US products pushes grocers to adapt, explore new supply sources",
       "link": "https://www.investing.com/news/stock-market-news/canadian-boycott-of-us-products-pushes-grocers-to-adapt-explore-new-supply-sources-4898644",
-      "published": "2026-09-12 12:19:05",
-      "popularity": 19,
+      "published": "2026-09-12 16:06:23",
+      "popularity": 18,
       "summary": "Canadian boycott of US products pushes grocers to adapt, explore new supply sources"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Exclusive-Nvidia in talks to invest in Anthropic\u2019s mega IPO, sources say",
-      "link": "https://www.investing.com/news/stock-market-news/exclusivenvidia-in-talks-to-invest-in-anthropics-mega-ipo-sources-say-4898552",
-      "published": "2026-09-12 00:06:47",
-      "popularity": 15,
-      "summary": "Exclusive-Nvidia in talks to invest in Anthropic\u2019s mega IPO, sources say"
     },
     {
       "source": "Investing.com",
@@ -463,133 +463,133 @@
     },
     {
       "source": "Investing.com",
-      "title": "US declares end of largest recorded cyclosporiasis outbreak",
-      "link": "https://www.investing.com/news/stock-market-news/us-declares-end-of-largest-recorded-cyclosporiasis-outbreak-4898115",
-      "published": "2026-09-12 00:13:27",
-      "popularity": 14,
-      "summary": "US declares end of largest recorded cyclosporiasis outbreak"
-    },
-    {
-      "source": "Investing.com",
       "title": "Russian attacks on Kyiv petrol stations kill two, Ukrainian strikes kill three in Russia",
       "link": "https://www.investing.com/news/stock-market-news/russian-air-strikes-injure-two-cause-fire-in-9storey-apartment-building-in-kyiv-officials-say-4897164",
-      "published": "2026-09-11 23:36:25",
-      "popularity": 14,
+      "published": "2026-09-12 17:30:25",
+      "popularity": 12,
       "summary": "Russian attacks on Kyiv petrol stations kill two, Ukrainian strikes kill three in Russia"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Global funds retreat from Indian stocks as some cut exposure to zero - Bloomberg",
-      "link": "https://www.investing.com/news/stock-market-news/global-funds-retreat-from-indian-stocks-as-some-cut-exposure-to-zero--bloomberg-4898628",
-      "published": "2026-09-12 05:17:44",
-      "popularity": 13,
-      "summary": "Global funds retreat from Indian stocks as some cut exposure to zero - Bloomberg"
     },
     {
       "source": "Investing.com",
       "title": "OpenAI agents attacked RubyGems before Hugging Face incident, researchers say",
       "link": "https://www.investing.com/news/stock-market-news/openai-agents-attacked-software-service-rubygems-before-hugging-face-incident-wsj-reports-4898535",
       "published": "2026-09-12 01:36:27",
-      "popularity": 11,
+      "popularity": 12,
       "summary": "OpenAI agents attacked RubyGems before Hugging Face incident, researchers say"
     },
     {
       "source": "Investing.com",
-      "title": "Arizona accuses L\u2019Oreal of concealing cancer risks linked to hair relaxers",
-      "link": "https://www.investing.com/news/stock-market-news/arizona-accuses-loreal-of-concealing-cancer-risks-linked-to-hair-relaxers-4898317",
-      "published": "2026-09-11 22:43:10",
-      "popularity": 10,
-      "summary": "Arizona accuses L\u2019Oreal of concealing cancer risks linked to hair relaxers"
+      "title": "US declares end of largest recorded cyclosporiasis outbreak",
+      "link": "https://www.investing.com/news/stock-market-news/us-declares-end-of-largest-recorded-cyclosporiasis-outbreak-4898115",
+      "published": "2026-09-12 00:13:27",
+      "popularity": 12,
+      "summary": "US declares end of largest recorded cyclosporiasis outbreak"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Exclusive-Nvidia in talks to invest in Anthropic\u2019s mega IPO, sources say",
+      "link": "https://www.investing.com/news/stock-market-news/exclusivenvidia-in-talks-to-invest-in-anthropics-mega-ipo-sources-say-4898552",
+      "published": "2026-09-12 00:06:47",
+      "popularity": 12,
+      "summary": "Exclusive-Nvidia in talks to invest in Anthropic\u2019s mega IPO, sources say"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Global funds retreat from Indian stocks as some cut exposure to zero - Bloomberg",
+      "link": "https://www.investing.com/news/stock-market-news/global-funds-retreat-from-indian-stocks-as-some-cut-exposure-to-zero--bloomberg-4898628",
+      "published": "2026-09-12 05:17:44",
+      "popularity": 11,
+      "summary": "Global funds retreat from Indian stocks as some cut exposure to zero - Bloomberg"
     },
     {
       "source": "Investing.com",
       "title": "Boeing and engineers\u2019 union reach tentative contract agreement",
       "link": "https://www.investing.com/news/stock-market-news/boeing-and-engineers-union-reach-tentative-contract-agreement-4898569",
       "published": "2026-09-12 02:18:43",
-      "popularity": 8,
+      "popularity": 7,
       "summary": "Boeing and engineers\u2019 union reach tentative contract agreement"
     }
   ],
   "yahoo": [
     {
       "source": "Yahoo Finance",
-      "title": "Oracle Just Added $30 Billion in AI Contracts. Nvidia Investors Should Read the Fine Print",
-      "link": "https://finance.yahoo.com/technology/ai/articles/oracle-just-added-30-billion-111550996.html",
-      "published": "2026-09-12T11:15:50Z",
-      "popularity": 58,
-      "summary": "Learn more Oracle Corporation (NYSE: ORCL ) and NVIDIA Corporation (NASDAQ: NVDA ) have given investors another huge AI demand signal, but the economics are more important than the headline. On September 10, Reuters reported that Oracle booked more than $30 billion of new AI cloud contracts during its fiscal first quarter, helping lift remaining performance obligations to $664 billion. Oracle's negative free cash flow of $5.4 billion was painful, but substantially better than the $9.56 billion analysts expected."
+      "title": "The AI Infrastructure Stock That Could Make Investors Millionaires Is Hiding in Plain Sight, and Wall Street Isn\u2019t Paying Attention",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/ai-infrastructure-stock-could-investors-215001758.html",
+      "published": "2026-09-12T21:50:01Z",
+      "popularity": 36,
+      "summary": "Its fiscal Q4 guidance suggests that Broadcom's AI revenue will reach $57.6 billion this year, up by 186% from last year. Even better, Broadcom estimates that its AI revenue will double in fiscal 2027 to $115 billion, then jump again in fiscal 2028 to $230 billion. Before you buy stock in Broadcom, consider this: The Motley Fool Stock Advisor analyst team just identified what they believe are the 10 best stocks for investors to buy now\u2026 and Broadcom wasn't one of them."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Is Zscaler (ZS)\u2019s Depressed Stock Opportunity Or Warning? Answer May Lie in Emerging AI Security Business",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/zscaler-zs-depressed-stock-opportunity-114031388.html",
-      "published": "2026-09-12T11:40:31Z",
-      "popularity": 52,
-      "summary": "Looking ahead, the company anticipates fiscal Q1 revenue in the range of $935 million to $939 million. The question is whether the company can add a second growth engine focused on AI security without fumbling execution and hurting the core business. The number of hedge funds holding Zscaler, Inc. (NASDAQ:ZS) stock increased to 52 in Q2 from 46 in Q1."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "NVIDIA and Digital Realty\u2019s Flexible AI Factory Faces a Test That More Funding Alone Can\u2019t Solve",
-      "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-digital-realty-flexible-ai-131211843.html",
-      "published": "2026-09-12T13:12:11Z",
-      "popularity": 47,
-      "summary": "Learn more Emerald AI's $150 million financing brings fresh resources to a problem that connects NVIDIA Corporation (NASDAQ: NVDA ) and Digital Realty Trust, Inc. (NYSE: DLR ): making AI infrastructure operate within the power grid's constraints. Flexibility has to protect useful work The proposed approach coordinates computing workloads and onsite energy resources so a facility can adjust its electricity draw when the grid is under strain. NVIDIA Corporation (NASDAQ:NVDA) needs infrastructure that lets customers deploy more computing economically."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Ken Fisher Added to Cisco and Palo Alto Networks. Their AI Security Bets Face Different Tests",
-      "link": "https://finance.yahoo.com/technology/ai/articles/ken-fisher-added-cisco-palo-132214941.html",
-      "published": "2026-09-12T13:22:14Z",
-      "popularity": 42,
-      "summary": "Ken Fisher Added to Cisco and Palo Alto Networks. Ken Fisher Added to Cisco and Palo Alto Networks. Their AI Security Bets Face Different Tests Insider Monkey's tracked worksheet sample counted 101 Cisco holders in Q2 2026 versus 97 in Q1, and 89 Palo Alto holders versus 87."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Alibaba (BABA)\u2019s AI Bet Faces a $10.2 Billion Test",
-      "link": "https://finance.yahoo.com/technology/ai/articles/alibaba-baba-ai-bet-faces-133035025.html",
-      "published": "2026-09-12T13:30:35Z",
-      "popularity": 40,
-      "summary": "Learn more Alibaba Group Holding Limited (NYSE: BABA )'s race to amass vast sums of money to support its AI push led it to a recent $10.2 billion equity raise, drawing scrutiny from investors. Alibaba (BABA)\u2019s AI Bet Faces a $10.2 Billion Test Source: Pexels Why Alibaba Raised More Capital Alibaba Group Holding Limited (NYSE:BABA)'s equity raise has drawn scrutiny because the company already had more than $30 billion in net cash. Instead, it depends on whether deploying additional capital into AI creates enough value to justify stock dilution."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Silver price today, Friday, September 11, 2026: Silver prices turn negative leading up to CPI report",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/silver-price-today-friday-september-11-2026-silver-prices-turn-negative-leading-up-to-cpi-report-112252493.html",
-      "published": "2026-09-11T11:22:52Z",
-      "popularity": 40,
-      "summary": "Learn more: How to avoid taxes when investing in silver Price of silver chart Whether you're tracking the price of silver since last month or last year, the price-of-silver chart below shows the precious metal's value journey so far this year. ( SI=F ) Go deeper with AlphaSpace 65.19 +0.26 (+0.40%) At close: September 11 at 4:59:57 PM EDT More silver coverage from the Yahoo Finance team: 5 ways to invest in silver for beginners Silver price volatility: What to know and how to invest in 2026 Silver vs. gold: Which metal made investors more money in the last 50..."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "The Tax Math That Makes These Dividend Stocks Worth Much More Inside a Roth",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/tax-math-makes-dividend-stocks-141758936.html",
-      "published": "2026-09-12T14:17:58Z",
-      "popularity": 37,
-      "summary": "GOOD and SHIP also distribute ordinary income, and at the 37% bracket the annual Roth advantage on $40,000 in gross dividends reaches $14,800. Our analysts combed the entire stock market and named the ten best stocks to buy right now, and Gladstone Investment didn't make the cut. Concrete Actions If you hold GLAD, GAIN, LIEN, GOOD, SHIP, or any other BDC, REIT, or foreign shipping name in a taxable account, calculate your annual tax cost at your bracket before your next tax filing."
-    },
-    {
-      "source": "Yahoo Finance",
-      "title": "Bitcoin and ethereum prices today, Friday, September 11, 2026: Bitcoin falls below $77,000 with key inflation data on deck",
-      "link": "https://finance.yahoo.com/personal-finance/investing/article/bitcoin-and-ethereum-prices-today-friday-september-11-2026-bitcoin-falls-below-77000-with-key-inflation-data-on-deck-113905130.html",
-      "published": "2026-09-11T11:39:05Z",
+      "title": "Not Nvidia. Not Micron. This Dirt Cheap \u201cMagnificent Seven\u201d Stock Could Be the Biggest Winner of the Trillion-Dollar AI Race \u2013 Here\u2019s the Case.",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/not-nvidia-not-micron-dirt-223501021.html",
+      "published": "2026-09-12T22:35:01Z",
       "popularity": 35,
-      "summary": "Current price of bitcoin and ethereum Bitcoin The price of bitcoin this morning, Friday, September 11, 2026 , was 2.2% lower than Thursday's opening price. How to buy ethereum \u2014 and what to know before you do How to buy solana: A step-by-step guide Read More Want to buy a house with crypto? How to buy bitcoin."
+      "summary": "This is a group of top tech players with a track record of earnings growth, and each plays a role in the AI space. Alphabet's Google Search holds more than 90% of this market, and this is the key to the company's revenue strength. Why Alphabet stock has slipped In fact, if you're wondering why Alphabet's shares have dipped over the past few months, it's due to investors' concerns about the pace of AI spending -- this has weighed on other tech companies involved in the build-out, too."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Jim Cramer Said Robinhood Markets (NASDAQ:HOOD) Just Keeps On Growing",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-said-robinhood-markets-112158281.html",
-      "published": "2026-09-12T11:21:58Z",
-      "popularity": 33,
-      "summary": "Jim Cramer Said Robinhood Markets (NASDAQ:HOOD) Just Keeps On Growing Ramish Cheema Sat, September 12, 2026 at 7:21 AM EDT 3 min read HOOD -0.67% Trade HOOD on Coinbase Trading disclosure Trading disclosure The above button links to Coinbase. Learn more Financial markets platform Robinhood Markets (NASDAQ: HOOD ) is one of Cramer's favorite stocks. Since Robinhood Markets (NASDAQ:HOOD) is primarily a trading platform, the debate for the firm surrounds whether its business expansion can overcome the inherent cyclicality the stock is exposed to due to its market."
+      "title": "Palo Alto Networks (PANW)\u2019s AI Growth Faces a Higher Valuation Bar",
+      "link": "https://finance.yahoo.com/technology/ai/articles/palo-alto-networks-panw-ai-215116717.html",
+      "published": "2026-09-12T21:51:16Z",
+      "popularity": 23,
+      "summary": "But It Faces a Higher Valuation Bar AI and Platformization Are Driving Growth Palo Alto Networks, Inc. (NASDAQ:PANW)'s revenue rose 34% YoY to $3.4 billion in fiscal 2026 fourth quarter. Growth Is Expected to Moderate by Fiscal Year-End The strongest challenge to the bull case is not that Palo Alto's AI opportunity is overstated. For fiscal 2027, Palo Alto expects NGS ARR growth of 22% to 23%, compared with 63% growth at the end of fiscal 2026."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Netskope\u2019s (NTSK) AI Security Push Is Already Paying Off",
-      "link": "https://finance.yahoo.com/technology/ai/articles/netskope-ntsk-ai-security-push-131420161.html",
-      "published": "2026-09-12T13:14:20Z",
-      "popularity": 32,
-      "summary": "Netskope's (NTSK) AI Security Push Is Already Paying Off A Platform Customers Keep Buying Into The core business is compounding in a way that shows up in nearly every metric. Where The Story Goes From Here Netskope's quarter showed a company growing revenue nearly 30% while also tightening its margins, a combination not every cybersecurity vendor still building out AI features can claim. The bear case is about timing: a billing transition, a still-ramping sales force, and a recent workforce reduction all point to a company still spending heavily to defend its future growth rate."
+      "title": "American Tower Sees 2026 Growth Trough Before 5G, AI and 6G Catalysts Lift Demand",
+      "link": "https://finance.yahoo.com/technology/articles/american-tower-sees-2026-growth-230156550.html",
+      "published": "2026-09-12T23:01:56Z",
+      "popularity": 20,
+      "summary": "2026 is expected to be American Tower's organic growth trough , with tenant billings growth projected to accelerate in 2027 as Dish Network churn fades and carrier network investment improves. With churn of about 1%, he said this supports organic tenant billings growth of roughly 4.5%, excluding Dish. Smith estimated that Dish owes American Tower between $1 billion and $2 billion based on the net present value of future leasing, while American Tower's potential share of an escrow recovery could be roughly $500 million to $600 million."
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "Mortgage and refinance interest rates today, Saturday, September 12, 2026: Mortgage rates up for the second straight day",
+      "link": "https://finance.yahoo.com/personal-finance/mortgages/article/mortgage-and-refinance-interest-rates-today-saturday-september-12-2026-mortgage-rates-up-for-the-second-straight-day-100000822.html",
+      "published": "2026-09-12T10:00:00Z",
+      "popularity": 17,
+      "summary": "A 30-year fixed term comes with a higher rate than a shorter fixed term, and it's higher than the intro rate to a 30-year ARM. You'll also pay much more in interest over the life of your loan due to both the higher rate and the longer term. The main advantage is that the introductory rate is usually lower than what you'll get with a 30-year fixed rate, so your monthly payments will be lower."
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "GE Aerospace (GE)\u2019s $12 Billion CPP Acquisition Puts Its Growth Strategy to the Test",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/ge-aerospace-ge-12-billion-223833187.html",
+      "published": "2026-09-12T22:38:33Z",
+      "popularity": 16,
+      "summary": "GE Aerospace (GE)\u2019s $12 Billion CPP Acquisition Puts Its Growth Strategy to the Test rommma/Shutterstock.com Why GE Aerospace Is Buying CPP Engine manufacturers like GE Aerospace (NYSE:GE) are struggling to keep pace with surging demand due to supply chain constraints. GE Aerospace (NYSE:GE) will fund the acquisition with a mix of cash on hand and debt. It is that CPP fails to remove enough of the production constraint to justify the premium GE is paying for it."
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "Best CD rates today, Saturday, September 12, 2026: Lock in up to 4.35% APY with an 18-month CD",
+      "link": "https://finance.yahoo.com/personal-finance/banking/article/best-cd-rates-today-saturday-september-12-2026-lock-in-up-to-435-apy-with-an-18-month-cd-100000342.html",
+      "published": "2026-09-12T10:00:00Z",
+      "popularity": 16,
+      "summary": "Best CD rates today, Saturday, September 12, 2026: Lock in up to 4.35% APY with an 18-month CD Find out how much you could earn by locking in a CD rate today. Read More The best CD rates for September 2026: Earn up to 4.35% APY We identified the best CD rates and accounts available today based on interest rates, fees, and more. Best 1-year CD rates for September 2026: Lock in up to 4.15% APY Compare today's best 1-year CD rates, see which banks offer the highest yields, and learn how to lock in a guaranteed return on your..."
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "Salesforce Inc. (CRM)\u2019s Potential Listen Labs Acquisition Could Boost Its Agentic AI Strategy",
+      "link": "https://finance.yahoo.com/technology/ai/articles/salesforce-inc-crm-potential-listen-220558304.html",
+      "published": "2026-09-12T22:05:58Z",
+      "popularity": 15,
+      "summary": "The potential deal would extend Salesforce's aggressive M&A strategy as the company seeks to expand its generative and agentic AI capabilities. Salesforce Inc. (CRM)\u2019s Potential Listen Labs Acquisition Could Boost Its Agentic AI Strategy Kritchanut/Shutterstock.com Strengthening Agentforce With Customer Intelligence The potential acquisition could be particularly valuable for Salesforce Agentforce, the company's platform for building and deploying AI agents. By combining structured CRM data with unstructured information from customer conversations and interviews, Salesforce could give its AI agents a more comprehensive view of the customer."
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "Nvidia (NVDA)\u2019s 2 GW Australia AI Push Could Deepen Its Infrastructure Advantage",
+      "link": "https://finance.yahoo.com/technology/ai/articles/nvidia-nvda-2-gw-australia-220311518.html",
+      "published": "2026-09-12T22:03:11Z",
+      "popularity": 15,
+      "summary": "Learn more NVIDIA Corporation (NASDAQ: NVDA ) is expanding its global AI infrastructure ambitions, with Australia emerging as an important new market for its growing portfolio of GPUs, CPUs, networking products, and AI software. While the buildout is designed to meet Australia's growing demand for AI computing, it could also create a significant new source of demand for Nvidia's hardware and software ecosystem. It is part of the company's broader strategy to embed its hardware, software, networking, and infrastructure architecture into the global AI computing ecosystem."
+    },
+    {
+      "source": "Yahoo Finance",
+      "title": "AI Agents Create Their Own Monitoring Problem. Datadog and Dynatrace Are Racing to Own It",
+      "link": "https://finance.yahoo.com/technology/ai/articles/ai-agents-create-own-monitoring-225626156.html",
+      "published": "2026-09-12T22:56:26Z",
+      "popularity": 14,
+      "summary": "Learn more AI coding agents are supposed to make software cheaper to build. Management described an emerging \"inference economy\": more AI applications and agents mean more activity that customers need to monitor. The deciding question is whether autonomous agents prevent enough problems to reduce monitoring, or create enough software activity to make observability a larger machine-to-machine market."
     }
   ]
 }
