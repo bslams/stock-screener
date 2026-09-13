@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-13 00:11 UTC",
+  "generated_at": "2026-09-13 15:23 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -6223,7 +6223,7 @@
           "avg5": 35.7409
         },
         "de": {
-          "current": 2.3205,
+          "current": 2.5172,
           "avg5": 25.9473
         },
         "roe": {
@@ -6231,7 +6231,7 @@
           "avg5": 253.4366
         },
         "roa": {
-          "current": 6.335,
+          "current": 6.357,
           "avg5": 6.9176
         },
         "revenue": {
