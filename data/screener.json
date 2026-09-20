@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-20 00:18 UTC",
+  "generated_at": "2026-09-20 15:12 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -11300,6 +11300,44 @@
       }
     },
     {
+      "symbol": "GLW",
+      "name": "Corning Inc.",
+      "sector": "Information Technology",
+      "peak": 181.16,
+      "peak_date": "2026-03-01",
+      "current": 150.13,
+      "drawdown_pct": 17.13,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 68.867,
+          "avg5": 59.5244
+        },
+        "de": {
+          "current": 0.7145,
+          "avg5": 0.7342
+        },
+        "roe": {
+          "current": 16.813,
+          "avg5": 8.5605
+        },
+        "roa": {
+          "current": 5.367,
+          "avg5": 3.3691
+        },
+        "revenue": {
+          "current": 16963999744.0,
+          "avg5": 13881000000.0
+        },
+        "net_profit": {
+          "current": 1596000000.0,
+          "avg5": 999750000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "KR",
       "name": "Kroger",
       "sector": "Consumer Staples",
@@ -14378,6 +14416,44 @@
       }
     },
     {
+      "symbol": "DLR",
+      "name": "Digital Realty",
+      "sector": "Real Estate",
+      "peak": 200.94,
+      "peak_date": "2026-04-01",
+      "current": 182.12,
+      "drawdown_pct": 9.37,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 88.4078,
+          "avg5": 290.4204
+        },
+        "de": {
+          "current": 0.6794,
+          "avg5": 0.9302
+        },
+        "roe": {
+          "current": 2.912,
+          "avg5": 3.9106
+        },
+        "roa": {
+          "current": 1.476,
+          "avg5": 1.7601
+        },
+        "revenue": {
+          "current": 6757036032.0,
+          "avg5": 5459138750.0
+        },
+        "net_profit": {
+          "current": 1308589000.0,
+          "avg5": 809400250.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "SNA",
       "name": "Snap-on",
       "sector": "Industrials",
@@ -14883,7 +14959,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.6956,
+          "current": 10.7344,
           "avg5": 5.086
         },
         "de": {
@@ -17114,44 +17190,6 @@
       }
     },
     {
-      "symbol": "DLR",
-      "name": "Digital Realty",
-      "sector": "Real Estate",
-      "peak": 188.52,
-      "peak_date": "2026-07-01",
-      "current": 182.12,
-      "drawdown_pct": 3.39,
-      "dilution_date": "2026-06-30",
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 88.4078,
-          "avg5": 290.4204
-        },
-        "de": {
-          "current": 0.6794,
-          "avg5": 0.9302
-        },
-        "roe": {
-          "current": 2.912,
-          "avg5": 3.9106
-        },
-        "roa": {
-          "current": 1.476,
-          "avg5": 1.7601
-        },
-        "revenue": {
-          "current": 6757036032.0,
-          "avg5": 5459138750.0
-        },
-        "net_profit": {
-          "current": 1308589000.0,
-          "avg5": 809400250.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "NDSN",
       "name": "Nordson Corporation",
       "sector": "Industrials",
@@ -18819,44 +18857,6 @@
         "net_profit": {
           "current": 13107000000.0,
           "avg5": 10998500000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "GLW",
-      "name": "Corning Inc.",
-      "sector": "Information Technology",
-      "peak": 150.13,
-      "peak_date": "2026-09-01",
-      "current": 150.13,
-      "drawdown_pct": 0.0,
-      "dilution_date": "2026-06-30",
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 68.867,
-          "avg5": 59.5244
-        },
-        "de": {
-          "current": 0.7145,
-          "avg5": 0.7342
-        },
-        "roe": {
-          "current": 16.813,
-          "avg5": 8.5605
-        },
-        "roa": {
-          "current": 5.367,
-          "avg5": 3.3691
-        },
-        "revenue": {
-          "current": 16963999744.0,
-          "avg5": 13881000000.0
-        },
-        "net_profit": {
-          "current": 1596000000.0,
-          "avg5": 999750000.0
         },
         "years": 4
       }
