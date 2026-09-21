@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-20 15:12 UTC",
+  "generated_at": "2026-09-21 00:22 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -9,7 +9,7 @@
   },
   "default_timeframe": "1wk",
   "count_total": 503,
-  "count_matches": 25,
+  "count_matches": 23,
   "matches": [
     {
       "symbol": "AIG",
@@ -45,44 +45,6 @@
         "net_profit": {
           "current": 3096000000.0,
           "avg5": 3890500000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "TTD",
-      "name": "Trade Desk (The)",
-      "sector": "Communication Services",
-      "peak": 128.55,
-      "peak_date": "2024-11-01",
-      "current": 13.92,
-      "drawdown_pct": 89.17,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 16.5714,
-          "avg5": 200.0729
-        },
-        "de": {
-          "current": 0.1686,
-          "avg5": 0.1285
-        },
-        "roe": {
-          "current": 15.441,
-          "avg5": 10.491
-        },
-        "roa": {
-          "current": 6.252,
-          "avg5": 4.6287
-        },
-        "revenue": {
-          "current": 2990138112.0,
-          "avg5": 2216257500.0
-        },
-        "net_profit": {
-          "current": 443304000.0,
-          "avg5": 267176250.0
         },
         "years": 4
       }
@@ -805,44 +767,6 @@
         "net_profit": {
           "current": 324000000.0,
           "avg5": 859750000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "BLDR",
-      "name": "Builders FirstSource",
-      "sector": "Industrials",
-      "peak": 208.55,
-      "peak_date": "2024-03-01",
-      "current": 58.12,
-      "drawdown_pct": 72.13,
-      "dilution_date": null,
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 63.1739,
-          "avg5": 15.0162
-        },
-        "de": {
-          "current": 1.3079,
-          "avg5": 0.917
-        },
-        "roe": {
-          "current": 2.506,
-          "avg5": 30.7608
-        },
-        "roa": {
-          "current": 2.389,
-          "avg5": 13.67
-        },
-        "revenue": {
-          "current": 14448703488.0,
-          "avg5": 17853719500.0
-        },
-        "net_profit": {
-          "current": 435199000.0,
-          "avg5": 1450755250.0
         },
         "years": 4
       }
@@ -1002,44 +926,6 @@
       }
     },
     {
-      "symbol": "TTD",
-      "name": "Trade Desk (The)",
-      "sector": "Communication Services",
-      "peak": 128.55,
-      "peak_date": "2024-11-01",
-      "current": 13.92,
-      "drawdown_pct": 89.17,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 16.5714,
-          "avg5": 200.0729
-        },
-        "de": {
-          "current": 0.1686,
-          "avg5": 0.1285
-        },
-        "roe": {
-          "current": 15.441,
-          "avg5": 10.491
-        },
-        "roa": {
-          "current": 6.252,
-          "avg5": 4.6287
-        },
-        "revenue": {
-          "current": 2990138112.0,
-          "avg5": 2216257500.0
-        },
-        "net_profit": {
-          "current": 443304000.0,
-          "avg5": 267176250.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "CHTR",
       "name": "Charter Communications",
       "sector": "Communication Services",
@@ -1757,44 +1643,6 @@
         "net_profit": {
           "current": 324000000.0,
           "avg5": 859750000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "BLDR",
-      "name": "Builders FirstSource",
-      "sector": "Industrials",
-      "peak": 208.55,
-      "peak_date": "2024-03-01",
-      "current": 58.12,
-      "drawdown_pct": 72.13,
-      "dilution_date": null,
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 63.1739,
-          "avg5": 15.0162
-        },
-        "de": {
-          "current": 1.3079,
-          "avg5": 0.917
-        },
-        "roe": {
-          "current": 2.506,
-          "avg5": 30.7608
-        },
-        "roa": {
-          "current": 2.389,
-          "avg5": 13.67
-        },
-        "revenue": {
-          "current": 14448703488.0,
-          "avg5": 17853719500.0
-        },
-        "net_profit": {
-          "current": 435199000.0,
-          "avg5": 1450755250.0
         },
         "years": 4
       }
@@ -2251,44 +2099,6 @@
         "net_profit": {
           "current": 587000000.0,
           "avg5": 456500000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "TAP",
-      "name": "Molson Coors Beverage Company",
-      "sector": "Consumer Staples",
-      "peak": 102.32,
-      "peak_date": "2016-06-01",
-      "current": 37.53,
-      "drawdown_pct": 63.32,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": null,
-          "avg5": -11.121
-        },
-        "de": {
-          "current": 0.7603,
-          "avg5": 0.5225
-        },
-        "roe": {
-          "current": -19.466,
-          "avg5": -1.633
-        },
-        "roa": {
-          "current": 3.793,
-          "avg5": -0.5458
-        },
-        "revenue": {
-          "current": 11083499520.0,
-          "avg5": 11292725000.0
-        },
-        "net_profit": {
-          "current": -2139600000.0,
-          "avg5": -60900000.0
         },
         "years": 4
       }
@@ -3505,6 +3315,44 @@
         "net_profit": {
           "current": 789400000.0,
           "avg5": 735125000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "ILMN",
+      "name": "Illumina, Inc.",
+      "sector": "Health Care",
+      "peak": 482.2471,
+      "peak_date": "2021-07-01",
+      "current": 239.62,
+      "drawdown_pct": 50.31,
+      "dilution_date": null,
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 44.622,
+          "avg5": -4.6973
+        },
+        "de": {
+          "current": 0.8904,
+          "avg5": 0.7437
+        },
+        "roe": {
+          "current": 32.339,
+          "avg5": -26.8172
+        },
+        "roa": {
+          "current": 8.666,
+          "avg5": -13.5094
+        },
+        "revenue": {
+          "current": 4494000128.0,
+          "avg5": 4450750000.0
+        },
+        "net_profit": {
+          "current": 850000000.0,
+          "avg5": -1484500000.0
         },
         "years": 4
       }
@@ -6441,13 +6289,13 @@
       "sector": "Health Care",
       "peak": 1184.6899,
       "peak_date": "2024-08-01",
-      "current": 784.85,
-      "drawdown_pct": 33.75,
+      "current": 784.668,
+      "drawdown_pct": 33.77,
       "dilution_date": null,
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.4174,
+          "current": 19.4129,
           "avg5": 20.3312
         },
         "de": {
@@ -10844,6 +10692,44 @@
       }
     },
     {
+      "symbol": "BE",
+      "name": "Bloom Energy",
+      "sector": "Industrials",
+      "peak": 328.91,
+      "peak_date": "2026-06-15",
+      "current": 265.63,
+      "drawdown_pct": 19.24,
+      "dilution_date": "2025-12-31",
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 344.974,
+          "avg5": -119.0079
+        },
+        "de": {
+          "current": 1.7158,
+          "avg5": 3.1261
+        },
+        "roe": {
+          "current": 22.213,
+          "avg5": -41.3305
+        },
+        "roa": {
+          "current": 5.599,
+          "avg5": -7.7779
+        },
+        "revenue": {
+          "current": 3113149952.0,
+          "avg5": 1507611250.0
+        },
+        "net_profit": {
+          "current": -88434000.0,
+          "avg5": -180296250.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "WMT",
       "name": "Walmart",
       "sector": "Consumer Staples",
@@ -11295,44 +11181,6 @@
         "net_profit": {
           "current": 1678000000.0,
           "avg5": 1661500000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "GLW",
-      "name": "Corning Inc.",
-      "sector": "Information Technology",
-      "peak": 181.16,
-      "peak_date": "2026-03-01",
-      "current": 150.13,
-      "drawdown_pct": 17.13,
-      "dilution_date": null,
-      "split_date": "1970-01-01",
-      "fundamentals": {
-        "pe": {
-          "current": 68.867,
-          "avg5": 59.5244
-        },
-        "de": {
-          "current": 0.7145,
-          "avg5": 0.7342
-        },
-        "roe": {
-          "current": 16.813,
-          "avg5": 8.5605
-        },
-        "roa": {
-          "current": 5.367,
-          "avg5": 3.3691
-        },
-        "revenue": {
-          "current": 16963999744.0,
-          "avg5": 13881000000.0
-        },
-        "net_profit": {
-          "current": 1596000000.0,
-          "avg5": 999750000.0
         },
         "years": 4
       }
@@ -14416,44 +14264,6 @@
       }
     },
     {
-      "symbol": "DLR",
-      "name": "Digital Realty",
-      "sector": "Real Estate",
-      "peak": 200.94,
-      "peak_date": "2026-04-01",
-      "current": 182.12,
-      "drawdown_pct": 9.37,
-      "dilution_date": null,
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 88.4078,
-          "avg5": 290.4204
-        },
-        "de": {
-          "current": 0.6794,
-          "avg5": 0.9302
-        },
-        "roe": {
-          "current": 2.912,
-          "avg5": 3.9106
-        },
-        "roa": {
-          "current": 1.476,
-          "avg5": 1.7601
-        },
-        "revenue": {
-          "current": 6757036032.0,
-          "avg5": 5459138750.0
-        },
-        "net_profit": {
-          "current": 1308589000.0,
-          "avg5": 809400250.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "SNA",
       "name": "Snap-on",
       "sector": "Industrials",
@@ -17190,6 +17000,44 @@
       }
     },
     {
+      "symbol": "DLR",
+      "name": "Digital Realty",
+      "sector": "Real Estate",
+      "peak": 188.52,
+      "peak_date": "2026-07-01",
+      "current": 182.12,
+      "drawdown_pct": 3.39,
+      "dilution_date": "2026-06-30",
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 88.4078,
+          "avg5": 290.4204
+        },
+        "de": {
+          "current": 0.6794,
+          "avg5": 0.9302
+        },
+        "roe": {
+          "current": 2.912,
+          "avg5": 3.9106
+        },
+        "roa": {
+          "current": 1.476,
+          "avg5": 1.7601
+        },
+        "revenue": {
+          "current": 6757036032.0,
+          "avg5": 5459138750.0
+        },
+        "net_profit": {
+          "current": 1308589000.0,
+          "avg5": 809400250.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "NDSN",
       "name": "Nordson Corporation",
       "sector": "Industrials",
@@ -18862,6 +18710,44 @@
       }
     },
     {
+      "symbol": "GLW",
+      "name": "Corning Inc.",
+      "sector": "Information Technology",
+      "peak": 150.13,
+      "peak_date": "2026-09-01",
+      "current": 150.13,
+      "drawdown_pct": 0.0,
+      "dilution_date": "2026-06-30",
+      "split_date": "1970-01-01",
+      "fundamentals": {
+        "pe": {
+          "current": 68.867,
+          "avg5": 59.5244
+        },
+        "de": {
+          "current": 0.7145,
+          "avg5": 0.7342
+        },
+        "roe": {
+          "current": 16.813,
+          "avg5": 8.5605
+        },
+        "roa": {
+          "current": 5.367,
+          "avg5": 3.3691
+        },
+        "revenue": {
+          "current": 16963999744.0,
+          "avg5": 13881000000.0
+        },
+        "net_profit": {
+          "current": 1596000000.0,
+          "avg5": 999750000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "CRWD",
       "name": "CrowdStrike",
       "sector": "Information Technology",
@@ -19047,6 +18933,44 @@
         "net_profit": {
           "current": 4087000000.0,
           "avg5": 3390250000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "P",
+      "name": "Everpure",
+      "sector": "Information Technology",
+      "peak": 104.14,
+      "peak_date": "2026-09-01",
+      "current": 104.14,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 142.6575,
+          "avg5": 170.3534
+        },
+        "de": {
+          "current": 0.1462,
+          "avg5": 0.3457
+        },
+        "roe": {
+          "current": 17.714,
+          "avg5": 8.4444
+        },
+        "roa": {
+          "current": 3.031,
+          "avg5": 2.6145
+        },
+        "revenue": {
+          "current": 4262149888.0,
+          "avg5": 3103765500.0
+        },
+        "net_profit": {
+          "current": 188181000.0,
+          "avg5": 107325500.0
         },
         "years": 4
       }
