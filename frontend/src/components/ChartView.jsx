@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createChart, CrosshairMode } from "lightweight-charts";
-import { ema, macd, rsi, vpvr } from "../lib/indicators.js";
+import { ema, macd, rsi, vpvr, cdcActionZone, CDC_ZONE_COLORS } from "../lib/indicators.js";
 
 const CHART_BG = "#0e1117";
 const GRID = "#1c2230";
@@ -313,9 +313,28 @@ export default function ChartView({ data, criteria }) {
     const closes = candles.map((c) => c.close);
     const times = candles.map((c) => c.time);
 
-    o.candleSeries.setData(candles.map((c) => ({
-      time: c.time, open: c.open, high: c.high, low: c.low, close: c.close,
-    })));
+    if (criteria.cdcActionZone) {
+      const { zones, buy, sell } = cdcActionZone(closes);
+      o.candleSeries.setData(candles.map((c, i) => {
+        const color = CDC_ZONE_COLORS[zones[i]] || CDC_ZONE_COLORS.neutral;
+        return {
+          time: c.time, open: c.open, high: c.high, low: c.low, close: c.close,
+          color, wickColor: color, borderColor: color,
+        };
+      }));
+      o.candleSeries.setMarkers(
+        candles.reduce((acc, c, i) => {
+          if (buy[i]) acc.push({ time: c.time, position: "belowBar", color: CDC_ZONE_COLORS.green, shape: "arrowUp", text: "BUY" });
+          if (sell[i]) acc.push({ time: c.time, position: "aboveBar", color: CDC_ZONE_COLORS.red, shape: "arrowDown", text: "SELL" });
+          return acc;
+        }, [])
+      );
+    } else {
+      o.candleSeries.setData(candles.map((c) => ({
+        time: c.time, open: c.open, high: c.high, low: c.low, close: c.close,
+      })));
+      o.candleSeries.setMarkers([]);
+    }
 
     const toLine = (arr) =>
       arr.map((v, i) => (v == null ? null : { time: times[i], value: v })).filter(Boolean);
@@ -351,7 +370,7 @@ export default function ChartView({ data, criteria }) {
       o.priceChart.timeScale().fitContent();
     }
     if (o.redrawVPVR) requestAnimationFrame(o.redrawVPVR);
-  }, [data, criteria.emaFast, criteria.emaSlow, criteria.rsiPeriod, criteria.vpvrRows]);
+  }, [data, criteria.emaFast, criteria.emaSlow, criteria.rsiPeriod, criteria.vpvrRows, criteria.cdcActionZone]);
 
   return (
     <div

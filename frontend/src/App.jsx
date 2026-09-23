@@ -14,6 +14,7 @@ const DEFAULT_CRITERIA = {
   emaSlow: 200,
   vpvrRows: 100,
   rsiPeriod: 14,
+  cdcActionZone: false, // colors candles by CDC Action Zone (EMA12/26) zone
   // Fundamental filters (empty string = no filter)
   peMax: "",
   deMax: "",

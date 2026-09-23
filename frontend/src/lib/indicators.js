@@ -51,6 +51,61 @@ export function macd(values, fast = 12, slow = 26, signal = 9) {
   return { macdLine, signalLine, hist };
 }
 
+// CDC Action Zone: classic EMA(12)/EMA(26) crossover zone indicator
+// (cd0311 / piriya33 "CDC ActionZone V3"). Colors each bar into one of six
+// zones based on price vs. the two EMAs, plus filtered buy/sell signals on
+// the first bar that flips into the Green/Red zone from the opposite regime.
+export const CDC_ZONE_COLORS = {
+  green: "#00c853", // Buy: fast>slow and price>fast
+  blue: "#2962ff", // Pre-buy 2: fast<slow but price above both
+  aqua: "#00e5ff", // Pre-buy 1: fast<slow, price>fast but <slow
+  red: "#ff1744", // Sell: fast<slow and price<fast
+  orange: "#ff9100", // Pre-sell 2: fast>slow but price below both
+  yellow: "#ffea00", // Pre-sell 1: fast>slow, price<fast but >slow
+  neutral: "#787b86",
+};
+
+export function cdcActionZone(values, fastLen = 12, slowLen = 26) {
+  const fastMA = ema(values, fastLen);
+  const slowMA = ema(values, slowLen);
+  const zones = new Array(values.length).fill(null);
+
+  for (let i = 0; i < values.length; i++) {
+    const price = values[i];
+    const f = fastMA[i];
+    const s = slowMA[i];
+    if (f == null || s == null) continue;
+    const bull = f > s;
+    const bear = f < s;
+    if (bull && price > f) zones[i] = "green";
+    else if (bear && price > f && price > s) zones[i] = "blue";
+    else if (bear && price > f && price < s) zones[i] = "aqua";
+    else if (bear && price < f) zones[i] = "red";
+    else if (bull && price < f && price < s) zones[i] = "orange";
+    else if (bull && price < f && price > s) zones[i] = "yellow";
+    else zones[i] = "neutral";
+  }
+
+  const buy = new Array(values.length).fill(false);
+  const sell = new Array(values.length).fill(false);
+  let lastBuyCondIdx = -Infinity;
+  let lastSellCondIdx = -Infinity;
+  let prevBullish = false;
+  let prevBearish = false;
+  for (let i = 0; i < values.length; i++) {
+    const buycond = zones[i] === "green" && zones[i - 1] !== "green";
+    const sellcond = zones[i] === "red" && zones[i - 1] !== "red";
+    if (buycond) lastBuyCondIdx = i;
+    if (sellcond) lastSellCondIdx = i;
+    if (prevBearish && buycond) buy[i] = true;
+    if (prevBullish && sellcond) sell[i] = true;
+    prevBullish = lastBuyCondIdx > lastSellCondIdx;
+    prevBearish = lastSellCondIdx > lastBuyCondIdx;
+  }
+
+  return { zones, fastMA, slowMA, buy, sell };
+}
+
 // Volume-by-price: returns { bins:[{price, volume, upVol, downVol}], poc } across `rows` levels.
 // Tracks both bullish (up) and bearish (down) volume to show trend direction.
 export function vpvr(candles, rows = 100) {

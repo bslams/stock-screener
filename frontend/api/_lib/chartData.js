@@ -15,8 +15,8 @@ const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; StockScreener/1.0)" };
 // even when the user scrolls back further.
 export const TIMEFRAMES = {
   "1d": { interval: "1d", calcRange: "10y", defaultVisibleDays: 730, label: "Day" },
-  "1wk": { interval: "1wk", calcRange: "max", defaultVisibleDays: null, label: "Week" },
-  "1mo": { interval: "1mo", calcRange: "max", defaultVisibleDays: null, label: "Month" },
+  "1wk": { interval: "1wk", calcRange: "max", defaultVisibleDays: 1825, label: "Week" },
+  "1mo": { interval: "1mo", calcRange: "max", defaultVisibleDays: 5475, label: "Month" },
 };
 
 // Daily data changes at most once/day (market close), so a several-hour TTL

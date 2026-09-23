@@ -44,6 +44,10 @@ export default function CriteriaPanel({ criteria, onChange }) {
         RSI Period
         <input type="number" step="0.01" min="2" inputMode="decimal" value={criteria.rsiPeriod} onChange={set("rsiPeriod")} />
       </label>
+      <label style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+        <input type="checkbox" checked={!!criteria.cdcActionZone} onChange={set("cdcActionZone")} />
+        CDC Action Zone
+      </label>
 
       <span style={{ borderLeft: "1px solid var(--border)", height: 32, margin: "0 2px" }} />
 
