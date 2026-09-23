@@ -13,10 +13,16 @@ const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; StockScreener/1.0)" };
 // `defaultVisibleDays` is just a UI hint for the initial zoom level -- the
 // full `calcRange` history is still sent/loaded so indicators stay correct
 // even when the user scrolls back further.
+//
+// NOTE: Yahoo's chart API silently degrades range="max" combined with
+// interval="1wk"/"1mo" to a sparse ~169-point quarterly-spaced series
+// instead of real weekly/monthly bars (confirmed directly against the live
+// endpoint -- any bounded range, even up to 30y+, returns correct data).
+// So we deliberately avoid "max" for those two timeframes.
 export const TIMEFRAMES = {
   "1d": { interval: "1d", calcRange: "10y", defaultVisibleDays: 730, label: "Day" },
-  "1wk": { interval: "1wk", calcRange: "max", defaultVisibleDays: 1825, label: "Week" },
-  "1mo": { interval: "1mo", calcRange: "max", defaultVisibleDays: 5475, label: "Month" },
+  "1wk": { interval: "1wk", calcRange: "20y", defaultVisibleDays: 1825, label: "Week" },
+  "1mo": { interval: "1mo", calcRange: "25y", defaultVisibleDays: 3650, label: "Month" },
 };
 
 // Daily data changes at most once/day (market close), so a several-hour TTL
