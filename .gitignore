@@ -11,9 +11,17 @@ node_modules/
 frontend/dist/
 frontend/.vite/
 
+# frontend/public/data is a build-time copy of data/ (see scripts/sync-data.mjs,
+# wired into `npm run dev`/`build`) -- never commit the generated copy.
+frontend/public/data/
+
 # Data cache (raw). Generated JSON in data/ is committed by the job.
 jobs/.cache/
 *.sqlite
+
+# Chart candle/indicator data is now fetched on-demand by /api/chart and
+# cached in Redis (see frontend/api/), not pre-generated/committed here.
+data/charts/
 
 # OS / IDE
 .DS_Store

@@ -119,9 +119,26 @@ export default function App() {
     setChart(null);
     setChartError(null);
     fetchChart(selected, criteria.timeframe)
-      .then(setChart)
+      .then((c) => {
+        // The on-demand chart API only returns price candles; stock name,
+        // drawdown stats, and fundamentals already live in screener.json
+        // (loaded once for the whole table), so merge them in here.
+        const row = screener?.all?.find((r) => r.symbol === selected);
+        setChart({
+          ...c,
+          name: row?.name || c.symbol,
+          stats: {
+            peak: row?.peak,
+            peak_date: row?.peak_date,
+            current: row?.current,
+            drawdown_pct: row?.drawdown_pct,
+            dilution_date: row?.dilution_date,
+          },
+          fundamentals: row?.fundamentals || {},
+        });
+      })
       .catch((e) => setChartError(e.message));
-  }, [selected, criteria.timeframe]);
+  }, [selected, criteria.timeframe, screener]);
 
   const pick = (sym) => {
     setSelected(sym);

@@ -334,7 +334,22 @@ export default function ChartView({ data, criteria }) {
 
     o.rsiSeries.setData(toLine(rsi(closes, criteria.rsiPeriod)));
 
-    o.priceChart.timeScale().fitContent();
+    // Default-zoom to the recent window the API suggests (e.g. ~2y for Day
+    // candles) even though the full warm-up history is loaded -- this keeps
+    // EMA/RSI/MACD correctly converged (like TradingView) while the user can
+    // still scroll back to see more history.
+    if (data.default_visible_days && times.length) {
+      const lastTime = times[times.length - 1];
+      const fromDate = new Date(
+        new Date(lastTime).getTime() - data.default_visible_days * 86400000
+      );
+      o.priceChart.timeScale().setVisibleRange({
+        from: fromDate.toISOString().slice(0, 10),
+        to: lastTime,
+      });
+    } else {
+      o.priceChart.timeScale().fitContent();
+    }
     if (o.redrawVPVR) requestAnimationFrame(o.redrawVPVR);
   }, [data, criteria.emaFast, criteria.emaSlow, criteria.rsiPeriod, criteria.vpvrRows]);
 
@@ -453,7 +468,22 @@ function drawVPVR(o, canvas, container, criteria, data) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
 
-  const { bins, max } = vpvr(data.candles, criteria.vpvrRows);
+  // "Visible Range" means visible: scope VPVR to whatever's actually on
+  // screen, not the full loaded history (now that Day candles include a
+  // decade of warm-up data for correct EMA/RSI/MACD, not just ~2y).
+  let visibleCandles = data.candles;
+  try {
+    const range = o.priceChart.timeScale().getVisibleLogicalRange();
+    if (range && data.candles.length) {
+      const from = Math.max(0, Math.floor(range.from));
+      const to = Math.min(data.candles.length - 1, Math.ceil(range.to));
+      if (to > from) visibleCandles = data.candles.slice(from, to + 1);
+    }
+  } catch (e) {
+    // ignore -- fall back to the full candle set
+  }
+
+  const { bins, max } = vpvr(visibleCandles, criteria.vpvrRows);
   if (!bins.length || !max) return;
 
   const maxBarW = w * 0.22; // occupy left ~22% of the chart width

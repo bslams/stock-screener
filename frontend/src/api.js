@@ -8,9 +8,15 @@ export async function fetchScreener() {
 }
 
 export async function fetchChart(symbol, tf = "1wk") {
-  const res = await fetch(`${BASE}/charts/${symbol}_${tf}.json`, { cache: "no-store" });
-  if (!res.ok) throw new Error(`chart for ${symbol} (${tf}) not found`);
-  return res.json();
+  const res = await fetch(
+    `/api/chart?symbol=${encodeURIComponent(symbol)}&tf=${encodeURIComponent(tf)}`,
+    { cache: "no-store" }
+  );
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body || body.error) {
+    throw new Error((body && body.error) || `chart for ${symbol} (${tf}) not found`);
+  }
+  return body;
 }
 
 export async function fetchNews() {

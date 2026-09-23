@@ -1,0 +1,130 @@
+// Fetches OHLCV history from Yahoo's chart API, caches it in Redis, and
+// returns a JSON payload for the frontend. This replaces the previous
+// approach of pre-generating a candle+indicator JSON file per symbol per
+// timeframe and committing it to git (which had ballooned the repo to
+// 1GB+): chart data is now computed on-demand, at request time, and cached
+// with a TTL so repeat requests for the same symbol don't re-hit Yahoo.
+
+const YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/";
+const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; StockScreener/1.0)" };
+
+// `calcRange` is how much history to fetch so client-side EMA/RSI/MACD (see
+// src/lib/indicators.js) have enough warm-up bars to match TradingView.
+// `defaultVisibleDays` is just a UI hint for the initial zoom level -- the
+// full `calcRange` history is still sent/loaded so indicators stay correct
+// even when the user scrolls back further.
+export const TIMEFRAMES = {
+  "1d": { interval: "1d", calcRange: "10y", defaultVisibleDays: 730, label: "Day" },
+  "1wk": { interval: "1wk", calcRange: "max", defaultVisibleDays: null, label: "Week" },
+  "1mo": { interval: "1mo", calcRange: "max", defaultVisibleDays: null, label: "Month" },
+};
+
+// Daily data changes at most once/day (market close), so a several-hour TTL
+// keeps things fresh while avoiding redundant Yahoo requests.
+const CACHE_TTL_SECONDS = 6 * 60 * 60;
+
+let redisPromise;
+function getRedis() {
+  if (redisPromise !== undefined) return redisPromise;
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) {
+    redisPromise = Promise.resolve(null);
+    return redisPromise;
+  }
+  redisPromise = import("@upstash/redis")
+    .then(({ Redis }) => new Redis({ url, token }))
+    .catch((err) => {
+      console.warn("[chartData] failed to init Redis client:", err);
+      return null;
+    });
+  return redisPromise;
+}
+
+function round(v, d = 4) {
+  if (v == null || Number.isNaN(v)) return null;
+  const m = 10 ** d;
+  return Math.round(v * m) / m;
+}
+
+async function fetchYahoo(symbol, interval, range) {
+  const params = new URLSearchParams({
+    range,
+    interval,
+    includeAdjustedClose: "true",
+    events: "div,splits",
+  });
+  const resp = await fetch(`${YAHOO_CHART_URL}${encodeURIComponent(symbol)}?${params}`, {
+    headers: HEADERS,
+  });
+  if (!resp.ok) {
+    throw new Error(`Yahoo fetch failed (${resp.status})`);
+  }
+  const payload = await resp.json();
+  const result = payload?.chart?.result?.[0];
+  if (!result || !result.timestamp) return [];
+  const quote = result.indicators?.quote?.[0] || {};
+  const candles = [];
+  for (let i = 0; i < result.timestamp.length; i++) {
+    const close = quote.close?.[i];
+    if (close == null) continue;
+    candles.push({
+      time: new Date(result.timestamp[i] * 1000).toISOString().slice(0, 10),
+      open: round(quote.open?.[i]),
+      high: round(quote.high?.[i]),
+      low: round(quote.low?.[i]),
+      close: round(close),
+      volume: round(quote.volume?.[i] ?? 0, 2),
+    });
+  }
+  return candles;
+}
+
+// Returns { symbol, timeframe, timeframe_label, default_visible_days, candles }
+// or { error } on failure. Never throws.
+export async function getChartData(symbolRaw, tfKey) {
+  const symbol = String(symbolRaw || "").toUpperCase().trim();
+  const tf = TIMEFRAMES[tfKey];
+  if (!symbol || !tf) {
+    return { error: "invalid symbol or timeframe" };
+  }
+
+  const cacheKey = `chart:v1:${symbol}:${tfKey}`;
+  const redis = await getRedis();
+  if (redis) {
+    try {
+      const cached = await redis.get(cacheKey);
+      if (cached) return cached;
+    } catch (err) {
+      console.warn("[chartData] redis get failed:", err);
+    }
+  }
+
+  let candles;
+  try {
+    candles = await fetchYahoo(symbol, tf.interval, tf.calcRange);
+  } catch (err) {
+    return { error: `fetch failed for ${symbol}: ${err.message || err}` };
+  }
+  if (!candles.length) {
+    return { error: `no data for ${symbol}` };
+  }
+
+  const chart = {
+    symbol,
+    timeframe: tfKey,
+    timeframe_label: tf.label,
+    default_visible_days: tf.defaultVisibleDays,
+    candles,
+  };
+
+  if (redis) {
+    try {
+      await redis.set(cacheKey, chart, { ex: CACHE_TTL_SECONDS });
+    } catch (err) {
+      console.warn("[chartData] redis set failed:", err);
+    }
+  }
+
+  return chart;
+}

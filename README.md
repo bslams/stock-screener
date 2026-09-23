@@ -7,22 +7,34 @@ MACD 12/26/9, RSI 14, VPVR 100 rows), and emails a daily digest with the
 falling-stock list plus summarized Investing.com and Yahoo Finance news.
 
 Everything runs on free tiers: **GitHub Actions** (scheduled jobs) +
-**Vercel** (static frontend). No paid server required.
+**Vercel** (static frontend + a serverless API route) + **Upstash Redis**
+(chart cache). No paid server required.
 
 ## Architecture
 
 ```
 jobs/        Python pipeline (fetch -> screen -> news -> email)
   fetch_data.py   S&P 500 tickers (Wikipedia) + weekly OHLCV (yfinance)
-  indicators.py   EMA / MACD / RSI / VPVR
-  screener.py     drawdown-from-peak filter -> data/*.json
+  indicators.py   EMA / MACD / RSI / VPVR (used for local/offline analysis;
+                  not called by the daily job -- see frontend/api/chart.js)
+  screener.py     drawdown-from-peak filter + fundamentals -> data/screener.json
   news.py         RSS headlines + sumy summaries -> data/news.json
   notify.py       HTML email via SMTP
   run_all.py      orchestrates the above
-data/        Generated JSON (committed by the daily job)
-frontend/    React + Vite + lightweight-charts (reads data/*.json)
+data/        Generated JSON (committed by the daily job; small -- just the
+             screener list + news, not per-stock chart history)
+frontend/    React + Vite + lightweight-charts
+  src/            reads data/screener.json + data/news.json (static)
+  api/chart.js    Vercel serverless function: fetches candle history from
+                  Yahoo on demand, cached in Upstash Redis (falls back to
+                  live fetch, uncached, if Redis env vars aren't set)
 .github/workflows/daily.yml   Scheduled cron
 ```
+
+Chart candle/indicator data used to be pre-generated per symbol/timeframe and
+committed to git, which grew the repository past 1GB. It's now fetched
+on-demand by `/api/chart` and cached in Redis instead, so nothing but the
+small screener/news summaries are stored in git.
 
 ## Prerequisites
 
@@ -76,6 +88,7 @@ python -m jobs.run_all
 | `SMTP_HOST` / `SMTP_PORT` | `smtp.gmail.com` / `587` | SMTP server |
 | `SMTP_USER` / `SMTP_APP_PASSWORD` | — | SMTP credentials |
 | `EMAIL_TO` | — | Recipient(s), comma-separated |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | — | Redis cache for `/api/chart` (Vercel env vars, optional) |
 
 On-screen, EMA lengths, RSI period, VPVR rows and the drawdown threshold are
 adjustable and recompute the chart live (client-side).
@@ -89,12 +102,21 @@ adjustable and recompute the chart live (client-side).
 2. **Vercel**: import the repo, set root directory to `frontend/`. Create a
    Deploy Hook and add it as `VERCEL_DEPLOY_HOOK` secret so the daily job
    redeploys with fresh data.
-3. The workflow runs daily at 06:30 UTC (or trigger manually via
+3. **Upstash Redis** (optional but recommended): add the Upstash integration
+   from the Vercel Marketplace (or create a free database at
+   [upstash.com](https://upstash.com)) and set `UPSTASH_REDIS_REST_URL` /
+   `UPSTASH_REDIS_REST_TOKEN` as Vercel environment variables. Without these,
+   `/api/chart` still works, just uncached (every chart view re-fetches from
+   Yahoo).
+4. The workflow runs daily at 06:30 UTC (or trigger manually via
    *Actions → Daily Screener & Notify → Run workflow*).
 
 ## Notes
 
 - News uses RSS feeds first (fast, no blocking); summaries via `sumy` LexRank.
-- VPVR is rendered as a canvas overlay aligned to the price axis.
-- All data is precomputed to static JSON — no live backend, so it stays free.
+- VPVR is rendered as a canvas overlay aligned to the price axis, scoped to
+  whatever's currently visible on screen.
+- The screener list + news are precomputed to static JSON. Chart candle data
+  is fetched on-demand via `/api/chart` (a Vercel serverless function) and
+  cached in Redis, so no large per-symbol history is stored in git.
 
