@@ -109,6 +109,24 @@ body {
   padding: 7px 14px; border-radius: 5px; cursor: pointer; font-weight: 600;
 }
 
+.backtest-panel {
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  flex-shrink: 0;
+}
+.backtest-panel input {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 7px;
+}
+.backtest-panel button {
+  background: var(--accent); color: #041225; border: none;
+  padding: 7px 14px; border-radius: 5px; cursor: pointer; font-weight: 600;
+}
+.backtest-panel table { background: var(--bg); }
+
 .screener-table {
   overflow: auto;
   flex: 1 1 auto;

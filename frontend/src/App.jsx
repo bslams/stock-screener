@@ -5,6 +5,7 @@ import CriteriaPanel from "./components/CriteriaPanel.jsx";
 import ScreenerTable from "./components/ScreenerTable.jsx";
 import ResultsTable from "./components/ResultsTable.jsx";
 import ChartView from "./components/ChartView.jsx";
+import BacktestPanel from "./components/BacktestPanel.jsx";
 import NewsPanel from "./components/NewsPanel.jsx";
 
 const DEFAULT_CRITERIA = {
@@ -243,6 +244,8 @@ export default function App() {
             }}
             onMouseDown={chartResizer.onMouseDown}
           />
+
+          <BacktestPanel symbol={selected} />
 
           <div className="results-section" style={{ flex: "1 1 auto", overflow: "hidden" }}>
             <div className="section-title">
