@@ -149,11 +149,18 @@ def load_cached_history(symbol: str, interval: str) -> Optional[pd.DataFrame]:
 
 
 def get_history(symbol: str, tf_key: str) -> Optional[pd.DataFrame]:
-    """Load cached history for a timeframe, fetching + caching if absent."""
+    """Load cached history for a timeframe, fetching + caching if absent.
+
+    Fetches using the timeframe's `calc_range` (falling back to `range`) so
+    indicators have enough warm-up bars to match TradingView. `range` alone
+    is applied later, purely to trim the *displayed* window (see
+    `indicators.compute_all`'s `display_days` argument).
+    """
     tf = config.TIMEFRAMES[tf_key]
     df = load_cached_history(symbol, tf["interval"])
     if df is None:
-        df = fetch_history(symbol, tf["interval"], tf["range"])
+        fetch_range = tf.get("calc_range") or tf["range"]
+        df = fetch_history(symbol, tf["interval"], fetch_range)
         if df is not None:
             cache_history(symbol, df, tf["interval"])
     return df
@@ -228,7 +235,8 @@ def main(argv: List[str]) -> None:
         sym = t["symbol"]
         got = []
         for tf_key, tf in config.TIMEFRAMES.items():
-            df = fetch_history(sym, tf["interval"], tf["range"])
+            fetch_range = tf.get("calc_range") or tf["range"]
+            df = fetch_history(sym, tf["interval"], fetch_range)
             if df is not None:
                 cache_history(sym, df, tf["interval"])
                 got.append("{}:{}".format(tf["label"], len(df)))

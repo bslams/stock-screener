@@ -149,7 +149,8 @@ def process_symbol(symbol: str, name: str, sector: str,
         df_tf = weekly if tf_key == "1wk" else fetch_data.get_history(symbol, tf_key)
         if df_tf is None or df_tf.empty:
             continue
-        chart = indicators.compute_all(df_tf)
+        display_days = config.range_to_days(tf.get("range"))
+        chart = indicators.compute_all(df_tf, display_days=display_days)
         chart["symbol"] = symbol
         chart["name"] = name
         chart["timeframe"] = tf_key

@@ -3,7 +3,7 @@
 All functions operate on a pandas DataFrame with the standard yfinance
 columns (Open, High, Low, Close, Volume) indexed by date.
 """
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -81,19 +81,42 @@ def vpvr(df: pd.DataFrame, rows: int = config.VPVR_ROWS) -> List[Dict[str, float
     ]
 
 
-def compute_all(df: pd.DataFrame) -> Dict:
-    """Compute all indicators and return a JSON-serialisable chart payload."""
+def compute_all(df: pd.DataFrame, display_days: Optional[int] = None) -> Dict:
+    """Compute all indicators and return a JSON-serialisable chart payload.
+
+    Indicators are always computed on the *full* `df` passed in so EMA/RSI/
+    MACD have enough warm-up bars to match TradingView (which calculates over
+    a symbol's whole available history, not just whatever window happens to
+    be visible). `display_days`, when given, trims only the *output* to the
+    most recent N calendar days so payload size stays small -- it never
+    affects the indicator math itself.
+    """
     close = df["Close"]
     macd_df = macd(close)
     rsi_series = rsi(close)
     ema_fast = ema(close, config.EMA_FAST)
     ema_slow = ema(close, config.EMA_SLOW)
 
+    cutoff = None
+    if display_days is not None and not df.empty:
+        cutoff = df.index.max() - pd.Timedelta(days=display_days)
+
+    def trim(obj):
+        if cutoff is None:
+            return obj
+        return obj[obj.index >= cutoff]
+
+    df_disp = trim(df)
+    macd_disp = trim(macd_df)
+    rsi_disp = trim(rsi_series)
+    ema_fast_disp = trim(ema_fast)
+    ema_slow_disp = trim(ema_slow)
+
     def ts(idx) -> str:
         return pd.Timestamp(idx).strftime("%Y-%m-%d")
 
     candles = []
-    for idx, row in df.iterrows():
+    for idx, row in df_disp.iterrows():
         candles.append({
             "time": ts(idx),
             "open": round(float(row["Open"]), 4),
@@ -113,14 +136,14 @@ def compute_all(df: pd.DataFrame) -> Dict:
 
     return {
         "candles": candles,
-        "ema_fast": {"length": config.EMA_FAST, "data": line(ema_fast)},
-        "ema_slow": {"length": config.EMA_SLOW, "data": line(ema_slow)},
+        "ema_fast": {"length": config.EMA_FAST, "data": line(ema_fast_disp)},
+        "ema_slow": {"length": config.EMA_SLOW, "data": line(ema_slow_disp)},
         "macd": {
-            "macd": line(macd_df["macd"]),
-            "signal": line(macd_df["signal"]),
-            "hist": line(macd_df["hist"]),
+            "macd": line(macd_disp["macd"]),
+            "signal": line(macd_disp["signal"]),
+            "hist": line(macd_disp["hist"]),
         },
-        "rsi": {"period": config.RSI_PERIOD, "data": line(rsi_series)},
-        "vpvr": {"rows": config.VPVR_ROWS, "data": vpvr(df)},
+        "rsi": {"period": config.RSI_PERIOD, "data": line(rsi_disp)},
+        "vpvr": {"rows": config.VPVR_ROWS, "data": vpvr(df_disp)},
     }
 

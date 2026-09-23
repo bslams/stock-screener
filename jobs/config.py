@@ -47,13 +47,54 @@ HISTORY_PERIOD = _get("HISTORY_PERIOD", "max")   # yfinance-style period
 INTERVAL = _get("INTERVAL", "1wk")               # weekly candles (drawdown basis)
 
 # Chart timeframes generated per ticker. Each maps a key -> Yahoo interval,
-# history range, and display label. Daily is capped to keep file sizes small.
+# display range/label, and a (usually longer) `calc_range` used only to fetch
+# enough history for EMA/RSI/MACD warm-up. Without a longer calc_range, an
+# indicator recomputed from scratch on a short, freshly-truncated series
+# needs hundreds of bars before it converges, so the start of the "Day" chart
+# would show values that don't match TradingView (which always calculates
+# over the full available history). `range` continues to control how much of
+# that (already-warmed-up) series is actually sent to the UI/kept small.
 TIMEFRAMES = {
-    "1d": {"interval": "1d", "range": _get("DAY_RANGE", "2y"), "label": "Day"},
-    "1wk": {"interval": "1wk", "range": _get("WEEK_RANGE", "max"), "label": "Week"},
-    "1mo": {"interval": "1mo", "range": _get("MONTH_RANGE", "max"), "label": "Month"},
+    "1d": {
+        "interval": "1d",
+        "range": _get("DAY_RANGE", "2y"),
+        "calc_range": _get("DAY_CALC_RANGE", "10y"),
+        "label": "Day",
+    },
+    "1wk": {
+        "interval": "1wk",
+        "range": _get("WEEK_RANGE", "max"),
+        "calc_range": _get("WEEK_CALC_RANGE", "max"),
+        "label": "Week",
+    },
+    "1mo": {
+        "interval": "1mo",
+        "range": _get("MONTH_RANGE", "max"),
+        "calc_range": _get("MONTH_CALC_RANGE", "max"),
+        "label": "Month",
+    },
 }
 DEFAULT_TIMEFRAME = _get("DEFAULT_TIMEFRAME", "1wk")
+
+
+def range_to_days(rng):
+    """Approximate a Yahoo-style range string ("2y", "6mo", "10d") as a
+    number of calendar days. Returns None for "max"/empty (no trimming)."""
+    import re
+
+    if not rng or rng == "max":
+        return None
+    m = re.match(r"^(\d+)(d|mo|y)$", str(rng))
+    if not m:
+        return None
+    n, unit = int(m.group(1)), m.group(2)
+    if unit == "d":
+        return n
+    if unit == "mo":
+        return round(n * 30.44)
+    if unit == "y":
+        return round(n * 365.25)
+    return None
 
 # --- Indicator defaults ----------------------------------------------------
 EMA_FAST = _get_int("EMA_FAST", 50)
