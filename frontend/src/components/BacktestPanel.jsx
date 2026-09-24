@@ -31,9 +31,8 @@ export default function BacktestPanel({ symbol }) {
   // Load candles for the chosen backtest timeframe (independent of whatever
   // timeframe the main chart is showing) whenever the symbol changes or the
   // timeframe is switched. Switching timeframe (or symbol) must NOT reset
-  // the user's chosen Start Date / Capital -- only default the Start Date
-  // the very first time, then just clamp it into range if the newly loaded
-  // history is shorter than the current value.
+  // the user's chosen Start Date / Capital -- the default is only applied
+  // once, the very first time (before the user has picked anything).
   useEffect(() => {
     if (!symbol) return;
     setLoading(true);
@@ -45,28 +44,18 @@ export default function BacktestPanel({ symbol }) {
         const candles = c.candles || [];
         if (!candles.length) return;
         const earliest = candles[0].time;
-        const latest = candles[candles.length - 1].time;
         setStartDate((prev) => {
-          if (!prev) {
-            // First time: default to 10 years before *today*.
-            const today = new Date();
-            today.setFullYear(today.getFullYear() - BACKTEST_YEARS_BACK);
-            const backDate = today.toISOString().slice(0, 10);
-            return backDate < earliest ? earliest : backDate;
-          }
-          // Keep the user's chosen date, just clamp it into the newly
-          // loaded (possibly shorter/longer) history's range.
-          if (prev < earliest) return earliest;
-          if (prev > latest) return latest;
-          return prev;
+          if (prev) return prev; // Keep whatever the user already chose, unrestricted.
+          // First time only: default to 10 years before *today*.
+          const today = new Date();
+          today.setFullYear(today.getFullYear() - BACKTEST_YEARS_BACK);
+          const backDate = today.toISOString().slice(0, 10);
+          return backDate < earliest ? earliest : backDate;
         });
       })
       .catch((e) => setFetchError(e.message))
       .finally(() => setLoading(false));
   }, [symbol, tf]);
-
-  const minDate = chartData?.candles?.[0]?.time || "";
-  const maxDate = chartData?.candles?.[chartData.candles.length - 1]?.time || "";
 
   // Recompute automatically whenever the loaded data, start date, or
   // capital changes -- no explicit "run" action needed.
@@ -105,8 +94,6 @@ export default function BacktestPanel({ symbol }) {
                 <input
                   type="date"
                   value={startDate}
-                  min={minDate}
-                  max={maxDate}
                   onChange={(e) => setStartDate(e.target.value)}
                 />
               </label>
