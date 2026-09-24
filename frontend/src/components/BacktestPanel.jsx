@@ -27,6 +27,9 @@ export default function BacktestPanel({ symbol }) {
   const [fetchError, setFetchError] = useState(null);
   const [startDate, setStartDate] = useState("");
   const [capital, setCapital] = useState(10000);
+  const [useTrendFilter, setUseTrendFilter] = useState(true);
+  const [useStopLoss, setUseStopLoss] = useState(false);
+  const [stopLossPct, setStopLossPct] = useState(10);
 
   // Load candles for the chosen backtest timeframe (independent of whatever
   // timeframe the main chart is showing) whenever the symbol changes or the
@@ -57,11 +60,17 @@ export default function BacktestPanel({ symbol }) {
       .finally(() => setLoading(false));
   }, [symbol, tf]);
 
-  // Recompute automatically whenever the loaded data, start date, or
-  // capital changes -- no explicit "run" action needed.
+  // Recompute automatically whenever the loaded data, start date, capital,
+  // or risk-management toggles change -- no explicit "run" action needed.
   const result =
     chartData?.candles?.length && startDate
-      ? runCdcBacktest(chartData.candles, { startDate, initialCapital: Number(capital) })
+      ? runCdcBacktest(chartData.candles, {
+          startDate,
+          initialCapital: Number(capital),
+          useTrendFilter,
+          useStopLoss,
+          stopLossPct: Number(stopLossPct),
+        })
       : null;
 
   if (!symbol) return null;
@@ -107,6 +116,36 @@ export default function BacktestPanel({ symbol }) {
                   onChange={(e) => setCapital(e.target.value)}
                 />
               </label>
+              <label style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11 }} title="Only take a Buy signal when price is above the 200-period EMA -- skips buying into established downtrends, reducing (not eliminating) whipsaw losses.">
+                <input
+                  type="checkbox"
+                  checked={useTrendFilter}
+                  onChange={(e) => setUseTrendFilter(e.target.checked)}
+                />
+                Trend filter (EMA200)
+              </label>
+              <label style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11 }}>
+                <input
+                  type="checkbox"
+                  checked={useStopLoss}
+                  onChange={(e) => setUseStopLoss(e.target.checked)}
+                />
+                Stop-loss
+              </label>
+              {useStopLoss && (
+                <label style={{ display: "flex", flexDirection: "column", fontSize: 11, gap: 3 }}>
+                  Stop-loss %
+                  <input
+                    type="number"
+                    min="0.5"
+                    max="90"
+                    step="0.5"
+                    style={{ width: 70 }}
+                    value={stopLossPct}
+                    onChange={(e) => setStopLossPct(e.target.value)}
+                  />
+                </label>
+              )}
             </div>
 
               {result && result.error && <div className="error">{result.error}</div>}
@@ -139,6 +178,29 @@ export default function BacktestPanel({ symbol }) {
                     </div>
                   </div>
 
+                  <div style={{ display: "flex", gap: 24, flexWrap: "wrap", fontSize: 12 }}>
+                    <div>
+                      <div className="meta">Win Rate ({result.roundTrips} round-trip{result.roundTrips === 1 ? "" : "s"})</div>
+                      <strong>{result.winRatePct == null ? "-" : `${result.winRatePct.toFixed(0)}%`}</strong>
+                    </div>
+                    <div>
+                      <div className="meta">Avg Win / Avg Loss</div>
+                      <strong>
+                        <span style={{ color: "#26a269" }}>{result.avgWinPct == null ? "-" : fmtPct(result.avgWinPct)}</span>
+                        {" / "}
+                        <span style={{ color: "#e01b24" }}>{result.avgLossPct == null ? "-" : fmtPct(result.avgLossPct)}</span>
+                      </strong>
+                    </div>
+                    <div>
+                      <div className="meta">Max Drawdown</div>
+                      <strong style={{ color: "#e01b24" }}>-{result.maxDrawdownPct.toFixed(2)}%</strong>
+                    </div>
+                  </div>
+                  <div className="meta" style={{ fontSize: 11 }}>
+                    No strategy or setting combination can guarantee a 100% win rate. These stats describe
+                    this symbol/period's historical results only -- not a promise about the future.
+                  </div>
+
                   {result.trades.length > 0 && (
                     <div style={{ maxHeight: 180, overflowY: "auto" }}>
                       <table style={{ width: "100%", fontSize: 11 }}>
@@ -155,7 +217,9 @@ export default function BacktestPanel({ symbol }) {
                           {result.trades.map((t, i) => (
                             <tr key={i}>
                               <td>{t.date}</td>
-                              <td style={{ color: t.type === "BUY" ? "#26a269" : "#e01b24" }}>{t.type}</td>
+                              <td style={{ color: t.type === "BUY" ? "#26a269" : "#e01b24" }}>
+                                {t.type}{t.reason === "stop-loss" ? " (stop-loss)" : ""}
+                              </td>
                               <td>{fmtMoney(t.price)}</td>
                               <td>{t.shares.toFixed(4)}</td>
                               <td>{fmtMoney(t.value)}</td>
