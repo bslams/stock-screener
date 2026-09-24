@@ -9,20 +9,23 @@ const YAHOO_CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/";
 const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; StockScreener/1.0)" };
 
 // `calcRange` is how much history to fetch so client-side EMA/RSI/MACD (see
-// src/lib/indicators.js) have enough warm-up bars to match TradingView.
-// `defaultVisibleDays` is just a UI hint for the initial zoom level -- the
-// full `calcRange` history is still sent/loaded so indicators stay correct
-// even when the user scrolls back further.
+// src/lib/indicators.js) have enough warm-up bars to match TradingView, and
+// so the Backtest panel can honor any Start Date the user types in (see
+// BacktestPanel.jsx) instead of silently clamping to a too-recent earliest
+// candle. `defaultVisibleDays` is just a UI hint for the initial zoom level
+// -- the full `calcRange` history is still sent/loaded so indicators (and
+// backtests) stay correct even far back from the default view.
 //
-// NOTE: Yahoo's chart API silently degrades range="max" combined with
-// interval="1wk"/"1mo" to a sparse ~169-point quarterly-spaced series
-// instead of real weekly/monthly bars (confirmed directly against the live
-// endpoint -- any bounded range, even up to 30y+, returns correct data).
-// So we deliberately avoid "max" for those two timeframes.
+// NOTE: Yahoo's chart API silently degrades range="max" (for *any*
+// interval, confirmed directly against the live endpoint) to a sparse
+// ~169-point quarterly-spaced series instead of real bars. Any sufficiently
+// large *bounded* range (tested up to 50y) returns correct dense data, so
+// we use "50y" everywhere -- long enough to cover the full trading history
+// of virtually every listed stock -- instead of "max".
 export const TIMEFRAMES = {
-  "1d": { interval: "1d", calcRange: "10y", defaultVisibleDays: 730, label: "Day" },
-  "1wk": { interval: "1wk", calcRange: "20y", defaultVisibleDays: 1825, label: "Week" },
-  "1mo": { interval: "1mo", calcRange: "25y", defaultVisibleDays: 3650, label: "Month" },
+  "1d": { interval: "1d", calcRange: "50y", defaultVisibleDays: 730, label: "Day" },
+  "1wk": { interval: "1wk", calcRange: "50y", defaultVisibleDays: 1825, label: "Week" },
+  "1mo": { interval: "1mo", calcRange: "50y", defaultVisibleDays: 3650, label: "Month" },
 };
 
 // Daily data changes at most once/day (market close), so a several-hour TTL
