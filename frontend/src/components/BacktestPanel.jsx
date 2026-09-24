@@ -13,57 +13,55 @@ function fmtPct(v) {
 }
 
 const TF_OPTIONS = [
-  { value: "1d", label: "Day", backYears: 1 },
-  { value: "1wk", label: "Week", backYears: 3 },
-  { value: "1mo", label: "Month", backYears: 5 },
+  { value: "1d", label: "Day" },
+  { value: "1wk", label: "Week" },
+  { value: "1mo", label: "Month" },
 ];
 
+const BACKTEST_YEARS_BACK = 10;
+
 export default function BacktestPanel({ symbol }) {
-  const [open, setOpen] = useState(false);
   const [tf, setTf] = useState("1d");
   const [chartData, setChartData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [fetchError, setFetchError] = useState(null);
   const [startDate, setStartDate] = useState("");
   const [capital, setCapital] = useState(10000);
-  const [result, setResult] = useState(null);
 
   // Load candles for the chosen backtest timeframe (independent of whatever
-  // timeframe the main chart is showing) whenever the panel is opened, the
-  // symbol changes, or the timeframe is switched.
+  // timeframe the main chart is showing) whenever the symbol changes or the
+  // timeframe is switched.
   useEffect(() => {
-    if (!open || !symbol) return;
+    if (!symbol) return;
     setLoading(true);
     setFetchError(null);
-    setResult(null);
+    setChartData(null);
     fetchChart(symbol, tf)
       .then((c) => {
         setChartData(c);
-        // Default start date: a few years before the last candle, scaled to
-        // the timeframe so Week/Month backtests cover enough signals.
+        // Default start date: 10 years before the last candle (same for
+        // Day/Week/Month), clamped to the earliest candle available.
         const candles = c.candles || [];
-        const opt = TF_OPTIONS.find((o) => o.value === tf);
         if (candles.length) {
           const last = new Date(candles[candles.length - 1].time);
-          last.setFullYear(last.getFullYear() - (opt?.backYears || 1));
-          setStartDate(last.toISOString().slice(0, 10));
+          last.setFullYear(last.getFullYear() - BACKTEST_YEARS_BACK);
+          const backDate = last.toISOString().slice(0, 10);
+          setStartDate(backDate < candles[0].time ? candles[0].time : backDate);
         }
       })
       .catch((e) => setFetchError(e.message))
       .finally(() => setLoading(false));
-  }, [open, symbol, tf]);
+  }, [symbol, tf]);
 
   const minDate = chartData?.candles?.[0]?.time || "";
   const maxDate = chartData?.candles?.[chartData.candles.length - 1]?.time || "";
 
-  const runBacktest = () => {
-    if (!chartData?.candles?.length) return;
-    const r = runCdcBacktest(chartData.candles, {
-      startDate,
-      initialCapital: Number(capital),
-    });
-    setResult(r);
-  };
+  // Recompute automatically whenever the loaded data, start date, or
+  // capital changes -- no explicit "run" action needed.
+  const result =
+    chartData?.candles?.length && startDate
+      ? runCdcBacktest(chartData.candles, { startDate, initialCapital: Number(capital) })
+      : null;
 
   if (!symbol) return null;
 
@@ -71,48 +69,46 @@ export default function BacktestPanel({ symbol }) {
 
   return (
     <div className="backtest-panel">
-      <div className="section-title" onClick={() => setOpen((o) => !o)} style={{ cursor: "pointer" }}>
-        {open ? "▾" : "▸"} Backtest — CDC Action Zone ({tfLabel}) — {symbol}
+      <div className="section-title">
+        Backtest — CDC Action Zone ({tfLabel}) — {symbol}
       </div>
-      {open && (
-        <div style={{ padding: "8px 12px", display: "flex", flexDirection: "column", gap: 8 }}>
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
-            <label style={{ display: "flex", flexDirection: "column", fontSize: 11, gap: 3 }}>
-              Timeframe
-              <select value={tf} onChange={(e) => setTf(e.target.value)}>
-                {TF_OPTIONS.map((o) => (
-                  <option key={o.value} value={o.value}>{o.label}</option>
-                ))}
-              </select>
-            </label>
-          </div>
-          {loading && <div className="meta">Loading {tfLabel.toLowerCase()} history for {symbol}…</div>}
-          {fetchError && <div className="error">{fetchError}</div>}
-          {!loading && !fetchError && chartData && (
-            <>
-              <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
-                <label style={{ display: "flex", flexDirection: "column", fontSize: 11, gap: 3 }}>
-                  Start Date
-                  <input
-                    type="date"
-                    value={startDate}
-                    min={minDate}
-                    max={maxDate}
-                    onChange={(e) => setStartDate(e.target.value)}
-                  />
-                </label>
-                <label style={{ display: "flex", flexDirection: "column", fontSize: 11, gap: 3 }}>
-                  Initial Capital ($)
-                  <input
-                    type="number"
-                    min="1"
-                    step="100"
-                    value={capital}
-                    onChange={(e) => setCapital(e.target.value)}
-                  />
-                </label>
-                <button onClick={runBacktest}>Run Backtest</button>
-              </div>
+      <div style={{ padding: "8px 12px", display: "flex", flexDirection: "column", gap: 8 }}>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
+          <label style={{ display: "flex", flexDirection: "column", fontSize: 11, gap: 3 }}>
+            Timeframe
+            <select value={tf} onChange={(e) => setTf(e.target.value)}>
+              {TF_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>{o.label}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {loading && <div className="meta">Loading {tfLabel.toLowerCase()} history for {symbol}…</div>}
+        {fetchError && <div className="error">{fetchError}</div>}
+        {!loading && !fetchError && chartData && (
+          <>
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
+              <label style={{ display: "flex", flexDirection: "column", fontSize: 11, gap: 3 }}>
+                Start Date
+                <input
+                  type="date"
+                  value={startDate}
+                  min={minDate}
+                  max={maxDate}
+                  onChange={(e) => setStartDate(e.target.value)}
+                />
+              </label>
+              <label style={{ display: "flex", flexDirection: "column", fontSize: 11, gap: 3 }}>
+                Initial Capital ($)
+                <input
+                  type="number"
+                  min="1"
+                  step="100"
+                  value={capital}
+                  onChange={(e) => setCapital(e.target.value)}
+                />
+              </label>
+            </div>
 
               {result && result.error && <div className="error">{result.error}</div>}
               {result && !result.error && (
@@ -175,7 +171,6 @@ export default function BacktestPanel({ symbol }) {
             </>
           )}
         </div>
-      )}
     </div>
   );
 }
