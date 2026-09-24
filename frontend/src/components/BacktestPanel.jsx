@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { fetchChart } from "../api.js";
 import { runCdcBacktest } from "../lib/backtest.js";
 
@@ -12,43 +12,53 @@ function fmtPct(v) {
   return `${v >= 0 ? "+" : ""}${v.toFixed(2)}%`;
 }
 
+const TF_OPTIONS = [
+  { value: "1d", label: "Day", backYears: 1 },
+  { value: "1wk", label: "Week", backYears: 3 },
+  { value: "1mo", label: "Month", backYears: 5 },
+];
+
 export default function BacktestPanel({ symbol }) {
   const [open, setOpen] = useState(false);
-  const [dayData, setDayData] = useState(null);
+  const [tf, setTf] = useState("1d");
+  const [chartData, setChartData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [fetchError, setFetchError] = useState(null);
   const [startDate, setStartDate] = useState("");
   const [capital, setCapital] = useState(10000);
   const [result, setResult] = useState(null);
 
-  // Load Day-timeframe candles (independent of whatever timeframe the main
-  // chart is showing) whenever the panel is opened for a symbol.
+  // Load candles for the chosen backtest timeframe (independent of whatever
+  // timeframe the main chart is showing) whenever the panel is opened, the
+  // symbol changes, or the timeframe is switched.
   useEffect(() => {
     if (!open || !symbol) return;
     setLoading(true);
     setFetchError(null);
     setResult(null);
-    fetchChart(symbol, "1d")
+    fetchChart(symbol, tf)
       .then((c) => {
-        setDayData(c);
-        // Default start date: ~1 year before the last candle.
+        setChartData(c);
+        // Default start date: a few years before the last candle, scaled to
+        // the timeframe so Week/Month backtests cover enough signals.
         const candles = c.candles || [];
+        const opt = TF_OPTIONS.find((o) => o.value === tf);
         if (candles.length) {
           const last = new Date(candles[candles.length - 1].time);
-          last.setFullYear(last.getFullYear() - 1);
+          last.setFullYear(last.getFullYear() - (opt?.backYears || 1));
           setStartDate(last.toISOString().slice(0, 10));
         }
       })
       .catch((e) => setFetchError(e.message))
       .finally(() => setLoading(false));
-  }, [open, symbol]);
+  }, [open, symbol, tf]);
 
-  const minDate = dayData?.candles?.[0]?.time || "";
-  const maxDate = dayData?.candles?.[dayData.candles.length - 1]?.time || "";
+  const minDate = chartData?.candles?.[0]?.time || "";
+  const maxDate = chartData?.candles?.[chartData.candles.length - 1]?.time || "";
 
   const runBacktest = () => {
-    if (!dayData?.candles?.length) return;
-    const r = runCdcBacktest(dayData.candles, {
+    if (!chartData?.candles?.length) return;
+    const r = runCdcBacktest(chartData.candles, {
       startDate,
       initialCapital: Number(capital),
     });
@@ -57,16 +67,28 @@ export default function BacktestPanel({ symbol }) {
 
   if (!symbol) return null;
 
+  const tfLabel = TF_OPTIONS.find((o) => o.value === tf)?.label || tf;
+
   return (
     <div className="backtest-panel">
       <div className="section-title" onClick={() => setOpen((o) => !o)} style={{ cursor: "pointer" }}>
-        {open ? "▾" : "▸"} Backtest — CDC Action Zone (Day) — {symbol}
+        {open ? "▾" : "▸"} Backtest — CDC Action Zone ({tfLabel}) — {symbol}
       </div>
       {open && (
         <div style={{ padding: "8px 12px", display: "flex", flexDirection: "column", gap: 8 }}>
-          {loading && <div className="meta">Loading daily history for {symbol}…</div>}
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
+            <label style={{ display: "flex", flexDirection: "column", fontSize: 11, gap: 3 }}>
+              Timeframe
+              <select value={tf} onChange={(e) => setTf(e.target.value)}>
+                {TF_OPTIONS.map((o) => (
+                  <option key={o.value} value={o.value}>{o.label}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          {loading && <div className="meta">Loading {tfLabel.toLowerCase()} history for {symbol}…</div>}
           {fetchError && <div className="error">{fetchError}</div>}
-          {!loading && !fetchError && dayData && (
+          {!loading && !fetchError && chartData && (
             <>
               <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
                 <label style={{ display: "flex", flexDirection: "column", fontSize: 11, gap: 3 }}>
