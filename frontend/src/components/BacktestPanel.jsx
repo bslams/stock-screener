@@ -30,7 +30,10 @@ export default function BacktestPanel({ symbol }) {
 
   // Load candles for the chosen backtest timeframe (independent of whatever
   // timeframe the main chart is showing) whenever the symbol changes or the
-  // timeframe is switched.
+  // timeframe is switched. Switching timeframe (or symbol) must NOT reset
+  // the user's chosen Start Date / Capital -- only default the Start Date
+  // the very first time, then just clamp it into range if the newly loaded
+  // history is shorter than the current value.
   useEffect(() => {
     if (!symbol) return;
     setLoading(true);
@@ -39,15 +42,24 @@ export default function BacktestPanel({ symbol }) {
     fetchChart(symbol, tf)
       .then((c) => {
         setChartData(c);
-        // Default start date: 10 years before *today* (not the last candle),
-        // same for Day/Week/Month, clamped to the earliest candle available.
         const candles = c.candles || [];
-        if (candles.length) {
-          const today = new Date();
-          today.setFullYear(today.getFullYear() - BACKTEST_YEARS_BACK);
-          const backDate = today.toISOString().slice(0, 10);
-          setStartDate(backDate < candles[0].time ? candles[0].time : backDate);
-        }
+        if (!candles.length) return;
+        const earliest = candles[0].time;
+        const latest = candles[candles.length - 1].time;
+        setStartDate((prev) => {
+          if (!prev) {
+            // First time: default to 10 years before *today*.
+            const today = new Date();
+            today.setFullYear(today.getFullYear() - BACKTEST_YEARS_BACK);
+            const backDate = today.toISOString().slice(0, 10);
+            return backDate < earliest ? earliest : backDate;
+          }
+          // Keep the user's chosen date, just clamp it into the newly
+          // loaded (possibly shorter/longer) history's range.
+          if (prev < earliest) return earliest;
+          if (prev > latest) return latest;
+          return prev;
+        });
       })
       .catch((e) => setFetchError(e.message))
       .finally(() => setLoading(false));
