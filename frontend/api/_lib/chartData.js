@@ -53,20 +53,42 @@ function round(v, d = 4) {
   return Math.round(v * m) / m;
 }
 
-async function fetchYahoo(symbol, interval, range) {
+const YAHOO_TIMEOUT_MS = 12000;
+
+async function fetchYahooOnce(symbol, interval, range) {
   const params = new URLSearchParams({
     range,
     interval,
     includeAdjustedClose: "true",
     events: "div,splits",
   });
-  const resp = await fetch(`${YAHOO_CHART_URL}${encodeURIComponent(symbol)}?${params}`, {
-    headers: HEADERS,
-  });
-  if (!resp.ok) {
-    throw new Error(`Yahoo fetch failed (${resp.status})`);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), YAHOO_TIMEOUT_MS);
+  try {
+    const resp = await fetch(`${YAHOO_CHART_URL}${encodeURIComponent(symbol)}?${params}`, {
+      headers: HEADERS,
+      signal: controller.signal,
+    });
+    if (!resp.ok) {
+      throw new Error(`Yahoo fetch failed (${resp.status})`);
+    }
+    return await resp.json();
+  } finally {
+    clearTimeout(timer);
   }
-  const payload = await resp.json();
+}
+
+// Wraps the Yahoo request with a hard timeout (larger Week/Month ranges can
+// otherwise hang long enough to hit the platform's own function timeout,
+// which surfaces to the browser as an opaque "Failed to fetch" instead of a
+// clean JSON error) and retries once on transient failure.
+async function fetchYahoo(symbol, interval, range) {
+  let payload;
+  try {
+    payload = await fetchYahooOnce(symbol, interval, range);
+  } catch (err) {
+    payload = await fetchYahooOnce(symbol, interval, range);
+  }
   const result = payload?.chart?.result?.[0];
   if (!result || !result.timestamp) return [];
   const quote = result.indicators?.quote?.[0] || {};

@@ -1,6 +1,12 @@
 // Vercel Serverless Function: GET /api/chart?symbol=AAPL&tf=1d
 import { getChartData } from "./_lib/chartData.js";
 
+// Week/Month requests fetch several thousand rows from Yahoo, which can be
+// slow enough to hit the platform's default function timeout (surfaced to
+// the browser as an opaque "Failed to fetch" instead of a JSON error).
+// Give ourselves real headroom -- well within the Hobby plan's cap.
+export const config = { maxDuration: 30 };
+
 export default async function handler(req, res) {
   try {
     const { symbol, tf } = req.query || {};
