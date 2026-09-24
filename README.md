@@ -111,6 +111,69 @@ adjustable and recompute the chart live (client-side).
 4. The workflow runs daily at 06:30 UTC (or trigger manually via
    *Actions → Daily Screener & Notify → Run workflow*).
 
+## eToro CDC Action Zone bot (optional, automated trading)
+
+`jobs/etoro_bot.py` + `.github/workflows/etoro_bot.yml` watch a fixed list
+of S&P 500 symbols (Magnificent 7 + major semiconductors + hyperscalers —
+see `jobs/etoro_config.py:DEFAULT_SYMBOLS`) for the same CDC Action Zone
+Buy/Sell signal used by the app's chart/Backtest panel (Day timeframe), and
+can automatically place matching market orders via
+[eToro's public API](https://api-portal.etoro.com/).
+
+**⚠️ This can execute real trades with real money once fully enabled. Read
+the safety notes below before turning on live trading.**
+
+### How it decides to trade
+
+- On each run, for every watched symbol: fetch daily candles, compute the
+  CDC Action Zone signal, and look at the **most recent** candle only.
+- **Buy**: fresh Buy flip *and* no existing open position in that instrument
+  → buy an equal `1/N` share of account equity (N = number of watched
+  symbols).
+- **Sell**: fresh Sell flip *and* a held position exists → fully close it.
+- Everything is logged to `data/etoro_bot_log.json` (committed by the
+  workflow) regardless of dry-run/live mode.
+
+### Setup
+
+1. Generate an eToro API key: log in at etoro.com → **Settings → Trading →
+   API Key Management → Create New Key**. This gives you a Public API Key
+   and a User Key.
+2. Add them as GitHub **secrets** (Settings → Secrets and variables →
+   Actions → *Secrets*): `ETORO_API_KEY`, `ETORO_USER_KEY`.
+3. (Optional) Add GitHub **variables** (same page, *Variables* tab) to
+   override defaults:
+
+   | Variable | Default | Purpose |
+   |----------|---------|---------|
+   | `ETORO_ACCOUNT_MODE` | `demo` | `demo` or `real` |
+   | `ETORO_DRY_RUN` | `true` | `true` = log-only, no orders ever placed; `false` = place real orders |
+   | `ETORO_SYMBOLS` | (25-symbol default list) | comma-separated ticker override |
+
+4. Test manually first: *Actions → eToro CDC Action Zone Bot → Run
+   workflow*, optionally passing a symbol or two, and check the run log +
+   `data/etoro_bot_log.json`.
+
+### Safety defaults & recommended rollout
+
+- **Defaults are the safest possible setting**: `demo` account + `dry_run`.
+  With credentials configured, dry-run still *reads* your real demo account
+  (cash/positions) so logs show exactly what it *would* do — but it never
+  calls the order/close endpoints.
+- Recommended path: (1) run against **demo** with `ETORO_DRY_RUN=true` for a
+  few days and review the logs; (2) flip to **demo** with
+  `ETORO_DRY_RUN=false` to confirm real demo orders execute as expected;
+  (3) only then consider `ETORO_ACCOUNT_MODE=real`, `ETORO_DRY_RUN=false`
+  for actual money, understanding the full risk of automated trading.
+- Sizing is a simple equal 1/N split of account equity per symbol, all-in /
+  full-liquidate per trade (no partial positions, no stop-loss) — the same
+  simplistic logic as the in-app Backtest panel. This is **not** financial
+  advice or a risk-managed strategy; use at your own risk.
+- eToro's exact JSON field names for position IDs aren't fully published;
+  `jobs/etoro_client.py` handles a few common casings defensively. Run
+  `python -m jobs.etoro_bot --dump-pnl` locally against your own demo
+  account to confirm the shape before relying on live order execution.
+
 ## Notes
 
 - News uses RSS feeds first (fast, no blocking); summaries via `sumy` LexRank.

@@ -1,0 +1,60 @@
+name: eToro CDC Action Zone Bot
+
+# Watches a fixed S&P 500 symbol list (jobs/etoro_config.py) for CDC Action
+# Zone Buy/Sell flips on the Day timeframe and, if enabled, places matching
+# market orders via eToro's public API.
+#
+# SAFETY: defaults to a DEMO account with DRY_RUN=true (see README.md for
+# the full setup + safety notes). To place REAL trades with REAL money you
+# must explicitly set the ETORO_ACCOUNT_MODE=real and ETORO_DRY_RUN=false
+# repository Variables (not secrets) after testing thoroughly on demo.
+
+on:
+  schedule:
+    # ~weekdays, shortly after US market close (buffers both EDT/EST so the
+    # day's final daily candle is available from Yahoo before we check it).
+    - cron: "15 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: "Optional space-separated symbols for a partial/test run"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r jobs/requirements.txt
+
+      - name: Run eToro CDC Action Zone bot
+        env:
+          ETORO_API_KEY: ${{ secrets.ETORO_API_KEY }}
+          ETORO_USER_KEY: ${{ secrets.ETORO_USER_KEY }}
+          ETORO_ACCOUNT_MODE: ${{ vars.ETORO_ACCOUNT_MODE }}
+          ETORO_DRY_RUN: ${{ vars.ETORO_DRY_RUN }}
+          ETORO_SYMBOLS: ${{ vars.ETORO_SYMBOLS }}
+        run: |
+          python -m jobs.etoro_bot ${{ github.event.inputs.symbols }}
+
+      - name: Commit bot log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/etoro_bot_log.json
+          git diff --quiet --cached || git commit -m "chore(etoro-bot): daily signal/trade log [skip ci]"
+          git pull --rebase origin main || true
+          git push

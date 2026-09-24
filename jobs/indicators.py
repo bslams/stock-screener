@@ -41,6 +41,70 @@ def rsi(close: pd.Series, period: int = config.RSI_PERIOD) -> pd.Series:
     return out.fillna(50.0)
 
 
+def cdc_action_zone(close: pd.Series, fast_len: int = 12, slow_len: int = 26):
+    """Classic "CDC ActionZone V3" EMA(12)/EMA(26) zone + filtered buy/sell
+    signals. This is a direct port of frontend/src/lib/indicators.js's
+    cdcActionZone() (kept in lock-step so the eToro bot and the on-screen
+    chart/backtest always agree on the exact same signal for a given day).
+
+    Returns (zones, buy, sell): three same-length lists aligned to `close`'s
+    index. `buy`/`sell` are True only on the bar a fresh flip happens (first
+    bar entering Green from a non-bullish regime / Red from a non-bearish
+    regime), matching TradingView's barssince()-style filtering.
+    """
+    fast_ma = ema(close, fast_len).to_numpy()
+    slow_ma = ema(close, slow_len).to_numpy()
+    values = close.to_numpy()
+    n = len(values)
+    zones = [None] * n
+
+    for i in range(n):
+        price = values[i]
+        f = fast_ma[i]
+        s = slow_ma[i]
+        if pd.isna(f) or pd.isna(s):
+            continue
+        bull = f > s
+        bear = f < s
+        if bull and price > f:
+            zones[i] = "green"
+        elif bear and price > f and price > s:
+            zones[i] = "blue"
+        elif bear and price > f and price < s:
+            zones[i] = "aqua"
+        elif bear and price < f:
+            zones[i] = "red"
+        elif bull and price < f and price < s:
+            zones[i] = "orange"
+        elif bull and price < f and price > s:
+            zones[i] = "yellow"
+        else:
+            zones[i] = "neutral"
+
+    buy = [False] * n
+    sell = [False] * n
+    last_buy_idx = float("-inf")
+    last_sell_idx = float("-inf")
+    prev_bullish = False
+    prev_bearish = False
+    for i in range(n):
+        prev_zone = zones[i - 1] if i > 0 else None
+        buycond = zones[i] == "green" and prev_zone != "green"
+        sellcond = zones[i] == "red" and prev_zone != "red"
+        if buycond:
+            last_buy_idx = i
+        if sellcond:
+            last_sell_idx = i
+        if prev_bearish and buycond:
+            buy[i] = True
+        if prev_bullish and sellcond:
+            sell[i] = True
+        prev_bullish = last_buy_idx > last_sell_idx
+        prev_bearish = last_sell_idx > last_buy_idx
+
+    return zones, buy, sell
+
+
 def vpvr(df: pd.DataFrame, rows: int = config.VPVR_ROWS) -> List[Dict[str, float]]:
     """Volume Profile Visible Range.
 
