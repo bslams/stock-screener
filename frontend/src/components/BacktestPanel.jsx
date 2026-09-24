@@ -39,13 +39,13 @@ export default function BacktestPanel({ symbol }) {
     fetchChart(symbol, tf)
       .then((c) => {
         setChartData(c);
-        // Default start date: 10 years before the last candle (same for
-        // Day/Week/Month), clamped to the earliest candle available.
+        // Default start date: 10 years before *today* (not the last candle),
+        // same for Day/Week/Month, clamped to the earliest candle available.
         const candles = c.candles || [];
         if (candles.length) {
-          const last = new Date(candles[candles.length - 1].time);
-          last.setFullYear(last.getFullYear() - BACKTEST_YEARS_BACK);
-          const backDate = last.toISOString().slice(0, 10);
+          const today = new Date();
+          today.setFullYear(today.getFullYear() - BACKTEST_YEARS_BACK);
+          const backDate = today.toISOString().slice(0, 10);
           setStartDate(backDate < candles[0].time ? candles[0].time : backDate);
         }
       })
