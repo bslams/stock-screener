@@ -1,12 +1,24 @@
 """Configuration for the automated eToro CDC Action Zone trading bot.
 
-Credentials come from environment variables (GitHub Actions secrets) --
-NEVER hardcode real API keys here. Safety toggles (account mode, dry-run)
-default to the safest possible setting: a DEMO account with DRY_RUN=true,
-so nothing real happens until you explicitly opt in via GitHub repo
-Variables (Settings > Secrets and variables > Actions > Variables).
+Credentials come from environment variables (GitHub Actions secrets, or a
+local `.env` file for local runs -- see `.env.example`) -- NEVER hardcode
+real API keys here. Safety toggles (account mode, dry-run) default to the
+safest possible setting: a DEMO account with DRY_RUN=true, so nothing real
+happens until you explicitly opt in via GitHub repo Variables (Settings >
+Secrets and variables > Actions > Variables) or your local `.env`.
 """
 import os
+from pathlib import Path
+
+try:
+    from dotenv import load_dotenv
+
+    # Loads repo-root .env into os.environ (if present) without overriding
+    # any vars already set in the real environment (e.g. GitHub Actions
+    # secrets/vars, or a manually-exported shell var).
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=False)
+except ImportError:
+    pass
 
 
 def _get(name: str, default: str) -> str:
@@ -64,3 +76,12 @@ SYMBOLS = (
 )
 
 API_BASE = "https://public-api.etoro.com"
+
+# --- Bot run log storage (Redis, not committed JSON files) -----------------
+# Reuses the frontend's Upstash Redis instance/config (same env var names as
+# frontend/api/_lib/chartData.js) so the daily signal/trade log lives in
+# Redis instead of a data/*.json file that would otherwise need a git commit
+# on every scheduled run.
+UPSTASH_REDIS_REST_URL = _get("UPSTASH_REDIS_REST_URL", "")
+UPSTASH_REDIS_REST_TOKEN = _get("UPSTASH_REDIS_REST_TOKEN", "")
+REDIS_LOG_KEY = _get("ETORO_BOT_LOG_REDIS_KEY", "etoro:bot:log")

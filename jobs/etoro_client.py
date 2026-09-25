@@ -79,11 +79,14 @@ class EtoroClient:
             timeout=20,
         )
         resp.raise_for_status()
-        return resp.json() or {}
+        data = resp.json() or {}
+        # eToro wraps the actual payload (positions/credit/orders/...) in a
+        # "clientPortfolio" envelope; unwrap it so callers can use flat keys.
+        return data.get("clientPortfolio", data)
 
     def available_cash(self, pnl: Optional[Dict] = None) -> float:
         pnl = pnl if pnl is not None else self.get_pnl()
-        credits = pnl.get("credits", 0) or 0
+        credits = _field(pnl, "credit", "credits") or 0
         orders_for_open = sum(
             (o.get("amount", 0) or 0)
             for o in (pnl.get("ordersForOpen") or [])
@@ -112,8 +115,7 @@ class EtoroClient:
         payload = {
             "action": "open",
             "transaction": "buy",
-            "symbol": symbol,
-            "instrumentId": instrument_id,
+            "instrumentID": instrument_id,
             "orderType": "mkt",
             "leverage": 1,
             "amount": round(amount, 2),

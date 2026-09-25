@@ -6,6 +6,16 @@ both locally and inside GitHub Actions.
 import os
 from pathlib import Path
 
+try:
+    from dotenv import load_dotenv
+
+    # Loads repo-root .env into os.environ (if present) for local runs,
+    # without overriding vars already set in the real environment (e.g.
+    # GitHub Actions secrets/vars).
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=False)
+except ImportError:
+    pass
+
 
 def _get(name, default):
     """Return env var value, falling back to default when unset OR empty."""

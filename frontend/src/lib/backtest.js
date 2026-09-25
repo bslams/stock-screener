@@ -1,4 +1,4 @@
-import { cdcActionZone, ema } from "./indicators.js";
+import { cdcActionZone, ema, rsi } from "./indicators.js";
 
 // Simulates buying/selling a single symbol using CDC Action Zone (EMA12/26)
 // buy/sell signals: a "buy" signal goes all-in with 100% of available cash
@@ -18,6 +18,9 @@ import { cdcActionZone, ema } from "./indicators.js";
 //   - useStopLoss: force-exit a position if price closes at/below
 //     `stopLossPct`% under the entry price, capping the loss on any single
 //     trade instead of waiting for the (lagging) CDC Sell signal.
+//   - useRsiFilter: only take a Buy signal when RSI(rsiPeriod) is below
+//     `rsiMaxBuy` (default 50). Skips buying into already-overbought
+//     conditions; does NOT affect Sell logic.
 //
 // No combination of these settings can guarantee a 100% win rate -- that
 // isn't possible for any real trading strategy. They only change the
@@ -34,6 +37,9 @@ export function runCdcBacktest(
     trendFilterLen = 200,
     useStopLoss = false,
     stopLossPct = 10,
+    useRsiFilter = false,
+    rsiPeriod = 14,
+    rsiMaxBuy = 50,
   } = {}
 ) {
   if (!candles || candles.length < slowLen + 2) {
@@ -45,10 +51,14 @@ export function runCdcBacktest(
   if (useStopLoss && !(stopLossPct > 0 && stopLossPct < 100)) {
     return { error: "Stop-loss % must be between 0 and 100." };
   }
+  if (useRsiFilter && !(rsiMaxBuy > 0 && rsiMaxBuy < 100)) {
+    return { error: "RSI max-buy threshold must be between 0 and 100." };
+  }
 
   const closes = candles.map((c) => c.close);
   const { buy, sell } = cdcActionZone(closes, fastLen, slowLen);
   const trendEma = useTrendFilter ? ema(closes, trendFilterLen) : null;
+  const rsiVals = useRsiFilter ? rsi(closes, rsiPeriod) : null;
 
   const startIdx = candles.findIndex((c) => c.time >= startDate);
   if (startIdx === -1) {
@@ -76,7 +86,8 @@ export function runCdcBacktest(
     } else if (
       !holding &&
       buy[i] &&
-      (!useTrendFilter || trendEma[i] == null || c.close > trendEma[i])
+      (!useTrendFilter || trendEma[i] == null || c.close > trendEma[i]) &&
+      (!useRsiFilter || rsiVals[i] == null || rsiVals[i] < rsiMaxBuy)
     ) {
       shares = cash / c.close;
       cash = 0;

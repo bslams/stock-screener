@@ -30,6 +30,8 @@ export default function BacktestPanel({ symbol }) {
   const [useTrendFilter, setUseTrendFilter] = useState(true);
   const [useStopLoss, setUseStopLoss] = useState(false);
   const [stopLossPct, setStopLossPct] = useState(10);
+  const [useRsiFilter, setUseRsiFilter] = useState(false);
+  const [rsiMaxBuy, setRsiMaxBuy] = useState(50);
 
   // Load candles for the chosen backtest timeframe (independent of whatever
   // timeframe the main chart is showing) whenever the symbol changes or the
@@ -70,6 +72,8 @@ export default function BacktestPanel({ symbol }) {
           useTrendFilter,
           useStopLoss,
           stopLossPct: Number(stopLossPct),
+          useRsiFilter,
+          rsiMaxBuy: Number(rsiMaxBuy),
         })
       : null;
 
@@ -143,6 +147,28 @@ export default function BacktestPanel({ symbol }) {
                     style={{ width: 70 }}
                     value={stopLossPct}
                     onChange={(e) => setStopLossPct(e.target.value)}
+                  />
+                </label>
+              )}
+              <label style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11 }} title="Only take a Buy signal when RSI(14) is below this value -- skips buying when the stock is already overbought.">
+                <input
+                  type="checkbox"
+                  checked={useRsiFilter}
+                  onChange={(e) => setUseRsiFilter(e.target.checked)}
+                />
+                RSI14 filter, buy only if under
+              </label>
+              {useRsiFilter && (
+                <label style={{ display: "flex", flexDirection: "column", fontSize: 11, gap: 3 }}>
+                  RSI max
+                  <input
+                    type="number"
+                    min="1"
+                    max="99"
+                    step="1"
+                    style={{ width: 60 }}
+                    value={rsiMaxBuy}
+                    onChange={(e) => setRsiMaxBuy(e.target.value)}
                   />
                 </label>
               )}

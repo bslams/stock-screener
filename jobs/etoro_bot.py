@@ -30,10 +30,10 @@ import time
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from . import config
 from . import etoro_config as ecfg
 from . import fetch_data
 from . import indicators
+from . import redis_store
 from .etoro_client import EtoroClient, EtoroError, _field
 
 
@@ -142,10 +142,14 @@ def run(symbols: Optional[List[str]] = None) -> Dict:
         "dry_run": ecfg.DRY_RUN,
         "results": results,
     }
-    config.ensure_dirs()
-    log_path = config.DATA_DIR / "etoro_bot_log.json"
-    log_path.write_text(json.dumps(out, indent=2), encoding="utf-8")
-    _log(f"wrote {log_path}")
+    if redis_store.is_configured():
+        try:
+            redis_store.set_json(ecfg.REDIS_LOG_KEY, out)
+            _log(f"wrote log to Redis key '{ecfg.REDIS_LOG_KEY}'")
+        except Exception as exc:  # noqa: BLE001
+            _log(f"WARNING: failed to write log to Redis ({exc})")
+    else:
+        _log("UPSTASH_REDIS_REST_URL/UPSTASH_REDIS_REST_TOKEN not configured -- skipping log persistence.")
     return out
 
 

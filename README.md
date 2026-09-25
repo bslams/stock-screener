@@ -131,8 +131,9 @@ the safety notes below before turning on live trading.**
   → buy an equal `1/N` share of account equity (N = number of watched
   symbols).
 - **Sell**: fresh Sell flip *and* a held position exists → fully close it.
-- Everything is logged to `data/etoro_bot_log.json` (committed by the
-  workflow) regardless of dry-run/live mode.
+- Everything is logged to a Redis key (`ETORO_BOT_LOG_REDIS_KEY`, default
+  `etoro:bot:log`) via Upstash's REST API regardless of dry-run/live mode --
+  no `data/*.json` file is written or committed by the workflow.
 
 ### Setup
 
@@ -140,7 +141,11 @@ the safety notes below before turning on live trading.**
    API Key Management → Create New Key**. This gives you a Public API Key
    and a User Key.
 2. Add them as GitHub **secrets** (Settings → Secrets and variables →
-   Actions → *Secrets*): `ETORO_API_KEY`, `ETORO_USER_KEY`.
+   Actions → *Secrets*): `ETORO_API_KEY`, `ETORO_USER_KEY`, and (to persist
+   the run log) `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` --
+   reuse the same Upstash instance/credentials as the frontend's chart
+   cache (see below). Without these two, the bot still runs fine, it just
+   skips log persistence.
 3. (Optional) Add GitHub **variables** (same page, *Variables* tab) to
    override defaults:
 
@@ -149,10 +154,11 @@ the safety notes below before turning on live trading.**
    | `ETORO_ACCOUNT_MODE` | `demo` | `demo` or `real` |
    | `ETORO_DRY_RUN` | `true` | `true` = log-only, no orders ever placed; `false` = place real orders |
    | `ETORO_SYMBOLS` | (25-symbol default list) | comma-separated ticker override |
+   | `ETORO_BOT_LOG_REDIS_KEY` | `etoro:bot:log` | Redis key the run log is stored under |
 
 4. Test manually first: *Actions → eToro CDC Action Zone Bot → Run
-   workflow*, optionally passing a symbol or two, and check the run log +
-   `data/etoro_bot_log.json`.
+   workflow*, optionally passing a symbol or two, and check the run log
+   in the workflow output (and the Redis key above, if configured).
 
 ### Safety defaults & recommended rollout
 
