@@ -1,0 +1,207 @@
+{
+  "generated_at": "2026-09-25T00:33:24.046854+00:00",
+  "account_mode": "demo",
+  "dry_run": true,
+  "results": [
+    {
+      "symbol": "AAPL",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 337.0199890136719,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "MSFT",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 500.5899963378906,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "GOOGL",
+      "date": "2026-09-23",
+      "zone": "orange",
+      "close": 337.8299865722656,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "AMZN",
+      "date": "2026-09-23",
+      "zone": "red",
+      "close": 249.27000427246094,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "NVDA",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 225.50999450683594,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "META",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 744.0999755859375,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "TSLA",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 380.1199951171875,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "AMD",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 614.6099853515625,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "INTC",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 122.5999984741211,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "AVGO",
+      "date": "2026-09-23",
+      "zone": "red",
+      "close": 354.989990234375,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "QCOM",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 197.24000549316406,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "TXN",
+      "date": "2026-09-23",
+      "zone": "blue",
+      "close": 272.6199951171875,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "MU",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 1071.8800048828125,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "ADI",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 385.2300109863281,
+      "action": "BUY",
+      "detail": "[no account] would buy ~1/25 of equity @ $385.23"
+    },
+    {
+      "symbol": "LRCX",
+      "date": "2026-09-23",
+      "zone": "blue",
+      "close": 307.2799987792969,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "KLAC",
+      "date": "2026-09-23",
+      "zone": "blue",
+      "close": 187.86000061035156,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "AMAT",
+      "date": "2026-09-23",
+      "zone": "blue",
+      "close": 474.3800048828125,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "MRVL",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 260.8999938964844,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "ON",
+      "date": "2026-09-23",
+      "zone": "aqua",
+      "close": 74.0999984741211,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "MCHP",
+      "date": "2026-09-23",
+      "zone": "blue",
+      "close": 75.52999877929688,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "MPWR",
+      "date": "2026-09-23",
+      "zone": "blue",
+      "close": 1355.469970703125,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "NXPI",
+      "date": "2026-09-23",
+      "zone": "blue",
+      "close": 235.44000244140625,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "SWKS",
+      "date": "2026-09-23",
+      "zone": "green",
+      "close": 91.44999694824219,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "TER",
+      "date": "2026-09-23",
+      "zone": "blue",
+      "close": 389.1400146484375,
+      "action": "none",
+      "detail": ""
+    },
+    {
+      "symbol": "ORCL",
+      "date": "2026-09-23",
+      "zone": "orange",
+      "close": 144.55999755859375,
+      "action": "none",
+      "detail": ""
+    }
+  ]
+}
