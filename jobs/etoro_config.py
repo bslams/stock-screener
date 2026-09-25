@@ -50,6 +50,19 @@ DRY_RUN = _get_bool("ETORO_DRY_RUN", True)
 FAST_LEN = 12
 SLOW_LEN = 26
 
+# --- Optional RSI buy filter (same risk-management add-on as the web app's
+# Backtest panel "RSI14 filter" checkbox). Off by default. When enabled, a
+# Buy signal is only acted on if RSI(RSI_FILTER_PERIOD) on the last candle is
+# below RSI_MAX_BUY -- skips buying when the stock is already overbought.
+# Set via GitHub repo Variables (Settings > Secrets and variables > Actions >
+# Variables), same place as ETORO_DRY_RUN / ETORO_ACCOUNT_MODE:
+#   ETORO_USE_RSI_FILTER = true
+#   ETORO_RSI_MAX_BUY    = 50   (or e.g. 70 -- see README for why 50 can
+#                                 suppress almost all trades with CDC signals)
+USE_RSI_FILTER = _get_bool("ETORO_USE_RSI_FILTER", False)
+RSI_FILTER_PERIOD = int(_get("ETORO_RSI_PERIOD", "14"))
+RSI_MAX_BUY = float(_get("ETORO_RSI_MAX_BUY", "50"))
+
 # How much daily history to fetch for EMA warm-up. 5y is comfortably enough
 # for EMA12/26 to converge; the bot only needs the latest signal, not a full
 # backtest window.

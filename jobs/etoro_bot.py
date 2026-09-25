@@ -86,6 +86,12 @@ def run(symbols: Optional[List[str]] = None) -> Dict:
             is_buy = bool(buy[-1])
             is_sell = bool(sell[-1])
 
+            rsi_blocked = False
+            if is_buy and ecfg.USE_RSI_FILTER:
+                last_rsi = float(indicators.rsi(df["Close"], ecfg.RSI_FILTER_PERIOD).iloc[-1])
+                if last_rsi >= ecfg.RSI_MAX_BUY:
+                    rsi_blocked = True
+
             action, detail = "none", ""
             instrument_id = None
             holding = None
@@ -93,7 +99,9 @@ def run(symbols: Optional[List[str]] = None) -> Dict:
                 instrument_id = client.search_instrument(symbol)
                 holding = client.find_position(instrument_id, pnl) if instrument_id else None
 
-            if is_buy:
+            if is_buy and rsi_blocked:
+                action, detail = "SKIPPED", f"RSI filter: RSI>={ecfg.RSI_MAX_BUY} (buy signal suppressed)"
+            elif is_buy:
                 if holding is not None:
                     action, detail = "HOLD", "already holding a position, buy signal ignored"
                 elif client is None:

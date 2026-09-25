@@ -155,6 +155,8 @@ the safety notes below before turning on live trading.**
    | `ETORO_DRY_RUN` | `true` | `true` = log-only, no orders ever placed; `false` = place real orders |
    | `ETORO_SYMBOLS` | (25-symbol default list) | comma-separated ticker override |
    | `ETORO_BOT_LOG_REDIS_KEY` | `etoro:bot:log` | Redis key the run log is stored under |
+   | `ETORO_USE_RSI_FILTER` | `false` | `true` = only act on a Buy signal when RSI(14) is below `ETORO_RSI_MAX_BUY` (same optional filter as the web app's Backtest panel "RSI14 filter" checkbox) |
+   | `ETORO_RSI_MAX_BUY` | `50` | RSI ceiling for the filter above. Note: CDC's Buy signal is a lagging trend-confirmation, so by the time it fires RSI is usually already >50 -- a threshold of `50` can suppress almost all trades. Consider `65`-`70` if you want the filter to actually let signals through while still avoiding the most overbought spikes. |
 
 4. Test manually first: *Actions → eToro CDC Action Zone Bot → Run
    workflow*, optionally passing a symbol or two, and check the run log
