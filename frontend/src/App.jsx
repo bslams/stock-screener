@@ -261,14 +261,14 @@ export default function App() {
             onMouseDown={chartResizer.onMouseDown}
           />
 
-          <BacktestPanel symbol={selected} universe={universeSymbols} />
-
           <div className="results-section" style={{ flex: "1 1 auto", overflow: "hidden" }}>
             <div className="section-title">
               Screener Results ({rows.length}) — current &amp; 5-year average
             </div>
             <ResultsTable rows={rows} selected={selected} onSelect={pick} />
           </div>
+
+          <BacktestPanel symbol={selected} universe={universeSymbols} />
         </div>
       </main>
     </div>
