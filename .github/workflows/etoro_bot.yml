@@ -53,3 +53,18 @@ jobs:
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
         run: |
           python -m jobs.etoro_bot ${{ github.event.inputs.symbols }}
+
+      - name: Email buy/sell activity summary
+        if: always()
+        env:
+          ETORO_ACCOUNT_MODE: ${{ vars.ETORO_ACCOUNT_MODE }}
+          ETORO_DRY_RUN: ${{ vars.ETORO_DRY_RUN }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          python -m jobs.etoro_notify

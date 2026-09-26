@@ -386,12 +386,12 @@ def build_html(screener: Dict, news: Dict) -> str:
             + "".join(parts) + "</body></html>")
 
 
-def send_email(html: str) -> None:
+def send_email(html: str, subject: str = "S&P 500 Drawdown & News Digest") -> None:
     if not (config.SMTP_USER and config.SMTP_APP_PASSWORD and config.EMAIL_TO):
         raise RuntimeError(
             "Missing SMTP_USER / SMTP_APP_PASSWORD / EMAIL_TO env vars.")
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = "S&P 500 Drawdown & News Digest"
+    msg["Subject"] = subject
     msg["From"] = config.SMTP_USER
     msg["To"] = config.EMAIL_TO
     msg.attach(MIMEText(html, "html"))
