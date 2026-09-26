@@ -19,6 +19,18 @@ export async function fetchChart(symbol, tf = "1wk") {
   return body;
 }
 
+// Universe-wide % change vs previous day/week/month/year (or `from`, an
+// optional YYYY-MM-DD custom comparison date).
+export async function fetchPerformance(from = "") {
+  const qs = from ? `?from=${encodeURIComponent(from)}` : "";
+  const res = await fetch(`/api/performance${qs}`, { cache: "no-store" });
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body || body.error) {
+    throw new Error((body && body.error) || "performance data not available");
+  }
+  return body;
+}
+
 export async function fetchNews() {
   try {
     const res = await fetch(`${BASE}/news.json`, { cache: "no-store" });

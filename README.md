@@ -13,11 +13,13 @@ Everything runs on free tiers: **GitHub Actions** (scheduled jobs) +
 ## Architecture
 
 ```
-jobs/        Python pipeline (fetch -> screen -> news -> email)
+jobs/        Python pipeline (fetch -> screen -> performance -> news -> email)
   fetch_data.py   S&P 500 tickers (Wikipedia) + weekly OHLCV (yfinance)
   indicators.py   EMA / MACD / RSI / VPVR (used for local/offline analysis;
                   not called by the daily job -- see frontend/api/chart.js)
   screener.py     drawdown-from-peak filter + fundamentals -> data/screener.json
+  performance.py  10y of daily closes for the whole universe -> Redis
+                  (powers the Performance / Movers tab via /api/performance)
   news.py         RSS headlines + sumy summaries -> data/news.json
   notify.py       HTML email via SMTP
   run_all.py      orchestrates the above
@@ -28,8 +30,18 @@ frontend/    React + Vite + lightweight-charts
   api/chart.js    Vercel serverless function: fetches candle history from
                   Yahoo on demand, cached in Upstash Redis (falls back to
                   live fetch, uncached, if Redis env vars aren't set)
+  api/performance.js  Vercel serverless function: % change of every S&P 500
+                  stock vs the previous day/week/month/year, YTD, 3y/5y, or
+                  any `?from=YYYY-MM-DD` compare date, computed from the
+                  daily-close series in Redis
 .github/workflows/daily.yml   Scheduled cron
 ```
+
+The performance dataset is sharded across `perf:v1:meta` + `perf:v1:c:{i}`
+Redis keys (a single 500-symbol payload exceeds Upstash's request size
+limit). `jobs/performance.py` also writes a copy to
+`jobs/.cache/performance.json` so `npm run dev` works without Redis
+credentials.
 
 Chart candle/indicator data used to be pre-generated per symbol/timeframe and
 committed to git, which grew the repository past 1GB. It's now fetched
@@ -88,7 +100,7 @@ python -m jobs.run_all
 | `SMTP_HOST` / `SMTP_PORT` | `smtp.gmail.com` / `587` | SMTP server |
 | `SMTP_USER` / `SMTP_APP_PASSWORD` | — | SMTP credentials |
 | `EMAIL_TO` | — | Recipient(s), comma-separated |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | — | Redis cache for `/api/chart` (Vercel env vars, optional) |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | — | Redis cache for `/api/chart` and store for the `/api/performance` dataset (Vercel env vars + workflow secrets) |
 
 On-screen, EMA lengths, RSI period, VPVR rows and the drawdown threshold are
 adjustable and recompute the chart live (client-side).
@@ -102,12 +114,13 @@ adjustable and recompute the chart live (client-side).
 2. **Vercel**: import the repo, set root directory to `frontend/`. Create a
    Deploy Hook and add it as `VERCEL_DEPLOY_HOOK` secret so the daily job
    redeploys with fresh data.
-3. **Upstash Redis** (optional but recommended): add the Upstash integration
-   from the Vercel Marketplace (or create a free database at
-   [upstash.com](https://upstash.com)) and set `UPSTASH_REDIS_REST_URL` /
-   `UPSTASH_REDIS_REST_TOKEN` as Vercel environment variables. Without these,
-   `/api/chart` still works, just uncached (every chart view re-fetches from
-   Yahoo).
+3. **Upstash Redis** (required for the Performance / Movers tab): add the
+   Upstash integration from the Vercel Marketplace (or create a free database
+   at [upstash.com](https://upstash.com)) and set `UPSTASH_REDIS_REST_URL` /
+   `UPSTASH_REDIS_REST_TOKEN` as Vercel environment variables **and** as
+   GitHub Actions secrets (the daily job writes the performance dataset
+   there). Without these, `/api/chart` still works, just uncached (every chart
+   view re-fetches from Yahoo), and `/api/performance` returns 404.
 4. The workflow runs daily at 06:30 UTC (or trigger manually via
    *Actions → Daily Screener & Notify → Run workflow*).
 

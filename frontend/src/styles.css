@@ -109,6 +109,26 @@ body {
   padding: 7px 14px; border-radius: 5px; cursor: pointer; font-weight: 600;
 }
 
+.performance-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+.performance-panel .criteria button.period {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  font-weight: 500;
+}
+.performance-panel .criteria button.period.active {
+  background: var(--accent);
+  color: #041225;
+  border-color: var(--accent);
+}
+.performance-panel .screener-table { border: none; border-top: 1px solid var(--border); }
+
 .backtest-panel {
   border-bottom: 1px solid var(--border);
   background: var(--panel);

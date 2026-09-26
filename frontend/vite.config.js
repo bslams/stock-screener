@@ -1,12 +1,32 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Lets `npm run dev` serve /api/chart locally (mirroring the Vercel
-// serverless function in api/chart.js) without needing the `vercel dev` CLI.
+// Lets `npm run dev` serve /api/chart and /api/performance locally
+// (mirroring the Vercel serverless functions in api/) without needing the
+// `vercel dev` CLI.
 function apiDevMiddleware() {
   return {
     name: "api-dev-middleware",
     configureServer(server) {
+      server.middlewares.use("/api/performance", async (req, res) => {
+        try {
+          const { getPerformanceData } = await import("./api/_lib/performanceData.js");
+          const url = new URL(req.url, "http://localhost");
+          const data = await getPerformanceData(url.searchParams.get("from"));
+          res.setHeader("Content-Type", "application/json");
+          res.statusCode = data.error
+            ? data.error.startsWith("performance dataset not found")
+              ? 404
+              : 400
+            : 200;
+          res.end(JSON.stringify(data));
+        } catch (err) {
+          res.statusCode = 500;
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify({ error: String(err?.message || err) }));
+        }
+      });
+
       server.middlewares.use("/api/chart", async (req, res) => {
         try {
           const { getChartData } = await import("./api/_lib/chartData.js");

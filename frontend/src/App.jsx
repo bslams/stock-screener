@@ -7,6 +7,7 @@ import ResultsTable from "./components/ResultsTable.jsx";
 import ChartView from "./components/ChartView.jsx";
 import BacktestPanel from "./components/BacktestPanel.jsx";
 import NewsPanel from "./components/NewsPanel.jsx";
+import PerformancePanel from "./components/PerformancePanel.jsx";
 
 const DEFAULT_CRITERIA = {
   threshold: 70,
@@ -56,6 +57,7 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [chart, setChart] = useState(null);
   const [chartError, setChartError] = useState(null);
+  const [bottomTab, setBottomTab] = useState("results"); // "results" | "performance"
 
   // Horizontal resizer (sidebar width)
   const sidebarResizer = useResizer(770, 250, null);
@@ -117,6 +119,8 @@ export default function App() {
       return true;
     });
   }, [screener, criteria]);
+
+  const matchSymbols = useMemo(() => new Set(rows.map((r) => r.symbol)), [rows]);
 
   useEffect(() => {
     if (!selected && rows.length) setSelected(rows[0].symbol);
@@ -254,10 +258,35 @@ export default function App() {
           <BacktestPanel symbol={selected} universe={universeSymbols} />
 
           <div className="results-section" style={{ flex: "1 1 auto", overflow: "hidden" }}>
-            <div className="section-title">
-              Screener Results ({rows.length}) — current &amp; 5-year average
+            <div className="tabs">
+              <button
+                className={`tabbtn${bottomTab === "results" ? " active" : ""}`}
+                onClick={() => setBottomTab("results")}
+              >
+                Screener Results ({rows.length})
+              </button>
+              <button
+                className={`tabbtn${bottomTab === "performance" ? " active" : ""}`}
+                onClick={() => setBottomTab("performance")}
+              >
+                Performance / Movers
+              </button>
             </div>
-            <ResultsTable rows={rows} selected={selected} onSelect={pick} />
+            {bottomTab === "results" ? (
+              <>
+                <div className="section-title">
+                  Screener Results ({rows.length}) — current &amp; 5-year average
+                </div>
+                <ResultsTable rows={rows} selected={selected} onSelect={pick} />
+              </>
+            ) : (
+              <PerformancePanel
+                universe={screener?.all || []}
+                matchSymbols={matchSymbols}
+                selected={selected}
+                onSelect={pick}
+              />
+            )}
           </div>
         </div>
       </main>

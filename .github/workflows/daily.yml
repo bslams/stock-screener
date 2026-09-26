@@ -35,9 +35,11 @@ jobs:
         run: |
           python -m nltk.downloader punkt punkt_tab
 
-      - name: Run pipeline (fetch -> screen -> news -> email)
+      - name: Run pipeline (fetch -> screen -> performance -> news -> email)
         env:
           DRAWDOWN_THRESHOLD: ${{ vars.DRAWDOWN_THRESHOLD }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
