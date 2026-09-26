@@ -334,6 +334,12 @@ export default function BacktestPanel({ symbol, universe = [] }) {
                       </strong>
                     </div>
                     <div>
+                      <div className="meta">Monthly DCA Return ({result.dcaMonths} mo × {fmtMoney(result.dcaPerMonth)})</div>
+                      <strong style={{ color: result.dcaReturnPct >= 0 ? "#26a269" : "#e01b24" }}>
+                        {fmtPct(result.dcaReturnPct)} ({fmtMoney(result.dcaFinalValue)})
+                      </strong>
+                    </div>
+                    <div>
                       <div className="meta">Trades</div>
                       <strong>{result.numTrades}</strong>
                     </div>
@@ -342,6 +348,13 @@ export default function BacktestPanel({ symbol, universe = [] }) {
                       <strong style={{ color: result.finalValue >= result.buyHoldFinalValue ? "#26a269" : "#e01b24" }}>
                         {result.finalValue >= result.buyHoldFinalValue ? "+" : ""}
                         {fmtMoney(result.finalValue - result.buyHoldFinalValue)}
+                      </strong>
+                    </div>
+                    <div>
+                      <div className="meta">Strategy vs Monthly DCA</div>
+                      <strong style={{ color: result.finalValue >= result.dcaFinalValue ? "#26a269" : "#e01b24" }}>
+                        {result.finalValue >= result.dcaFinalValue ? "+" : ""}
+                        {fmtMoney(result.finalValue - result.dcaFinalValue)}
                       </strong>
                     </div>
                     {result.mode === "portfolio" && (
@@ -386,7 +399,8 @@ export default function BacktestPanel({ symbol, universe = [] }) {
                             <th>Symbol</th>
                             <th>Strategy</th>
                             <th>Buy &amp; Hold</th>
-                            <th>Diff</th>
+                            <th>DCA</th>
+                            <th>Diff vs B&amp;H</th>
                             <th>Final</th>
                             <th>Trades</th>
                           </tr>
@@ -401,6 +415,7 @@ export default function BacktestPanel({ symbol, universe = [] }) {
                                   <td>{r.symbol}</td>
                                   <td style={{ color: r.returnPct >= 0 ? "#26a269" : "#e01b24" }}>{fmtPct(r.returnPct)}</td>
                                   <td style={{ color: r.buyHoldReturnPct >= 0 ? "#26a269" : "#e01b24" }}>{fmtPct(r.buyHoldReturnPct)}</td>
+                                  <td style={{ color: r.dcaReturnPct >= 0 ? "#26a269" : "#e01b24" }}>{fmtPct(r.dcaReturnPct)}</td>
                                   <td style={{ color: diff >= 0 ? "#26a269" : "#e01b24" }}>{fmtPct(diff)}</td>
                                   <td>{fmtMoney(r.finalValue)}</td>
                                   <td>{r.numTrades}</td>

@@ -118,6 +118,31 @@ export function runCdcBacktest(
   const buyHoldShares = initialCapital / startClose;
   const buyHoldFinalValue = buyHoldShares * lastClose;
 
+  // Monthly DCA benchmark: instead of deploying everything on day one,
+  // split the same capital evenly across every calendar month between the
+  // start date and the last candle, and buy that slice at the first
+  // available close of each month. Total invested equals `initialCapital`,
+  // so the return % is directly comparable to the other two benchmarks --
+  // but note DCA's money is only fully deployed at the very end, which is
+  // why it usually trails buy & hold in a rising market while suffering a
+  // much smaller drawdown.
+  const monthKeys = [];
+  const seenMonths = new Set();
+  for (let i = startIdx; i < candles.length; i++) {
+    const mk = candles[i].time.slice(0, 7);
+    if (!seenMonths.has(mk)) {
+      seenMonths.add(mk);
+      monthKeys.push({ month: mk, close: candles[i].close });
+    }
+  }
+  const dcaMonths = monthKeys.length;
+  const dcaPerMonth = dcaMonths ? initialCapital / dcaMonths : 0;
+  let dcaShares = 0;
+  for (const m of monthKeys) {
+    if (m.close > 0) dcaShares += dcaPerMonth / m.close;
+  }
+  const dcaFinalValue = dcaShares * lastClose;
+
   // Per-trade win/loss stats: pair each BUY with the SELL that closed it.
   // If still holding at the end, count the open position mark-to-market as
   // one more (unrealized) "trade" so the stats reflect current exposure.
@@ -156,6 +181,10 @@ export function runCdcBacktest(
     numTrades: trades.length,
     buyHoldFinalValue,
     buyHoldReturnPct: ((buyHoldFinalValue - initialCapital) / initialCapital) * 100,
+    dcaMonths,
+    dcaPerMonth,
+    dcaFinalValue,
+    dcaReturnPct: ((dcaFinalValue - initialCapital) / initialCapital) * 100,
     roundTrips,
     winRatePct: roundTrips ? (wins / roundTrips) * 100 : null,
     avgWinPct: wins ? winSum / wins : null,
@@ -204,12 +233,16 @@ export function runPortfolioBacktest(entries, options = {}) {
   const fundedCapital = perSymbolCapital * perSymbol.length;
   let finalValue = 0;
   let buyHoldFinalValue = 0;
+  let dcaFinalValue = 0;
+  let dcaMonths = 0;
   let numTrades = 0;
   let wins = 0, losses = 0, winSum = 0, lossSum = 0;
   let holdingCount = 0;
   for (const r of perSymbol) {
     finalValue += r.finalValue;
     buyHoldFinalValue += r.buyHoldFinalValue;
+    dcaFinalValue += r.dcaFinalValue;
+    if (r.dcaMonths > dcaMonths) dcaMonths = r.dcaMonths;
     numTrades += r.numTrades;
     if (r.stillHolding) holdingCount++;
     const rtWins = r.winRatePct == null ? 0 : Math.round((r.winRatePct / 100) * r.roundTrips);
@@ -249,6 +282,11 @@ export function runPortfolioBacktest(entries, options = {}) {
     buyHoldFinalValue,
     buyHoldReturnPct: ((buyHoldFinalValue - fundedCapital) / fundedCapital) * 100,
     profitVsBuyHold: finalValue - buyHoldFinalValue,
+    dcaMonths,
+    dcaPerMonth: dcaMonths ? fundedCapital / dcaMonths : 0,
+    dcaFinalValue,
+    dcaReturnPct: ((dcaFinalValue - fundedCapital) / fundedCapital) * 100,
+    profitVsDca: finalValue - dcaFinalValue,
     stillHolding: holdingCount > 0,
     holdingCount,
     numTrades,
