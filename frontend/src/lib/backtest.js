@@ -68,6 +68,7 @@ export function runCdcBacktest(
   let cash = initialCapital;
   let shares = 0;
   let holding = false;
+  const equityDates = [];
   let entryPrice = null;
   let stopPrice = null;
   const trades = [];
@@ -105,6 +106,7 @@ export function runCdcBacktest(
     }
 
     equityCurve.push(holding ? shares * c.close : cash);
+    equityDates.push(c.time);
   }
 
   const lastCandle = candles[candles.length - 1];
@@ -159,5 +161,124 @@ export function runCdcBacktest(
     avgWinPct: wins ? winSum / wins : null,
     avgLossPct: losses ? lossSum / losses : null,
     maxDrawdownPct,
+    equityCurve: equityDates.map((time, i) => ({ time, value: equityCurve[i] })),
+    buyHoldCurve: equityDates.map((time, i) => ({
+      time,
+      value: buyHoldShares * candles[startIdx + i].close,
+    })),
   };
+}
+
+// Runs `runCdcBacktest` over a *basket* of symbols with the capital split
+// equally between them (each symbol gets `initialCapital / N` and is traded
+// independently), then aggregates the results so the strategy's total
+// profit can be compared against simply buying every symbol once on the
+// start date and holding to the end.
+//
+// `entries` is [{ symbol, candles }]. Symbols whose data is unusable (too
+// short, start date out of range, ...) are reported in `failed` and their
+// allocation is excluded from the totals so the comparison stays apples to
+// apples (both strategy and buy & hold use the same funded symbols).
+export function runPortfolioBacktest(entries, options = {}) {
+  const list = (entries || []).filter((e) => e && e.symbol && e.candles?.length);
+  if (!list.length) {
+    return { error: "No symbols with price history to backtest." };
+  }
+  const initialCapital = Number(options.initialCapital);
+  if (!(initialCapital > 0)) {
+    return { error: "Initial capital must be a positive number." };
+  }
+
+  const perSymbolCapital = initialCapital / list.length;
+  const perSymbol = [];
+  const failed = [];
+  for (const { symbol, candles } of list) {
+    const res = runCdcBacktest(candles, { ...options, initialCapital: perSymbolCapital });
+    if (res.error) failed.push({ symbol, error: res.error });
+    else perSymbol.push({ symbol, ...res });
+  }
+  if (!perSymbol.length) {
+    return { error: `No symbol could be backtested. First issue: ${failed[0]?.error}`, failed };
+  }
+
+  const fundedCapital = perSymbolCapital * perSymbol.length;
+  let finalValue = 0;
+  let buyHoldFinalValue = 0;
+  let numTrades = 0;
+  let wins = 0, losses = 0, winSum = 0, lossSum = 0;
+  let holdingCount = 0;
+  for (const r of perSymbol) {
+    finalValue += r.finalValue;
+    buyHoldFinalValue += r.buyHoldFinalValue;
+    numTrades += r.numTrades;
+    if (r.stillHolding) holdingCount++;
+    const rtWins = r.winRatePct == null ? 0 : Math.round((r.winRatePct / 100) * r.roundTrips);
+    wins += rtWins;
+    losses += r.roundTrips - rtWins;
+    if (r.avgWinPct != null) winSum += r.avgWinPct * rtWins;
+    if (r.avgLossPct != null) lossSum += r.avgLossPct * (r.roundTrips - rtWins);
+  }
+  const roundTrips = wins + losses;
+
+  // Combined portfolio equity curve: union of all dates, each symbol's
+  // sleeve carried forward (and held at its initial allocation before its
+  // own first candle) so the total is always fully accounted for.
+  const merged = mergeCurves(perSymbol, perSymbolCapital);
+  let peak = -Infinity, maxDrawdownPct = 0;
+  for (const v of merged.strategy) {
+    if (v > peak) peak = v;
+    if (peak > 0) {
+      const dd = ((peak - v) / peak) * 100;
+      if (dd > maxDrawdownPct) maxDrawdownPct = dd;
+    }
+  }
+
+  const startDates = perSymbol.map((r) => r.startDate).sort();
+  const endDates = perSymbol.map((r) => r.endDate).sort();
+
+  return {
+    mode: "portfolio",
+    symbolCount: perSymbol.length,
+    perSymbolCapital,
+    initialCapital: fundedCapital,
+    requestedCapital: initialCapital,
+    startDate: startDates[0],
+    endDate: endDates[endDates.length - 1],
+    finalValue,
+    returnPct: ((finalValue - fundedCapital) / fundedCapital) * 100,
+    buyHoldFinalValue,
+    buyHoldReturnPct: ((buyHoldFinalValue - fundedCapital) / fundedCapital) * 100,
+    profitVsBuyHold: finalValue - buyHoldFinalValue,
+    stillHolding: holdingCount > 0,
+    holdingCount,
+    numTrades,
+    roundTrips,
+    winRatePct: roundTrips ? (wins / roundTrips) * 100 : null,
+    avgWinPct: wins ? winSum / wins : null,
+    avgLossPct: losses ? lossSum / losses : null,
+    maxDrawdownPct,
+    perSymbol,
+    failed,
+  };
+}
+
+function mergeCurves(results, perSymbolCapital) {
+  const dateSet = new Set();
+  for (const r of results) for (const p of r.equityCurve) dateSet.add(p.time);
+  const dates = [...dateSet].sort();
+  const idx = results.map(() => 0);
+  const lastStrat = results.map(() => perSymbolCapital);
+  const strategy = [];
+  for (const d of dates) {
+    let total = 0;
+    results.forEach((r, k) => {
+      while (idx[k] < r.equityCurve.length && r.equityCurve[idx[k]].time <= d) {
+        lastStrat[k] = r.equityCurve[idx[k]].value;
+        idx[k]++;
+      }
+      total += lastStrat[k];
+    });
+    strategy.push(total);
+  }
+  return { dates, strategy };
 }

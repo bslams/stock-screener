@@ -90,6 +90,12 @@ export default function App() {
     fetchNews().then(setNews).catch(() => {});
   }, []);
 
+  // Full S&P 500 ticker list (unfiltered) for the basket backtest.
+  const universeSymbols = useMemo(
+    () => (screener?.all || []).map((r) => r.symbol).filter(Boolean),
+    [screener]
+  );
+
   const rows = useMemo(() => {
     if (!screener) return [];
     return screener.all.filter((r) => {
@@ -245,7 +251,7 @@ export default function App() {
             onMouseDown={chartResizer.onMouseDown}
           />
 
-          <BacktestPanel symbol={selected} />
+          <BacktestPanel symbol={selected} universe={universeSymbols} />
 
           <div className="results-section" style={{ flex: "1 1 auto", overflow: "hidden" }}>
             <div className="section-title">
