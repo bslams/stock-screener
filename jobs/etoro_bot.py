@@ -43,6 +43,19 @@ def _log(msg: str) -> None:
 
 def run(symbols: Optional[List[str]] = None) -> Dict:
     symbols = symbols or ecfg.SYMBOLS
+    if not symbols:
+        _log(
+            "no symbols configured -- set ETORO_SYMBOLS (comma-separated tickers) in .env "
+            "or as the ETORO_SYMBOLS GitHub Actions variable, or pass tickers on the "
+            "command line. Nothing to do."
+        )
+        return {
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "account_mode": ecfg.ACCOUNT_MODE,
+            "dry_run": ecfg.DRY_RUN,
+            "error": "ETORO_SYMBOLS is empty",
+            "results": [],
+        }
 
     client = None
     pnl = None

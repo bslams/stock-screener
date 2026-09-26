@@ -127,9 +127,10 @@ adjustable and recompute the chart live (client-side).
 
 ## eToro CDC Action Zone bot (optional, automated trading)
 
-`jobs/etoro_bot.py` + `.github/workflows/etoro_bot.yml` watch a fixed list
-of S&P 500 symbols (Magnificent 7 + major semiconductors + hyperscalers —
-see `jobs/etoro_config.py:DEFAULT_SYMBOLS`) for the same CDC Action Zone
+`jobs/etoro_bot.py` + `.github/workflows/etoro_bot.yml` watch a configurable list
+of S&P 500 symbols (set `ETORO_SYMBOLS` in `.env` locally, or the `ETORO_SYMBOLS`
+GitHub Actions repo Variable — `.env.example` ships a Magnificent 7 +
+semiconductors + hyperscalers list) for the same CDC Action Zone
 Buy/Sell signal used by the app's chart/Backtest panel (Day timeframe), and
 can automatically place matching market orders via
 [eToro's public API](https://api-portal.etoro.com/).

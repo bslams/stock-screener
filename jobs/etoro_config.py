@@ -69,24 +69,12 @@ RSI_MAX_BUY = float(_get("ETORO_RSI_MAX_BUY", "50"))
 HISTORY_RANGE = "5y"
 
 # --- Watch list --------------------------------------------------------------
-# Magnificent 7 + major S&P 500 semiconductor names + hyperscalers, deduped.
-# Override entirely via the ETORO_SYMBOLS env var (comma-separated tickers).
-DEFAULT_SYMBOLS = [
-    # Magnificent 7
-    "AAPL", "MSFT", "GOOGL", "AMZN", "NVDA", "META", "TSLA",
-    # Semiconductors
-    "AMD", "INTC", "AVGO", "QCOM", "TXN", "MU", "ADI", "LRCX", "KLAC",
-    "AMAT", "MRVL", "ON", "MCHP", "MPWR", "NXPI", "SWKS", "TER",
-    # Hyperscalers (MSFT/AMZN/GOOGL/META already covered above)
-    "ORCL",
-]
-
+# The watch list is configuration, not code: set ETORO_SYMBOLS (comma-separated
+# tickers) in the repo-root `.env` for local runs, or as the ETORO_SYMBOLS repo
+# *Variable* for GitHub Actions. See `.env.example` for a ready-made list.
+# If it is empty the bot has nothing to trade and will stop with an error.
 _symbols_env = _get("ETORO_SYMBOLS", "")
-SYMBOLS = (
-    [s.strip().upper() for s in _symbols_env.split(",") if s.strip()]
-    if _symbols_env
-    else DEFAULT_SYMBOLS
-)
+SYMBOLS = [s.strip().upper() for s in _symbols_env.split(",") if s.strip()]
 
 API_BASE = "https://public-api.etoro.com"
 
