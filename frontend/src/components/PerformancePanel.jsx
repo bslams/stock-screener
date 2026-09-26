@@ -36,6 +36,7 @@ export default function PerformancePanel({ universe, matchSymbols, selected, onS
   const [matchesOnly, setMatchesOnly] = useState(false);
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState({ key: "change", dir: -1 });
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -60,7 +61,7 @@ export default function PerformancePanel({ universe, matchSymbols, selected, onS
     return () => {
       cancelled = true;
     };
-  }, [appliedFrom]);
+  }, [appliedFrom, reloadKey]);
 
   // symbol -> { name, sector } from screener.json (perf rows only carry prices)
   const info = useMemo(() => {
@@ -163,6 +164,9 @@ export default function PerformancePanel({ universe, matchSymbols, selected, onS
           Apply
         </button>
         {appliedFrom && <button onClick={clearCustom}>Clear</button>}
+        <button onClick={() => setReloadKey((k) => k + 1)} disabled={loading}>
+          {loading ? "Loading…" : "Reload"}
+        </button>
 
         <label>
           Show

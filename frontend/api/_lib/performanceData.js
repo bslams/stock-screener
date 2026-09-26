@@ -51,11 +51,17 @@ async function loadFromRedis() {
   const keys = [];
   for (let i = 0; i < (meta.chunks || 0); i++) keys.push(`${KEY_PREFIX}:c:${i}`);
   if (!keys.length) return null;
-  const parts = await redis.mget(...keys);
+  // Read in small batches: a single MGET of every chunk would pull ~10 MB
+  // through one Upstash REST response, which can exceed its size limit.
+  const BATCH = 4;
   const closes = {};
-  for (const part of parts) {
-    const obj = parseMaybeJson(part);
-    if (obj && typeof obj === "object") Object.assign(closes, obj);
+  for (let i = 0; i < keys.length; i += BATCH) {
+    const batch = keys.slice(i, i + BATCH);
+    const parts = batch.length === 1 ? [await redis.get(batch[0])] : await redis.mget(...batch);
+    for (const part of parts) {
+      const obj = parseMaybeJson(part);
+      if (obj && typeof obj === "object") Object.assign(closes, obj);
+    }
   }
   if (!Object.keys(closes).length) return null;
   return {
