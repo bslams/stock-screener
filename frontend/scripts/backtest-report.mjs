@@ -403,19 +403,41 @@ function render(rows, failed) {
   for (const r of winners) lines.push(tableRow(r));
   lines.push("");
 
-  lines.push("## 8. Top 20 stocks where CDC beat buy & hold");
+  lines.push("## 8. Top 30 CDC winners, ranked by strategy profit");
+  lines.push("");
+  lines.push(
+    "Stocks where CDC beat buy & hold (alpha > 0), sorted by the strategy's own return — i.e. the most " +
+      "profitable stocks to have actually traded with CDC."
+  );
+  lines.push("");
+  lines.push(tableHead());
+  for (const r of [...winners].sort((a, b) => b.returnPct - a.returnPct).slice(0, 30)) lines.push(tableRow(r));
+  lines.push("");
+
+  lines.push("## 9. Top 30 pure buy & hold performers");
+  lines.push("");
+  lines.push(
+    "The best stocks to have simply bought and held over the same window, regardless of what CDC did. " +
+      "Almost all are strong uptrends — exactly the regime where trading signals destroy value."
+  );
+  lines.push("");
+  lines.push(tableHead());
+  for (const r of [...rows].sort((a, b) => b.buyHoldReturnPct - a.buyHoldReturnPct).slice(0, 30)) lines.push(tableRow(r));
+  lines.push("");
+
+  lines.push("## 10. Top 20 stocks where CDC beat buy & hold");
   lines.push("");
   lines.push(tableHead());
   for (const r of rows.slice(0, 20)) lines.push(tableRow(r));
   lines.push("");
 
-  lines.push("## 9. Bottom 20 stocks (CDC underperformed the most)");
+  lines.push("## 11. Bottom 20 stocks (CDC underperformed the most)");
   lines.push("");
   lines.push(tableHead());
   for (const r of rows.slice(-20)) lines.push(tableRow(r));
   lines.push("");
 
-  lines.push("## 10. Full results — every stock, one by one");
+  lines.push("## 12. Full results — every stock, one by one");
   lines.push("");
   lines.push("Sorted by alpha (strategy return − buy & hold return), best first.");
   lines.push("");
@@ -424,7 +446,7 @@ function render(rows, failed) {
   lines.push("");
 
   if (failed.length) {
-    lines.push("## 11. Skipped symbols");
+    lines.push("## 13. Skipped symbols");
     lines.push("");
     lines.push("| Symbol | Reason |");
     lines.push("| --- | --- |");
