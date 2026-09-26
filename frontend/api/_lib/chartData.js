@@ -23,9 +23,9 @@ const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; StockScreener/1.0)" };
 // we use "50y" everywhere -- long enough to cover the full trading history
 // of virtually every listed stock -- instead of "max".
 export const TIMEFRAMES = {
-  "1d": { interval: "1d", calcRange: "50y", defaultVisibleDays: 730, label: "Day" },
+  "1d": { interval: "1d", calcRange: "50y", defaultVisibleDays: 1825, label: "Day" },
   "1wk": { interval: "1wk", calcRange: "50y", defaultVisibleDays: 1825, label: "Week" },
-  "1mo": { interval: "1mo", calcRange: "50y", defaultVisibleDays: 3650, label: "Month" },
+  "1mo": { interval: "1mo", calcRange: "50y", defaultVisibleDays: 1825, label: "Month" },
 };
 
 // Daily data changes at most once/day (market close), so a several-hour TTL

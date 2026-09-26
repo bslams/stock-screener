@@ -6,13 +6,28 @@ const CHART_BG = "#0e1117";
 const GRID = "#1c2230";
 const TEXT = "#8b949e";
 
+// Height of each draggable divider (must match the inline flex basis below,
+// otherwise the panes are sized against a wrong "available" height and the
+// bottom of each chart -- including its time axis -- gets clipped).
+const DIVIDER_PX = 14;
+const DIVIDER_TOTAL = DIVIDER_PX * 2;
+
+// Reserving the same price-scale width on every pane keeps the three time
+// axes pixel-aligned even though price/MACD/RSI values have very different
+// label widths.
+const PRICE_SCALE_MIN_WIDTH = 80;
+
+// Default zoom: 5 years back for every timeframe (clamped to the symbol's
+// available history -- recent listings like VLTO have less than that).
+const DEFAULT_VISIBLE_DAYS = 5 * 365;
+
 function baseOptions(height) {
   return {
     height,
     layout: { background: { color: CHART_BG }, textColor: TEXT },
     grid: { vertLines: { color: GRID }, horzLines: { color: GRID } },
     timeScale: { borderColor: GRID, timeVisible: false },
-    rightPriceScale: { borderColor: GRID },
+    rightPriceScale: { borderColor: GRID, minimumWidth: PRICE_SCALE_MIN_WIDTH },
     crosshair: { mode: CrosshairMode.Normal },
   };
 }
@@ -21,6 +36,9 @@ export default function ChartView({ data, criteria }) {
   const priceRef = useRef(null);
   const macdRef = useRef(null);
   const rsiRef = useRef(null);
+  const pricePaneRef = useRef(null);
+  const macdPaneRef = useRef(null);
+  const rsiPaneRef = useRef(null);
   const vpvrCanvasRef = useRef(null);
   const containerRef = useRef(null);
   const objs = useRef({});
@@ -92,86 +110,35 @@ export default function ChartView({ data, criteria }) {
     priceChart.timeScale().subscribeVisibleLogicalRangeChange(redrawVPVR);
     objs.current.redrawVPVR = redrawVPVR;
 
+    // Size each chart from the *measured* height of its pane wrapper. The
+    // panes are laid out by flex (proportions below), so deriving heights
+    // from arithmetic instead drifted out of sync with the real layout and
+    // clipped the bottom of each chart -- which is where the time axis of
+    // the price pane lives, making it invisible until the user resized.
+    const applySizes = () => {
+      const w = pricePaneRef.current?.clientWidth || priceRef.current?.clientWidth || 600;
+      const panes = [
+        [priceChart, pricePaneRef.current],
+        [macdChart, macdPaneRef.current],
+        [rsiChart, rsiPaneRef.current],
+      ];
+      for (const [chart, pane] of panes) {
+        if (!pane) continue;
+        const height = Math.max(40, Math.floor(pane.clientHeight));
+        chart.applyOptions({ width: w, height });
+      }
+    };
+    objs.current.applySizes = applySizes;
+
     const ro = new ResizeObserver(() => {
-      const w = priceRef.current?.clientWidth || 600;
-      const h = containerRef.current?.clientHeight || 0;
-
-      // compute space used by metadata (titles) and dividers so we know
-      // how much vertical space is available for the three chart panes
-      let metaTotal = 0;
-      try {
-        const metas = containerRef.current.querySelectorAll(".meta");
-        metas.forEach((m) => (metaTotal += m.clientHeight || 0));
-      } catch (e) {
-        metaTotal = 0;
-      }
-      const dividerTotal = 4 * 2; // two dividers at 4px each
-      const available = Math.max(0, h - metaTotal - dividerTotal);
-
-      // compute desired pixels from proportions
-      const desiredPx = {
-        price: Math.floor(available * (proportionsRef.current.price || 0)),
-        macd: Math.floor(available * (proportionsRef.current.macd || 0)),
-        rsi: Math.floor(available * (proportionsRef.current.rsi || 0)),
-      };
-
-      // Minimum heights for each pane (px)
-      const MIN = { price: 120, macd: 80, rsi: 80 };
-
-      let applied = { ...desiredPx };
-      let sumApplied = applied.price + applied.macd + applied.rsi;
-
-      if (sumApplied > available) {
-        // scale down proportionally while respecting minimums
-        const scale = available / sumApplied;
-        applied.price = Math.max(MIN.price, Math.floor(applied.price * scale));
-        applied.macd = Math.max(MIN.macd, Math.floor(applied.macd * scale));
-        applied.rsi = Math.max(MIN.rsi, Math.floor(applied.rsi * scale));
-        sumApplied = applied.price + applied.macd + applied.rsi;
-        if (sumApplied > available) {
-          // try to reduce from those above min
-          let over = sumApplied - available;
-          const adjustable = [
-            { k: "price", v: applied.price, min: MIN.price },
-            { k: "macd", v: applied.macd, min: MIN.macd },
-            { k: "rsi", v: applied.rsi, min: MIN.rsi },
-          ];
-          let totalAdjustable = adjustable.reduce((s, a) => s + Math.max(0, a.v - a.min), 0);
-          if (totalAdjustable > 0) {
-            for (const a of adjustable) {
-              const canReduce = Math.max(0, a.v - a.min);
-              const take = Math.min(canReduce, Math.floor((canReduce / totalAdjustable) * over));
-              applied[a.k] = a.v - take;
-            }
-            sumApplied = applied.price + applied.macd + applied.rsi;
-            if (sumApplied > available) {
-              applied.price = Math.max(MIN.price, applied.price - (sumApplied - available));
-            }
-          } else {
-            applied = { ...MIN };
-          }
-        }
-      }
-
-      // apply sizes to charts
-      priceChart.applyOptions({ width: w, height: applied.price });
-      macdChart.applyOptions({ width: w, height: applied.macd });
-      rsiChart.applyOptions({ width: w, height: applied.rsi });
-      // update proportions state so DOM flex grows match
-      const newProportions = {
-        price: applied.price / Math.max(1, available),
-        macd: applied.macd / Math.max(1, available),
-        rsi: applied.rsi / Math.max(1, available),
-      };
-      // normalize to sum 1 (avoid rounding drift)
-      const s = newProportions.price + newProportions.macd + newProportions.rsi || 1;
-      const normalized = { price: newProportions.price / s, macd: newProportions.macd / s, rsi: newProportions.rsi / s };
-      proportionsRef.current = normalized;
-      setProportions(normalized);
-
+      applySizes();
       redrawVPVR();
     });
     ro.observe(containerRef.current);
+    [pricePaneRef, macdPaneRef, rsiPaneRef].forEach((r) => {
+      if (r.current) ro.observe(r.current);
+    });
+    applySizes();
 
     return () => {
       ro.disconnect();
@@ -203,7 +170,7 @@ export default function ChartView({ data, criteria }) {
         const metas = containerRef.current.querySelectorAll(".meta");
         metas.forEach((m) => (metaTotal += m.clientHeight || 0));
       } catch (err) {}
-      const dividerTotal = 14 * 2; // using larger divider height
+      const dividerTotal = DIVIDER_TOTAL; // using larger divider height
       const available = Math.max(1, h - metaTotal - dividerTotal);
 
       // current pixels for panes
@@ -279,26 +246,11 @@ export default function ChartView({ data, criteria }) {
     // keep ref in sync
     proportionsRef.current = proportions;
 
-    // compute available pixels
-    const h = containerRef.current?.clientHeight || 0;
-    let metaTotal = 0;
-    try {
-      const metas = containerRef.current.querySelectorAll(".meta");
-      metas.forEach((m) => (metaTotal += m.clientHeight || 0));
-    } catch (e) {}
-    const dividerTotal = 14 * 2;
-    const available = Math.max(1, h - metaTotal - dividerTotal);
-
-    const applied = {
-      price: Math.max(120, Math.floor(available * (proportions.price || 0))),
-      macd: Math.max(80, Math.floor(available * (proportions.macd || 0))),
-      rsi: Math.max(80, Math.floor(available * (proportions.rsi || 0))),
-    };
-    const w = priceRef.current?.clientWidth || 600;
-    o.priceChart.applyOptions({ width: w, height: applied.price });
-    o.macdChart.applyOptions({ width: w, height: applied.macd });
-    o.rsiChart.applyOptions({ width: w, height: applied.rsi });
-    if (o.redrawVPVR) requestAnimationFrame(o.redrawVPVR);
+    // Re-measure after the browser has applied the new flex sizes.
+    requestAnimationFrame(() => {
+      if (o.applySizes) o.applySizes();
+      if (o.redrawVPVR) o.redrawVPVR();
+    });
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(proportions));
     } catch (e) {}
@@ -336,8 +288,13 @@ export default function ChartView({ data, criteria }) {
       o.candleSeries.setMarkers([]);
     }
 
+    // Warm-up bars (EMA/MACD/RSI have none for the first N candles) are
+    // emitted as *whitespace* points rather than dropped: every pane must
+    // share the same first bar, otherwise a synced logical range maps to
+    // different dates per pane and the RSI/MACD time axes drift out of
+    // alignment with the price chart.
     const toLine = (arr) =>
-      arr.map((v, i) => (v == null ? null : { time: times[i], value: v })).filter(Boolean);
+      arr.map((v, i) => (v == null ? { time: times[i] } : { time: times[i], value: v }));
 
     o.emaFastSeries.setData(toLine(ema(closes, criteria.emaFast)));
     o.emaSlowSeries.setData(toLine(ema(closes, criteria.emaSlow)));
@@ -346,28 +303,41 @@ export default function ChartView({ data, criteria }) {
     o.macdLineS.setData(toLine(m.macdLine));
     o.macdSignalS.setData(toLine(m.signalLine));
     o.macdHist.setData(
-      m.hist.map((v, i) => (v == null ? null : {
-        time: times[i], value: v, color: v >= 0 ? "#26a269" : "#e01b24",
-      })).filter(Boolean)
+      m.hist.map((v, i) =>
+        v == null
+          ? { time: times[i] }
+          : { time: times[i], value: v, color: v >= 0 ? "#26a269" : "#e01b24" }
+      )
     );
 
     o.rsiSeries.setData(toLine(rsi(closes, criteria.rsiPeriod)));
 
-    // Default-zoom to the recent window the API suggests (e.g. ~2y for Day
-    // candles) even though the full warm-up history is loaded -- this keeps
-    // EMA/RSI/MACD correctly converged (like TradingView) while the user can
-    // still scroll back to see more history.
-    if (data.default_visible_days && times.length) {
+    // Default-zoom to the last 5 years for every timeframe even though the
+    // full warm-up history is loaded -- this keeps EMA/RSI/MACD correctly
+    // converged (like TradingView) while the user can still scroll back.
+    // The window is clamped to the symbol's own history: recent listings
+    // (e.g. VLTO, first traded 2023) have less than 5 years of candles and a
+    // `from` before their first bar renders an empty chart.
+    const ts = o.priceChart.timeScale();
+    if (times.length) {
+      const firstTime = times[0];
       const lastTime = times[times.length - 1];
       const fromDate = new Date(
-        new Date(lastTime).getTime() - data.default_visible_days * 86400000
-      );
-      o.priceChart.timeScale().setVisibleRange({
-        from: fromDate.toISOString().slice(0, 10),
-        to: lastTime,
-      });
+        new Date(lastTime).getTime() - DEFAULT_VISIBLE_DAYS * 86400000
+      )
+        .toISOString()
+        .slice(0, 10);
+      if (fromDate <= firstTime) {
+        ts.fitContent();
+      } else {
+        try {
+          ts.setVisibleRange({ from: fromDate, to: lastTime });
+        } catch (e) {
+          ts.fitContent();
+        }
+      }
     } else {
-      o.priceChart.timeScale().fitContent();
+      ts.fitContent();
     }
     if (o.redrawVPVR) requestAnimationFrame(o.redrawVPVR);
   }, [data, criteria.emaFast, criteria.emaSlow, criteria.rsiPeriod, criteria.vpvrRows, criteria.cdcActionZone]);
@@ -396,7 +366,7 @@ export default function ChartView({ data, criteria }) {
           </span>
         )}
       </div>
-      <div style={{ position: "relative", flex: `${proportions.price} 1 0`, minHeight: 120, overflow: "hidden" }}>
+      <div ref={pricePaneRef} style={{ position: "relative", flex: `${proportions.price} 1 0`, minHeight: 140, overflow: "hidden" }}>
         <div ref={priceRef} />
         <canvas
           ref={vpvrCanvasRef}
@@ -432,7 +402,7 @@ export default function ChartView({ data, criteria }) {
         <div style={{ width: 36, height: 6, borderRadius: 3, background: draggingDivider === "price-macd" ? "var(--accent)" : "var(--border)" }} />
       </div>
       <div className="meta" style={{ flex: "0 0 auto", padding: "2px 16px" }}>MACD (12, 26, 9)</div>
-      <div style={{ flex: `${proportions.macd} 1 0`, minHeight: 80, overflow: "hidden" }}>
+      <div ref={macdPaneRef} style={{ flex: `${proportions.macd} 1 0`, minHeight: 80, overflow: "hidden" }}>
         <div ref={macdRef} />
       </div>
       {/* Divider between MACD and RSI */}
@@ -464,7 +434,7 @@ export default function ChartView({ data, criteria }) {
         <div style={{ width: 36, height: 6, borderRadius: 3, background: draggingDivider === "macd-rsi" ? "var(--accent)" : "var(--border)" }} />
       </div>
       <div className="meta" style={{ flex: "0 0 auto", padding: "2px 16px" }}>RSI ({criteria.rsiPeriod})</div>
-      <div style={{ flex: `${proportions.rsi} 1 0`, minHeight: 80, overflow: "hidden" }}>
+      <div ref={rsiPaneRef} style={{ flex: `${proportions.rsi} 1 0`, minHeight: 80, overflow: "hidden" }}>
         <div ref={rsiRef} />
       </div>
     </div>
