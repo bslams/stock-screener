@@ -179,6 +179,11 @@ function agg(rows) {
   };
 }
 
+function median(rows, f) {
+  const v = rows.map(f).filter((x) => isFinite(x)).sort((a, b) => a - b);
+  return v.length ? v[Math.floor(v.length / 2)] : null;
+}
+
 const REGIME_ORDER = ["Strong uptrend", "Moderate uptrend", "Choppy uptrend", "Sideways / choppy", "Downtrend"];
 
 function render(rows, failed) {
@@ -201,7 +206,22 @@ function render(rows, failed) {
   );
   lines.push("");
 
-  lines.push("## 1. Headline result");
+  lines.push("## 1. How to read this report");
+  lines.push("");
+  lines.push("| Term | Meaning |");
+  lines.push("| --- | --- |");
+  lines.push("| **Strategy** | Total % return from trading CDC Action Zone buy/sell signals on that stock over the window. |");
+  lines.push("| **Buy & Hold** | Total % return from buying once on the start date and never selling. |");
+  lines.push("| **DCA** | Total % return from splitting the same capital evenly across every month and buying at the first close of each month. |");
+  lines.push("| **Alpha** | `Strategy − Buy & Hold`, in percentage points. Positive = the strategy earned more than doing nothing; negative = it cost you money versus just holding. |");
+  lines.push("| **Median alpha** | The middle alpha of the group: half the stocks did better, half did worse. Median is used instead of the average because a handful of extreme winners (e.g. CVNA at +8,700 pts) would otherwise drag the average up and hide the typical result. |");
+  lines.push("| **Beat B&H** | % of stocks in the group where alpha was positive. |");
+  lines.push("| **CAGR** | Compound annual growth rate of the stock price itself (buy & hold, annualized). |");
+  lines.push("| **% above EMA200** | Share of bars closing above the 200-period EMA — how *persistent* the trend is. |");
+  lines.push("| **Ann. vol** | Annualized volatility (standard deviation of returns). |");
+  lines.push("| **Max DD** | Largest peak-to-trough drop of the strategy's own equity curve. |");
+  lines.push("");
+  lines.push("## 2. Headline result");
   lines.push("");
   lines.push("| Metric | Value |");
   lines.push("| --- | --- |");
@@ -217,7 +237,7 @@ function render(rows, failed) {
   lines.push(`| Median trades per stock | ${fmtNum(all.medTrades, 0)} |`);
   lines.push("");
 
-  lines.push("## 2. Performance by trend regime");
+  lines.push("## 3. Performance by trend regime");
   lines.push("");
   lines.push(
     "Regime is classified from price action only (buy & hold CAGR + % of bars above the 200-EMA), " +
@@ -240,7 +260,7 @@ function render(rows, failed) {
   }
   lines.push("");
 
-  lines.push("## 3. Performance by volatility");
+  lines.push("## 4. Performance by volatility");
   lines.push("");
   lines.push(
     "Annualized volatility of the stock over the same window. CDC is a crossover system, so how violently " +
@@ -265,7 +285,7 @@ function render(rows, failed) {
   }
   lines.push("");
 
-  lines.push("## 4. What CDC Action Zone is actually good for");
+  lines.push("## 5. What CDC Action Zone is actually good for");
   lines.push("");
   const strong = byRegime.find(([k]) => k === "Strong uptrend")?.[1];
   const down = byRegime.find(([k]) => k === "Downtrend")?.[1];
@@ -334,19 +354,68 @@ function render(rows, failed) {
   lines.push("- **Nothing here produces a 100% win rate.** The median win rate is " + fmtNum(all.medWin) + "% — CDC makes money by letting winners run larger than losers, not by being right often.");
   lines.push("");
 
-  lines.push("## 5. Top 20 stocks where CDC beat buy & hold");
+  lines.push("## 6. Performance by sector");
+  lines.push("");
+  lines.push(
+    "Same numbers grouped by GICS sector, sorted by how often CDC beat buy & hold. This is where to " +
+      "hunt for candidates — sectors at the top are cyclical/commodity-driven, sectors at the bottom are secular compounders."
+  );
+  lines.push("");
+  lines.push("| Sector | Stocks | Beat B&H | Median strategy | Median buy & hold | Median alpha | Profitable | Median max DD | Avg ann. vol |");
+  lines.push("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |");
+  const sectors = [...new Set(rows.map((r) => r.sector || "Unknown"))]
+    .map((s) => [s, agg(rows.filter((r) => (r.sector || "Unknown") === s))])
+    .sort((a, b) => b[1].beatBHPct - a[1].beatBHPct);
+  for (const [sector, a] of sectors) {
+    lines.push(
+      `| ${sector} | ${a.n} | ${fmtNum(a.beatBHPct)}% | ${fmtPct(a.medStrat)} | ${fmtPct(a.medBH)} | ${fmtPct(a.medAlpha)} | ` +
+        `${fmtNum(a.profitablePct)}% | ${fmtNum(a.medDD)}% | ${fmtNum(a.meanVol)}% |`
+    );
+  }
+  lines.push("");
+
+  const winners = rows.filter((r) => r.returnPct > r.buyHoldReturnPct);
+  lines.push(`## 7. Every stock that beat buy & hold (${winners.length} of ${all.n})`);
+  lines.push("");
+  lines.push(
+    "The complete CDC \"target list\" from this run, best alpha first. Treat it as a starting universe to " +
+      "re-test, not a buy list: some names won purely because of one huge trade, and past outperformance " +
+      "does not repeat reliably."
+  );
+  lines.push("");
+  const wAgg = agg(winners);
+  lines.push(
+    `Winners' profile — median CAGR ${fmtNum(median(winners, (r) => r.cagr))}%, ` +
+      `median % of time above EMA200 ${fmtNum(median(winners, (r) => r.pctAbove))}%, ` +
+      `average annualized volatility ${fmtNum(wAgg.meanVol)}%, median win rate ${fmtNum(wAgg.medWin)}%, ` +
+      `median max drawdown ${fmtNum(wAgg.medDD)}%.`
+  );
+  lines.push("");
+  lines.push("Regime mix of the winners: " +
+    REGIME_ORDER.map((k) => {
+      const n = winners.filter((r) => r.regime === k).length;
+      const tot = rows.filter((r) => r.regime === k).length;
+      return `${k} ${n}/${tot} (${fmtNum(tot ? (n / tot) * 100 : 0)}%)`;
+    }).join(" · ")
+  );
+  lines.push("");
+  lines.push(tableHead());
+  for (const r of winners) lines.push(tableRow(r));
+  lines.push("");
+
+  lines.push("## 8. Top 20 stocks where CDC beat buy & hold");
   lines.push("");
   lines.push(tableHead());
   for (const r of rows.slice(0, 20)) lines.push(tableRow(r));
   lines.push("");
 
-  lines.push("## 6. Bottom 20 stocks (CDC underperformed the most)");
+  lines.push("## 9. Bottom 20 stocks (CDC underperformed the most)");
   lines.push("");
   lines.push(tableHead());
   for (const r of rows.slice(-20)) lines.push(tableRow(r));
   lines.push("");
 
-  lines.push("## 7. Full results — every stock, one by one");
+  lines.push("## 10. Full results — every stock, one by one");
   lines.push("");
   lines.push("Sorted by alpha (strategy return − buy & hold return), best first.");
   lines.push("");
@@ -355,7 +424,7 @@ function render(rows, failed) {
   lines.push("");
 
   if (failed.length) {
-    lines.push("## 8. Skipped symbols");
+    lines.push("## 11. Skipped symbols");
     lines.push("");
     lines.push("| Symbol | Reason |");
     lines.push("| --- | --- |");

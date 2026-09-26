@@ -1,10 +1,25 @@
 # CDC Action Zone — S&P 500 Backtest Report
 
-Generated 2026-09-26 11:59 UTC · timeframe **1d** · start date **2016-09-26** (10y) · initial capital **$10,000** per stock · no trend/stop-loss/RSI filters (raw CDC signals).
+Generated 2026-09-26 12:10 UTC · timeframe **1d** · start date **2016-09-26** (10y) · initial capital **$10,000** per stock · no trend/stop-loss/RSI filters (raw CDC signals).
 
 Each stock is backtested **independently** with the same capital, then compared against two passive benchmarks over the identical window: **Buy & Hold** (all-in on day one) and **Monthly DCA** (capital split evenly across every month, bought at the first close of each month).
 
-## 1. Headline result
+## 1. How to read this report
+
+| Term | Meaning |
+| --- | --- |
+| **Strategy** | Total % return from trading CDC Action Zone buy/sell signals on that stock over the window. |
+| **Buy & Hold** | Total % return from buying once on the start date and never selling. |
+| **DCA** | Total % return from splitting the same capital evenly across every month and buying at the first close of each month. |
+| **Alpha** | `Strategy − Buy & Hold`, in percentage points. Positive = the strategy earned more than doing nothing; negative = it cost you money versus just holding. |
+| **Median alpha** | The middle alpha of the group: half the stocks did better, half did worse. Median is used instead of the average because a handful of extreme winners (e.g. CVNA at +8,700 pts) would otherwise drag the average up and hide the typical result. |
+| **Beat B&H** | % of stocks in the group where alpha was positive. |
+| **CAGR** | Compound annual growth rate of the stock price itself (buy & hold, annualized). |
+| **% above EMA200** | Share of bars closing above the 200-period EMA — how *persistent* the trend is. |
+| **Ann. vol** | Annualized volatility (standard deviation of returns). |
+| **Max DD** | Largest peak-to-trough drop of the strategy's own equity curve. |
+
+## 2. Headline result
 
 | Metric | Value |
 | --- | --- |
@@ -19,7 +34,7 @@ Each stock is backtested **independently** with the same capital, then compared 
 | Median win rate | 35.4% |
 | Median trades per stock | 86 |
 
-## 2. Performance by trend regime
+## 3. Performance by trend regime
 
 Regime is classified from price action only (buy & hold CAGR + % of bars above the 200-EMA), never from the strategy's own results:
 
@@ -37,7 +52,7 @@ Regime is classified from price action only (buy & hold CAGR + % of bars above t
 | Sideways / choppy | 116 | -8.5% | +20.2% | +8.7% | -22.2% | 31.0% | 43.1% | 47.1% | 32.1% | 88 | 11.1 |
 | Downtrend | 34 | -34.0% | -38.9% | -28.0% | +13.1% | 61.8% | 8.8% | 62.5% | 28.6% | 88 | 10.1 |
 
-## 3. Performance by volatility
+## 4. Performance by volatility
 
 Annualized volatility of the stock over the same window. CDC is a crossover system, so how violently a stock swings matters as much as which direction it trends.
 
@@ -48,7 +63,7 @@ Annualized volatility of the stock over the same window. CDC is a crossover syst
 | 35–50% (high) | 128 | +83.3% | +218.1% | -123.2% | 21.9% | 51.1% |
 | ≥ 50% (very high) | 40 | +311.0% | +561.6% | -116.6% | 45.0% | 60.0% |
 
-## 4. What CDC Action Zone is actually good for
+## 5. What CDC Action Zone is actually good for
 
 Across all 500 stocks the raw strategy beat buy & hold on only **16.8%** of them (median alpha -98.5%), yet it was still profitable on **72.0%**. That combination is the whole story: CDC reliably *makes money*, it just gives up a lot of upside compared with doing nothing. The regime table shows exactly where that trade-off pays off and where it doesn't.
 
@@ -84,7 +99,120 @@ Avoid it when the stock is a **strong persistent uptrend** (hold instead), or wh
 - **RSI filter at 50 will suppress almost every buy** (CDC fires after momentum has already turned up); if you want it active, try 65–70.
 - **Nothing here produces a 100% win rate.** The median win rate is 35.4% — CDC makes money by letting winners run larger than losers, not by being right often.
 
-## 5. Top 20 stocks where CDC beat buy & hold
+## 6. Performance by sector
+
+Same numbers grouped by GICS sector, sorted by how often CDC beat buy & hold. This is where to hunt for candidates — sectors at the top are cyclical/commodity-driven, sectors at the bottom are secular compounders.
+
+| Sector | Stocks | Beat B&H | Median strategy | Median buy & hold | Median alpha | Profitable | Median max DD | Avg ann. vol |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Communication Services | 23 | 30.4% | +53.1% | +123.7% | -42.8% | 69.6% | 44.4% | 37.9% |
+| Energy | 21 | 28.6% | +28.6% | +93.0% | -52.0% | 66.7% | 50.7% | 41.7% |
+| Consumer Staples | 33 | 27.3% | +1.8% | +41.0% | -21.4% | 51.5% | 39.7% | 27.1% |
+| Real Estate | 30 | 26.7% | -15.2% | +18.8% | -22.2% | 43.3% | 42.5% | 29.2% |
+| Consumer Discretionary | 47 | 23.4% | +50.9% | +159.8% | -78.9% | 76.6% | 50.6% | 38.6% |
+| Materials | 25 | 20.0% | +45.3% | +119.9% | -104.2% | 52.0% | 54.3% | 33.6% |
+| Industrials | 81 | 14.8% | +74.2% | +194.4% | -123.0% | 82.7% | 38.1% | 31.9% |
+| Health Care | 60 | 13.3% | +41.6% | +163.0% | -99.0% | 73.3% | 47.8% | 32.1% |
+| Financials | 76 | 10.5% | +66.0% | +182.7% | -135.6% | 80.3% | 42.1% | 32.0% |
+| Utilities | 31 | 9.7% | -6.2% | +54.1% | -61.1% | 41.9% | 40.7% | 26.8% |
+| Information Technology | 73 | 9.6% | +135.9% | +564.9% | -309.3% | 90.4% | 48.4% | 41.3% |
+
+## 7. Every stock that beat buy & hold (84 of 500)
+
+The complete CDC "target list" from this run, best alpha first. Treat it as a starting universe to re-test, not a buy list: some names won purely because of one huge trade, and past outperformance does not repeat reliably.
+
+Winners' profile — median CAGR 2.7%, median % of time above EMA200 54.7%, average annualized volatility 40.8%, median win rate 35.9%, median max drawdown 48.4%.
+
+Regime mix of the winners: Strong uptrend 3/94 (3.2%) · Moderate uptrend 14/218 (6.4%) · Choppy uptrend 10/38 (26.3%) · Sideways / choppy 36/116 (31.0%) · Downtrend 21/34 (61.8%)
+
+| Symbol | Name | Sector | Regime | CAGR | % above EMA200 | Ann. vol | Strategy | Buy & Hold | DCA | Alpha | Trades | Win rate | Max DD |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CVNA | Carvana | Consumer Discretionary | Strong uptrend | 43.2% | 71.2% | 96.3% | +11565.3% | +2830.6% | +731.9% | +8734.6% | 70 | 49% | 52.1% |
+| MRNA | Moderna | Health Care | Choppy uptrend | 35.5% | 48.4% | 81.0% | +2409.6% | +969.2% | +328.6% | +1440.3% | 59 | 53% | 57.4% |
+| APP | AppLovin | Communication Services | Moderate uptrend | 33.2% | 62.0% | 75.5% | +1198.7% | +376.6% | +511.9% | +822.1% | 36 | 39% | 52.9% |
+| ALGN | Align Technology | Health Care | Sideways / choppy | 4.7% | 55.8% | 50.2% | +751.5% | +57.7% | -33.8% | +693.8% | 56 | 39% | 50.4% |
+| BE | Bloom Energy | Industrials | Choppy uptrend | 34.9% | 48.4% | 94.1% | +1513.9% | +1054.8% | +1779.5% | +459.1% | 69 | 37% | 68.0% |
+| TPL | Texas Pacific Land Corporation | Energy | Moderate uptrend | 30.0% | 66.2% | 47.0% | +1423.2% | +1274.9% | +273.4% | +148.3% | 76 | 42% | 62.8% |
+| SYF | Synchrony Financial | Financials | Moderate uptrend | 10.3% | 62.1% | 39.9% | +298.2% | +167.2% | +99.1% | +131.0% | 78 | 33% | 42.7% |
+| QCOM | Qualcomm | Information Technology | Choppy uptrend | 12.5% | 56.1% | 39.8% | +339.2% | +224.1% | +108.6% | +115.1% | 75 | 42% | 39.2% |
+| PYPL | PayPal | Financials | Sideways / choppy | 3.2% | 57.4% | 39.8% | +138.0% | +36.4% | -29.1% | +101.6% | 76 | 34% | 49.1% |
+| APTV | Aptiv | Consumer Discretionary | Sideways / choppy | -2.5% | 52.3% | 42.1% | +74.0% | -22.3% | -45.4% | +96.3% | 72 | 42% | 52.7% |
+| EFX | Equifax | Industrials | Sideways / choppy | 1.2% | 55.7% | 32.4% | +106.4% | +12.8% | -11.6% | +93.6% | 70 | 46% | 46.8% |
+| ALB | Albemarle Corporation | Materials | Sideways / choppy | 3.0% | 49.6% | 48.9% | +124.1% | +34.3% | +0.1% | +89.8% | 82 | 34% | 62.9% |
+| PCG | PG&E Corporation | Utilities | Downtrend | -15.2% | 48.9% | 61.4% | +5.0% | -80.7% | -24.9% | +85.7% | 82 | 34% | 42.0% |
+| PODD | Insulet Corporation | Health Care | Moderate uptrend | 12.2% | 69.8% | 42.5% | +298.5% | +214.7% | +7.5% | +83.8% | 72 | 56% | 46.1% |
+| IVZ | Invesco | Financials | Sideways / choppy | 0.2% | 46.4% | 39.5% | +83.3% | +2.1% | +60.7% | +81.1% | 84 | 26% | 52.4% |
+| ILMN | Illumina, Inc. | Health Care | Sideways / choppy | 4.5% | 52.9% | 42.7% | +132.7% | +55.5% | +44.5% | +77.2% | 77 | 36% | 54.8% |
+| SPG | Simon Property Group | Real Estate | Sideways / choppy | -0.5% | 52.7% | 37.5% | +68.4% | -4.6% | +52.2% | +73.0% | 76 | 34% | 49.1% |
+| RCL | Royal Caribbean Group | Consumer Discretionary | Moderate uptrend | 13.0% | 66.0% | 53.5% | +311.0% | +239.7% | +153.8% | +71.3% | 84 | 50% | 58.6% |
+| HAL | Halliburton | Energy | Sideways / choppy | -2.3% | 45.6% | 47.0% | +49.5% | -20.8% | +20.3% | +70.3% | 80 | 40% | 52.5% |
+| WDC | Western Digital | Information Technology | Choppy uptrend | 26.6% | 57.9% | 50.5% | +1028.0% | +960.1% | +900.8% | +67.9% | 72 | 39% | 47.5% |
+| ERIE | Erie Indemnity | Financials | Choppy uptrend | 8.3% | 58.0% | 30.2% | +188.6% | +122.0% | +17.0% | +66.6% | 62 | 35% | 38.9% |
+| DIS | Walt Disney Company (The) | Communication Services | Sideways / choppy | 1.4% | 53.0% | 29.0% | +78.4% | +15.4% | -5.4% | +63.0% | 81 | 39% | 33.8% |
+| BKR | Baker Hughes | Energy | Sideways / choppy | 1.6% | 54.4% | 41.4% | +76.1% | +17.6% | +97.1% | +58.5% | 84 | 43% | 36.4% |
+| TGT | Target Corporation | Consumer Staples | Choppy uptrend | 8.9% | 54.7% | 33.9% | +185.8% | +134.2% | +47.8% | +51.6% | 75 | 45% | 42.8% |
+| LULU | Lululemon Athletica | Consumer Discretionary | Sideways / choppy | 4.7% | 58.5% | 41.8% | +109.1% | +58.2% | -37.7% | +50.9% | 78 | 41% | 50.5% |
+| KIM | Kimco Realty | Real Estate | Sideways / choppy | -2.9% | 47.7% | 33.9% | +24.7% | -25.5% | +18.3% | +50.2% | 84 | 33% | 39.7% |
+| CHTR | Charter Communications | Communication Services | Downtrend | -8.5% | 54.2% | 35.8% | -9.6% | -58.8% | -67.7% | +49.2% | 72 | 33% | 62.9% |
+| IT | Gartner | Information Technology | Moderate uptrend | 7.7% | 67.0% | 35.4% | +157.7% | +109.6% | +2.3% | +48.1% | 71 | 44% | 26.7% |
+| XYL | Xylem Inc. | Industrials | Moderate uptrend | 7.1% | 68.8% | 27.5% | +145.2% | +99.3% | +17.5% | +45.9% | 58 | 31% | 32.2% |
+| OXY | Occidental Petroleum | Energy | Sideways / choppy | -2.0% | 44.6% | 51.7% | +26.5% | -18.0% | +38.1% | +44.5% | 88 | 30% | 56.9% |
+| PPL | PPL Corporation | Utilities | Sideways / choppy | -1.1% | 55.4% | 23.0% | +30.8% | -10.4% | +4.8% | +41.2% | 78 | 46% | 26.0% |
+| BAX | Baxter International | Health Care | Downtrend | -6.8% | 45.3% | 30.4% | -9.5% | -50.5% | -49.5% | +41.0% | 76 | 34% | 55.5% |
+| SWKS | Skyworks Solutions | Information Technology | Sideways / choppy | 2.1% | 47.9% | 41.0% | +62.8% | +22.7% | -5.7% | +40.1% | 85 | 30% | 48.4% |
+| CCL | Carnival Corporation | Consumer Discretionary | Downtrend | -7.1% | 46.5% | 58.5% | -12.1% | -52.1% | +0.1% | +40.0% | 88 | 23% | 73.6% |
+| APA | APA Corporation | Energy | Downtrend | -3.3% | 43.4% | 61.1% | +10.5% | -28.7% | +62.4% | +39.2% | 85 | 40% | 70.1% |
+| VTR | Ventas | Real Estate | Sideways / choppy | 1.7% | 59.3% | 35.6% | +57.0% | +18.8% | +57.1% | +38.2% | 80 | 45% | 25.2% |
+| DASH | DoorDash | Consumer Discretionary | Sideways / choppy | 0.3% | 55.5% | 56.4% | +39.6% | +2.0% | +71.0% | +37.6% | 44 | 36% | 53.0% |
+| DLTR | Dollar Tree | Consumer Staples | Sideways / choppy | 3.6% | 52.2% | 37.5% | +79.5% | +42.6% | +13.1% | +37.0% | 76 | 37% | 39.7% |
+| CLX | Clorox | Consumer Staples | Downtrend | -4.0% | 45.2% | 25.2% | +3.0% | -33.3% | -41.5% | +36.4% | 80 | 28% | 41.7% |
+| FDS | FactSet | Financials | Sideways / choppy | 4.5% | 64.3% | 28.9% | +88.0% | +55.0% | -4.1% | +33.1% | 82 | 34% | 39.8% |
+| F | Ford Motor Company | Consumer Discretionary | Sideways / choppy | 0.6% | 41.8% | 37.6% | +38.1% | +5.8% | +17.0% | +32.2% | 96 | 35% | 47.6% |
+| COIN | Coinbase | Financials | Downtrend | -9.1% | 38.5% | 84.2% | -11.5% | -40.6% | +53.7% | +29.0% | 55 | 29% | 64.2% |
+| BXP | BXP, Inc. | Real Estate | Downtrend | -7.6% | 46.1% | 32.2% | -25.6% | -54.4% | -28.0% | +28.8% | 84 | 29% | 50.1% |
+| SOLV | Solventum | Health Care | Sideways / choppy | 4.6% | 61.9% | 31.8% | +40.6% | +11.9% | +26.1% | +28.7% | 17 | 44% | 17.9% |
+| TROW | T. Rowe Price | Financials | Sideways / choppy | 4.9% | 58.6% | 30.0% | +90.4% | +61.8% | -3.0% | +28.6% | 66 | 39% | 34.6% |
+| DOW | Dow Inc. | Materials | Downtrend | -7.4% | 43.9% | 38.9% | -15.9% | -43.7% | -36.0% | +27.8% | 72 | 31% | 62.5% |
+| CTSH | Cognizant | Information Technology | Sideways / choppy | 0.6% | 53.3% | 30.0% | +33.0% | +5.9% | -15.6% | +27.2% | 72 | 39% | 34.3% |
+| GE | GE Aerospace | Industrials | Choppy uptrend | 8.7% | 55.1% | 36.6% | +157.4% | +131.0% | +342.0% | +26.4% | 84 | 29% | 49.9% |
+| KHC | Kraft Heinz | Consumer Staples | Downtrend | -12.4% | 33.3% | 28.1% | -47.8% | -73.3% | -36.1% | +25.5% | 82 | 24% | 51.9% |
+| RDDT | Reddit | Communication Services | Moderate uptrend | 54.2% | 64.2% | 79.3% | +220.8% | +197.1% | +40.1% | +23.7% | 18 | 44% | 44.4% |
+| PAYX | Paychex | Industrials | Moderate uptrend | 5.4% | 67.6% | 25.9% | +93.0% | +69.9% | +12.5% | +23.1% | 76 | 39% | 34.5% |
+| TRMB | Trimble Inc. | Information Technology | Moderate uptrend | 7.5% | 60.2% | 33.8% | +127.9% | +107.0% | +18.2% | +20.9% | 75 | 39% | 45.2% |
+| TPR | Tapestry, Inc. | Consumer Discretionary | Choppy uptrend | 12.3% | 58.7% | 45.2% | +241.0% | +220.2% | +203.2% | +20.8% | 74 | 30% | 52.5% |
+| HOOD | Robinhood Markets | Financials | Choppy uptrend | 27.0% | 54.7% | 72.6% | +263.6% | +242.9% | +550.8% | +20.7% | 45 | 43% | 52.5% |
+| KVUE | Kenvue | Consumer Staples | Downtrend | -11.5% | 28.9% | 28.0% | -13.4% | -33.8% | -12.3% | +20.4% | 32 | 25% | 20.6% |
+| SBAC | SBA Communications | Real Estate | Sideways / choppy | 4.1% | 58.0% | 28.2% | +69.4% | +49.1% | -19.3% | +20.3% | 72 | 36% | 26.8% |
+| MLM | Martin Marietta Materials | Materials | Moderate uptrend | 10.2% | 66.7% | 31.0% | +184.4% | +164.3% | +59.9% | +20.1% | 76 | 42% | 25.4% |
+| DOC | Healthpeak Properties | Real Estate | Downtrend | -5.6% | 44.2% | 29.7% | -24.3% | -43.7% | -17.7% | +19.4% | 86 | 28% | 33.7% |
+| MAS | Masco | Industrials | Moderate uptrend | 7.2% | 64.7% | 29.8% | +118.4% | +100.6% | +39.3% | +17.8% | 84 | 40% | 30.8% |
+| T | AT&T | Communication Services | Sideways / choppy | -2.0% | 43.3% | 24.4% | -1.8% | -18.3% | +12.9% | +16.6% | 79 | 33% | 44.4% |
+| META | Meta Platforms | Communication Services | Strong uptrend | 19.4% | 72.3% | 39.8% | +506.3% | +490.4% | +223.7% | +15.9% | 69 | 43% | 37.0% |
+| EIX | Edison International | Utilities | Downtrend | -3.5% | 58.0% | 30.1% | -14.5% | -30.3% | -19.1% | +15.8% | 84 | 36% | 38.9% |
+| PSKY | Paramount Skydance Corporation | Communication Services | Downtrend | -15.1% | 27.9% | 50.4% | -66.4% | -80.5% | -54.4% | +14.1% | 86 | 16% | 90.8% |
+| ARE | Alexandria Real Estate Equities | Real Estate | Downtrend | -7.9% | 52.5% | 30.2% | -42.6% | -56.1% | -55.7% | +13.5% | 91 | 28% | 51.2% |
+| STZ | Constellation Brands | Consumer Staples | Downtrend | -3.7% | 51.6% | 27.5% | -17.9% | -31.4% | -42.0% | +13.4% | 86 | 30% | 47.8% |
+| GIS | General Mills | Consumer Staples | Downtrend | -6.2% | 42.5% | 22.8% | -34.3% | -47.4% | -40.5% | +13.1% | 92 | 28% | 37.9% |
+| CSGP | CoStar Group | Real Estate | Sideways / choppy | 2.7% | 64.7% | 33.4% | +42.9% | +30.5% | -43.6% | +12.3% | 88 | 30% | 60.6% |
+| BA | Boeing | Industrials | Sideways / choppy | 4.3% | 58.0% | 41.9% | +63.7% | +51.7% | -5.5% | +12.0% | 92 | 28% | 51.9% |
+| FICO | Fair Isaac | Information Technology | Strong uptrend | 21.0% | 76.1% | 39.2% | +585.8% | +574.6% | +149.2% | +11.2% | 66 | 55% | 38.1% |
+| LUV | Southwest Airlines | Industrials | Sideways / choppy | 1.5% | 46.9% | 37.7% | +26.0% | +15.8% | +5.6% | +10.2% | 86 | 37% | 57.4% |
+| AMCR | Amcor | Materials | Downtrend | -3.2% | 45.6% | 26.8% | -18.8% | -27.4% | -18.1% | +8.5% | 86 | 30% | 48.8% |
+| NCLH | Norwegian Cruise Line Holdings | Consumer Discretionary | Downtrend | -8.8% | 48.1% | 62.6% | -52.8% | -60.2% | -38.4% | +7.4% | 90 | 29% | 79.6% |
+| ZTS | Zoetis | Health Care | Sideways / choppy | 3.3% | 64.2% | 27.8% | +45.3% | +38.7% | -37.6% | +6.6% | 88 | 36% | 38.8% |
+| MKC | McCormick & Company | Consumer Staples | Sideways / choppy | -0.1% | 53.7% | 24.6% | +5.5% | -0.8% | -30.7% | +6.3% | 86 | 26% | 37.7% |
+| NKE | Nike, Inc. | Consumer Discretionary | Downtrend | -4.1% | 49.1% | 32.7% | -28.5% | -34.3% | -55.4% | +5.8% | 96 | 29% | 64.1% |
+| SWK | Stanley Black & Decker | Industrials | Sideways / choppy | -2.8% | 51.7% | 37.2% | -20.0% | -24.4% | -17.4% | +4.4% | 92 | 30% | 57.8% |
+| TSN | Tyson Foods | Consumer Staples | Downtrend | -3.9% | 48.4% | 28.3% | -30.0% | -32.9% | -21.6% | +2.9% | 88 | 30% | 50.5% |
+| PNR | Pentair | Industrials | Sideways / choppy | 2.7% | 60.8% | 30.0% | +33.8% | +31.0% | -0.1% | +2.8% | 94 | 30% | 42.8% |
+| WYNN | Wynn Resorts | Consumer Discretionary | Sideways / choppy | -2.2% | 47.7% | 46.7% | -17.6% | -19.5% | -19.6% | +1.9% | 84 | 26% | 67.8% |
+| DVN | Devon Energy | Energy | Sideways / choppy | 1.7% | 45.3% | 50.1% | +20.6% | +18.7% | +54.3% | +1.9% | 95 | 29% | 76.8% |
+| BR | Broadridge Financial Solutions | Industrials | Moderate uptrend | 8.9% | 72.2% | 24.4% | +135.9% | +134.4% | +24.7% | +1.5% | 88 | 43% | 25.6% |
+| BALL | Ball Corporation | Materials | Sideways / choppy | 3.7% | 58.5% | 28.3% | +45.3% | +43.8% | +1.4% | +1.5% | 78 | 36% | 54.5% |
+| VLTO | Veralto | Industrials | Moderate uptrend | 7.7% | 60.2% | 22.9% | +25.9% | +24.9% | +3.3% | +1.0% | 20 | 60% | 14.4% |
+| REGN | Regeneron Pharmaceuticals | Health Care | Choppy uptrend | 6.9% | 58.4% | 32.1% | +95.0% | +95.0% | +51.9% | +0.0% | 71 | 42% | 41.3% |
+
+## 8. Top 20 stocks where CDC beat buy & hold
 
 | Symbol | Name | Sector | Regime | CAGR | % above EMA200 | Ann. vol | Strategy | Buy & Hold | DCA | Alpha | Trades | Win rate | Max DD |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -109,7 +237,7 @@ Avoid it when the stock is a **strong persistent uptrend** (hold instead), or wh
 | HAL | Halliburton | Energy | Sideways / choppy | -2.3% | 45.6% | 47.0% | +49.5% | -20.8% | +20.3% | +70.3% | 80 | 40% | 52.5% |
 | WDC | Western Digital | Information Technology | Choppy uptrend | 26.6% | 57.9% | 50.5% | +1028.0% | +960.1% | +900.8% | +67.9% | 72 | 39% | 47.5% |
 
-## 6. Bottom 20 stocks (CDC underperformed the most)
+## 9. Bottom 20 stocks (CDC underperformed the most)
 
 | Symbol | Name | Sector | Regime | CAGR | % above EMA200 | Ann. vol | Strategy | Buy & Hold | DCA | Alpha | Trades | Win rate | Max DD |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -134,7 +262,7 @@ Avoid it when the stock is a **strong persistent uptrend** (hold instead), or wh
 | AMD | Advanced Micro Devices | Information Technology | Strong uptrend | 58.5% | 76.5% | 56.8% | +2217.2% | +9878.3% | +1745.0% | -7661.2% | 91 | 41% | 48.0% |
 | NVDA | Nvidia | Information Technology | Strong uptrend | 63.9% | 81.3% | 49.8% | +907.6% | +13892.5% | +2534.9% | -12985.0% | 89 | 36% | 47.2% |
 
-## 7. Full results — every stock, one by one
+## 10. Full results — every stock, one by one
 
 Sorted by alpha (strategy return − buy & hold return), best first.
 
@@ -641,7 +769,7 @@ Sorted by alpha (strategy return − buy & hold return), best first.
 | AMD | Advanced Micro Devices | Information Technology | Strong uptrend | 58.5% | 76.5% | 56.8% | +2217.2% | +9878.3% | +1745.0% | -7661.2% | 91 | 41% | 48.0% |
 | NVDA | Nvidia | Information Technology | Strong uptrend | 63.9% | 81.3% | 49.8% | +907.6% | +13892.5% | +2534.9% | -12985.0% | 89 | 36% | 47.2% |
 
-## 8. Skipped symbols
+## 11. Skipped symbols
 
 | Symbol | Reason |
 | --- | --- |
