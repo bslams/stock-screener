@@ -49,6 +49,34 @@ committed to git, which grew the repository past 1GB. It's now fetched
 on-demand by `/api/chart` and cached in Redis instead, so nothing but the
 small screener/news summaries are stored in git.
 
+### Keeping Redis under the free 256 MB quota
+
+Upstash's free tier caps the whole database at 256 MB and, once exceeded,
+**every write fails** (`ERR DB capacity quota exceeded`) — the chart cache,
+the performance dataset and the eToro bot log all stop persisting. Budget:
+
+| Keys | Size |
+|------|------|
+| `perf:v1:meta` + `perf:v1:c:{0..20}` | ~9.5 MB total (8-day TTL) |
+| `chart:v2:{SYM}:{1d,1wk,1mo}` | ~0.15–0.6 MB each (6-hour TTL) |
+| `etoro:bot:log` | a few KB |
+
+So the chart cache is what fills the DB. Mitigations already in place:
+candles are stored as positional arrays (`[time,o,h,l,c,v]`, roughly half the
+bytes of the object form) and expanded on read, entries expire after 6 hours,
+and the daily workflow prunes the cache before the pipeline runs.
+
+To inspect or prune manually:
+
+```bash
+python -m jobs.redis_cleanup                 # usage report per key prefix
+python -m jobs.redis_cleanup --purge-charts  # drop the whole chart cache
+python -m jobs.redis_cleanup --purge perf:   # drop a specific prefix
+```
+
+Purging is always safe: chart entries are rebuilt from Yahoo on the next
+request, and the performance dataset is rebuilt by `python -m jobs.performance`.
+
 ## Prerequisites
 
 - Git, **Node.js ≥ 18**, **Python 3.11+** (local 3.8 works for most jobs, but

@@ -63,10 +63,25 @@ USE_RSI_FILTER = _get_bool("ETORO_USE_RSI_FILTER", False)
 RSI_FILTER_PERIOD = int(_get("ETORO_RSI_PERIOD", "14"))
 RSI_MAX_BUY = float(_get("ETORO_RSI_MAX_BUY", "50"))
 
-# How much daily history to fetch for EMA warm-up. 5y is comfortably enough
-# for EMA12/26 to converge; the bot only needs the latest signal, not a full
-# backtest window.
-HISTORY_RANGE = "5y"
+# --- Timeframe ---------------------------------------------------------------
+# Which candle timeframe the CDC Action Zone signal is computed on:
+#   day (default) | week | month
+# Mapped to Yahoo intervals (1d/1wk/1mo) plus a history range long enough for
+# EMA12/26 to converge on that timeframe (a weekly/monthly EMA needs many more
+# calendar years of data than a daily one).
+_TIMEFRAMES = {
+    "day": {"interval": "1d", "range": "5y"},
+    "week": {"interval": "1wk", "range": "15y"},
+    "month": {"interval": "1mo", "range": "max"},
+}
+TIMEFRAME = _get("ETORO_TIMEFRAME", "day").strip().lower()
+if TIMEFRAME not in _TIMEFRAMES:
+    TIMEFRAME = "day"
+INTERVAL = _TIMEFRAMES[TIMEFRAME]["interval"]
+
+# How much history to fetch for EMA warm-up on the selected timeframe. The bot
+# only needs the latest signal, not a full backtest window.
+HISTORY_RANGE = _TIMEFRAMES[TIMEFRAME]["range"]
 
 # --- Watch list --------------------------------------------------------------
 # The watch list is configuration, not code: set ETORO_SYMBOLS (comma-separated

@@ -35,6 +35,13 @@ jobs:
         run: |
           python -m nltk.downloader punkt punkt_tab
 
+      - name: Prune Redis chart cache (keep under the 256 MB quota)
+        env:
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+        run: |
+          python -m jobs.redis_cleanup --purge-charts
+
       - name: Run pipeline (fetch -> screen -> performance -> news -> email)
         env:
           DRAWDOWN_THRESHOLD: ${{ vars.DRAWDOWN_THRESHOLD }}

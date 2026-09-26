@@ -42,10 +42,12 @@ def build_html(log: Dict, activity: List[Dict]) -> str:
 
     parts = [
         "<h2>eToro CDC Action Zone — Trade Activity</h2>",
-        "<p>Run: {} &middot; account: <b>{}</b> &middot; dry_run: <b>{}</b></p>".format(
+        "<p>Run: {} &middot; account: <b>{}</b> &middot; dry_run: <b>{}</b> "
+        "&middot; timeframe: <b>{}</b></p>".format(
             _html.escape(str(log.get("generated_at", ""))),
             _html.escape(str(mode)),
             dry,
+            _html.escape(str(log.get("timeframe", "day"))),
         ),
         banner,
     ]
@@ -107,9 +109,7 @@ def main(argv) -> None:
         print(body)
         return
 
-    actions = ", ".join(f"{r.get('action')} {r.get('symbol')}" for r in activity) or "no activity"
-    subject = "eToro bot [{}]: {}".format(log.get("account_mode", "?"), actions)
-    send_email(body, subject=subject)
+    send_email(body, subject="eToro Bot Buy/Sell Summary")
 
 
 if __name__ == "__main__":

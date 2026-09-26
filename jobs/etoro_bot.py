@@ -53,6 +53,7 @@ def run(symbols: Optional[List[str]] = None) -> Dict:
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "account_mode": ecfg.ACCOUNT_MODE,
             "dry_run": ecfg.DRY_RUN,
+            "timeframe": ecfg.TIMEFRAME,
             "error": "ETORO_SYMBOLS is empty",
             "results": [],
         }
@@ -73,7 +74,8 @@ def run(symbols: Optional[List[str]] = None) -> Dict:
             per_symbol_budget = equity / max(len(symbols), 1)
             _log(
                 f"account={ecfg.ACCOUNT_MODE} equity~=${equity:,.2f} cash=${cash:,.2f} "
-                f"budget/symbol=${per_symbol_budget:,.2f} dry_run={ecfg.DRY_RUN}"
+                f"budget/symbol=${per_symbol_budget:,.2f} dry_run={ecfg.DRY_RUN} "
+                f"timeframe={ecfg.TIMEFRAME}"
             )
         except EtoroError as exc:
             _log(f"WARNING: could not read eToro account ({exc}); signals will be logged only.")
@@ -87,7 +89,7 @@ def run(symbols: Optional[List[str]] = None) -> Dict:
     results = []
     for i, symbol in enumerate(symbols, 1):
         try:
-            df = fetch_data.fetch_history(symbol, "1d", ecfg.HISTORY_RANGE)
+            df = fetch_data.fetch_history(symbol, ecfg.INTERVAL, ecfg.HISTORY_RANGE)
             if df is None or df.empty or len(df) < ecfg.SLOW_LEN + 2:
                 _log(f"[{i}/{len(symbols)}] {symbol}: not enough data, skipping")
                 results.append({"symbol": symbol, "action": "SKIPPED", "detail": "not enough data"})
@@ -161,6 +163,7 @@ def run(symbols: Optional[List[str]] = None) -> Dict:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "account_mode": ecfg.ACCOUNT_MODE,
         "dry_run": ecfg.DRY_RUN,
+        "timeframe": ecfg.TIMEFRAME,
         "results": results,
     }
     if redis_store.is_configured():

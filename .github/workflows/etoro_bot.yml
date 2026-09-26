@@ -47,6 +47,7 @@ jobs:
           ETORO_ACCOUNT_MODE: ${{ vars.ETORO_ACCOUNT_MODE }}
           ETORO_DRY_RUN: ${{ vars.ETORO_DRY_RUN }}
           ETORO_SYMBOLS: ${{ vars.ETORO_SYMBOLS }}
+          ETORO_TIMEFRAME: ${{ vars.ETORO_TIMEFRAME }}
           ETORO_USE_RSI_FILTER: ${{ vars.ETORO_USE_RSI_FILTER }}
           ETORO_RSI_MAX_BUY: ${{ vars.ETORO_RSI_MAX_BUY }}
           UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}

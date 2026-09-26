@@ -20,8 +20,10 @@ const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; StockScreener/1.0)" };
 // interval, confirmed directly against the live endpoint) to a sparse
 // ~169-point quarterly-spaced series instead of real bars. Any sufficiently
 // large *bounded* range (tested up to 50y) returns correct dense data, so
-// we use "50y" everywhere -- long enough to cover the full trading history
-// of virtually every listed stock -- instead of "max".
+// we use a bounded "50y" range everywhere instead of "max" (Yahoo only
+// returns dense bars for certain bounded ranges -- "25y", for example, also
+// degrades to the sparse series, so do not "optimize" this value). Cache
+// size is instead controlled by the compact storage format below.
 export const TIMEFRAMES = {
   "1d": { interval: "1d", calcRange: "50y", defaultVisibleDays: 1825, label: "Day" },
   "1wk": { interval: "1wk", calcRange: "50y", defaultVisibleDays: 1825, label: "Week" },
@@ -113,6 +115,38 @@ async function fetchYahoo(symbol, interval, range) {
 
 // Returns { symbol, timeframe, timeframe_label, default_visible_days, candles }
 // or { error } on failure. Never throws.
+
+// The Upstash free tier caps the whole DB at 256 MB, and one verbose 50y
+// daily chart is ~700 KB-1 MB of JSON, so a few hundred cached symbols blow
+// the quota and *every* Redis write starts failing. We therefore store each
+// candle as a positional array [time, open, high, low, close, volume]
+// instead of an object with six repeated keys -- same data, roughly half the
+// bytes -- and expand it back into the object shape on read so the API
+// response (and the frontend) is unchanged.
+function compactForCache(chart) {
+  return {
+    ...chart,
+    format: "c1",
+    candles: chart.candles.map((c) => [c.time, c.open, c.high, c.low, c.close, c.volume]),
+  };
+}
+
+function expandCached(cached) {
+  if (cached?.format !== "c1") return cached;
+  const { format, ...rest } = cached;
+  return {
+    ...rest,
+    candles: cached.candles.map(([time, open, high, low, close, volume]) => ({
+      time,
+      open,
+      high,
+      low,
+      close,
+      volume,
+    })),
+  };
+}
+
 export async function getChartData(symbolRaw, tfKey) {
   const symbol = String(symbolRaw || "").toUpperCase().trim();
   const tf = TIMEFRAMES[tfKey];
@@ -120,12 +154,12 @@ export async function getChartData(symbolRaw, tfKey) {
     return { error: "invalid symbol or timeframe" };
   }
 
-  const cacheKey = `chart:v1:${symbol}:${tfKey}`;
+  const cacheKey = `chart:v2:${symbol}:${tfKey}`;
   const redis = await getRedis();
   if (redis) {
     try {
       const cached = await redis.get(cacheKey);
-      if (cached) return cached;
+      if (cached) return expandCached(cached);
     } catch (err) {
       console.warn("[chartData] redis get failed:", err);
     }
@@ -151,7 +185,7 @@ export async function getChartData(symbolRaw, tfKey) {
 
   if (redis) {
     try {
-      await redis.set(cacheKey, chart, { ex: CACHE_TTL_SECONDS });
+      await redis.set(cacheKey, compactForCache(chart), { ex: CACHE_TTL_SECONDS });
     } catch (err) {
       console.warn("[chartData] redis set failed:", err);
     }
