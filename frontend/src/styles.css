@@ -112,8 +112,16 @@ body {
 .performance-panel {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: hidden;
+}
+.performance-panel .criteria { padding: 8px 10px; gap: 6px; }
+.performance-panel .criteria input,
+.performance-panel .criteria select { width: 110px; }
+.performance-panel .criteria button {
+  padding: 6px 10px;
+  font-size: 11px;
 }
 .performance-panel .criteria button.period {
   background: var(--bg);

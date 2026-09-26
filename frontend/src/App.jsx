@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { fetchScreener, fetchChart, fetchNews } from "./api.js";
 import { useResizer, useVerticalResizer } from "./hooks/useResizer.js";
 import CriteriaPanel from "./components/CriteriaPanel.jsx";
-import ScreenerTable from "./components/ScreenerTable.jsx";
 import ResultsTable from "./components/ResultsTable.jsx";
 import ChartView from "./components/ChartView.jsx";
 import BacktestPanel from "./components/BacktestPanel.jsx";
@@ -57,7 +56,6 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [chart, setChart] = useState(null);
   const [chartError, setChartError] = useState(null);
-  const [bottomTab, setBottomTab] = useState("results"); // "results" | "performance"
 
   // Horizontal resizer (sidebar width)
   const sidebarResizer = useResizer(770, 250, null);
@@ -84,8 +82,8 @@ export default function App() {
   // Vertical resizer (chart height)
   const chartResizer = useVerticalResizer("60%", 150);
 
-  // Vertical resizer (screener table vs news panel in sidebar)
-  const sidebarTableResizer = useVerticalResizer("20%", 100);
+  // Vertical resizer (performance/movers panel vs news in the sidebar)
+  const sidebarPerfResizer = useVerticalResizer("40%", 160);
 
   useEffect(() => {
     fetchScreener().then(setScreener).catch((e) => setError(e.message));
@@ -182,29 +180,37 @@ export default function App() {
             : "Loading screener..."}
         </div>
 
-        {/* ScreenerTable with vertical resize */}
+        {/* Performance / Movers, above the screener table, with vertical resize */}
         <div
           style={{
-            flex: `0 0 ${sidebarTableResizer.size}`,
+            flex: `0 0 ${sidebarPerfResizer.size}`,
             overflow: "hidden",
             display: "flex",
             flexDirection: "column",
           }}
-          ref={sidebarTableResizer.elementRef}
+          ref={sidebarPerfResizer.elementRef}
         >
-          <ScreenerTable rows={rows} selected={selected} onSelect={setSelected} />
+          <div className="section-title">Performance / Movers</div>
+          <PerformancePanel
+            universe={screener?.all || []}
+            matchSymbols={matchSymbols}
+            selected={selected}
+            onSelect={pick}
+          />
         </div>
 
-        {/* Vertical divider for screener/news resize */}
+        {/* ScreenerTable columns are now merged into the main ResultsTable */}
+
+        {/* Vertical divider for performance/news resize */}
         <div
           style={{
             flex: "0 0 3px",
             background: "var(--border)",
             cursor: "row-resize",
-            transition: sidebarTableResizer.isDragging ? "none" : "background 0.2s",
-            backgroundColor: sidebarTableResizer.isDragging ? "var(--accent)" : "var(--border)",
+            transition: sidebarPerfResizer.isDragging ? "none" : "background 0.2s",
+            backgroundColor: sidebarPerfResizer.isDragging ? "var(--accent)" : "var(--border)",
           }}
-          onMouseDown={sidebarTableResizer.onMouseDown}
+          onMouseDown={sidebarPerfResizer.onMouseDown}
         />
 
         {/* NewsPanel fills remaining space */}
@@ -258,35 +264,10 @@ export default function App() {
           <BacktestPanel symbol={selected} universe={universeSymbols} />
 
           <div className="results-section" style={{ flex: "1 1 auto", overflow: "hidden" }}>
-            <div className="tabs">
-              <button
-                className={`tabbtn${bottomTab === "results" ? " active" : ""}`}
-                onClick={() => setBottomTab("results")}
-              >
-                Screener Results ({rows.length})
-              </button>
-              <button
-                className={`tabbtn${bottomTab === "performance" ? " active" : ""}`}
-                onClick={() => setBottomTab("performance")}
-              >
-                Performance / Movers
-              </button>
+            <div className="section-title">
+              Screener Results ({rows.length}) — current &amp; 5-year average
             </div>
-            {bottomTab === "results" ? (
-              <>
-                <div className="section-title">
-                  Screener Results ({rows.length}) — current &amp; 5-year average
-                </div>
-                <ResultsTable rows={rows} selected={selected} onSelect={pick} />
-              </>
-            ) : (
-              <PerformancePanel
-                universe={screener?.all || []}
-                matchSymbols={matchSymbols}
-                selected={selected}
-                onSelect={pick}
-              />
-            )}
+            <ResultsTable rows={rows} selected={selected} onSelect={pick} />
           </div>
         </div>
       </main>

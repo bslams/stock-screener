@@ -142,6 +142,8 @@ def _timeseries(symbol: str, years: int) -> Dict[str, List[Tuple[str, float]]]:
         "annualTotalAssets",
         "annualTotalDebt",
         "annualDilutedEPS",
+        "annualOrdinarySharesNumber",
+        "annualShareIssued",
     ], years)
 
 
@@ -211,6 +213,7 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
 
     # --- Current (trailing) values ----------------------------------------
     pe_cur = _raw(sd.get("trailingPE")) or _raw(ks.get("trailingPE"))
+    pbv_cur = _raw(ks.get("priceToBook")) or _raw(sd.get("priceToBook"))
     de_raw = _raw(fd.get("debtToEquity"))          # Yahoo gives this as a percent
     de_cur = de_raw / 100.0 if de_raw is not None else None
     roe_cur = _raw(fd.get("returnOnEquity"))       # fraction
@@ -228,10 +231,15 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
     ta = _by_date(ts.get("annualTotalAssets", []))
     td = _by_date(ts.get("annualTotalDebt", []))
     eps = _by_date(ts.get("annualDilutedEPS", []))
+    # Shares outstanding per fiscal year -> book value per share for P/BV.
+    shares = _by_date(ts.get("annualOrdinarySharesNumber", []))
+    if not shares:
+        shares = _by_date(ts.get("annualShareIssued", []))
 
     dates = sorted(ni.keys())[-years:] if ni else []
 
     roe_hist, roa_hist, de_hist, np_hist, pe_hist, rev_hist = [], [], [], [], [], []
+    pbv_hist = []
     for d in dates:
         n = ni.get(d)
         r = rev.get(d)
@@ -239,6 +247,7 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
         a = ta.get(d)
         debt = td.get(d)
         ep = eps.get(d)
+        sh = shares.get(d)
         if n is not None:
             np_hist.append(n)
             if e:
@@ -252,6 +261,10 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
         price = _price_on(price_df, d)
         if ep and price:
             pe_hist.append(price / ep)
+        if price and e and sh:
+            bvps = e / sh
+            if bvps > 0:
+                pbv_hist.append(price / bvps)
 
     # Fall back to the most recent annual figure when a trailing value is absent.
     recent = dates[-1] if dates else None
@@ -265,6 +278,23 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
         roe_cur = roe_hist[-1]
     if roa_cur is None and roa_hist:
         roa_cur = roa_hist[-1]
+    # Yahoo omits priceToBook for some symbols: derive it from the latest
+    # reported equity / shares outstanding and the most recent close.
+    if pbv_cur is None and recent is not None:
+        last_price = None
+        try:
+            if price_df is not None and not price_df.empty:
+                last_price = float(price_df["Close"].iloc[-1])
+        except Exception:  # noqa: BLE001
+            last_price = None
+        e = eq.get(recent)
+        sh = shares.get(recent)
+        if last_price and e and sh:
+            bvps = e / sh
+            if bvps > 0:
+                pbv_cur = last_price / bvps
+    if pbv_cur is None and pbv_hist:
+        pbv_cur = pbv_hist[-1]
 
     def pack(cur, avg):
         return {
@@ -274,6 +304,7 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
 
     return {
         "pe": pack(pe_cur, _mean(pe_hist)),
+        "pbv": pack(pbv_cur, _mean(pbv_hist)),
         "de": pack(de_cur, _mean(de_hist)),
         "roe": pack(roe_cur, _mean(roe_hist)),
         "roa": pack(roa_cur, _mean(roa_hist)),
