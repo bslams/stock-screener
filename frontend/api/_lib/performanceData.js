@@ -73,32 +73,9 @@ async function loadFromRedis() {
   };
 }
 
-// Local development fallback: `jobs/performance.py` also writes the dataset
-// to jobs/.cache/performance.json, so `npm run dev` works without Redis
-// credentials. Not used on Vercel (the file isn't deployed).
-async function loadFromLocalCache() {
-  try {
-    const [{ readFile }, { fileURLToPath }, path] = await Promise.all([
-      import("node:fs/promises"),
-      import("node:url"),
-      import("node:path"),
-    ]);
-    const here = path.dirname(fileURLToPath(import.meta.url));
-    const file = path.resolve(here, "../../../jobs/.cache/performance.json");
-    const raw = await readFile(file, "utf-8");
-    const data = JSON.parse(raw);
-    if (!data || !Array.isArray(data.dates) || !data.dates.length) return null;
-    return {
-      generated_at: data.generated_at,
-      as_of: data.as_of || data.dates[data.dates.length - 1],
-      dates: data.dates,
-      closes: data.closes,
-      source: "local-cache",
-    };
-  } catch {
-    return null;
-  }
-}
+// Local development fallback removed on purpose: the dataset lives in Redis
+// only, so `npm run dev` needs UPSTASH_REDIS_REST_URL / _TOKEN too (vite.config.js
+// loads them from the repo-root .env for the dev middleware).
 
 let datasetCache = null; // { at: epochMs, data }
 let datasetInflight = null;
@@ -109,7 +86,7 @@ async function getDataset() {
   }
   if (datasetInflight) return datasetInflight;
   datasetInflight = (async () => {
-    const data = (await loadFromRedis()) || (await loadFromLocalCache());
+    const data = await loadFromRedis();
     if (data) datasetCache = { at: Date.now(), data };
     return data;
   })().finally(() => {
@@ -175,7 +152,8 @@ export async function getPerformanceData(fromRaw) {
   if (!dataset) {
     return {
       error:
-        "performance dataset not found. Run `python -m jobs.performance` to build it.",
+        "performance dataset not found in Redis. Check UPSTASH_REDIS_REST_URL / " +
+        "UPSTASH_REDIS_REST_TOKEN and run `python -m jobs.performance` to build it.",
     };
   }
 

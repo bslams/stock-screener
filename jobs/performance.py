@@ -17,14 +17,14 @@ payload is far larger than Upstash's per-request size limit. Every close
 array has exactly len(dates) entries (missing//pre-IPO days are forward
 filled, leading gaps are null), so the API can index into them positionally.
 
-A copy is also written to `jobs/.cache/performance.json` (git-ignored) so
-`npm run dev` works locally without Redis credentials.
+Redis is the *only* store for this dataset -- nothing is written to disk or
+committed to git -- so UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
+must be set wherever this job runs.
 
 Usage:
     python -m jobs.performance            # full S&P 500
     python -m jobs.performance AAPL MSFT  # subset (vertical-slice testing)
 """
-import json
 import sys
 import time
 from typing import Dict, List, Optional
@@ -51,8 +51,6 @@ CHUNK_KEY = KEY_PREFIX + ":c:{}"
 # Refreshed daily by the pipeline; keep a generous TTL so a few failed runs
 # don't leave the UI with no data at all.
 TTL_SECONDS = 8 * 24 * 60 * 60
-
-LOCAL_CACHE = config.CACHE_DIR / "performance.json"
 
 
 def fetch_closes(symbol: str) -> Optional[pd.Series]:
@@ -111,18 +109,15 @@ def build_payload(tickers: List[Dict[str, str]]) -> Optional[Dict]:
 
 
 def store(payload: Dict) -> None:
-    """Write the payload to Redis (sharded) and to the local dev cache."""
+    """Write the payload to Redis (sharded across several keys)."""
+    if not redis_store.is_configured():
+        raise redis_store.RedisError(
+            "UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN are not set; "
+            "the performance dataset is stored in Redis only."
+        )
+
     symbols = payload["symbols"]
     chunks = [symbols[i:i + CHUNK_SIZE] for i in range(0, len(symbols), CHUNK_SIZE)]
-
-    config.ensure_dirs()
-    LOCAL_CACHE.write_text(json.dumps(payload), encoding="utf-8")
-    print("[performance] wrote local cache -> {}".format(LOCAL_CACHE))
-
-    if not redis_store.is_configured():
-        print("[performance] Redis not configured (UPSTASH_REDIS_REST_URL / "
-              "UPSTASH_REDIS_REST_TOKEN); skipped upload.")
-        return
 
     for i, group in enumerate(chunks):
         redis_store.set_json(

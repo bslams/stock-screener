@@ -39,9 +39,10 @@ frontend/    React + Vite + lightweight-charts
 
 The performance dataset is sharded across `perf:v1:meta` + `perf:v1:c:{i}`
 Redis keys (a single 500-symbol payload exceeds Upstash's request size
-limit). `jobs/performance.py` also writes a copy to
-`jobs/.cache/performance.json` so `npm run dev` works without Redis
-credentials.
+limit). **Redis is the only store for it** -- nothing is written to disk or
+committed to git -- so `jobs/performance.py`, `npm run dev` and the deployed
+API all need `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`
+(`vite.config.js` loads them from the repo-root `.env` in dev).
 
 Chart candle/indicator data used to be pre-generated per symbol/timeframe and
 committed to git, which grew the repository past 1GB. It's now fetched
