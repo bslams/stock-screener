@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-04 00:34 UTC",
+  "generated_at": "2026-10-04 16:08 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -325,7 +325,7 @@
           "avg5": 8.1994
         },
         "de": {
-          "current": 0.7275,
+          "current": 0.7309,
           "avg5": 0.8178
         },
         "roe": {
@@ -1377,7 +1377,7 @@
           "avg5": 8.1994
         },
         "de": {
-          "current": 0.7275,
+          "current": 0.7309,
           "avg5": 0.8178
         },
         "roe": {
@@ -3553,7 +3553,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.0301,
+          "current": 15.1155,
           "avg5": 10.6697
         },
         "pbv": {
@@ -3561,7 +3561,7 @@
           "avg5": 1.3582
         },
         "de": {
-          "current": 0.2774,
+          "current": 0.282,
           "avg5": 0.2156
         },
         "roe": {
@@ -3569,7 +3569,7 @@
           "avg5": 14.3841
         },
         "roa": {
-          "current": 3.402,
+          "current": 3.374,
           "avg5": 9.4352
         },
         "revenue": {
@@ -5317,7 +5317,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 50.8454,
+          "current": 51.0355,
           "avg5": -4.6973
         },
         "pbv": {
@@ -7417,7 +7417,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.2232,
+          "current": 14.8621,
           "avg5": 25.6926
         },
         "pbv": {
@@ -8299,7 +8299,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 46.0576,
+          "current": 45.0517,
           "avg5": null
         },
         "pbv": {
@@ -8593,7 +8593,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 36.4038,
+          "current": 36.3527,
           "avg5": 49.1122
         },
         "pbv": {
@@ -8677,7 +8677,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.8712,
+          "current": 14.9364,
           "avg5": 24.2836
         },
         "pbv": {
@@ -11743,7 +11743,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 29.335,
+          "current": 29.3189,
           "avg5": 40.4933
         },
         "pbv": {
@@ -11785,7 +11785,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.6532,
+          "current": 22.7188,
           "avg5": 22.7243
         },
         "pbv": {
@@ -11953,7 +11953,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.2086,
+          "current": 17.1436,
           "avg5": 26.0897
         },
         "pbv": {
@@ -12163,7 +12163,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 29.5571,
+          "current": 29.6827,
           "avg5": 29.8971
         },
         "pbv": {
@@ -14221,7 +14221,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 37.8647,
+          "current": 37.1469,
           "avg5": 78.3924
         },
         "pbv": {
@@ -15271,7 +15271,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 78.743,
+          "current": 80.4184,
           "avg5": 119.7283
         },
         "pbv": {
@@ -16279,7 +16279,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.9111,
+          "current": 22.8822,
           "avg5": 19.1268
         },
         "pbv": {
@@ -16573,7 +16573,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.977,
+          "current": 17.0049,
           "avg5": 16.9271
         },
         "pbv": {
@@ -16959,7 +16959,7 @@
           "avg5": 9.5183
         },
         "de": {
-          "current": 4.1439,
+          "current": 4.153,
           "avg5": 2.5396
         },
         "roe": {
@@ -18295,7 +18295,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.3201,
+          "current": 27.4023,
           "avg5": 22.6133
         },
         "pbv": {
@@ -18547,7 +18547,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 64.919,
+          "current": 65.7935,
           "avg5": 82.5318
         },
         "pbv": {
@@ -18631,7 +18631,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 30.6423,
+          "current": 30.6684,
           "avg5": 28.721
         },
         "pbv": {
@@ -19765,7 +19765,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 24.9818,
+          "current": 24.7434,
           "avg5": 19.3717
         },
         "pbv": {
@@ -20185,7 +20185,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 116.371,
+          "current": 114.5238,
           "avg5": 206.8409
         },
         "pbv": {
@@ -20437,7 +20437,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 156.1355,
+          "current": 161.3003,
           "avg5": 158.0557
         },
         "pbv": {
@@ -20857,7 +20857,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.2473,
+          "current": 10.3587,
           "avg5": 7.617
         },
         "pbv": {
@@ -20987,7 +20987,7 @@
           "avg5": 170.3534
         },
         "pbv": {
-          "current": 32.0247,
+          "current": 30.3136,
           "avg5": 13.0042
         },
         "de": {
@@ -21151,7 +21151,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 63.2692,
+          "current": 64.1667,
           "avg5": 40.2078
         },
         "pbv": {
