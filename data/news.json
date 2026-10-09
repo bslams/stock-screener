@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-08 18:12 UTC",
+  "generated_at": "2026-10-09 02:09 UTC",
   "ranking": "most-popular (cross-source coverage, last 30h)",
   "sections": [
     {
@@ -7,83 +7,83 @@
       "items": [
         {
           "source": "Investing.com",
-          "title": "Samsung analysis: record Q3 profit, but growth pace slows",
-          "link": "https://www.investing.com/news/stock-market-news/samsung-analysis-record-q3-profit-but-growth-pace-slows-93CH-4939564",
-          "published": "2026-10-08 17:40:33",
+          "title": "SoftBank shares slide as OpenAI revenue report dents AI optimism",
+          "link": "https://www.investing.com/news/stock-market-news/softbank-shares-slide-as-openai-revenue-report-dents-ai-optimism-4940076",
+          "published": "2026-10-09 01:04:36",
+          "popularity": 52,
+          "summary": "SoftBank shares slide as OpenAI revenue report dents AI optimism"
+        },
+        {
+          "source": "Investing.com",
+          "title": "SpaceX takes aim at US wireless carriers with spectrum acquisition",
+          "link": "https://www.investing.com/news/stock-market-news/spacex-to-acquire-spectrum-that-enables-starlink-mobile-services-4939769",
+          "published": "2026-10-09 01:24:28",
+          "popularity": 33,
+          "summary": "SpaceX takes aim at US wireless carriers with spectrum acquisition"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Retension Pharmaceuticals prices IPO at $12 per share on Nasdaq",
+          "link": "https://www.investing.com/news/stock-market-news/retension-pharmaceuticals-prices-ipo-at-12-per-share-on-nasdaq-432SI-4940086",
+          "published": "2026-10-09 01:48:02",
+          "popularity": 28,
+          "summary": "Retension Pharmaceuticals prices IPO at $12 per share on Nasdaq"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Retension Pharmaceuticals prices IPO at $12 per share on Nasdaq",
+          "link": "https://www.investing.com/news/stock-market-news/retension-pharmaceuticals-prices-ipo-at-12-per-share-on-nasdaq-432SI-4940084",
+          "published": "2026-10-09 01:47:02",
+          "popularity": 28,
+          "summary": "Retension Pharmaceuticals prices IPO at $12 per share on Nasdaq"
+        },
+        {
+          "source": "Investing.com",
+          "title": "TRexBio prices IPO at $14 per share on Nasdaq",
+          "link": "https://www.investing.com/news/stock-market-news/trexbio-prices-ipo-at-14-per-share-on-nasdaq-432SI-4940079",
+          "published": "2026-10-09 01:41:01",
           "popularity": 25,
-          "summary": "Samsung analysis: record Q3 profit, but growth pace slows"
+          "summary": "TRexBio prices IPO at $14 per share on Nasdaq"
         },
         {
           "source": "Investing.com",
-          "title": "Applied Digital earnings analysis: questions answered and next catalysts",
-          "link": "https://www.investing.com/news/stock-market-news/applied-digital-earnings-analysis-questions-answered-and-next-catalysts-93CH-4939557",
-          "published": "2026-10-08 17:35:33",
-          "popularity": 23,
-          "summary": "Applied Digital earnings analysis: questions answered and next catalysts"
+          "title": "Nvidia-backed Firmus scraps $5 billion Australian IPO on poor demand",
+          "link": "https://www.investing.com/news/stock-market-news/australian-nvidiabacked-ai-data-centre-operator-firmus-shelves-ipo-4939919",
+          "published": "2026-10-09 01:12:39",
+          "popularity": 18,
+          "summary": "Nvidia-backed Firmus scraps $5 billion Australian IPO on poor demand"
         },
         {
           "source": "Investing.com",
-          "title": "Levi Strauss earnings analysis: questions answered and next catalysts",
-          "link": "https://www.investing.com/news/stock-market-news/levi-strauss-earnings-analysis-questions-answered-and-next-catalysts-93CH-4939556",
-          "published": "2026-10-08 17:35:24",
-          "popularity": 22,
-          "summary": "Levi Strauss earnings analysis: questions answered and next catalysts"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Hurricane Isaias strengthens as US Gulf Coast prepares for landfall",
-          "link": "https://www.investing.com/news/stock-market-news/hurricane-isaias-strengthens-as-us-gulf-coast-prepares-for-landfall-4939570",
-          "published": "2026-10-08 17:48:24",
-          "popularity": 21,
-          "summary": "Hurricane Isaias strengthens as US Gulf Coast prepares for landfall"
-        },
-        {
-          "source": "Investing.com",
-          "title": "GlobalFoundries stock analysis: TSMC deal, fundamentals, and what comes next",
-          "link": "https://www.investing.com/news/stock-market-news/globalfoundries-stock-analysis-tsmc-deal-fundamentals-and-what-comes-next-93CH-4939562",
-          "published": "2026-10-08 17:40:10",
-          "popularity": 20,
-          "summary": "GlobalFoundries stock analysis: TSMC deal, fundamentals, and what comes next"
-        },
-        {
-          "source": "Investing.com",
-          "title": "East Asian tech stocks: where the discounts are in Japan, Korea, Taiwan and China",
-          "link": "https://www.investing.com/news/stock-market-news/east-asian-tech-stocks-where-the-discounts-are-in-japan-korea-taiwan-and-china-93CH-4939565",
-          "published": "2026-10-08 17:40:41",
-          "popularity": 14,
-          "summary": "East Asian tech stocks: where the discounts are in Japan, Korea, Taiwan and China"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Palantir stock: Goldman upgrades to Buy with $230 target as growth accelerates",
-          "link": "https://www.investing.com/news/stock-market-news/palantir-stock-goldman-upgrades-to-buy-with-230-target-as-growth-accelerates-93CH-4939558",
-          "published": "2026-10-08 17:35:38",
-          "popularity": 14,
-          "summary": "Palantir stock: Goldman upgrades to Buy with $230 target as growth accelerates"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Starlink financial outlook: revenue, subscribers, and valuation scenarios to 2030",
-          "link": "https://www.investing.com/news/stock-market-news/starlink-financial-outlook-revenue-subscribers-and-valuation-scenarios-to-2030-93CH-4939563",
-          "published": "2026-10-08 17:40:20",
+          "title": "Meta bans TikTok ads on its platforms in US",
+          "link": "https://www.investing.com/news/stock-market-news/meta-bans-tiktok-from-advertising-on-its-apps-bloomberg-news-reports-4939986",
+          "published": "2026-10-09 01:30:21",
           "popularity": 13,
-          "summary": "Starlink financial outlook: revenue, subscribers, and valuation scenarios to 2030"
+          "summary": "Meta bans TikTok ads on its platforms in US"
         },
         {
           "source": "Investing.com",
-          "title": "Nvidia-backed data center firm Firmus Grid to postpone Australia IPO - report",
-          "link": "https://www.investing.com/news/stock-market-news/nvidiabacked-data-center-firm-firmus-grid-to-postpone-australia-ipo--report-4939561",
-          "published": "2026-10-08 17:37:11",
-          "popularity": 10,
-          "summary": "Nvidia-backed data center firm Firmus Grid to postpone Australia IPO - report"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Apple names veteran Steve Smith as new M&A chief",
-          "link": "https://www.investing.com/news/stock-market-news/apple-names-veteran-steve-smith-as-new-ma-chief-4939572",
-          "published": "2026-10-08 17:49:38",
+          "title": "Hitachi joins Anthropic cybersecurity program",
+          "link": "https://www.investing.com/news/stock-market-news/hitachi-joins-anthropic-cybersecurity-program-4940063",
+          "published": "2026-10-09 00:48:31",
           "popularity": 9,
-          "summary": "Apple names veteran Steve Smith as new M&A chief"
+          "summary": "Hitachi joins Anthropic cybersecurity program"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Nikkei 225 tests triple support after double top: Live levels",
+          "link": "https://www.investing.com/news/stock-market-news/nikkei-225-hits-70037-overbought-high-pullback-risk-live-93CH-4930979",
+          "published": "2026-10-09 01:02:39",
+          "popularity": 7,
+          "summary": "Nikkei 225 tests triple support after double top: Live levels"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Why is SoftBank Group stock tumbling today?",
+          "link": "https://www.investing.com/news/stock-market-news/why-is-softbank-group-stock-tumbling-today-93CH-4940095",
+          "published": "2026-10-09 01:53:59",
+          "popularity": 6,
+          "summary": "Why is SoftBank Group stock tumbling today?"
         }
       ]
     },
@@ -96,83 +96,83 @@
       "items": [
         {
           "source": "MarketWatch",
-          "title": "Rising interest rates: The good, the bad and the ugly for retirees",
-          "link": "https://www.marketwatch.com/story/the-good-the-bad-and-the-ugly-of-rising-interest-rates-ee465a81?mod=mw_rss_topstories",
-          "published": "Thu, 08 Oct 2026 17:45:00 GMT",
-          "popularity": 18,
-          "summary": "Unlike higher gas prices, which hurt almost everyone, higher borrowing costs have an uneven impact."
+          "title": "Micron, Nvidia and AI chip stocks fall as report on OpenAI\u2019s revenue causes \u2018undue concern\u2019",
+          "link": "https://www.marketwatch.com/story/micron-nvidia-and-ai-chip-stocks-fall-as-report-on-openais-revenue-causes-undue-concern-2a2bcf53?mod=mw_rss_topstories",
+          "published": "Thu, 08 Oct 2026 22:08:00 GMT",
+          "popularity": 80,
+          "summary": "OpenAI\u2019s annualized revenue reportedly fell short of expectations \u2014 but analysts say that reflects differences in how the figure is reported, not weakness in AI demand."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "SpaceX\u2019s Starlink Mobile plans are pressuring AT&T and Verizon shares",
+          "link": "https://www.marketwatch.com/story/spacexs-starlink-mobile-plans-are-pressuring-at-t-and-verizon-shares-7cb56764?mod=mw_rss_topstories",
+          "published": "Fri, 09 Oct 2026 00:52:00 GMT",
+          "popularity": 31,
+          "summary": "SpaceX plans to purchase Grain Management\u2019s 800 MHz spectrum portfolio in a move to bolster its mobile ambitions. The news is lifting cell-tower stocks."
         },
         {
           "source": "MarketWatch",
           "title": "My husband inherited $3 million. He wants a vacation home, but I want to save for retirement. Who\u2019s right?",
           "link": "https://www.marketwatch.com/story/he-grew-up-wealthy-my-husband-inherited-3-million-he-wants-a-vacation-home-i-want-to-save-for-retirement-a240f0d8?mod=mw_rss_topstories",
-          "published": "Thu, 08 Oct 2026 15:30:00 GMT",
-          "popularity": 18,
+          "published": "Thu, 08 Oct 2026 22:00:00 GMT",
+          "popularity": 19,
           "summary": "\u201cI keep thinking about giving each child $750,000 toward a house.\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Feel like a pumpkin-spice burrito? Analysts try to wrap their heads around a possible Starbucks-Chipotle tie-up.",
+          "link": "https://www.marketwatch.com/story/feel-like-a-pumpkin-spice-burrito-analysts-try-to-wrap-their-heads-around-a-possible-starbucks-chipotle-tie-up-5b8519fd?mod=mw_rss_topstories",
+          "published": "Thu, 08 Oct 2026 23:14:00 GMT",
+          "popularity": 17,
+          "summary": "Starbucks investors would likely not be happy about the company adding debt to finance a deal to buy Chipotle, given that it already has a high debt load."
         },
         {
           "source": "MarketWatch",
           "title": "My brother-in-law convinced his parents to sign over their home and life savings to buy a $3 million compound. Do I intervene?",
           "link": "https://www.marketwatch.com/story/my-brother-in-law-convinced-his-parents-to-sign-over-their-home-and-savings-to-buy-a-3-million-compound-do-i-intervene-03fb96b7?mod=mw_rss_topstories",
-          "published": "Thu, 08 Oct 2026 16:00:00 GMT",
+          "published": "Thu, 08 Oct 2026 21:45:00 GMT",
           "popularity": 17,
           "summary": "My brother-in-law convinced his parents to sign over their home and life savings to buy a $3 million compound. Do I intervene?"
         },
         {
           "source": "MarketWatch",
-          "title": "Ken Paxton is right. Tax cuts will mean Social Security and Medicare cuts.",
-          "link": "https://www.marketwatch.com/story/ken-paxton-is-right-tax-cuts-will-mean-social-security-and-medicare-cuts-2befed72?mod=mw_rss_topstories",
-          "published": "Thu, 08 Oct 2026 18:08:00 GMT",
-          "popularity": 12,
-          "summary": "It doesn\u2019t matter if you are a Republican or Democrat. Math is math."
+          "title": "I\u2019m a 68-year-old widow and give money to my two adult children. Am I putting my retirement at risk?",
+          "link": "https://www.marketwatch.com/story/im-a-68-year-old-widow-my-two-adult-children-keep-asking-me-for-money-are-they-taking-advantage-of-me-f725374e?mod=mw_rss_topstories",
+          "published": "Thu, 08 Oct 2026 21:15:00 GMT",
+          "popularity": 13,
+          "summary": "\u201cI also have $310,000 in an IRA and $46,000 in savings. My house is paid off.\u201d"
         },
         {
           "source": "MarketWatch",
-          "title": "How to provide guaranteed retirement income while paying no commissions",
-          "link": "https://www.marketwatch.com/story/how-to-provide-guaranteed-retirement-income-while-paying-no-commissions-b2085511?mod=mw_rss_topstories",
-          "published": "Thu, 08 Oct 2026 16:57:00 GMT",
-          "popularity": 10,
-          "summary": "Unlike the stock market, whose future returns are anything but assured, a TIPS ladder\u2019s payout is guaranteed."
+          "title": "Worse than taking away your parents\u2019 car keys? Taking away their cell phone. How to protect your aging parents.",
+          "link": "https://www.marketwatch.com/story/worse-than-taking-away-your-parents-car-keys-taking-away-their-cellphone-how-to-protect-your-aging-parents-f01be6e6?mod=mw_rss_topstories",
+          "published": "Thu, 08 Oct 2026 20:55:00 GMT",
+          "popularity": 13,
+          "summary": "Worse than taking away your parents\u2019 car keys? Taking away their cell phone. How to protect your aging parents."
         },
         {
           "source": "MarketWatch",
-          "title": "I keep comparing myself to my more financially successful friends. How can I stop?",
-          "link": "https://www.marketwatch.com/story/i-keep-comparing-myself-to-my-more-financially-successful-friends-how-can-i-stop-716a2009?mod=mw_rss_topstories",
-          "published": "Thu, 08 Oct 2026 16:52:00 GMT",
-          "popularity": 10,
-          "summary": "\u201cIt\u2019s become clear that some of the people I grew up with are going to have very different lives from me\u201d"
+          "title": "PepsiCo CEO\u2019s message to employees: If you\u2019re not producing growth, you\u2019re out",
+          "link": "https://www.marketwatch.com/story/pepsico-ceos-message-to-employees-if-youre-not-producing-growth-youre-out-13af0335?mod=mw_rss_topstories",
+          "published": "Thu, 08 Oct 2026 21:43:00 GMT",
+          "popularity": 11,
+          "summary": "PepsiCo CEO Ramon Laguarta says that everything at the company that is not related to growth will not be part of the company."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "How to downsize like a pro \u2014 and free yourself from being a \u2018prisoner of your possessions\u2019",
+          "link": "https://www.marketwatch.com/story/how-to-downsize-like-a-pro-and-free-yourself-from-being-a-prisoner-of-your-possessions-c4b5533e?mod=mw_rss_topstories",
+          "published": "Fri, 09 Oct 2026 00:03:00 GMT",
+          "popularity": 8,
+          "summary": "How to downsize like a pro \u2014 and free yourself from being a \u2018prisoner of your possessions\u2019"
         },
         {
           "source": "MarketWatch",
           "title": "Why a longtime skeptic of Palantir\u2019s stock is finally saying it\u2019s time to buy",
           "link": "https://www.marketwatch.com/story/why-a-longtime-skeptic-of-palantirs-stock-is-finally-saying-its-time-to-buy-60cdeede?mod=mw_rss_topstories",
-          "published": "Thu, 08 Oct 2026 16:32:00 GMT",
-          "popularity": 9,
+          "published": "Thu, 08 Oct 2026 21:56:00 GMT",
+          "popularity": 8,
           "summary": "Palantir\u2019s total addressable market could get a lot bigger, while its business model should sustain its lead against competitors, an analyst says"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "This chart shows the No. 1 reason why the cost of raising kids jumped 60% in eight years",
-          "link": "https://www.marketwatch.com/story/this-chart-shows-the-no-1-reason-why-the-cost-of-raising-kids-jumped-60-in-eight-years-175a2309?mod=mw_rss_topstories",
-          "published": "Thu, 08 Oct 2026 15:46:00 GMT",
-          "popularity": 9,
-          "summary": "\u201cThe birth-rate crisis is really an affordability crisis.\u201d"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "The Treasury market is facing a crucial vote of investor confidence",
-          "link": "https://www.marketwatch.com/story/the-treasury-market-is-facing-a-crucial-vote-of-investor-confidence-31fa8d41?mod=mw_rss_topstories",
-          "published": "Thu, 08 Oct 2026 15:37:00 GMT",
-          "popularity": 9,
-          "summary": "Higher bond yields aren\u2019t only about inflation and the Iran war. But it means a higher cost of capital."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "America\u2019s renters are emerging as a political movement",
-          "link": "https://www.marketwatch.com/story/locked-out-of-home-ownership-renters-are-rallying-voters-for-affordable-housing-policies-bf946d70?mod=mw_rss_topstories",
-          "published": "Thu, 08 Oct 2026 16:11:00 GMT",
-          "popularity": 6,
-          "summary": "Housing policy has long prioritized homeownership. As young Americans face the prospect of renting indefinitely, more tenants are seeking political clout."
         }
       ]
     },
@@ -181,83 +181,83 @@
       "items": [
         {
           "source": "CNBC",
-          "title": "Samsung forecasts record third-quarter profit of $80 billion as AI boom fuels chip demand",
-          "link": "https://www.cnbc.com/2026/10/08/samsung-q3-earnings.html",
-          "published": "Thu, 08 Oct 2026 00:51:23 GMT",
-          "popularity": 37,
-          "summary": "Samsung Electronics reported preliminary third-quarter earnings on Thursday, with operating profit forecast to top 100 trillion won for the first time."
+          "title": "Nvidia, Oracle, CoreWeave and other AI stocks sink on OpenAI revenue report",
+          "link": "https://www.cnbc.com/2026/10/08/open-ai-revenue-nvidia-oracle-coreweave.html",
+          "published": "Thu, 08 Oct 2026 21:19:14 GMT",
+          "popularity": 64,
+          "summary": "OpenAI has told investors that it hit roughly $50 billion in annualized revenue at the end of September, CNBC confirmed."
         },
         {
           "source": "CNBC",
           "title": "Republican megadonors dominate 2026 midterm election as crypto and AI money surges, CNBC analysis finds",
           "link": "https://www.cnbc.com/2026/10/08/2026-midterm-election-megadonors.html",
           "published": "Thu, 08 Oct 2026 13:40:12 GMT",
-          "popularity": 33,
+          "popularity": 54,
           "summary": "Fourteen of the 20 biggest donor groups CNBC analyzed are Republican-aligned as crypto, AI and betting money reshapes 2026 midterm spending."
-        },
-        {
-          "source": "CNBC",
-          "title": "TSMC\u2019s September sales surge year-over-year as AI drives chip demand",
-          "link": "https://www.cnbc.com/2026/10/08/tsmc-september-sales-hit-another-record-as-ai-boom-rolls-on.html",
-          "published": "Thu, 08 Oct 2026 06:50:42 GMT",
-          "popularity": 31,
-          "summary": "TSMC's September net revenue came in at 511.86 billion New Taiwan dollars"
-        },
-        {
-          "source": "CNBC",
-          "title": "Treasury yields are lower after reaching multiyear highs, traders weigh latest bond auction",
-          "link": "https://www.cnbc.com/2026/10/08/us-treasury-yields-30-year-bond-auction.html",
-          "published": "Thu, 08 Oct 2026 17:28:01 GMT",
-          "popularity": 30,
-          "summary": "Traders digested comments from a top Federal Reserve official while awaiting another long-dated bond auction."
-        },
-        {
-          "source": "CNBC",
-          "title": "Oil prices jump as Iran steps up tanker attacks, hurricane threatens U.S. Gulf production",
-          "link": "https://www.cnbc.com/2026/10/08/oil-prices-today-brent-wti-hormuz.html",
-          "published": "Thu, 08 Oct 2026 16:50:30 GMT",
-          "popularity": 26,
-          "summary": "President Donald Trump and his national security team have talked about possibly restarting large-scale U.S. military operations in Iran, according to reports."
         },
         {
           "source": "CNBC",
           "title": "Microsoft to sell $2,599 Surface Laptop Ultra containing Nvidia AI chip",
           "link": "https://www.cnbc.com/2026/10/07/microsoft-starts-taking-preorders-for-2599-surface-laptop-ultra.html",
           "published": "Thu, 08 Oct 2026 11:49:39 GMT",
-          "popularity": 26,
+          "popularity": 42,
           "summary": "The new device shows Microsoft remains committed to making its own PCs even though it's not one of the top device makers."
         },
         {
           "source": "CNBC",
-          "title": "Trump awarding medals to Musk, Dell, Nadella and other tech execs at science summit",
-          "link": "https://www.cnbc.com/2026/10/07/trump-awarding-medals-to-musk-dell-nadella-at-science-summit.html",
-          "published": "Wed, 07 Oct 2026 22:32:14 GMT",
-          "popularity": 26,
-          "summary": "President Trump is giving awards to a number of top tech executives at a summit on Thursday."
+          "title": "Treasury yields are lower after reaching multiyear highs, traders weigh latest bond auction",
+          "link": "https://www.cnbc.com/2026/10/08/us-treasury-yields-30-year-bond-auction.html",
+          "published": "Thu, 08 Oct 2026 20:06:52 GMT",
+          "popularity": 40,
+          "summary": "Traders digested comments from a top Federal Reserve official while awaiting another long-dated bond auction."
+        },
+        {
+          "source": "CNBC",
+          "title": "Nvidia-backed Aussie AI firm Firmus withdraws historic IPO, citing market volatility",
+          "link": "https://www.cnbc.com/2026/10/09/nvidia-ai-firmus-ipo-.html",
+          "published": "Fri, 09 Oct 2026 01:02:38 GMT",
+          "popularity": 39,
+          "summary": "Nvidia-backed Australian AI data center operator Firmus has withdrawn its planned IPO amid market volatility."
+        },
+        {
+          "source": "CNBC",
+          "title": "SpaceX deal to acquire spectrum license hammers shares of AT&T, Verizon and T-Mobile",
+          "link": "https://www.cnbc.com/2026/10/08/spacex-spectrum-license-att-verizon-tmobile.html",
+          "published": "Thu, 08 Oct 2026 22:55:46 GMT",
+          "popularity": 37,
+          "summary": "SpaceX agreed to purchase a nationwide spectrum portfolio as it to pushes its Starlink service deeper into the U.S. telecommunications market."
         },
         {
           "source": "CNBC",
           "title": "CNBC's No. 1 financial advisor takes a family-office approach: 'There is real value in all of those relationships'",
           "link": "https://www.cnbc.com/2026/10/08/howland-capital-management-top-financial-advisor-strategy.html",
           "published": "Thu, 08 Oct 2026 17:26:47 GMT",
-          "popularity": 24,
+          "popularity": 33,
           "summary": "Howland Capital Management came in at No. 1 on CNBC's list of the top 100 financial advisors in the U.S. for 2026."
         },
         {
           "source": "CNBC",
-          "title": "Trump trade chief Greer reports higher cash holdings as law firm pay topped $650K",
-          "link": "https://www.cnbc.com/2026/10/07/jamieson-greer-financial-disclosure-coupang.html",
-          "published": "Wed, 07 Oct 2026 23:10:54 GMT",
-          "popularity": 24,
-          "summary": "U.S. Trade Representative Jamieson Greer reported $1.17 million to $3.75 million in assets and disclosed a prior $10,000 payment from Coupang."
+          "title": "Oil prices jump as Iran steps up tanker attacks, hurricane threatens U.S. Gulf production",
+          "link": "https://www.cnbc.com/2026/10/08/oil-prices-today-brent-wti-hormuz.html",
+          "published": "Thu, 08 Oct 2026 19:00:49 GMT",
+          "popularity": 32,
+          "summary": "President Donald Trump and his national security team have talked about possibly restarting large-scale U.S. military operations in Iran, according to reports."
         },
         {
           "source": "CNBC",
           "title": "CNBC's Financial Advisor 100: Best financial advisors, top firms for 2026 ranked",
           "link": "https://www.cnbc.com/2026/10/08/best-financial-advisors.html",
           "published": "Thu, 08 Oct 2026 17:27:54 GMT",
-          "popularity": 21,
+          "popularity": 28,
           "summary": "CNBC's Financial Advisor 100 ranks the best financial advisors and top firms for 2026. Here's how to pick the best financial planner for you and your family."
+        },
+        {
+          "source": "CNBC",
+          "title": "Trump Accounts top 70 million as new stock-donation rules open door to 'mega donors,' official says",
+          "link": "https://www.cnbc.com/2026/10/08/trump-accounts-70-million-enrolled.html",
+          "published": "Thu, 08 Oct 2026 16:31:50 GMT",
+          "popularity": 28,
+          "summary": "The Trump administration said new changes to Trump Accounts could pave the way for several multimillion-dollar donations."
         }
       ]
     },
@@ -266,83 +266,83 @@
       "items": [
         {
           "source": "Google News",
-          "title": "Intel Slides 3% as Chip Stocks Sell Off With Yields and Oil Higher; NVIDIA and AMD Slip - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTDU2WU80ZHFCVUhacU5IWTlHYWVTR3RYeVQwMkN4Z0VKTnUwV0xUcC1SS1M2YkdTRV93eVlsNk1hRWZBcjAyOWZKNzdReG9BekprbHluV0hNLWplS08wQXJsUGFRbVN6dE1IWkRCR1RQMmpxSE01cnFvLXR6ZGRnMXFjTzR3TTRZY09WeGNoUWNPem4zMEE?oc=5",
-          "published": "Thu, 08 Oct 2026 14:05:43 GMT",
-          "popularity": 161,
-          "summary": "Intel Slides 3% as Chip Stocks Sell Off With Yields and Oil Higher; NVIDIA and AMD Slip &nbsp;&nbsp; Yahoo Finance"
+          "title": "AMD Stocks Fall 1.5% Despite TSMC's Record AI Demand Signal - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNS0w1MnhuYUJVYXRnT2JuTldDdGhQMF9ZX3g1VXVZUFVsM1BIYnRBMTZHVjRkSTdqcno4U1JsYTNXZ0x5LU9VWFVrLVpuN04yR195aXZtVF94ckFaMURPMVozUFkxblFsMXdzN3M0UHFxX180WXBlUGxiR3hfdm10YWQ1ZUdwb2xaVjZFVw?oc=5",
+          "published": "Thu, 08 Oct 2026 20:46:33 GMT",
+          "popularity": 159,
+          "summary": "AMD Stocks Fall 1.5% Despite TSMC's Record AI Demand Signal &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "JPMorgan Favors 2 Stocks Amid Rising US Interest Rates - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPNUZlX0ZUWlZNSG9BS0FUbXBoVTNTbHNVUWEtN2RBOWx3RG05SlhXVUZZOEw4N0F1TkFwMUFhWWp6ZFJ1OVpGZERPOFNBLUpUV0tfZk1aakJlYkJaTllGZHRSNFliRFIxWnBrcjYxS2U1YU1YeTZhQUwyc1ZlNkNYb0hBSlM3eUVra01aMVQ3OHE2SE1CYUFJQTV3?oc=5",
-          "published": "Thu, 08 Oct 2026 16:18:55 GMT",
-          "popularity": 160,
-          "summary": "JPMorgan Favors 2 Stocks Amid Rising US Interest Rates &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "3 US Dividend Stocks For Higher Rates Including Verizon Stock - Yahoo Finance Singapore",
-          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPLW92c3NOajkyQzRVZ0gzNkNRMTlnOTBPOFZDMzdmanN1VzhfMFhRTzFmZ0xfQkozMFZYXzFySXpYcTNzRkFqR1BLeXUxS2RPbk5zZkN0enQ0NkFnalJlYXZfbWtxUHJvQlhiYWpPREUwUWtfNWtzMHZ3VnBiaE40c2tR?oc=5",
-          "published": "Thu, 08 Oct 2026 10:09:56 GMT",
-          "popularity": 157,
-          "summary": "3 US Dividend Stocks For Higher Rates Including Verizon Stock &nbsp;&nbsp; Yahoo Finance Singapore"
-        },
-        {
-          "source": "Google News",
-          "title": "Defense Stocks Retail Investors Are Watching As Iran Risk Reshapes Military Spending - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaGtfMlk0V0w3NVRUVG43N0JyMGJoOExwV0JQZTItcmU1VXY4RUVIQ3laYlBSZ1BqNTVUZk9MbFE4X0RGVFcxS0RVOGNVc2ZQVnlIc29mM285U01DWDRZZ3FrQjRGVjFMSFYxYkZUZnZuTkRuNUh3N1MwWnRzRDN4NXZKTUt4V05ubUhSQmh5dkdfMzB1RnRxZ1hpQkxVY1ZMQi1Ja2tHbWE?oc=5",
-          "published": "Thu, 08 Oct 2026 16:16:51 GMT",
+          "title": "Broadcom Stocks Fall 2.2% Despite TSMC's Record AI Quarter - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObmtrU1BQcUxINXZSWERFYTRqeTRVM2s4bjRtQkJKODBDcGdtWGN5aHZYZ1BjWUxIQjAtSFNGQ2o1di1PV09xaVFqZ3UyeGw0ZlJOQ0t5WHZLdExGUnowbzNSRWJsOEd6TENZUXF4SE9fTEdISEdoLWd6ckxlX00zd0QyTnRVT2Z1eEV1V2kzNEYyMTQ?oc=5",
+          "published": "Thu, 08 Oct 2026 20:46:36 GMT",
           "popularity": 156,
-          "summary": "Defense Stocks Retail Investors Are Watching As Iran Risk Reshapes Military Spending &nbsp;&nbsp; Yahoo Finance"
+          "summary": "Broadcom Stocks Fall 2.2% Despite TSMC's Record AI Quarter &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Chip stocks retreat despite Samsung's record profit guidance: AlphaCheck - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQOGUwWjRsMjJaTWJjNDcxV2ZFVXhUckRKc2RlVGF2WXVacnRoZ2c2UWJPV29VZXlObS1EX2dTekNtNUlVVjJsRWNfZW5YQkszaDRXQkxJTndaSHBaamo3MXRtNEY2UEk2TDFzUXFHd0xTMUNNNjZnMnQ2TURRQ0F3N2xqLXRUYnBkM19ydnB1ZHRmTjBPTHQwQ21nX3dXcWJHM2lmd2lTb2xyek5LM0NCSVY1Z2hDRkMwZU12MnhER3VNcERrcWc?oc=5",
-          "published": "Thu, 08 Oct 2026 13:44:49 GMT",
-          "popularity": 152,
-          "summary": "Chip stocks retreat despite Samsung's record profit guidance: AlphaCheck &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Stocks Down Pre-Bell Amid Renewed Middle East Concerns; Traders Parse Fed Meeting Minutes - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQUlV1MldkcEJqUU1QRjRFSUllRDVBV2pnSnR0Y1dwQWgzSTM5NXVqejVhLVpPWlNkTVNTbTFxM1dNT3F4Y0ZoZlJaNWpod2oxT2JndENiNE5idkxxN3pORlBDLWszNmpUd2xudzBqZjFYZXlPSkp1cF83ZjFiR1k5R3RnNmVEZlViXzNyc0VKS3JnNzNL?oc=5",
-          "published": "Thu, 08 Oct 2026 11:34:08 GMT",
-          "popularity": 151,
-          "summary": "Stocks Down Pre-Bell Amid Renewed Middle East Concerns; Traders Parse Fed Meeting Minutes &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Optics Stocks Tumble as Profit Taking Cuts Into Big Yearly Gains: Applied Optoelectronics Drops 9%, Coherent Falls 5%, Lumentum Slides 4% - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcDJpZENwTUF1QjNjY196Q3NXdFpsZ0dPWUVKQXZZb3JRTThSSnF1d25OZzdrakFjaHVXY2pRSjM4R0RWaXJTVEFmQzFvMWhxUVdReFFJQldfcHdfQ2R0QnNsdmhGTjV6dGZuVVFYb3lpQXQtX2ViY1ptOW9sT0FkZS1zZHpZYTJvQ2NRMU5lRVd3Qm1oTDNqNHZSSnlPZmxG?oc=5",
-          "published": "Thu, 08 Oct 2026 16:00:31 GMT",
-          "popularity": 150,
-          "summary": "Optics Stocks Tumble as Profit Taking Cuts Into Big Yearly Gains: Applied Optoelectronics Drops 9%, Coherent Falls 5%, Lumentum Slides 4% &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Sector Update: Financial Stocks Lean Lower Pre-Bell Thursday - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbjA1RUNJaGoyTG1yekJXc01pOTl2MFhtU2pwTy1Ib1hxQXlzeHUxb1VxcG9MYzhUakYzVlEyUUMtT0JfZDhhd2FDRXlnTUFIUWdvY1paTnBISkx0Q0M1RF84bVpqR3RHdzBXWHFTeC0yZE03M1c5RmJVOHNVTzJqSG5fRHR1Zy1GSWlMaWxhQUFvRVJ0R2FXZUNCdmMxeUx2?oc=5",
-          "published": "Thu, 08 Oct 2026 13:24:48 GMT",
-          "popularity": 150,
-          "summary": "Sector Update: Financial Stocks Lean Lower Pre-Bell Thursday &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Regional Bank Stocks Could Continue to 'Languish' Amid Macro Headwinds, BofA Says - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPNmlNYlhYSHZ0bHlVTVhhaXE5TVNRSVk5akhoZHpGZ1RVakVOMG5OYWhVZ0pUeWMtSmtfT3hsbnlXYjFRUFNwT3h5bkE2Q1JoMTl4YnlWcmZJcFgyUFBaQ3VJUC1TckhQUzE2VUNfQnJna2JJUHAxR05BUFd6Q1FKMzJST2ZkTEtIRE5sYWhmQ29ubm9md1laNEdrcUFIS0FyNVE?oc=5",
-          "published": "Thu, 08 Oct 2026 17:16:19 GMT",
+          "title": "OpenAI's Revenue Was Lower Than Previously Reported. Stocks Dropped Dragged by AI Names. - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUmpTbWgtTE9LTHp6VHB6NF8wUWZiQ1oxZnMwWHo3Ri0wZGxtZC1oVGFtUldvUVRER1I5VzYzN2xDY0Qtb2g4aWZSVXNYYmFNaWluckRZR2VQOC1weklvTWVzZ0pzOTZDN0o4SG82bDFqemIwbHBEQ2tmbm1aVHd1TVNOb3F0Zzd5WXc1ZE4zM1VYN0ZSQVU3UmctekJ0TnZTQjFDNnEwR09Idw?oc=5",
+          "published": "Thu, 08 Oct 2026 20:21:29 GMT",
           "popularity": 149,
-          "summary": "Regional Bank Stocks Could Continue to 'Languish' Amid Macro Headwinds, BofA Says &nbsp;&nbsp; Yahoo Finance"
+          "summary": "OpenAI's Revenue Was Lower Than Previously Reported. Stocks Dropped Dragged by AI Names. &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "70 Million Luxury Shoppers Vanished, and 5 US Stocks Are in the Blast Radius - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUzYyM2ZqcUt4YnczUlJaTWhSazRvblY3RU9HWkw4YURwSElNU2Q3Wjl3WXVROFVGcjM4MjRwWXYwemZoTlFZakpVaGdBSXZBc2dmZGJRX0VZYk5jRndOd3BYcDl6LTZTT1dUOThHekpVTGxFN2s4WXY2Z09tSk9PRmxxdlI5Y3k4M3Nacl9qTm01bm44SmF3cXNkZnU4SEV1M0E?oc=5",
-          "published": "Thu, 08 Oct 2026 13:40:12 GMT",
-          "popularity": 149,
-          "summary": "70 Million Luxury Shoppers Vanished, and 5 US Stocks Are in the Blast Radius &nbsp;&nbsp; Yahoo Finance"
+          "title": "Nasdaq Sinks 345 Points as OpenAI Revenue Woes Weigh on Tech Stocks: Stock Market Today - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUERNOEpUWlFRZEItU1ctbHgxeEZUSVZuejBjWWs2Uy1wd205M0FuYWhFRmFMVmNoQVZWZmJqZ0RUdVdwM3NaTThYbm4tZ3NCMWxXSUpWcGdHTmt5OXB4eXhHZE5Ob25PYnlLN2tNWklMMlQxWVAxaFlOVGllRkYzVG5Zem5WdzYwX2x4OU9meEl2TTVmU1ZyTFI0RQ?oc=5",
+          "published": "Thu, 08 Oct 2026 20:10:20 GMT",
+          "popularity": 148,
+          "summary": "Nasdaq Sinks 345 Points as OpenAI Revenue Woes Weigh on Tech Stocks: Stock Market Today &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Nebius Group vs. SoundHound AI: Which Tech Stock Is a Better Buy in 2026? - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPOVRlYzdBbkZXUDlpR3NVNXRrOGsxZnNBWEo0ZnNnMFBTbkFYemp4MlN3dlNNcng1LVNxV0ZNQzhaUWl3X1NSMXVMSXdsYjNjblhfNF9kcE5Yd3V0MTE0Nnk1TlQwSDM2eWhMRUkycGdoZDg1QU5sSjdVcTM0cHJFMk9hVlBJQUxXSkV1ZWsyMHNCWEM3Q0VmdDhB?oc=5",
+          "published": "Fri, 09 Oct 2026 01:33:00 GMT",
+          "popularity": 146,
+          "summary": "Nebius Group vs. SoundHound AI: Which Tech Stock Is a Better Buy in 2026? &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Elon Musk's SpaceX just made a huge play to challenge the phone industry and stocks like AT&T, T-Mobile and Verizon are getting crushed - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiogJBVV95cUxORHpBZDEzQUdGYmktYTNxYms0SEtnQ3c1WWU2RUZ4Nm9pRkQyOE44MkdtTFFSSlRFV2VFbWNyQ2NJem5rLXoyZ2doeUM5SHBmRkFLek1aOWEtdXdaUUl2Y1gyOVVodVVHYlZSV0pxRWN1Ri0xUndfSGl0RmRfOVIxeHpfeEpMWUZCT3ladjZsR1FIeTdHVTRkUDBYZmdKWGI2MDIyX01kSDZfUEhyZ1JpRk42X0JxSmRpMk5iaGtodFZsV0VyVi14M2tSQ2NLMlA5SkZ3YnMtdkpCd3RUdTZLS3F3ZDdfVmMyenFFZk1ydEF6VHdjZW93Mm4ydGlURnFDamFZLXZsQWZMVGZ2UXdhYzlNYThnYU1nQlFZVlRtekNQUQ?oc=5",
+          "published": "Thu, 08 Oct 2026 23:06:47 GMT",
+          "popularity": 144,
+          "summary": "Elon Musk's SpaceX just made a huge play to challenge the phone industry and stocks like AT&amp;T, T-Mobile and Verizon are getting crushed &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Amazon stock is trading at its lowest trailing P/E ratio in years despite AI boom - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOek1pMTliS3Y3akdpZzBiekJLb2M1RmRVcmhpdk9MUFZfekpkQU5JWkl2dHdnUUp4emdSUHFJTzl0emZqemJRWV9oa2pQVjBqWV9HOE5XbzVONms3VWlwc2N6UXhpRk03cmFJbEFxcGFFYlYzWVZINVplSE5tTjVoYlE1eDVmalFxTTBjcWJfYVl3T2RWWWxROFlPaDFNRDEyN1VkbXNzdU96dDl2dWRwY1Q1OGQ4dHhCQkFkZU5aVl9kR3BfYTJoRmRDZlR4NkZjTFBXYW9mRmlPUXE2?oc=5",
+          "published": "Thu, 08 Oct 2026 18:21:21 GMT",
+          "popularity": 143,
+          "summary": "Amazon stock is trading at its lowest trailing P/E ratio in years despite AI boom &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Tesla Stocks Fall 1.4% as AI Capex Gap Demands Optimus Proof - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWnlzYzVCUEo5UTFEX1MtbjcwVmJqUXA1T0JfV0Y1RDcwbVFTVmE1Rm1ueUtxSFBqS2N0RlVMVGxsMDNQX2ZOMTdkcjlfa2lfOXZjZnBDS3F6aDRjVlE5R3JBVl8yR3A4SlpPbDFhUkVHVU96YzFtYnNQdG56WFo0R2RGb1U2clVpTDUxaHlOUQ?oc=5",
+          "published": "Thu, 08 Oct 2026 20:46:45 GMT",
+          "popularity": 142,
+          "summary": "Tesla Stocks Fall 1.4% as AI Capex Gap Demands Optimus Proof &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Sector Update: Tech Stocks Fall Late Afternoon - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQaGI5YXNsVDhTVVYyNldBM1p2aEZldnBxSEN3ZG90TUxHQzZxaDA2cHE5dDNFUlNWWl9ucENyWXVDX0wtOUpldko3LS05YmFKb2wtQks3SzAzREdpbGl0OGRDX3R3amg1ZzBfM2k4U3JBYUFIZThWb3RIVy15YUdMcVh0MXdRaUlOMkZWNF9qSjhOaFNZdkd2eTJBNTVKOHM?oc=5",
+          "published": "Thu, 08 Oct 2026 19:51:42 GMT",
+          "popularity": 142,
+          "summary": "Sector Update: Tech Stocks Fall Late Afternoon &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Sector Update: Tech Stocks Fall Thursday Afternoon - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNF9Da05yeHJwcVctX01XTjVZSHQ3X2J2SnQybUZWc012dElyVXE3RklDU3JfMFpWZE8xQnZOUUM1UGpnSjlWZndRaTZmMy1PMlM3UFVTcm9xWFAzLTVYOFhGM1JzT01iSVlkSFdJejhEaTNkRjJlWFNvd2daVjFDRDlKbVBNUFN2TGtua0U0c3VaQzQ4ZkhlcHl6MjAwQQ?oc=5",
+          "published": "Thu, 08 Oct 2026 17:38:38 GMT",
+          "popularity": 142,
+          "summary": "Sector Update: Tech Stocks Fall Thursday Afternoon &nbsp;&nbsp; Yahoo Finance"
         }
       ]
     }
@@ -350,83 +350,83 @@
   "investing": [
     {
       "source": "Investing.com",
-      "title": "Samsung analysis: record Q3 profit, but growth pace slows",
-      "link": "https://www.investing.com/news/stock-market-news/samsung-analysis-record-q3-profit-but-growth-pace-slows-93CH-4939564",
-      "published": "2026-10-08 17:40:33",
+      "title": "SoftBank shares slide as OpenAI revenue report dents AI optimism",
+      "link": "https://www.investing.com/news/stock-market-news/softbank-shares-slide-as-openai-revenue-report-dents-ai-optimism-4940076",
+      "published": "2026-10-09 01:04:36",
+      "popularity": 52,
+      "summary": "SoftBank shares slide as OpenAI revenue report dents AI optimism"
+    },
+    {
+      "source": "Investing.com",
+      "title": "SpaceX takes aim at US wireless carriers with spectrum acquisition",
+      "link": "https://www.investing.com/news/stock-market-news/spacex-to-acquire-spectrum-that-enables-starlink-mobile-services-4939769",
+      "published": "2026-10-09 01:24:28",
+      "popularity": 33,
+      "summary": "SpaceX takes aim at US wireless carriers with spectrum acquisition"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Retension Pharmaceuticals prices IPO at $12 per share on Nasdaq",
+      "link": "https://www.investing.com/news/stock-market-news/retension-pharmaceuticals-prices-ipo-at-12-per-share-on-nasdaq-432SI-4940086",
+      "published": "2026-10-09 01:48:02",
+      "popularity": 28,
+      "summary": "Retension Pharmaceuticals prices IPO at $12 per share on Nasdaq"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Retension Pharmaceuticals prices IPO at $12 per share on Nasdaq",
+      "link": "https://www.investing.com/news/stock-market-news/retension-pharmaceuticals-prices-ipo-at-12-per-share-on-nasdaq-432SI-4940084",
+      "published": "2026-10-09 01:47:02",
+      "popularity": 28,
+      "summary": "Retension Pharmaceuticals prices IPO at $12 per share on Nasdaq"
+    },
+    {
+      "source": "Investing.com",
+      "title": "TRexBio prices IPO at $14 per share on Nasdaq",
+      "link": "https://www.investing.com/news/stock-market-news/trexbio-prices-ipo-at-14-per-share-on-nasdaq-432SI-4940079",
+      "published": "2026-10-09 01:41:01",
       "popularity": 25,
-      "summary": "Samsung analysis: record Q3 profit, but growth pace slows"
+      "summary": "TRexBio prices IPO at $14 per share on Nasdaq"
     },
     {
       "source": "Investing.com",
-      "title": "Applied Digital earnings analysis: questions answered and next catalysts",
-      "link": "https://www.investing.com/news/stock-market-news/applied-digital-earnings-analysis-questions-answered-and-next-catalysts-93CH-4939557",
-      "published": "2026-10-08 17:35:33",
-      "popularity": 23,
-      "summary": "Applied Digital earnings analysis: questions answered and next catalysts"
+      "title": "Nvidia-backed Firmus scraps $5 billion Australian IPO on poor demand",
+      "link": "https://www.investing.com/news/stock-market-news/australian-nvidiabacked-ai-data-centre-operator-firmus-shelves-ipo-4939919",
+      "published": "2026-10-09 01:12:39",
+      "popularity": 18,
+      "summary": "Nvidia-backed Firmus scraps $5 billion Australian IPO on poor demand"
     },
     {
       "source": "Investing.com",
-      "title": "Levi Strauss earnings analysis: questions answered and next catalysts",
-      "link": "https://www.investing.com/news/stock-market-news/levi-strauss-earnings-analysis-questions-answered-and-next-catalysts-93CH-4939556",
-      "published": "2026-10-08 17:35:24",
-      "popularity": 22,
-      "summary": "Levi Strauss earnings analysis: questions answered and next catalysts"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Hurricane Isaias strengthens as US Gulf Coast prepares for landfall",
-      "link": "https://www.investing.com/news/stock-market-news/hurricane-isaias-strengthens-as-us-gulf-coast-prepares-for-landfall-4939570",
-      "published": "2026-10-08 17:48:24",
-      "popularity": 21,
-      "summary": "Hurricane Isaias strengthens as US Gulf Coast prepares for landfall"
-    },
-    {
-      "source": "Investing.com",
-      "title": "GlobalFoundries stock analysis: TSMC deal, fundamentals, and what comes next",
-      "link": "https://www.investing.com/news/stock-market-news/globalfoundries-stock-analysis-tsmc-deal-fundamentals-and-what-comes-next-93CH-4939562",
-      "published": "2026-10-08 17:40:10",
-      "popularity": 20,
-      "summary": "GlobalFoundries stock analysis: TSMC deal, fundamentals, and what comes next"
-    },
-    {
-      "source": "Investing.com",
-      "title": "East Asian tech stocks: where the discounts are in Japan, Korea, Taiwan and China",
-      "link": "https://www.investing.com/news/stock-market-news/east-asian-tech-stocks-where-the-discounts-are-in-japan-korea-taiwan-and-china-93CH-4939565",
-      "published": "2026-10-08 17:40:41",
-      "popularity": 14,
-      "summary": "East Asian tech stocks: where the discounts are in Japan, Korea, Taiwan and China"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Palantir stock: Goldman upgrades to Buy with $230 target as growth accelerates",
-      "link": "https://www.investing.com/news/stock-market-news/palantir-stock-goldman-upgrades-to-buy-with-230-target-as-growth-accelerates-93CH-4939558",
-      "published": "2026-10-08 17:35:38",
-      "popularity": 14,
-      "summary": "Palantir stock: Goldman upgrades to Buy with $230 target as growth accelerates"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Starlink financial outlook: revenue, subscribers, and valuation scenarios to 2030",
-      "link": "https://www.investing.com/news/stock-market-news/starlink-financial-outlook-revenue-subscribers-and-valuation-scenarios-to-2030-93CH-4939563",
-      "published": "2026-10-08 17:40:20",
+      "title": "Meta bans TikTok ads on its platforms in US",
+      "link": "https://www.investing.com/news/stock-market-news/meta-bans-tiktok-from-advertising-on-its-apps-bloomberg-news-reports-4939986",
+      "published": "2026-10-09 01:30:21",
       "popularity": 13,
-      "summary": "Starlink financial outlook: revenue, subscribers, and valuation scenarios to 2030"
+      "summary": "Meta bans TikTok ads on its platforms in US"
     },
     {
       "source": "Investing.com",
-      "title": "Nvidia-backed data center firm Firmus Grid to postpone Australia IPO - report",
-      "link": "https://www.investing.com/news/stock-market-news/nvidiabacked-data-center-firm-firmus-grid-to-postpone-australia-ipo--report-4939561",
-      "published": "2026-10-08 17:37:11",
-      "popularity": 10,
-      "summary": "Nvidia-backed data center firm Firmus Grid to postpone Australia IPO - report"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Apple names veteran Steve Smith as new M&A chief",
-      "link": "https://www.investing.com/news/stock-market-news/apple-names-veteran-steve-smith-as-new-ma-chief-4939572",
-      "published": "2026-10-08 17:49:38",
+      "title": "Hitachi joins Anthropic cybersecurity program",
+      "link": "https://www.investing.com/news/stock-market-news/hitachi-joins-anthropic-cybersecurity-program-4940063",
+      "published": "2026-10-09 00:48:31",
       "popularity": 9,
-      "summary": "Apple names veteran Steve Smith as new M&A chief"
+      "summary": "Hitachi joins Anthropic cybersecurity program"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Nikkei 225 tests triple support after double top: Live levels",
+      "link": "https://www.investing.com/news/stock-market-news/nikkei-225-hits-70037-overbought-high-pullback-risk-live-93CH-4930979",
+      "published": "2026-10-09 01:02:39",
+      "popularity": 7,
+      "summary": "Nikkei 225 tests triple support after double top: Live levels"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Why is SoftBank Group stock tumbling today?",
+      "link": "https://www.investing.com/news/stock-market-news/why-is-softbank-group-stock-tumbling-today-93CH-4940095",
+      "published": "2026-10-09 01:53:59",
+      "popularity": 6,
+      "summary": "Why is SoftBank Group stock tumbling today?"
     }
   ],
   "yahoo": []
