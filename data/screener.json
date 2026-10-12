@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-11 17:00 UTC",
+  "generated_at": "2026-10-12 01:16 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -191,7 +191,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.3989,
+          "current": 10.4972,
           "avg5": 20.5627
         },
         "pbv": {
@@ -443,7 +443,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 5.2775,
+          "current": 5.2289,
           "avg5": 28.5504
         },
         "pbv": {
@@ -1117,7 +1117,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.3989,
+          "current": 10.4972,
           "avg5": 20.5627
         },
         "pbv": {
@@ -1369,7 +1369,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 5.2775,
+          "current": 5.2289,
           "avg5": 28.5504
         },
         "pbv": {
@@ -1873,7 +1873,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.0273,
+          "current": 12.3043,
           "avg5": 30.5637
         },
         "pbv": {
@@ -2083,7 +2083,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.0258,
+          "current": 17.1364,
           "avg5": 23.5639
         },
         "pbv": {
@@ -2507,7 +2507,7 @@
           "avg5": -40.6501
         },
         "pbv": {
-          "current": 2.3174,
+          "current": 2.3388,
           "avg5": 3.6158
         },
         "de": {
@@ -2671,7 +2671,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 52.2222,
+          "current": 53.7143,
           "avg5": 73.1735
         },
         "pbv": {
@@ -3007,7 +3007,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 41.9505,
+          "current": 39.5596,
           "avg5": 18.3013
         },
         "pbv": {
@@ -3137,7 +3137,7 @@
           "avg5": 10.6697
         },
         "pbv": {
-          "current": 0.8457,
+          "current": 0.8463,
           "avg5": 1.3582
         },
         "de": {
@@ -3259,7 +3259,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 8.1031,
+          "current": 7.4559,
           "avg5": 26.102
         },
         "pbv": {
@@ -3317,7 +3317,7 @@
           "avg5": 9.1429
         },
         "roa": {
-          "current": 8.68,
+          "current": 8.746,
           "avg5": 3.4403
         },
         "revenue": {
@@ -4603,7 +4603,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.9362,
+          "current": 24.0642,
           "avg5": 127.0017
         },
         "pbv": {
@@ -4985,7 +4985,7 @@
           "avg5": -0.1967
         },
         "pbv": {
-          "current": 0.8724,
+          "current": 0.3764,
           "avg5": 0.4448
         },
         "de": {
@@ -5909,7 +5909,7 @@
           "avg5": 2.2357
         },
         "pbv": {
-          "current": 16.1798,
+          "current": 18.995,
           "avg5": 8.1447
         },
         "de": {
@@ -6199,7 +6199,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.2013,
+          "current": 15.3041,
           "avg5": 18.2838
         },
         "pbv": {
@@ -6413,7 +6413,7 @@
           "avg5": 31.6921
         },
         "pbv": {
-          "current": 2.4698,
+          "current": 2.7418,
           "avg5": 3.0469
         },
         "de": {
@@ -6955,7 +6955,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.8976,
+          "current": 12.7312,
           "avg5": 16.5404
         },
         "pbv": {
@@ -7039,7 +7039,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 88.0375,
+          "current": 86.9506,
           "avg5": 143.3234
         },
         "pbv": {
@@ -7081,7 +7081,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.0755,
+          "current": 15.2777,
           "avg5": 25.6926
         },
         "pbv": {
@@ -7123,7 +7123,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 38.5904,
+          "current": 38.7833,
           "avg5": 45.7505
         },
         "pbv": {
@@ -7207,7 +7207,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 5.701,
+          "current": 5.5972,
           "avg5": 21.6167
         },
         "pbv": {
@@ -7375,7 +7375,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.433,
+          "current": 22.9925,
           "avg5": 24.1247
         },
         "pbv": {
@@ -7593,19 +7593,19 @@
           "avg5": 12.3141
         },
         "de": {
-          "current": 2.3072,
+          "current": 2.3895,
           "avg5": 2.4143
         },
         "roe": {
-          "current": 52.187,
+          "current": 51.508,
           "avg5": 48.6169
         },
         "roa": {
-          "current": 9.017,
+          "current": 8.931,
           "avg5": 8.999
         },
         "revenue": {
-          "current": 98241003520.0,
+          "current": 96904003584.0,
           "avg5": 90910500000.0
         },
         "net_profit": {
@@ -7669,11 +7669,11 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 24.4548,
+          "current": 24.2813,
           "avg5": 40.9822
         },
         "pbv": {
-          "current": 2.1793,
+          "current": 2.3014,
           "avg5": 3.4898
         },
         "de": {
@@ -8341,7 +8341,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.9443,
+          "current": 12.858,
           "avg5": 9.9516
         },
         "pbv": {
@@ -8887,7 +8887,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.4028,
+          "current": 21.3287,
           "avg5": 28.4078
         },
         "pbv": {
@@ -8929,7 +8929,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.682,
+          "current": 15.4116,
           "avg5": 24.2836
         },
         "pbv": {
@@ -9265,7 +9265,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 47.636,
+          "current": 48.6193,
           "avg5": null
         },
         "pbv": {
@@ -9559,7 +9559,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 30.5253,
+          "current": 30.2896,
           "avg5": 53.6868
         },
         "pbv": {
@@ -10399,7 +10399,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.4235,
+          "current": 17.3698,
           "avg5": 13.3779
         },
         "pbv": {
@@ -10441,7 +10441,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.5921,
+          "current": 21.4866,
           "avg5": 25.8846
         },
         "pbv": {
@@ -12121,7 +12121,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.1109,
+          "current": 20.1429,
           "avg5": 18.4464
         },
         "pbv": {
@@ -12167,7 +12167,7 @@
           "avg5": 20.5516
         },
         "pbv": {
-          "current": 8.9857,
+          "current": 9.235,
           "avg5": 10.4159
         },
         "de": {
@@ -12247,7 +12247,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.8608,
+          "current": 22.8331,
           "avg5": 20.2036
         },
         "pbv": {
@@ -12625,7 +12625,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 40.054,
+          "current": 40.3442,
           "avg5": 36.7134
         },
         "pbv": {
@@ -12667,7 +12667,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.5661,
+          "current": 21.6809,
           "avg5": 19.9021
         },
         "pbv": {
@@ -13045,7 +13045,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 359.6154,
+          "current": 369.079,
           "avg5": -119.0079
         },
         "pbv": {
@@ -13297,7 +13297,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 8.2745,
+          "current": 8.4245,
           "avg5": 9.146
         },
         "pbv": {
@@ -13343,7 +13343,7 @@
           "avg5": 28.4892
         },
         "pbv": {
-          "current": 14.7397,
+          "current": 14.3466,
           "avg5": 15.8751
         },
         "de": {
@@ -13538,6 +13538,48 @@
       }
     },
     {
+      "symbol": "GLW",
+      "name": "Corning Inc.",
+      "sector": "Information Technology",
+      "peak": 181.16,
+      "peak_date": "2026-03-01",
+      "current": 156.68,
+      "drawdown_pct": 13.51,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 71.8715,
+          "avg5": 59.5244
+        },
+        "pbv": {
+          "current": 11.302,
+          "avg5": 4.909
+        },
+        "de": {
+          "current": 0.7145,
+          "avg5": 0.7342
+        },
+        "roe": {
+          "current": 16.813,
+          "avg5": 8.5605
+        },
+        "roa": {
+          "current": 5.367,
+          "avg5": 3.3691
+        },
+        "revenue": {
+          "current": 16963999744.0,
+          "avg5": 13881000000.0
+        },
+        "net_profit": {
+          "current": 1596000000.0,
+          "avg5": 999750000.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "ATO",
       "name": "Atmos Energy",
       "sector": "Utilities",
@@ -13633,7 +13675,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 35.6164,
+          "current": 34.9462,
           "avg5": 6.7588
         },
         "pbv": {
@@ -13843,7 +13885,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.0489,
+          "current": 12.0838,
           "avg5": 14.2215
         },
         "pbv": {
@@ -14267,23 +14309,23 @@
           "avg5": 10.4933
         },
         "pbv": {
-          "current": 2.4636,
+          "current": 2.3883,
           "avg5": 2.5659
         },
         "de": {
-          "current": 0.8855,
+          "current": 0.9665,
           "avg5": 2.3921
         },
         "roe": {
-          "current": 15.914,
+          "current": 20.125,
           "avg5": 27.0336
         },
         "roa": {
-          "current": 4.009,
+          "current": 4.019,
           "avg5": 4.7058
         },
         "revenue": {
-          "current": 71799996416.0,
+          "current": 68287000576.0,
           "avg5": 58409250000.0
         },
         "net_profit": {
@@ -14641,7 +14683,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.38,
+          "current": 20.9894,
           "avg5": 21.3786
         },
         "pbv": {
@@ -14813,7 +14855,7 @@
           "avg5": 21.232
         },
         "pbv": {
-          "current": 2.4746,
+          "current": 2.4801,
           "avg5": 2.5189
         },
         "de": {
@@ -14924,6 +14966,48 @@
       }
     },
     {
+      "symbol": "DLR",
+      "name": "Digital Realty",
+      "sector": "Real Estate",
+      "peak": 200.94,
+      "peak_date": "2026-04-01",
+      "current": 178.76,
+      "drawdown_pct": 11.04,
+      "dilution_date": null,
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 86.7767,
+          "avg5": 290.4204
+        },
+        "pbv": {
+          "current": 2.477,
+          "avg5": 2.2424
+        },
+        "de": {
+          "current": 0.6794,
+          "avg5": 0.9302
+        },
+        "roe": {
+          "current": 2.912,
+          "avg5": 3.9106
+        },
+        "roa": {
+          "current": 1.476,
+          "avg5": 1.7601
+        },
+        "revenue": {
+          "current": 6757036032.0,
+          "avg5": 5459138750.0
+        },
+        "net_profit": {
+          "current": 1308589000.0,
+          "avg5": 809400250.0
+        },
+        "years": 4
+      }
+    },
+    {
       "symbol": "CL",
       "name": "Colgate-Palmolive",
       "sector": "Consumer Staples",
@@ -15019,7 +15103,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.349,
+          "current": 15.141,
           "avg5": 16.257
         },
         "pbv": {
@@ -15061,7 +15145,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.5943,
+          "current": 17.5678,
           "avg5": 23.89
         },
         "pbv": {
@@ -15187,7 +15271,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.8386,
+          "current": 20.6426,
           "avg5": 20.0434
         },
         "pbv": {
@@ -15271,7 +15355,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.2107,
+          "current": 21.2842,
           "avg5": 18.5363
         },
         "pbv": {
@@ -15691,7 +15775,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.451,
+          "current": 14.4759,
           "avg5": 14.8342
         },
         "pbv": {
@@ -15821,7 +15905,7 @@
           "avg5": 45.3322
         },
         "pbv": {
-          "current": 15.5377,
+          "current": 15.7579,
           "avg5": 16.553
         },
         "de": {
@@ -15859,7 +15943,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 9.1632,
+          "current": 9.1373,
           "avg5": 11.235
         },
         "pbv": {
@@ -16069,7 +16153,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 34.4672,
+          "current": 34.9333,
           "avg5": 33.701
         },
         "pbv": {
@@ -16493,7 +16577,7 @@
           "avg5": -93.6827
         },
         "pbv": {
-          "current": 13.2321,
+          "current": 13.0248,
           "avg5": 4.5664
         },
         "de": {
@@ -16531,7 +16615,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.1471,
+          "current": 23.3951,
           "avg5": 19.1268
         },
         "pbv": {
@@ -17119,7 +17203,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.8944,
+          "current": 32.358,
           "avg5": 25.5725
         },
         "pbv": {
@@ -17497,7 +17581,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.9908,
+          "current": 25.8189,
           "avg5": 28.0142
         },
         "pbv": {
@@ -17539,11 +17623,11 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.7963,
+          "current": 14.7659,
           "avg5": 14.4684
         },
         "pbv": {
-          "current": 2.8406,
+          "current": 2.8801,
           "avg5": 2.6635
         },
         "de": {
@@ -17859,48 +17943,6 @@
         "net_profit": {
           "current": 5027000000.0,
           "avg5": 7356000000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "DLR",
-      "name": "Digital Realty",
-      "sector": "Real Estate",
-      "peak": 188.52,
-      "peak_date": "2026-07-01",
-      "current": 178.76,
-      "drawdown_pct": 5.18,
-      "dilution_date": "2026-06-30",
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 86.7767,
-          "avg5": 290.4204
-        },
-        "pbv": {
-          "current": 2.477,
-          "avg5": 2.2424
-        },
-        "de": {
-          "current": 0.6794,
-          "avg5": 0.9302
-        },
-        "roe": {
-          "current": 2.912,
-          "avg5": 3.9106
-        },
-        "roa": {
-          "current": 1.476,
-          "avg5": 1.7601
-        },
-        "revenue": {
-          "current": 6757036032.0,
-          "avg5": 5459138750.0
-        },
-        "net_profit": {
-          "current": 1308589000.0,
-          "avg5": 809400250.0
         },
         "years": 4
       }
@@ -18295,7 +18337,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 100.2089,
+          "current": 101.1076,
           "avg5": 158.3718
         },
         "pbv": {
@@ -18715,7 +18757,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.9187,
+          "current": 12.1439,
           "avg5": 13.5
         },
         "pbv": {
@@ -19097,7 +19139,7 @@
           "avg5": 23.6117
         },
         "pbv": {
-          "current": 16.8123,
+          "current": 19.6276,
           "avg5": 10.2987
         },
         "de": {
@@ -19345,7 +19387,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 24.1897,
+          "current": 24.4423,
           "avg5": 20.1114
         },
         "pbv": {
@@ -19933,7 +19975,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 36.1834,
+          "current": 36.3421,
           "avg5": 29.8618
         },
         "pbv": {
@@ -20258,48 +20300,6 @@
       }
     },
     {
-      "symbol": "GLW",
-      "name": "Corning Inc.",
-      "sector": "Information Technology",
-      "peak": 156.68,
-      "peak_date": "2026-09-01",
-      "current": 156.68,
-      "drawdown_pct": 0.0,
-      "dilution_date": "2026-06-30",
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 71.8715,
-          "avg5": 59.5244
-        },
-        "pbv": {
-          "current": 11.302,
-          "avg5": 4.909
-        },
-        "de": {
-          "current": 0.7145,
-          "avg5": 0.7342
-        },
-        "roe": {
-          "current": 16.813,
-          "avg5": 8.5605
-        },
-        "roa": {
-          "current": 5.367,
-          "avg5": 3.3691
-        },
-        "revenue": {
-          "current": 16963999744.0,
-          "avg5": 13881000000.0
-        },
-        "net_profit": {
-          "current": 1596000000.0,
-          "avg5": 999750000.0
-        },
-        "years": 4
-      }
-    },
-    {
       "symbol": "CRWD",
       "name": "CrowdStrike",
       "sector": "Information Technology",
@@ -20395,7 +20395,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 34.0733,
+          "current": 33.4128,
           "avg5": 15.0478
         },
         "pbv": {
@@ -20437,7 +20437,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.5142,
+          "current": 10.6534,
           "avg5": 7.617
         },
         "pbv": {
@@ -20521,7 +20521,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 34.8021,
+          "current": 35.4114,
           "avg5": 23.3154
         },
         "pbv": {
@@ -20647,7 +20647,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 36.7686,
+          "current": 38.2335,
           "avg5": 25.6278
         },
         "pbv": {
@@ -20731,7 +20731,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 66.9244,
+          "current": 68.8162,
           "avg5": 40.2078
         },
         "pbv": {
@@ -20941,7 +20941,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 55.644,
+          "current": 55.3542,
           "avg5": 31.7815
         },
         "pbv": {
@@ -21019,7 +21019,7 @@
       "sector": "Information Technology",
       "peak": 1103.355,
       "peak_date": "2026-10-01",
-      "current": 1103.35,
+      "current": 1103.355,
       "drawdown_pct": 0.0,
       "dilution_date": "2026-06-30",
       "split_date": null,
@@ -21029,7 +21029,7 @@
           "avg5": 53.0059
         },
         "pbv": {
-          "current": 21.0507,
+          "current": 21.0508,
           "avg5": 7.1521
         },
         "de": {
@@ -21235,12 +21235,12 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 29.1115,
+          "current": 29.8089,
           "avg5": 33.6547
         },
         "pbv": {
           "current": 8.983,
-          "avg5": 10.7115
+          "avg5": 10.7119
         },
         "de": {
           "current": 0.2912,
@@ -21361,7 +21361,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.6337,
+          "current": 19.9625,
           "avg5": 14.0675
         },
         "pbv": {
@@ -21449,7 +21449,7 @@
           "avg5": 35.7409
         },
         "pbv": {
-          "current": 6.9171,
+          "current": 10.8436,
           "avg5": 85.7428
         },
         "de": {
@@ -21701,7 +21701,7 @@
           "avg5": 40.956
         },
         "pbv": {
-          "current": 20.0508,
+          "current": 18.3311,
           "avg5": 8.1003
         },
         "de": {
@@ -21869,7 +21869,7 @@
           "avg5": 20.4619
         },
         "pbv": {
-          "current": 8.5098,
+          "current": 7.9969,
           "avg5": 9.0354
         },
         "de": {
@@ -21991,7 +21991,7 @@
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.8043,
+          "current": 31.9346,
           "avg5": 28.721
         },
         "pbv": {
