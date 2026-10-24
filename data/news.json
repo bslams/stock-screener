@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-24 00:36 UTC",
+  "generated_at": "2026-10-24 15:06 UTC",
   "ranking": "most-popular (cross-source coverage, last 30h)",
   "sections": [
     {
@@ -7,35 +7,75 @@
       "items": [
         {
           "source": "Investing.com",
-          "title": "Wall Street closes lower to end rocky week",
-          "link": "https://www.investing.com/news/stock-market-news/wall-street-futures-dip-after-ai-rout-telecoms-slide-4968816",
-          "published": "2026-10-23 23:48:23",
-          "popularity": 22,
-          "summary": "Wall Street closes lower to end rocky week"
+          "title": "Swiss stocks outperform Europe as investors retreat from AI trade - Bloomberg",
+          "link": "https://www.investing.com/news/stock-market-news/swiss-stocks-outperform-europe-as-investors-retreat-from-ai-trade--bloomberg-4970705",
+          "published": "2026-10-24 08:07:38",
+          "popularity": 44,
+          "summary": "Swiss stocks outperform Europe as investors retreat from AI trade - Bloomberg"
         },
         {
           "source": "Investing.com",
-          "title": "Senator says planned Meta commercial terms update could harm US businesses",
-          "link": "https://www.investing.com/news/stock-market-news/senator-says-planned-meta-commercial-terms-update-could-harm-us-businesses-4970215",
-          "published": "2026-10-23 21:49:04",
-          "popularity": 14,
-          "summary": "Senator says planned Meta commercial terms update could harm US businesses"
+          "title": "Moonshot curbs hacking ability in new Kimi model as fears grow over AI-powered cyberattacks",
+          "link": "https://www.investing.com/news/stock-market-news/moonshot-curbs-hacking-ability-in-new-kimi-model-as-fears-grow-over-aipowered-cyberattacks-4970639",
+          "published": "2026-10-24 06:00:39",
+          "popularity": 37,
+          "summary": "Moonshot curbs hacking ability in new Kimi model as fears grow over AI-powered cyberattacks"
+        },
+        {
+          "source": "Investing.com",
+          "title": "OpenAI resumes frontier AI training after security overhaul, discloses flaw in widely used software",
+          "link": "https://www.investing.com/news/stock-market-news/openai-resumes-frontier-ai-training-with-enhanced-security-no-internet-access-4970304",
+          "published": "2026-10-24 00:55:01",
+          "popularity": 37,
+          "summary": "OpenAI resumes frontier AI training after security overhaul, discloses flaw in widely used software"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Democrat on US FCC urges broadcast industry to be more aggressive confronting the agency",
+          "link": "https://www.investing.com/news/stock-market-news/democrat-on-us-fcc-urges-broadcast-industry-to-be-more-aggressive-confronting-the-agency-4970551",
+          "published": "2026-10-24 01:42:20",
+          "popularity": 19,
+          "summary": "Democrat on US FCC urges broadcast industry to be more aggressive confronting the agency"
+        },
+        {
+          "source": "Investing.com",
+          "title": "France\u2019s luxury stores board up windows ahead of fresh protests",
+          "link": "https://www.investing.com/news/stock-market-news/frances-luxury-stores-board-up-windows-ahead-of-fresh-protests-4970670",
+          "published": "2026-10-24 09:24:17",
+          "popularity": 17,
+          "summary": "France\u2019s luxury stores board up windows ahead of fresh protests"
         },
         {
           "source": "Investing.com",
           "title": "JetBlue creditors working with restructuring adviser PJT Partners, WSJ reports",
           "link": "https://www.investing.com/news/stock-market-news/jetblue-creditors-working-with-restructuring-adviser-pjt-partners-wsj-reports-4970498",
-          "published": "2026-10-23 22:54:20",
-          "popularity": 13,
+          "published": "2026-10-24 01:54:18",
+          "popularity": 15,
           "summary": "JetBlue creditors working with restructuring adviser PJT Partners, WSJ reports"
         },
         {
           "source": "Investing.com",
-          "title": "Amazon cloud capacity sold out through 2027, CEO Jassy says",
-          "link": "https://www.investing.com/news/stock-market-news/amazon-cloud-capacity-sold-out-through-2027-ceo-jassy-says-4970506",
-          "published": "2026-10-23 23:12:17",
-          "popularity": 12,
-          "summary": "Amazon cloud capacity sold out through 2027, CEO Jassy says"
+          "title": "Couche-Tard proposes up to $8 billion offer for Cumberland Farms, The Times reports",
+          "link": "https://www.investing.com/news/stock-market-news/couchetard-proposes-up-to-8-billion-offer-for-cumberland-farms-the-times-reports-4970845",
+          "published": "2026-10-24 14:30:26",
+          "popularity": 11,
+          "summary": "Couche-Tard proposes up to $8 billion offer for Cumberland Farms, The Times reports"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Johnson & Johnson\u2019s prostate cancer drug shrinks tumors in early-stage trial",
+          "link": "https://www.investing.com/news/stock-market-news/johnson--johnsons-prostate-cancer-drug-shrinks-tumors-in-earlystage-trial-4970719",
+          "published": "2026-10-24 08:24:21",
+          "popularity": 11,
+          "summary": "Johnson & Johnson\u2019s prostate cancer drug shrinks tumors in early-stage trial"
+        },
+        {
+          "source": "Investing.com",
+          "title": "France spared Moody\u2019s ratings downgrade as it struggles with unrest",
+          "link": "https://www.investing.com/news/stock-market-news/unresthit-france-poised-for-moodys-ratings-verdict-4968793",
+          "published": "2026-10-24 00:24:22",
+          "popularity": 11,
+          "summary": "France spared Moody\u2019s ratings downgrade as it struggles with unrest"
         },
         {
           "source": "Investing.com",
@@ -44,46 +84,6 @@
           "published": "2026-10-23 23:48:39",
           "popularity": 11,
           "summary": "Exclusive-Boeing supplier dispute has halted 777 freighter production for two months, sources say"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Allegiant exercises options for six Boeing 737 MAX jets worth over $720 million",
-          "link": "https://www.investing.com/news/stock-market-news/allegiant-exercises-options-for-six-boeing-737-max-jets-worth-over-720-million-4970464",
-          "published": "2026-10-23 21:48:26",
-          "popularity": 11,
-          "summary": "Allegiant exercises options for six Boeing 737 MAX jets worth over $720 million"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.01%",
-          "link": "https://www.investing.com/news/stock-market-news/mexico-stocks-lower-at-close-of-trade-spbmv-ipc-down-001-4970435",
-          "published": "2026-10-23 21:30:03",
-          "popularity": 11,
-          "summary": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.01%"
-        },
-        {
-          "source": "Investing.com",
-          "title": "France spared Moody\u2019s ratings downgrade as it struggles with unrest",
-          "link": "https://www.investing.com/news/stock-market-news/unresthit-france-poised-for-moodys-ratings-verdict-4968793",
-          "published": "2026-10-23 22:00:33",
-          "popularity": 9,
-          "summary": "France spared Moody\u2019s ratings downgrade as it struggles with unrest"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Fintech platform OPay files for $336 million U.S. initial public offering",
-          "link": "https://www.investing.com/news/stock-market-news/fintech-platform-opay-files-for-336-million-us-initial-public-offering-4970460",
-          "published": "2026-10-23 21:38:53",
-          "popularity": 9,
-          "summary": "Fintech platform OPay files for $336 million U.S. initial public offering"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Instacart in talks with DoorDash and Uber for sale, The Information reports",
-          "link": "https://www.investing.com/news/stock-market-news/instacart-in-talks-for-sale-the-information-reports-4970302",
-          "published": "2026-10-23 22:12:41",
-          "popularity": 8,
-          "summary": "Instacart in talks with DoorDash and Uber for sale, The Information reports"
         }
       ]
     },
@@ -96,83 +96,83 @@
       "items": [
         {
           "source": "MarketWatch",
-          "title": "This hot AI-fueled stock has been in a rut. It just beat earnings expectations by 36%.",
-          "link": "https://www.marketwatch.com/story/this-hot-ai-fueled-stock-has-been-in-a-rut-it-just-beat-earnings-expectations-by-36-4a4188cb?mod=mw_rss_topstories",
-          "published": "Fri, 23 Oct 2026 21:13:00 GMT",
-          "popularity": 28,
-          "summary": "A company beating earnings expectations by 36% and revenue expectations by 15% would usually see a postresults bump. But not for Bloom Energy, the fuel-cell maker that has flourished due to data-center demand."
+          "title": "AI fever ignites a boom in thematic ETFs as fund managers hunt for their next big hit",
+          "link": "https://www.marketwatch.com/story/ai-fever-ignites-a-boom-in-thematic-etfs-as-fund-managers-hunt-for-their-next-big-hit-82d1566c?mod=mw_rss_topstories",
+          "published": "Sat, 24 Oct 2026 12:00:00 GMT",
+          "popularity": 40,
+          "summary": "The runaway success of the artificial-intelligence trade has left investors hungry for the next big market theme. Wall Street fund managers are happily obliging with a flurry of new targeted products, helping investors invest in everything from the rise of robotics to the incipient space economy."
         },
         {
           "source": "MarketWatch",
-          "title": "The real test for Moderna\u2019s cancer vaccine isn\u2019t about beating Keytruda. It\u2019s keeping cancer from coming back in the long term.",
+          "title": "Looking for AI stocks that are still cheap? Consider these two under-the-radar picks.",
+          "link": "https://www.marketwatch.com/story/looking-for-ai-stocks-that-are-still-cheap-consider-these-two-under-the-radar-picks-b4ca2b28?mod=mw_rss_topstories",
+          "published": "Sat, 24 Oct 2026 14:40:00 GMT",
+          "popularity": 34,
+          "summary": "Simon King of Saturna Capital names two stocks tied to base metals, for investors who want to look beyond the beaten path for AI-related trades."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Investors\u2019 recent money moves show a preference for lowering risks over boosting rewards",
+          "link": "https://www.marketwatch.com/story/investors-recent-money-moves-show-a-preference-for-quality-over-momentum-within-the-s-p-500-ed6b5149?mod=mw_rss_topstories",
+          "published": "Sat, 24 Oct 2026 13:37:00 GMT",
+          "popularity": 19,
+          "summary": "Investors have been steadily pouring money into the Invesco S&amp;P 500 Quality ETF this year."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Everyone\u2019s talking about Roth conversions, but here\u2019s how few people really do them \u2014 and why you shouldn\u2019t have FOMO about it",
+          "link": "https://www.marketwatch.com/story/everyones-talking-about-roth-conversions-but-heres-how-few-people-really-do-them-and-why-you-shouldnt-have-fomo-about-it-1b50db07?mod=mw_rss_topstories",
+          "published": "Sat, 24 Oct 2026 14:24:00 GMT",
+          "popularity": 15,
+          "summary": "You have to do the math to figure out your best tax strategy in retirement, and converting might not be for you."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "Moderna\u2019s cancer vaccine is \u2018likely\u2019 to get approved. Skeptics question if it will be the best option.",
           "link": "https://www.marketwatch.com/story/the-real-test-for-modernas-cancer-vaccine-isnt-about-beating-keytruda-its-keeping-cancer-from-coming-back-in-the-long-term-da9af99f?mod=mw_rss_topstories",
-          "published": "Fri, 23 Oct 2026 21:06:00 GMT",
-          "popularity": 24,
-          "summary": "The first Phase 3 data for a cancer vaccine has raised questions about whether the potential new treatment is needed."
+          "published": "Sat, 24 Oct 2026 12:25:00 GMT",
+          "popularity": 14,
+          "summary": "The first Phase 3 data for a custom cancer vaccine has raised questions about whether the potential new treatment is needed."
         },
         {
           "source": "MarketWatch",
-          "title": "Some Republicans are opposing Trump on tariffs. Maine\u2019s Susan Collins just got him to back down on Canadian levies.",
-          "link": "https://www.marketwatch.com/story/some-republicans-are-opposing-trump-on-tariffs-maines-susan-collins-just-got-him-to-back-down-on-canadian-levies-02b202ae?mod=mw_rss_topstories",
-          "published": "Fri, 23 Oct 2026 20:50:00 GMT",
-          "popularity": 20,
-          "summary": "As she faces a tough midterm race, the five-term GOP senator is touting her successful lobbying effort against certain tariffs on Canada"
+          "title": "Young Americans are giving up on car ownership. It\u2019s a path to financial freedom for some.",
+          "link": "https://www.marketwatch.com/story/young-americans-are-giving-up-their-cars-its-a-path-to-financial-freedom-for-some-3cce491c?mod=mw_rss_topstories",
+          "published": "Sat, 24 Oct 2026 14:06:00 GMT",
+          "popularity": 11,
+          "summary": "With vehicle prices soaring and ownership increasingly out of reach, some young adults are discovering that life without a car leaves them with breathing room to spend on other things."
         },
         {
           "source": "MarketWatch",
-          "title": "Oil markets are on edge ahead of the weekend, as midterm elections near and fresh U.S. strikes on Iran are predicted",
-          "link": "https://www.marketwatch.com/story/oil-markets-are-on-edge-ahead-of-the-weekend-as-midterm-elections-near-and-fresh-u-s-strikes-on-iran-are-predicted-8c27e634?mod=mw_rss_topstories",
-          "published": "Fri, 23 Oct 2026 20:19:00 GMT",
-          "popularity": 18,
-          "summary": "Oil has climbed back to an Iran-war high and may soon go higher, if the U.S. and Israel strike Iran after their respective voters go to the polls in the coming days."
+          "title": "My father-in-law, 81, sold his $75,000 home to pay his daughter\u2019s $50,000 debt. How can I keep him from becoming destitute?",
+          "link": "https://www.marketwatch.com/story/my-father-in-law-81-sold-his-75-000-home-and-paid-off-his-daughters-50-000-debt-what-happens-to-him-now-60e8fc72?mod=mw_rss_topstories",
+          "published": "Sat, 24 Oct 2026 14:00:00 GMT",
+          "popularity": 11,
+          "summary": "My father-in-law, 81, sold his $75,000 home to pay his daughter\u2019s $50,000 debt. How can I keep him from becoming destitute?"
         },
         {
           "source": "MarketWatch",
-          "title": "Investors piled a record sum into a leveraged semiconductor ETF last week. Things didn\u2019t work out.",
-          "link": "https://www.marketwatch.com/story/investors-piled-a-record-sum-into-a-leveraged-semiconductor-etf-last-week-things-didnt-work-out-4680b2f3?mod=mw_rss_topstories",
-          "published": "Fri, 23 Oct 2026 21:46:00 GMT",
-          "popularity": 17,
-          "summary": "Traders making bullish bets on chip stocks are getting walloped this month, as renewed fears emerged about investment returns on the buildout of artificial intelligence."
+          "title": "My spouse was awarded $90,000 from my 401(k) in our divorce. How is that fair?",
+          "link": "https://www.marketwatch.com/story/my-spouse-was-awarded-90-000-from-my-401-k-in-our-divorce-how-is-that-fair-dc839aa3?mod=mw_rss_topstories",
+          "published": "Sat, 24 Oct 2026 13:00:00 GMT",
+          "popularity": 9,
+          "summary": "\u201cI retired in 2020 and subsequently went through a divorce a few years later.\u201d"
         },
         {
           "source": "MarketWatch",
-          "title": "The mobile ambitions of SpaceX are hitting telecom stocks again. Here\u2019s what the latest developments mean.",
-          "link": "https://www.marketwatch.com/story/the-mobile-ambitions-of-spacex-see-telecom-stocks-get-hit-again-what-the-latest-developments-mean-9a4159b5?mod=mw_rss_topstories",
-          "published": "Fri, 23 Oct 2026 21:11:00 GMT",
-          "popularity": 16,
-          "summary": "Reports of Starlink\u2019s discussions with cell-tower owners were noticed by shareholders of Verizon, AT&amp;T and T-Mobile."
+          "title": "\u2018She\u2019s living the dream\u2019: My stepmother said I can buy my childhood home for $850,000. Is she taking advantage of me?",
+          "link": "https://www.marketwatch.com/story/shes-living-the-dream-my-stepmother-said-i-can-buy-my-childhood-home-for-850-000-is-she-taking-advantage-of-me-1fdda7b5?mod=mw_rss_topstories",
+          "published": "Sat, 24 Oct 2026 12:30:00 GMT",
+          "popularity": 9,
+          "summary": "\u201cMy late father bought our house for $250,000 in the 1990s.\u201d"
         },
         {
           "source": "MarketWatch",
-          "title": "Will Anthropic pull off a November IPO? Time is running out to file key paperwork.",
-          "link": "https://www.marketwatch.com/story/will-anthropic-pull-off-a-november-ipo-time-is-running-out-to-file-key-paperwork-52677343?mod=mw_rss_topstories",
-          "published": "Fri, 23 Oct 2026 22:00:00 GMT",
-          "popularity": 12,
-          "summary": "If market pressures keep building, Anthropic \u201ccould reasonably decide it is better to stay private and wait for a better opportunity,\u201d one portfolio manager says."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "The U.S. economy is great by this measure, and the good times aren\u2019t over. So why are Americans so sour?",
-          "link": "https://www.marketwatch.com/story/the-u-s-economy-is-great-by-this-measure-and-the-good-times-arent-over-so-why-are-americans-so-sour-4be897db?mod=mw_rss_topstories",
-          "published": "Fri, 23 Oct 2026 20:19:00 GMT",
-          "popularity": 10,
-          "summary": "A once-in-a-generation investment boom has created lots of winners \u2014 but many Americans are feeling left out."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "\u2018I don\u2019t feel sorry for myself\u2019: I\u2019m 64 and will be renting for the rest of my life. Is that so bad?",
-          "link": "https://www.marketwatch.com/story/my-husband-suffered-a-massive-stroke-at-53-im-64-and-will-rent-for-the-rest-of-my-life-but-im-still-hopeful-46bd6ce9?mod=mw_rss_topstories",
-          "published": "Fri, 23 Oct 2026 22:49:00 GMT",
+          "title": "My niece\u2019s college rent is covered by a 529 plan. What else can I pay for tax-free?",
+          "link": "https://www.marketwatch.com/story/my-nieces-college-rent-is-covered-by-a-529-plan-what-else-can-i-pay-for-tax-free-d1686b63?mod=mw_rss_topstories",
+          "published": "Sat, 24 Oct 2026 13:28:00 GMT",
           "popularity": 7,
-          "summary": "\u201cI married a wonderful man with a good income. He left his job due to health issues and suffered a massive stroke at 53.\u201d"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "I want to pay off $4,500 in credit-card debt in 2 months. Is this possible?",
-          "link": "https://www.marketwatch.com/story/i-want-to-pay-off-4-500-in-credit-card-debt-in-2-months-is-this-possible-059d9a21?mod=mw_rss_topstories",
-          "published": "Fri, 23 Oct 2026 20:02:00 GMT",
-          "popularity": 7,
-          "summary": "\u201cI\u2019m 32 years old and feel like I should know how to do this stuff by now.\u201d"
+          "summary": "\u201cWe worked out a monthly budget of $1,500 for her share of rent, utilities and food, including groceries and meals on campus.\u201d"
         }
       ]
     },
@@ -181,83 +181,83 @@
       "items": [
         {
           "source": "CNBC",
-          "title": "Turmoil hits AI build-out as neoclouds face pressure, credit risks mount and Solidigm pulls IPO",
+          "title": "Turmoil hits AI buildout as neoclouds face pressure, credit risks mount and Solidigm pulls IPO",
           "link": "https://www.cnbc.com/2026/10/23/ai-turmoil-neoclouds-struggle-credit-risks-jump-solidigm-pulls-ipo.html",
-          "published": "Fri, 23 Oct 2026 22:49:04 GMT",
-          "popularity": 40,
+          "published": "Sat, 24 Oct 2026 06:41:14 GMT",
+          "popularity": 45,
           "summary": "Stock slumps, pulled IPOs and rising spreads on credit default swaps this week sets stage for hyperscaler earnings."
         },
         {
           "source": "CNBC",
-          "title": "10-year Treasury yield drops back to 5% this week as investors seek cover from AI worries",
-          "link": "https://www.cnbc.com/2026/10/23/bonds-yields-us-treasurys.html",
-          "published": "Fri, 23 Oct 2026 20:20:58 GMT",
-          "popularity": 34,
-          "summary": "The 10-year Treasury yield was just below 5% Friday after AI-driven tech selling sent investors into the safety of government bonds."
+          "title": "What a day in customer service looks like \u2014 as AI changes everything",
+          "link": "https://www.cnbc.com/2026/10/24/ai-customer-service-jobs-work.html",
+          "published": "Sat, 24 Oct 2026 05:00:01 GMT",
+          "popularity": 41,
+          "summary": "Customer service can be a \"really, really difficult job.\" Will AI make it easier \u2014 or cause even more headaches?"
         },
         {
           "source": "CNBC",
-          "title": "Doctors call Moderna, Merck cancer vaccine data a major advancement \u2014 despite Wall Street reaction",
-          "link": "https://www.cnbc.com/2026/10/23/moderna-merck-cancer-vaccine-data.html",
-          "published": "Fri, 23 Oct 2026 17:15:08 GMT",
-          "popularity": 33,
-          "summary": "Six melanoma specialists said the Moderna and Merck vaccine results represent a clinically meaningful result for melanoma patients who underwent surgery."
+          "title": "Trump is pushing a massive AI buildout. His own voters are wary of what comes with it",
+          "link": "https://www.cnbc.com/2026/10/24/trump-ai-data-centers-voter-backlash-midterms.html",
+          "published": "Sat, 24 Oct 2026 10:59:16 GMT",
+          "popularity": 38,
+          "summary": "A new CNBC survey finds broad voter opposition to nearby AI data centers, creating a political challenge for Trump and Republicans ahead of the midterm election."
+        },
+        {
+          "source": "CNBC",
+          "title": "What next for France as riots rattle markets? Three questions facing investors ahead of more protests",
+          "link": "https://www.cnbc.com/2026/10/24/france-riots-paris-unrest-debt-budget.html",
+          "published": "Sat, 24 Oct 2026 06:23:02 GMT",
+          "popularity": 38,
+          "summary": "French unrest pushed bond yields to a 24-year high as investors weigh budget, growth and sectors risks ahead of more protests."
+        },
+        {
+          "source": "CNBC",
+          "title": "America by the numbers: How voters feel about the economy, inflation, AI and Trump",
+          "link": "https://www.cnbc.com/2026/10/23/america-by-the-numbers-how-voters-feel-about-the-economy-inflation-ai-and-trump.html",
+          "published": "Sat, 24 Oct 2026 10:58:30 GMT",
+          "popularity": 37,
+          "summary": "With the U.S. midterm elections looming, Americans are nearly as gloomy about the economy as they were when the nation was emerging from the pandemic."
         },
         {
           "source": "CNBC",
           "title": "AI's 'Black October': Critical PHP flaws set off global security scramble",
           "link": "https://www.cnbc.com/2026/10/23/php-vulnerabilities-ai-cybersecurity.html",
           "published": "Fri, 23 Oct 2026 16:55:37 GMT",
-          "popularity": 27,
+          "popularity": 36,
           "summary": "Governments and businesses around the globe are scrambling to contain the fallout after the PHP vulnerabilities leaked online."
         },
         {
           "source": "CNBC",
-          "title": "CrowdStrike CEO's alarming prediction \u2014 plus, the sell-off spreads beyond tech",
-          "link": "https://www.cnbc.com/investingclub/2026/10/23/crowdstrikes-alarming-prediction-plus-sell-off-spreads-beyond-tech.html",
-          "published": "Fri, 23 Oct 2026 18:49:56 GMT",
-          "popularity": 24,
-          "summary": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading."
-        },
-        {
-          "source": "CNBC",
-          "title": "On the ground at Nvidia's AI showpiece: Jensen-mania, robot ducks and neocloud distress",
-          "link": "https://www.cnbc.com/2026/10/23/jensen-huang-gtc-robot-ducks-neocloud-distress.html",
-          "published": "Fri, 23 Oct 2026 12:08:30 GMT",
-          "popularity": 24,
-          "summary": "The word on the ground from Nvidia's GTC conference in Berlin."
-        },
-        {
-          "source": "CNBC",
-          "title": "Russia and Ukraine trade fresh strikes despite renewed push for U.S.-brokered peace talks",
-          "link": "https://www.cnbc.com/2026/10/23/russia-ukraine-strikes-peace-talks.html",
-          "published": "Fri, 23 Oct 2026 11:16:30 GMT",
-          "popularity": 24,
-          "summary": "Both Putin and Zelenskyy said Thursday they were open for peace negotiations, even as they continued strikes overnight."
+          "title": "Nvidia's role as AI financier faces first big test as neoclouds take market hit",
+          "link": "https://www.cnbc.com/2026/10/24/nvidias-role-as-ai-financier-faces-first-big-test-as-neoclouds-take-market-hit.html",
+          "published": "Sat, 24 Oct 2026 11:00:01 GMT",
+          "popularity": 35,
+          "summary": "As Nvidia has gone from chipmaker to industry financier, some investors see the company taking on outsized risk tied to the AI buildout."
         },
         {
           "source": "CNBC",
           "title": "American Express is cutting 5% of its workforce to 'prepare for AI'",
           "link": "https://www.cnbc.com/2026/10/23/american-express-job-cuts.html",
           "published": "Fri, 23 Oct 2026 18:57:48 GMT",
-          "popularity": 21,
+          "popularity": 30,
           "summary": "Amex, which reported third-quarter results earlier Friday, is taking a $336 million restructuring charge in the quarter, CEO Stephen Squeri said Friday."
         },
         {
           "source": "CNBC",
-          "title": "Moody's holds steady on France's credit rating as country grapples with turmoil and higher yields",
-          "link": "https://www.cnbc.com/2026/10/23/moodys-holds-steady-on-frances-credit-rating-as-country-grapples-with-turmoil-and-higher-yields.html",
-          "published": "Fri, 23 Oct 2026 22:49:42 GMT",
+          "title": "Ukraine says Starlink and Starshield high speed restrictions have been lifted",
+          "link": "https://www.cnbc.com/2026/10/24/ukraine-starlink-starshield-service-restored.html",
+          "published": "Sat, 24 Oct 2026 13:00:35 GMT",
           "popularity": 19,
-          "summary": "Moody's left its credit rating on France at Aa3, giving the country some relief in a week of unrest."
+          "summary": "Ukraine says restrictions on Starlink and Starshield have been lifted, restoring connectivity to fast-moving military systems after disruptions."
         },
         {
           "source": "CNBC",
-          "title": "Restaurant earnings will test whether owning more brands pays off",
-          "link": "https://www.cnbc.com/2026/10/23/darden-brinker-qsr-stocks-restaurant-earnings.html",
-          "published": "Fri, 23 Oct 2026 13:55:46 GMT",
-          "popularity": 19,
-          "summary": "Shares of companies with multiple restaurant brands like Brinker and Darden are outperforming single-chain stocks like McDonald's and Chipotle."
+          "title": "I quit my marketing job to walk dogs for 4 months: It's 'one of the most valuable professional experiences I've ever had'",
+          "link": "https://www.cnbc.com/make-it/2026/10/24/quit-marketing-job-walk-dogs.html",
+          "published": "Sat, 24 Oct 2026 14:36:01 GMT",
+          "popularity": 17,
+          "summary": "\"People sometimes assume dog walking was a gap or detour in my career. I see it as one of the most valuable professional experiences I've had,\" says Sally Simmons."
         }
       ]
     },
@@ -266,83 +266,83 @@
       "items": [
         {
           "source": "Google News",
-          "title": "Meta stock closes out Friday down as AI spending fears continue to rattle markets - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNOVBsWC1HZmNiRnJHT3RIbzlmcmZLZVpRVVlibk5sMFhyLUJfSHVtZlhxNzBLWkJ6RkgtWWprZnl2ZUVCeVBzb3NOVzlJQkYwbjBvVzQtaFZDSk9rZGxlYWVjMEJnWFY0LVFiUVM0S2J1T0ExVTJMcFY4QjJ1ZDgwNVVrVEpENFpJMHVrRkpoVXJvSTktOE9fMU94dnpLR1UxWWlSTFVHallWRG1DTDBhNXJobzJpek5UeTk3dUFRZl9QMnJhaGo1OXo3TUhSeEg0LTVQeHZiZ0NuZw?oc=5",
-          "published": "Fri, 23 Oct 2026 21:04:03 GMT",
-          "popularity": 172,
-          "summary": "Meta stock closes out Friday down as AI spending fears continue to rattle markets &nbsp;&nbsp; Yahoo Finance"
+          "title": "MaxLinear (MXL) Stock Slips As Q3 Earnings Fuel AI Rebound Questions - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOeTdpWDJoMHRLSzRkbGdVTUxLbjVaR2JmU2VmOFg5NUQtTnFlTk9WbjlPR0hsbXhJMW5pcVRHSkxNeTJqbE5DNnQyclF2MzZzVU4xYk9yNWFCV2p0THgxQktmMDhZTjl2cFgxcG9hOVRIaFpSUmdBcVBkSzZUbWJ0aS1zTXdoVTd5MWpiT0UwUnVHTTBLU2tRLQ?oc=5",
+          "published": "Sat, 24 Oct 2026 13:11:03 GMT",
+          "popularity": 173,
+          "summary": "MaxLinear (MXL) Stock Slips As Q3 Earnings Fuel AI Rebound Questions &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Stock Market Today, Oct. 23: SpaceX Achieves Rare Double Upgrade to Buy on AI Growth - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOU3FPTW9vZk44ZXUtamxUNW1KRVRYWFBoR19SWkN2cUE1SUVqcnN3X2xwbzZ0LW1tVy1KWmVxajNPalh5dERDeGZqZUNSV25yU3lSX092ekpYMzVfT3Y5TUY4Tk9vTkxhRjVqaDRVZENSVmVQdXJhc2Y5ZmQ2MVVZNzROQjI1MUV5LXROX3FiUDEtbXM0?oc=5",
-          "published": "Fri, 23 Oct 2026 21:20:35 GMT",
-          "popularity": 169,
-          "summary": "Stock Market Today, Oct. 23: SpaceX Achieves Rare Double Upgrade to Buy on AI Growth &nbsp;&nbsp; Yahoo Finance"
+          "title": "Keurig Dr Pepper (KDP) Stock Looks Above Fair Value On Earnings - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNRDZhNFpGTjRKaFdNZWVHbmVMMjE4ZHFtZkNkYk84U1ZCQXhiTW1ubXFaZ3VMUUUwYVFHRWxjYm9rVkNMZ2FCcWFmZWRINng0VlZLMU0tUjFtZUxEYm9qbFQtZ3g1NTdyZDZsVTQ4eGZtX0Ztd0FxcHBfYm1zYm5hTkF3U1JDdm5SM2tIdVdONUxsSDdhdVE?oc=5",
+          "published": "Sat, 24 Oct 2026 12:14:46 GMT",
+          "popularity": 167,
+          "summary": "Keurig Dr Pepper (KDP) Stock Looks Above Fair Value On Earnings &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "2 Growth Stocks to Hold for the Next Decade (Hint: These Aren\u2019t AI Stocks) - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPbXUtSGJzWWxiczIzQjRNa3N5MDJZei1TWVY5UGlXSDBoSmJfSHdvM2xsdDR4NWpQRXBMLTlCSk1vMFZOdk1KdkctRmRZTllSa1VpTzRqOUpuOWQyX0owUG51MmNkdjJjSXZ6WWlISWdpYlhpMUtCV0xnTzBzVmJ1NDB1ZHFfSktZWG1hWHZIaXVUc3Y5?oc=5",
-          "published": "Fri, 23 Oct 2026 20:05:02 GMT",
-          "popularity": 168,
-          "summary": "2 Growth Stocks to Hold for the Next Decade (Hint: These Aren\u2019t AI Stocks) &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Palantir Stocks Move Lower as NATO AI Sovereignty Faces Scrutiny - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTXYxNnYtckhDdklPZWQ3ZEpveFR4MmZxcVdBbkN6Vy1Hd0hIdmJIM3llNy1yZXRldFhJQ05RSjh3OHExSnMyZGtvbE1XV3g4N3g4aDNwbDI2cmhOVDJkeXhvbXdjMUg1MHZ1X2QwNkZ4QlZ6ZUtLYjNBVkdfVjdZcS1HVlRlZS0tMGRCbXBoSXlERmVTenpPZ0I0ZG4?oc=5",
-          "published": "Fri, 23 Oct 2026 19:09:35 GMT",
-          "popularity": 166,
-          "summary": "Palantir Stocks Move Lower as NATO AI Sovereignty Faces Scrutiny &nbsp;&nbsp; Yahoo Finance"
+          "title": "Caterpillar Is Quietly Becoming an AI Stock. Here's the Segment Growing 72% That Proves It. - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTUNwa0o0U2pLQWMwbnJZWVAzREVDV2xVQ3NuX09BRlhBWmlzWVoyVEw4MHhITjdlQzM2UnUxYVFOSlNBa1A2bllCN25LUFFMdXpPbHdSVHdjVlgxblNtQnFVNjQzTThod1pvc1BVNmNXWGtLdWFzN3RIN1NHZ0YycHlva1NpT0ZvWFpydEUzUHhjLU5zaVUyTjVSSWtEVGY0Wm40?oc=5",
+          "published": "Sat, 24 Oct 2026 10:57:00 GMT",
+          "popularity": 165,
+          "summary": "Caterpillar Is Quietly Becoming an AI Stock. Here's the Segment Growing 72% That Proves It. &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
           "title": "The AI sell-off is crushing stocks of companies leading the data center build-out - Yahoo Finance",
           "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNemFqVTR5R3pxRDdTaE5mOFpqR3d4S1E1SFVuRVBfaWw1em8wcXdCZU1SR0tMTU12WkVoZ3Z2dnkyb0lNRUVZZEJsRnl3QlI2WmhQVE1BamNkWHNKVGVBME9WRWlPcDYzVy1JY0hHcWV6b2tqbVBMMEZvSUxWX0pYOEYxQ0FUQ3p0SFlpRVNyWVBaVE54WUctRUJvelhBUmdxLVJST3VtWWRmZWlYTTBsUVYzLXd3WW9jVVk3YnlWdE9nWlhlZDU2VVNKczdYV0NkREk1Zg?oc=5",
-          "published": "Fri, 23 Oct 2026 17:52:06 GMT",
-          "popularity": 166,
+          "published": "Fri, 23 Oct 2026 20:53:34 GMT",
+          "popularity": 163,
           "summary": "The AI sell-off is crushing stocks of companies leading the data center build-out &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Alphabet Stocks Face Wednesday Earnings Test After 82% Cloud Revenue Growth - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQM3pzYVczS0J4WFQ1UzhPOElxTU85QkVoNE9RS2w4R1RYQlFBQjdHTXMzam1mMzAtWHVFcmN5UWVqUmtmWmRBT0ZCd080R0NQcEtYVTJ2UEZDdWd6VG1aX2haYUppTEhJNGptTkYwZmtsd0o2dmFLOExJN2F6aER0UzBFUktGdGZFMUw1RFpTUm05Zmx2bHRBY0d4MFhuY05CZ1JLRmI0NA?oc=5",
-          "published": "Fri, 23 Oct 2026 18:27:56 GMT",
-          "popularity": 164,
-          "summary": "Alphabet Stocks Face Wednesday Earnings Test After 82% Cloud Revenue Growth &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Bloom Energy Stock Sinks Despite Record Revenue and a Stellar Outlook. Is It Time to Buy? - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPOXJOVFlOTEx3M3BfbjJmdVY0MGprcF80MXJucGh4WkRNN0ExYXp2M1JSME1XU0RqcVc1ZVJfc2ViQk4xdTctNGxnZFkxY19mRW1zN3VvSy1sSlNCVXE5VDZUZ2kxbjdfR0pHYS1OMlNyWktmQ1pNbXlVMTVGMnNwQVlXSVZTdHlzRkpSRHVXWS03RlNJcW45Q2dWNUhGZw?oc=5",
-          "published": "Fri, 23 Oct 2026 18:03:53 GMT",
-          "popularity": 164,
-          "summary": "Bloom Energy Stock Sinks Despite Record Revenue and a Stellar Outlook. Is It Time to Buy? &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Sector Update: Tech Stocks Rise Late Afternoon - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRzJoWVJpVmoyUEFVNWpXcl9DRjI0Q2NOTGJWcWJQUndKZ25abWRHeDJFTkJQVUFZVlZWYVJYNk5yaXk2VUg5RkVuMDNIcnRFa21IVVNzQm9PTWcyUERScms4WEtNNlMyQVNWMEZJdVczYmZLMFplSkdiUy1oNkxmYW96dDRYa2pxVnVOQ2RhcnNKTkZQak5vT3VJS1VQUGc?oc=5",
-          "published": "Fri, 23 Oct 2026 19:54:59 GMT",
+          "title": "Micron vs. Sandisk: Which Is the Better AI Memory Stock to Own for the Next 3 Years - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNYVBRaFNhTkpyeEZmQWtnZWE3UFNEQzM3d3lndzhpWTFadU9JbGhYTWRCMzhaZ0toeUF0S3NiTUdCaDBzazhuNDFyVmxXOG9ZWldXc0JpUHdiaTFjSXpCTHlWcmp0c2pUaDN5RjlvUWZUeGJDTzhyZmZJQ2xXemo3QlJFZXVIWUlKaFpoRFByMF9OQ2lTNC1B?oc=5",
+          "published": "Sat, 24 Oct 2026 13:22:00 GMT",
           "popularity": 162,
-          "summary": "Sector Update: Tech Stocks Rise Late Afternoon &nbsp;&nbsp; Yahoo Finance"
+          "summary": "Micron vs. Sandisk: Which Is the Better AI Memory Stock to Own for the Next 3 Years &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Sector Update: Tech Stocks Advance Friday Afternoon - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPNEJsYi1NYjBDdGltT0wyMHBsUzJxYkk2aDNGSkd1OU05dUNqVDhZT3I5MlhRWnFwMGNYYUVlOGhZYkFuckdzcm1rTWNsUmZrbTRNQWQ0NmRHYTBtZXpBcTgzVkRxeEhkUmYyMkNjR2tJUWRsME5kOGZtbnEyakFFeTE2elQwRWdyYnNOZUxvNWNuT0VBZGdaVy1JUFRpQ0U?oc=5",
-          "published": "Fri, 23 Oct 2026 17:40:20 GMT",
+          "title": "AI Bubble Fears Trigger a Surprising Shift to Swiss Stocks - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPc21xYjZxYWJvUE1oU3ZTNk5XdUxvRTBDWVpPS2Z5M0xBVEoyemVpV2gyYURJekdYQ3h6Sk5LdzV0cmVqMXYxdWVvNDBNemNIa0lIdDZsX0hzeHZvME5CQ1dudlZFQ3UxQkFRYTBTNlI2RHByUXVGbnZiWWs2MmNBa1B1U0dGVVFSMFAzQ0xHOHBZUGhscE9ENzZlMVpvVk9z?oc=5",
+          "published": "Sat, 24 Oct 2026 09:36:57 GMT",
           "popularity": 162,
-          "summary": "Sector Update: Tech Stocks Advance Friday Afternoon &nbsp;&nbsp; Yahoo Finance"
+          "summary": "AI Bubble Fears Trigger a Surprising Shift to Swiss Stocks &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Sector Update: Energy Stocks Gain Friday Afternoon - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMVNPRThFNUljazRNVVBJUEtET2NMYk5sNVRLWHk1TnJLZDA5Y2NEZW9na1ZxSUl6R0RVUW1ZSGpvYWpXSmRVcG9KUzRCY1VQNDFuMG9LTG5NT0NzQm43eHRQa3NFZ25MOWlPZExzRnQ5Y1NkTmFFTGUtb05mRWRuY184RHdmZTQ0X2J3MUttbWtrNVU?oc=5",
-          "published": "Fri, 23 Oct 2026 17:37:32 GMT",
-          "popularity": 162,
-          "summary": "Sector Update: Energy Stocks Gain Friday Afternoon &nbsp;&nbsp; Yahoo Finance"
+          "title": "Here's the AI Chip Stock That Hedge Funds Are Loading Up On - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNcjdCYkUwdFpFV0ZhVnpOTE9YNk82WnpXdTJLdDhGamQ0WGs2X2JLZlFnSEptOGpMUk5wWUMtVDVxVERuVkFmT0lNWFNibHhEdFRrcm5vR2dQVEljU05lNTlFNFlMNWJTS3UxeVFRUGNBLUhpZUE3OXZCZjZSbmpaa1QyTHdKVzFZMXlHNWs0YVhwQ05P?oc=5",
+          "published": "Sat, 24 Oct 2026 06:50:00 GMT",
+          "popularity": 161,
+          "summary": "Here's the AI Chip Stock That Hedge Funds Are Loading Up On &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Billionaire Paul Tudor Jones warns AI and IPOs could hit stocks hard in 2027. Protect your nest egg now - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQ1lnVkpEYXFwYkxES09GcnJ3eFVubzlmN0stZzdNYkhZdWx2QXhFcWdkc05CS1pjM1VQczlrSGxtOVA0TUpnTE1HUzdXZmxvT3ZQTmFzM0YyZFZOV3ZJSlctMnpVRi1KcGJ2SWM1OURsRmsyaVB2aGI5WndGS3VXQVB6UWwzMHFoTzhPX0ZfMlZCU3paVWxDNURLSkdGcll3?oc=5",
+          "published": "Sat, 24 Oct 2026 12:05:00 GMT",
+          "popularity": 160,
+          "summary": "Billionaire Paul Tudor Jones warns AI and IPOs could hit stocks hard in 2027. Protect your nest egg now &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "CapitaLand Investment (SGX:9CI) Stock Could Be Above Fair Value On Earnings - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYndKb1BndUg1bm1XRy1rb0RvQTBualBJYjlPSlVzNC1ES21KQ1ctTGVKMUI0RUNVTDN3clBNYVYtd0tKZTFnbFRkNVFmSmZBS0JVamprazdabVRCbm92QkJEc29NTUZrZmpxQU5RdVY1Z2pJQUROT2ZhWEFveF8xMEZLdHRoTjZfUmFzeWNWSXpEb2cyX3JtRklLa1dTYWdVbVE?oc=5",
+          "published": "Sat, 24 Oct 2026 13:12:13 GMT",
+          "popularity": 159,
+          "summary": "CapitaLand Investment (SGX:9CI) Stock Could Be Above Fair Value On Earnings &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "3 Growth Stocks To Watch With Up To 103% Earnings Growth - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZEpnX3VnYlNrV0NsMXB3QnJMRDdyLVVoTmhZem9ZeHNHT3hZakRWSUJzWVI1eWRJNTQ0Z0ZKMlNteG00cGdNVUtnNVBPY054SU1uTExEdjdVNG9CalVmMXZjOS1vTXRDU1ZCbVhGRTVWOFVsMUpmZUxkeU0zSndJRlNpN2hWMUR0VXI0TUZ5SVVCN0VH?oc=5",
+          "published": "Sat, 24 Oct 2026 10:12:27 GMT",
+          "popularity": 153,
+          "summary": "3 Growth Stocks To Watch With Up To 103% Earnings Growth &nbsp;&nbsp; Yahoo Finance"
         }
       ]
     }
@@ -350,35 +350,75 @@
   "investing": [
     {
       "source": "Investing.com",
-      "title": "Wall Street closes lower to end rocky week",
-      "link": "https://www.investing.com/news/stock-market-news/wall-street-futures-dip-after-ai-rout-telecoms-slide-4968816",
-      "published": "2026-10-23 23:48:23",
-      "popularity": 22,
-      "summary": "Wall Street closes lower to end rocky week"
+      "title": "Swiss stocks outperform Europe as investors retreat from AI trade - Bloomberg",
+      "link": "https://www.investing.com/news/stock-market-news/swiss-stocks-outperform-europe-as-investors-retreat-from-ai-trade--bloomberg-4970705",
+      "published": "2026-10-24 08:07:38",
+      "popularity": 44,
+      "summary": "Swiss stocks outperform Europe as investors retreat from AI trade - Bloomberg"
     },
     {
       "source": "Investing.com",
-      "title": "Senator says planned Meta commercial terms update could harm US businesses",
-      "link": "https://www.investing.com/news/stock-market-news/senator-says-planned-meta-commercial-terms-update-could-harm-us-businesses-4970215",
-      "published": "2026-10-23 21:49:04",
-      "popularity": 14,
-      "summary": "Senator says planned Meta commercial terms update could harm US businesses"
+      "title": "Moonshot curbs hacking ability in new Kimi model as fears grow over AI-powered cyberattacks",
+      "link": "https://www.investing.com/news/stock-market-news/moonshot-curbs-hacking-ability-in-new-kimi-model-as-fears-grow-over-aipowered-cyberattacks-4970639",
+      "published": "2026-10-24 06:00:39",
+      "popularity": 37,
+      "summary": "Moonshot curbs hacking ability in new Kimi model as fears grow over AI-powered cyberattacks"
+    },
+    {
+      "source": "Investing.com",
+      "title": "OpenAI resumes frontier AI training after security overhaul, discloses flaw in widely used software",
+      "link": "https://www.investing.com/news/stock-market-news/openai-resumes-frontier-ai-training-with-enhanced-security-no-internet-access-4970304",
+      "published": "2026-10-24 00:55:01",
+      "popularity": 37,
+      "summary": "OpenAI resumes frontier AI training after security overhaul, discloses flaw in widely used software"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Democrat on US FCC urges broadcast industry to be more aggressive confronting the agency",
+      "link": "https://www.investing.com/news/stock-market-news/democrat-on-us-fcc-urges-broadcast-industry-to-be-more-aggressive-confronting-the-agency-4970551",
+      "published": "2026-10-24 01:42:20",
+      "popularity": 19,
+      "summary": "Democrat on US FCC urges broadcast industry to be more aggressive confronting the agency"
+    },
+    {
+      "source": "Investing.com",
+      "title": "France\u2019s luxury stores board up windows ahead of fresh protests",
+      "link": "https://www.investing.com/news/stock-market-news/frances-luxury-stores-board-up-windows-ahead-of-fresh-protests-4970670",
+      "published": "2026-10-24 09:24:17",
+      "popularity": 17,
+      "summary": "France\u2019s luxury stores board up windows ahead of fresh protests"
     },
     {
       "source": "Investing.com",
       "title": "JetBlue creditors working with restructuring adviser PJT Partners, WSJ reports",
       "link": "https://www.investing.com/news/stock-market-news/jetblue-creditors-working-with-restructuring-adviser-pjt-partners-wsj-reports-4970498",
-      "published": "2026-10-23 22:54:20",
-      "popularity": 13,
+      "published": "2026-10-24 01:54:18",
+      "popularity": 15,
       "summary": "JetBlue creditors working with restructuring adviser PJT Partners, WSJ reports"
     },
     {
       "source": "Investing.com",
-      "title": "Amazon cloud capacity sold out through 2027, CEO Jassy says",
-      "link": "https://www.investing.com/news/stock-market-news/amazon-cloud-capacity-sold-out-through-2027-ceo-jassy-says-4970506",
-      "published": "2026-10-23 23:12:17",
-      "popularity": 12,
-      "summary": "Amazon cloud capacity sold out through 2027, CEO Jassy says"
+      "title": "Couche-Tard proposes up to $8 billion offer for Cumberland Farms, The Times reports",
+      "link": "https://www.investing.com/news/stock-market-news/couchetard-proposes-up-to-8-billion-offer-for-cumberland-farms-the-times-reports-4970845",
+      "published": "2026-10-24 14:30:26",
+      "popularity": 11,
+      "summary": "Couche-Tard proposes up to $8 billion offer for Cumberland Farms, The Times reports"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Johnson & Johnson\u2019s prostate cancer drug shrinks tumors in early-stage trial",
+      "link": "https://www.investing.com/news/stock-market-news/johnson--johnsons-prostate-cancer-drug-shrinks-tumors-in-earlystage-trial-4970719",
+      "published": "2026-10-24 08:24:21",
+      "popularity": 11,
+      "summary": "Johnson & Johnson\u2019s prostate cancer drug shrinks tumors in early-stage trial"
+    },
+    {
+      "source": "Investing.com",
+      "title": "France spared Moody\u2019s ratings downgrade as it struggles with unrest",
+      "link": "https://www.investing.com/news/stock-market-news/unresthit-france-poised-for-moodys-ratings-verdict-4968793",
+      "published": "2026-10-24 00:24:22",
+      "popularity": 11,
+      "summary": "France spared Moody\u2019s ratings downgrade as it struggles with unrest"
     },
     {
       "source": "Investing.com",
@@ -387,46 +427,6 @@
       "published": "2026-10-23 23:48:39",
       "popularity": 11,
       "summary": "Exclusive-Boeing supplier dispute has halted 777 freighter production for two months, sources say"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Allegiant exercises options for six Boeing 737 MAX jets worth over $720 million",
-      "link": "https://www.investing.com/news/stock-market-news/allegiant-exercises-options-for-six-boeing-737-max-jets-worth-over-720-million-4970464",
-      "published": "2026-10-23 21:48:26",
-      "popularity": 11,
-      "summary": "Allegiant exercises options for six Boeing 737 MAX jets worth over $720 million"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.01%",
-      "link": "https://www.investing.com/news/stock-market-news/mexico-stocks-lower-at-close-of-trade-spbmv-ipc-down-001-4970435",
-      "published": "2026-10-23 21:30:03",
-      "popularity": 11,
-      "summary": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.01%"
-    },
-    {
-      "source": "Investing.com",
-      "title": "France spared Moody\u2019s ratings downgrade as it struggles with unrest",
-      "link": "https://www.investing.com/news/stock-market-news/unresthit-france-poised-for-moodys-ratings-verdict-4968793",
-      "published": "2026-10-23 22:00:33",
-      "popularity": 9,
-      "summary": "France spared Moody\u2019s ratings downgrade as it struggles with unrest"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Fintech platform OPay files for $336 million U.S. initial public offering",
-      "link": "https://www.investing.com/news/stock-market-news/fintech-platform-opay-files-for-336-million-us-initial-public-offering-4970460",
-      "published": "2026-10-23 21:38:53",
-      "popularity": 9,
-      "summary": "Fintech platform OPay files for $336 million U.S. initial public offering"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Instacart in talks with DoorDash and Uber for sale, The Information reports",
-      "link": "https://www.investing.com/news/stock-market-news/instacart-in-talks-for-sale-the-information-reports-4970302",
-      "published": "2026-10-23 22:12:41",
-      "popularity": 8,
-      "summary": "Instacart in talks with DoorDash and Uber for sale, The Information reports"
     }
   ],
   "yahoo": []
