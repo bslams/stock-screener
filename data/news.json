@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-04 02:16 UTC",
+  "generated_at": "2026-11-04 19:05 UTC",
   "ranking": "most-popular (cross-source coverage, last 30h)",
   "sections": [
     {
@@ -7,83 +7,83 @@
       "items": [
         {
           "source": "Investing.com",
-          "title": "U.S. stock futures steady with midterms in focus; AMD rallies on strong earnings",
+          "title": "European shares jump over 1% after Democrats sweep US Congress, Novo Nordisk surges",
+          "link": "https://www.investing.com/news/stock-market-news/europe-set-to-open-lower-as-democratic-sweep-fuels-ai-regulation-fears-4997537",
+          "published": "2026-11-04 17:54:56",
+          "popularity": 80,
+          "summary": "European shares jump over 1% after Democrats sweep US Congress, Novo Nordisk surges"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Analysis-Trump\u2019s midterm drubbing demonstrates the power of data center opponents",
+          "link": "https://www.investing.com/news/stock-market-news/analysistrumps-midterm-drubbing-demonstrates-the-power-of-datacentre-opponents-4998061",
+          "published": "2026-11-04 17:42:54",
+          "popularity": 47,
+          "summary": "Analysis-Trump\u2019s midterm drubbing demonstrates the power of data center opponents"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Wall Street surges as investors cheer removal of midterms uncertainty",
           "link": "https://www.investing.com/news/stock-market-news/us-stock-futures-steady-with-midterms-in-focus-amd-rallies-on-strong-earnings-4997029",
-          "published": "2026-11-04 00:36:43",
-          "popularity": 50,
-          "summary": "U.S. stock futures steady with midterms in focus; AMD rallies on strong earnings"
+          "published": "2026-11-04 17:42:36",
+          "popularity": 31,
+          "summary": "Wall Street surges as investors cheer removal of midterms uncertainty"
         },
         {
           "source": "Investing.com",
-          "title": "LATAM Airlines trims earnings outlook as fuel costs bite",
-          "link": "https://www.investing.com/news/stock-market-news/latam-airlines-trims-earnings-outlook-as-fuel-costs-bite-4996504",
-          "published": "2026-11-04 00:24:33",
-          "popularity": 33,
-          "summary": "LATAM Airlines trims earnings outlook as fuel costs bite"
+          "title": "Kraft Heinz earnings analysis: questions answered and next catalysts",
+          "link": "https://www.investing.com/news/stock-market-news/kraft-heinz-earnings-analysis-questions-answered-and-next-catalysts-93CH-5000842",
+          "published": "2026-11-04 17:41:54",
+          "popularity": 31,
+          "summary": "Kraft Heinz earnings analysis: questions answered and next catalysts"
         },
         {
           "source": "Investing.com",
-          "title": "3M commits $7.35 billion to settle \u2019forever chemicals\u2019-related claims",
-          "link": "https://www.investing.com/news/stock-market-news/3m-to-take-58-billion-hit-under-pfas-personal-injury-settlement-4996985",
-          "published": "2026-11-04 01:18:58",
-          "popularity": 18,
-          "summary": "3M commits $7.35 billion to settle \u2019forever chemicals\u2019-related claims"
+          "title": "Datadog earnings analysis: questions answered and next catalysts",
+          "link": "https://www.investing.com/news/stock-market-news/datadog-earnings-analysis-questions-answered-and-next-catalysts-93CH-5000888",
+          "published": "2026-11-04 17:57:11",
+          "popularity": 27,
+          "summary": "Datadog earnings analysis: questions answered and next catalysts"
         },
         {
           "source": "Investing.com",
-          "title": "Japan state fund to sell JSR to Mitsui Chemicals for $8.2 bln- Reuters",
-          "link": "https://www.investing.com/news/stock-market-news/japan-state-fund-to-sell-jsr-to-mitsui-chemicals-for-82-bln-reuters-93CH-4997047",
-          "published": "2026-11-04 00:58:10",
-          "popularity": 17,
-          "summary": "Japan state fund to sell JSR to Mitsui Chemicals for $8.2 bln- Reuters"
+          "title": "Europe to invest \u20ac525 million in chip startups to catch up with US and China",
+          "link": "https://www.investing.com/news/stock-market-news/europe-to-invest-525-million-in-chip-startups-to-catch-up-with-us-and-china-5000867",
+          "published": "2026-11-04 17:48:47",
+          "popularity": 27,
+          "summary": "Europe to invest \u20ac525 million in chip startups to catch up with US and China"
         },
         {
           "source": "Investing.com",
-          "title": "Exclusive-Japan fund JIC plans to sell JSR to Mitsui Chemicals, sources say",
-          "link": "https://www.investing.com/news/stock-market-news/exclusivejapan-fund-jic-plans-to-sell-jsr-to-mitsui-chemicals-sources-say-4997042",
-          "published": "2026-11-04 00:55:19",
-          "popularity": 16,
-          "summary": "Exclusive-Japan fund JIC plans to sell JSR to Mitsui Chemicals, sources say"
+          "title": "McDonald\u2019s earnings analysis: questions answered and next catalysts",
+          "link": "https://www.investing.com/news/stock-market-news/mcdonalds-earnings-analysis-questions-answered-and-next-catalysts-93CH-5000844",
+          "published": "2026-11-04 17:42:19",
+          "popularity": 26,
+          "summary": "McDonald\u2019s earnings analysis: questions answered and next catalysts"
         },
         {
           "source": "Investing.com",
-          "title": "3M commits $7.35 bln over 9 years to settle PFAS foam injury claims",
-          "link": "https://www.investing.com/news/stock-market-news/3m-commits-735-bln-over-9-years-to-settle-pfas-foam-injury-claims-4996978",
-          "published": "2026-11-04 00:08:05",
-          "popularity": 14,
-          "summary": "3M commits $7.35 bln over 9 years to settle PFAS foam injury claims"
+          "title": "Kraft Heinz to divest North America coffee unit amid CEO turnaround efforts",
+          "link": "https://www.investing.com/news/stock-market-news/kraft-heinz-to-divest-north-america-coffee-unit-amid-cahillanes-turnaround-effort-4998915",
+          "published": "2026-11-04 18:06:56",
+          "popularity": 22,
+          "summary": "Kraft Heinz to divest North America coffee unit amid CEO turnaround efforts"
         },
         {
           "source": "Investing.com",
-          "title": "SK Hynix trapped in bear flag below Cloud resistance: Live",
-          "link": "https://www.investing.com/news/stock-market-news/sk-hynix-trapped-in-cloud-resistance-bear-flag-live-levels-93CH-4989796",
-          "published": "2026-11-04 01:05:15",
-          "popularity": 11,
-          "summary": "SK Hynix trapped in bear flag below Cloud resistance: Live"
+          "title": "CVS to break up $117 billion business, separating pharmacies from insurance; shares fall",
+          "link": "https://www.investing.com/news/stock-market-news/cvs-health-to-split-in-two-separating-pharmacy-business-from-insurance-4998559",
+          "published": "2026-11-04 18:36:54",
+          "popularity": 21,
+          "summary": "CVS to break up $117 billion business, separating pharmacies from insurance; shares fall"
         },
         {
           "source": "Investing.com",
-          "title": "CVS Health to split into two publicly traded companies by 2028, FT reports",
-          "link": "https://www.investing.com/news/stock-market-news/cvs-health-to-split-into-two-publicly-traded-companies-by-2028-ft-reports-4997046",
-          "published": "2026-11-04 00:54:07",
-          "popularity": 10,
-          "summary": "CVS Health to split into two publicly traded companies by 2028, FT reports"
-        },
-        {
-          "source": "Investing.com",
-          "title": "CVS tests breakup of retail, insurance businesses, source says",
-          "link": "https://www.investing.com/news/stock-market-news/cvs-health-explores-splitting-retail-pharmacy-insurance-businesses-ft-reports-4996836",
-          "published": "2026-11-04 00:55:04",
-          "popularity": 8,
-          "summary": "CVS tests breakup of retail, insurance businesses, source says"
-        },
-        {
-          "source": "Investing.com",
-          "title": "AbbVie expands Oxford R&D facility as part of \u00a3120 million-plus investment",
-          "link": "https://www.investing.com/news/stock-market-news/abbvie-expands-oxford-rd-facility-as-part-of-120-millionplus-investment-4996984",
-          "published": "2026-11-04 00:12:44",
-          "popularity": 7,
-          "summary": "AbbVie expands Oxford R&D facility as part of \u00a3120 million-plus investment"
+          "title": "BP to sell 5% stake in Norway\u2019s Aker BP",
+          "link": "https://www.investing.com/news/stock-market-news/bp-to-sell-5-stake-in-norways-aker-bp-93CH-5000995",
+          "published": "2026-11-04 18:44:47",
+          "popularity": 5,
+          "summary": "BP to sell 5% stake in Norway\u2019s Aker BP"
         }
       ]
     },
@@ -96,83 +96,83 @@
       "items": [
         {
           "source": "MarketWatch",
-          "title": "Here\u2019s why AMD\u2019s stock is rising \u2014 and sending a confident message about the AI trade",
-          "link": "https://www.marketwatch.com/story/heres-why-amds-stock-is-rising-and-sending-a-confident-message-about-the-ai-trade-11cb4d8a?mod=mw_rss_topstories",
-          "published": "Wed, 04 Nov 2026 01:16:00 GMT",
-          "popularity": 53,
-          "summary": "The chip maker is showing \u201creal\u201d revenue from AI, shrugging off sustainability concerns and leading to an upbeat forecast."
+          "title": "These stocks have soared the most today after the Democrats trounced Trump",
+          "link": "https://www.marketwatch.com/story/these-stocks-have-soared-the-most-today-after-the-democrats-trounced-trump-9d785314?mod=mw_rss_topstories",
+          "published": "Wed, 04 Nov 2026 18:29:00 GMT",
+          "popularity": 49,
+          "summary": "Stanley Black & Decker\u2019s stock was the strongest performer among the S&amp;P 500, while several tech players and associated power providers showed sharp declines."
         },
         {
           "source": "MarketWatch",
-          "title": "Super Micro\u2019s stock pops as earnings show booming demand for AI servers",
-          "link": "https://www.marketwatch.com/story/super-micros-stock-pops-as-earnings-show-booming-demand-for-ai-servers-2d179658?mod=mw_rss_topstories",
-          "published": "Wed, 04 Nov 2026 01:12:00 GMT",
-          "popularity": 51,
-          "summary": "Super Micro is building out a \u201chigh-quality customer base\u201d that\u2019s fueling revenue growth, CFO Mark Long told MarketWatch."
+          "title": "Hospital stocks rally while drugmakers brace for scrutiny. Here\u2019s what the Democratic wave means for healthcare.",
+          "link": "https://www.marketwatch.com/story/hospital-stocks-rally-while-drugmakers-brace-for-scrutiny-heres-what-the-democratic-wave-means-for-healthcare-625b79f3?mod=mw_rss_topstories",
+          "published": "Wed, 04 Nov 2026 17:19:00 GMT",
+          "popularity": 48,
+          "summary": "The Democratic victory in the midterm elections could be a huge boon to the nation\u2019s largest hospitals."
         },
         {
           "source": "MarketWatch",
-          "title": "What analysts are telling us while Apple\u2019s stock falls after earnings report",
-          "link": "https://www.marketwatch.com/story/what-analysts-are-saying-as-apples-stock-falls-after-earnings-report-f0afa357?mod=mw_rss_topstories",
-          "published": "Tue, 03 Nov 2026 22:48:00 GMT",
-          "popularity": 43,
-          "summary": "Shares in Apple declined nearly 2% on Tuesday after investors were left feeling disappointed about the company\u2019s gross margin outlook and slowing services revenue growth."
+          "title": "What Trump can achieve without approval from a Democratic-led Congress",
+          "link": "https://www.marketwatch.com/story/what-trump-can-achieve-without-approval-from-a-democratic-led-congress-3401de75?mod=mw_rss_topstories",
+          "published": "Wed, 04 Nov 2026 17:13:00 GMT",
+          "popularity": 28,
+          "summary": "The president will have plenty of power to move markets by himself."
         },
         {
           "source": "MarketWatch",
-          "title": "AI\u2019s control over the bond market is growing \u2014 even rivaling war and elections",
-          "link": "https://www.marketwatch.com/story/ais-control-over-the-bond-market-is-growing-even-rivaling-war-and-elections-5d727b35?mod=mw_rss_topstories",
-          "published": "Tue, 03 Nov 2026 22:06:00 GMT",
-          "popularity": 36,
-          "summary": "\u201cHyperscalers\u201d burned through their cash. Now their bond deals are helping fuel the economy."
+          "title": "Watch out for Big Tech companies like Meta and Alphabet issuing more shares and diluting your stock ownership",
+          "link": "https://www.marketwatch.com/story/watch-out-for-big-tech-companies-like-meta-and-alphabet-issuing-more-shares-and-diluting-your-stock-ownership-283e8c96?mod=mw_rss_topstories",
+          "published": "Wed, 04 Nov 2026 17:44:00 GMT",
+          "popularity": 26,
+          "summary": "The Big Tech companies known as hyperscalers may be tempted to issue more shares as interest rates rise and the stock market holds up, which can hurt their current shareholders."
         },
         {
           "source": "MarketWatch",
-          "title": "Shopify\u2019s stock slides after earnings. This is what\u2019s worrying Wall Street.",
-          "link": "https://www.marketwatch.com/story/shopifys-stock-slides-after-earnings-this-is-whats-worrying-wall-street-e2e8d52b?mod=mw_rss_topstories",
-          "published": "Tue, 03 Nov 2026 22:45:00 GMT",
-          "popularity": 35,
-          "summary": "The company missed revenue expectations, a tough outcome in today\u2019s less-forgiving tech market."
+          "title": "These 12 stocks are good bets to beat the 10-year Treasury over the next decade",
+          "link": "https://www.marketwatch.com/story/these-12-stocks-are-good-bets-to-beat-the-10-year-treasury-over-the-next-decade-cc4f308b?mod=mw_rss_topstories",
+          "published": "Wed, 04 Nov 2026 18:03:00 GMT",
+          "popularity": 22,
+          "summary": "Investment newsletters\u2019 favorite Dividend Aristocrat stocks"
         },
         {
           "source": "MarketWatch",
-          "title": "The internet is \u2018dying\u2019: AI is eating it and obliterating these business models",
-          "link": "https://www.marketwatch.com/story/the-internet-is-dying-ai-is-eating-it-and-obliterating-these-business-models-435ae2b0?mod=mw_rss_topstories",
-          "published": "Tue, 03 Nov 2026 20:46:00 GMT",
-          "popularity": 33,
-          "summary": "\u201cThe internet as we\u2019ve known it for the past 20-plus years is going away, and it\u2019s going to completely change,\u201d one CEO says."
+          "title": "SpaceX\u2019s Qualcomm deal could be a precursor to a telecom takeover",
+          "link": "https://www.marketwatch.com/story/qualcomm-sat-out-the-semiconductor-rally-can-a-spacex-partnership-change-that-5bb4c0b2?mod=mw_rss_topstories",
+          "published": "Wed, 04 Nov 2026 18:57:00 GMT",
+          "popularity": 15,
+          "summary": "The deal adds to what a BNP Paribas analyst called an \u201cunprecedented\u201d amount of news putting pressure on U.S. telecommunications operators."
         },
         {
           "source": "MarketWatch",
-          "title": "Anthropic\u2019s IPO is a high-stakes referendum on Big Tech \u2014 and this chart proves it",
-          "link": "https://www.marketwatch.com/story/anthropics-ipo-is-a-high-stakes-referendum-on-big-tech-and-this-chart-proves-it-d1c54d33?mod=mw_rss_topstories",
-          "published": "Tue, 03 Nov 2026 21:04:00 GMT",
-          "popularity": 19,
-          "summary": "Tech giants like Broadcom, Google and SpaceX have plenty of skin in the game as Anthropic heads for the public market."
+          "title": "\u2018I have no financial safety net\u2019: I\u2019m 66, rely on Social Security and have $500 in savings. What politician speaks for me?",
+          "link": "https://www.marketwatch.com/story/i-have-no-financial-safety-net-im-66-rely-on-social-security-and-have-500-in-savings-what-politician-speaks-for-me-be2126cb?mod=mw_rss_topstories",
+          "published": "Wed, 04 Nov 2026 18:37:00 GMT",
+          "popularity": 15,
+          "summary": "\u201cIn the wake of the midterm elections, how many Americans are living in poverty?\u201d"
         },
         {
           "source": "MarketWatch",
-          "title": "S&P 500 is looking over the edge of a technical cliff \u2014 what happens if it falls off?",
-          "link": "https://www.marketwatch.com/story/s-p-500-is-looking-over-the-edge-of-a-technical-cliff-what-happens-if-it-falls-off-be97ebd9?mod=mw_rss_topstories",
-          "published": "Tue, 03 Nov 2026 21:30:00 GMT",
-          "popularity": 14,
-          "summary": "Falling below 7,500 would lead to a dramatic increase in selling pressure and volatility, a J.P. Morgan strategist says, and that could end in a full-blown correction"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "\u2018It\u2019s good to be old\u2019: I\u2019ve been invited to a dozen free meals that turn into annuity sales pitches. Should I stop going?",
-          "link": "https://www.marketwatch.com/story/its-good-to-be-old-ive-been-invited-to-a-dozen-free-meals-that-turn-into-annuity-sales-pitches-should-i-stop-going-63df67ca?mod=mw_rss_topstories",
-          "published": "Tue, 03 Nov 2026 20:00:00 GMT",
-          "popularity": 14,
-          "summary": "\u201cSalespeople typically push annuities, Medicare plans and estate-planning services.\u201d"
+          "title": "Medicare prescription drug costs will jump 50% in 2027. Doing nothing could cost you.",
+          "link": "https://www.marketwatch.com/story/medicare-prescription-drug-costs-will-jump-50-in-2027-doing-nothing-could-cost-you-b701dfb7?mod=mw_rss_topstories",
+          "published": "Wed, 04 Nov 2026 16:38:00 GMT",
+          "popularity": 15,
+          "summary": "Medicare prescription drug costs will jump 50% in 2027. Doing nothing could cost you."
         },
         {
           "source": "MarketWatch",
           "title": "Depressing, but true: If you want to get ahead at work, embrace virtue signaling",
           "link": "https://www.marketwatch.com/story/depressing-but-true-if-you-want-to-get-ahead-at-work-embrace-virtue-signaling-b4e72f0a?mod=mw_rss_topstories",
-          "published": "Tue, 03 Nov 2026 21:27:00 GMT",
-          "popularity": 13,
+          "published": "Wed, 04 Nov 2026 15:33:00 GMT",
+          "popularity": 9,
           "summary": "Strategically embracing the right symbols in the office really can advance your career."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "The U.S. economy is barreling ahead \u2014 but there\u2019s one big problem",
+          "link": "https://www.marketwatch.com/story/the-u-s-economy-is-barreling-ahead-but-theres-one-big-problem-6d62e3b3?mod=mw_rss_topstories",
+          "published": "Wed, 04 Nov 2026 16:05:00 GMT",
+          "popularity": 6,
+          "summary": "The largest part of the U.S. economy grew at a rapid pace just ahead of the holiday shopping season, but business leaders were not in a festive mood due to stubborn inflation."
         }
       ]
     },
@@ -181,83 +181,83 @@
       "items": [
         {
           "source": "CNBC",
-          "title": "AMD stock jumps 8% on earnings as data center revenue nearly doubles",
-          "link": "https://www.cnbc.com/2026/11/03/amd-amd-q3-earnings-report-2026-.html",
-          "published": "Tue, 03 Nov 2026 23:04:37 GMT",
-          "popularity": 59,
-          "summary": "AMD reported better-than-expected third-quarter results, driven by booming sales of AI chips"
+          "title": "AI data center stocks and Musk's SpaceX decline as Texas governor result raises risks of a slowdown",
+          "link": "https://www.cnbc.com/2026/11/04/ai-stocks-texas-governor-data-centers.html",
+          "published": "Wed, 04 Nov 2026 14:43:57 GMT",
+          "popularity": 65,
+          "summary": "AI fortunes were mixed as premarket trading opened on Wednesday."
         },
         {
           "source": "CNBC",
-          "title": "Apple warns of risks related to AI agents behaving in 'unintended or unpredictable' ways",
-          "link": "https://www.cnbc.com/2026/11/03/apple-warns-of-ai-agents-behave-in-unintended-or-unpredictable-ways.html",
-          "published": "Tue, 03 Nov 2026 20:10:41 GMT",
-          "popularity": 45,
-          "summary": "Apple\u2019s annual filing warns that AI agents could exceed permissions, resist instructions or take actions that are difficult to reverse."
+          "title": "5 midterm election takeaways: Tech billionaires suffer as Democrats drub Republicans",
+          "link": "https://www.cnbc.com/2026/11/04/midterm-election-blue-wave-trump-billionaires.html",
+          "published": "Wed, 04 Nov 2026 12:51:00 GMT",
+          "popularity": 57,
+          "summary": "Elon Musk's spending may have become a liability as voters in exit polls raised concerns about government corruption and the growing influence of billionaires."
         },
         {
           "source": "CNBC",
-          "title": "Binance co-CEO Richard Teng says hackers used fake job interviews, AI tool to steal $6.3 billion in crypto",
-          "link": "https://www.cnbc.com/2026/11/03/binance-co-ceo-teng-says-hackers-used-fake-job-interviews-to-steal-6point3-billion-in-crypto.html",
-          "published": "Tue, 03 Nov 2026 18:40:37 GMT",
-          "popularity": 45,
-          "summary": "Binance has replenished 98% of $6.34 billion in affected assets, according to a security report the crypto exchange issued Tuesday."
+          "title": "Americans have said 'NO TO WAR,' Iran speaker says as Democrats take Congress",
+          "link": "https://www.cnbc.com/2026/11/04/us-midterm-elections-iran-war-speaker.html",
+          "published": "Wed, 04 Nov 2026 13:43:31 GMT",
+          "popularity": 55,
+          "summary": "Ghalibaf said that \"Conscience or the cost of living, Americans said NO TO WAR, and we endorse this message.\""
         },
         {
           "source": "CNBC",
-          "title": "AMD has been crushed into earnings. Here\u2019s one way to trade it",
-          "link": "https://www.cnbc.com/2026/11/03/amd-has-been-crushed-into-earnings-heres-one-way-to-trade-it.html",
-          "published": "Tue, 03 Nov 2026 20:40:51 GMT",
-          "popularity": 43,
-          "summary": "AMD has been crushed into earnings. Here\u2019s one way to trade it"
+          "title": "Democrats map out an agenda to address affordability and corruption after midterm sweep",
+          "link": "https://www.cnbc.com/2026/11/04/congressional-democrats-affordability-oversight.html",
+          "published": "Wed, 04 Nov 2026 19:00:52 GMT",
+          "popularity": 53,
+          "summary": "In control of Congress, Democrats are preparing to pursue legislation to address affordability, while also trying to rein-in President Donald Trump"
         },
         {
           "source": "CNBC",
-          "title": "CrowdStrike's new kill switch can stop rogue AI agents in their tracks, CEO says",
-          "link": "https://www.cnbc.com/2026/11/03/crowdstrikes-new-kill-switch-can-stop-rogue-ai-agents-in-their-tracks-ceo-says.html",
-          "published": "Tue, 03 Nov 2026 23:37:07 GMT",
-          "popularity": 40,
-          "summary": "\"Enabling agents to work safely is a massive market opportunity for CrowdStrike,\" CrowdStrike CEO George Kurtz told CNBC's Jim Cramer."
+          "title": "Analysis: The Democrats have one chance to extract concessions from Trump. Markets will hate it",
+          "link": "https://www.cnbc.com/2026/11/04/democrats-trump-debt-ceiling-fight.html",
+          "published": "Wed, 04 Nov 2026 17:32:26 GMT",
+          "popularity": 48,
+          "summary": "The next debt-ceiling confrontation could reverse Washington's traditional political roles, raising the possibility of spending concessions, market volatility and a damaging default."
         },
         {
           "source": "CNBC",
-          "title": "CrowdStrike launches AI kill switch that it says can stop internal agents that go rogue",
-          "link": "https://www.cnbc.com/2026/11/03/crowdstrike-ai-kill-switch-rogue-agents.html",
-          "published": "Tue, 03 Nov 2026 20:27:21 GMT",
-          "popularity": 40,
-          "summary": "CrowdStrike launched an AI kill switch that the company says can stop internal agents, block relaunches and cut enterprise network access."
+          "title": "U.S. midterm elections in pictures: Democrats' sweeping victories deliver rebuke to Trump",
+          "link": "https://www.cnbc.com/2026/11/04/us-midterm-elections-in-pictures-democrats-republicans-trump.html",
+          "published": "Wed, 04 Nov 2026 13:02:32 GMT",
+          "popularity": 42,
+          "summary": "Democrats scored sweeping victories in the U.S. midterm elections on Wednesday, flipping key Republican-held seats in Congress."
         },
         {
           "source": "CNBC",
-          "title": "Meta seeks to raise up to $25 billion in debt sale as AI spending jumps",
-          "link": "https://www.cnbc.com/2026/11/03/meta-bond-sale-ai-funding.html",
-          "published": "Tue, 03 Nov 2026 18:33:49 GMT",
+          "title": "What Trump losing power over Congress means for Iran, Ukraine and foreign policy",
+          "link": "https://www.cnbc.com/2026/11/04/democrats-congress-trump-foreign-policy.html",
+          "published": "Wed, 04 Nov 2026 12:07:08 GMT",
           "popularity": 39,
-          "summary": "Meta is aiming to raise between $20 billion and $25 billion in a bond sale as the company ramps up spending on infrastructure and AI models and services."
+          "summary": "Democratic control of Congress could bring greater scrutiny of Trump\u2019s handling of the Iran and Ukraine wars, while leaving him broad foreign-policy powers."
         },
         {
           "source": "CNBC",
-          "title": "Eaton's strong quarter should mark a bottom for shares of the AI buildout winner",
-          "link": "https://www.cnbc.com/investingclub/2026/11/03/eatons-strong-quarter-should-mark-a-bottom-for-shares-of-the-ai-buildout-winner.html",
-          "published": "Tue, 03 Nov 2026 20:46:59 GMT",
-          "popularity": 34,
-          "summary": "Revenue for the third quarter ended Sept. 30 increased 28% year-over-year to a record $8.95 billion, ahead of the LSEG consensus estimate of $8.51 billion. The backlog ended the quarter up 33% year over year to a record $16 billion. Accordingly, Ruiz said Eaton expects to update its long-term growth target for this segment next year (currently, the target is 5% per year from 2026 to 2030)."
-        },
-        {
-          "source": "CNBC",
-          "title": "Midterm elections could jolt stocks if Democrats sweep Congress",
-          "link": "https://www.cnbc.com/2026/11/03/midterm-election-stock-market.html",
-          "published": "Wed, 04 Nov 2026 01:49:58 GMT",
+          "title": "10-year Treasury yield slides as traders mull over Democrats' midterm victories, oil prices drop",
+          "link": "https://www.cnbc.com/2026/11/03/treasury-yields-fall-as-democrats-win-big-in-us-midterm-elections.html",
+          "published": "Wed, 04 Nov 2026 17:11:00 GMT",
           "popularity": 33,
-          "summary": "Wall Street weighs how the 2026 midterms could affect stocks, Treasury yields, artificial intelligence, energy prices, banks, defense and healthcare."
+          "summary": "Treasury yields were last little changed Wednesday as investors weighed big wins from Democrats in the U.S. midterm elections."
         },
         {
           "source": "CNBC",
-          "title": "AI-generated 'slopaganda' in political ads puts internet platforms on alert",
-          "link": "https://www.cnbc.com/2026/11/03/ai-generated-slopaganda-in-political-ads-puts-platforms-on-alert.html",
-          "published": "Tue, 03 Nov 2026 20:33:28 GMT",
-          "popularity": 33,
-          "summary": "Tuesday's midterm elections follow record spending on AI-generated political ads."
+          "title": "Voters rebuff data centers in every ballot measure except one during the 2026 midterms",
+          "link": "https://www.cnbc.com/2026/11/04/data-center-ballot-measures-2026-midterm.html",
+          "published": "Wed, 04 Nov 2026 18:58:21 GMT",
+          "popularity": 31,
+          "summary": "Voters in the states at the heart of the AI data center boom pushed back on the buildout on Election Night."
+        },
+        {
+          "source": "CNBC",
+          "title": "Trump hammers Fox News, blaming network for GOP losses as ratings slide",
+          "link": "https://www.cnbc.com/2026/11/04/trump-fox-news-gop-midterm-losses.html",
+          "published": "Wed, 04 Nov 2026 18:37:11 GMT",
+          "popularity": 30,
+          "summary": "Trump is a frequent critic of media companies, especially broadcasters that he views as being biased against him."
         }
       ]
     },
@@ -266,83 +266,83 @@
       "items": [
         {
           "source": "Google News",
-          "title": "AMD Stocks Jump 6% Before AI Earnings Test - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPY01Nd2tYdHpYaUJxSHcwMGR3cFY0SnBUZXl4MUJPbi1xUFpMRnkzVkZwcDBCYzFqbzFUN0dUMmdfQWNaejQycFp2ZURIOGxMS05vaENRNl9JSl9PWXNGd2JFZ1BraldLbmNMaElEbTBsRVY5eUlNVGxYZW5DSkFtS2R0YUlvcjg5YkN0T1VR?oc=5",
-          "published": "Tue, 03 Nov 2026 17:03:12 GMT",
+          "title": "AI data center stocks drop as Democrats sweep U.S. midterms - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObm9MQVRuU0tjUU9yaVJqQmJXRk1ER3I0ZzJDSzZIMS0tSVJMLTd4VzhiMldWQjBueXRSaDVDa0FxUkgxUHBNOFRFYWxYZFFJUzExalRQTmphcEJybE9JWk5WSm5jZXpUVDVXMkRSbE9OazVsNnFMLU9DLU0xY0NwV0pLWVRWd0VDV0xWeWZhcnVEU0tr?oc=5",
+          "published": "Wed, 04 Nov 2026 10:04:24 GMT",
+          "popularity": 200,
+          "summary": "AI data center stocks drop as Democrats sweep U.S. midterms &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "AI data-center stocks slide, renewables rally after Democratic US midterm sweep - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPbnhXWmVQQnp5YkttSS1vdl85VWh3akcwXzBsX1paMjZtVkxyN0pWR1ZTTnRFdkZVMWtrbi16ZHJNa1ktaE9LN2VEZnNySndUenBUQm9VRy0zSDE5c3Rob1dLdW9LODFWOHFuSVhXUjk5aWlTcE9icGdFdFhGRlJ2cGxYSVBRMWhSemc?oc=5",
+          "published": "Wed, 04 Nov 2026 17:10:37 GMT",
           "popularity": 199,
-          "summary": "AMD Stocks Jump 6% Before AI Earnings Test &nbsp;&nbsp; Yahoo Finance"
+          "summary": "AI data-center stocks slide, renewables rally after Democratic US midterm sweep &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "AMD stock rises after Q3 earnings beat, as data center revenue climbs 97% - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPR2NPYWttRXRkSERHSVlBbkU1QzVTZEZCaW1lMHYwSEhFM3oxQnlBdTlodGNJeFpSM2E1UFZiUGdHVFRHUjNTQW95VmlYNy1jNDNDeWpNMnlOQjFhYkRuNVh3WVNrYU9zeGc0MHhGc0gzOFp0U2h3N3hqTC1BVVhMcGtZdUlMN285ckpaU2VFeUlRSU5LMnMteTctTVJSdGU5V2g3WWRTZ2VRa2JaOUVxNEFRQ0M3bVFSdmdSaDRCZ0FFYl81MzVkZlg0OA?oc=5",
-          "published": "Tue, 03 Nov 2026 21:35:21 GMT",
-          "popularity": 198,
-          "summary": "AMD stock rises after Q3 earnings beat, as data center revenue climbs 97% &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "AMD Stock Surges After Hours As Q3 Sales Surge 45% On AI Boom, And Expectations For 80% Revenue Jump In 2027 - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbHQ5RmZtLVlrd2RrQVlMQnB5SmtvRmxPbzBZWWZMSDRseGZJVHlPMFM5T1JvYkppUVdnc1lBRnFhR2NXSzZhV2E4SE1Yemw1NEI1bGQzdWdoeHdKV1p6bHNEcFZoWkRXMy0zNWRUTDJnTVNtUEkwczZRWnFJWmxybkhENU5aQkVkTFE5S0pVZG9GQUNk?oc=5",
-          "published": "Tue, 03 Nov 2026 22:38:31 GMT",
+          "title": "Wall St set for higher open as Democrats win Congress; data center stocks slide - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONm5Ud2VYUjZneURleGJoRnBaVmFUaWJWY3VHYUVCUFBCY0VYODNPRGVZT0lVYjZkT19YTDJ2cURRZXNzaHhFbENmeC1NWkY1c3BJT2NvbDh3Ti0zVmRQMTRqb0N2cEFiR0JGeGlnLWNuNHlqbFdLSWtIR0dHb2VFZkdhWnU2S3FjbmFvTmdDUkJnTWRJa0lsZ1R3?oc=5",
+          "published": "Wed, 04 Nov 2026 13:57:40 GMT",
           "popularity": 193,
-          "summary": "AMD Stock Surges After Hours As Q3 Sales Surge 45% On AI Boom, And Expectations For 80% Revenue Jump In 2027 &nbsp;&nbsp; Yahoo Finance"
+          "summary": "Wall St set for higher open as Democrats win Congress; data center stocks slide &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "S&P 500, Nasdaq rise as tech stocks gain ahead of midterm results - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWE5VTWlqMWhWQjhVTU1PYTc2M2w3ZWJlUWl1UUMzbThRNGVvQkc1YXBxOUdyVDIwYzVHRG9WR3J0VkhxSnhGdlAzNk9WZXduZHBXdkRackxJVmZPLTZZLTFuQnFQMzZWTVF4U28xV3VrNERlV3hwOGFiYWR2SUVmcUtjOXZNeE0yeHRBTkZkZjI2bDdraXdDYg?oc=5",
-          "published": "Tue, 03 Nov 2026 17:17:52 GMT",
-          "popularity": 187,
-          "summary": "S&amp;P 500, Nasdaq rise as tech stocks gain ahead of midterm results &nbsp;&nbsp; Yahoo Finance"
+          "title": "\u201cBlue Trade\u201d Sends First Solar And Sunrun Soaring While Data Center Stocks Slump As Investors Weigh Democrats\u2019 Big Night - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNLXJGZnppdWlDeUJJY2xNcDVzN3l3NFMxT2JWd2N5dEw4czFQLUZmWDdNV1FqNzZLclM3dFJZYnVJSTR1bDZfZVdjdmNjQjFrcmhkZGxndlpWT0p1OE1FREpKdDd1Mk5mTDBGenVGcFZ4d1haaTJHTEczWEdHeTJLcjBNaHBzdUN4dDAxUGs3YzdUVjB2bndReA?oc=5",
+          "published": "Wed, 04 Nov 2026 16:11:09 GMT",
+          "popularity": 191,
+          "summary": "\u201cBlue Trade\u201d Sends First Solar And Sunrun Soaring While Data Center Stocks Slump As Investors Weigh Democrats\u2019 Big Night &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Adobe (ADBE) Stock Sees Modest Fair Value Cut As Analysts Split On AI And ARR - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPR1hla29GVUZiZjJPVFROT2lDN0ZveE9tcFltNXRiNWNGZkliczF3WWEzVGVCZXdudUp2a3pEUHVOdmdvZkFBVGF6dEFENEE5WmdpdDVFaDE3ZW80cWZVOGQ1UVZRREd6SnJnR0hCUmxMSHFpTTc3RFA2VGl0cl9UcWpyZ08wMUNPZUxRbmJFUGdMMjZ0RmliWA?oc=5",
-          "published": "Tue, 03 Nov 2026 23:17:07 GMT",
-          "popularity": 182,
-          "summary": "Adobe (ADBE) Stock Sees Modest Fair Value Cut As Analysts Split On AI And ARR &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Stocks Break Losing Streak as Chipmakers Rebound While Traders Brace For The First Midterm Results - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQTJrVXZwOFJBTWNPNVM4dnk1WFZmdG5CNW54SDVETE5wVUpNcWJ3bl9INjVqWlR1dm9MMGh0QUYxY2paVXozOTA3NktxTzJaTU81UnRlLWJZX3F4UVkxU3U2cDh4eUhiNVVkSGVEVU12MnVWbmwzcHZSRElDNG5zM05GQzktT0MwOE5BLWVxdlVpRVJVZ2hjTHJhSm1aYzRBU1RrQQ?oc=5",
-          "published": "Tue, 03 Nov 2026 21:16:04 GMT",
-          "popularity": 182,
-          "summary": "Stocks Break Losing Streak as Chipmakers Rebound While Traders Brace For The First Midterm Results &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "Why Regal Rexnord Stock Is In Focus Before Earnings And 4.3% Revenue Growth Forecast - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRHlpaW93VUw4djZIZGNURW5FUHp6aFpZMnJpSWFiVW9FbFFQbDFYRnIzcFFIVnBUYXVQLU9OUHMzY3Bnd3dpNjdXYlp0WUppX3BLR0hHSmhaRGN1NGFMZzNWbVA1ZkNmbHhkaXVkV1JoTDl1eWNWSjQtV2xndjV6ekptcTAwV3ppNG56bHpCQm1ZRDNUV3dEbUFn?oc=5",
-          "published": "Wed, 04 Nov 2026 01:09:00 GMT",
-          "popularity": 180,
-          "summary": "Why Regal Rexnord Stock Is In Focus Before Earnings And 4.3% Revenue Growth Forecast &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "3 AI Infrastructure Stocks Riding The Oil And Data Center Buildout - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNaWhiOHRxU2xSOFY5OS1iM3FsUG5UOUFXOVJsLXR3S3hCTm9IU0lPUTZjS0NTdkN0UXl5RmlqVGxudHRtRm4yT2ZpT25iM0xzLWNnQm9hS3dKVTF3aDhiNUJGdkhFZUhtZlhSNGxVZl9tcHBxNWlRX3lTYm1tNndWMDRtb3FBUUUzOERqc0NzOGhXdnQ1MHZ1bW5QWUJ2UQ?oc=5",
-          "published": "Tue, 03 Nov 2026 22:21:29 GMT",
-          "popularity": 178,
-          "summary": "3 AI Infrastructure Stocks Riding The Oil And Data Center Buildout &nbsp;&nbsp; Yahoo Finance"
-        },
-        {
-          "source": "Google News",
-          "title": "5N Plus Stock In Focus After Third Quarter Earnings Results - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZ0NSeTd4V2JCR2stSC12SXdFOHJUZy1VQjJGMFBWcFdRSkNoaC1mZmtKS1FfRnROR3lUbmo2by1wdjJBVGJfQlBUWFhyUjZMWmt2Z09FSXpRNEdjVXFIOS0wNU5NLWhPNWsyaTJGWF9kT2x6Umppa0pZRWxRSURFckNOYzFFQnAtdWxmZHpVcmRnMnZT?oc=5",
-          "published": "Wed, 04 Nov 2026 01:09:00 GMT",
+          "title": "Texas Blue Wave Could Threaten 27% Of Planned U.S. Data Center Power. Here\u2019s What It Means For CoreWeave, Iren, Nebius And Other Neocloud Stocks - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQzlrUnlzTDRCRjVRbXJfN2F4Nk9tbGxaR0VCaDN3QXQ3dENaWU9hdGROWTNmV2d5UTBmd3U0X1phODJHODUyX3JIOUxDczV1NnprQUNRbU05bjF1SEZQbXdsbHhaZWFpMGpvWUtVcl83MU1ZN3ZRbDMzQVhxQzI3aTBibEJyd0J6Z0UzVi1IV1dJa2Z4WEVyRmZ4VQ?oc=5",
+          "published": "Wed, 04 Nov 2026 15:39:56 GMT",
           "popularity": 177,
-          "summary": "5N Plus Stock In Focus After Third Quarter Earnings Results &nbsp;&nbsp; Yahoo Finance"
+          "summary": "Texas Blue Wave Could Threaten 27% Of Planned U.S. Data Center Power. Here\u2019s What It Means For CoreWeave, Iren, Nebius And Other Neocloud Stocks &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "High Dividend Energy Stocks After Aramco Earnings Beat - Yahoo Finance Singapore",
-          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOakhrTmRtRmh6ZjNwRExOWHZua2JVNWNRVS1tTTFyVmVHS2JuTmhjRV9HbFFyNjluX3AtRFh1ZUpmekNqcElGY1JWVk5Ebko1RWFYb3hOZ21PWVJDQkgxUXJVS3ZadWNpTmlPMG1NQkJ6Q0tOY0FpdW5FZENMMi1hcGFBQ3dNU2ZmQ3hz?oc=5",
-          "published": "Wed, 04 Nov 2026 01:11:00 GMT",
+          "title": "AI Data Centre Stocks Fall as Democratic Midterm Victory Raises Regulatory Concerns - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNRlpzSnJQWHdLTjVNbzIwRzFETjJpTkNVSjNlYXFId19qNnB1ZVFKOEtMRk5HM3hROFk4X3E2dVpWRWRVMmN6Nkk4VlpGVjNMV3hVNFlQVklCVlVGd2xIV0JMaDE3OVFzTENOZExWR1prN1R4LUxwSEZtcEkyOVZidXphLU0xaHlMSGllZ0NfM09iYVhq?oc=5",
+          "published": "Wed, 04 Nov 2026 11:39:33 GMT",
           "popularity": 176,
-          "summary": "High Dividend Energy Stocks After Aramco Earnings Beat &nbsp;&nbsp; Yahoo Finance Singapore"
+          "summary": "AI Data Centre Stocks Fall as Democratic Midterm Victory Raises Regulatory Concerns &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Big Tech Rallies, Defense and Prison Stocks Sink: Here\u2019s What\u2019s Moving After the Democrats\u2019 Sweep - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOei1WZ25BU3dackw5ZFY1emJCcHBsdE5yTVhrTXN2a1BVMWtEYVIyOU1iYUxWN0dRaDRKbDlFQnEteWlQUjQ5MWlPazRyYTdVZkI3TjlxMHJlall0RGNKem9pdndGUUFwYmQxTWhSUmd4QVRCdUFuVXhNSHRFRjMzaFIzdDdob01IUW4tNlpXajl6ajBsT21iT2xCUUc?oc=5",
+          "published": "Wed, 04 Nov 2026 17:26:35 GMT",
+          "popularity": 169,
+          "summary": "Big Tech Rallies, Defense and Prison Stocks Sink: Here\u2019s What\u2019s Moving After the Democrats\u2019 Sweep &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Tech, AI Stocks Split After Democratic Sweep: Microsoft Jumps, Tesla and Nvidia Tank - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPdFNlSnBWU1oxVG56SkdEZEVwUmx5TWVZLWVMSFZfdDh1ZUNPQ01hZGxZcFd3Sy12SUhjcWZ2bGw5aXB2RDRzQ2FGb1dWd1gzc0lxUC0yNWJxd3UwbU56RURkb21zcm4xaFhaTnpsTnVycUlfMGUzcktyZ196ZzBWRjVkMWNSamgybTdYOWJFNk5FNlJQVGZPV3RIYnc?oc=5",
+          "published": "Wed, 04 Nov 2026 17:06:03 GMT",
+          "popularity": 164,
+          "summary": "Tech, AI Stocks Split After Democratic Sweep: Microsoft Jumps, Tesla and Nvidia Tank &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "European Stocks Rally in Wednesday Trading Following US Elections; Euro Area Inflation Rises - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQWNkYWJmX3RXYmJyLUE4bjVnWGo5amtiQXY3OHpvNnBxOFliQllqMFJrenMzOWJXTGJZTHU2djRHQjB2Vm9UdnRWWGN2R0dITGZXZU1ld2JoR3VHaTFTZ3B0OHhlY092UC1ieUlDakUwMFVCbGNRSW10ZWZzOGZacHJyVXFkZWpiWjBWbWJoRURnMDJzTFg1MlY2NzRjcm8xR1p4MktEMjFFVDRoVTVqXw?oc=5",
+          "published": "Wed, 04 Nov 2026 17:00:19 GMT",
+          "popularity": 162,
+          "summary": "European Stocks Rally in Wednesday Trading Following US Elections; Euro Area Inflation Rises &nbsp;&nbsp; Yahoo Finance"
+        },
+        {
+          "source": "Google News",
+          "title": "Stocks Rise Pre-Bell as Democrats Seen Sweeping Congress - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQLXY1VFBqNEpwcWxHMWZ2NGxtQVlGMVlPX3cwbm52V3dCWEdTckoxQ1ZZRWVzMElkdVY2bXQ0VS1JMURGU2hDLTl6OE5SczZEaEJMZm9ENkZNZ2VhVnhMU2h4b09kczZUakJyTlk3ZnMtRklxcnE1SEl1SGdIY21CT096bVkzSGlfa1pEdGM0MDJyV2ZRREVPRzM5UQ?oc=5",
+          "published": "Wed, 04 Nov 2026 12:54:33 GMT",
+          "popularity": 161,
+          "summary": "Stocks Rise Pre-Bell as Democrats Seen Sweeping Congress &nbsp;&nbsp; Yahoo Finance"
         }
       ]
     }
@@ -350,83 +350,83 @@
   "investing": [
     {
       "source": "Investing.com",
-      "title": "U.S. stock futures steady with midterms in focus; AMD rallies on strong earnings",
+      "title": "European shares jump over 1% after Democrats sweep US Congress, Novo Nordisk surges",
+      "link": "https://www.investing.com/news/stock-market-news/europe-set-to-open-lower-as-democratic-sweep-fuels-ai-regulation-fears-4997537",
+      "published": "2026-11-04 17:54:56",
+      "popularity": 80,
+      "summary": "European shares jump over 1% after Democrats sweep US Congress, Novo Nordisk surges"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Analysis-Trump\u2019s midterm drubbing demonstrates the power of data center opponents",
+      "link": "https://www.investing.com/news/stock-market-news/analysistrumps-midterm-drubbing-demonstrates-the-power-of-datacentre-opponents-4998061",
+      "published": "2026-11-04 17:42:54",
+      "popularity": 47,
+      "summary": "Analysis-Trump\u2019s midterm drubbing demonstrates the power of data center opponents"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Wall Street surges as investors cheer removal of midterms uncertainty",
       "link": "https://www.investing.com/news/stock-market-news/us-stock-futures-steady-with-midterms-in-focus-amd-rallies-on-strong-earnings-4997029",
-      "published": "2026-11-04 00:36:43",
-      "popularity": 50,
-      "summary": "U.S. stock futures steady with midterms in focus; AMD rallies on strong earnings"
+      "published": "2026-11-04 17:42:36",
+      "popularity": 31,
+      "summary": "Wall Street surges as investors cheer removal of midterms uncertainty"
     },
     {
       "source": "Investing.com",
-      "title": "LATAM Airlines trims earnings outlook as fuel costs bite",
-      "link": "https://www.investing.com/news/stock-market-news/latam-airlines-trims-earnings-outlook-as-fuel-costs-bite-4996504",
-      "published": "2026-11-04 00:24:33",
-      "popularity": 33,
-      "summary": "LATAM Airlines trims earnings outlook as fuel costs bite"
+      "title": "Kraft Heinz earnings analysis: questions answered and next catalysts",
+      "link": "https://www.investing.com/news/stock-market-news/kraft-heinz-earnings-analysis-questions-answered-and-next-catalysts-93CH-5000842",
+      "published": "2026-11-04 17:41:54",
+      "popularity": 31,
+      "summary": "Kraft Heinz earnings analysis: questions answered and next catalysts"
     },
     {
       "source": "Investing.com",
-      "title": "3M commits $7.35 billion to settle \u2019forever chemicals\u2019-related claims",
-      "link": "https://www.investing.com/news/stock-market-news/3m-to-take-58-billion-hit-under-pfas-personal-injury-settlement-4996985",
-      "published": "2026-11-04 01:18:58",
-      "popularity": 18,
-      "summary": "3M commits $7.35 billion to settle \u2019forever chemicals\u2019-related claims"
+      "title": "Datadog earnings analysis: questions answered and next catalysts",
+      "link": "https://www.investing.com/news/stock-market-news/datadog-earnings-analysis-questions-answered-and-next-catalysts-93CH-5000888",
+      "published": "2026-11-04 17:57:11",
+      "popularity": 27,
+      "summary": "Datadog earnings analysis: questions answered and next catalysts"
     },
     {
       "source": "Investing.com",
-      "title": "Japan state fund to sell JSR to Mitsui Chemicals for $8.2 bln- Reuters",
-      "link": "https://www.investing.com/news/stock-market-news/japan-state-fund-to-sell-jsr-to-mitsui-chemicals-for-82-bln-reuters-93CH-4997047",
-      "published": "2026-11-04 00:58:10",
-      "popularity": 17,
-      "summary": "Japan state fund to sell JSR to Mitsui Chemicals for $8.2 bln- Reuters"
+      "title": "Europe to invest \u20ac525 million in chip startups to catch up with US and China",
+      "link": "https://www.investing.com/news/stock-market-news/europe-to-invest-525-million-in-chip-startups-to-catch-up-with-us-and-china-5000867",
+      "published": "2026-11-04 17:48:47",
+      "popularity": 27,
+      "summary": "Europe to invest \u20ac525 million in chip startups to catch up with US and China"
     },
     {
       "source": "Investing.com",
-      "title": "Exclusive-Japan fund JIC plans to sell JSR to Mitsui Chemicals, sources say",
-      "link": "https://www.investing.com/news/stock-market-news/exclusivejapan-fund-jic-plans-to-sell-jsr-to-mitsui-chemicals-sources-say-4997042",
-      "published": "2026-11-04 00:55:19",
-      "popularity": 16,
-      "summary": "Exclusive-Japan fund JIC plans to sell JSR to Mitsui Chemicals, sources say"
+      "title": "McDonald\u2019s earnings analysis: questions answered and next catalysts",
+      "link": "https://www.investing.com/news/stock-market-news/mcdonalds-earnings-analysis-questions-answered-and-next-catalysts-93CH-5000844",
+      "published": "2026-11-04 17:42:19",
+      "popularity": 26,
+      "summary": "McDonald\u2019s earnings analysis: questions answered and next catalysts"
     },
     {
       "source": "Investing.com",
-      "title": "3M commits $7.35 bln over 9 years to settle PFAS foam injury claims",
-      "link": "https://www.investing.com/news/stock-market-news/3m-commits-735-bln-over-9-years-to-settle-pfas-foam-injury-claims-4996978",
-      "published": "2026-11-04 00:08:05",
-      "popularity": 14,
-      "summary": "3M commits $7.35 bln over 9 years to settle PFAS foam injury claims"
+      "title": "Kraft Heinz to divest North America coffee unit amid CEO turnaround efforts",
+      "link": "https://www.investing.com/news/stock-market-news/kraft-heinz-to-divest-north-america-coffee-unit-amid-cahillanes-turnaround-effort-4998915",
+      "published": "2026-11-04 18:06:56",
+      "popularity": 22,
+      "summary": "Kraft Heinz to divest North America coffee unit amid CEO turnaround efforts"
     },
     {
       "source": "Investing.com",
-      "title": "SK Hynix trapped in bear flag below Cloud resistance: Live",
-      "link": "https://www.investing.com/news/stock-market-news/sk-hynix-trapped-in-cloud-resistance-bear-flag-live-levels-93CH-4989796",
-      "published": "2026-11-04 01:05:15",
-      "popularity": 11,
-      "summary": "SK Hynix trapped in bear flag below Cloud resistance: Live"
+      "title": "CVS to break up $117 billion business, separating pharmacies from insurance; shares fall",
+      "link": "https://www.investing.com/news/stock-market-news/cvs-health-to-split-in-two-separating-pharmacy-business-from-insurance-4998559",
+      "published": "2026-11-04 18:36:54",
+      "popularity": 21,
+      "summary": "CVS to break up $117 billion business, separating pharmacies from insurance; shares fall"
     },
     {
       "source": "Investing.com",
-      "title": "CVS Health to split into two publicly traded companies by 2028, FT reports",
-      "link": "https://www.investing.com/news/stock-market-news/cvs-health-to-split-into-two-publicly-traded-companies-by-2028-ft-reports-4997046",
-      "published": "2026-11-04 00:54:07",
-      "popularity": 10,
-      "summary": "CVS Health to split into two publicly traded companies by 2028, FT reports"
-    },
-    {
-      "source": "Investing.com",
-      "title": "CVS tests breakup of retail, insurance businesses, source says",
-      "link": "https://www.investing.com/news/stock-market-news/cvs-health-explores-splitting-retail-pharmacy-insurance-businesses-ft-reports-4996836",
-      "published": "2026-11-04 00:55:04",
-      "popularity": 8,
-      "summary": "CVS tests breakup of retail, insurance businesses, source says"
-    },
-    {
-      "source": "Investing.com",
-      "title": "AbbVie expands Oxford R&D facility as part of \u00a3120 million-plus investment",
-      "link": "https://www.investing.com/news/stock-market-news/abbvie-expands-oxford-rd-facility-as-part-of-120-millionplus-investment-4996984",
-      "published": "2026-11-04 00:12:44",
-      "popularity": 7,
-      "summary": "AbbVie expands Oxford R&D facility as part of \u00a3120 million-plus investment"
+      "title": "BP to sell 5% stake in Norway\u2019s Aker BP",
+      "link": "https://www.investing.com/news/stock-market-news/bp-to-sell-5-stake-in-norways-aker-bp-93CH-5000995",
+      "published": "2026-11-04 18:44:47",
+      "popularity": 5,
+      "summary": "BP to sell 5% stake in Norway\u2019s Aker BP"
     }
   ],
   "yahoo": []
