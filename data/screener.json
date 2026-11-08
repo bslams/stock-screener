@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-08 01:21 UTC",
+  "generated_at": "2026-11-08 17:24 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -69,11 +69,11 @@
           "avg5": 9.8896
         },
         "pbv": {
-          "current": 1.2572,
+          "current": 1.2304,
           "avg5": 3.8841
         },
         "de": {
-          "current": 3.6468,
+          "current": 3.6864,
           "avg5": 7.9387
         },
         "roe": {
@@ -81,7 +81,7 @@
           "avg5": 40.0535
         },
         "roa": {
-          "current": 4.692,
+          "current": 4.91,
           "avg5": 3.3039
         },
         "revenue": {
@@ -531,7 +531,7 @@
           "avg5": 29.288
         },
         "pbv": {
-          "current": 2.3239,
+          "current": 2.3252,
           "avg5": 3.0993
         },
         "de": {
@@ -953,11 +953,11 @@
           "avg5": 9.8896
         },
         "pbv": {
-          "current": 1.2572,
+          "current": 1.2304,
           "avg5": 3.8841
         },
         "de": {
-          "current": 3.6468,
+          "current": 3.6864,
           "avg5": 7.9387
         },
         "roe": {
@@ -965,7 +965,7 @@
           "avg5": 40.0535
         },
         "roa": {
-          "current": 4.692,
+          "current": 4.91,
           "avg5": 3.3039
         },
         "revenue": {
@@ -1415,7 +1415,7 @@
           "avg5": 29.288
         },
         "pbv": {
-          "current": 2.3239,
+          "current": 2.3252,
           "avg5": 3.0993
         },
         "de": {
@@ -2465,7 +2465,7 @@
           "avg5": 173.3748
         },
         "pbv": {
-          "current": 6.7412,
+          "current": 6.7718,
           "avg5": 13.7501
         },
         "de": {
@@ -2477,7 +2477,7 @@
           "avg5": 10.6261
         },
         "roa": {
-          "current": 0.806,
+          "current": 0.424,
           "avg5": 5.1288
         },
         "revenue": {
@@ -3233,11 +3233,11 @@
           "avg5": 5.6732
         },
         "roa": {
-          "current": 2.181,
+          "current": 1.754,
           "avg5": 1.3376
         },
         "revenue": {
-          "current": 3414745088.0,
+          "current": 3235976960.0,
           "avg5": 3318037000.0
         },
         "net_profit": {
@@ -5165,7 +5165,7 @@
           "avg5": 8.7708
         },
         "roa": {
-          "current": 6.379,
+          "current": 6.451,
           "avg5": 6.732
         },
         "revenue": {
@@ -5283,19 +5283,19 @@
           "avg5": 2.3144
         },
         "de": {
-          "current": 0.1904,
+          "current": 0.6185,
           "avg5": 0.093
         },
         "roe": {
-          "current": -38.998,
+          "current": -34.502,
           "avg5": -13.8975
         },
         "roa": {
-          "current": -13.256,
+          "current": -9.96,
           "avg5": -10.3245
         },
         "revenue": {
-          "current": 2228000000.0,
+          "current": 2524999936.0,
           "avg5": 7687500000.0
         },
         "net_profit": {
@@ -5867,7 +5867,7 @@
           "avg5": 23.556
         },
         "pbv": {
-          "current": 16.097,
+          "current": 13.9488,
           "avg5": 5.8764
         },
         "de": {
@@ -6375,7 +6375,7 @@
           "avg5": 12.9565
         },
         "de": {
-          "current": 0.6754,
+          "current": 0.7371,
           "avg5": 1.6454
         },
         "roe": {
@@ -7673,19 +7673,19 @@
           "avg5": 77.4158
         },
         "pbv": {
-          "current": 12.1458,
+          "current": 12.8641,
           "avg5": 9.5394
         },
         "de": {
-          "current": 1.7238,
+          "current": 1.6717,
           "avg5": 5.9372
         },
         "roe": {
-          "current": 12.3346,
+          "current": 11.063,
           "avg5": 15.2537
         },
         "roa": {
-          "current": 1.8418,
+          "current": 3.384,
           "avg5": 1.5962
         },
         "revenue": {
@@ -8349,7 +8349,7 @@
           "avg5": 5.3831
         },
         "de": {
-          "current": 0.5747,
+          "current": 0.5712,
           "avg5": 0.4784
         },
         "roe": {
@@ -8357,7 +8357,7 @@
           "avg5": 21.4451
         },
         "roa": {
-          "current": 11.606,
+          "current": 11.212,
           "avg5": 11.0193
         },
         "revenue": {
@@ -8769,19 +8769,19 @@
           "avg5": 2.1549
         },
         "de": {
-          "current": 0.7513,
+          "current": 0.476,
           "avg5": 0.7381
         },
         "roe": {
-          "current": 8.487,
+          "current": -0.394,
           "avg5": 9.0248
         },
         "roa": {
-          "current": 2.557,
+          "current": 0.633,
           "avg5": 4.9845
         },
         "revenue": {
-          "current": 3089946880.0,
+          "current": 3504992000.0,
           "avg5": 2828959250.0
         },
         "net_profit": {
@@ -9521,23 +9521,23 @@
           "avg5": 26.6917
         },
         "pbv": {
-          "current": 1.8068,
+          "current": 1.7714,
           "avg5": 1.6603
         },
         "de": {
-          "current": 1.3543,
+          "current": 1.3735,
           "avg5": 1.1592
         },
         "roe": {
-          "current": 8.633,
+          "current": 8.879,
           "avg5": 6.2471
         },
         "roa": {
-          "current": 3.197,
+          "current": 3.244,
           "avg5": 2.1641
         },
         "revenue": {
-          "current": 9397999616.0,
+          "current": 9656000512.0,
           "avg5": 8429500000.0
         },
         "net_profit": {
@@ -10487,7 +10487,7 @@
           "avg5": 27.966
         },
         "pbv": {
-          "current": 3.965,
+          "current": 4.064,
           "avg5": 3.5291
         },
         "de": {
@@ -10617,7 +10617,7 @@
           "avg5": 2.4918
         },
         "de": {
-          "current": 0.6787,
+          "current": 0.7081,
           "avg5": 0.7149
         },
         "roe": {
@@ -10625,7 +10625,7 @@
           "avg5": 11.9329
         },
         "roa": {
-          "current": 3.236,
+          "current": 3.281,
           "avg5": 4.2079
         },
         "revenue": {
@@ -12335,15 +12335,15 @@
           "avg5": 23.9065
         },
         "pbv": {
-          "current": 3.0758,
+          "current": 3.49,
           "avg5": 3.3287
         },
         "de": {
-          "current": 0.7782,
+          "current": 1.5081,
           "avg5": 1.0091
         },
         "roe": {
-          "current": 21.122,
+          "current": 21.113,
           "avg5": 15.5464
         },
         "roa": {
@@ -12423,15 +12423,15 @@
           "avg5": 6.3604
         },
         "de": {
-          "current": 0.0379,
+          "current": 0.0575,
           "avg5": 0.0906
         },
         "roe": {
-          "current": 24.5024,
+          "current": 24.302,
           "avg5": 22.3523
         },
         "roa": {
-          "current": 15.9829,
+          "current": 13.34,
           "avg5": 14.3072
         },
         "revenue": {
@@ -12473,7 +12473,7 @@
           "avg5": -211.5838
         },
         "roa": {
-          "current": 13.851,
+          "current": 13.707,
           "avg5": 16.373
         },
         "revenue": {
@@ -13427,7 +13427,7 @@
           "avg5": 28.674
         },
         "pbv": {
-          "current": 2.081,
+          "current": 2.0723,
           "avg5": 1.8301
         },
         "de": {
@@ -14363,7 +14363,7 @@
           "avg5": -244.464
         },
         "roa": {
-          "current": 14.388,
+          "current": 13.195,
           "avg5": 14.1551
         },
         "revenue": {
@@ -14939,11 +14939,11 @@
           "avg5": 38.4536
         },
         "pbv": {
-          "current": 2.2281,
+          "current": 2.2318,
           "avg5": 2.4626
         },
         "de": {
-          "current": 0.9136,
+          "current": 0.919,
           "avg5": 0.781
         },
         "roe": {
@@ -15653,11 +15653,11 @@
           "avg5": 7.617
         },
         "pbv": {
-          "current": 1.1474,
+          "current": 1.1463,
           "avg5": 2.2304
         },
         "de": {
-          "current": 0.2628,
+          "current": 0.2666,
           "avg5": 0.5806
         },
         "roe": {
@@ -15665,7 +15665,7 @@
           "avg5": 30.4722
         },
         "roa": {
-          "current": 6.516,
+          "current": 6.505,
           "avg5": 14.6251
         },
         "revenue": {
@@ -15885,48 +15885,6 @@
         "net_profit": {
           "current": 1052000000.0,
           "avg5": 1011250000.0
-        },
-        "years": 4
-      }
-    },
-    {
-      "symbol": "DLR",
-      "name": "Digital Realty",
-      "sector": "Real Estate",
-      "peak": 188.52,
-      "peak_date": "2026-07-01",
-      "current": 174.2,
-      "drawdown_pct": 7.6,
-      "dilution_date": "2026-06-30",
-      "split_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 73.5021,
-          "avg5": 290.4204
-        },
-        "pbv": {
-          "current": 2.3851,
-          "avg5": 2.2424
-        },
-        "de": {
-          "current": 0.6908,
-          "avg5": 0.9302
-        },
-        "roe": {
-          "current": 3.339,
-          "avg5": 3.9106
-        },
-        "roa": {
-          "current": 1.585,
-          "avg5": 1.7601
-        },
-        "revenue": {
-          "current": 7080731136.0,
-          "avg5": 5459138750.0
-        },
-        "net_profit": {
-          "current": 1308589000.0,
-          "avg5": 809400250.0
         },
         "years": 4
       }
@@ -17597,7 +17555,7 @@
           "avg5": -18.9911
         },
         "roa": {
-          "current": 21.911,
+          "current": 22.052,
           "avg5": 22.3511
         },
         "revenue": {
@@ -17817,6 +17775,48 @@
         "net_profit": {
           "current": 1360000000.0,
           "avg5": 1295500000.0
+        },
+        "years": 4
+      }
+    },
+    {
+      "symbol": "DLR",
+      "name": "Digital Realty",
+      "sector": "Real Estate",
+      "peak": 180.7,
+      "peak_date": "2026-10-01",
+      "current": 174.2,
+      "drawdown_pct": 3.6,
+      "dilution_date": "2026-09-30",
+      "split_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 73.5021,
+          "avg5": 290.4204
+        },
+        "pbv": {
+          "current": 2.3851,
+          "avg5": 2.2424
+        },
+        "de": {
+          "current": 0.6908,
+          "avg5": 0.9302
+        },
+        "roe": {
+          "current": 3.339,
+          "avg5": 3.9106
+        },
+        "roa": {
+          "current": 1.585,
+          "avg5": 1.7601
+        },
+        "revenue": {
+          "current": 7080731136.0,
+          "avg5": 5459138750.0
+        },
+        "net_profit": {
+          "current": 1308589000.0,
+          "avg5": 809400250.0
         },
         "years": 4
       }
@@ -18173,19 +18173,19 @@
           "avg5": 20.0136
         },
         "pbv": {
-          "current": 4.7434,
+          "current": 4.6018,
           "avg5": 3.8434
         },
         "de": {
-          "current": 0.9447,
+          "current": 0.9171,
           "avg5": 0.7835
         },
         "roe": {
-          "current": 16.8356,
+          "current": 15.21,
           "avg5": 20.5854
         },
         "roa": {
-          "current": 7.2174,
+          "current": 7.768,
           "avg5": 9.5032
         },
         "revenue": {
@@ -18807,7 +18807,7 @@
           "avg5": 1.8437
         },
         "de": {
-          "current": 1.7799,
+          "current": 2.2377,
           "avg5": 0.6554
         },
         "roe": {
@@ -18815,11 +18815,11 @@
           "avg5": 12.7416
         },
         "roa": {
-          "current": 0.599,
+          "current": 0.6,
           "avg5": 0.5333
         },
         "revenue": {
-          "current": 82559000576.0,
+          "current": 82560000000.0,
           "avg5": 70282000000.0
         },
         "net_profit": {
@@ -18975,7 +18975,7 @@
           "avg5": 3.317
         },
         "de": {
-          "current": 1.0976,
+          "current": 1.1018,
           "avg5": 1.4719
         },
         "roe": {
@@ -18983,11 +18983,11 @@
           "avg5": 17.4938
         },
         "roa": {
-          "current": 2.288,
+          "current": 2.141,
           "avg5": 8.433
         },
         "revenue": {
-          "current": 8161999872.0,
+          "current": 8162999808.0,
           "avg5": 8226500000.0
         },
         "net_profit": {
@@ -19361,11 +19361,11 @@
           "avg5": null
         },
         "roa": {
-          "current": 3.117,
+          "current": 3.062,
           "avg5": null
         },
         "revenue": {
-          "current": 8602999808.0,
+          "current": 8584000000.0,
           "avg5": null
         },
         "net_profit": {
@@ -19437,7 +19437,7 @@
           "avg5": 8.5201
         },
         "de": {
-          "current": 0.0628,
+          "current": 0.0092,
           "avg5": 0.0628
         },
         "roe": {
@@ -19445,7 +19445,7 @@
           "avg5": 21.2993
         },
         "roa": {
-          "current": 16.44,
+          "current": 16.581,
           "avg5": 17.4579
         },
         "revenue": {
@@ -19475,15 +19475,15 @@
           "avg5": 18.8095
         },
         "pbv": {
-          "current": 19.3773,
+          "current": 18.2095,
           "avg5": 14.569
         },
         "de": {
-          "current": 5.6712,
+          "current": 5.4011,
           "avg5": 7.7282
         },
         "roe": {
-          "current": 129.347,
+          "current": 125.197,
           "avg5": 78.2852
         },
         "roa": {
@@ -19773,7 +19773,7 @@
           "avg5": 2.1249
         },
         "de": {
-          "current": 0.3039,
+          "current": 0.5423,
           "avg5": 0.3192
         },
         "roe": {
@@ -19781,7 +19781,7 @@
           "avg5": 19.0869
         },
         "roa": {
-          "current": 2.392,
+          "current": 2.41,
           "avg5": 3.6976
         },
         "revenue": {
@@ -20975,15 +20975,15 @@
       "symbol": "HLT",
       "name": "Hilton Worldwide",
       "sector": "Consumer Discretionary",
-      "peak": 370.45,
-      "peak_date": "2026-11-01",
-      "current": 370.45,
+      "peak": 376.53,
+      "peak_date": "2026-11-06",
+      "current": 376.53,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 49.9933,
+          "current": 50.8138,
           "avg5": 39.2844
         },
         "pbv": {
@@ -21377,7 +21377,7 @@
           "avg5": -341.1404
         },
         "roa": {
-          "current": 20.093,
+          "current": 20.229,
           "avg5": 24.6353
         },
         "revenue": {
@@ -21408,7 +21408,7 @@
         },
         "pbv": {
           "current": 8.3757,
-          "avg5": 10.7115
+          "avg5": 10.7119
         },
         "de": {
           "current": 0.2847,
