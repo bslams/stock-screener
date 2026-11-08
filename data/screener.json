@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-07 17:11 UTC",
+  "generated_at": "2026-11-08 01:21 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -20975,15 +20975,15 @@
       "symbol": "HLT",
       "name": "Hilton Worldwide",
       "sector": "Consumer Discretionary",
-      "peak": 376.53,
-      "peak_date": "2026-11-06",
-      "current": 376.53,
+      "peak": 370.45,
+      "peak_date": "2026-11-01",
+      "current": 370.45,
       "drawdown_pct": 0.0,
       "dilution_date": null,
       "split_date": null,
       "fundamentals": {
         "pe": {
-          "current": 50.8138,
+          "current": 49.9933,
           "avg5": 39.2844
         },
         "pbv": {
