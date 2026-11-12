@@ -19,6 +19,18 @@ export async function fetchChart(symbol, tf = "1wk") {
   return body;
 }
 
+// EPS (quarterly/annual/TTM) and Trailing/Forward P/E history for a symbol.
+export async function fetchValuation(symbol) {
+  const res = await fetch(`/api/valuation?symbol=${encodeURIComponent(symbol)}`, {
+    cache: "no-store",
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body || body.error) {
+    throw new Error((body && body.error) || `valuation for ${symbol} not found`);
+  }
+  return body;
+}
+
 // Universe-wide % change vs previous day/week/month/year (or `from`, an
 // optional YYYY-MM-DD custom comparison date).
 export async function fetchPerformance(from = "") {

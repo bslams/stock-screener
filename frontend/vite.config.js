@@ -53,6 +53,21 @@ function apiDevMiddleware() {
         }
       });
 
+      server.middlewares.use("/api/valuation", async (req, res) => {
+        try {
+          const { getValuationData } = await import("./api/_lib/valuationData.js");
+          const url = new URL(req.url, "http://localhost");
+          const data = await getValuationData(url.searchParams.get("symbol"));
+          res.setHeader("Content-Type", "application/json");
+          res.statusCode = data.error ? (data.error.startsWith("no data") ? 404 : 400) : 200;
+          res.end(JSON.stringify(data));
+        } catch (err) {
+          res.statusCode = 500;
+          res.setHeader("Content-Type", "application/json");
+          res.end(JSON.stringify({ error: String(err?.message || err) }));
+        }
+      });
+
       server.middlewares.use("/api/chart", async (req, res) => {
         try {
           const { getChartData } = await import("./api/_lib/chartData.js");

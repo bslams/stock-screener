@@ -1,6 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createChart, CrosshairMode } from "lightweight-charts";
 import { ema, macd, rsi, vpvr, cdcActionZone, CDC_ZONE_COLORS } from "../lib/indicators.js";
+import { fetchValuation } from "../api.js";
+import { buildTtm, stepOnto, lerpOnto, derivedPE, derivedPB, lagSeries } from "../lib/valuation.js";
+
+// Fixed flex weights for the fundamentals panes appended below RSI.
+const EPS_FLEX = 0.15;
+const PE_FLEX = 0.15;
+const PB_FLEX = 0.15;
 
 const CHART_BG = "#0e1117";
 const GRID = "#1c2230";
@@ -39,6 +46,14 @@ export default function ChartView({ data, criteria }) {
   const pricePaneRef = useRef(null);
   const macdPaneRef = useRef(null);
   const rsiPaneRef = useRef(null);
+  const epsRef = useRef(null);
+  const peRef = useRef(null);
+  const epsPaneRef = useRef(null);
+  const pePaneRef = useRef(null);
+  const pbRef = useRef(null);
+  const pbPaneRef = useRef(null);
+  const [valuation, setValuation] = useState(null);
+  const [valuationError, setValuationError] = useState(null);
   const vpvrCanvasRef = useRef(null);
   const containerRef = useRef(null);
   const objs = useRef({});
@@ -88,14 +103,26 @@ export default function ChartView({ data, criteria }) {
     rsiSeries.createPriceLine({ price: 70, color: "#e01b24", lineStyle: 2, lineWidth: 1 });
     rsiSeries.createPriceLine({ price: 30, color: "#26a269", lineStyle: 2, lineWidth: 1 });
 
+    const epsChart = createChart(epsRef.current, baseOptions(100));
+    const epsQSeries = epsChart.addLineSeries({ color: "#26a269", lineWidth: 1, priceLineVisible: false });
+    const epsTtmSeries = epsChart.addLineSeries({ color: "#f5c518", lineWidth: 1, priceLineVisible: false });
+
+    const peChart = createChart(peRef.current, baseOptions(100));
+    const peDerivedSeries = peChart.addLineSeries({ color: "#58a6ff", lineWidth: 1, priceLineVisible: false });
+    const peForwardSeries = peChart.addLineSeries({ color: "#c678dd", lineWidth: 1, priceLineVisible: false });
+
+    const pbChart = createChart(pbRef.current, baseOptions(100));
+    const pbSeries = pbChart.addLineSeries({ color: "#2ec4b6", lineWidth: 1, priceLineVisible: false });
+
     objs.current = {
-      priceChart, macdChart, rsiChart,
+      priceChart, macdChart, rsiChart, epsChart, peChart, pbChart,
       candleSeries, emaFastSeries, emaSlowSeries,
       macdHist, macdLineS, macdSignalS, rsiSeries,
+      epsQSeries, epsTtmSeries, peDerivedSeries, peForwardSeries, pbSeries,
     };
 
-    // Sync time scales across the three panes.
-    const charts = [priceChart, macdChart, rsiChart];
+    // Sync time scales across all panes.
+    const charts = [priceChart, macdChart, rsiChart, epsChart, peChart, pbChart];
     let syncing = false;
     const sync = (src) => (range) => {
       if (syncing || !range) return;
@@ -121,6 +148,9 @@ export default function ChartView({ data, criteria }) {
         [priceChart, pricePaneRef.current],
         [macdChart, macdPaneRef.current],
         [rsiChart, rsiPaneRef.current],
+        [epsChart, epsPaneRef.current],
+        [peChart, pePaneRef.current],
+        [pbChart, pbPaneRef.current],
       ];
       for (const [chart, pane] of panes) {
         if (!pane) continue;
@@ -135,19 +165,58 @@ export default function ChartView({ data, criteria }) {
       redrawVPVR();
     });
     ro.observe(containerRef.current);
-    [pricePaneRef, macdPaneRef, rsiPaneRef].forEach((r) => {
+    [pricePaneRef, macdPaneRef, rsiPaneRef, epsPaneRef, pePaneRef, pbPaneRef].forEach((r) => {
       if (r.current) ro.observe(r.current);
     });
     applySizes();
 
     return () => {
       ro.disconnect();
-      priceChart.remove();
-      macdChart.remove();
-      rsiChart.remove();
+      charts.forEach((c) => c.remove());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.symbol]);
+
+  // Fetch EPS / P/E history for the selected symbol.
+  useEffect(() => {
+    let cancelled = false;
+    setValuation(null);
+    setValuationError(null);
+    fetchValuation(data.symbol)
+      .then((v) => !cancelled && setValuation(v))
+      .catch((e) => !cancelled && setValuationError(e.message));
+    return () => { cancelled = true; };
+  }, [data.symbol]);
+
+  // Push EPS / P/E series, mapped onto candle times so the panes stay
+  // aligned (by logical index) with the price chart.
+  useEffect(() => {
+    const o = objs.current;
+    if (!o.epsChart) return;
+    const times = data.candles.map((c) => c.time);
+    const closes = data.candles.map((c) => c.close);
+    const toLine = (arr) =>
+      arr.map((v, i) => (v == null ? { time: times[i] } : { time: times[i], value: v }));
+
+    if (!valuation) {
+      [o.epsQSeries, o.epsTtmSeries, o.peDerivedSeries, o.peForwardSeries, o.pbSeries]
+        .forEach((sr) => sr.setData(times.map((time) => ({ time }))));
+    } else {
+      const ttmSeries = buildTtm(valuation);
+      o.epsQSeries.setData(toLine(lerpOnto(times, valuation.eps_quarterly)));
+      o.epsTtmSeries.setData(toLine(lerpOnto(times, ttmSeries)));
+      // Price-derived P/E uses the last *reported* TTM EPS (no look-ahead).
+      o.peDerivedSeries.setData(toLine(derivedPE(closes, stepOnto(times, lagSeries(ttmSeries)))));
+      o.peForwardSeries.setData(toLine(lerpOnto(times, valuation.pe_forward)));
+      o.pbSeries.setData(toLine(derivedPB(closes, stepOnto(times, lagSeries(valuation.bvps)))));
+    }
+    const range = o.priceChart.timeScale().getVisibleLogicalRange();
+    if (range) {
+      o.epsChart.timeScale().setVisibleLogicalRange(range);
+      o.peChart.timeScale().setVisibleLogicalRange(range);
+      o.pbChart.timeScale().setVisibleLogicalRange(range);
+    }
+  }, [data, valuation]);
 
   // Keep latest data/criteria available to async redraw callbacks.
   const dataRef = useRef(data);
@@ -171,7 +240,9 @@ export default function ChartView({ data, criteria }) {
         metas.forEach((m) => (metaTotal += m.clientHeight || 0));
       } catch (err) {}
       const dividerTotal = DIVIDER_TOTAL; // using larger divider height
-      const available = Math.max(1, h - metaTotal - dividerTotal);
+      const fundamentalsPx =
+        (epsPaneRef.current?.clientHeight || 0) + (pePaneRef.current?.clientHeight || 0) + (pbPaneRef.current?.clientHeight || 0);
+      const available = Math.max(1, h - metaTotal - dividerTotal - fundamentalsPx);
 
       // current pixels for panes
       const cur = {
@@ -351,7 +422,8 @@ export default function ChartView({ data, criteria }) {
         flexDirection: "column",
         width: "100%",
         height: "100%",
-        overflow: "hidden",
+        overflowX: "hidden",
+        overflowY: "auto",
       }}
     >
       <div className="meta" style={{ flex: "0 0 auto", padding: "6px 16px" }}>
@@ -436,6 +508,27 @@ export default function ChartView({ data, criteria }) {
       <div className="meta" style={{ flex: "0 0 auto", padding: "2px 16px" }}>RSI ({criteria.rsiPeriod})</div>
       <div ref={rsiPaneRef} style={{ flex: `${proportions.rsi} 1 0`, minHeight: 80, overflow: "hidden" }}>
         <div ref={rsiRef} />
+      </div>
+      <div className="meta" style={{ flex: "0 0 auto", padding: "2px 16px" }}>
+        EPS — <span style={{ color: "#26a269" }}>Quarterly</span> ·{" "}
+        <span style={{ color: "#f5c518" }}>TTM</span>
+        {valuationError && <span style={{ color: "#ff6b6b" }}> · {valuationError}</span>}
+      </div>
+      <div ref={epsPaneRef} style={{ flex: `${EPS_FLEX} 1 0`, minHeight: 90, flexShrink: 0, overflow: "hidden" }}>
+        <div ref={epsRef} />
+      </div>
+      <div className="meta" style={{ flex: "0 0 auto", padding: "2px 16px" }}>
+        P/E — <span style={{ color: "#58a6ff" }}>Trailing</span> ·{" "}
+        <span style={{ color: "#c678dd" }}>Forward (reported)</span>
+      </div>
+      <div ref={pePaneRef} style={{ flex: `${PE_FLEX} 1 0`, minHeight: 90, flexShrink: 0, overflow: "hidden" }}>
+        <div ref={peRef} />
+      </div>
+      <div className="meta" style={{ flex: "0 0 auto", padding: "2px 16px" }}>
+        P/BV — <span style={{ color: "#2ec4b6" }}>Price ÷ Book Value per Share</span>
+      </div>
+      <div ref={pbPaneRef} style={{ flex: `${PB_FLEX} 1 0`, minHeight: 90, flexShrink: 0, overflow: "hidden" }}>
+        <div ref={pbRef} />
       </div>
     </div>
   );

@@ -261,6 +261,7 @@ export default function App() {
             onMouseDown={chartResizer.onMouseDown}
           />
 
+
           <div className="results-section" style={{ flex: "1 1 auto", overflow: "hidden" }}>
             <div className="section-title">
               Screener Results ({rows.length}) — current &amp; 5-year average
