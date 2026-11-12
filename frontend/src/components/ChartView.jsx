@@ -1,32 +1,53 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createChart, CrosshairMode } from "lightweight-charts";
 import { ema, macd, rsi, vpvr, cdcActionZone, CDC_ZONE_COLORS } from "../lib/indicators.js";
 import { fetchValuation } from "../api.js";
 import { buildTtm, stepOnto, lerpOnto, derivedPE, derivedPB, lagSeries } from "../lib/valuation.js";
 
-// Fixed flex weights for the fundamentals panes appended below RSI.
-const EPS_FLEX = 0.15;
-const PE_FLEX = 0.15;
-const PB_FLEX = 0.15;
-
 const CHART_BG = "#0e1117";
 const GRID = "#1c2230";
 const TEXT = "#8b949e";
 
-// Height of each draggable divider (must match the inline flex basis below,
-// otherwise the panes are sized against a wrong "available" height and the
-// bottom of each chart -- including its time axis -- gets clipped).
-const DIVIDER_PX = 14;
-const DIVIDER_TOTAL = DIVIDER_PX * 2;
-
-// Reserving the same price-scale width on every pane keeps the three time
-// axes pixel-aligned even though price/MACD/RSI values have very different
-// label widths.
+// Same price-scale width on every pane keeps all time axes pixel-aligned.
 const PRICE_SCALE_MIN_WIDTH = 80;
 
-// Default zoom: 5 years back for every timeframe (clamped to the symbol's
-// available history -- recent listings like VLTO have less than that).
+// Default zoom: 5 years back (clamped to the symbol's available history).
 const DEFAULT_VISIBLE_DAYS = 5 * 365;
+
+const TIMEFRAME_OPTIONS = [
+  { value: "1d", label: "D", title: "Day" },
+  { value: "1wk", label: "W", title: "Week" },
+  { value: "1mo", label: "M", title: "Month" },
+];
+
+// Optional indicator panes shown under the price chart (user-selectable).
+const PANES = [
+  { key: "macd", label: "MACD" },
+  { key: "rsi", label: "RSI" },
+  { key: "eps", label: "EPS" },
+  { key: "pe", label: "P/E" },
+  { key: "pb", label: "P/BV" },
+];
+const ALL_KEYS = ["price", ...PANES.map((p) => p.key)];
+const PANES_KEY = "chart_panes_v1";
+const PRICE_WEIGHT_KEY = "chart_price_weight_v1";
+const DEFAULT_PANES = ["macd", "rsi"];
+const DEFAULT_PRICE_WEIGHT = 3;
+
+const COLORS = {
+  up: "#26a269",
+  down: "#e01b24",
+  emaFast: "#f5c518",
+  emaSlow: "#58a6ff",
+  macd: "#58a6ff",
+  signal: "#f5c518",
+  rsi: "#c678dd",
+  epsQ: "#26a269",
+  epsTtm: "#f5c518",
+  pe: "#58a6ff",
+  peFwd: "#c678dd",
+  pb: "#2ec4b6",
+};
 
 function baseOptions(height) {
   return {
@@ -39,159 +60,232 @@ function baseOptions(height) {
   };
 }
 
-export default function ChartView({ data, criteria }) {
-  const priceRef = useRef(null);
-  const macdRef = useRef(null);
-  const rsiRef = useRef(null);
-  const pricePaneRef = useRef(null);
-  const macdPaneRef = useRef(null);
-  const rsiPaneRef = useRef(null);
-  const epsRef = useRef(null);
-  const peRef = useRef(null);
-  const epsPaneRef = useRef(null);
-  const pePaneRef = useRef(null);
-  const pbRef = useRef(null);
-  const pbPaneRef = useRef(null);
-  const [valuation, setValuation] = useState(null);
-  const [valuationError, setValuationError] = useState(null);
-  const vpvrCanvasRef = useRef(null);
+function loadJSON(key, fallback, validate) {
+  try {
+    const v = JSON.parse(localStorage.getItem(key));
+    if (validate(v)) return v;
+  } catch {}
+  return fallback;
+}
+
+// lightweight-charts reports string dates back as {year, month, day}.
+function timeKey(t) {
+  if (t == null) return null;
+  if (typeof t === "string") return t;
+  if (typeof t === "object" && t.year) {
+    return `${t.year}-${String(t.month).padStart(2, "0")}-${String(t.day).padStart(2, "0")}`;
+  }
+  return null;
+}
+
+// Value at the hovered bar, or the latest non-null value when not hovering.
+function valAt(arr, idx) {
+  if (!arr) return null;
+  if (idx != null) return arr[idx] ?? null;
+  for (let i = arr.length - 1; i >= 0; i--) if (arr[i] != null) return arr[i];
+  return null;
+}
+
+const f2 = (v) => (v == null || Number.isNaN(v) ? "–" : Number(v).toFixed(2));
+
+function Legend({ items }) {
+  return (
+    <span className="pane-legend">
+      {items.map(([label, value, color]) => (
+        <span key={label} style={{ color }}>
+          {label} <b>{value}</b>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export default function ChartView({ data, criteria, onTimeframeChange, onCriteriaChange, loading }) {
   const containerRef = useRef(null);
+  const vpvrCanvasRef = useRef(null);
   const objs = useRef({});
 
-  // use proportions so layout remains responsive. Proportions sum to 1.
-  const DEFAULT_PROPORTIONS = { price: 0.6, macd: 0.2, rsi: 0.2 };
-  const STORAGE_KEY = "chart_heights_v1"; // still reuse key (stores proportions)
+  // One wrapper (sized by flex) + one chart host per pane.
+  const wrap = {
+    price: useRef(null), macd: useRef(null), rsi: useRef(null),
+    eps: useRef(null), pe: useRef(null), pb: useRef(null),
+  };
+  const host = {
+    price: useRef(null), macd: useRef(null), rsi: useRef(null),
+    eps: useRef(null), pe: useRef(null), pb: useRef(null),
+  };
 
-  // load persisted proportions (fractions) if available
-  const [proportions, setProportions] = useState(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed.price === "number") return parsed;
-      }
-    } catch (e) {
-      // ignore
-    }
-    return DEFAULT_PROPORTIONS;
-  });
-
-  const proportionsRef = useRef(proportions);
-
-  // Expand the chart stack to fill the whole browser window (Esc to exit).
+  const [panes, setPanes] = useState(() =>
+    loadJSON(PANES_KEY, DEFAULT_PANES, (v) => Array.isArray(v) && v.every((k) => PANES.some((p) => p.key === k)))
+  );
+  const [priceWeight, setPriceWeight] = useState(() =>
+    loadJSON(PRICE_WEIGHT_KEY, DEFAULT_PRICE_WEIGHT, (v) => typeof v === "number" && v > 0)
+  );
   const [expanded, setExpanded] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [valuation, setValuation] = useState(null);
+  const [valuationError, setValuationError] = useState(null);
+  const [hoverTime, setHoverTime] = useState(null);
+
+  // Latest data/criteria for async callbacks (VPVR redraw).
+  const dataRef = useRef(data);
+  const criteriaRef = useRef(criteria);
+  dataRef.current = data;
+  criteriaRef.current = criteria;
+
   useEffect(() => {
-    if (!expanded) return;
-    const onKey = (e) => { if (e.key === "Escape") setExpanded(false); };
+    try { localStorage.setItem(PANES_KEY, JSON.stringify(panes)); } catch {}
+  }, [panes]);
+  useEffect(() => {
+    try { localStorage.setItem(PRICE_WEIGHT_KEY, JSON.stringify(priceWeight)); } catch {}
+  }, [priceWeight]);
+
+  // Esc exits full-window mode / closes settings.
+  useEffect(() => {
+    if (!expanded && !settingsOpen) return;
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      if (settingsOpen) setSettingsOpen(false);
+      else setExpanded(false);
+    };
     document.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const prev = document.body.style.overflow;
+    if (expanded) document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prev;
     };
-  }, [expanded]);
+  }, [expanded, settingsOpen]);
 
-  const [draggingDivider, setDraggingDivider] = useState(null);
-  const [lastY, setLastY] = useState(0);
+  // ---- derived series (computed in render so legends/chips stay in sync) ----
+  const times = useMemo(() => data.candles.map((c) => c.time), [data]);
+  const closes = useMemo(() => data.candles.map((c) => c.close), [data]);
+  const idxByTime = useMemo(() => new Map(times.map((t, i) => [t, i])), [times]);
 
-  // Build / rebuild charts when the selected symbol changes.
+  const ind = useMemo(() => {
+    const m = macd(closes);
+    return {
+      emaFast: ema(closes, criteria.emaFast),
+      emaSlow: ema(closes, criteria.emaSlow),
+      macdLine: m.macdLine,
+      signal: m.signalLine,
+      hist: m.hist,
+      rsi: rsi(closes, criteria.rsiPeriod),
+    };
+  }, [closes, criteria.emaFast, criteria.emaSlow, criteria.rsiPeriod]);
+
+  const fund = useMemo(() => {
+    if (!valuation || valuation.symbol !== data.symbol) return null;
+    const ttm = buildTtm(valuation);
+    return {
+      epsQ: lerpOnto(times, valuation.eps_quarterly),
+      epsTtm: lerpOnto(times, ttm),
+      // Price-derived ratios use the last *reported* figures (no look-ahead).
+      pe: derivedPE(closes, stepOnto(times, lagSeries(ttm))),
+      peFwd: lerpOnto(times, valuation.pe_forward),
+      pb: derivedPB(closes, stepOnto(times, lagSeries(valuation.bvps || []))),
+    };
+  }, [valuation, data.symbol, times, closes]);
+
+  // ---- build charts once per symbol ----
   useEffect(() => {
-    // create charts with a safe default height; ResizeObserver will apply real sizes
-    const priceChart = createChart(priceRef.current, baseOptions(200));
-    const macdChart = createChart(macdRef.current, baseOptions(120));
-    const rsiChart = createChart(rsiRef.current, baseOptions(120));
+    const charts = {};
+    for (const k of ALL_KEYS) charts[k] = createChart(host[k].current, baseOptions(k === "price" ? 240 : 100));
 
-    const candleSeries = priceChart.addCandlestickSeries({
-      upColor: "#26a269", downColor: "#e01b24",
-      wickUpColor: "#26a269", wickDownColor: "#e01b24", borderVisible: false,
+    const s = {};
+    s.candle = charts.price.addCandlestickSeries({
+      upColor: COLORS.up, downColor: COLORS.down,
+      wickUpColor: COLORS.up, wickDownColor: COLORS.down, borderVisible: false,
     });
-    const emaFastSeries = priceChart.addLineSeries({ color: "#f5c518", lineWidth: 2, priceLineVisible: false });
-    const emaSlowSeries = priceChart.addLineSeries({ color: "#58a6ff", lineWidth: 2, priceLineVisible: false });
+    s.emaFast = charts.price.addLineSeries({ color: COLORS.emaFast, lineWidth: 2, priceLineVisible: false });
+    s.emaSlow = charts.price.addLineSeries({ color: COLORS.emaSlow, lineWidth: 2, priceLineVisible: false });
 
-    const macdHist = macdChart.addHistogramSeries({ priceLineVisible: false });
-    const macdLineS = macdChart.addLineSeries({ color: "#58a6ff", lineWidth: 1, priceLineVisible: false });
-    const macdSignalS = macdChart.addLineSeries({ color: "#f5c518", lineWidth: 1, priceLineVisible: false });
+    s.macdHist = charts.macd.addHistogramSeries({ priceLineVisible: false });
+    s.macdLine = charts.macd.addLineSeries({ color: COLORS.macd, lineWidth: 1, priceLineVisible: false });
+    s.signal = charts.macd.addLineSeries({ color: COLORS.signal, lineWidth: 1, priceLineVisible: false });
 
-    const rsiSeries = rsiChart.addLineSeries({ color: "#c678dd", lineWidth: 1, priceLineVisible: false });
-    rsiSeries.createPriceLine({ price: 70, color: "#e01b24", lineStyle: 2, lineWidth: 1 });
-    rsiSeries.createPriceLine({ price: 30, color: "#26a269", lineStyle: 2, lineWidth: 1 });
+    s.rsi = charts.rsi.addLineSeries({ color: COLORS.rsi, lineWidth: 1, priceLineVisible: false });
+    s.rsi.createPriceLine({ price: 70, color: COLORS.down, lineStyle: 2, lineWidth: 1 });
+    s.rsi.createPriceLine({ price: 30, color: COLORS.up, lineStyle: 2, lineWidth: 1 });
 
-    const epsChart = createChart(epsRef.current, baseOptions(100));
-    const epsQSeries = epsChart.addLineSeries({ color: "#26a269", lineWidth: 1, priceLineVisible: false });
-    const epsTtmSeries = epsChart.addLineSeries({ color: "#f5c518", lineWidth: 1, priceLineVisible: false });
+    s.epsQ = charts.eps.addLineSeries({ color: COLORS.epsQ, lineWidth: 1, priceLineVisible: false });
+    s.epsTtm = charts.eps.addLineSeries({ color: COLORS.epsTtm, lineWidth: 1, priceLineVisible: false });
 
-    const peChart = createChart(peRef.current, baseOptions(100));
-    const peDerivedSeries = peChart.addLineSeries({ color: "#58a6ff", lineWidth: 1, priceLineVisible: false });
-    const peForwardSeries = peChart.addLineSeries({ color: "#c678dd", lineWidth: 1, priceLineVisible: false });
+    s.pe = charts.pe.addLineSeries({ color: COLORS.pe, lineWidth: 1, priceLineVisible: false });
+    s.peFwd = charts.pe.addLineSeries({ color: COLORS.peFwd, lineWidth: 1, priceLineVisible: false });
 
-    const pbChart = createChart(pbRef.current, baseOptions(100));
-    const pbSeries = pbChart.addLineSeries({ color: "#2ec4b6", lineWidth: 1, priceLineVisible: false });
+    s.pb = charts.pb.addLineSeries({ color: COLORS.pb, lineWidth: 1, priceLineVisible: false });
 
-    objs.current = {
-      priceChart, macdChart, rsiChart, epsChart, peChart, pbChart,
-      candleSeries, emaFastSeries, emaSlowSeries,
-      macdHist, macdLineS, macdSignalS, rsiSeries,
-      epsQSeries, epsTtmSeries, peDerivedSeries, peForwardSeries, pbSeries,
-    };
+    objs.current = { charts, s };
+    const list = Object.values(charts);
 
-    // Sync time scales across all panes.
-    const charts = [priceChart, macdChart, rsiChart, epsChart, peChart, pbChart];
+    // Sync visible range across panes.
     let syncing = false;
     const sync = (src) => (range) => {
       if (syncing || !range) return;
       syncing = true;
-      charts.forEach((c) => { if (c !== src) c.timeScale().setVisibleLogicalRange(range); });
+      list.forEach((c) => { if (c !== src) c.timeScale().setVisibleLogicalRange(range); });
       syncing = false;
     };
-    charts.forEach((c) => c.timeScale().subscribeVisibleLogicalRangeChange(sync(c)));
+    list.forEach((c) => c.timeScale().subscribeVisibleLogicalRangeChange(sync(c)));
 
-    // VPVR overlay redraw hook.
-    const redrawVPVR = () => drawVPVR(objs.current, vpvrCanvasRef.current, priceRef.current, criteriaRef.current, dataRef.current);
-    priceChart.timeScale().subscribeVisibleLogicalRangeChange(redrawVPVR);
-    objs.current.redrawVPVR = redrawVPVR;
+    // Sync crosshair across panes + drive the hover legends.
+    const anchor = { price: s.candle, macd: s.macdLine, rsi: s.rsi, eps: s.epsTtm, pe: s.pe, pb: s.pb };
+    let xsync = false;
+    for (const [k, c] of Object.entries(charts)) {
+      c.subscribeCrosshairMove((param) => {
+        if (xsync) return;
+        xsync = true;
+        const t = param?.time;
+        for (const [k2, c2] of Object.entries(charts)) {
+          if (k2 === k) continue;
+          try {
+            if (t == null) c2.clearCrosshairPosition();
+            else c2.setCrosshairPosition(NaN, t, anchor[k2]);
+          } catch {}
+        }
+        xsync = false;
+        setHoverTime(timeKey(t));
+      });
+    }
 
-    // Size each chart from the *measured* height of its pane wrapper. The
-    // panes are laid out by flex (proportions below), so deriving heights
-    // from arithmetic instead drifted out of sync with the real layout and
-    // clipped the bottom of each chart -- which is where the time axis of
-    // the price pane lives, making it invisible until the user resized.
+    const redrawVPVR = () =>
+      drawVPVR(objs.current, vpvrCanvasRef.current, host.price.current, criteriaRef.current, dataRef.current);
+    charts.price.timeScale().subscribeVisibleLogicalRangeChange(redrawVPVR);
+
+    // Size every visible pane from its flex wrapper; re-align ranges when a
+    // pane becomes visible again (hidden panes keep their chart instance).
     const applySizes = () => {
-      const w = pricePaneRef.current?.clientWidth || priceRef.current?.clientWidth || 600;
-      const panes = [
-        [priceChart, pricePaneRef.current],
-        [macdChart, macdPaneRef.current],
-        [rsiChart, rsiPaneRef.current],
-        [epsChart, epsPaneRef.current],
-        [peChart, pePaneRef.current],
-        [pbChart, pbPaneRef.current],
-      ];
-      for (const [chart, pane] of panes) {
-        if (!pane) continue;
-        const height = Math.max(40, Math.floor(pane.clientHeight));
-        chart.applyOptions({ width: w, height });
+      for (const k of ALL_KEYS) {
+        const el = wrap[k].current;
+        if (!el || el.offsetParent === null) continue;
+        const w = el.clientWidth;
+        const h = Math.max(40, Math.floor(el.clientHeight));
+        if (w > 0) charts[k].applyOptions({ width: w, height: h });
       }
+      const range = charts.price.timeScale().getVisibleLogicalRange();
+      if (range) list.forEach((c) => { if (c !== charts.price) c.timeScale().setVisibleLogicalRange(range); });
     };
     objs.current.applySizes = applySizes;
+    objs.current.redrawVPVR = redrawVPVR;
 
     const ro = new ResizeObserver(() => {
       applySizes();
       redrawVPVR();
     });
     ro.observe(containerRef.current);
-    [pricePaneRef, macdPaneRef, rsiPaneRef, epsPaneRef, pePaneRef, pbPaneRef].forEach((r) => {
-      if (r.current) ro.observe(r.current);
-    });
+    ALL_KEYS.forEach((k) => wrap[k].current && ro.observe(wrap[k].current));
     applySizes();
 
     return () => {
       ro.disconnect();
-      charts.forEach((c) => c.remove());
+      list.forEach((c) => c.remove());
+      objs.current = {};
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.symbol]);
 
-  // Fetch EPS / P/E history for the selected symbol.
+  // ---- fetch fundamentals for EPS / P/E / P/BV ----
   useEffect(() => {
     let cancelled = false;
     setValuation(null);
@@ -202,381 +296,317 @@ export default function ChartView({ data, criteria }) {
     return () => { cancelled = true; };
   }, [data.symbol]);
 
-  // Push EPS / P/E series, mapped onto candle times so the panes stay
-  // aligned (by logical index) with the price chart.
+  // Whitespace for null values keeps every pane on the same bars as price.
+  const toLine = (arr) => arr.map((v, i) => (v == null ? { time: times[i] } : { time: times[i], value: v }));
+
+  // ---- push price + technical indicators ----
   useEffect(() => {
     const o = objs.current;
-    if (!o.epsChart) return;
-    const times = data.candles.map((c) => c.time);
-    const closes = data.candles.map((c) => c.close);
-    const toLine = (arr) =>
-      arr.map((v, i) => (v == null ? { time: times[i] } : { time: times[i], value: v }));
-
-    if (!valuation) {
-      [o.epsQSeries, o.epsTtmSeries, o.peDerivedSeries, o.peForwardSeries, o.pbSeries]
-        .forEach((sr) => sr.setData(times.map((time) => ({ time }))));
-    } else {
-      const ttmSeries = buildTtm(valuation);
-      o.epsQSeries.setData(toLine(lerpOnto(times, valuation.eps_quarterly)));
-      o.epsTtmSeries.setData(toLine(lerpOnto(times, ttmSeries)));
-      // Price-derived P/E uses the last *reported* TTM EPS (no look-ahead).
-      o.peDerivedSeries.setData(toLine(derivedPE(closes, stepOnto(times, lagSeries(ttmSeries)))));
-      o.peForwardSeries.setData(toLine(lerpOnto(times, valuation.pe_forward)));
-      o.pbSeries.setData(toLine(derivedPB(closes, stepOnto(times, lagSeries(valuation.bvps)))));
-    }
-    const range = o.priceChart.timeScale().getVisibleLogicalRange();
-    if (range) {
-      o.epsChart.timeScale().setVisibleLogicalRange(range);
-      o.peChart.timeScale().setVisibleLogicalRange(range);
-      o.pbChart.timeScale().setVisibleLogicalRange(range);
-    }
-  }, [data, valuation]);
-
-  // Keep latest data/criteria available to async redraw callbacks.
-  const dataRef = useRef(data);
-  const criteriaRef = useRef(criteria);
-  dataRef.current = data;
-  criteriaRef.current = criteria;
-
-  // Handle divider dragging for independent chart resizing
-  useEffect(() => {
-    if (!draggingDivider) return;
-
-    const handleMouseMove = (e) => {
-      const deltaY = e.clientY - lastY;
-      setLastY(e.clientY);
-
-      // compute available vertical space (exclude metas & dividers)
-      const h = containerRef.current?.clientHeight || 0;
-      let metaTotal = 0;
-      try {
-        const metas = containerRef.current.querySelectorAll(".meta");
-        metas.forEach((m) => (metaTotal += m.clientHeight || 0));
-      } catch (err) {}
-      const dividerTotal = DIVIDER_TOTAL; // using larger divider height
-      const fundamentalsPx =
-        (epsPaneRef.current?.clientHeight || 0) + (pePaneRef.current?.clientHeight || 0) + (pbPaneRef.current?.clientHeight || 0);
-      const available = Math.max(1, h - metaTotal - dividerTotal - fundamentalsPx);
-
-      // current pixels for panes
-      const cur = {
-        price: Math.floor(available * proportionsRef.current.price),
-        macd: Math.floor(available * proportionsRef.current.macd),
-        rsi: Math.floor(available * proportionsRef.current.rsi),
-      };
-
-      const MIN = { price: 120, macd: 80, rsi: 80 };
-
-      let newPx = { ...cur };
-      if (draggingDivider === "price-macd") {
-        newPx.price = Math.max(MIN.price, cur.price + deltaY);
-        newPx.macd = Math.max(MIN.macd, cur.macd - deltaY);
-      } else if (draggingDivider === "macd-rsi") {
-        newPx.macd = Math.max(MIN.macd, cur.macd + deltaY);
-        newPx.rsi = Math.max(MIN.rsi, cur.rsi - deltaY);
-      }
-
-      // ensure total doesn't exceed available; if so, clamp
-      let sum = newPx.price + newPx.macd + newPx.rsi;
-      if (sum > available) {
-        // reduce proportionally from those above min
-        let over = sum - available;
-        const adjustable = [
-          { k: "price", v: newPx.price, min: MIN.price },
-          { k: "macd", v: newPx.macd, min: MIN.macd },
-          { k: "rsi", v: newPx.rsi, min: MIN.rsi },
-        ];
-        let totalAdjustable = adjustable.reduce((s, a) => s + Math.max(0, a.v - a.min), 0);
-        if (totalAdjustable > 0) {
-          for (const a of adjustable) {
-            const canReduce = Math.max(0, a.v - a.min);
-            const take = Math.min(canReduce, Math.floor((canReduce / totalAdjustable) * over));
-            newPx[a.k] = a.v - take;
-            over -= take;
-          }
-        }
-      }
-
-      // convert back to proportions and save
-      const newProportions = {
-        price: newPx.price / available,
-        macd: newPx.macd / available,
-        rsi: newPx.rsi / available,
-      };
-      const s = newProportions.price + newProportions.macd + newProportions.rsi || 1;
-      const normalized = { price: newProportions.price / s, macd: newProportions.macd / s, rsi: newProportions.rsi / s };
-      proportionsRef.current = normalized;
-      setProportions(normalized);
-    };
-
-    const handleMouseUp = () => {
-      setDraggingDivider(null);
-      document.body.style.cursor = "auto";
-      document.body.style.userSelect = "auto";
-    };
-
-    document.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("mouseup", handleMouseUp);
-
-    return () => {
-      document.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseup", handleMouseUp);
-    };
-  }, [draggingDivider, lastY]);
-
-  // When heights change (e.g. from dragging), update chart sizes immediately
-  useEffect(() => {
-    const o = objs.current;
-    if (!o || !o.priceChart) return;
-    // keep ref in sync
-    proportionsRef.current = proportions;
-
-    // Re-measure after the browser has applied the new flex sizes.
-    requestAnimationFrame(() => {
-      if (o.applySizes) o.applySizes();
-      if (o.redrawVPVR) o.redrawVPVR();
-    });
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(proportions));
-    } catch (e) {}
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [proportions.price, proportions.macd, proportions.rsi]);
-
-  // Recompute + push series whenever data or criteria change.
-  useEffect(() => {
-    const o = objs.current;
-    if (!o.candleSeries) return;
+    if (!o.s) return;
+    const { s } = o;
     const candles = data.candles;
-    const closes = candles.map((c) => c.close);
-    const times = candles.map((c) => c.time);
-
     if (criteria.cdcActionZone) {
       const { zones, buy, sell } = cdcActionZone(closes);
-      o.candleSeries.setData(candles.map((c, i) => {
+      s.candle.setData(candles.map((c, i) => {
         const color = CDC_ZONE_COLORS[zones[i]] || CDC_ZONE_COLORS.neutral;
-        return {
-          time: c.time, open: c.open, high: c.high, low: c.low, close: c.close,
-          color, wickColor: color, borderColor: color,
-        };
+        return { time: c.time, open: c.open, high: c.high, low: c.low, close: c.close, color, wickColor: color, borderColor: color };
       }));
-      o.candleSeries.setMarkers(
-        candles.reduce((acc, c, i) => {
-          if (buy[i]) acc.push({ time: c.time, position: "belowBar", color: CDC_ZONE_COLORS.green, shape: "arrowUp", text: "BUY" });
-          if (sell[i]) acc.push({ time: c.time, position: "aboveBar", color: CDC_ZONE_COLORS.red, shape: "arrowDown", text: "SELL" });
-          return acc;
-        }, [])
-      );
+      s.candle.setMarkers(candles.reduce((acc, c, i) => {
+        if (buy[i]) acc.push({ time: c.time, position: "belowBar", color: CDC_ZONE_COLORS.green, shape: "arrowUp", text: "BUY" });
+        if (sell[i]) acc.push({ time: c.time, position: "aboveBar", color: CDC_ZONE_COLORS.red, shape: "arrowDown", text: "SELL" });
+        return acc;
+      }, []));
     } else {
-      o.candleSeries.setData(candles.map((c) => ({
-        time: c.time, open: c.open, high: c.high, low: c.low, close: c.close,
-      })));
-      o.candleSeries.setMarkers([]);
+      s.candle.setData(candles.map((c) => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
+      s.candle.setMarkers([]);
     }
-
-    // Warm-up bars (EMA/MACD/RSI have none for the first N candles) are
-    // emitted as *whitespace* points rather than dropped: every pane must
-    // share the same first bar, otherwise a synced logical range maps to
-    // different dates per pane and the RSI/MACD time axes drift out of
-    // alignment with the price chart.
-    const toLine = (arr) =>
-      arr.map((v, i) => (v == null ? { time: times[i] } : { time: times[i], value: v }));
-
-    o.emaFastSeries.setData(toLine(ema(closes, criteria.emaFast)));
-    o.emaSlowSeries.setData(toLine(ema(closes, criteria.emaSlow)));
-
-    const m = macd(closes);
-    o.macdLineS.setData(toLine(m.macdLine));
-    o.macdSignalS.setData(toLine(m.signalLine));
-    o.macdHist.setData(
-      m.hist.map((v, i) =>
-        v == null
-          ? { time: times[i] }
-          : { time: times[i], value: v, color: v >= 0 ? "#26a269" : "#e01b24" }
-      )
-    );
-
-    o.rsiSeries.setData(toLine(rsi(closes, criteria.rsiPeriod)));
-
-    // Default-zoom to the last 5 years for every timeframe even though the
-    // full warm-up history is loaded -- this keeps EMA/RSI/MACD correctly
-    // converged (like TradingView) while the user can still scroll back.
-    // The window is clamped to the symbol's own history: recent listings
-    // (e.g. VLTO, first traded 2023) have less than 5 years of candles and a
-    // `from` before their first bar renders an empty chart.
-    const ts = o.priceChart.timeScale();
-    if (times.length) {
-      const firstTime = times[0];
-      const lastTime = times[times.length - 1];
-      const fromDate = new Date(
-        new Date(lastTime).getTime() - DEFAULT_VISIBLE_DAYS * 86400000
-      )
-        .toISOString()
-        .slice(0, 10);
-      if (fromDate <= firstTime) {
-        ts.fitContent();
-      } else {
-        try {
-          ts.setVisibleRange({ from: fromDate, to: lastTime });
-        } catch (e) {
-          ts.fitContent();
-        }
-      }
-    } else {
-      ts.fitContent();
-    }
+    s.emaFast.setData(toLine(ind.emaFast));
+    s.emaSlow.setData(toLine(ind.emaSlow));
+    s.macdLine.setData(toLine(ind.macdLine));
+    s.signal.setData(toLine(ind.signal));
+    s.macdHist.setData(ind.hist.map((v, i) =>
+      v == null ? { time: times[i] } : { time: times[i], value: v, color: v >= 0 ? COLORS.up : COLORS.down }
+    ));
+    s.rsi.setData(toLine(ind.rsi));
     if (o.redrawVPVR) requestAnimationFrame(o.redrawVPVR);
-  }, [data, criteria.emaFast, criteria.emaSlow, criteria.rsiPeriod, criteria.vpvrRows, criteria.cdcActionZone]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, ind, criteria.cdcActionZone]);
+
+  // ---- default zoom when a new dataset loads ----
+  useEffect(() => {
+    const o = objs.current;
+    if (!o.charts) return;
+    const ts = o.charts.price.timeScale();
+    if (!times.length) return ts.fitContent();
+    const first = times[0];
+    const last = times[times.length - 1];
+    const from = new Date(Date.parse(last) - DEFAULT_VISIBLE_DAYS * 86400000).toISOString().slice(0, 10);
+    if (from <= first) ts.fitContent();
+    else {
+      try { ts.setVisibleRange({ from, to: last }); } catch { ts.fitContent(); }
+    }
+  }, [data, times]);
+
+  // ---- push fundamentals ----
+  useEffect(() => {
+    const o = objs.current;
+    if (!o.s) return;
+    const { s, charts } = o;
+    const blank = times.map((time) => ({ time }));
+    s.epsQ.setData(fund ? toLine(fund.epsQ) : blank);
+    s.epsTtm.setData(fund ? toLine(fund.epsTtm) : blank);
+    s.pe.setData(fund ? toLine(fund.pe) : blank);
+    s.peFwd.setData(fund ? toLine(fund.peFwd) : blank);
+    s.pb.setData(fund ? toLine(fund.pb) : blank);
+    const range = charts.price.timeScale().getVisibleLogicalRange();
+    if (range) ["eps", "pe", "pb"].forEach((k) => charts[k].timeScale().setVisibleLogicalRange(range));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fund, times]);
+
+  // Re-measure when panes are toggled / resized, and redraw VPVR on row change.
+  useEffect(() => {
+    const o = objs.current;
+    requestAnimationFrame(() => {
+      o.applySizes && o.applySizes();
+      o.redrawVPVR && o.redrawVPVR();
+    });
+  }, [panes, priceWeight, expanded, criteria.vpvrRows]);
+
+  // ---- drag the divider under the price pane to resize it ----
+  const startPriceDrag = (e) => {
+    e.preventDefault();
+    const priceEl = wrap.price.current;
+    const others = panes.map((k) => wrap[k].current).filter(Boolean);
+    if (!priceEl || !others.length) return;
+    const h0 = priceEl.clientHeight;
+    const s0 = others.reduce((sum, el) => sum + el.clientHeight, 0);
+    const n = others.length;
+    const y0 = e.clientY;
+    const move = (ev) => {
+      const dy = ev.clientY - y0;
+      const ph = Math.max(140, h0 + dy);
+      const oh = Math.max(n * 60, s0 - (ph - h0));
+      setPriceWeight(Math.min(20, Math.max(0.5, (ph * n) / oh)));
+    };
+    const up = () => {
+      document.removeEventListener("mousemove", move);
+      document.removeEventListener("mouseup", up);
+      document.body.style.cursor = "";
+      document.body.style.userSelect = "";
+    };
+    document.body.style.cursor = "row-resize";
+    document.body.style.userSelect = "none";
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseup", up);
+  };
+
+  const togglePane = (k) =>
+    setPanes((cur) => (cur.includes(k) ? cur.filter((x) => x !== k) : PANES.map((p) => p.key).filter((x) => x === k || cur.includes(x))));
+
+  const setNum = (key) => (e) => {
+    const v = e.target.value;
+    onCriteriaChange && onCriteriaChange({ [key]: v === "" ? "" : Math.round(Number(v) * 100) / 100 });
+  };
+
+  // ---- legends ----
+  const hIdx = hoverTime != null ? idxByTime.get(hoverTime) ?? null : null;
+  const bar = data.candles[hIdx ?? data.candles.length - 1];
+  const legends = {
+    price: bar && (
+      <Legend items={[
+        ["O", f2(bar.open), TEXT], ["H", f2(bar.high), TEXT], ["L", f2(bar.low), TEXT], ["C", f2(bar.close), "#e6edf3"],
+        [`EMA ${criteria.emaFast}`, f2(valAt(ind.emaFast, hIdx)), COLORS.emaFast],
+        [`EMA ${criteria.emaSlow}`, f2(valAt(ind.emaSlow, hIdx)), COLORS.emaSlow],
+      ]} />
+    ),
+    macd: <Legend items={[["MACD", f2(valAt(ind.macdLine, hIdx)), COLORS.macd], ["Signal", f2(valAt(ind.signal, hIdx)), COLORS.signal], ["Hist", f2(valAt(ind.hist, hIdx)), TEXT]]} />,
+    rsi: <Legend items={[[`RSI ${criteria.rsiPeriod}`, f2(valAt(ind.rsi, hIdx)), COLORS.rsi]]} />,
+    eps: <Legend items={[["Quarterly", f2(valAt(fund?.epsQ, hIdx)), COLORS.epsQ], ["TTM", f2(valAt(fund?.epsTtm, hIdx)), COLORS.epsTtm]]} />,
+    pe: <Legend items={[["Trailing", f2(valAt(fund?.pe, hIdx)), COLORS.pe], ["Forward", f2(valAt(fund?.peFwd, hIdx)), COLORS.peFwd]]} />,
+    pb: <Legend items={[["P/BV", f2(valAt(fund?.pb, hIdx)), COLORS.pb]]} />,
+  };
+
+  // Header chips: latest valuation snapshot.
+  const chips = [
+    ["P/E", valAt(fund?.pe, null)],
+    ["Fwd P/E", valAt(fund?.peFwd, null)],
+    ["P/BV", valAt(fund?.pb, null)],
+    ["EPS TTM", valAt(fund?.epsTtm, null)],
+  ];
+
+  const tf = criteria.timeframe || "1wk";
 
   return (
     <div
-      className="charts"
+      className={`chart-view${expanded ? " expanded" : ""}`}
       ref={containerRef}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        width: "100%",
-        height: "100%",
-        overflowX: "hidden",
-        overflowY: "auto",
-        ...(expanded
-          ? { position: "fixed", inset: 0, width: "100vw", height: "100vh", zIndex: 1000, background: CHART_BG }
-          : null),
-      }}
     >
-      <div className="meta" style={{ flex: "0 0 auto", padding: "6px 16px", position: "relative", paddingRight: 48 }}>
-        <button
-          type="button"
-          onClick={() => setExpanded((v) => !v)}
-          title={expanded ? "Exit full screen (Esc)" : "Expand chart to full screen"}
-          aria-label={expanded ? "Exit full screen" : "Expand chart to full screen"}
-          style={{
-            position: "absolute", top: 4, right: 12, width: 26, height: 22,
-            display: "flex", alignItems: "center", justifyContent: "center",
-            background: "transparent", border: "1px solid var(--border)", borderRadius: 4,
-            color: "var(--text)", cursor: "pointer", padding: 0,
-          }}
-        >
-          {expanded ? (
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" />
-            </svg>
-          ) : (
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6" />
-            </svg>
+      {/* ---------- header ---------- */}
+      <div className="chart-header">
+        <div className="chart-title">
+          <b>{data.symbol}</b>
+          <span className="muted">{data.name}</span>
+          {typeof data.stats?.drawdown_pct === "number" && (
+            <span className="chip danger" title={`Peak ${data.stats.peak} on ${data.stats.peak_date}`}>
+              −{data.stats.drawdown_pct}% from peak
+            </span>
           )}
-        </button>
-        <b>{data.symbol}</b> — {data.name} · {data.timeframe_label || "Week"} ·
-        Drawdown{" "}
-        <span style={{ color: "#ff6b6b" }}>{data.stats?.drawdown_pct}%</span>{" "}
-        (peak {data.stats?.peak} on {data.stats?.peak_date})
-        {data.stats?.dilution_date && (
-          <span style={{ color: "#f5c518" }}>
-            {" "}
-            · post-dilution since {data.stats.dilution_date}
-          </span>
+          {data.stats?.dilution_date && (
+            <span className="chip warn">post-dilution since {data.stats.dilution_date}</span>
+          )}
+          {chips.map(([label, v]) => (
+            <span key={label} className="chip" title={`Latest ${label}`}>
+              {label} <b>{f2(v)}</b>
+            </span>
+          ))}
+          {valuationError && <span className="chip danger" title={valuationError}>fundamentals unavailable</span>}
+        </div>
+
+        <div className="chart-tools">
+          <div className="seg" role="group" aria-label="Indicator panes">
+            {PANES.map((p) => (
+              <button
+                key={p.key}
+                type="button"
+                className={panes.includes(p.key) ? "on" : ""}
+                aria-pressed={panes.includes(p.key)}
+                title={`${panes.includes(p.key) ? "Hide" : "Show"} ${p.label}`}
+                onClick={() => togglePane(p.key)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="seg" role="group" aria-label="Timeframe">
+            {TIMEFRAME_OPTIONS.map((o) => (
+              <button
+                key={o.value}
+                type="button"
+                className={tf === o.value ? "on" : ""}
+                aria-pressed={tf === o.value}
+                title={o.title}
+                onClick={() => tf !== o.value && onTimeframeChange && onTimeframeChange(o.value)}
+              >
+                {o.label}
+              </button>
+            ))}
+          </div>
+
+          <div style={{ position: "relative" }}>
+            <button
+              type="button"
+              className={`icon-btn${settingsOpen ? " on" : ""}`}
+              title="Chart settings"
+              aria-label="Chart settings"
+              aria-expanded={settingsOpen}
+              onClick={() => setSettingsOpen((v) => !v)}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </button>
+            {settingsOpen && (
+              <>
+                <div className="popover-backdrop" onClick={() => setSettingsOpen(false)} />
+                <div className="popover" role="dialog" aria-label="Chart settings">
+                  <div className="popover-title">Chart settings</div>
+                  <label>EMA Fast<input type="number" min="1" step="1" value={criteria.emaFast} onChange={setNum("emaFast")} /></label>
+                  <label>EMA Slow<input type="number" min="1" step="1" value={criteria.emaSlow} onChange={setNum("emaSlow")} /></label>
+                  <label>RSI Period<input type="number" min="2" step="1" value={criteria.rsiPeriod} onChange={setNum("rsiPeriod")} /></label>
+                  <label>VPVR Rows<input type="number" min="10" max="500" step="1" value={criteria.vpvrRows} onChange={setNum("vpvrRows")} /></label>
+                  <label className="row">
+                    <input
+                      type="checkbox"
+                      checked={!!criteria.cdcActionZone}
+                      onChange={(e) => onCriteriaChange && onCriteriaChange({ cdcActionZone: e.target.checked })}
+                    />
+                    CDC Action Zone candles
+                  </label>
+                  <button type="button" className="link-btn" onClick={() => { setPanes(DEFAULT_PANES); setPriceWeight(DEFAULT_PRICE_WEIGHT); }}>
+                    Reset pane layout
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setExpanded((v) => !v)}
+            title={expanded ? "Exit full screen (Esc)" : "Expand chart to full screen"}
+            aria-label={expanded ? "Exit full screen" : "Expand chart to full screen"}
+          >
+            {expanded ? (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" />
+              </svg>
+            ) : (
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6" />
+              </svg>
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* ---------- panes ---------- */}
+      <div className="pane-stack">
+        <div className="pane-label">{legends.price}</div>
+        <div ref={wrap.price} className="pane" style={{ flex: `${priceWeight} 1 0`, minHeight: 160, position: "relative" }}>
+          <div ref={host.price} />
+          <canvas ref={vpvrCanvasRef} style={{ position: "absolute", top: 0, left: 0, pointerEvents: "none" }} />
+        </div>
+
+        {panes.length > 0 && (
+          <div
+            className="pane-divider"
+            role="separator"
+            aria-orientation="horizontal"
+            title="Drag to resize · double-click to reset"
+            onMouseDown={startPriceDrag}
+            onDoubleClick={() => setPriceWeight(DEFAULT_PRICE_WEIGHT)}
+          >
+            <span />
+          </div>
         )}
+
+        {PANES.map((p) => {
+          const visible = panes.includes(p.key);
+          return (
+            <React.Fragment key={p.key}>
+              <div className="pane-label" style={{ display: visible ? undefined : "none" }}>
+                <span className="pane-name">{p.label}</span>
+                {legends[p.key]}
+                <button type="button" className="pane-close" title={`Hide ${p.label}`} onClick={() => togglePane(p.key)}>×</button>
+              </div>
+              <div
+                ref={wrap[p.key]}
+                className="pane"
+                style={{ flex: "1 1 0", minHeight: 90, display: visible ? undefined : "none" }}
+              >
+                <div ref={host[p.key]} />
+              </div>
+            </React.Fragment>
+          );
+        })}
       </div>
-      <div ref={pricePaneRef} style={{ position: "relative", flex: `${proportions.price} 1 0`, minHeight: 140, overflow: "hidden" }}>
-        <div ref={priceRef} />
-        <canvas
-          ref={vpvrCanvasRef}
-          style={{ position: "absolute", top: 0, left: 0, pointerEvents: "none" }}
-        />
-      </div>
-      {/* Divider between Price and MACD */}
-      <div
-        role="separator"
-        aria-orientation="horizontal"
-        tabIndex={0}
-        aria-label="Resize price and MACD"
-        style={{
-          flex: "0 0 14px",
-          background: "transparent",
-          cursor: "row-resize",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transition: draggingDivider === "price-macd" ? "none" : "background 0.2s",
-        }}
-        onMouseDown={(e) => {
-          setDraggingDivider("price-macd");
-          setLastY(e.clientY);
-          document.body.style.cursor = "row-resize";
-          document.body.style.userSelect = "none";
-        }}
-        onDoubleClick={() => {
-          setProportions(DEFAULT_PROPORTIONS);
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_PROPORTIONS)); } catch (e) {}
-        }}
-      >
-        <div style={{ width: 36, height: 6, borderRadius: 3, background: draggingDivider === "price-macd" ? "var(--accent)" : "var(--border)" }} />
-      </div>
-      <div className="meta" style={{ flex: "0 0 auto", padding: "2px 16px" }}>MACD (12, 26, 9)</div>
-      <div ref={macdPaneRef} style={{ flex: `${proportions.macd} 1 0`, minHeight: 80, overflow: "hidden" }}>
-        <div ref={macdRef} />
-      </div>
-      {/* Divider between MACD and RSI */}
-      <div
-        role="separator"
-        aria-orientation="horizontal"
-        tabIndex={0}
-        aria-label="Resize MACD and RSI"
-        style={{
-          flex: "0 0 14px",
-          background: "transparent",
-          cursor: "row-resize",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          transition: draggingDivider === "macd-rsi" ? "none" : "background 0.2s",
-        }}
-        onMouseDown={(e) => {
-          setDraggingDivider("macd-rsi");
-          setLastY(e.clientY);
-          document.body.style.cursor = "row-resize";
-          document.body.style.userSelect = "none";
-        }}
-        onDoubleClick={() => {
-          setProportions(DEFAULT_PROPORTIONS);
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_PROPORTIONS)); } catch (e) {}
-        }}
-      >
-        <div style={{ width: 36, height: 6, borderRadius: 3, background: draggingDivider === "macd-rsi" ? "var(--accent)" : "var(--border)" }} />
-      </div>
-      <div className="meta" style={{ flex: "0 0 auto", padding: "2px 16px" }}>RSI ({criteria.rsiPeriod})</div>
-      <div ref={rsiPaneRef} style={{ flex: `${proportions.rsi} 1 0`, minHeight: 80, overflow: "hidden" }}>
-        <div ref={rsiRef} />
-      </div>
-      <div className="meta" style={{ flex: "0 0 auto", padding: "2px 16px" }}>
-        EPS — <span style={{ color: "#26a269" }}>Quarterly</span> ·{" "}
-        <span style={{ color: "#f5c518" }}>TTM</span>
-        {valuationError && <span style={{ color: "#ff6b6b" }}> · {valuationError}</span>}
-      </div>
-      <div ref={epsPaneRef} style={{ flex: `${EPS_FLEX} 1 0`, minHeight: 90, flexShrink: 0, overflow: "hidden" }}>
-        <div ref={epsRef} />
-      </div>
-      <div className="meta" style={{ flex: "0 0 auto", padding: "2px 16px" }}>
-        P/E — <span style={{ color: "#58a6ff" }}>Trailing</span> ·{" "}
-        <span style={{ color: "#c678dd" }}>Forward (reported)</span>
-      </div>
-      <div ref={pePaneRef} style={{ flex: `${PE_FLEX} 1 0`, minHeight: 90, flexShrink: 0, overflow: "hidden" }}>
-        <div ref={peRef} />
-      </div>
-      <div className="meta" style={{ flex: "0 0 auto", padding: "2px 16px" }}>
-        P/BV — <span style={{ color: "#2ec4b6" }}>Price ÷ Book Value per Share</span>
-      </div>
-      <div ref={pbPaneRef} style={{ flex: `${PB_FLEX} 1 0`, minHeight: 90, flexShrink: 0, overflow: "hidden" }}>
-        <div ref={pbRef} />
-      </div>
+
+      {loading && (
+        <div className="chart-loading" aria-live="polite">
+          <span className="spinner" /> Loading…
+        </div>
+      )}
     </div>
   );
 }
 
-// Draws horizontal VPVR bars on an overlay canvas aligned to the price scale.
-// Green bars = bullish volume, Red bars = bearish volume, stacked horizontally
+// Horizontal VPVR bars on an overlay canvas aligned to the price scale.
+// Green = bullish volume, red = bearish volume, stacked horizontally.
 function drawVPVR(o, canvas, container, criteria, data) {
-  if (!o.candleSeries || !canvas || !container) return;
+  if (!o.s || !o.charts || !canvas || !container) return;
   const w = container.clientWidth;
   const h = container.clientHeight;
   if (!w || !h) return;
@@ -589,48 +619,38 @@ function drawVPVR(o, canvas, container, criteria, data) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
 
-  // "Visible Range" means visible: scope VPVR to whatever's actually on
-  // screen, not the full loaded history (now that Day candles include a
-  // decade of warm-up data for correct EMA/RSI/MACD, not just ~2y).
-  let visibleCandles = data.candles;
+  // Scope VPVR to the visible range only.
+  let visible = data.candles;
   try {
-    const range = o.priceChart.timeScale().getVisibleLogicalRange();
+    const range = o.charts.price.timeScale().getVisibleLogicalRange();
     if (range && data.candles.length) {
       const from = Math.max(0, Math.floor(range.from));
       const to = Math.min(data.candles.length - 1, Math.ceil(range.to));
-      if (to > from) visibleCandles = data.candles.slice(from, to + 1);
+      if (to > from) visible = data.candles.slice(from, to + 1);
     }
-  } catch (e) {
-    // ignore -- fall back to the full candle set
-  }
+  } catch {}
 
-  const { bins, max } = vpvr(visibleCandles, criteria.vpvrRows);
+  const { bins, max } = vpvr(visible, criteria.vpvrRows);
   if (!bins.length || !max) return;
-
-  const maxBarW = w * 0.22; // occupy left ~22% of the chart width
+  const maxBarW = w * 0.22;
+  const barH = Math.max(1, (h / bins.length) * 0.9);
 
   for (const b of bins) {
-    const y = o.candleSeries.priceToCoordinate(b.price);
-    if (y == null) continue;
-
-    const barH = Math.max(1, (h / bins.length) * 0.9);
     if (!b.volume) continue;
-
-    let xPos = 0; // current x position for stacking
-
-    // Draw bullish (up) volume in green
+    const y = o.s.candle.priceToCoordinate(b.price);
+    if (y == null) continue;
+    let x = 0;
     if (b.upVol > 0) {
-      const barW = (b.upVol / max) * maxBarW;
-      ctx.fillStyle = "#26a269"; // bullish green, solid
-      ctx.fillRect(xPos, y - barH / 2, barW, barH);
-      xPos += barW;
+      const bw = (b.upVol / max) * maxBarW;
+      ctx.fillStyle = "#26a269";
+      ctx.fillRect(x, y - barH / 2, bw, barH);
+      x += bw;
     }
-
-    // Draw bearish (down) volume in red, stacked right after green
     if (b.downVol > 0) {
-      const barW = (b.downVol / max) * maxBarW;
-      ctx.fillStyle = "#e01b24"; // bearish red, solid
-      ctx.fillRect(xPos, y - barH / 2, barW, barH);
+      const bw = (b.downVol / max) * maxBarW;
+      ctx.fillStyle = "#e01b24";
+      ctx.fillRect(x, y - barH / 2, bw, barH);
     }
   }
 }
+

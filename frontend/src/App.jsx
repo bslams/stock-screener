@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fetchScreener, fetchChart, fetchNews } from "./api.js";
-import { useResizer, useVerticalResizer } from "./hooks/useResizer.js";
-import CriteriaPanel from "./components/CriteriaPanel.jsx";
+import CriteriaPanel, { FILTER_KEYS } from "./components/CriteriaPanel.jsx";
 import ResultsTable from "./components/ResultsTable.jsx";
 import ChartView from "./components/ChartView.jsx";
 import BacktestPanel from "./components/BacktestPanel.jsx";
@@ -22,9 +21,18 @@ const DEFAULT_CRITERIA = {
   roeMin: "",
   roaMin: "",
   netProfitMin: "", // in $ billions
-  // Search filter
   search: "",
 };
+
+const CRITERIA_KEY = "criteria_v1";
+const LAST_SYMBOL_KEY = "last_symbol_v1";
+
+const TABS = [
+  { key: "backtest", label: "Backtest" },
+  { key: "movers", label: "Movers" },
+  { key: "news", label: "News" },
+  { key: "table", label: "Full table" },
+];
 
 function fnum(v) {
   return typeof v === "number" && isFinite(v);
@@ -42,55 +50,112 @@ function passMin(val, bound) {
 function matchesSearch(row, searchTerm) {
   if (!searchTerm) return true;
   const term = searchTerm.toLowerCase();
-  const symbol = (row.symbol || "").toLowerCase();
-  const name = (row.name || "").toLowerCase();
-  const sector = (row.sector || "").toLowerCase();
-  return symbol.includes(term) || name.includes(term) || sector.includes(term);
+  return (
+    (row.symbol || "").toLowerCase().includes(term) ||
+    (row.name || "").toLowerCase().includes(term) ||
+    (row.sector || "").toLowerCase().includes(term)
+  );
+}
+
+function load(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw == null ? fallback : JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+}
+
+// Drag-to-resize a panel dimension (persisted). `invert` makes dragging
+// left/up grow the panel (for panels anchored right/bottom).
+function useDragSize(storageKey, initial, { min, max, axis = "x", invert = false }) {
+  const [size, setSize] = useState(() => {
+    const v = load(storageKey, initial);
+    return typeof v === "number" ? v : initial;
+  });
+  const [dragging, setDragging] = useState(false);
+  useEffect(() => save(storageKey, size), [storageKey, size]);
+
+  const onMouseDown = useCallback((e) => {
+    e.preventDefault();
+    const start = axis === "x" ? e.clientX : e.clientY;
+    const s0 = size;
+    setDragging(true);
+    const move = (ev) => {
+      const d = (axis === "x" ? ev.clientX : ev.clientY) - start;
+      const lim = typeof max === "function" ? max() : max;
+      setSize(Math.min(lim, Math.max(min, s0 + (invert ? -d : d))));
+    };
+    const up = () => {
+      setDragging(false);
+      document.removeEventListener("mousemove", move);
+      document.removeEventListener("mouseup", up);
+      document.body.style.cursor = "";
+      document.body.style.userSelect = "";
+    };
+    document.body.style.cursor = axis === "x" ? "col-resize" : "row-resize";
+    document.body.style.userSelect = "none";
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseup", up);
+  }, [axis, invert, max, min, size]);
+
+  return [size, onMouseDown, dragging, setSize];
+}
+
+function useMediaQuery(q) {
+  const [m, setM] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(q);
+    const on = (e) => setM(e.matches);
+    mq.addEventListener ? mq.addEventListener("change", on) : mq.addListener(on);
+    return () => (mq.removeEventListener ? mq.removeEventListener("change", on) : mq.removeListener(on));
+  }, [q]);
+  return m;
 }
 
 export default function App() {
   const [screener, setScreener] = useState(null);
   const [news, setNews] = useState(null);
   const [error, setError] = useState(null);
-  const [criteria, setCriteria] = useState(DEFAULT_CRITERIA);
-  const [selected, setSelected] = useState(null);
+  const [criteria, setCriteria] = useState(() => ({ ...DEFAULT_CRITERIA, ...load(CRITERIA_KEY, {}), search: "" }));
+  const [selected, setSelected] = useState(() => load(LAST_SYMBOL_KEY, null));
   const [chart, setChart] = useState(null);
+  const [chartLoading, setChartLoading] = useState(false);
   const [chartError, setChartError] = useState(null);
 
-  // Horizontal resizer (sidebar width)
-  const sidebarResizer = useResizer(770, 250, null);
+  const wide = useMediaQuery("(min-width: 1280px)");
+  const narrow = useMediaQuery("(max-width: 900px)");
+  const [filtersOpen, setFiltersOpen] = useState(() => load("filters_open_v1", wide));
+  useEffect(() => save("filters_open_v1", filtersOpen), [filtersOpen]);
 
-  // Detect small screens so inline px width doesn't break CSS media queries
-  const [isMobile, setIsMobile] = useState(
-    typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches
-  );
+  const [tab, setTab] = useState(() => load("bottom_tab_v1", "backtest"));
+  const [bottomCollapsed, setBottomCollapsed] = useState(() => load("bottom_collapsed_v1", false));
+  useEffect(() => save("bottom_tab_v1", tab), [tab]);
+  useEffect(() => save("bottom_collapsed_v1", bottomCollapsed), [bottomCollapsed]);
 
+  const centerRef = useRef(null);
+  const [resultsW, onResultsDrag, resultsDragging] = useDragSize("results_width_v1", 380, {
+    min: 260, max: () => Math.max(320, window.innerWidth * 0.5), axis: "x", invert: true,
+  });
+  const [bottomH, onBottomDrag, bottomDragging] = useDragSize("bottom_height_v1", 280, {
+    min: 120, max: () => Math.max(200, (centerRef.current?.clientHeight || 800) - 220), axis: "y", invert: true,
+  });
+
+  // Persist criteria (minus the transient search) and the last symbol.
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const m = window.matchMedia("(max-width: 768px)");
-    const onChange = (e) => setIsMobile(e.matches);
-
-    if (m.addEventListener) {
-      m.addEventListener("change", onChange);
-      return () => m.removeEventListener("change", onChange);
-    } else {
-      m.addListener(onChange);
-      return () => m.removeListener(onChange);
-    }
-  }, []);
-
-  // Vertical resizer (chart height)
-  const chartResizer = useVerticalResizer("60%", 150);
-
-  // Vertical resizer (performance/movers panel vs news in the sidebar)
-  const sidebarPerfResizer = useVerticalResizer("40%", 160);
+    const { search, ...rest } = criteria;
+    save(CRITERIA_KEY, rest);
+  }, [criteria]);
+  useEffect(() => { if (selected) save(LAST_SYMBOL_KEY, selected); }, [selected]);
 
   useEffect(() => {
     fetchScreener().then(setScreener).catch((e) => setError(e.message));
     fetchNews().then(setNews).catch(() => {});
   }, []);
 
-  // Full S&P 500 ticker list (unfiltered) for the basket backtest.
   const universeSymbols = useMemo(
     () => (screener?.all || []).map((r) => r.symbol).filter(Boolean),
     [screener]
@@ -102,37 +167,36 @@ export default function App() {
       if (!matchesSearch(r, criteria.search)) return false;
       if (r.drawdown_pct < criteria.threshold) return false;
       const f = r.fundamentals || {};
-      const pe = f.pe && f.pe.current;
-      const de = f.de && f.de.current;
-      const roe = f.roe && f.roe.current;
-      const roa = f.roa && f.roa.current;
-      const np = f.net_profit && f.net_profit.current;
-      if (!passMax(pe, criteria.peMax)) return false;
-      if (!passMax(de, criteria.deMax)) return false;
-      if (!passMin(roe, criteria.roeMin)) return false;
-      if (!passMin(roa, criteria.roaMin)) return false;
-      const npBound =
-        criteria.netProfitMin === "" ? "" : Number(criteria.netProfitMin) * 1e9;
-      if (!passMin(np, npBound)) return false;
+      if (!passMax(f.pe?.current, criteria.peMax)) return false;
+      if (!passMax(f.de?.current, criteria.deMax)) return false;
+      if (!passMin(f.roe?.current, criteria.roeMin)) return false;
+      if (!passMin(f.roa?.current, criteria.roaMin)) return false;
+      const npBound = criteria.netProfitMin === "" ? "" : Number(criteria.netProfitMin) * 1e9;
+      if (!passMin(f.net_profit?.current, npBound)) return false;
       return true;
     });
   }, [screener, criteria]);
 
   const matchSymbols = useMemo(() => new Set(rows.map((r) => r.symbol)), [rows]);
+  const activeFilters = FILTER_KEYS.filter((k) => String(criteria[k]) !== String(DEFAULT_CRITERIA[k])).length;
 
+  // Default to the first match if nothing (valid) is selected.
   useEffect(() => {
-    if (!selected && rows.length) setSelected(rows[0].symbol);
-  }, [rows, selected]);
+    if (!screener) return;
+    const exists = selected && screener.all.some((r) => r.symbol === selected);
+    if (!exists && rows.length) setSelected(rows[0].symbol);
+  }, [rows, selected, screener]);
 
+  // Load chart; keep the previous chart visible (dimmed) while loading.
   useEffect(() => {
     if (!selected) return;
-    setChart(null);
+    let cancelled = false;
+    setChartLoading(true);
     setChartError(null);
     fetchChart(selected, criteria.timeframe)
       .then((c) => {
-        // The on-demand chart API only returns price candles; stock name,
-        // drawdown stats, and fundamentals already live in screener.json
-        // (loaded once for the whole table), so merge them in here.
+        if (cancelled) return;
+        // Name, drawdown stats and fundamentals come from screener.json.
         const row = screener?.all?.find((r) => r.symbol === selected);
         setChart({
           ...c,
@@ -147,131 +211,166 @@ export default function App() {
           fundamentals: row?.fundamentals || {},
         });
       })
-      .catch((e) => setChartError(e.message));
+      .catch((e) => !cancelled && setChartError(e.message))
+      .finally(() => !cancelled && setChartLoading(false));
+    return () => { cancelled = true; };
   }, [selected, criteria.timeframe, screener]);
 
-  const pick = (sym) => {
-    setSelected(sym);
-  };
+  const patchCriteria = useCallback((patch) => setCriteria((c) => ({ ...c, ...patch })), []);
 
   if (error) return <div className="error">Error: {error}</div>;
 
-  // Use full-width sidebar on small screens so media queries can take effect
-  const sidebarFlexBasis = isMobile ? "100%" : `${sidebarResizer.size}px`;
+  const showFiltersInline = filtersOpen && wide && !narrow;
+  const showFiltersDrawer = filtersOpen && !showFiltersInline;
+
+  const filters = (
+    <CriteriaPanel
+      criteria={criteria}
+      defaults={DEFAULT_CRITERIA}
+      onChange={setCriteria}
+      matchCount={rows.length}
+      onClose={() => setFiltersOpen(false)}
+    />
+  );
 
   return (
-    <div className="app">
-      <aside
-        className="sidebar"
-        style={{
-          flex: `0 0 ${sidebarFlexBasis}`,
-          borderRightColor: sidebarResizer.isDragging ? "var(--accent)" : "var(--border)",
-          cursor: isMobile ? "default" : undefined,
-        }}
-        ref={sidebarResizer.elementRef}
-      >
-        <h1>
-          S&amp;P 500 Screener{" "}
-          {screener && <span className="badge">{rows.length} matches</span>}
-        </h1>
-        <div className="meta">
-          {screener
-            ? `Generated ${screener.generated_at} · ${screener.interval} · scanned ${screener.count_total}`
-            : "Loading screener..."}
-        </div>
-
-        {/* Performance / Movers, above the screener table, with vertical resize */}
-        <div
-          style={{
-            flex: `0 0 ${sidebarPerfResizer.size}`,
-            overflow: "hidden",
-            display: "flex",
-            flexDirection: "column",
-          }}
-          ref={sidebarPerfResizer.elementRef}
+    <div className="layout">
+      {/* ---------------- top bar ---------------- */}
+      <header className="topbar">
+        <button
+          type="button"
+          className={`btn-ghost${filtersOpen ? " on" : ""}`}
+          onClick={() => setFiltersOpen((v) => !v)}
+          aria-expanded={filtersOpen}
+          title="Show / hide filters"
         >
-          <div className="section-title">Performance / Movers</div>
-          <PerformancePanel
-            universe={screener?.all || []}
-            matchSymbols={matchSymbols}
-            selected={selected}
-            onSelect={pick}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 5h18l-7 8v6l-4 2v-8z" />
+          </svg>
+          Filters{activeFilters ? <span className="dot-count">{activeFilters}</span> : null}
+        </button>
+
+        <h1>S&amp;P 500 Screener</h1>
+        {screener && <span className="badge">{rows.length} matches</span>}
+
+        <div className="topbar-search">
+          <input
+            type="search"
+            placeholder="Search symbol, name or sector…"
+            value={criteria.search}
+            onChange={(e) => patchCriteria({ search: e.target.value })}
+            aria-label="Search"
           />
         </div>
 
-        {/* ScreenerTable columns are now merged into the main ResultsTable */}
+        <span className="topbar-meta" title="Screener data timestamp">
+          {screener
+            ? `Data as of ${screener.generated_at} · ${screener.interval} · ${screener.count_total} scanned`
+            : "Loading screener…"}
+        </span>
+      </header>
 
-        {/* Vertical divider for performance/news resize */}
-        <div
-          style={{
-            flex: "0 0 3px",
-            background: "var(--border)",
-            cursor: "row-resize",
-            transition: sidebarPerfResizer.isDragging ? "none" : "background 0.2s",
-            backgroundColor: sidebarPerfResizer.isDragging ? "var(--accent)" : "var(--border)",
-          }}
-          onMouseDown={sidebarPerfResizer.onMouseDown}
-        />
+      {/* ---------------- workspace ---------------- */}
+      <div className={`workspace${narrow ? " narrow" : ""}`}>
+        {showFiltersInline && <aside className="filters-col">{filters}</aside>}
+        {showFiltersDrawer && (
+          <>
+            <div className="drawer-backdrop" onClick={() => setFiltersOpen(false)} />
+            <aside className="filters-drawer">{filters}</aside>
+          </>
+        )}
 
-        {/* NewsPanel fills remaining space */}
-        <div style={{ flex: "1 1 auto", overflow: "hidden" }}>
-          <NewsPanel news={news} />
-        </div>
-      </aside>
-
-      {/* Horizontal divider for sidebar resize */}
-      <div
-        style={{
-          flex: "0 0 4px",
-          background: "var(--border)",
-          cursor: isMobile ? "default" : "col-resize",
-          transition: sidebarResizer.isDragging ? "none" : "background 0.2s",
-          backgroundColor: sidebarResizer.isDragging ? "var(--accent)" : "var(--border)",
-        }}
-        onMouseDown={isMobile ? undefined : sidebarResizer.onMouseDown}
-      />
-
-      <main className="main">
-        <CriteriaPanel criteria={criteria} onChange={setCriteria} />
-        <div className="content">
-          {chartError && <div className="error">Chart: {chartError}</div>}
-          <div
-            className="charts"
-            style={{ flex: `0 0 ${chartResizer.size}`, overflow: "hidden" }}
-            ref={chartResizer.elementRef}
-          >
+        <main className="center" ref={centerRef}>
+          <section className="chart-area">
+            {chartError && <div className="error">Chart: {chartError}</div>}
             {chart ? (
-              <ChartView data={chart} criteria={criteria} />
+              <ChartView
+                data={chart}
+                criteria={criteria}
+                loading={chartLoading}
+                onTimeframeChange={(tf) => patchCriteria({ timeframe: tf })}
+                onCriteriaChange={patchCriteria}
+              />
             ) : (
-              !chartError && (
-                <div className="meta">Select a stock to view chart…</div>
-              )
+              !chartError && <div className="empty">{chartLoading ? "Loading chart…" : "Select a stock to view its chart"}</div>
             )}
-          </div>
+          </section>
 
-          {/* Vertical divider for chart/results resize */}
-          <div
-            style={{
-              flex: "0 0 4px",
-              background: "var(--border)",
-              cursor: "row-resize",
-              transition: chartResizer.isDragging ? "none" : "background 0.2s",
-              backgroundColor: chartResizer.isDragging ? "var(--accent)" : "var(--border)",
-            }}
-            onMouseDown={chartResizer.onMouseDown}
-          />
+          {!bottomCollapsed && !narrow && (
+            <div
+              className={`h-divider${bottomDragging ? " active" : ""}`}
+              role="separator"
+              aria-orientation="horizontal"
+              onMouseDown={onBottomDrag}
+            />
+          )}
 
-
-          <div className="results-section" style={{ flex: "1 1 auto", overflow: "hidden" }}>
-            <div className="section-title">
-              Screener Results ({rows.length}) — current &amp; 5-year average
+          <section
+            className={`bottom-panel${bottomCollapsed ? " collapsed" : ""}`}
+            style={{ "--bottom-h": `${bottomH}px` }}
+          >
+            <div className="tabs">
+              {TABS.map((t) => (
+                <button
+                  key={t.key}
+                  type="button"
+                  className={`tabbtn${tab === t.key && !bottomCollapsed ? " active" : ""}`}
+                  onClick={() => {
+                    if (tab === t.key) setBottomCollapsed((v) => !v);
+                    else { setTab(t.key); setBottomCollapsed(false); }
+                  }}
+                >
+                  {t.label}
+                </button>
+              ))}
+              <span style={{ flex: 1 }} />
+              <button
+                type="button"
+                className="icon-btn"
+                title={bottomCollapsed ? "Expand panel" : "Collapse panel"}
+                aria-label={bottomCollapsed ? "Expand panel" : "Collapse panel"}
+                onClick={() => setBottomCollapsed((v) => !v)}
+                style={{ margin: "0 8px" }}
+              >
+                {bottomCollapsed ? "▴" : "▾"}
+              </button>
             </div>
-            <ResultsTable rows={rows} selected={selected} onSelect={pick} />
-          </div>
+            {!bottomCollapsed && (
+              <div className="tab-body">
+                {tab === "backtest" && <BacktestPanel symbol={selected} universe={universeSymbols} />}
+                {tab === "movers" && (
+                  <PerformancePanel
+                    universe={screener?.all || []}
+                    matchSymbols={matchSymbols}
+                    selected={selected}
+                    onSelect={setSelected}
+                  />
+                )}
+                {tab === "news" && <NewsPanel news={news} />}
+                {tab === "table" && <ResultsTable rows={rows} selected={selected} onSelect={setSelected} />}
+              </div>
+            )}
+          </section>
+        </main>
 
-          <BacktestPanel symbol={selected} universe={universeSymbols} />
-        </div>
-      </main>
+        {!narrow && (
+          <div
+            className={`v-divider${resultsDragging ? " active" : ""}`}
+            role="separator"
+            aria-orientation="vertical"
+            onMouseDown={onResultsDrag}
+          />
+        )}
+
+        <aside className="results-col" style={{ "--results-w": `${resultsW}px` }}>
+          <div className="section-title">
+            Results <span className="badge">{rows.length}</span>
+            <span className="hint">↑ ↓ to browse</span>
+          </div>
+          <ResultsTable rows={rows} selected={selected} onSelect={setSelected} compact keyboardNav />
+        </aside>
+      </div>
     </div>
   );
 }
+

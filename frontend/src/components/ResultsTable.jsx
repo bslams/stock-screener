@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 // parse YYYY-MM-DD to Date or null
 function parseDateISO(dateStr) {
@@ -230,7 +230,13 @@ const COLS = [
     sort: (r) => mval(r, "net_profit", "current") },
 ];
 
-export default function ResultsTable({ rows, selected, onSelect }) {
+// Narrow column set for the side "watchlist" view.
+const COMPACT_KEYS = ["symbol", "score", "drawdown_pct", "current", "pe5", "pbv5"];
+const COMPACT_WIDTHS = { symbol: 70, score: 56, drawdown_pct: 64, current: 70, pe5: 110, pbv5: 110 };
+
+export default function ResultsTable({ rows, selected, onSelect, compact = false, keyboardNav = false }) {
+  const cols = compact ? COLS.filter((c) => COMPACT_KEYS.includes(c.key)) : COLS;
+  const wrapRef = useRef(null);
   const [sort, setSort] = useState({ key: "drawdown_pct", dir: -1 });
   const [colWidths, setColWidths] = useState({
     symbol: 80,
@@ -301,22 +307,46 @@ export default function ResultsTable({ rows, selected, onSelect }) {
     return r;
   }, [rows, sort]);
 
+  // ↑/↓ moves the selection (ignored while typing in a form field).
+  useEffect(() => {
+    if (!keyboardNav) return;
+    const onKey = (e) => {
+      if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      if (!sorted.length) return;
+      e.preventDefault();
+      const i = sorted.findIndex((r) => r.symbol === selected);
+      const n = e.key === "ArrowDown" ? Math.min(sorted.length - 1, i + 1) : Math.max(0, i < 0 ? 0 : i - 1);
+      if (sorted[n] && sorted[n].symbol !== selected) onSelect(sorted[n].symbol);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [keyboardNav, sorted, selected, onSelect]);
+
+  // Keep the selected row in view.
+  useEffect(() => {
+    if (!selected || !wrapRef.current) return;
+    const row = [...wrapRef.current.querySelectorAll("tr[data-sym]")].find((tr) => tr.dataset.sym === selected);
+    if (row) row.scrollIntoView({ block: "nearest" });
+  }, [selected, sorted]);
+
   const toggle = (key) =>
     setSort((s) => (s.key === key ? { key, dir: -s.dir } : { key, dir: -1 }));
 
   const arrow = (key) => (sort.key === key ? (sort.dir === -1 ? " ▼" : " ▲") : "");
 
   return (
-    <div className="screener-table" style={{ overflow: "auto" }}>
+    <div className={`screener-table${compact ? " compact" : ""}`} style={{ overflow: "auto" }} ref={wrapRef}>
       <table style={{ borderCollapse: "collapse" }}>
         <colgroup>
-          {COLS.map((c) => (
-            <col key={c.key} style={{ width: colWidths[c.key] }} />
+          {cols.map((c) => (
+            <col key={c.key} style={{ width: compact ? COMPACT_WIDTHS[c.key] : colWidths[c.key] }} />
           ))}
         </colgroup>
         <thead>
           <tr>
-            {COLS.map((c) => (
+            {cols.map((c) => (
               <th
                 key={c.key}
                 onClick={() => toggle(c.key)}
@@ -349,10 +379,11 @@ export default function ResultsTable({ rows, selected, onSelect }) {
           {sorted.map((r) => (
             <tr
               key={r.symbol}
+              data-sym={r.symbol}
               className={r.symbol === selected ? "active" : ""}
               onClick={() => onSelect(r.symbol)}
             >
-              {COLS.map((c) => (
+              {cols.map((c) => (
                 <td
                   key={c.key}
                   className={c.cls}
@@ -364,7 +395,7 @@ export default function ResultsTable({ rows, selected, onSelect }) {
           ))}
           {sorted.length === 0 && (
             <tr>
-              <td colSpan={COLS.length} className="meta">
+              <td colSpan={cols.length} className="meta">
                 No stocks match the current criteria.
               </td>
             </tr>
