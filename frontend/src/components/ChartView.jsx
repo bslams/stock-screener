@@ -78,6 +78,20 @@ export default function ChartView({ data, criteria }) {
 
   const proportionsRef = useRef(proportions);
 
+  // Expand the chart stack to fill the whole browser window (Esc to exit).
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    if (!expanded) return;
+    const onKey = (e) => { if (e.key === "Escape") setExpanded(false); };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [expanded]);
+
   const [draggingDivider, setDraggingDivider] = useState(null);
   const [lastY, setLastY] = useState(0);
 
@@ -424,9 +438,34 @@ export default function ChartView({ data, criteria }) {
         height: "100%",
         overflowX: "hidden",
         overflowY: "auto",
+        ...(expanded
+          ? { position: "fixed", inset: 0, width: "100vw", height: "100vh", zIndex: 1000, background: CHART_BG }
+          : null),
       }}
     >
-      <div className="meta" style={{ flex: "0 0 auto", padding: "6px 16px" }}>
+      <div className="meta" style={{ flex: "0 0 auto", padding: "6px 16px", position: "relative", paddingRight: 48 }}>
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          title={expanded ? "Exit full screen (Esc)" : "Expand chart to full screen"}
+          aria-label={expanded ? "Exit full screen" : "Expand chart to full screen"}
+          style={{
+            position: "absolute", top: 4, right: 12, width: 26, height: 22,
+            display: "flex", alignItems: "center", justifyContent: "center",
+            background: "transparent", border: "1px solid var(--border)", borderRadius: 4,
+            color: "var(--text)", cursor: "pointer", padding: 0,
+          }}
+        >
+          {expanded ? (
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" />
+            </svg>
+          ) : (
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6" />
+            </svg>
+          )}
+        </button>
         <b>{data.symbol}</b> — {data.name} · {data.timeframe_label || "Week"} ·
         Drawdown{" "}
         <span style={{ color: "#ff6b6b" }}>{data.stats?.drawdown_pct}%</span>{" "}
