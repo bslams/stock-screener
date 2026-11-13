@@ -81,7 +81,11 @@ NEWS_PER_SOURCE = _get_int("NEWS_PER_SOURCE", 10)
 SUMMARY_MAX_WORDS = _get_int("SUMMARY_MAX_WORDS", 100)
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
-YAHOO_RSS = _get("YAHOO_RSS", "https://finance.yahoo.com/news/rssindex")
+# NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.
+YAHOO_RSS = _get(
+    "YAHOO_RSS",
+    "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EDJI,%5EIXIC,SPY&region=US&lang=en-US",
+)
 MARKETWATCH_RSS = _get(
     "MARKETWATCH_RSS",
     "https://feeds.content.dowjones.io/public/rss/mw_topstories",
