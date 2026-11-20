@@ -127,7 +127,8 @@ export default function App() {
   const [chartError, setChartError] = useState(null);
 
   const wide = useMediaQuery("(min-width: 1280px)");
-  const narrow = useMediaQuery("(max-width: 900px)");
+  // Phones in landscape are wider than 900px but very short — treat them as narrow too.
+  const narrow = useMediaQuery("(max-width: 900px), (max-height: 500px) and (pointer: coarse)");
   const [filtersOpen, setFiltersOpen] = useState(() => load("filters_open_v1", wide));
   useEffect(() => save("filters_open_v1", filtersOpen), [filtersOpen]);
 

@@ -9,7 +9,8 @@ const GRID = "#1c2230";
 const TEXT = "#8b949e";
 
 // Same price-scale width on every pane keeps all time axes pixel-aligned.
-const PRICE_SCALE_MIN_WIDTH = 80;
+const IS_TOUCH = typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches;
+const PRICE_SCALE_MIN_WIDTH = IS_TOUCH ? 56 : 80;
 
 // Default zoom: 5 years back (clamped to the symbol's available history).
 const DEFAULT_VISIBLE_DAYS = 5 * 365;
@@ -57,6 +58,8 @@ function baseOptions(height) {
     timeScale: { borderColor: GRID, timeVisible: false },
     rightPriceScale: { borderColor: GRID, minimumWidth: PRICE_SCALE_MIN_WIDTH },
     crosshair: { mode: CrosshairMode.Normal },
+    // On touch screens let vertical swipes scroll the page instead of the chart.
+    handleScroll: { vertTouchDrag: !IS_TOUCH },
   };
 }
 
