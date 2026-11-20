@@ -17,14 +17,17 @@ payload is far larger than Upstash's per-request size limit. Every close
 array has exactly len(dates) entries (missing//pre-IPO days are forward
 filled, leading gaps are null), so the API can index into them positionally.
 
-Redis is the *only* store for this dataset -- nothing is written to disk or
-committed to git -- so UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
-must be set wherever this job runs.
+Redis is the *only* store for the full dataset -- it is not written to disk
+or committed to git -- so UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
+must be set wherever this job runs. The one exception is a tiny daily
+top-gainers / top-losers summary (`data/movers.json`) used by the email.
 
 Usage:
     python -m jobs.performance            # full S&P 500
     python -m jobs.performance AAPL MSFT  # subset (vertical-slice testing)
+    python -m jobs.performance --no-store # local: write data/movers.json, skip Redis
 """
+import bisect
 import sys
 import time
 from typing import Dict, List, Optional
@@ -144,8 +147,86 @@ def store(payload: Dict) -> None:
         len(symbols), len(chunks)))
 
 
+def _index_on_or_before(dates: List[str], target: str) -> Optional[int]:
+    """Index of the last trading date <= target (ISO strings sort correctly)."""
+    i = bisect.bisect_right(dates, target) - 1
+    return i if i >= 0 else None
+
+
+def _reference_indexes(dates: List[str]) -> Dict[str, Optional[int]]:
+    """Comparison points, matching the website's Movers tab (performanceData.js)."""
+    last = pd.Timestamp(dates[-1])
+    targets = {
+        "wow": last - pd.DateOffset(days=7),
+        "mom": last - pd.DateOffset(months=1),
+        "yoy": last - pd.DateOffset(years=1),
+        "ytd": pd.Timestamp(year=last.year - 1, month=12, day=31),
+    }
+    return {k: _index_on_or_before(dates, t.strftime("%Y-%m-%d")) for k, t in targets.items()}
+
+
+def _pct(last, base) -> Optional[float]:
+    if last is None or base is None or base <= 0:
+        return None
+    return round((last / base - 1.0) * 100.0, 2)
+
+
+def build_movers(payload: Dict, count: int) -> Dict:
+    """Top gainers / losers by 1-day % change (latest close vs previous close).
+
+    Each row also carries week-over-week, month-over-month, year-over-year and
+    year-to-date % changes for context.
+    """
+    dates = payload["dates"]
+    rows = []
+    refs = _reference_indexes(dates) if dates else {}
+    if len(dates) >= 2:
+        for sym, closes in payload["closes"].items():
+            last, prev = closes[-1], closes[-2]
+            change = _pct(last, prev)
+            if change is None:
+                continue
+            row = {
+                "symbol": sym,
+                "price": round(last, 2),
+                "prev_close": round(prev, 2),
+                "change_pct": change,
+            }
+            for k, idx in refs.items():
+                row[k + "_pct"] = _pct(last, closes[idx]) if idx is not None else None
+            rows.append(row)
+    rows.sort(key=lambda r: r["change_pct"], reverse=True)
+    gainers = [r for r in rows if r["change_pct"] > 0][:count]
+    losers = [r for r in reversed(rows) if r["change_pct"] < 0][:count]
+    return {
+        "generated_at": payload["generated_at"],
+        "as_of": dates[-1] if dates else None,
+        "prev_date": dates[-2] if len(dates) >= 2 else None,
+        "period": "1d",
+        "reference_dates": {k: (dates[i] if i is not None else None) for k, i in refs.items()},
+        "count_total": len(rows),
+        "gainers": gainers,
+        "losers": losers,
+    }
+
+
+def write_movers(payload: Dict) -> None:
+    """Save the small daily movers summary to data/ for the email job."""
+    import json
+
+    movers = build_movers(payload, config.MOVERS_COUNT)
+    config.MOVERS_JSON.write_text(json.dumps(movers, indent=2), encoding="utf-8")
+    print("[performance] movers -> {} ({} gainers, {} losers, {} vs {})".format(
+        config.MOVERS_JSON, len(movers["gainers"]), len(movers["losers"]),
+        movers["as_of"], movers["prev_date"]))
+
+
 def main(argv: List[str]) -> None:
     config.ensure_dirs()
+    # --no-store: build data/movers.json only and skip the Redis upload, so a
+    # local email preview can't overwrite the production dataset.
+    no_store = "--no-store" in argv
+    argv = [a for a in argv if not a.startswith("--")]
     if argv:
         tickers = [{"symbol": s.upper()} for s in argv]
     else:
@@ -155,6 +236,13 @@ def main(argv: List[str]) -> None:
         HISTORY_RANGE, len(tickers)))
     payload = build_payload(tickers)
     if payload is None:
+        return
+    try:
+        write_movers(payload)
+    except Exception as exc:  # noqa: BLE001
+        print("[performance] movers summary failed: {}".format(exc))
+    if no_store:
+        print("[performance] --no-store: skipped Redis upload.")
         return
     try:
         store(payload)

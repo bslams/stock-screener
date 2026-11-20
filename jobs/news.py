@@ -148,6 +148,11 @@ NAMED_FEEDS = [
     ("Google News", config.GOOGLE_NEWS_RSS),
 ]
 
+# Alternate feed per source, used when the primary returns no items.
+FEED_FALLBACKS = {
+    "Yahoo Finance": config.YAHOO_FALLBACK_RSS,
+}
+
 # Feeds used to build the cross-source popularity index (all named sources).
 POPULARITY_FEEDS = [url for _name, url in NAMED_FEEDS]
 
@@ -159,6 +164,39 @@ new says say said report reports update stock stocks market markets shares share
 """.split())
 
 _TICKER_RE = re.compile(r"\b[A-Z]{2,5}\b")
+
+
+# Browser-like headers: Yahoo answers 429 to feedparser's / python-requests'
+# default user agents (especially from datacenter IPs like GitHub Actions).
+_FEED_HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"),
+    "Accept": "application/rss+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5",
+    "Accept-Language": "en-US,en;q=0.9",
+}
+_FEED_CACHE: Dict[str, object] = {}
+
+
+def _parse_feed(url: str, retries: int = 3):
+    """Download a feed with browser headers + retry, then parse it (cached per run)."""
+    if url in _FEED_CACHE:
+        return _FEED_CACHE[url]
+    import requests
+    feed = feedparser.parse(b"")
+    for attempt in range(retries):
+        try:
+            resp = requests.get(url, headers=_FEED_HEADERS, timeout=20)
+            if resp.status_code == 200:
+                feed = feedparser.parse(resp.content)
+                if feed.entries:
+                    break
+            print("  [news] {} -> HTTP {} ({} entries), attempt {}/{}".format(
+                url[:60], resp.status_code, len(feed.entries), attempt + 1, retries))
+        except Exception as exc:  # noqa: BLE001
+            print("  [news] {} -> {} (attempt {}/{})".format(url[:60], exc, attempt + 1, retries))
+        time.sleep(2 * (attempt + 1))
+    _FEED_CACHE[url] = feed
+    return feed
 
 
 def _entry_time(entry) -> Optional[datetime]:
@@ -194,7 +232,7 @@ def _build_popularity_index(lookback_hours: int) -> Dict[str, int]:
     df: Dict[str, int] = {}
     for url in POPULARITY_FEEDS:
         try:
-            feed = feedparser.parse(url)
+            feed = _parse_feed(url)
         except Exception:  # noqa: BLE001
             continue
         for entry in feed.entries:
@@ -210,15 +248,23 @@ def _popularity_score(title: str, df: Dict[str, int]) -> int:
     return sum(df.get(kw, 0) for kw in _keywords(title))
 
 
+def _clean_title(entry, strip_suffix: str = "") -> str:
+    title = _strip_html(entry.get("title", "")).strip()
+    if strip_suffix and title.endswith(strip_suffix):
+        title = title[: -len(strip_suffix)].strip()
+    return title
+
+
 def fetch_feed(url: str, source: str, limit: int,
-               df: Dict[str, int], lookback_hours: int) -> List[Dict]:
+               df: Dict[str, int], lookback_hours: int,
+               strip_suffix: str = "") -> List[Dict]:
     """Fetch a feed, keep same-day items, rank by popularity, take top `limit`."""
-    feed = feedparser.parse(url)
+    feed = _parse_feed(url)
     candidates = []
     for entry in feed.entries:
         if not _within_lookback(entry, lookback_hours):
             continue
-        title = _strip_html(entry.get("title", "")).strip()
+        title = _clean_title(entry, strip_suffix)
         if not title:
             continue
         dt = _entry_time(entry)
@@ -233,7 +279,7 @@ def fetch_feed(url: str, source: str, limit: int,
     # is quiet), use the raw newest items so we always return content.
     if not candidates:
         for entry in feed.entries[: limit * 2]:
-            title = _strip_html(entry.get("title", "")).strip()
+            title = _clean_title(entry, strip_suffix)
             if title:
                 candidates.append({"entry": entry, "title": title,
                                    "score": _popularity_score(title, df), "ts": 0.0})
@@ -245,6 +291,8 @@ def fetch_feed(url: str, source: str, limit: int,
     for c in candidates[:limit]:
         entry = c["entry"]
         body = entry.get("summary", "") or entry.get("description", "")
+        if strip_suffix:
+            body = ""  # aggregator bodies just repeat the headline
         summary = ""
 
         # Try to summarize RSS body first
@@ -252,7 +300,7 @@ def fetch_feed(url: str, source: str, limit: int,
             summary = summarize(body)
 
         # If RSS summary is missing or too short, try to fetch from URL
-        if not summary or len(summary) < 30:
+        if (not summary or len(summary) < 30) and not strip_suffix:
             link = entry.get("link", "")
             if link:
                 summary = _get_article_summary(link, c["title"])
@@ -280,6 +328,11 @@ def gather_news() -> Dict:
     sections = []
     for name, url in NAMED_FEEDS:
         items = fetch_feed(url, name, config.NEWS_PER_SOURCE, df, lookback)
+        fallback = FEED_FALLBACKS.get(name)
+        if not items and fallback:
+            print("[news] {} feed empty; using fallback feed.".format(name))
+            items = fetch_feed(fallback, name, config.NEWS_PER_SOURCE, df, lookback,
+                               strip_suffix=" - " + name)
         sections.append({"source": name, "items": items})
 
     # Convenience aliases (Investing.com / Yahoo) for any consumer that still

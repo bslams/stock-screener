@@ -1,6 +1,6 @@
-"""Compose and send the daily email: falling-stock list + news digest.
+"""Compose and send the daily email: falling-stock list + daily movers + news digest.
 
-Reads `data/screener.json` and `data/news.json` and sends an HTML email via
+Reads `data/screener.json`, `data/movers.json` and `data/news.json` and sends an HTML email via
 SMTP. Credentials come from environment variables / GitHub secrets.
 
 Usage:
@@ -316,7 +316,87 @@ def format_score_html(score: float, rationale: str) -> str:
         html.escape(rationale), color, s)
 
 
-def build_html(screener: Dict, news: Dict) -> str:
+# Extra context columns on the movers tables: (row key, header, reference-date key).
+_MOVERS_PERIODS = [
+    ("wow_pct", "% WoW", "wow"),
+    ("mom_pct", "% MoM", "mom"),
+    ("yoy_pct", "% YoY", "yoy"),
+    ("ytd_pct", "% YTD", "ytd"),
+]
+
+
+def _pct_cell(v, bold=False) -> str:
+    """Right-aligned signed % cell, green when up and red when down."""
+    if not isinstance(v, (int, float)):
+        return "<td style='text-align:right;color:#888'>-</td>"
+    color = "#080" if v > 0 else "#c00" if v < 0 else "#444"
+    weight = ";font-weight:600" if bold else ""
+    return "<td style='text-align:right;color:{}{}'>{:+.2f}%</td>".format(color, weight, v)
+
+
+def _movers_block(title: str, rows, info: Dict, prev_date: str, ref_dates: Dict) -> str:
+    """Render one 'most / worst change %' table."""
+    block = ["<h3>{}</h3>".format(title)]
+    if not rows:
+        block.append("<p>No stocks in this group today.</p>")
+        return "".join(block)
+    block.append("<table border='1' cellpadding='6' cellspacing='0' "
+                 "style='border-collapse:collapse;font-family:Arial;font-size:13px'>")
+    period_heads = "".join(
+        "<th title='vs close of {}'>{}</th>".format(html.escape(str(ref_dates.get(ref) or "-")), label)
+        for _, label, ref in _MOVERS_PERIODS)
+    block.append(
+        "<tr style='background:#f0f0f0'><th>#</th><th>Symbol</th><th>Name</th>"
+        "<th>Sector</th><th>% Change</th>{}<th>Prev Close{}</th><th>Price</th></tr>".format(
+            period_heads, " ({})".format(html.escape(prev_date)) if prev_date else ""))
+    for i, r in enumerate(rows, 1):
+        meta = info.get(r.get("symbol")) or {}
+        block.append(
+            "<tr><td style='text-align:right'>{i}</td><td>{symbol}</td><td>{name}</td>"
+            "<td>{sector}</td>{change}{periods}"
+            "<td style='text-align:right'>{prev}</td>"
+            "<td style='text-align:right'>{price}</td></tr>".format(
+                i=i,
+                symbol=html.escape(str(r.get("symbol", ""))),
+                name=html.escape(str(meta.get("name") or "")),
+                sector=html.escape(str(meta.get("sector") or "")),
+                change=_pct_cell(r.get("change_pct"), bold=True),
+                periods="".join(_pct_cell(r.get(key)) for key, _, _ in _MOVERS_PERIODS),
+                prev=_fmt(r.get("prev_close")),
+                price=_fmt(r.get("price")),
+            ))
+    block.append("</table>")
+    return "".join(block)
+
+
+def build_movers_html(movers: Dict, screener: Dict) -> str:
+    """Two sections: most change % (top gainers) and worst change % (top losers)."""
+    if not movers:
+        return ("<hr><h2>Daily Movers</h2><p style='color:#888'>Movers data unavailable "
+                "(data/movers.json not found &mdash; it is written by "
+                "<code>python -m jobs.performance</code>).</p>")
+    info ={r.get("symbol"): r for r in screener.get("all", [])}
+    prev_date = movers.get("prev_date") or ""
+    parts = ["<hr><h2>Daily Movers</h2>"]
+    parts.append("<p style='color:#666;font-size:12px'>1-day change: close {} vs {} "
+                 "&middot; {} stocks compared</p>".format(
+                     html.escape(str(movers.get("as_of") or "-")),
+                     html.escape(prev_date or "-"),
+                     movers.get("count_total", 0)))
+    ref_dates = movers.get("reference_dates") or {}
+    refs_text = " &middot; ".join(
+        "{} vs {}".format(label.replace("% ", ""), html.escape(str(ref_dates[ref])))
+        for _, label, ref in _MOVERS_PERIODS if ref_dates.get(ref))
+    if refs_text:
+        parts.append("<p style='color:#666;font-size:12px'>{}</p>".format(refs_text))
+    parts.append(_movers_block("Most Change % (Top Gainers)",
+                               movers.get("gainers", []), info, prev_date, ref_dates))
+    parts.append(_movers_block("Worst Change % (Top Losers)",
+                               movers.get("losers", []), info, prev_date, ref_dates))
+    return "".join(parts)
+
+
+def build_html(screener: Dict, news: Dict, movers: Optional[Dict] = None) -> str:
     matches = screener.get("matches", [])
     threshold = screener.get("threshold", config.DRAWDOWN_THRESHOLD)
     parts = []
@@ -337,6 +417,8 @@ def build_html(screener: Dict, news: Dict) -> str:
                      "current (5-year average).</p>")
     else:
         parts.append("<p>No stocks met the drawdown threshold today.</p>")
+
+    parts.append(build_movers_html(movers or {}, screener))
 
     def news_block(title, items):
         def normalize_text(text):
@@ -408,7 +490,8 @@ def main(argv) -> None:
     config.ensure_dirs()
     screener = _load(config.SCREENER_JSON)
     news = _load(config.NEWS_JSON)
-    html = build_html(screener, news)
+    movers = _load(config.MOVERS_JSON)
+    html = build_html(screener, news, movers)
 
     if "--dry" in argv:
         preview = config.DATA_DIR / "email_preview.html"

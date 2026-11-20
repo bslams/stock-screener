@@ -46,6 +46,8 @@ CACHE_DIR = Path(__file__).resolve().parent / ".cache"
 
 SCREENER_JSON = DATA_DIR / "screener.json"
 NEWS_JSON = DATA_DIR / "news.json"
+# Daily top gainers / losers (written by jobs.performance, read by jobs.notify).
+MOVERS_JSON = DATA_DIR / "movers.json"
 
 # --- Screener defaults -----------------------------------------------------
 DRAWDOWN_THRESHOLD = _get_float("DRAWDOWN_THRESHOLD", 70)
@@ -76,6 +78,9 @@ MACD_SIGNAL = 9
 RSI_PERIOD = 14
 VPVR_ROWS = _get_int("VPVR_ROWS", 100)
 
+# Number of stocks listed in each "most / worst change %" email section.
+MOVERS_COUNT = _get_int("MOVERS_COUNT", 10)
+
 # --- News / email ----------------------------------------------------------
 NEWS_PER_SOURCE = _get_int("NEWS_PER_SOURCE", 10)
 SUMMARY_MAX_WORDS = _get_int("SUMMARY_MAX_WORDS", 100)
@@ -85,6 +90,12 @@ INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss
 YAHOO_RSS = _get(
     "YAHOO_RSS",
     "https://feeds.finance.yahoo.com/rss/2.0/headline?s=%5EGSPC,%5EDJI,%5EIXIC,SPY&region=US&lang=en-US",
+)
+# Used when the Yahoo feed comes back empty (Yahoo rate-limits/blocks some
+# datacenter IPs such as GitHub Actions runners): Yahoo Finance stories via Google News.
+YAHOO_FALLBACK_RSS = _get(
+    "YAHOO_FALLBACK_RSS",
+    "https://news.google.com/rss/search?q=site:finance.yahoo.com+when:1d&hl=en-US&gl=US&ceid=US:en",
 )
 MARKETWATCH_RSS = _get(
     "MARKETWATCH_RSS",
