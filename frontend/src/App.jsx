@@ -34,6 +34,16 @@ const TABS = [
   { key: "table", label: "Full table" },
 ];
 
+// Bottom nav on phones: jump to the chart / stock list, or open a panel tab.
+const MOBILE_NAV = [
+  { key: "chart", label: "Chart" },
+  { key: "stocks", label: "Stocks" },
+  { key: "backtest", label: "Backtest" },
+  { key: "movers", label: "Movers" },
+  { key: "news", label: "News" },
+  { key: "table", label: "Table" },
+];
+
 function fnum(v) {
   return typeof v === "number" && isFinite(v);
 }
@@ -138,6 +148,17 @@ export default function App() {
   useEffect(() => save("bottom_collapsed_v1", bottomCollapsed), [bottomCollapsed]);
 
   const centerRef = useRef(null);
+  // Mobile: sections the always-visible bottom nav scrolls to.
+  const chartRef = useRef(null);
+  const resultsRef = useRef(null);
+  const panelRef = useRef(null);
+  const panelOpen = narrow || !bottomCollapsed;
+  const goTo = useCallback((key) => {
+    const target = key === "chart" ? chartRef : key === "stocks" ? resultsRef : panelRef;
+    if (key !== "chart" && key !== "stocks") { setTab(key); setBottomCollapsed(false); }
+    // Wait a frame so a newly shown tab body is laid out before scrolling.
+    requestAnimationFrame(() => target.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }, []);
   const [resultsW, onResultsDrag, resultsDragging] = useDragSize("results_width_v1", 380, {
     min: 260, max: () => Math.max(320, window.innerWidth * 0.5), axis: "x", invert: true,
   });
@@ -282,7 +303,7 @@ export default function App() {
         )}
 
         <main className="center" ref={centerRef}>
-          <section className="chart-area">
+          <section className="chart-area" ref={chartRef}>
             {chartError && <div className="error">Chart: {chartError}</div>}
             {chart ? (
               <ChartView
@@ -307,10 +328,14 @@ export default function App() {
           )}
 
           <section
-            className={`bottom-panel${bottomCollapsed ? " collapsed" : ""}`}
+            ref={panelRef}
+            className={`bottom-panel${panelOpen ? "" : " collapsed"}`}
             style={{ "--bottom-h": `${bottomH}px` }}
           >
-            <div className="tabs">
+            {narrow && (
+              <div className="section-title">{TABS.find((t) => t.key === tab)?.label}</div>
+            )}
+            {!narrow && <div className="tabs">
               {TABS.map((t) => (
                 <button
                   key={t.key}
@@ -335,8 +360,8 @@ export default function App() {
               >
                 {bottomCollapsed ? "▴" : "▾"}
               </button>
-            </div>
-            {!bottomCollapsed && (
+            </div>}
+            {panelOpen && (
               <div className="tab-body">
                 {tab === "backtest" && <BacktestPanel symbol={selected} universe={universeSymbols} />}
                 {tab === "movers" && (
@@ -363,7 +388,7 @@ export default function App() {
           />
         )}
 
-        <aside className="results-col" style={{ "--results-w": `${resultsW}px` }}>
+        <aside className="results-col" ref={resultsRef} style={{ "--results-w": `${resultsW}px` }}>
           <div className="section-title">
             Results <span className="badge">{rows.length}</span>
             <span className="hint">↑ ↓ to browse</span>
@@ -371,6 +396,22 @@ export default function App() {
           <ResultsTable rows={rows} selected={selected} onSelect={setSelected} compact keyboardNav />
         </aside>
       </div>
+
+      {/* Mobile: always-visible section nav (the tabs are otherwise far below the fold). */}
+      {narrow && (
+        <nav className="mobile-nav" aria-label="Sections">
+          {MOBILE_NAV.map((t) => (
+            <button
+              key={t.key}
+              type="button"
+              className={`mobile-nav-btn${t.key === tab ? " active" : ""}`}
+              onClick={() => goTo(t.key)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }

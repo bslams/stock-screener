@@ -436,7 +436,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .workspace.narrow {
   flex-direction: column; overflow-y: auto; overflow-x: hidden;
   -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
-  padding-bottom: env(safe-area-inset-bottom);
 }
 .workspace.narrow .center { display: contents; }
 .workspace.narrow .chart-area { order: 1; flex: 0 0 auto; height: 72dvh; min-height: 320px; }
@@ -447,6 +446,23 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .workspace.narrow .bottom-panel { order: 3; flex: 0 0 auto; height: auto; border-top: 1px solid var(--border); }
 .workspace.narrow .bottom-panel .tab-body { height: 65dvh; min-height: 300px; }
 .workspace.narrow .results-col .hint { display: none; }
+.workspace.narrow .bottom-panel > .section-title { position: sticky; top: 0; z-index: 2; background: var(--panel); }
+.workspace.narrow .chart-area,
+.workspace.narrow .results-col,
+.workspace.narrow .bottom-panel { scroll-margin-top: 0; }
+
+/* Always-visible bottom nav (phones): Chart · Stocks · Backtest · Movers · News · Table. */
+.mobile-nav {
+  flex-shrink: 0; display: flex; background: var(--panel);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.mobile-nav-btn {
+  flex: 1 1 0; min-width: 0; background: none; border: none; cursor: pointer;
+  color: var(--muted); font-size: 12px; padding: 12px 2px;
+  border-top: 2px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.mobile-nav-btn.active { color: var(--text); border-top-color: var(--accent); }
 
 /* Filters drawer must stay on screen even when the column is scrolled. */
 .workspace.narrow .drawer-backdrop { position: fixed; }
