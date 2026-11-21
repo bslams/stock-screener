@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-20 19:29 UTC",
+  "generated_at": "2026-11-21 03:12 UTC",
   "as_of": "2026-11-20",
   "prev_date": "2026-11-19",
   "period": "1d",
@@ -13,205 +13,205 @@
   "gainers": [
     {
       "symbol": "GPN",
-      "price": 92.88,
+      "price": 91.83,
       "prev_close": 83.52,
-      "change_pct": 11.21,
-      "wow_pct": 1.07,
-      "mom_pct": 9.5,
-      "yoy_pct": 29.96,
-      "ytd_pct": 20.0
-    },
-    {
-      "symbol": "MKC",
-      "price": 47.99,
-      "prev_close": 45.83,
-      "change_pct": 4.71,
-      "wow_pct": 2.19,
-      "mom_pct": 0.93,
-      "yoy_pct": -28.88,
-      "ytd_pct": -29.54
+      "change_pct": 9.95,
+      "wow_pct": -0.08,
+      "mom_pct": 8.26,
+      "yoy_pct": 28.49,
+      "ytd_pct": 18.64
     },
     {
       "symbol": "GIS",
-      "price": 35.98,
+      "price": 35.74,
       "prev_close": 34.48,
-      "change_pct": 4.36,
-      "wow_pct": 4.85,
-      "mom_pct": 7.64,
-      "yoy_pct": -24.73,
-      "ytd_pct": -22.61
+      "change_pct": 3.65,
+      "wow_pct": 4.14,
+      "mom_pct": 6.91,
+      "yoy_pct": -25.25,
+      "ytd_pct": -23.14
+    },
+    {
+      "symbol": "MKC",
+      "price": 47.4,
+      "prev_close": 45.83,
+      "change_pct": 3.43,
+      "wow_pct": 0.94,
+      "mom_pct": -0.32,
+      "yoy_pct": -29.76,
+      "ytd_pct": -30.41
     },
     {
       "symbol": "HCA",
-      "price": 479.36,
+      "price": 475.57,
       "prev_close": 460.33,
-      "change_pct": 4.13,
-      "wow_pct": -3.95,
-      "mom_pct": 2.92,
-      "yoy_pct": 0.65,
-      "ytd_pct": 2.68
-    },
-    {
-      "symbol": "CTSH",
-      "price": 58.55,
-      "prev_close": 56.31,
-      "change_pct": 3.98,
-      "wow_pct": -7.08,
-      "mom_pct": -14.12,
-      "yoy_pct": -19.07,
-      "ytd_pct": -29.46
-    },
-    {
-      "symbol": "HUM",
-      "price": 394.73,
-      "prev_close": 380.0,
-      "change_pct": 3.88,
-      "wow_pct": -12.28,
-      "mom_pct": -7.64,
-      "yoy_pct": 76.78,
-      "ytd_pct": 54.11
-    },
-    {
-      "symbol": "UNH",
-      "price": 343.28,
-      "prev_close": 330.48,
-      "change_pct": 3.87,
-      "wow_pct": -15.75,
-      "mom_pct": -18.12,
-      "yoy_pct": 10.19,
-      "ytd_pct": 3.99
+      "change_pct": 3.31,
+      "wow_pct": -4.7,
+      "mom_pct": 2.11,
+      "yoy_pct": -0.15,
+      "ytd_pct": 1.87
     },
     {
       "symbol": "CSGP",
-      "price": 29.75,
+      "price": 29.61,
       "prev_close": 28.7,
-      "change_pct": 3.66,
-      "wow_pct": -3.91,
-      "mom_pct": -9.98,
-      "yoy_pct": -54.59,
-      "ytd_pct": -55.76
+      "change_pct": 3.17,
+      "wow_pct": -4.36,
+      "mom_pct": -10.41,
+      "yoy_pct": -54.81,
+      "ytd_pct": -55.96
+    },
+    {
+      "symbol": "CTSH",
+      "price": 58.06,
+      "prev_close": 56.31,
+      "change_pct": 3.11,
+      "wow_pct": -7.86,
+      "mom_pct": -14.84,
+      "yoy_pct": -19.75,
+      "ytd_pct": -30.05
     },
     {
       "symbol": "DVA",
-      "price": 161.96,
+      "price": 161.03,
       "prev_close": 156.34,
-      "change_pct": 3.59,
-      "wow_pct": -7.22,
-      "mom_pct": -7.64,
-      "yoy_pct": 40.41,
-      "ytd_pct": 42.56
+      "change_pct": 3.0,
+      "wow_pct": -7.75,
+      "mom_pct": -8.17,
+      "yoy_pct": 39.6,
+      "ytd_pct": 41.74
     },
     {
-      "symbol": "FICO",
-      "price": 698.92,
-      "prev_close": 677.64,
-      "change_pct": 3.14,
-      "wow_pct": -2.95,
-      "mom_pct": -12.6,
-      "yoy_pct": -59.38,
-      "ytd_pct": -58.66
+      "symbol": "UNH",
+      "price": 339.85,
+      "prev_close": 330.48,
+      "change_pct": 2.84,
+      "wow_pct": -16.59,
+      "mom_pct": -18.94,
+      "yoy_pct": 9.09,
+      "ytd_pct": 2.95
+    },
+    {
+      "symbol": "HUM",
+      "price": 390.0,
+      "prev_close": 380.0,
+      "change_pct": 2.63,
+      "wow_pct": -13.33,
+      "mom_pct": -8.75,
+      "yoy_pct": 74.66,
+      "ytd_pct": 52.27
+    },
+    {
+      "symbol": "UHS",
+      "price": 179.43,
+      "prev_close": 174.98,
+      "change_pct": 2.54,
+      "wow_pct": -7.54,
+      "mom_pct": -3.33,
+      "yoy_pct": -20.39,
+      "ytd_pct": -17.7
     }
   ],
   "losers": [
     {
-      "symbol": "SNDK",
-      "price": 79.59,
-      "prev_close": 94.39,
-      "change_pct": -15.68,
-      "wow_pct": -28.06,
-      "mom_pct": -53.37,
-      "yoy_pct": 224.92,
-      "ytd_pct": 168.23
-    },
-    {
       "symbol": "BE",
-      "price": 143.03,
+      "price": 142.39,
       "prev_close": 168.11,
-      "change_pct": -14.92,
-      "wow_pct": -25.5,
-      "mom_pct": -35.76,
-      "yoy_pct": 53.16,
-      "ytd_pct": 64.6
+      "change_pct": -15.3,
+      "wow_pct": -25.83,
+      "mom_pct": -36.05,
+      "yoy_pct": 52.48,
+      "ytd_pct": 63.87
     },
     {
-      "symbol": "COHR",
-      "price": 184.52,
-      "prev_close": 214.94,
-      "change_pct": -14.15,
-      "wow_pct": -15.42,
-      "mom_pct": -20.4,
-      "yoy_pct": 36.07,
-      "ytd_pct": -0.03
-    },
-    {
-      "symbol": "MU",
-      "price": 600.81,
-      "prev_close": 690.44,
-      "change_pct": -12.98,
-      "wow_pct": -22.81,
-      "mom_pct": -32.95,
-      "yoy_pct": 198.36,
-      "ytd_pct": 110.51
-    },
-    {
-      "symbol": "P",
-      "price": 91.83,
-      "prev_close": 105.5,
-      "change_pct": -12.96,
-      "wow_pct": -14.97,
-      "mom_pct": -27.42,
-      "yoy_pct": 18.87,
-      "ytd_pct": 37.03
-    },
-    {
-      "symbol": "AMD",
-      "price": 426.52,
-      "prev_close": 489.19,
-      "change_pct": -12.81,
-      "wow_pct": -20.14,
-      "mom_pct": -20.24,
-      "yoy_pct": 107.03,
-      "ytd_pct": 99.16
-    },
-    {
-      "symbol": "AVGO",
-      "price": 304.5,
-      "prev_close": 346.65,
-      "change_pct": -12.16,
-      "wow_pct": -12.25,
-      "mom_pct": -8.93,
-      "yoy_pct": -12.2,
-      "ytd_pct": -12.02
+      "symbol": "NVDA",
+      "price": 125.53,
+      "prev_close": 145.98,
+      "change_pct": -14.01,
+      "wow_pct": -22.92,
+      "mom_pct": -42.01,
+      "yoy_pct": -30.51,
+      "ytd_pct": -32.69
     },
     {
       "symbol": "LITE",
-      "price": 470.2,
+      "price": 460.54,
       "prev_close": 535.15,
-      "change_pct": -12.14,
-      "wow_pct": -21.19,
-      "mom_pct": -42.83,
-      "yoy_pct": 101.6,
-      "ytd_pct": 27.57
+      "change_pct": -13.94,
+      "wow_pct": -22.81,
+      "mom_pct": -44.01,
+      "yoy_pct": 97.45,
+      "ytd_pct": 24.95
     },
     {
-      "symbol": "WDC",
-      "price": 261.0,
-      "prev_close": 296.78,
-      "change_pct": -12.06,
-      "wow_pct": -11.72,
-      "mom_pct": -28.36,
-      "yoy_pct": 86.12,
-      "ytd_pct": 51.51
+      "symbol": "MU",
+      "price": 594.51,
+      "prev_close": 690.44,
+      "change_pct": -13.89,
+      "wow_pct": -23.62,
+      "mom_pct": -33.65,
+      "yoy_pct": 195.23,
+      "ytd_pct": 108.3
     },
     {
-      "symbol": "ANET",
-      "price": 167.12,
-      "prev_close": 189.59,
-      "change_pct": -11.85,
-      "wow_pct": -15.29,
-      "mom_pct": -7.76,
-      "yoy_pct": 39.75,
-      "ytd_pct": 27.55
+      "symbol": "AMD",
+      "price": 424.39,
+      "prev_close": 489.19,
+      "change_pct": -13.25,
+      "wow_pct": -20.54,
+      "mom_pct": -20.64,
+      "yoy_pct": 105.99,
+      "ytd_pct": 98.16
+    },
+    {
+      "symbol": "COHR",
+      "price": 187.22,
+      "prev_close": 214.94,
+      "change_pct": -12.9,
+      "wow_pct": -14.18,
+      "mom_pct": -19.23,
+      "yoy_pct": 38.06,
+      "ytd_pct": 1.44
+    },
+    {
+      "symbol": "INTU",
+      "price": 270.44,
+      "prev_close": 310.02,
+      "change_pct": -12.77,
+      "wow_pct": -20.85,
+      "mom_pct": -19.34,
+      "yoy_pct": -57.57,
+      "ytd_pct": -59.17
+    },
+    {
+      "symbol": "P",
+      "price": 92.05,
+      "prev_close": 105.5,
+      "change_pct": -12.75,
+      "wow_pct": -14.76,
+      "mom_pct": -27.24,
+      "yoy_pct": 19.16,
+      "ytd_pct": 37.37
+    },
+    {
+      "symbol": "STX",
+      "price": 457.01,
+      "prev_close": 521.39,
+      "change_pct": -12.35,
+      "wow_pct": -13.49,
+      "mom_pct": -32.31,
+      "yoy_pct": 90.02,
+      "ytd_pct": 65.95
+    },
+    {
+      "symbol": "AVGO",
+      "price": 304.41,
+      "prev_close": 346.65,
+      "change_pct": -12.19,
+      "wow_pct": -12.28,
+      "mom_pct": -8.96,
+      "yoy_pct": -12.23,
+      "ytd_pct": -12.05
     }
   ]
 }
