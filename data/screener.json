@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-22 02:07 UTC",
+  "generated_at": "2026-11-22 18:52 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -12129,7 +12129,7 @@
           "avg5": 160.8718
         },
         "de": {
-          "current": 3.4174,
+          "current": 3.4526,
           "avg5": 24.1914
         },
         "roe": {
@@ -12137,7 +12137,7 @@
           "avg5": 719.7532
         },
         "roa": {
-          "current": 12.217,
+          "current": 11.79,
           "avg5": 17.759
         },
         "revenue": {
@@ -16955,7 +16955,7 @@
           "avg5": 49.8043
         },
         "pbv": {
-          "current": 6.2223,
+          "current": 6.2114,
           "avg5": 6.1841
         },
         "de": {
