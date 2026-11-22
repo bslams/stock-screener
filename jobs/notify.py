@@ -325,6 +325,30 @@ _MOVERS_PERIODS = [
 ]
 
 
+# Fundamentals columns shared by the screener and movers tables:
+# (header, fundamentals key, _cell kwargs).
+_FUNDAMENTAL_COLS = [
+    ("P/E (5y)", "pe", {"higher_is_better": False}),
+    ("P/BV (5y)", "pbv", {"higher_is_better": False}),
+    ("D/E (5y)", "de", {"higher_is_better": False}),
+    ("ROE% (5y)", "roe", {"suffix": "%", "higher_is_better": True}),
+    ("ROA% (5y)", "roa", {"suffix": "%", "higher_is_better": True}),
+    ("Revenue (5y)", "revenue", {"money": True, "higher_is_better": True}),
+    ("Net Profit (5y)", "net_profit", {"money": True, "higher_is_better": True}),
+]
+
+
+def fundamentals_heads() -> str:
+    return "".join("<th>{}</th>".format(label) for label, _, _ in _FUNDAMENTAL_COLS)
+
+
+def fundamentals_cells(f: Optional[Dict]) -> str:
+    """'current (5y avg)' cells for one stock's fundamentals dict."""
+    f = f or {}
+    return "".join("<td style='text-align:right'>{}</td>".format(_cell(f.get(key), **kw))
+                   for _, key, kw in _FUNDAMENTAL_COLS)
+
+
 def _pct_cell(v, bold=False) -> str:
     """Right-aligned signed % cell, green when up and red when down."""
     if not isinstance(v, (int, float)):
@@ -347,15 +371,16 @@ def _movers_block(title: str, rows, info: Dict, prev_date: str, ref_dates: Dict)
         for _, label, ref in _MOVERS_PERIODS)
     block.append(
         "<tr style='background:#f0f0f0'><th>#</th><th>Symbol</th><th>Name</th>"
-        "<th>Sector</th><th>% Change</th>{}<th>Prev Close{}</th><th>Price</th></tr>".format(
-            period_heads, " ({})".format(html.escape(prev_date)) if prev_date else ""))
+        "<th>Sector</th><th>% Change</th>{}<th>Prev Close{}</th><th>Price</th>{}</tr>".format(
+            period_heads, " ({})".format(html.escape(prev_date)) if prev_date else "",
+            fundamentals_heads()))
     for i, r in enumerate(rows, 1):
         meta = info.get(r.get("symbol")) or {}
         block.append(
             "<tr><td style='text-align:right'>{i}</td><td>{symbol}</td><td>{name}</td>"
             "<td>{sector}</td>{change}{periods}"
             "<td style='text-align:right'>{prev}</td>"
-            "<td style='text-align:right'>{price}</td></tr>".format(
+            "<td style='text-align:right'>{price}</td>{fund}</tr>".format(
                 i=i,
                 symbol=html.escape(str(r.get("symbol", ""))),
                 name=html.escape(str(meta.get("name") or "")),
@@ -364,6 +389,7 @@ def _movers_block(title: str, rows, info: Dict, prev_date: str, ref_dates: Dict)
                 periods="".join(_pct_cell(r.get(key)) for key, _, _ in _MOVERS_PERIODS),
                 prev=_fmt(r.get("prev_close")),
                 price=_fmt(r.get("price")),
+                fund=fundamentals_cells(meta.get("fundamentals")),
             ))
     block.append("</table>")
     return "".join(block)

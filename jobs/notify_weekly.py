@@ -24,7 +24,8 @@ from . import config
 from . import fetch_data
 from . import performance
 from . import redis_store
-from .notify import _fmt, _load, _pct_cell, send_email
+from .notify import (_fmt, _load, _pct_cell, fundamentals_cells, fundamentals_heads,
+                     send_email)
 
 # Treat the Redis dataset as stale if its last date is older than this.
 MAX_AGE_DAYS = 5
@@ -112,13 +113,13 @@ def _table(title: str, rows: List[Dict], info: Dict, week_start: str, ref_dates:
         html.escape(str(ref_dates.get(ref) or "-")), label) for _, label, ref in _CONTEXT_PERIODS)
     block.append(
         "<tr style='background:#f0f0f0'><th>#</th><th>Symbol</th><th>Name</th><th>Sector</th>"
-        "<th>% Week</th>{}<th>Close ({})</th><th>Price</th></tr>".format(
-            heads, html.escape(week_start or "-")))
+        "<th>% Week</th>{}<th>Close ({})</th><th>Price</th>{}</tr>".format(
+            heads, html.escape(week_start or "-"), fundamentals_heads()))
     for i, r in enumerate(rows, 1):
         meta = info.get(r["symbol"]) or {}
         block.append(
             "<tr><td style='text-align:right'>{}</td><td>{}</td><td>{}</td><td>{}</td>"
-            "{}{}<td style='text-align:right'>{}</td><td style='text-align:right'>{}</td></tr>".format(
+            "{}{}<td style='text-align:right'>{}</td><td style='text-align:right'>{}</td>{}</tr>".format(
                 i,
                 html.escape(r["symbol"]),
                 html.escape(str(meta.get("name") or "")),
@@ -127,6 +128,7 @@ def _table(title: str, rows: List[Dict], info: Dict, week_start: str, ref_dates:
                 "".join(_pct_cell(r.get(key)) for key, _, _ in _CONTEXT_PERIODS),
                 _fmt(r["week_ago_close"]),
                 _fmt(r["price"]),
+                fundamentals_cells(meta.get("fundamentals")),
             ))
     block.append("</table>")
     return "".join(block)
