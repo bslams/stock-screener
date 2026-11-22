@@ -19,23 +19,26 @@ filled, leading gaps are null), so the API can index into them positionally.
 
 Redis is the *only* store for the full dataset -- it is not written to disk
 or committed to git -- so UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN
-must be set wherever this job runs. The one exception is a tiny daily
-top-gainers / top-losers summary (`data/movers.json`) used by the email.
+must be set wherever this job runs. The exceptions are two small summaries
+the email reads: daily top gainers / losers (`data/movers.json`) and today's
+rebound signals (`data/rebound.json`, see jobs/rebound_signals.py). Volume is
+fetched with the closes for the rebound signals but is not stored in Redis.
 
 Usage:
     python -m jobs.performance            # full S&P 500
     python -m jobs.performance AAPL MSFT  # subset (vertical-slice testing)
-    python -m jobs.performance --no-store # local: write data/movers.json, skip Redis
+    python -m jobs.performance --no-store # local: write data/*.json only, skip Redis
 """
 import bisect
 import sys
 import time
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
 
 from . import config
 from . import fetch_data
+from . import rebound_signals
 from . import redis_store
 
 # How much daily history to keep. 10y covers "vs 5 years ago" comparisons
@@ -56,43 +59,58 @@ CHUNK_KEY = KEY_PREFIX + ":c:{}"
 TTL_SECONDS = 8 * 24 * 60 * 60
 
 
-def fetch_closes(symbol: str) -> Optional[pd.Series]:
-    """Return a date-indexed daily close Series for `symbol`, or None."""
+def fetch_daily(symbol: str) -> Optional[pd.DataFrame]:
+    """Date-indexed daily Close + Volume for `symbol`, or None."""
     df = fetch_data.fetch_history(symbol, "1d", HISTORY_RANGE)
     if df is None or df.empty or "Close" not in df:
         return None
-    close = pd.to_numeric(df["Close"], errors="coerce").dropna()
-    if close.empty:
+    out = pd.DataFrame({
+        "Close": pd.to_numeric(df["Close"], errors="coerce"),
+        "Volume": pd.to_numeric(df.get("Volume"), errors="coerce"),
+    }).dropna(subset=["Close"])
+    if out.empty:
         return None
-    close.index = pd.to_datetime(close.index).normalize()
-    close = close[~close.index.duplicated(keep="last")].sort_index()
-    return close
+    out.index = pd.to_datetime(out.index).normalize()
+    return out[~out.index.duplicated(keep="last")].sort_index()
+
+
+def fetch_frames(tickers: List[Dict[str, str]]) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    """(close, volume): wide DataFrames of dates x symbols on a shared date index."""
+    closes: Dict[str, pd.Series] = {}
+    volumes: Dict[str, pd.Series] = {}
+    total = len(tickers)
+    for i, t in enumerate(tickers, 1):
+        sym = t["symbol"]
+        df = fetch_daily(sym)
+        if df is None:
+            print("  [{}/{}] {} -> no data".format(i, total, sym))
+        else:
+            closes[sym], volumes[sym] = df["Close"], df["Volume"]
+            print("  [{}/{}] {} -> {} closes".format(i, total, sym, len(df)))
+        time.sleep(0.15)  # be polite to the data source
+
+    if not closes:
+        return pd.DataFrame(), pd.DataFrame()
+    # Forward-fill so a symbol that didn't trade on a given date (halt,
+    # holiday mismatch) still carries its last known close; leading gaps
+    # (pre-IPO) stay null and are skipped by the API. Volume is not filled:
+    # a day without a print has no volume.
+    close = pd.DataFrame(closes).sort_index().ffill()
+    volume = pd.DataFrame(volumes).reindex(close.index)
+    return close, volume
 
 
 def build_payload(tickers: List[Dict[str, str]]) -> Optional[Dict]:
     """Fetch every ticker and align the closes on a shared date index."""
-    series: Dict[str, pd.Series] = {}
-    total = len(tickers)
-    for i, t in enumerate(tickers, 1):
-        sym = t["symbol"]
-        closes = fetch_closes(sym)
-        if closes is None:
-            print("  [{}/{}] {} -> no data".format(i, total, sym))
-        else:
-            series[sym] = closes
-            print("  [{}/{}] {} -> {} closes".format(i, total, sym, len(closes)))
-        time.sleep(0.15)  # be polite to the data source
-
-    if not series:
+    close, _ = fetch_frames(tickers)
+    if close.empty:
         print("[performance] no data fetched; aborting.")
         return None
+    return payload_from_frame(close)
 
-    frame = pd.DataFrame(series).sort_index()
-    # Forward-fill so a symbol that didn't trade on a given date (halt,
-    # holiday mismatch) still carries its last known close; leading gaps
-    # (pre-IPO) stay null and are skipped by the API.
-    frame = frame.ffill()
 
+def payload_from_frame(frame: pd.DataFrame) -> Dict:
+    """The Redis payload (dates + per-symbol close arrays) for a close frame."""
     dates = [d.strftime("%Y-%m-%d") for d in frame.index]
     closes = {
         sym: [None if pd.isna(v) else round(float(v), 4)
@@ -234,13 +252,20 @@ def main(argv: List[str]) -> None:
 
     print("[performance] Fetching daily closes ({}) for {} symbols...".format(
         HISTORY_RANGE, len(tickers)))
-    payload = build_payload(tickers)
-    if payload is None:
+    close, volume = fetch_frames(tickers)
+    if close.empty:
+        print("[performance] no data fetched; aborting.")
         return
+    payload = payload_from_frame(close)
     try:
         write_movers(payload)
     except Exception as exc:  # noqa: BLE001
         print("[performance] movers summary failed: {}".format(exc))
+    try:
+        rebound_signals.write(close, volume)
+    except Exception as exc:  # noqa: BLE001
+        # The email still goes out without this section if it fails.
+        print("[performance] rebound signals failed: {}".format(exc))
     if no_store:
         print("[performance] --no-store: skipped Redis upload.")
         return

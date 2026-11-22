@@ -48,6 +48,9 @@ SCREENER_JSON = DATA_DIR / "screener.json"
 NEWS_JSON = DATA_DIR / "news.json"
 # Daily top gainers / losers (written by jobs.performance, read by jobs.notify).
 MOVERS_JSON = DATA_DIR / "movers.json"
+# Today's rebound signals (written by jobs.performance via jobs.rebound_signals,
+# read by jobs.notify).
+REBOUND_JSON = DATA_DIR / "rebound.json"
 
 # --- Screener defaults -----------------------------------------------------
 DRAWDOWN_THRESHOLD = _get_float("DRAWDOWN_THRESHOLD", 70)
@@ -80,6 +83,8 @@ VPVR_ROWS = _get_int("VPVR_ROWS", 100)
 
 # Number of stocks listed in each "most / worst change %" email section.
 MOVERS_COUNT = _get_int("MOVERS_COUNT", 10)
+# Max rebound alerts per email (Strong first); selloffs can trigger dozens a day.
+REBOUND_MAX_ALERTS = _get_int("REBOUND_MAX_ALERTS", 10)
 
 # --- News / email ----------------------------------------------------------
 NEWS_PER_SOURCE = _get_int("NEWS_PER_SOURCE", 10)

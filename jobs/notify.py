@@ -1,7 +1,8 @@
-"""Compose and send the daily email: falling-stock list + daily movers + news digest.
+"""Compose and send the daily email: falling-stock list + daily movers + rebound signals
++ news digest.
 
-Reads `data/screener.json`, `data/movers.json` and `data/news.json` and sends an HTML email via
-SMTP. Credentials come from environment variables / GitHub secrets.
+Reads `data/screener.json`, `data/movers.json`, `data/rebound.json` and `data/news.json` and
+sends an HTML email via SMTP. Credentials come from environment variables / GitHub secrets.
 
 Usage:
     python -m jobs.notify          # send email
@@ -422,7 +423,84 @@ def build_movers_html(movers: Dict, screener: Dict) -> str:
     return "".join(parts)
 
 
-def build_html(screener: Dict, news: Dict, movers: Optional[Dict] = None) -> str:
+def _rebound_row(s: Dict, cols: Dict, fund_keys) -> str:
+    """One alert row: Date | Symbol | Tier | Close | Below 52w high | RSI | Points |
+    Fundamentals score | the fundamentals cells in `fund_keys` order."""
+    f = s.get("fundamentals") or {}
+    if s.get("tier") == "Strong":
+        tier_html = "<b style='color:#080'>Strong</b>"
+    else:
+        tier_html = html.escape(str(s.get("tier", "")))
+    fund_score = "{}/7".format(s.get("fund_score")) if s.get("fund_available", 0) >= 5 else "n/a"
+    return (
+        "<tr><td>{date}</td><td><b>{sym}</b><br><span style='color:#888;font-size:11px'>"
+        "{name}</span></td><td>{tier}</td><td style='text-align:right'>{close}</td>"
+        "<td style='text-align:right'>{dd:.0f}%</td>"
+        "<td style='text-align:right'>{rsi:.0f}</td><td>{points}</td>"
+        "<td style='text-align:right'>{score}</td>{fund}</tr>").format(
+            date=html.escape(str(s.get("date", ""))),
+            sym=html.escape(str(s.get("symbol", ""))),
+            name=html.escape(str(s.get("name", ""))),
+            tier=tier_html, close=_fmt(s.get("close")),
+            dd=s.get("drawdown_pct") or 0, rsi=s.get("rsi") or 0,
+            points=html.escape(", ".join(s.get("point_labels") or [])),
+            score=fund_score,
+            fund="".join("<td style='text-align:right'>{}</td>".format(
+                _cell(f.get(k), **cols[k][1])) for k in fund_keys))
+
+
+def build_rebound_html(rebound: Dict) -> str:
+    """'Rebound Signals': today's Strong / Good alerts (see jobs/rebound_signals.py)."""
+    head = "<hr><h2>Rebound Signals</h2>"
+    if not rebound:
+        return head + ("<p style='color:#888'>Rebound data unavailable (data/rebound.json "
+                       "is written by <code>python -m jobs.performance</code>).</p>")
+    plan = rebound.get("plan") or {}
+    as_of = html.escape(str(rebound.get("as_of") or "-"))
+    parts = [head, (
+        "<p style='color:#666;font-size:12px'>New signals at the close of {as_of}: stock "
+        "&ge; 40% below its 52-week high, RSI(14) below 30 in the last 10 days, below its "
+        "200-day EMA, plus a reversal trigger. <b>Strong</b> = 3+ points; <b>Good</b> = 2+ "
+        "points and at least 3 of 7 fundamentals better than their 5-year average. Each "
+        "stock is listed once, on the day its signal starts. Plan per alert: take profit "
+        "+{tp}%, stop-loss &minus;{sl}%, otherwise sell after {hold} trading days "
+        "(~1 year).</p>").format(as_of=as_of, tp=plan.get("take_profit_pct", 30),
+                                  sl=plan.get("stop_loss_pct", 35),
+                                  hold=plan.get("max_hold_days", 250))]
+    signals = rebound.get("signals") or []
+    if not signals:
+        parts.append("<p>No new rebound signals at the close of {}.</p>".format(as_of))
+    else:
+        cols = {key: (label, kw) for label, key, kw in _FUNDAMENTAL_COLS}
+        lead = ["roe", "net_profit"]          # shown right after the score
+        rest = [k for k in cols if k not in lead]
+        parts.append("<table border='1' cellpadding='6' cellspacing='0' "
+                     "style='border-collapse:collapse;font-family:Arial;font-size:13px'>")
+        parts.append(
+            "<tr style='background:#f0f0f0'><th>Date</th><th>Symbol</th><th>Tier</th>"
+            "<th>Close</th><th>Below 52w high</th><th>RSI</th><th>Points</th>"
+            "<th>Fundamentals</th>{}</tr>".format(
+                "".join("<th>{}</th>".format(cols[k][0]) for k in lead + rest)))
+        parts += [_rebound_row(s, cols, lead + rest) for s in signals]
+        parts.append("</table>")
+        if rebound.get("count_alerts", 0) > len(signals):
+            parts.append("<p style='color:#888;font-size:11px'>Showing the top {} of {} "
+                         "alerts.</p>".format(len(signals), rebound["count_alerts"]))
+    skipped = rebound.get("count_bottoming", 0) - rebound.get("count_alerts", 0)
+    parts.append(
+        "<p style='color:#888;font-size:11px'>Points: Market selloff = at least 10% of "
+        "S&amp;P 500 stocks oversold today &middot; Drop &ge; 50% from the 52-week high "
+        "&middot; Above 3y-ago price &middot; bullish RSI Divergence &middot; Selling "
+        "climax = a down day on &ge; 3&times; average volume in the last 10 days.{} "
+        "Fundamental cells show current (5-year average). Backtest: "
+        "docs/rebound-signal-backtest.md.</p>".format(
+            " {} other stock(s) gave a basic signal today but scored too low to alert."
+            .format(skipped) if skipped > 0 else ""))
+    return "".join(parts)
+
+
+def build_html(screener: Dict, news: Dict, movers: Optional[Dict] = None,
+               rebound: Optional[Dict] = None) -> str:
     matches = screener.get("matches", [])
     threshold = screener.get("threshold", config.DRAWDOWN_THRESHOLD)
     parts = []
@@ -445,6 +523,7 @@ def build_html(screener: Dict, news: Dict, movers: Optional[Dict] = None) -> str
         parts.append("<p>No stocks met the drawdown threshold today.</p>")
 
     parts.append(build_movers_html(movers or {}, screener))
+    parts.append(build_rebound_html(rebound or {}))
 
     def news_block(title, items):
         def normalize_text(text):
@@ -517,7 +596,8 @@ def main(argv) -> None:
     screener = _load(config.SCREENER_JSON)
     news = _load(config.NEWS_JSON)
     movers = _load(config.MOVERS_JSON)
-    html = build_html(screener, news, movers)
+    rebound = _load(config.REBOUND_JSON)
+    html = build_html(screener, news, movers, rebound)
 
     if "--dry" in argv:
         preview = config.DATA_DIR / "email_preview.html"
