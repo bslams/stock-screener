@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-21 18:31 UTC",
+  "generated_at": "2026-11-22 02:10 UTC",
   "ranking": "most-popular (cross-source coverage, last 30h)",
   "sections": [
     {
@@ -7,67 +7,75 @@
       "items": [
         {
           "source": "Investing.com",
+          "title": "China\u2019s AI stocks lose $1.7 trillion as tech selloff deepens",
+          "link": "https://www.investing.com/news/stock-market-news/chinas-ai-stocks-lose-17-trillion-as-tech-selloff-deepens-5043672",
+          "published": "2026-11-22 01:09:28",
+          "popularity": 53,
+          "summary": "China\u2019s AI stocks lose $1.7 trillion as tech selloff deepens"
+        },
+        {
+          "source": "Investing.com",
           "title": "South Korea\u2019s Lee urges faster AI investment during $5.2bn data center visit",
           "link": "https://www.investing.com/news/stock-market-news/south-koreas-lee-urges-faster-ai-investment-during-52bn-data-center-visit-5043267",
           "published": "2026-11-21 07:38:34",
-          "popularity": 45,
+          "popularity": 35,
           "summary": "South Korea\u2019s Lee urges faster AI investment during $5.2bn data center visit"
         },
         {
           "source": "Investing.com",
-          "title": "How are AI chip flows reshaping dollar dominance? Deutsche Bank explains",
-          "link": "https://www.investing.com/news/stock-market-news/how-are-ai-chip-flows-reshaping-dollar-dominance-deutsche-bank-explains-5043246",
-          "published": "2026-11-21 06:58:35",
-          "popularity": 41,
-          "summary": "How are AI chip flows reshaping dollar dominance? Deutsche Bank explains"
-        },
-        {
-          "source": "Investing.com",
-          "title": "Analysis-Wall Street banks set for banner year as Anthropic, SpaceX IPOs generate $1 billion in fees",
-          "link": "https://www.investing.com/news/stock-market-news/analysiswall-street-banks-set-for-banner-year-as-anthropic-spacex-ipos-generate-1-billion-in-fees-5042444",
-          "published": "2026-11-21 02:12:22",
-          "popularity": 31,
-          "summary": "Analysis-Wall Street banks set for banner year as Anthropic, SpaceX IPOs generate $1 billion in fees"
+          "title": "Who really wins from AI?",
+          "link": "https://www.investing.com/news/stock-market-news/who-really-wins-from-ai-5043557",
+          "published": "2026-11-21 18:51:31",
+          "popularity": 26,
+          "summary": "Who really wins from AI?"
         },
         {
           "source": "Investing.com",
           "title": "UBS assesses impact of nationwide ground stop on US airlines\u2019 4Q outlook",
           "link": "https://www.investing.com/news/stock-market-news/ubs-assesses-impact-of-nationwide-ground-stop-on-us-airlines-4q-outlook-5043328",
           "published": "2026-11-21 09:46:58",
-          "popularity": 20,
+          "popularity": 16,
           "summary": "UBS assesses impact of nationwide ground stop on US airlines\u2019 4Q outlook"
         },
         {
           "source": "Investing.com",
-          "title": "Singaporean extradited to face US charges over global insider trading scheme",
-          "link": "https://www.investing.com/news/stock-market-news/singaporean-extradited-to-face-us-charges-over-global-insider-trading-scheme-5042823",
-          "published": "2026-11-21 02:06:58",
-          "popularity": 20,
-          "summary": "Singaporean extradited to face US charges over global insider trading scheme"
+          "title": "German industrial strikes widen as IG Metall calls 23,000 workers to walk out",
+          "link": "https://www.investing.com/news/stock-market-news/german-industrial-strikes-widen-as-ig-metall-calls-23000-workers-to-walk-out-5043690",
+          "published": "2026-11-22 01:48:54",
+          "popularity": 13,
+          "summary": "German industrial strikes widen as IG Metall calls 23,000 workers to walk out"
+        },
+        {
+          "source": "Investing.com",
+          "title": "German car and shipyard workers set to strike as IG Metall union extends walkout",
+          "link": "https://www.investing.com/news/stock-market-news/german-car-and-shipyard-workers-set-to-strike-as-ig-metall-union-extends-walkout-5043609",
+          "published": "2026-11-21 23:06:21",
+          "popularity": 13,
+          "summary": "German car and shipyard workers set to strike as IG Metall union extends walkout"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Here is what to expect from Spain\u2019s snap election",
+          "link": "https://www.investing.com/news/stock-market-news/here-is-what-to-expect-from-spains-snap-election-5043631",
+          "published": "2026-11-21 23:57:24",
+          "popularity": 10,
+          "summary": "Here is what to expect from Spain\u2019s snap election"
+        },
+        {
+          "source": "Investing.com",
+          "title": "Russia stocks lower at close of trade; MOEX Russia Index unchanged",
+          "link": "https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-5043590",
+          "published": "2026-11-21 21:20:04",
+          "popularity": 10,
+          "summary": "Russia stocks lower at close of trade; MOEX Russia Index unchanged"
         },
         {
           "source": "Investing.com",
           "title": "Spain to extend banking tax through 2027 to fund housing policies",
           "link": "https://www.investing.com/news/stock-market-news/spain-to-extend-banking-tax-through-2027-to-fund-housing-policies-5043370",
           "published": "2026-11-21 10:58:44",
-          "popularity": 17,
+          "popularity": 9,
           "summary": "Spain to extend banking tax through 2027 to fund housing policies"
-        },
-        {
-          "source": "Investing.com",
-          "title": "US was warned of telecom security risks years before Salt Typhoon",
-          "link": "https://www.investing.com/news/stock-market-news/us-was-warned-of-telecom-security-risks-years-before-salt-typhoon-5043030",
-          "published": "2026-11-21 01:54:24",
-          "popularity": 17,
-          "summary": "US was warned of telecom security risks years before Salt Typhoon"
-        },
-        {
-          "source": "Investing.com",
-          "title": "UBS flags resilient commodity investment case despite easing oil supply premium",
-          "link": "https://www.investing.com/news/stock-market-news/ubs-flags-resilient-commodity-investment-case-despite-easing-oil-supply-premium-5043001",
-          "published": "2026-11-21 01:28:01",
-          "popularity": 16,
-          "summary": "UBS flags resilient commodity investment case despite easing oil supply premium"
         },
         {
           "source": "Investing.com",
@@ -76,14 +84,6 @@
           "published": "2026-11-21 08:56:23",
           "popularity": 7,
           "summary": "Intesa Sanpaolo launches \u20ac34.5bn cash-and-share offer for Monte dei Paschi"
-        },
-        {
-          "source": "Investing.com",
-          "title": "How to invest in transformational innovation",
-          "link": "https://www.investing.com/news/stock-market-news/how-to-invest-in-transformational-innovation-5043160",
-          "published": "2026-11-21 04:52:37",
-          "popularity": 3,
-          "summary": "How to invest in transformational innovation"
         }
       ]
     },
@@ -92,83 +92,83 @@
       "items": [
         {
           "source": "Yahoo Finance",
-          "title": "The Stock Market Just Had Its Worst Week of 2026. Here's Why Long-Term Investors Shouldn't Flinch.",
-          "link": "https://www.fool.com/investing/2026/11/21/stock-market-had-worst-week-2026-why-long-term-investors-shouldnt-flinch/?.tsrc=rss",
-          "published": "Sat, 21 Nov 2026 15:05:02 +0000",
-          "popularity": 57,
-          "summary": "Investors should be prepared for this ahead of time."
+          "title": "If a Stock Market Crash Is Coming, Warren Buffett Says This Is the No. 1 Move All Investors Should Make",
+          "link": "https://www.fool.com/investing/2026/11/21/if-a-stock-market-crash-is-coming-warren-buffett-says-this-is-the-no-1-move-all-investors-should-make/?.tsrc=rss",
+          "published": "Sun, 22 Nov 2026 00:50:02 +0000",
+          "popularity": 46,
+          "summary": "The right strategy can protect your portfolio against even severe market volatility."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Why Investors Are Questioning Tempus AI, Inc. (TEM)\u2019s Premium Valuation",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/why-investors-questioning-tempus-ai-145151420.html?.tsrc=rss",
-          "published": "Sat, 21 Nov 2026 14:51:51 +0000",
-          "popularity": 48,
-          "summary": "We just published our list, 10 Most Overvalued AI Stocks According to Short Sellers, and Tempus AI, Inc. ranked 9th on this list. The U.S. stock market has suffered a broad sell-off heading into year-end, driven by renewed concerns about elevated AI valuations and uncertainty surrounding the profitability of artificial intelligence investments. Short sellers are [\u2026]"
+          "title": "Nvidia Falls 48% From Peak as AI Selloff Spreads to Bitcoin and Crypto",
+          "link": "https://www.cryptoprowl.com/releases/nvidia-falls-48-from-peak-as-ai-selloff-spreads-to-bitcoin-and-crypto-8017?.tsrc=rss",
+          "published": "Sat, 21 Nov 2026 22:50:00 +0000",
+          "popularity": 46,
+          "summary": "Nvidia (NASDAQ: $NVDA) plunged 14% on Friday and the Nasdaq Composite lost 5.3%, capping the index's worst week..."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Dow Jones Futures: After Nvidia, Anthropic Fuel Worst Week Since Covid, Look For These 'Absolute Losers'",
-          "link": "https://finance.yahoo.com/m/9ef9da98-bccf-3565-9a30-9bc3e57ad4b9/dow-jones-futures%3A-after.html?.tsrc=rss",
-          "published": "Sat, 21 Nov 2026 16:14:18 +0000",
-          "popularity": 44,
-          "summary": "The Dow Jones and Nasdaq had their worst week since March 2020, fueled by Nvidia and Anthropic. A fear gauge is soaring. Good news?"
+          "title": "In the Last Tech Bust, the S&P 500 Lost Money for a Decade. History Says Stocks With the Highest Yields Gained 5.4% a Year.",
+          "link": "https://www.fool.com/investing/2026/11/21/in-the-last-tech-bust-the-s-and-p-500-lost-money-for-a-decade-history-says-stocks-with-the-highest-yields-gained-5-4-a-year/?.tsrc=rss",
+          "published": "Sat, 21 Nov 2026 22:51:02 +0000",
+          "popularity": 45,
+          "summary": "The S&amp;P 500 lost money from 2000 to 2009, but the highest-yielding dividend stocks gained 5.4% a year. Here's what the last tech bust says about yield, and what it doesn't."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Is Cipher Digital Inc. (CIFR) Among the Most Overvalued AI Infrastructure Stocks?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-inc-cifr-among-145230974.html?.tsrc=rss",
-          "published": "Sat, 21 Nov 2026 14:52:30 +0000",
-          "popularity": 40,
-          "summary": "We just published our list, 10 Most Overvalued AI Stocks According to Short Sellers, and Cipher Digital Inc. ranked 6th on this list. The U.S. stock market has suffered a broad sell-off heading into year-end, driven by renewed concerns about elevated AI valuations and uncertainty surrounding the profitability of artificial intelligence investments. Short sellers are [\u2026]"
+          "title": "The AI bust is a growing threat to China\u2019s economy and a \u2018moment of real danger\u2019 for President Xi Jinping, analyst warns",
+          "link": "https://finance.yahoo.com/economy/articles/ai-bust-growing-threat-china-214512471.html?.tsrc=rss",
+          "published": "Sat, 21 Nov 2026 21:45:12 +0000",
+          "popularity": 45,
+          "summary": "\"To keep AI funding flowing, Xi needs a buoyant stock market.\""
         },
         {
           "source": "Yahoo Finance",
-          "title": "Investors Put $45.7 Billion Into U.S. Stock Funds Right Before the Stock Market Tanked",
-          "link": "https://247wallst.com/investing/2026/11/21/investors-put-45-7-billion-into-u-s-stock-funds-right-before-the-stock-market-tanked/?.tsrc=rss",
-          "published": "Sat, 21 Nov 2026 16:43:58 +0000",
-          "popularity": 38,
-          "summary": "Investors poured money into U.S. stock funds at the fastest pace in two months, then watched the market slide for two brutal sessions. What did the dip buyers see that the index did not, and what will the next flow report reveal?"
+          "title": "AI Selloff Has Opened New Ways To Play Semiconductor Short Exposure",
+          "link": "https://finance.yahoo.com/technology/ai/articles/ai-selloff-opened-ways-play-211024484.html?.tsrc=rss",
+          "published": "Sat, 21 Nov 2026 21:10:24 +0000",
+          "popularity": 36,
+          "summary": "AI high flyers are suddenly on the ropes, with Nvidia down about 48% from its peak, the SOXX ETF off more than 40% and the Nasdaq logging its roughest week since 2020. That kind of reset can punish crowded trades while opening space for investors who had felt late to the party. This piece walks through 3 stocks tied to AI and semiconductors that screen as potential beneficiaries of this sharp repricing story."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Wall Street\u2019s Fear Index Just Hit 9.7. History Says the S&P 500 Could Rally 10.5% in 3 Weeks",
-          "link": "https://247wallst.com/investing/2026/11/21/wall-streets-fear-index-just-hit-9-7-history-says-the-sp-500-could-rally-10-5-in-3-weeks/?.tsrc=rss",
-          "published": "Sat, 21 Nov 2026 15:28:29 +0000",
-          "popularity": 38,
-          "summary": "Panic has gripped Wall Street, and the last time sentiment sank this low, buyers who stepped in were rewarded within weeks. Three signals will show whether this selloff is ending or only halfway done."
+          "title": "His Indexed Annuity Tracks the S&P 500. The Fine Print Says \u201cPrice Return,\u201d Which Means It Leaves Out Every Dividend the 500 Companies Pay",
+          "link": "https://247wallst.com/personal-finance/2026/11/21/his-indexed-annuity-tracks-the-sp-500-the-fine-print-says-price-return-which-means-it-leaves-out-every-dividend-the-500-companies-pay/?.tsrc=rss",
+          "published": "Sat, 21 Nov 2026 21:03:49 +0000",
+          "popularity": 28,
+          "summary": "A new retiree signs up for \"S&amp;P 500\" upside with no losses, then spots two words in the contract that change what he actually earns. Before you buy any indexed annuity, find out what that phrase hides and which questions expose it."
         },
         {
           "source": "Yahoo Finance",
-          "title": "The Nasdaq Just Triggered a Correction. 1 Move I'm Making Right Now -- and 1 I'm Avoiding",
-          "link": "https://www.fool.com/investing/2026/11/21/the-nasdaq-just-triggered-a-correction-1-move-im-making-right-now-and-1-im-avoiding/?.tsrc=rss",
-          "published": "Sat, 21 Nov 2026 15:05:02 +0000",
-          "popularity": 37,
-          "summary": "Now is a good time to keep buying stocks if you\u2019re diversified and focused on the long term."
+          "title": "Alphabet Stock Just Hit a 1-Year Low. Why Is Google's Parent Borrowing So Much Money?",
+          "link": "https://www.fool.com/investing/2026/11/21/alphabet-stock-just-hit-a-1-year-low-why-is-google-s-parent-borrowing-so-much-money/?.tsrc=rss",
+          "published": "Sat, 21 Nov 2026 23:20:48 +0000",
+          "popularity": 25,
+          "summary": "Alphabet has added more than $78 billion of long-term debt this year, and it isn't done."
         },
         {
           "source": "Yahoo Finance",
-          "title": "What just happened to tech stocks?",
-          "link": "https://finance.yahoo.com/markets/article/what-just-happened-to-tech-stocks-162354774.html?.tsrc=rss",
-          "published": "Sat, 21 Nov 2026 16:23:54 +0000",
-          "popularity": 29,
-          "summary": "We have a Democrat Congress coming in that's probably going to take a harder look at things like data center construction,\" Patterson added. \"And we know, especially with the outages and all those weird technical things in the last couple of weeks, we're probably going to have more of those happening as AI leads people to say, 'Oh my gosh, I need to patch. So I feel like that's one that gives me some protection and diversification in my portfolio.\""
+          "title": "Williams Companies Slashed Its Dividend in 2016. Here\u2019s What $1,000 Invested Then Is Worth Today",
+          "link": "https://247wallst.com/investing/2026/11/21/williams-companies-slashed-its-dividend-in-2016-heres-what-1000-invested-then-is-worth-today/?.tsrc=rss",
+          "published": "Sat, 21 Nov 2026 22:47:28 +0000",
+          "popularity": 24,
+          "summary": "A pipeline giant gutted its payout and left income investors reeling. A decade later, one number shows whether patience beat the market, but the story behind it hides a catch that could still threaten the dividend."
         },
         {
           "source": "Yahoo Finance",
-          "title": "Worried About Black Monday? What Wall Street Says Could Happen.",
-          "link": "https://finance.yahoo.com/m/32305bc8-6a1c-3b7f-af69-650d80df753a/worried-about-black-monday%3F.html?.tsrc=rss",
-          "published": "Sat, 21 Nov 2026 16:38:00 +0000",
+          "title": "Verizon Pays Out $11.7 Billion a Year in Dividends. Here\u2019s the Free Cash Flow Math Behind Its 6.2%-Yielding Payout.",
+          "link": "https://www.fool.com/investing/2026/11/21/verizon-pays-out-usd11-7-billion-a-year-in-dividends-here-s-the-free-cash-flow-math-behind-its-6-2-yielding-payout/?.tsrc=rss",
+          "published": "Sat, 21 Nov 2026 21:23:02 +0000",
           "popularity": 22,
-          "summary": "Some retail investors fret that Friday\u2019s big AI stock selloff could result in a 1987-esque market crash on Monday."
+          "summary": "By Matt DiLallo \u2013 Nov 21, 2026 at 4:03PM EST + Fool.com on Share Summarize with AI Key Points Verizon is on pace to generate nearly twice as much cash as it will pay in dividends this year. It hauled in $34.3 billion of revenue during the third quarter, up 1.5% year over year. Meanwhile, it now expects its free cash flow to increase by as much as 12% from last year's $20.1 billion, implying roughly $22.5 billion."
         },
         {
           "source": "Yahoo Finance",
-          "title": "If I Could Only Hold 1 ETF Through the Next Stock Market Crash, Here's What I'd Buy",
-          "link": "https://www.fool.com/investing/2026/11/21/if-i-could-only-hold-1-etf-through-the-next-stock-market-crash-heres-what-id-buy/?.tsrc=rss",
-          "published": "Sat, 21 Nov 2026 16:35:02 +0000",
-          "popularity": 21,
-          "summary": "10 stocks we like better than Vanguard Admiral Funds - Vanguard S&P 500 Growth ETF \u203a There are plenty of signs that a market crash is on the way, but so far, the market remains up 8% year to date. An important component of investing success is holding through thick and thin so your investments can compound over many years Why this ETF beats the market I see this ETF as similar to the regular Vanguard S&P 500 ETF ( VOO -3.42% ) , just better. Stocks Mentioned Vanguard Admiral Funds - Vanguard S&P 500 Growth ETF NYSEMKT : VOOG..."
+          "title": "Top 3 Undervalued Stocks To Watch In November 2026",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/top-3-undervalued-stocks-watch-211041856.html?.tsrc=rss",
+          "published": "Sat, 21 Nov 2026 21:10:41 +0000",
+          "popularity": 22,
+          "summary": "When sentiment swings this hard, solid businesses that quietly generate cash can get marked down with everything else. That is where underpriced cash flow machines come in. The three stocks covered below are just a sample, as the full screen..."
         }
       ]
     },
@@ -180,64 +180,56 @@
           "title": "\u2018Never too late to start\u2019: Practical investing advice from some of the top women in finance",
           "link": "https://www.marketwatch.com/story/never-too-late-to-start-practical-investing-advice-from-some-of-the-top-women-in-finance-e01f0755?mod=mw_rss_topstories",
           "published": "Sat, 21 Nov 2026 18:19:00 GMT",
-          "popularity": 66,
+          "popularity": 72,
           "summary": "There are plenty of rich and influential women in the U.S. Their time may be coming."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "\u2018Nvidia\u2019s turmoil has me spooked\u2019: Is it time to sell my stocks?",
-          "link": "https://www.marketwatch.com/story/nvidia-spooked-me-should-i-sell-my-stocks-or-ride-out-the-market-turmoil-560583c6?mod=mw_rss_topstories",
-          "published": "Sat, 21 Nov 2026 15:15:00 GMT",
-          "popularity": 21,
-          "summary": "If you are tempted to ditch stocks for property or CDs, take a deep breath before making any sudden moves."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "Here\u2019s what\u2019s been proven to help GLP-1 users from losing too much muscle from the drug",
-          "link": "https://www.marketwatch.com/story/heres-whats-been-proven-to-help-glp-1-users-who-have-lost-muscle-from-the-drug-2c71cdbf?mod=mw_rss_topstories",
-          "published": "Sat, 21 Nov 2026 15:03:00 GMT",
-          "popularity": 16,
-          "summary": "People taking Zepbound who engage in consistent resistance training can still get stronger even if they lose some of their muscle, according to a new study."
-        },
-        {
-          "source": "MarketWatch",
-          "title": "My husband spent $80,000 on a boat, yet says my plans for a $100,000 pottery studio are irresponsible. Who\u2019s right?",
-          "link": "https://www.marketwatch.com/story/my-husband-spent-80-000-on-a-boat-yet-says-my-plans-for-a-100-000-pottery-studio-are-irresponsible-whos-right-1a69436a?mod=mw_rss_topstories",
-          "published": "Sat, 21 Nov 2026 14:42:00 GMT",
-          "popularity": 16,
-          "summary": "\u201cWe have $2.9 million in retirement accounts. That includes some money that we inherited about 10 years ago.\u201d"
-        },
-        {
-          "source": "MarketWatch",
-          "title": "Is Social Security a Ponzi scheme? No. Don\u2019t get carried away with 1930s-era prophecies of doom.",
-          "link": "https://www.marketwatch.com/story/the-thought-of-living-to-100-terrifies-me-is-social-security-a-giant-ponzi-scheme-84a64e7e?mod=mw_rss_topstories",
-          "published": "Sat, 21 Nov 2026 16:50:00 GMT",
-          "popularity": 15,
-          "summary": "Wisconsin Republican Sen. Ron Johnson called Social Security a \u201cscam\u201d and urged lawmakers to shut it down."
         },
         {
           "source": "MarketWatch",
           "title": "America is definitely rich enough to fix Social Security and Medicare. Here\u2019s how.",
           "link": "https://www.marketwatch.com/story/america-is-definitely-rich-enough-to-fix-social-security-and-medicare-heres-how-30678aa5?mod=mw_rss_topstories",
           "published": "Sat, 21 Nov 2026 18:20:00 GMT",
-          "popularity": 13,
+          "popularity": 16,
           "summary": "This one, simple, low-pain tax solves all the problems."
         },
         {
           "source": "MarketWatch",
-          "title": "Micron and Sandisk stocks might look like bargains, but analysts say that\u2019s actually a red flag",
-          "link": "https://www.marketwatch.com/story/micron-and-sandisk-stocks-might-look-like-bargains-but-analysts-say-thats-actually-a-red-flag-da1f1f5d?mod=mw_rss_topstories",
-          "published": "Sat, 21 Nov 2026 15:35:00 GMT",
-          "popularity": 12,
-          "summary": "Cheap valuation multiples for memory stocks have historically been associated with peak pricing levels, according to analysts."
+          "title": "\u2018I\u2019ve been a stay-at-home mom\u2019: I\u2019m 50 and have a chronic illness. My husband lost his job. Should he raid his 401(k)?",
+          "link": "https://www.marketwatch.com/story/ive-been-a-stay-at-home-mom-im-50-and-have-a-chronic-illness-my-husband-lost-his-job-should-he-raid-his-401-k-63e59123?mod=mw_rss_topstories",
+          "published": "Sat, 21 Nov 2026 19:45:00 GMT",
+          "popularity": 13,
+          "summary": "\u201cOur financial and healthcare situation has become increasingly concerning.\u201d"
         },
         {
           "source": "MarketWatch",
-          "title": "I\u2019m terrified of a market crash. Should I put $400,000 of my $1 million retirement savings into an annuity?",
-          "link": "https://www.marketwatch.com/story/were-in-our-50s-and-terrified-of-a-market-crash-should-we-put-400-000-of-our-1-million-retirement-savings-into-an-annuity-1943f240?mod=mw_rss_topstories",
-          "published": "Sat, 21 Nov 2026 15:15:00 GMT",
+          "title": "Is Social Security a Ponzi scheme? No. Don\u2019t get carried away with 1930s-era prophecies of doom.",
+          "link": "https://www.marketwatch.com/story/the-thought-of-living-to-100-terrifies-me-is-social-security-a-giant-ponzi-scheme-84a64e7e?mod=mw_rss_topstories",
+          "published": "Sat, 21 Nov 2026 16:50:00 GMT",
+          "popularity": 13,
+          "summary": "Wisconsin Republican Sen. Ron Johnson called Social Security a \u201cscam\u201d and urged lawmakers to shut it down."
+        },
+        {
+          "source": "MarketWatch",
+          "title": "\u2018It\u2019s downright dirty\u2019: My brother moved in with our ailing mother and closed her bank account. What can I do?",
+          "link": "https://www.marketwatch.com/story/it-is-heartbreaking-exhausting-and-downright-dirty-my-brother-took-over-our-ailing-mothers-life-and-finances-what-can-i-do-b4d48817?mod=mw_rss_topstories",
+          "published": "Sat, 21 Nov 2026 20:15:00 GMT",
+          "popularity": 12,
+          "summary": "\u201cIt is devastating when the people you should be able to trust become the very people you have to protect yourself from.\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "I\u2019m in my 40s. Should I accept a lower pension in exchange for naming my husband or child as a beneficiary?",
+          "link": "https://www.marketwatch.com/story/im-in-my-40s-should-i-accept-a-lower-pension-in-exchange-for-naming-my-husband-or-child-as-a-beneficiary-b2352059?mod=mw_rss_topstories",
+          "published": "Sat, 21 Nov 2026 23:05:00 GMT",
           "popularity": 11,
-          "summary": "\u201cWe have a house worth $450,000. Our combined annual income is $125,000.\u201d"
+          "summary": "\u201cIf I die before my husband, he will receive a lifetime pension equal to 50%\u201366% of my monthly benefit.\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "My wife is bankrolling her family\u2019s trips to New York and it\u2019s draining our savings. Should I ask her to stop?",
+          "link": "https://www.marketwatch.com/story/my-wife-pays-thousands-of-dollars-for-her-family-to-visit-from-argentina-how-can-i-convince-her-to-stop-9381351c?mod=mw_rss_topstories",
+          "published": "Sun, 22 Nov 2026 00:03:00 GMT",
+          "popularity": 10,
+          "summary": "My wife is bankrolling her family\u2019s trips to New York and it\u2019s draining our savings. Should I ask her to stop?"
         },
         {
           "source": "MarketWatch",
@@ -249,11 +241,19 @@
         },
         {
           "source": "MarketWatch",
-          "title": "One thing Thanksgiving travelers can be thankful for: Gas prices are down 75 cents from this year\u2019s peak",
-          "link": "https://www.marketwatch.com/story/one-thing-thanksgiving-travelers-can-be-thankful-for-gas-prices-are-down-75-cents-from-this-years-peak-efac1809?mod=mw_rss_topstories",
-          "published": "Sat, 21 Nov 2026 15:01:00 GMT",
+          "title": "My husband is happily retired at 64 and thinks I should keep working. Is he being fair?",
+          "link": "https://www.marketwatch.com/story/my-husband-is-happily-retired-at-64-and-thinks-i-should-keep-working-is-he-being-fair-325c5f38?mod=mw_rss_topstories",
+          "published": "Sun, 22 Nov 2026 01:15:00 GMT",
+          "popularity": 9,
+          "summary": "\u201cI\u2019m exhausted. My alarm goes off at 6 a.m., and I have a 50-minute commute.\u201d"
+        },
+        {
+          "source": "MarketWatch",
+          "title": "\u2018Buyers are out for blood\u2019: With home sales at a record low, buyers are calling the shots",
+          "link": "https://www.marketwatch.com/story/buyers-are-out-for-blood-as-housing-market-finally-hits-rock-bottom-fa5093a6?mod=mw_rss_topstories",
+          "published": "Sat, 21 Nov 2026 19:45:00 GMT",
           "popularity": 8,
-          "summary": "Travelers preparing for Thanksgiving trips will find cheaper gasoline prices at the pump after months of elevated fuel prices."
+          "summary": "The few buyers left in the market braving record-high home prices and 7% mortgage rates are starting to call the shots, real-estate agents say."
         }
       ]
     },
@@ -265,80 +265,80 @@
           "title": "Anthropic\u2019s record IPO collides with tech\u2019s worst week on Wall Street since 2020",
           "link": "https://www.cnbc.com/2026/11/21/anthropic-ipo-tech-selloff.html",
           "published": "Sat, 21 Nov 2026 16:40:05 GMT",
-          "popularity": 52,
+          "popularity": 35,
           "summary": "Anthropic held its historic Nasdaq debut a day before Nvidia's stock closed out its longest weekly losing streak since 2008."
-        },
-        {
-          "source": "CNBC",
-          "title": "Prediction markets outlook for stocks in 2026 dims amid AI sell-off",
-          "link": "https://www.cnbc.com/2026/11/20/sp-500-8000-kalshi-odds-ai-selloff.html",
-          "published": "Fri, 20 Nov 2026 19:59:03 GMT",
-          "popularity": 38,
-          "summary": "Odds that the S&amp;P 500 will cross 8,000, which were once north of 70%, are extremely low on platform Kalshi."
-        },
-        {
-          "source": "CNBC",
-          "title": "Trump says he discussed Jensen Huang with Xi; Bessent tells CNBC Nvidia chip export policy is unchanged",
-          "link": "https://www.cnbc.com/2026/11/20/treasury-secretary-scott-bessent.html",
-          "published": "Fri, 20 Nov 2026 22:08:41 GMT",
-          "popularity": 36,
-          "summary": "Trump said he discussed Jensen Huang with China's Xi. Bessent said the ousted Nvidia CEO didn't come up in talks he had while in China."
-        },
-        {
-          "source": "CNBC",
-          "title": "Nvidia stock plunges 14%, wraps up longest weekly losing streak since 2008 financial crisis",
-          "link": "https://www.cnbc.com/2026/11/20/nvidias-7-week-losing-streak-is-longest-since-2008-financial-crisis.html",
-          "published": "Fri, 20 Nov 2026 22:59:33 GMT",
-          "popularity": 33,
-          "summary": "Once the most valuable company in the world, Nvidia now ranks fourth behind Apple, Microsoft and Alphabet."
-        },
-        {
-          "source": "CNBC",
-          "title": "A massive bearish trade just happened in the chip stocks",
-          "link": "https://www.cnbc.com/2026/11/20/a-massive-bearish-trade-just-happened-in-the-chip-stocks.html",
-          "published": "Fri, 20 Nov 2026 19:33:31 GMT",
-          "popularity": 31,
-          "summary": "Options traders place big bets that semiconductor stocks have further to fall"
-        },
-        {
-          "source": "CNBC",
-          "title": "As Anthropic shares tank, investors scramble to hedge. It could be very expensive",
-          "link": "https://www.cnbc.com/2026/11/20/as-anthropic-shares-tank-investors-scramble-to-hedge-it-could-be-very-expensive.html",
-          "published": "Fri, 20 Nov 2026 15:12:40 GMT",
-          "popularity": 27,
-          "summary": "Anthropic options list Monday. They will likely be expensive"
-        },
-        {
-          "source": "CNBC",
-          "title": "During Wall Street's worst week in over a year, we put money to work. What we're buying",
-          "link": "https://www.cnbc.com/investingclub/2026/11/21/during-wall-streets-worst-week-in-over-a-year-we-put-money-to-work-what-were-buying.html",
-          "published": "Sat, 21 Nov 2026 14:22:04 GMT",
-          "popularity": 26,
-          "summary": "The brutal sell-off is creating opportunities for us to put cash to work."
         },
         {
           "source": "CNBC",
           "title": "Warren Buffett quadruples Thanksgiving gifts: A breakdown of how much wealth he's giving away",
           "link": "https://www.cnbc.com/2026/11/21/warren-buffett-quadruples-thanksgiving-gifts.html",
           "published": "Sat, 21 Nov 2026 13:01:44 GMT",
-          "popularity": 22,
+          "popularity": 29,
           "summary": "Warren Buffett more than quadrupled his Thanksgiving donations to four family foundations this year to $5.5 billion."
         },
         {
           "source": "CNBC",
-          "title": "Anthropic raises $93.5 billion total as underwriters scoop up \u2018greenshoe\u2019 overallotment",
-          "link": "https://www.cnbc.com/2026/11/20/anthropic-ipo-greenshoe.html",
-          "published": "Fri, 20 Nov 2026 14:59:38 GMT",
-          "popularity": 22,
-          "summary": "The AI company sold an aggregate of 1,127,000,000 shares at $83 per share in the record IPO."
+          "title": "Nvidia stock plunges 14%, wraps up longest weekly losing streak since 2008 financial crisis",
+          "link": "https://www.cnbc.com/2026/11/20/nvidias-7-week-losing-streak-is-longest-since-2008-financial-crisis.html",
+          "published": "Fri, 20 Nov 2026 22:59:33 GMT",
+          "popularity": 28,
+          "summary": "Once the most valuable company in the world, Nvidia now ranks fourth behind Apple, Microsoft and Alphabet."
+        },
+        {
+          "source": "CNBC",
+          "title": "Trump says he discussed Jensen Huang with Xi; Bessent tells CNBC Nvidia chip export policy is unchanged",
+          "link": "https://www.cnbc.com/2026/11/20/treasury-secretary-scott-bessent.html",
+          "published": "Fri, 20 Nov 2026 22:08:41 GMT",
+          "popularity": 25,
+          "summary": "Trump said he discussed Jensen Huang with China's Xi. Bessent said the ousted Nvidia CEO didn't come up in talks he had while in China."
+        },
+        {
+          "source": "CNBC",
+          "title": "During Wall Street's worst week in over a year, we put money to work. What we're buying",
+          "link": "https://www.cnbc.com/investingclub/2026/11/21/during-wall-streets-worst-week-in-over-a-year-we-put-money-to-work-what-were-buying.html",
+          "published": "Sat, 21 Nov 2026 14:22:04 GMT",
+          "popularity": 20,
+          "summary": "The brutal sell-off is creating opportunities for us to put cash to work."
         },
         {
           "source": "CNBC",
           "title": "Trump vows to stop U.S. companies from building data centers abroad, threatens 'tremendous tax'",
           "link": "https://www.cnbc.com/2026/11/20/trump-data-centers-ai-companies-tax.html",
           "published": "Fri, 20 Nov 2026 20:47:58 GMT",
-          "popularity": 21,
+          "popularity": 20,
           "summary": "Trump spoke at the White House after meeting with Chinese President Xi Jinping and Russian President Vladimir Putin for a historic trilateral summit in China."
+        },
+        {
+          "source": "CNBC",
+          "title": "I never wanted the American Dream and I felt like something was wrong with me\u2014until I moved abroad",
+          "link": "https://www.cnbc.com/make-it/2026/11/21/never-wanted-american-dream-moving-abroad-redefine-success.html",
+          "published": "Sat, 21 Nov 2026 15:00:02 GMT",
+          "popularity": 16,
+          "summary": "\"I realized it was okay to want something different,\" says Cepee Tabibian, who moved to Spain in 2015 at age 35."
+        },
+        {
+          "source": "CNBC",
+          "title": "Warsh wants Fed officials to talk less. Instead, they\u2019re talking more",
+          "link": "https://www.cnbc.com/2026/11/20/warsh-fed-forward-guidance-rate-hikes.html",
+          "published": "Fri, 20 Nov 2026 21:10:48 GMT",
+          "popularity": 16,
+          "summary": "Fed officials have been rushing to the microphones lately while the Fed chairman stays on the sidelines."
+        },
+        {
+          "source": "CNBC",
+          "title": "Tech outages are fueling a new doomsday economy",
+          "link": "https://www.cnbc.com/2026/11/21/emergency-prep-spending-tech-outages.html",
+          "published": "Sat, 21 Nov 2026 15:04:56 GMT",
+          "popularity": 15,
+          "summary": "Recent technology outages have left some worried about AI cyberattacks and the U.S. electricity grid. The doomsday economy is heating up as a result."
+        },
+        {
+          "source": "CNBC",
+          "title": "An \u2018illusion of glitz and glamour\u2019: Inside California\u2019s modern-day gold rush, where miners can bring in millions",
+          "link": "https://www.cnbc.com/make-it/2026/11/21/california-mining-modern-gold-rush.html",
+          "published": "Sat, 21 Nov 2026 14:05:40 GMT",
+          "popularity": 12,
+          "summary": "The price of gold has sparked a modern-day gold rush in California. Small-scale miners are investing time, physical labor and money to unearth the yellow metal."
         }
       ]
     },
@@ -347,83 +347,83 @@
       "items": [
         {
           "source": "Google News",
-          "title": "The Stock Market Just Had Its Worst Week of 2026. Here's Why Long-Term Investors Shouldn't Flinch. - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSU4zVTktV2ZpcE5XMXRRbXM2VTc1YndPVEw1eXBKcXRpX003UWs1M2VyMUtBSU5BSWRHMnlrTXUtWWFrbGxGVEt5WTl5Vlo3eFZqQjl2Vzg5cW5QTnE4d2R1VUZLTEZ6YkdCMVF5YS01bl91WEN5NklJY1YxUXV3azNQZUkzdWhVMm05ZEJ3RGRRTnlCRWdn?oc=5",
-          "published": "Sat, 21 Nov 2026 15:05:02 GMT",
-          "popularity": 170,
-          "summary": "The Stock Market Just Had Its Worst Week of 2026. Here's Why Long-Term Investors Shouldn't Flinch. &nbsp;&nbsp; Yahoo Finance"
+          "title": "3 US AI Infrastructure Stocks With Earnings Growth Investors Should Watch - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOWjNfSGF5VlhoYTRSTGZaVVZxdk4wVVk3QUxOcmRhTUpXVm03eFN6VHc1R2htVVFKQlR0cGN1UUF4ZVJXOVRIcDhGV3FMLS1SSkZEZ1FKVURtVTVtMGVzUUpjelp5NXFFQ09aNmh6WE9wZy00YV9NSXhuZW5zeUtLTWxwQ2s1MGNqbXVLaGpMY0VfZWQ2R0FmLQ?oc=5",
+          "published": "Sat, 21 Nov 2026 22:12:06 GMT",
+          "popularity": 187,
+          "summary": "3 US AI Infrastructure Stocks With Earnings Growth Investors Should Watch &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "If AI Chips Become Commoditized, Nvidia Has the Most to Lose, While These 3 Stocks Are Set to Gain - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOcnRVU2FtckNYYW9xalcwdUNkUjJNTmxUdzRpdlVkbklJTklpUVNoTzNsR0NFaEtHd21TU1pybU45blU0VlUtU2NzOVVESjl6Y1F3M2hLVTVqZ2JFRjE2bGtjV1pDNC15djZic1hNWkV2UGdVUGdraUZGUXBmcnh4UDdYeUwxZnlKSWU4VlR6c2I2NjhFOGJKT01vYlhUX2dS?oc=5",
-          "published": "Sat, 21 Nov 2026 11:35:02 GMT",
-          "popularity": 170,
-          "summary": "If AI Chips Become Commoditized, Nvidia Has the Most to Lose, While These 3 Stocks Are Set to Gain &nbsp;&nbsp; Yahoo Finance"
+          "title": "3 AI Chip Stocks Retail Investors Are Watching After The Nvidia Selloff - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOejlycTNOTWVaLXBObmZzQ29NbHBmT0ZMMDhJUVB1Tm85VXhCRjRKRWdpUHlYM2Mxc0xPZHZacEt2a05BUEFLaHM1c3FqU3doWVN6anJJOW84QjVleU1aRGNzV2RKM0k2R2tvY1JUTk9kbWh0VEdrYzg4YS1nWEZGUTQ4WEV3NlU2T3NxQVdFWjg?oc=5",
+          "published": "Sat, 21 Nov 2026 18:08:06 GMT",
+          "popularity": 177,
+          "summary": "3 AI Chip Stocks Retail Investors Are Watching After The Nvidia Selloff &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "3 Chip Stocks Retail Investors Are Reading for AI Fab Buildout Exposure - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNSVVKMjdXUnBDTnlmaW1nZkt3cDVyNmlndE9Qc09EcEc4OThHZDBHcHM2ck5NdVhnc3NzbUNsbDF5eWZLYVZLek5YVjhHQ2R5YnlIODVoS25udFJIaWNPVGdza0d4SmpIdkZYcnBSNVZBcnVxU1Y0SUN5WW1PeHZQNS1mMW40dWpwV3k0a1k5dzBSSzFVWVE?oc=5",
-          "published": "Sat, 21 Nov 2026 14:09:28 GMT",
-          "popularity": 164,
-          "summary": "3 Chip Stocks Retail Investors Are Reading for AI Fab Buildout Exposure &nbsp;&nbsp; Yahoo Finance"
+          "title": "If a Stock Market Crash Is Coming, Warren Buffett Says This Is the No. 1 Move All Investors Should Make - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcDZEcElOUEQwWnhDamh2ZWdRd0VqWUI3U0dROEtaUDNkM0c3dktBbkxhSXNvVVBSWnJtZEdEel9YRnd1RVVrN3BtRGsxOE50eHRKQWl5VmFJMmdvcEtSMm96MUlrQlpWSzJfMC1WeW1IZWhhS1NPVkRzS0VEczd0b3J4c1R4RUc3NW9MY0owT3dmQmZJYk5kcHhSM3Bldw?oc=5",
+          "published": "Sun, 22 Nov 2026 00:50:00 GMT",
+          "popularity": 169,
+          "summary": "If a Stock Market Crash Is Coming, Warren Buffett Says This Is the No. 1 Move All Investors Should Make &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Utility Stocks Investors Are Turning To After The AI Sell Off - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOek5FNGtxTXk3eUV5RS1jQk1LZ0NsY1JGWl9IT2dBdDJLQkViaUpSNHRENFN3WjhyNTQ3WXdUMldDYUZLRExmV3dpVWhBUHRXZHo5RWg4QTdrMVRiYXVNdUx3V3JXaWlIbDRrQU91bG5QNmMwWHpZd0FfZ3F6S1padFRWeGFRZVRvcWw1bV82d05zM3hvdU1UOE1QWWJpNDI3d3c?oc=5",
-          "published": "Sat, 21 Nov 2026 11:09:08 GMT",
-          "popularity": 160,
-          "summary": "Utility Stocks Investors Are Turning To After The AI Sell Off &nbsp;&nbsp; Yahoo Finance"
+          "title": "In the Last Tech Bust, the S&P 500 Lost Money for a Decade. History Says Stocks With the Highest Yields Gained 5.4% a Year. - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNV3RVMk54M0ZDTHJ6bXhfSV96UFViZTBfZ3lUVFJaY0JaMW1NWkxvTVY0NDRuTkwtTUZDNlU5eFZ6RWlXdGJTeXphME9CRGlfaWpCUDdpa21sSEJjYVhETndJaEphNVRaSUoxR0RfQ3B2aFBzTVhxRGdjNHBROGwtbVZfS2ZLaGVzWS0zZm9n?oc=5",
+          "published": "Sat, 21 Nov 2026 22:51:02 GMT",
+          "popularity": 168,
+          "summary": "In the Last Tech Bust, the S&amp;P 500 Lost Money for a Decade. History Says Stocks With the Highest Yields Gained 5.4% a Year. &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
           "title": "Warren Buffett Said Stocks Are Better Than Bonds for Long-Term Investors. History Shows He Was Right. - Yahoo Finance",
           "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMkk5aFVkNzZpUFlqcVFMeGhKWUhoMVZfTC00SEVTU3g5LXpOWUp6U1ZzR3lZa1d6UFlQaDJ2QVU2dFA5NklmYTJQUFlLOVV1U2JxSTVjc3RsRy1LbDVkVWJ4eXJ3Sk9iQ2sxRFNMVG4zT3p6bjFTMnRSQkhzUGZRRTVMM3hqRzNhbF94RW5UeWVmZ0UtZ2RCckpUa0pxNHc?oc=5",
           "published": "Sat, 21 Nov 2026 18:05:02 GMT",
-          "popularity": 157,
+          "popularity": 167,
           "summary": "Warren Buffett Said Stocks Are Better Than Bonds for Long-Term Investors. History Shows He Was Right. &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Stock Market Sell-Off: History Says This Is the Smartest Move Investors Can Make Right Now - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNYWRYcjdlYlJ1b2hHdE9VSjQxNGg2TDRza0YxSXZ5dWMtQ2dHMWZBWk8wVjlPdEVQYVd4MF9MVE80cmpvdW9DNlpYbVh2blVUWTNNbjItcG5LNDlQclhIS3h2QnFxXzFoS0xIQjByLWk2V095NVJPVmZXTkdLWXBJb3NJemdaMHZJZ0JFaVFmOWh3T0dyM0toQjVB?oc=5",
-          "published": "Sat, 21 Nov 2026 13:35:00 GMT",
-          "popularity": 154,
-          "summary": "Stock Market Sell-Off: History Says This Is the Smartest Move Investors Can Make Right Now &nbsp;&nbsp; Yahoo Finance"
+          "title": "Cathie Wood Doubles Down On \u2018Highest Conviction Names\u2019 Nvidia, Tesla and AMD As Cyclical Tech Stocks Get \u2018Slaughtered\u2019 Amid Market Pullback - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNX2V0Qk5IVnlEWUhvV2tEYXB1cm9EUk9XVjJXdU96X3NFczNJaVRGTG8zemc1eWFjYXdUS1VzUWNqd0tQN3l3TGZwbl9ZS2I2blVlMUprVHBBWndWdF9pQ2R1eWFGZlN0dTFQUXJKUUQ3Y2xHbWREOUhtWHBMR25wX0lkakZGY3RYLXhwYjNrdklveHlOMXpod3dMaGdwdw?oc=5",
+          "published": "Sat, 21 Nov 2026 19:30:08 GMT",
+          "popularity": 159,
+          "summary": "Cathie Wood Doubles Down On \u2018Highest Conviction Names\u2019 Nvidia, Tesla and AMD As Cyclical Tech Stocks Get \u2018Slaughtered\u2019 Amid Market Pullback &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "5 Most Overvalued AI Stocks According to Short Sellers - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWUZqZGZKal9OdFRnanNrcldOMzBNVVJUNTNvbW4wdTJZVDVPbVpPd1YtOFpNdDBsMUtJUmNkMVh3MGU5U2Z5bXhVSHdBd2t4b1JiT1JaYlVMcGtSY0tDWHUtOVY0bWxtS1YtbnlwQXBqVTRKZW5vX2dtaU9MMkJlLUVKN2JkMkc1NTZRd05YTTcwSlVkUFdv?oc=5",
-          "published": "Sat, 21 Nov 2026 14:50:11 GMT",
-          "popularity": 152,
-          "summary": "5 Most Overvalued AI Stocks According to Short Sellers &nbsp;&nbsp; Yahoo Finance"
+          "title": "3 AI Infrastructure Stocks to Watch Before Broadcom Reports on Dec. 9 - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPRzc1aDJKalpFSHNuSURCS3JEb21PNm5Tem1id2RuSGpGYWg4d19NQ2g2OWJyZV9IbmFYMUJMZ1JUdk5IWDdmcnRCS0txZDBZOTVXcG5laWsyYkNPd1FHNEJkYXZtLTE0S3poS29CZVpJRGtGTDVlemxIcUxGamxkNGdPeEtaRDlYTWE3UFRaUGh6YlVpaGg5X1lBODY?oc=5",
+          "published": "Sat, 21 Nov 2026 14:27:15 GMT",
+          "popularity": 158,
+          "summary": "3 AI Infrastructure Stocks to Watch Before Broadcom Reports on Dec. 9 &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "AbbVie (ABBV) Stock Just Got a 5.2% Dividend Increase. Here's How Many Shares You Need to Generate $1,000 a Year. - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOQnFBa3ItWkMwallYQlBkWExlM25zZHA0dHVWbXlVVjM0WVBpUnNzUGtSV1NRMGlhTGt5aUJFOUlpQmIyYUZVd01obmZYMjlHZVNreTlXbFJtNE4yaHFaMmdSUzJnSEN0VlFKMXNZczdtZmFrUXVmaEZya0ZtS2c0MFY2X19GSUNtcTZleFlUWVZFd2NqZFE?oc=5",
-          "published": "Sat, 21 Nov 2026 13:30:02 GMT",
-          "popularity": 152,
-          "summary": "AbbVie (ABBV) Stock Just Got a 5.2% Dividend Increase. Here's How Many Shares You Need to Generate $1,000 a Year. &nbsp;&nbsp; Yahoo Finance"
+          "title": "Worried About a Market Crash? This AI Stock Should Bounce Back Fastest. - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVTVyc1NGTTZBaHVvWWVvZ3JuQ2YyeUUydmRtNkExdjR5TlpRLUZmRUcwaWhsR1VDbVRpdV94YlZwTGFEVWtHY0JnVUFoc3k0SHN4ZXJUODJzdDBBQUQ5Z0V1SmhXZG9IZkdnU1ZkNEVsT3VEOGpzZmh3T1lTRDR0Y2RoTWdpck9janhnUTFHaVk5UFp6M2pGcDdn?oc=5",
+          "published": "Sat, 21 Nov 2026 18:47:02 GMT",
+          "popularity": 157,
+          "summary": "Worried About a Market Crash? This AI Stock Should Bounce Back Fastest. &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "Arista Stock Faces Valuation Questions After AI Networking Growth And R4 Launch - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOb1llc2NYaGZ2NF9oM0VkRTdDSUNCMWp2aXBLTDRwb083STBZdmMyOE9lWm5UWHNqejktUnpxT1U5UFNxT1VWMldiWWY3VXVkdlZWSVZKbkVWakZRNzFaZVZDVW8zRW1hcEFtdWR6TENOZ3Z6ZFM1aHVRaE4xeFZaWl9fX3ZoYlRzSmlTc0xQRmFTQ2JhaG1wcVFsUjdObFpIMWFxb1FR?oc=5",
-          "published": "Sat, 21 Nov 2026 17:07:47 GMT",
-          "popularity": 151,
-          "summary": "Arista Stock Faces Valuation Questions After AI Networking Growth And R4 Launch &nbsp;&nbsp; Yahoo Finance"
+          "title": "Databricks Wants a $225 Billion Valuation Even as AI Stocks Slide - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPUk1zTFNYcFBia251ODhKbE9ia04wZ3R2Z2hGaTllV016eHJCSlgwRDNnWEUyZ0NlZ21ITHgwbkxYSkczaEZQOUgyUlN1NmhtbzRuV0Q5RXZ4MkF5NHFEQm9ScWVMYlhjcUhkYjlheVNFZ0V3Q01jTUdlRVRZX0UxTTBnekpyR2QyUG1leGszdjNmc1JhTXRqdjg0NElncnlVTjROQnZ3?oc=5",
+          "published": "Sat, 21 Nov 2026 14:32:46 GMT",
+          "popularity": 157,
+          "summary": "Databricks Wants a $225 Billion Valuation Even as AI Stocks Slide &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
-          "title": "President Donald Trump's Economy and the AI-Driven Stock Market Are in Trouble, Thanks to a Newly Identified Source of Inflation - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaFpvTWlhQ3lXU3BpQ1RNSUpvMzhKRDBwVDVTV2RsbnVucVJLRE9IMUZtbkVsOFpyQ3N1by1kcFNzTTBkcTl6M29BeUNyQkZYc3dZeXh0N0ttTElZcDIwYUJJcmpfSEJpYVJXa09PTDhFT3Q4WFVvYkd2SXF4ZFpXc2NXMThNVVExZnR2UEZrWDR3VEFXbGU5VHc3VEtUZEVj?oc=5",
-          "published": "Sat, 21 Nov 2026 09:26:02 GMT",
-          "popularity": 151,
-          "summary": "President Donald Trump's Economy and the AI-Driven Stock Market Are in Trouble, Thanks to a Newly Identified Source of Inflation &nbsp;&nbsp; Yahoo Finance"
+          "title": "Is Cipher Digital Inc. (CIFR) Among the Most Overvalued AI Infrastructure Stocks? - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPajVOOTU1WTV1aFMwYU4zSVFCWTFlUFJLY2lJU25LWEtlWVBsUmMzeHNQQU4tMnZuTHNlSnZoLWljMUZDeGswaE8xakZYWUVNQUtKdUNIc1dXWjNmM0kxTWRaUWh1NjU2VzJvS04zNXd1ekNzOGZRbXhuUk9ySXcyS3Y2Tnp2S0tRa0xjNkdGQnBSU19XMVBLV0Zn?oc=5",
+          "published": "Sat, 21 Nov 2026 14:52:30 GMT",
+          "popularity": 156,
+          "summary": "Is Cipher Digital Inc. (CIFR) Among the Most Overvalued AI Infrastructure Stocks? &nbsp;&nbsp; Yahoo Finance"
         }
       ]
     }
@@ -431,67 +431,75 @@
   "investing": [
     {
       "source": "Investing.com",
+      "title": "China\u2019s AI stocks lose $1.7 trillion as tech selloff deepens",
+      "link": "https://www.investing.com/news/stock-market-news/chinas-ai-stocks-lose-17-trillion-as-tech-selloff-deepens-5043672",
+      "published": "2026-11-22 01:09:28",
+      "popularity": 53,
+      "summary": "China\u2019s AI stocks lose $1.7 trillion as tech selloff deepens"
+    },
+    {
+      "source": "Investing.com",
       "title": "South Korea\u2019s Lee urges faster AI investment during $5.2bn data center visit",
       "link": "https://www.investing.com/news/stock-market-news/south-koreas-lee-urges-faster-ai-investment-during-52bn-data-center-visit-5043267",
       "published": "2026-11-21 07:38:34",
-      "popularity": 45,
+      "popularity": 35,
       "summary": "South Korea\u2019s Lee urges faster AI investment during $5.2bn data center visit"
     },
     {
       "source": "Investing.com",
-      "title": "How are AI chip flows reshaping dollar dominance? Deutsche Bank explains",
-      "link": "https://www.investing.com/news/stock-market-news/how-are-ai-chip-flows-reshaping-dollar-dominance-deutsche-bank-explains-5043246",
-      "published": "2026-11-21 06:58:35",
-      "popularity": 41,
-      "summary": "How are AI chip flows reshaping dollar dominance? Deutsche Bank explains"
-    },
-    {
-      "source": "Investing.com",
-      "title": "Analysis-Wall Street banks set for banner year as Anthropic, SpaceX IPOs generate $1 billion in fees",
-      "link": "https://www.investing.com/news/stock-market-news/analysiswall-street-banks-set-for-banner-year-as-anthropic-spacex-ipos-generate-1-billion-in-fees-5042444",
-      "published": "2026-11-21 02:12:22",
-      "popularity": 31,
-      "summary": "Analysis-Wall Street banks set for banner year as Anthropic, SpaceX IPOs generate $1 billion in fees"
+      "title": "Who really wins from AI?",
+      "link": "https://www.investing.com/news/stock-market-news/who-really-wins-from-ai-5043557",
+      "published": "2026-11-21 18:51:31",
+      "popularity": 26,
+      "summary": "Who really wins from AI?"
     },
     {
       "source": "Investing.com",
       "title": "UBS assesses impact of nationwide ground stop on US airlines\u2019 4Q outlook",
       "link": "https://www.investing.com/news/stock-market-news/ubs-assesses-impact-of-nationwide-ground-stop-on-us-airlines-4q-outlook-5043328",
       "published": "2026-11-21 09:46:58",
-      "popularity": 20,
+      "popularity": 16,
       "summary": "UBS assesses impact of nationwide ground stop on US airlines\u2019 4Q outlook"
     },
     {
       "source": "Investing.com",
-      "title": "Singaporean extradited to face US charges over global insider trading scheme",
-      "link": "https://www.investing.com/news/stock-market-news/singaporean-extradited-to-face-us-charges-over-global-insider-trading-scheme-5042823",
-      "published": "2026-11-21 02:06:58",
-      "popularity": 20,
-      "summary": "Singaporean extradited to face US charges over global insider trading scheme"
+      "title": "German industrial strikes widen as IG Metall calls 23,000 workers to walk out",
+      "link": "https://www.investing.com/news/stock-market-news/german-industrial-strikes-widen-as-ig-metall-calls-23000-workers-to-walk-out-5043690",
+      "published": "2026-11-22 01:48:54",
+      "popularity": 13,
+      "summary": "German industrial strikes widen as IG Metall calls 23,000 workers to walk out"
+    },
+    {
+      "source": "Investing.com",
+      "title": "German car and shipyard workers set to strike as IG Metall union extends walkout",
+      "link": "https://www.investing.com/news/stock-market-news/german-car-and-shipyard-workers-set-to-strike-as-ig-metall-union-extends-walkout-5043609",
+      "published": "2026-11-21 23:06:21",
+      "popularity": 13,
+      "summary": "German car and shipyard workers set to strike as IG Metall union extends walkout"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Here is what to expect from Spain\u2019s snap election",
+      "link": "https://www.investing.com/news/stock-market-news/here-is-what-to-expect-from-spains-snap-election-5043631",
+      "published": "2026-11-21 23:57:24",
+      "popularity": 10,
+      "summary": "Here is what to expect from Spain\u2019s snap election"
+    },
+    {
+      "source": "Investing.com",
+      "title": "Russia stocks lower at close of trade; MOEX Russia Index unchanged",
+      "link": "https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-5043590",
+      "published": "2026-11-21 21:20:04",
+      "popularity": 10,
+      "summary": "Russia stocks lower at close of trade; MOEX Russia Index unchanged"
     },
     {
       "source": "Investing.com",
       "title": "Spain to extend banking tax through 2027 to fund housing policies",
       "link": "https://www.investing.com/news/stock-market-news/spain-to-extend-banking-tax-through-2027-to-fund-housing-policies-5043370",
       "published": "2026-11-21 10:58:44",
-      "popularity": 17,
+      "popularity": 9,
       "summary": "Spain to extend banking tax through 2027 to fund housing policies"
-    },
-    {
-      "source": "Investing.com",
-      "title": "US was warned of telecom security risks years before Salt Typhoon",
-      "link": "https://www.investing.com/news/stock-market-news/us-was-warned-of-telecom-security-risks-years-before-salt-typhoon-5043030",
-      "published": "2026-11-21 01:54:24",
-      "popularity": 17,
-      "summary": "US was warned of telecom security risks years before Salt Typhoon"
-    },
-    {
-      "source": "Investing.com",
-      "title": "UBS flags resilient commodity investment case despite easing oil supply premium",
-      "link": "https://www.investing.com/news/stock-market-news/ubs-flags-resilient-commodity-investment-case-despite-easing-oil-supply-premium-5043001",
-      "published": "2026-11-21 01:28:01",
-      "popularity": 16,
-      "summary": "UBS flags resilient commodity investment case despite easing oil supply premium"
     },
     {
       "source": "Investing.com",
@@ -500,96 +508,88 @@
       "published": "2026-11-21 08:56:23",
       "popularity": 7,
       "summary": "Intesa Sanpaolo launches \u20ac34.5bn cash-and-share offer for Monte dei Paschi"
-    },
-    {
-      "source": "Investing.com",
-      "title": "How to invest in transformational innovation",
-      "link": "https://www.investing.com/news/stock-market-news/how-to-invest-in-transformational-innovation-5043160",
-      "published": "2026-11-21 04:52:37",
-      "popularity": 3,
-      "summary": "How to invest in transformational innovation"
     }
   ],
   "yahoo": [
     {
       "source": "Yahoo Finance",
-      "title": "The Stock Market Just Had Its Worst Week of 2026. Here's Why Long-Term Investors Shouldn't Flinch.",
-      "link": "https://www.fool.com/investing/2026/11/21/stock-market-had-worst-week-2026-why-long-term-investors-shouldnt-flinch/?.tsrc=rss",
-      "published": "Sat, 21 Nov 2026 15:05:02 +0000",
-      "popularity": 57,
-      "summary": "Investors should be prepared for this ahead of time."
+      "title": "If a Stock Market Crash Is Coming, Warren Buffett Says This Is the No. 1 Move All Investors Should Make",
+      "link": "https://www.fool.com/investing/2026/11/21/if-a-stock-market-crash-is-coming-warren-buffett-says-this-is-the-no-1-move-all-investors-should-make/?.tsrc=rss",
+      "published": "Sun, 22 Nov 2026 00:50:02 +0000",
+      "popularity": 46,
+      "summary": "The right strategy can protect your portfolio against even severe market volatility."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Why Investors Are Questioning Tempus AI, Inc. (TEM)\u2019s Premium Valuation",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/why-investors-questioning-tempus-ai-145151420.html?.tsrc=rss",
-      "published": "Sat, 21 Nov 2026 14:51:51 +0000",
-      "popularity": 48,
-      "summary": "We just published our list, 10 Most Overvalued AI Stocks According to Short Sellers, and Tempus AI, Inc. ranked 9th on this list. The U.S. stock market has suffered a broad sell-off heading into year-end, driven by renewed concerns about elevated AI valuations and uncertainty surrounding the profitability of artificial intelligence investments. Short sellers are [\u2026]"
+      "title": "Nvidia Falls 48% From Peak as AI Selloff Spreads to Bitcoin and Crypto",
+      "link": "https://www.cryptoprowl.com/releases/nvidia-falls-48-from-peak-as-ai-selloff-spreads-to-bitcoin-and-crypto-8017?.tsrc=rss",
+      "published": "Sat, 21 Nov 2026 22:50:00 +0000",
+      "popularity": 46,
+      "summary": "Nvidia (NASDAQ: $NVDA) plunged 14% on Friday and the Nasdaq Composite lost 5.3%, capping the index's worst week..."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Dow Jones Futures: After Nvidia, Anthropic Fuel Worst Week Since Covid, Look For These 'Absolute Losers'",
-      "link": "https://finance.yahoo.com/m/9ef9da98-bccf-3565-9a30-9bc3e57ad4b9/dow-jones-futures%3A-after.html?.tsrc=rss",
-      "published": "Sat, 21 Nov 2026 16:14:18 +0000",
-      "popularity": 44,
-      "summary": "The Dow Jones and Nasdaq had their worst week since March 2020, fueled by Nvidia and Anthropic. A fear gauge is soaring. Good news?"
+      "title": "In the Last Tech Bust, the S&P 500 Lost Money for a Decade. History Says Stocks With the Highest Yields Gained 5.4% a Year.",
+      "link": "https://www.fool.com/investing/2026/11/21/in-the-last-tech-bust-the-s-and-p-500-lost-money-for-a-decade-history-says-stocks-with-the-highest-yields-gained-5-4-a-year/?.tsrc=rss",
+      "published": "Sat, 21 Nov 2026 22:51:02 +0000",
+      "popularity": 45,
+      "summary": "The S&amp;P 500 lost money from 2000 to 2009, but the highest-yielding dividend stocks gained 5.4% a year. Here's what the last tech bust says about yield, and what it doesn't."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Is Cipher Digital Inc. (CIFR) Among the Most Overvalued AI Infrastructure Stocks?",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-inc-cifr-among-145230974.html?.tsrc=rss",
-      "published": "Sat, 21 Nov 2026 14:52:30 +0000",
-      "popularity": 40,
-      "summary": "We just published our list, 10 Most Overvalued AI Stocks According to Short Sellers, and Cipher Digital Inc. ranked 6th on this list. The U.S. stock market has suffered a broad sell-off heading into year-end, driven by renewed concerns about elevated AI valuations and uncertainty surrounding the profitability of artificial intelligence investments. Short sellers are [\u2026]"
+      "title": "The AI bust is a growing threat to China\u2019s economy and a \u2018moment of real danger\u2019 for President Xi Jinping, analyst warns",
+      "link": "https://finance.yahoo.com/economy/articles/ai-bust-growing-threat-china-214512471.html?.tsrc=rss",
+      "published": "Sat, 21 Nov 2026 21:45:12 +0000",
+      "popularity": 45,
+      "summary": "\"To keep AI funding flowing, Xi needs a buoyant stock market.\""
     },
     {
       "source": "Yahoo Finance",
-      "title": "Investors Put $45.7 Billion Into U.S. Stock Funds Right Before the Stock Market Tanked",
-      "link": "https://247wallst.com/investing/2026/11/21/investors-put-45-7-billion-into-u-s-stock-funds-right-before-the-stock-market-tanked/?.tsrc=rss",
-      "published": "Sat, 21 Nov 2026 16:43:58 +0000",
-      "popularity": 38,
-      "summary": "Investors poured money into U.S. stock funds at the fastest pace in two months, then watched the market slide for two brutal sessions. What did the dip buyers see that the index did not, and what will the next flow report reveal?"
+      "title": "AI Selloff Has Opened New Ways To Play Semiconductor Short Exposure",
+      "link": "https://finance.yahoo.com/technology/ai/articles/ai-selloff-opened-ways-play-211024484.html?.tsrc=rss",
+      "published": "Sat, 21 Nov 2026 21:10:24 +0000",
+      "popularity": 36,
+      "summary": "AI high flyers are suddenly on the ropes, with Nvidia down about 48% from its peak, the SOXX ETF off more than 40% and the Nasdaq logging its roughest week since 2020. That kind of reset can punish crowded trades while opening space for investors who had felt late to the party. This piece walks through 3 stocks tied to AI and semiconductors that screen as potential beneficiaries of this sharp repricing story."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Wall Street\u2019s Fear Index Just Hit 9.7. History Says the S&P 500 Could Rally 10.5% in 3 Weeks",
-      "link": "https://247wallst.com/investing/2026/11/21/wall-streets-fear-index-just-hit-9-7-history-says-the-sp-500-could-rally-10-5-in-3-weeks/?.tsrc=rss",
-      "published": "Sat, 21 Nov 2026 15:28:29 +0000",
-      "popularity": 38,
-      "summary": "Panic has gripped Wall Street, and the last time sentiment sank this low, buyers who stepped in were rewarded within weeks. Three signals will show whether this selloff is ending or only halfway done."
+      "title": "His Indexed Annuity Tracks the S&P 500. The Fine Print Says \u201cPrice Return,\u201d Which Means It Leaves Out Every Dividend the 500 Companies Pay",
+      "link": "https://247wallst.com/personal-finance/2026/11/21/his-indexed-annuity-tracks-the-sp-500-the-fine-print-says-price-return-which-means-it-leaves-out-every-dividend-the-500-companies-pay/?.tsrc=rss",
+      "published": "Sat, 21 Nov 2026 21:03:49 +0000",
+      "popularity": 28,
+      "summary": "A new retiree signs up for \"S&amp;P 500\" upside with no losses, then spots two words in the contract that change what he actually earns. Before you buy any indexed annuity, find out what that phrase hides and which questions expose it."
     },
     {
       "source": "Yahoo Finance",
-      "title": "The Nasdaq Just Triggered a Correction. 1 Move I'm Making Right Now -- and 1 I'm Avoiding",
-      "link": "https://www.fool.com/investing/2026/11/21/the-nasdaq-just-triggered-a-correction-1-move-im-making-right-now-and-1-im-avoiding/?.tsrc=rss",
-      "published": "Sat, 21 Nov 2026 15:05:02 +0000",
-      "popularity": 37,
-      "summary": "Now is a good time to keep buying stocks if you\u2019re diversified and focused on the long term."
+      "title": "Alphabet Stock Just Hit a 1-Year Low. Why Is Google's Parent Borrowing So Much Money?",
+      "link": "https://www.fool.com/investing/2026/11/21/alphabet-stock-just-hit-a-1-year-low-why-is-google-s-parent-borrowing-so-much-money/?.tsrc=rss",
+      "published": "Sat, 21 Nov 2026 23:20:48 +0000",
+      "popularity": 25,
+      "summary": "Alphabet has added more than $78 billion of long-term debt this year, and it isn't done."
     },
     {
       "source": "Yahoo Finance",
-      "title": "What just happened to tech stocks?",
-      "link": "https://finance.yahoo.com/markets/article/what-just-happened-to-tech-stocks-162354774.html?.tsrc=rss",
-      "published": "Sat, 21 Nov 2026 16:23:54 +0000",
-      "popularity": 29,
-      "summary": "We have a Democrat Congress coming in that's probably going to take a harder look at things like data center construction,\" Patterson added. \"And we know, especially with the outages and all those weird technical things in the last couple of weeks, we're probably going to have more of those happening as AI leads people to say, 'Oh my gosh, I need to patch. So I feel like that's one that gives me some protection and diversification in my portfolio.\""
+      "title": "Williams Companies Slashed Its Dividend in 2016. Here\u2019s What $1,000 Invested Then Is Worth Today",
+      "link": "https://247wallst.com/investing/2026/11/21/williams-companies-slashed-its-dividend-in-2016-heres-what-1000-invested-then-is-worth-today/?.tsrc=rss",
+      "published": "Sat, 21 Nov 2026 22:47:28 +0000",
+      "popularity": 24,
+      "summary": "A pipeline giant gutted its payout and left income investors reeling. A decade later, one number shows whether patience beat the market, but the story behind it hides a catch that could still threaten the dividend."
     },
     {
       "source": "Yahoo Finance",
-      "title": "Worried About Black Monday? What Wall Street Says Could Happen.",
-      "link": "https://finance.yahoo.com/m/32305bc8-6a1c-3b7f-af69-650d80df753a/worried-about-black-monday%3F.html?.tsrc=rss",
-      "published": "Sat, 21 Nov 2026 16:38:00 +0000",
+      "title": "Verizon Pays Out $11.7 Billion a Year in Dividends. Here\u2019s the Free Cash Flow Math Behind Its 6.2%-Yielding Payout.",
+      "link": "https://www.fool.com/investing/2026/11/21/verizon-pays-out-usd11-7-billion-a-year-in-dividends-here-s-the-free-cash-flow-math-behind-its-6-2-yielding-payout/?.tsrc=rss",
+      "published": "Sat, 21 Nov 2026 21:23:02 +0000",
       "popularity": 22,
-      "summary": "Some retail investors fret that Friday\u2019s big AI stock selloff could result in a 1987-esque market crash on Monday."
+      "summary": "By Matt DiLallo \u2013 Nov 21, 2026 at 4:03PM EST + Fool.com on Share Summarize with AI Key Points Verizon is on pace to generate nearly twice as much cash as it will pay in dividends this year. It hauled in $34.3 billion of revenue during the third quarter, up 1.5% year over year. Meanwhile, it now expects its free cash flow to increase by as much as 12% from last year's $20.1 billion, implying roughly $22.5 billion."
     },
     {
       "source": "Yahoo Finance",
-      "title": "If I Could Only Hold 1 ETF Through the Next Stock Market Crash, Here's What I'd Buy",
-      "link": "https://www.fool.com/investing/2026/11/21/if-i-could-only-hold-1-etf-through-the-next-stock-market-crash-heres-what-id-buy/?.tsrc=rss",
-      "published": "Sat, 21 Nov 2026 16:35:02 +0000",
-      "popularity": 21,
-      "summary": "10 stocks we like better than Vanguard Admiral Funds - Vanguard S&P 500 Growth ETF \u203a There are plenty of signs that a market crash is on the way, but so far, the market remains up 8% year to date. An important component of investing success is holding through thick and thin so your investments can compound over many years Why this ETF beats the market I see this ETF as similar to the regular Vanguard S&P 500 ETF ( VOO -3.42% ) , just better. Stocks Mentioned Vanguard Admiral Funds - Vanguard S&P 500 Growth ETF NYSEMKT : VOOG..."
+      "title": "Top 3 Undervalued Stocks To Watch In November 2026",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/top-3-undervalued-stocks-watch-211041856.html?.tsrc=rss",
+      "published": "Sat, 21 Nov 2026 21:10:41 +0000",
+      "popularity": 22,
+      "summary": "When sentiment swings this hard, solid businesses that quietly generate cash can get marked down with everything else. That is where underpriced cash flow machines come in. The three stocks covered below are just a sample, as the full screen..."
     }
   ]
 }
