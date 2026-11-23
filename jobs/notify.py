@@ -497,8 +497,100 @@ def build_rebound_html(rebound: Dict) -> str:
     return "".join(parts)
 
 
+_CDC_COLORS = {"green": "#00c853", "blue": "#2962ff", "aqua": "#00b8d4", "red": "#ff1744",
+               "orange": "#ff9100", "yellow": "#ffd600", "neutral": "#787b86"}
+_MARKET_PCTS = [("d1_pct", "1D"), ("wow_pct", "1W"), ("mom_pct", "1M"),
+                ("ytd_pct", "YTD"), ("yoy_pct", "1Y"), ("from_ath_pct", "From ATH")]
+
+
+def _market_row(m: Dict) -> str:
+    v = m.get("valuation") or {}
+    rsi = m.get("rsi")
+    rsi_style = ("color:#080;font-weight:600" if isinstance(rsi, (int, float)) and rsi <= 30
+                 else "color:#c00;font-weight:600" if isinstance(rsi, (int, float)) and rsi >= 70
+                 else "")
+    zone = m.get("cdc_zone")
+    cdc = ("<span style='display:inline-block;width:9px;height:9px;background:{}'></span> {}"
+           .format(_CDC_COLORS.get(zone, "#787b86"), zone) if zone else "-")
+    name = html.escape(str(m.get("name", "")))
+    if (m.get("chart_symbol") or m.get("symbol")) != m.get("symbol") or m.get("proxy"):
+        name += "<br><span style='color:#888;font-size:11px'>{}</span>".format(
+            html.escape(str(m.get("symbol", ""))))
+    return (
+        "<tr><td>{country}</td><td>{name}</td><td style='text-align:right'>{close}</td>"
+        "{pcts}<td style='text-align:right;{rsi_style}'>{rsi}</td>{ema}"
+        "<td>{cdc}</td><td style='text-align:right'>{pe}</td>"
+        "<td style='text-align:right'>{pb}</td><td style='text-align:right'>{dy}</td>"
+        "<td style='color:#888'>{date}</td></tr>").format(
+            country=html.escape(str(m.get("country", ""))), name=name,
+            close=_fmt(m.get("close")),
+            pcts="".join(_pct_cell(m.get(k), bold=(k == "d1_pct")) for k, _ in _MARKET_PCTS),
+            rsi_style=rsi_style, rsi=_fmt(rsi) if rsi is not None else "-",
+            ema=_pct_cell(m.get("vs_ema200_pct")), cdc=cdc,
+            pe=_fmt(v.get("pe")), pb=_fmt(v.get("pb")),
+            dy=_fmt(v.get("div_yield"), "%") if v.get("div_yield") is not None else "-",
+            date=html.escape(str(m.get("date") or "-")))
+
+
+def _market_callouts(rows) -> str:
+    """One line naming oversold / overbought indices and big daily moves."""
+    def num(m, k):
+        return m.get(k) if isinstance(m.get(k), (int, float)) else None
+    oversold = [m for m in rows if (num(m, "rsi") or 50) <= 30]
+    overbought = [m for m in rows if (num(m, "rsi") or 50) >= 70]
+    big = [m for m in rows if abs(num(m, "d1_pct") or 0) >= 2]
+    bits = []
+    if oversold:
+        bits.append("<b style='color:#080'>Oversold (RSI &le; 30)</b>: " + ", ".join(
+            "{} ({:.0f})".format(html.escape(m["name"]), m["rsi"]) for m in oversold))
+    if overbought:
+        bits.append("<b style='color:#c00'>Overbought (RSI &ge; 70)</b>: " + ", ".join(
+            "{} ({:.0f})".format(html.escape(m["name"]), m["rsi"]) for m in overbought))
+    if big:
+        bits.append("<b>Moved &ge; 2% today</b>: " + ", ".join(
+            "{} ({:+.1f}%)".format(html.escape(m["name"]), m["d1_pct"]) for m in big))
+    return "<p style='font-size:13px'>{}</p>".format(" &middot; ".join(bits)) if bits else ""
+
+
+def build_markets_html(markets: Dict) -> str:
+    """'World Markets': one row per index (data/markets.json, jobs/markets.py)."""
+    head = "<hr><h2>World Markets</h2>"
+    rows = [m for m in (markets or {}).get("markets", []) if not m.get("error")]
+    if not rows:
+        return head + ("<p style='color:#888'>Market data unavailable (data/markets.json "
+                       "is written by <code>python -m jobs.markets</code>).</p>")
+    parts = [head, _market_callouts(rows)]
+    parts.append("<table border='1' cellpadding='6' cellspacing='0' "
+                 "style='border-collapse:collapse;font-family:Arial;font-size:13px'>")
+    parts.append(
+        "<tr style='background:#f0f0f0'><th>Country</th><th>Index</th><th>Close</th>{}"
+        "<th>RSI</th><th>vs EMA200</th><th>CDC</th><th>P/E</th><th>P/BV</th>"
+        "<th>Div yield</th><th>Last bar</th></tr>".format(
+            "".join("<th>{}</th>".format(label) for _, label in _MARKET_PCTS)))
+    parts += [_market_row(m) for m in rows]
+    parts.append("</table>")
+    notes = ["Daily RSI(14), EMA200 and CDC zone. P/E, P/BV and dividend yield are the "
+             "holdings of an ETF tracking each market"]
+    srcs = ", ".join("{} {}".format(html.escape(m["name"]), html.escape(m["valuation"]["source"]))
+                     for m in rows if (m.get("valuation") or {}).get("source"))
+    if srcs:
+        notes[0] += " ({})".format(srcs)
+    for m in rows:
+        if m.get("saved_days") is not None:
+            notes.append("{}: Yahoo has no daily history, so 1W / 1M / YTD / RSI / CDC "
+                         "fill in from closes saved daily since {}{}".format(
+                             html.escape(m["name"]), html.escape(str(m.get("history_start"))),
+                             "; vs EMA200 uses the 200-day simple average for now"
+                             if m.get("ma_basis") else ""))
+        elif m.get("proxy"):
+            notes.append("{} uses the ETF {} (no index history on Yahoo)".format(
+                html.escape(m["country"]), html.escape(m["symbol"])))
+    parts.append("<p style='color:#888;font-size:11px'>{}.</p>".format(". ".join(notes)))
+    return "".join(parts)
+
+
 def build_html(screener: Dict, news: Dict, movers: Optional[Dict] = None,
-               rebound: Optional[Dict] = None) -> str:
+               rebound: Optional[Dict] = None, markets: Optional[Dict] = None) -> str:
     matches = screener.get("matches", [])
     threshold = screener.get("threshold", config.DRAWDOWN_THRESHOLD)
     parts = []
@@ -522,6 +614,7 @@ def build_html(screener: Dict, news: Dict, movers: Optional[Dict] = None,
 
     parts.append(build_movers_html(movers or {}, screener))
     parts.append(build_rebound_html(rebound or {}))
+    parts.append(build_markets_html(markets or {}))
 
     def news_block(title, items):
         def normalize_text(text):
@@ -595,7 +688,8 @@ def main(argv) -> None:
     news = _load(config.NEWS_JSON)
     movers = _load(config.MOVERS_JSON)
     rebound = _load(config.REBOUND_JSON)
-    html = build_html(screener, news, movers, rebound)
+    markets = _load(config.MARKETS_JSON)
+    html = build_html(screener, news, movers, rebound, markets)
 
     if "--dry" in argv:
         preview = config.DATA_DIR / "email_preview.html"

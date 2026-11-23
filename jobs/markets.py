@@ -151,7 +151,8 @@ def etf_valuation(session, crumb: str, etf: str) -> Optional[Dict]:
     if pe is None and pb is None:
         return None
     return {"pe": pe, "pb": pb,
-            "div_yield": round(dy * 100, 2) if dy is not None else None,
+            # 0 means "not reported" (e.g. INDA, E1VFVN30.VN), not a 0% yield.
+            "div_yield": round(dy * 100, 2) if dy else None,
             "source": etf}
 
 
