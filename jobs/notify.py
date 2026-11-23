@@ -458,13 +458,11 @@ def build_rebound_html(rebound: Dict) -> str:
     plan = rebound.get("plan") or {}
     as_of = html.escape(str(rebound.get("as_of") or "-"))
     parts = [head, (
-        "<p style='color:#666;font-size:12px'>New signals at the close of {as_of}: stock "
-        "&ge; 40% below its 52-week high, RSI(14) below 30 in the last 10 days, below its "
-        "200-day EMA, plus a reversal trigger. <b>Strong</b> = 3+ points; <b>Good</b> = 2+ "
-        "points and at least 3 of 7 fundamentals better than their 5-year average. Each "
-        "stock is listed once, on the day its signal starts. Plan per alert: take profit "
-        "+{tp}%, stop-loss &minus;{sl}%, otherwise sell after {hold} trading days "
-        "(~1 year).</p>").format(as_of=as_of, tp=plan.get("take_profit_pct", 30),
+        "<p style='color:#666;font-size:12px'>New signals at the {as_of} close: down "
+        "&ge; 40% from 52-week high, RSI &lt; 30 (last 10 days), below EMA200, with a "
+        "reversal trigger. <b>Strong</b>: 3+ points. <b>Good</b>: 2+ points and 3+ of 7 "
+        "fundamentals above their 5-year average. Plan: take profit +{tp}%, stop-loss "
+        "&minus;{sl}%, or sell after {hold} trading days.</p>").format(as_of=as_of, tp=plan.get("take_profit_pct", 30),
                                   sl=plan.get("stop_loss_pct", 35),
                                   hold=plan.get("max_hold_days", 250))]
     signals = rebound.get("signals") or []
