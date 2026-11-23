@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { fetchScreener, fetchChart, fetchNews } from "./api.js";
+import { fetchScreener, fetchChart, fetchNews, fetchMarkets, fetchMarketValuation } from "./api.js";
 import CriteriaPanel, { FILTER_KEYS } from "./components/CriteriaPanel.jsx";
 import ResultsTable from "./components/ResultsTable.jsx";
 import ChartView from "./components/ChartView.jsx";
 import BacktestPanel from "./components/BacktestPanel.jsx";
 import NewsPanel from "./components/NewsPanel.jsx";
 import PerformancePanel from "./components/PerformancePanel.jsx";
+import MarketsPanel from "./components/MarketsPanel.jsx";
 
 const DEFAULT_CRITERIA = {
   threshold: 70,
@@ -30,6 +31,7 @@ const LAST_SYMBOL_KEY = "last_symbol_v1";
 const TABS = [
   { key: "backtest", label: "Backtest" },
   { key: "movers", label: "Movers" },
+  { key: "markets", label: "Markets" },
   { key: "news", label: "News" },
   { key: "table", label: "Full table" },
 ];
@@ -40,6 +42,7 @@ const MOBILE_NAV = [
   { key: "stocks", label: "Stocks" },
   { key: "backtest", label: "Backtest" },
   { key: "movers", label: "Movers" },
+  { key: "markets", label: "Markets" },
   { key: "news", label: "News" },
   { key: "table", label: "Table" },
 ];
@@ -132,7 +135,10 @@ export default function App() {
   const [error, setError] = useState(null);
   const [criteria, setCriteria] = useState(() => ({ ...DEFAULT_CRITERIA, ...load(CRITERIA_KEY, {}), search: "" }));
   const [selected, setSelected] = useState(() => load(LAST_SYMBOL_KEY, null));
-  const [chart, setChart] = useState(null);
+  // undefined = still loading, null = not available.
+  const [markets, setMarkets] = useState(undefined);
+  const [marketValuation, setMarketValuation] = useState(null);
+  const [rawChart, setRawChart] = useState(null);
   const [chartLoading, setChartLoading] = useState(false);
   const [chartError, setChartError] = useState(null);
 
@@ -176,7 +182,14 @@ export default function App() {
   useEffect(() => {
     fetchScreener().then(setScreener).catch((e) => setError(e.message));
     fetchNews().then(setNews).catch(() => {});
+    fetchMarkets().then(setMarkets);
+    fetchMarketValuation().then(setMarketValuation);
   }, []);
+
+  const marketBySymbol = useMemo(
+    () => new Map((markets?.markets || []).map((m) => [m.chart_symbol || m.symbol, m])),
+    [markets]
+  );
 
   const universeSymbols = useMemo(
     () => (screener?.all || []).map((r) => r.symbol).filter(Boolean),
@@ -203,11 +216,12 @@ export default function App() {
   const activeFilters = FILTER_KEYS.filter((k) => String(criteria[k]) !== String(DEFAULT_CRITERIA[k])).length;
 
   // Default to the first match if nothing (valid) is selected.
+  // (An index from the Markets tab is a valid selection too.)
   useEffect(() => {
-    if (!screener) return;
-    const exists = selected && screener.all.some((r) => r.symbol === selected);
+    if (!screener || markets === undefined) return;
+    const exists = selected && (screener.all.some((r) => r.symbol === selected) || marketBySymbol.has(selected));
     if (!exists && rows.length) setSelected(rows[0].symbol);
-  }, [rows, selected, screener]);
+  }, [rows, selected, screener, markets, marketBySymbol]);
 
   // Load chart; keep the previous chart visible (dimmed) while loading.
   useEffect(() => {
@@ -216,27 +230,48 @@ export default function App() {
     setChartLoading(true);
     setChartError(null);
     fetchChart(selected, criteria.timeframe)
-      .then((c) => {
-        if (cancelled) return;
-        // Name, drawdown stats and fundamentals come from screener.json.
-        const row = screener?.all?.find((r) => r.symbol === selected);
-        setChart({
-          ...c,
-          name: row?.name || c.symbol,
-          stats: {
-            peak: row?.peak,
-            peak_date: row?.peak_date,
-            current: row?.current,
-            drawdown_pct: row?.drawdown_pct,
-            dilution_date: row?.dilution_date,
-          },
-          fundamentals: row?.fundamentals || {},
-        });
-      })
+      .then((c) => !cancelled && setRawChart(c))
       .catch((e) => !cancelled && setChartError(e.message))
       .finally(() => !cancelled && setChartLoading(false));
     return () => { cancelled = true; };
-  }, [selected, criteria.timeframe, screener]);
+  }, [selected, criteria.timeframe]);
+
+  // Name, drawdown stats and fundamentals come from screener.json (stocks)
+  // or markets.json (indices, which carry a valuation history instead).
+  const chart = useMemo(() => {
+    if (!rawChart) return null;
+    const m = marketBySymbol.get(rawChart.symbol);
+    if (m) {
+      return {
+        ...rawChart,
+        // When the chart is a stand-in (e.g. SET -> SET50 ETF) the index's own
+        // drawdown would not match the candles, so it is left out.
+        name: rawChart.symbol === m.symbol
+          ? `${m.country} · ${m.name}`
+          : `${m.country} · ${m.name} — chart: ${rawChart.symbol}${m.chart_note ? ` (${m.chart_note})` : ""}`,
+        stats: rawChart.symbol === m.symbol ? {
+          peak: m.ath,
+          peak_date: m.ath_date,
+          drawdown_pct: typeof m.from_ath_pct === "number" ? Math.round(-m.from_ath_pct * 10) / 10 : undefined,
+        } : {},
+        fundamentals: {},
+        market: { valuation: m.valuation || null, history: marketValuation?.[m.key] || [] },
+      };
+    }
+    const row = screener?.all?.find((r) => r.symbol === rawChart.symbol);
+    return {
+      ...rawChart,
+      name: row?.name || rawChart.symbol,
+      stats: {
+        peak: row?.peak,
+        peak_date: row?.peak_date,
+        current: row?.current,
+        drawdown_pct: row?.drawdown_pct,
+        dilution_date: row?.dilution_date,
+      },
+      fundamentals: row?.fundamentals || {},
+    };
+  }, [rawChart, screener, marketBySymbol, marketValuation]);
 
   const patchCriteria = useCallback((patch) => setCriteria((c) => ({ ...c, ...patch })), []);
 
@@ -371,6 +406,9 @@ export default function App() {
                     selected={selected}
                     onSelect={setSelected}
                   />
+                )}
+                {tab === "markets" && (
+                  <MarketsPanel markets={markets} selected={selected} onSelect={setSelected} />
                 )}
                 {tab === "news" && <NewsPanel news={news} />}
                 {tab === "table" && <ResultsTable rows={rows} selected={selected} onSelect={setSelected} />}

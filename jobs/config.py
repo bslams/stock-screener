@@ -51,6 +51,14 @@ MOVERS_JSON = DATA_DIR / "movers.json"
 # Today's rebound signals (written by jobs.performance via jobs.rebound_signals,
 # read by jobs.notify).
 REBOUND_JSON = DATA_DIR / "rebound.json"
+# Asian market index overview (jobs.markets), read by the website's Markets tab.
+MARKETS_JSON = DATA_DIR / "markets.json"
+# Daily P/E / P/BV / dividend-yield snapshots per market (append-only history;
+# Yahoo has no index valuation history, so it builds up from the first run).
+MARKETS_VALUATION_JSON = DATA_DIR / "markets_valuation.json"
+# Daily bars saved from the live quote for indices Yahoo has no history for
+# (the SET index); 1W / 1M / YTD / RSI for them build up from this file.
+MARKETS_DAILY_JSON = DATA_DIR / "markets_daily.json"
 
 # --- Screener defaults -----------------------------------------------------
 DRAWDOWN_THRESHOLD = _get_float("DRAWDOWN_THRESHOLD", 70)

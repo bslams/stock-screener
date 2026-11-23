@@ -37,6 +37,21 @@ export function stepOnto(times, series) {
   return out;
 }
 
+// Like stepOnto, but a point dated inside a weekly/monthly bar (or after the
+// last bar, e.g. a snapshot taken on a market holiday) counts for that bar.
+export function stepIntoBars(times, series) {
+  const out = new Array(times.length).fill(null);
+  if (!series?.length) return out;
+  let j = 0;
+  let cur = null;
+  for (let i = 0; i < times.length; i++) {
+    const next = times[i + 1];
+    while (j < series.length && (next === undefined || series[j].time < next)) cur = series[j++].value;
+    out[i] = cur;
+  }
+  return out;
+}
+
 // Places each sparse point on the first candle at/after its date (others null).
 export function pointsOnto(times, series) {
   const out = new Array(times.length).fill(null);

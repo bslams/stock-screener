@@ -1,0 +1,368 @@
+"""Market index overview -> data/markets.json (+ two small history files).
+
+One row per index: latest close, % change (1D / 1W / 1M / YTD / 1Y), distance
+from its all-time and 52-week highs, RSI(14), distance from EMA200, the CDC
+Action Zone colour, and a valuation snapshot (P/E, P/BV, dividend yield).
+The website's Markets tab lists these rows; clicking one opens the normal
+chart (candles, EMA, MACD, RSI, VPVR, CDC) for the index.
+
+Data gaps on Yahoo, and what is used instead:
+  Thailand  SET (^SET.BK) has no daily history and its monthly series stops in
+            April 2023. The row uses Yahoo's live SET quote (level, 1D, 52-week
+            high/low, 1Y, 200-day average) and each run saves that day's SET
+            bar to data/markets_daily.json, so 1W / 1M / YTD / RSI / EMA200 /
+            CDC fill in as that history builds up. The chart shows the
+            ThaiDEX SET50 ETF (TDEX.BK) meanwhile.
+  Vietnam   no VN-Index history at all -> VFMVN30 ETF (E1VFVN30.VN, VND).
+
+Valuation: Yahoo has no P/E for indices, so it comes from an ETF that holds
+the same market (a local one tracking the same index where Yahoo has data,
+otherwise a US-listed ETF). Only today's value is available, so each run
+appends it to data/markets_valuation.json; the chart's P/E and P/BV panes
+draw that history, which therefore starts on the first run.
+
+Usage:
+    python -m jobs.markets          # writes data/markets*.json (no Redis)
+"""
+import json
+import time
+from typing import Dict, List, Optional, Tuple
+
+import pandas as pd
+import requests
+import urllib3
+
+from . import config
+from . import fetch_data
+from . import indicators
+from .performance import _pct, _reference_indexes
+
+# symbol: the index the row describes (stats come from its daily history).
+# chart_symbol: what the chart opens when it differs from `symbol` (chart_note says why).
+# quote_only: no usable history on Yahoo -> live quote + our saved daily bars.
+# valuation: ETFs tried in order for P/E, P/BV and dividend yield.
+MARKETS: List[Dict] = [
+    {"key": "th", "country": "Thailand", "name": "SET Index",
+     "symbol": "^SET.BK", "chart_symbol": "TDEX.BK", "quote_only": True,
+     "chart_note": "ThaiDEX SET50 ETF; Yahoo has no daily SET history",
+     "currency": "THB", "valuation": ["TDEX.BK", "THD"]},
+    {"key": "jp", "country": "Japan", "name": "Nikkei 225",
+     "symbol": "^N225", "currency": "JPY", "valuation": ["1321.T", "EWJ"]},
+    {"key": "kr", "country": "Korea", "name": "KOSPI",
+     "symbol": "^KS11", "currency": "KRW", "valuation": ["EWY"]},
+    {"key": "in", "country": "India", "name": "SENSEX",
+     "symbol": "^BSESN", "currency": "INR", "valuation": ["INDA"]},
+    {"key": "vn", "country": "Vietnam", "name": "VN30 (VFMVN30 ETF)",
+     "symbol": "E1VFVN30.VN", "currency": "VND", "proxy": True,
+     "valuation": ["E1VFVN30.VN", "VNM"]},
+    {"key": "id", "country": "Indonesia", "name": "IDX Composite",
+     "symbol": "^JKSE", "currency": "IDR", "valuation": ["EIDO"]},
+    {"key": "cn", "country": "China", "name": "SSE Composite",
+     "symbol": "000001.SS", "currency": "CNY", "valuation": ["ASHR", "MCHI"]},
+    {"key": "hk", "country": "Hong Kong", "name": "Hang Seng",
+     "symbol": "^HSI", "currency": "HKD", "valuation": ["2800.HK", "EWH"]},
+    {"key": "us", "country": "US", "name": "S&P 500",
+     "symbol": "^GSPC", "currency": "USD", "valuation": ["SPY"]},
+    {"key": "dji", "country": "US", "name": "Dow Jones",
+     "symbol": "^DJI", "currency": "USD", "valuation": ["DIA"]},
+    {"key": "ndx", "country": "US", "name": "Nasdaq 100",
+     "symbol": "^NDX", "currency": "USD", "valuation": ["QQQ"]},
+]
+
+# Bounded range: Yahoo degrades range=max to sparse bars (see chartData.js).
+HISTORY_RANGE = "50y"
+QUOTE_URL = "https://query2.finance.yahoo.com/v7/finance/quote"
+QUOTE_SUMMARY_URL = "https://query2.finance.yahoo.com/v10/finance/quoteSummary/{}"
+BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+
+
+# --- Yahoo session (quote / quoteSummary need a cookie + crumb) -------------
+
+def _yahoo_session():
+    """(session, crumb), or (None, None) if Yahoo refuses."""
+    s = requests.Session()
+    s.headers["User-Agent"] = BROWSER_UA
+    try:
+        try:
+            s.get("https://fc.yahoo.com", timeout=20)
+        except requests.exceptions.SSLError:
+            # Same fallback as fetch_data._get for TLS-intercepting proxies.
+            urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+            s.verify = False
+            s.get("https://fc.yahoo.com", timeout=20)
+        except requests.RequestException:
+            pass  # fc.yahoo.com often 404s but still sets the cookie
+        crumb = s.get("https://query1.finance.yahoo.com/v1/test/getcrumb", timeout=20).text.strip()
+    except requests.RequestException as exc:
+        print("[markets] Yahoo crumb failed: {}".format(exc))
+        return None, None
+    if not crumb or "<" in crumb or len(crumb) > 40:
+        print("[markets] Yahoo returned no crumb; quotes and valuation skipped.")
+        return None, None
+    return s, crumb
+
+
+def fetch_quotes(session, crumb, symbols: List[str]) -> Dict[str, Dict]:
+    """symbol -> Yahoo v7 quote dict (empty if unavailable)."""
+    if not session or not symbols:
+        return {}
+    try:
+        r = session.get(QUOTE_URL, timeout=20,
+                        params={"symbols": ",".join(symbols), "crumb": crumb})
+        return {q["symbol"]: q for q in r.json()["quoteResponse"]["result"]}
+    except (requests.RequestException, ValueError, KeyError) as exc:
+        print("[markets] quotes failed: {}".format(exc))
+        return {}
+
+
+# --- valuation ---------------------------------------------------------------
+
+def _raw(d: Dict, key: str) -> Optional[float]:
+    v = (d or {}).get(key)
+    if isinstance(v, dict):
+        v = v.get("raw")
+    return float(v) if isinstance(v, (int, float)) else None
+
+
+def _inverse(v: Optional[float]) -> Optional[float]:
+    # Yahoo's ETF holdings ratios are stored inverted (SPY: 0.0416 -> P/E 24).
+    return round(1.0 / v, 2) if v and v > 0 else None
+
+
+def etf_valuation(session, crumb: str, etf: str) -> Optional[Dict]:
+    """P/E, P/BV, dividend yield (%) of an ETF's holdings, or None."""
+    try:
+        r = session.get(QUOTE_SUMMARY_URL.format(etf), timeout=20,
+                        params={"modules": "summaryDetail,topHoldings", "crumb": crumb})
+        res = (r.json().get("quoteSummary", {}).get("result") or [None])[0] or {}
+    except (requests.RequestException, ValueError) as exc:
+        print("[markets] valuation {} failed: {}".format(etf, exc))
+        return None
+    sd = res.get("summaryDetail") or {}
+    eq = (res.get("topHoldings") or {}).get("equityHoldings") or {}
+    # Holdings-weighted P/E is computed the same way for every ETF; the
+    # summaryDetail trailingPE is missing for several local ETFs.
+    pe = _inverse(_raw(eq, "priceToEarnings"))
+    if pe is None and _raw(sd, "trailingPE"):
+        pe = round(_raw(sd, "trailingPE"), 2)
+    pb = _inverse(_raw(eq, "priceToBook"))
+    dy = _raw(sd, "yield")
+    if pe is None and pb is None:
+        return None
+    return {"pe": pe, "pb": pb,
+            "div_yield": round(dy * 100, 2) if dy is not None else None,
+            "source": etf}
+
+
+def market_valuation(session, crumb, etfs: List[str]) -> Optional[Dict]:
+    if not session:
+        return None
+    for etf in etfs:
+        v = etf_valuation(session, crumb, etf)
+        time.sleep(0.3)
+        if v:
+            return v
+    return None
+
+
+# --- price stats ------------------------------------------------------------
+
+def _clean_close(close: pd.Series) -> pd.Series:
+    close = pd.to_numeric(close, errors="coerce").dropna()
+    close.index = pd.to_datetime(close.index).normalize()
+    return close[~close.index.duplicated(keep="last")].sort_index()
+
+
+def _indicator_stats(close: pd.Series) -> Dict:
+    """RSI / EMA200 / CDC on daily closes (None until there are enough bars)."""
+    out = {"rsi": None, "vs_ema200_pct": None, "cdc_zone": None}
+    if len(close) >= 30:
+        out["rsi"] = round(float(indicators.rsi(close).iloc[-1]), 1)
+        out["cdc_zone"] = indicators.cdc_action_zone(close)[0][-1]
+    if len(close) >= 200:
+        out["vs_ema200_pct"] = round((close.iloc[-1] / indicators.ema(close, 200).iloc[-1] - 1) * 100, 2)
+    return out
+
+
+def index_stats(df: pd.DataFrame) -> Dict:
+    """Latest close, % changes, drawdowns and indicator state from daily bars."""
+    close = _clean_close(df["Close"])
+    dates = [d.strftime("%Y-%m-%d") for d in close.index]
+    vals = close.tolist()
+    last = vals[-1]
+
+    changes = {"d1_pct": _pct(last, vals[-2]) if len(vals) >= 2 else None}
+    for k, i in _reference_indexes(dates).items():
+        changes[k + "_pct"] = _pct(last, vals[i]) if i is not None else None
+
+    ath_i = int(close.values.argmax())
+    year = close[close.index > close.index[-1] - pd.DateOffset(years=1)]
+    return {
+        "date": dates[-1],
+        "close": round(last, 2),
+        **changes,
+        "ath": round(vals[ath_i], 2),
+        "ath_date": dates[ath_i],
+        "from_ath_pct": round((last / vals[ath_i] - 1) * 100, 2),
+        "from_52w_high_pct": round((last / year.max() - 1) * 100, 2),
+        **_indicator_stats(close),
+        "history_start": dates[0],
+    }
+
+
+def _quote_date(q: Dict) -> Optional[str]:
+    t = q.get("regularMarketTime")
+    if not isinstance(t, (int, float)):
+        return None
+    ts = pd.Timestamp(int(t), unit="s", tz="UTC")
+    try:
+        ts = ts.tz_convert(q.get("exchangeTimezoneName") or "UTC")
+    except Exception:  # noqa: BLE001 - unknown tz name
+        pass
+    return ts.strftime("%Y-%m-%d")
+
+
+def quote_bar(q: Dict) -> Optional[Dict]:
+    """Today's OHLCV bar from a live quote (for markets_daily.json)."""
+    date, close = _quote_date(q), q.get("regularMarketPrice")
+    if not date or not isinstance(close, (int, float)):
+        return None
+    r = lambda v: round(float(v), 2) if isinstance(v, (int, float)) else None  # noqa: E731
+    return {"date": date, "open": r(q.get("regularMarketOpen")),
+            "high": r(q.get("regularMarketDayHigh")), "low": r(q.get("regularMarketDayLow")),
+            "close": r(close), "volume": q.get("regularMarketVolume")}
+
+
+def quote_stats(q: Dict, bars: List[Dict], old_high: Optional[Tuple[float, str]]) -> Dict:
+    """Row stats for a market with no Yahoo history: the live quote plus the
+    daily bars saved by previous runs (1W / 1M / YTD / RSI / EMA200 / CDC
+    appear once the saved history covers them)."""
+    last = float(q["regularMarketPrice"])
+    close = _clean_close(pd.Series({b["date"]: b["close"] for b in bars}))
+    dates = [d.strftime("%Y-%m-%d") for d in close.index]
+    out = {"date": _quote_date(q), "close": round(last, 2),
+           "d1_pct": round(q["regularMarketChangePercent"], 2)
+           if isinstance(q.get("regularMarketChangePercent"), (int, float)) else None,
+           "wow_pct": None, "mom_pct": None, "ytd_pct": None,
+           "yoy_pct": round(q["fiftyTwoWeekChangePercent"], 2)
+           if isinstance(q.get("fiftyTwoWeekChangePercent"), (int, float)) else None}
+    if dates:
+        for k, i in _reference_indexes(dates).items():
+            # None until the saved history reaches back to that date; 1Y
+            # comes from the quote.
+            if i is not None and k != "yoy":
+                out[k + "_pct"] = _pct(last, close.iloc[i])
+
+    hi52 = q.get("fiftyTwoWeekHigh")
+    out["from_52w_high_pct"] = round((last / hi52 - 1) * 100, 2) if hi52 else None
+    # All-time high: Yahoo's old monthly closes, the 52-week high, our bars.
+    cands = [(hi52, "last 52 weeks")] if hi52 else []
+    if old_high:
+        cands.append(old_high)
+    if len(close):
+        cands.append((float(close.max()), close.idxmax().strftime("%Y-%m-%d")))
+    if cands:
+        ath, ath_date = max(cands, key=lambda c: c[0])
+        out.update({"ath": round(ath, 2), "ath_date": ath_date,
+                    "from_ath_pct": round((last / ath - 1) * 100, 2)})
+    out.update(_indicator_stats(close))
+    if out["vs_ema200_pct"] is None and q.get("twoHundredDayAverage"):
+        out["vs_ema200_pct"] = round((last / q["twoHundredDayAverage"] - 1) * 100, 2)
+        out["ma_basis"] = "200-day simple average (Yahoo quote)"
+    out["history_start"] = dates[0] if dates else out["date"]
+    out["saved_days"] = len(dates)
+    return out
+
+
+def monthly_high(symbol: str) -> Optional[Tuple[float, str]]:
+    """(highest monthly close, date) from Yahoo's sparse monthly series."""
+    df = fetch_data.fetch_history(symbol, "1mo", "max")
+    if df is None or df.empty or "Close" not in df:
+        return None
+    close = _clean_close(df["Close"])
+    if close.empty:
+        return None
+    return float(close.max()), close.idxmax().strftime("%Y-%m-%d")
+
+
+# --- small JSON histories (append-only, one point per market per day) ------
+
+def _load(path) -> Dict[str, List[Dict]]:
+    if path.exists():
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            print("[markets] {} unreadable; starting a new history.".format(path))
+    return {}
+
+
+def add_point(history: Dict[str, List[Dict]], key: str, point: Dict) -> List[Dict]:
+    """Insert/replace point["date"] for `key`; returns that market's series."""
+    series = [p for p in history.get(key, []) if p.get("date") != point["date"]]
+    series.append(point)
+    series.sort(key=lambda p: p["date"])
+    history[key] = series
+    return series
+
+
+def _price_row(m: Dict, quotes: Dict[str, Dict], daily: Dict[str, List[Dict]]) -> Dict:
+    if m.get("quote_only"):
+        q = quotes.get(m["symbol"]) or {}
+        bar = quote_bar(q)
+        if not bar:
+            return {"error": "no live quote"}
+        bars = add_point(daily, m["key"], bar)
+        return quote_stats(q, bars, monthly_high(m["symbol"]))
+    df = fetch_data.fetch_history(m["symbol"], "1d", HISTORY_RANGE)
+    if df is None or df.empty or "Close" not in df:
+        return {"error": "no price data"}
+    return index_stats(df)
+
+
+def build(markets: List[Dict] = MARKETS):
+    """(markets.json payload, valuation history, saved daily bars)."""
+    session, crumb = _yahoo_session()
+    history = _load(config.MARKETS_VALUATION_JSON)
+    daily = _load(config.MARKETS_DAILY_JSON)
+    quotes = fetch_quotes(session, crumb, [m["symbol"] for m in markets if m.get("quote_only")])
+    today = pd.Timestamp.utcnow().strftime("%Y-%m-%d")
+    rows = []
+    for m in markets:
+        row = {k: m[k] for k in ("key", "country", "name", "symbol", "currency")}
+        row["chart_symbol"] = m.get("chart_symbol") or m["symbol"]
+        if m.get("chart_note"):
+            row["chart_note"] = m["chart_note"]
+        row["proxy"] = bool(m.get("proxy"))
+        row.update(_price_row(m, quotes, daily))
+        v = market_valuation(session, crumb, m["valuation"])
+        if v:
+            add_point(history, m["key"], {"date": today, **v})
+            row["valuation"] = {**v, "date": today}
+        else:
+            # Keep showing the last saved value rather than a blank.
+            row["valuation"] = (history.get(m["key"]) or [None])[-1]
+        print("[markets] {:10} {:12} {:11} close={} 1D={} P/E={}".format(
+            m["country"], m["name"][:12], m["symbol"], row.get("close"), row.get("d1_pct"),
+            (row.get("valuation") or {}).get("pe")))
+        rows.append(row)
+        time.sleep(0.2)
+    return {
+        "generated_at": pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+        "markets": rows,
+    }, history, daily
+
+
+def main() -> None:
+    config.ensure_dirs()
+    out, history, daily = build()
+    config.MARKETS_JSON.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    config.MARKETS_VALUATION_JSON.write_text(json.dumps(history, indent=1), encoding="utf-8")
+    config.MARKETS_DAILY_JSON.write_text(json.dumps(daily, indent=1), encoding="utf-8")
+    print("[markets] {} markets -> {} (+ {}, {})".format(
+        len(out["markets"]), config.MARKETS_JSON,
+        config.MARKETS_VALUATION_JSON.name, config.MARKETS_DAILY_JSON.name))
+
+
+if __name__ == "__main__":
+    main()

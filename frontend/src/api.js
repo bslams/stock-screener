@@ -43,6 +43,19 @@ export async function fetchPerformance(from = "") {
   return body;
 }
 
+// Asian market index overview (jobs/markets.py) + its daily valuation history.
+async function fetchOptionalJson(name) {
+  try {
+    const res = await fetch(`${BASE}/${name}`, { cache: "no-store" });
+    if (!res.ok) return null;
+    return res.json();
+  } catch {
+    return null;
+  }
+}
+export const fetchMarkets = () => fetchOptionalJson("markets.json");
+export const fetchMarketValuation = () => fetchOptionalJson("markets_valuation.json");
+
 export async function fetchNews() {
   try {
     const res = await fetch(`${BASE}/news.json`, { cache: "no-store" });

@@ -504,3 +504,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   tbody tr:hover { background: inherit; }
   tbody tr.active { background: #243044; }
 }
+
+/* Markets tab: one line per country. */
+.markets-table th, .markets-table td { white-space: nowrap; }

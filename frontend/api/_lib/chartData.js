@@ -98,17 +98,23 @@ async function fetchYahoo(symbol, interval, range) {
   if (!result || !result.timestamp) return [];
   const quote = result.indicators?.quote?.[0] || {};
   const candles = [];
+  // Yahoo sometimes sends a 0/null open, high or low for an in-progress bar
+  // (seen on index weeklies such as ^KS11), which draws a candle from zero.
+  const valid = (v) => (typeof v === "number" && v > 0 ? v : null);
+  let prevClose = null;
   for (let i = 0; i < result.timestamp.length; i++) {
     const close = quote.close?.[i];
     if (close == null) continue;
+    const open = valid(quote.open?.[i]) ?? prevClose ?? close;
     candles.push({
       time: new Date(result.timestamp[i] * 1000).toISOString().slice(0, 10),
-      open: round(quote.open?.[i]),
-      high: round(quote.high?.[i]),
-      low: round(quote.low?.[i]),
+      open: round(open),
+      high: round(Math.max(valid(quote.high?.[i]) ?? 0, open, close)),
+      low: round(Math.min(valid(quote.low?.[i]) ?? Infinity, open, close)),
       close: round(close),
       volume: round(quote.volume?.[i] ?? 0, 2),
     });
+    prevClose = close;
   }
   return candles;
 }

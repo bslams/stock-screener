@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createChart, CrosshairMode } from "lightweight-charts";
 import { ema, macd, rsi, vpvr, cdcActionZone, CDC_ZONE_COLORS } from "../lib/indicators.js";
 import { fetchValuation } from "../api.js";
-import { buildTtm, stepOnto, lerpOnto, derivedPE, derivedPB, lagSeries } from "../lib/valuation.js";
+import { buildTtm, stepOnto, stepIntoBars, lerpOnto, derivedPE, derivedPB, lagSeries } from "../lib/valuation.js";
 
 const CHART_BG = "#0e1117";
 const GRID = "#1c2230";
@@ -177,7 +177,15 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
     };
   }, [closes, criteria.emaFast, criteria.emaSlow, criteria.rsiPeriod]);
 
+  // Market indices (Markets tab) have no EPS; their P/E and P/BV come from the
+  // daily ETF snapshots saved by jobs/markets.py.
+  const market = data.market || null;
   const fund = useMemo(() => {
+    if (market) {
+      const series = (k) => (market.history || []).filter((p) => p[k] != null).map((p) => ({ time: p.date, value: p[k] }));
+      const none = times.map(() => null);
+      return { epsQ: none, epsTtm: none, pe: stepIntoBars(times, series("pe")), peFwd: none, pb: stepIntoBars(times, series("pb")) };
+    }
     if (!valuation || valuation.symbol !== data.symbol) return null;
     const ttm = buildTtm(valuation);
     return {
@@ -188,7 +196,7 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
       peFwd: lerpOnto(times, valuation.pe_forward),
       pb: derivedPB(closes, stepOnto(times, lagSeries(valuation.bvps || []))),
     };
-  }, [valuation, data.symbol, times, closes]);
+  }, [market, valuation, data.symbol, times, closes]);
 
   // ---- build charts once per symbol ----
   useEffect(() => {
@@ -289,15 +297,17 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
   }, [data.symbol]);
 
   // ---- fetch fundamentals for EPS / P/E / P/BV ----
+  const isMarket = !!market;
   useEffect(() => {
     let cancelled = false;
     setValuation(null);
     setValuationError(null);
+    if (isMarket) return undefined;
     fetchValuation(data.symbol)
       .then((v) => !cancelled && setValuation(v))
       .catch((e) => !cancelled && setValuationError(e.message));
     return () => { cancelled = true; };
-  }, [data.symbol]);
+  }, [data.symbol, isMarket]);
 
   // Whitespace for null values keeps every pane on the same bars as price.
   const toLine = (arr) => arr.map((v, i) => (v == null ? { time: times[i] } : { time: times[i], value: v }));
@@ -361,10 +371,15 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
     s.pe.setData(fund ? toLine(fund.pe) : blank);
     s.peFwd.setData(fund ? toLine(fund.peFwd) : blank);
     s.pb.setData(fund ? toLine(fund.pb) : blank);
+    // A market's valuation history starts with a single snapshot; dots keep
+    // it visible until there are enough points to draw a line.
+    const dots = !!market && (market.history || []).length < 30;
+    s.pe.applyOptions({ pointMarkersVisible: dots });
+    s.pb.applyOptions({ pointMarkersVisible: dots });
     const range = charts.price.timeScale().getVisibleLogicalRange();
     if (range) ["eps", "pe", "pb"].forEach((k) => charts[k].timeScale().setVisibleLogicalRange(range));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fund, times]);
+  }, [fund, times, market]);
 
   // Re-measure when panes are toggled / resized, and redraw VPVR on row change.
   useEffect(() => {
@@ -373,13 +388,13 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
       o.applySizes && o.applySizes();
       o.redrawVPVR && o.redrawVPVR();
     });
-  }, [panes, priceWeight, expanded, criteria.vpvrRows]);
+  }, [panes, isMarket, priceWeight, expanded, criteria.vpvrRows]);
 
   // ---- drag the divider under the price pane to resize it ----
   const startPriceDrag = (e) => {
     e.preventDefault();
     const priceEl = wrap.price.current;
-    const others = panes.map((k) => wrap[k].current).filter(Boolean);
+    const others = shownPanes.map((k) => wrap[k].current).filter(Boolean);
     if (!priceEl || !others.length) return;
     const h0 = priceEl.clientHeight;
     const s0 = others.reduce((sum, el) => sum + el.clientHeight, 0);
@@ -430,12 +445,23 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
   };
 
   // Header chips: latest valuation snapshot.
-  const chips = [
-    ["P/E", valAt(fund?.pe, null)],
-    ["Fwd P/E", valAt(fund?.peFwd, null)],
-    ["P/BV", valAt(fund?.pb, null)],
-    ["EPS TTM", valAt(fund?.epsTtm, null)],
-  ];
+  const mv = market?.valuation;
+  const mvTitle = mv ? `Holdings of ${mv.source}, ${mv.date}` : "No valuation snapshot";
+  const chips = market
+    ? [
+        ["P/E", f2(mv?.pe), mvTitle],
+        ["P/BV", f2(mv?.pb), mvTitle],
+        ["Div yield", mv?.div_yield == null ? "–" : `${f2(mv.div_yield)}%`, mvTitle],
+      ]
+    : [
+        ["P/E", f2(valAt(fund?.pe, null)), "Latest P/E"],
+        ["Fwd P/E", f2(valAt(fund?.peFwd, null)), "Latest Fwd P/E"],
+        ["P/BV", f2(valAt(fund?.pb, null)), "Latest P/BV"],
+        ["EPS TTM", f2(valAt(fund?.epsTtm, null)), "Latest EPS TTM"],
+      ];
+  // EPS doesn't exist for an index.
+  const paneOptions = market ? PANES.filter((p) => p.key !== "eps") : PANES;
+  const shownPanes = market ? panes.filter((k) => k !== "eps") : panes;
 
   const tf = criteria.timeframe || "1wk";
 
@@ -457,23 +483,24 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
           {data.stats?.dilution_date && (
             <span className="chip warn">post-dilution since {data.stats.dilution_date}</span>
           )}
-          {chips.map(([label, v]) => (
-            <span key={label} className="chip" title={`Latest ${label}`}>
-              {label} <b>{f2(v)}</b>
+          {chips.map(([label, v, title]) => (
+            <span key={label} className="chip" title={title}>
+              {label} <b>{v}</b>
             </span>
           ))}
+          {market && mv?.source && <span className="muted" title={mvTitle}>via {mv.source}</span>}
           {valuationError && <span className="chip danger" title={valuationError}>fundamentals unavailable</span>}
         </div>
 
         <div className="chart-tools">
           <div className="seg" role="group" aria-label="Indicator panes">
-            {PANES.map((p) => (
+            {paneOptions.map((p) => (
               <button
                 key={p.key}
                 type="button"
-                className={panes.includes(p.key) ? "on" : ""}
-                aria-pressed={panes.includes(p.key)}
-                title={`${panes.includes(p.key) ? "Hide" : "Show"} ${p.label}`}
+                className={shownPanes.includes(p.key) ? "on" : ""}
+                aria-pressed={shownPanes.includes(p.key)}
+                title={`${shownPanes.includes(p.key) ? "Hide" : "Show"} ${p.label}`}
                 onClick={() => togglePane(p.key)}
               >
                 {p.label}
@@ -563,7 +590,7 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
           <canvas ref={vpvrCanvasRef} style={{ position: "absolute", top: 0, left: 0, pointerEvents: "none" }} />
         </div>
 
-        {panes.length > 0 && (
+        {shownPanes.length > 0 && (
           <div
             className="pane-divider"
             role="separator"
@@ -577,7 +604,7 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
         )}
 
         {PANES.map((p) => {
-          const visible = panes.includes(p.key);
+          const visible = shownPanes.includes(p.key);
           return (
             <React.Fragment key={p.key}>
               <div className="pane-label" style={{ display: visible ? undefined : "none" }}>

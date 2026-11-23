@@ -9,6 +9,7 @@ import sys
 from . import fetch_data
 from . import screener
 from . import performance
+from . import markets
 from . import news
 from . import notify
 
@@ -23,6 +24,12 @@ def main(argv) -> None:
     screener.main(symbols)
     print("== Step 3/5: performance dataset ==")
     performance.main(symbols)
+    print("== Step 3b: Asian market overview ==")
+    try:
+        markets.main()
+    except Exception as exc:  # noqa: BLE001
+        # The website keeps the previous markets.json; never block the email.
+        print("[run_all] markets failed: {}".format(exc))
     print("== Step 4/5: news ==")
     news.main()
     print("== Step 5/5: notify ==")
