@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-23 23:09 UTC",
+  "generated_at": "2026-11-24 05:59 UTC",
   "markets": [
     {
       "key": "th",
@@ -10,29 +10,29 @@
       "chart_symbol": "TDEX.BK",
       "chart_note": "ThaiDEX SET50 ETF; Yahoo has no daily SET history",
       "proxy": false,
-      "date": "2026-11-23",
-      "close": 1454.49,
-      "d1_pct": 0.08,
+      "date": "2026-11-24",
+      "close": 1465.36,
+      "d1_pct": 0.75,
       "wow_pct": null,
       "mom_pct": null,
       "ytd_pct": null,
       "yoy_pct": -4.44,
-      "from_52w_high_pct": -14.24,
+      "from_52w_high_pct": -13.6,
       "ath": 1695.99,
       "ath_date": "last 52 weeks",
-      "from_ath_pct": -14.24,
+      "from_ath_pct": -13.6,
       "rsi": null,
-      "vs_ema200_pct": -10.05,
+      "vs_ema200_pct": -9.38,
       "cdc_zone": null,
       "ma_basis": "200-day simple average (Yahoo quote)",
       "history_start": "2026-11-23",
-      "saved_days": 1,
+      "saved_days": 2,
       "valuation": {
         "pe": 14.64,
         "pb": 1.54,
         "div_yield": 2.91,
         "source": "TDEX.BK",
-        "date": "2026-11-23"
+        "date": "2026-11-24"
       }
     },
     {
@@ -43,27 +43,27 @@
       "currency": "JPY",
       "chart_symbol": "^N225",
       "proxy": false,
-      "date": "2026-11-20",
-      "close": 56436.65,
-      "d1_pct": -5.06,
-      "wow_pct": -7.7,
-      "mom_pct": -11.92,
-      "yoy_pct": 13.27,
-      "ytd_pct": 12.11,
+      "date": "2026-11-24",
+      "close": 58836.52,
+      "d1_pct": 4.25,
+      "wow_pct": -0.04,
+      "mom_pct": -6.15,
+      "yoy_pct": 21.0,
+      "ytd_pct": 16.88,
       "ath": 72366.34,
       "ath_date": "2026-06-25",
-      "from_ath_pct": -22.01,
-      "from_52w_high_pct": -22.01,
-      "rsi": 31.3,
-      "vs_ema200_pct": -7.78,
+      "from_ath_pct": -18.7,
+      "from_52w_high_pct": -18.7,
+      "rsi": 41.5,
+      "vs_ema200_pct": -3.82,
       "cdc_zone": "red",
-      "history_start": "1976-11-22",
+      "history_start": "1976-11-24",
       "valuation": {
         "pe": 18.24,
         "pb": 2.73,
         "div_yield": 1.23,
         "source": "1321.T",
-        "date": "2026-11-23"
+        "date": "2026-11-24"
       }
     },
     {
@@ -74,19 +74,19 @@
       "currency": "KRW",
       "chart_symbol": "^KS11",
       "proxy": false,
-      "date": "2026-11-20",
-      "close": 4869.96,
-      "d1_pct": -5.21,
-      "wow_pct": -7.95,
-      "mom_pct": -12.3,
-      "yoy_pct": 21.6,
-      "ytd_pct": 15.56,
+      "date": "2026-11-24",
+      "close": 5056.27,
+      "d1_pct": 7.39,
+      "wow_pct": 1.77,
+      "mom_pct": -8.9,
+      "yoy_pct": 31.47,
+      "ytd_pct": 19.98,
       "ath": 9114.55,
       "ath_date": "2026-06-22",
-      "from_ath_pct": -46.57,
-      "from_52w_high_pct": -46.57,
-      "rsi": 33.8,
-      "vs_ema200_pct": -19.88,
+      "from_ath_pct": -44.53,
+      "from_52w_high_pct": -44.53,
+      "rsi": 41.6,
+      "vs_ema200_pct": -16.49,
       "cdc_zone": "red",
       "history_start": "1996-12-11",
       "valuation": {
@@ -94,7 +94,7 @@
         "pb": 1.72,
         "div_yield": 1.34,
         "source": "EWY",
-        "date": "2026-11-23"
+        "date": "2026-11-24"
       }
     },
     {
@@ -105,19 +105,19 @@
       "currency": "INR",
       "chart_symbol": "^BSESN",
       "proxy": false,
-      "date": "2026-11-20",
-      "close": 83919.71,
-      "d1_pct": 1.08,
-      "wow_pct": 2.85,
-      "mom_pct": 13.63,
-      "yoy_pct": -2.0,
-      "ytd_pct": -1.53,
+      "date": "2026-11-23",
+      "close": 82435.99,
+      "d1_pct": -1.77,
+      "wow_pct": 0.4,
+      "mom_pct": 12.73,
+      "yoy_pct": -3.28,
+      "ytd_pct": -3.27,
       "ath": 85836.12,
       "ath_date": "2024-09-26",
-      "from_ath_pct": -2.23,
-      "from_52w_high_pct": -2.15,
-      "rsi": 80.8,
-      "vs_ema200_pct": 8.37,
+      "from_ath_pct": -3.96,
+      "from_52w_high_pct": -3.88,
+      "rsi": 68.8,
+      "vs_ema200_pct": 6.39,
       "cdc_zone": "green",
       "history_start": "1997-07-01",
       "valuation": {
@@ -125,7 +125,7 @@
         "pb": 2.99,
         "div_yield": null,
         "source": "INDA",
-        "date": "2026-11-23"
+        "date": "2026-11-24"
       }
     },
     {
@@ -136,19 +136,19 @@
       "currency": "VND",
       "chart_symbol": "E1VFVN30.VN",
       "proxy": true,
-      "date": "2026-11-23",
-      "close": 32450.0,
-      "d1_pct": -0.15,
-      "wow_pct": -2.46,
-      "mom_pct": -5.7,
-      "yoy_pct": -3.42,
-      "ytd_pct": -10.09,
+      "date": "2026-11-20",
+      "close": 32500.0,
+      "d1_pct": 0.34,
+      "wow_pct": -2.55,
+      "mom_pct": -2.34,
+      "yoy_pct": -2.4,
+      "ytd_pct": -9.95,
       "ath": 37030.0,
       "ath_date": "2026-01-13",
-      "from_ath_pct": -12.37,
-      "from_52w_high_pct": -12.37,
-      "rsi": 35.7,
-      "vs_ema200_pct": -4.77,
+      "from_ath_pct": -12.23,
+      "from_52w_high_pct": -12.23,
+      "rsi": 36.2,
+      "vs_ema200_pct": -4.67,
       "cdc_zone": "red",
       "history_start": "2014-09-18",
       "valuation": {
@@ -156,7 +156,7 @@
         "pb": 2.31,
         "div_yield": null,
         "source": "E1VFVN30.VN",
-        "date": "2026-11-23"
+        "date": "2026-11-24"
       }
     },
     {
@@ -167,27 +167,27 @@
       "currency": "IDR",
       "chart_symbol": "^JKSE",
       "proxy": false,
-      "date": "2026-11-20",
-      "close": 5146.33,
-      "d1_pct": -0.92,
-      "wow_pct": -3.71,
-      "mom_pct": -2.51,
-      "yoy_pct": -38.88,
-      "ytd_pct": -40.48,
+      "date": "2026-11-24",
+      "close": 5228.93,
+      "d1_pct": 0.25,
+      "wow_pct": -1.43,
+      "mom_pct": -3.87,
+      "yoy_pct": -38.99,
+      "ytd_pct": -39.53,
       "ath": 9134.7,
       "ath_date": "2026-01-20",
-      "from_ath_pct": -43.66,
-      "from_52w_high_pct": -43.66,
-      "rsi": 40.2,
-      "vs_ema200_pct": -19.68,
-      "cdc_zone": "red",
+      "from_ath_pct": -42.76,
+      "from_52w_high_pct": -42.76,
+      "rsi": 45.1,
+      "vs_ema200_pct": -18.09,
+      "cdc_zone": "aqua",
       "history_start": "1990-04-06",
       "valuation": {
         "pe": 8.39,
         "pb": 1.27,
         "div_yield": 4.09,
         "source": "EIDO",
-        "date": "2026-11-23"
+        "date": "2026-11-24"
       }
     },
     {
@@ -198,19 +198,19 @@
       "currency": "CNY",
       "chart_symbol": "000001.SS",
       "proxy": false,
-      "date": "2026-11-20",
-      "close": 3533.79,
-      "d1_pct": -1.22,
-      "wow_pct": -2.77,
-      "mom_pct": -5.4,
-      "yoy_pct": -10.11,
-      "ytd_pct": -10.96,
+      "date": "2026-11-24",
+      "close": 3556.32,
+      "d1_pct": 0.49,
+      "wow_pct": -0.79,
+      "mom_pct": -3.64,
+      "yoy_pct": -7.31,
+      "ytd_pct": -10.39,
       "ath": 6092.06,
       "ath_date": "2007-10-16",
-      "from_ath_pct": -41.99,
-      "from_52w_high_pct": -16.71,
-      "rsi": 29.9,
-      "vs_ema200_pct": -8.52,
+      "from_ath_pct": -41.62,
+      "from_52w_high_pct": -16.18,
+      "rsi": 34.7,
+      "vs_ema200_pct": -7.78,
       "cdc_zone": "red",
       "history_start": "1997-07-02",
       "valuation": {
@@ -218,7 +218,7 @@
         "pb": 1.51,
         "div_yield": 2.52,
         "source": "ASHR",
-        "date": "2026-11-23"
+        "date": "2026-11-24"
       }
     },
     {
@@ -229,19 +229,19 @@
       "currency": "HKD",
       "chart_symbol": "^HSI",
       "proxy": false,
-      "date": "2026-11-20",
-      "close": 22410.8,
-      "d1_pct": -1.89,
-      "wow_pct": -5.19,
-      "mom_pct": -6.1,
-      "yoy_pct": -13.26,
-      "ytd_pct": -12.56,
+      "date": "2026-11-24",
+      "close": 22299.67,
+      "d1_pct": -0.38,
+      "wow_pct": -5.14,
+      "mom_pct": -3.44,
+      "yoy_pct": -13.29,
+      "ytd_pct": -13.0,
       "ath": 33154.12,
       "ath_date": "2018-01-26",
-      "from_ath_pct": -32.4,
-      "from_52w_high_pct": -19.87,
-      "rsi": 31.0,
-      "vs_ema200_pct": -9.46,
+      "from_ath_pct": -32.74,
+      "from_52w_high_pct": -20.27,
+      "rsi": 30.0,
+      "vs_ema200_pct": -9.74,
       "cdc_zone": "red",
       "history_start": "1986-12-31",
       "valuation": {
@@ -249,7 +249,7 @@
         "pb": 1.25,
         "div_yield": 3.25,
         "source": "2800.HK",
-        "date": "2026-11-23"
+        "date": "2026-11-24"
       }
     },
     {
@@ -280,7 +280,7 @@
         "pb": 5.08,
         "div_yield": 1.0,
         "source": "SPY",
-        "date": "2026-11-23"
+        "date": "2026-11-24"
       }
     },
     {
@@ -311,7 +311,7 @@
         "pb": 5.24,
         "div_yield": 1.39,
         "source": "DIA",
-        "date": "2026-11-23"
+        "date": "2026-11-24"
       }
     },
     {
@@ -342,7 +342,7 @@
         "pb": 8.73,
         "div_yield": 0.45,
         "source": "QQQ",
-        "date": "2026-11-23"
+        "date": "2026-11-24"
       }
     }
   ]

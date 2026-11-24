@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-23 23:09 UTC",
+  "generated_at": "2026-11-24 05:59 UTC",
   "as_of": "2026-11-23",
   "prev_date": "2026-11-20",
   "period": "1d",
@@ -124,16 +124,6 @@
       "ytd_pct": 78.32
     },
     {
-      "symbol": "SNDK",
-      "price": 87.71,
-      "prev_close": 94.39,
-      "change_pct": -7.08,
-      "wow_pct": -13.28,
-      "mom_pct": -43.32,
-      "yoy_pct": 250.37,
-      "ytd_pct": 195.59
-    },
-    {
       "symbol": "IP",
       "price": 28.98,
       "prev_close": 30.36,
@@ -212,6 +202,16 @@
       "mom_pct": -0.62,
       "yoy_pct": 3.11,
       "ytd_pct": -0.1
+    },
+    {
+      "symbol": "AMT",
+      "price": 179.31,
+      "prev_close": 184.21,
+      "change_pct": -2.66,
+      "wow_pct": -5.99,
+      "mom_pct": -5.11,
+      "yoy_pct": -0.14,
+      "ytd_pct": 2.13
     }
   ]
 }
