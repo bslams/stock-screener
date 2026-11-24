@@ -1,71 +1,13 @@
 {
-  "generated_at": "2026-11-24 05:59 UTC",
-  "as_of": "2026-11-23",
+  "generated_at": "2026-11-24 21:49 UTC",
+  "as_of": "2026-11-24",
   "stocks_scanned": 503,
-  "count_bottoming": 5,
-  "count_alerts": 1,
+  "count_bottoming": 3,
+  "count_alerts": 0,
   "plan": {
     "take_profit_pct": 30,
     "stop_loss_pct": 35,
     "max_hold_days": 250
   },
-  "signals": [
-    {
-      "symbol": "SKYD",
-      "name": "Skydance",
-      "sector": "Communication Services",
-      "tier": "Good",
-      "date": "2026-11-23",
-      "close": 6.33,
-      "drawdown_pct": 60.5,
-      "rsi": 31.2,
-      "triggers": [
-        "rsi_cross",
-        "divergence"
-      ],
-      "points": [
-        "very_deep",
-        "divergence"
-      ],
-      "point_labels": [
-        "Drop \u2265 50%",
-        "Divergence"
-      ],
-      "fund_score": 3,
-      "fund_available": 6,
-      "take_profit": 8.23,
-      "stop_loss": 4.11,
-      "fundamentals": {
-        "pe": {
-          "current": null,
-          "avg5": -0.1967
-        },
-        "pbv": {
-          "current": 0.5946,
-          "avg5": 0.4448
-        },
-        "de": {
-          "current": 1.2333,
-          "avg5": 0.8022
-        },
-        "roe": {
-          "current": -1.749,
-          "avg5": -11.9452
-        },
-        "roa": {
-          "current": 2.879,
-          "avg5": -4.2171
-        },
-        "revenue": {
-          "current": 29432999936.0,
-          "avg5": 29401250000.0
-        },
-        "net_profit": {
-          "current": -6190000000.0,
-          "avg5": -287750000.0
-        },
-        "years": 4
-      }
-    }
-  ]
+  "signals": []
 }
