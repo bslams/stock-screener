@@ -92,6 +92,9 @@ function cellWithHighlight(m, suffix = "", money = false, higher_is_better = nul
     }
   }
 
+  // e.g. "neg. equity": ROE / D/E are not meaningful for this company.
+  if (current == null && m.note) return `<span style="color:#888">${m.note}</span>`;
+
   const currentDisplay = formatFn(current);
   const avg5Display = formatFn(avg5);
   const currentHTML = color ? `<span style="color:${color}">${currentDisplay}</span>` : currentDisplay;
@@ -195,6 +198,20 @@ function formatScoreCell(row) {
   return `<span title="${rationale.replace(/"/g, "&quot;")}" style="color:${color};font-weight:600">${score.toFixed(1)}</span>`;
 }
 
+// Quarter end of the statement the "current" fundamentals come from; orange
+// when it is more than ~6 months old (a late or missing filing on Yahoo).
+const STALE_STATEMENT_DAYS = 200;
+function statementCell(r) {
+  const f = r.fundamentals || {};
+  const d = f.statement_date;
+  if (!d) return "–";
+  const age = (Date.now() - Date.parse(d)) / 86400000;
+  let title = `Current values: quarter ended ${d}`;
+  if (f.avg_period) title += `; average: fiscal years ${f.avg_period.replace("..", " to ")}`;
+  const style = age > STALE_STATEMENT_DAYS ? ' style="color:#d97706;font-weight:600"' : "";
+  return `<span title="${title}"${style}>${d}</span>`;
+}
+
 const COLS = [
   { key: "symbol", label: "Symbol", cls: "", cell: (r) => r.symbol, sort: (r) => r.symbol },
   { key: "name", label: "Name", cls: "", cell: (r) => r.name || "–", sort: (r) => (r.name || "").toLowerCase() },
@@ -206,7 +223,8 @@ const COLS = [
   { key: "peak_date", label: "High Date", cls: "num", cell: (r) => r.peak_date, sort: (r) => r.peak_date },
   { key: "duration_since_high", label: "Duration Since High", cls: "num", cell: (r) => calculateDurationSince(r.peak_date), sort: (r) => daysSince(r.peak_date) },
   { key: "dilution_date", label: "Dilution", cls: "", cell: (r) => r.dilution_date || "–", sort: (r) => r.dilution_date || "" },
-  { key: "split_date", label: "Split", cls: "", cell: (r) => r.split_date || "–", sort: (r) => r.split_date || "" },
+  { key: "statement_date", label: "Statement", cls: "", html: true, cell: (r) => statementCell(r),
+    sort: (r) => r.fundamentals?.statement_date || "" },
   { key: "pe5", label: "P/E (5y)", cls: "num muted-col", html: true,
     cell: (r) => cellWithHighlight(metric(r, "pe"), "", false, false),
     sort: (r) => mval(r, "pe", "current") },
@@ -231,8 +249,8 @@ const COLS = [
 ];
 
 // Narrow column set for the side "watchlist" view.
-const COMPACT_KEYS = ["symbol", "score", "drawdown_pct", "current", "pe5", "pbv5"];
-const COMPACT_WIDTHS = { symbol: 70, score: 56, drawdown_pct: 64, current: 70, pe5: 110, pbv5: 110 };
+const COMPACT_KEYS = ["symbol", "score", "drawdown_pct", "current", "pe5", "pbv5", "statement_date"];
+const COMPACT_WIDTHS = { symbol: 70, score: 56, drawdown_pct: 64, current: 70, pe5: 110, pbv5: 110, statement_date: 92 };
 
 export default function ResultsTable({ rows, selected, onSelect, compact = false, keyboardNav = false }) {
   const cols = compact ? COLS.filter((c) => COMPACT_KEYS.includes(c.key)) : COLS;
@@ -249,7 +267,7 @@ export default function ResultsTable({ rows, selected, onSelect, compact = false
     peak_date: 100,
     duration_since_high: 130,
     dilution_date: 100,
-    split_date: 100,
+    statement_date: 100,
     pe5: 120,
     pbv5: 120,
     de5: 120,

@@ -3,7 +3,8 @@
 One row per index: latest close, % change (1D / 1W / 1M / YTD / 1Y), distance
 from its all-time and 52-week highs, RSI(14), distance from EMA200, the CDC
 Action Zone colour, and a valuation snapshot (P/E, P/BV, dividend yield).
-The website's Markets tab lists these rows; clicking one opens the normal
+Rows with group="macro" (USD/THB, US 10Y yield, dollar index, VIX, Brent,
+gold) get the same price/trend stats but no valuation. The website's Markets tab lists these rows; clicking one opens the normal
 chart (candles, EMA, MACD, RSI, VPVR, CDC) for the index.
 
 Data gaps on Yahoo, and what is used instead:
@@ -50,6 +51,8 @@ MARKETS: List[Dict] = [
      "symbol": "^N225", "currency": "JPY", "valuation": ["1321.T", "EWJ"]},
     {"key": "kr", "country": "Korea", "name": "KOSPI",
      "symbol": "^KS11", "currency": "KRW", "valuation": ["EWY"]},
+    {"key": "tw", "country": "Taiwan", "name": "TAIEX",
+     "symbol": "^TWII", "currency": "TWD", "valuation": ["0050.TW", "EWT"]},
     {"key": "in", "country": "India", "name": "SENSEX",
      "symbol": "^BSESN", "currency": "INR", "valuation": ["INDA"]},
     {"key": "vn", "country": "Vietnam", "name": "VN30 (VFMVN30 ETF)",
@@ -57,16 +60,42 @@ MARKETS: List[Dict] = [
      "valuation": ["E1VFVN30.VN", "VNM"]},
     {"key": "id", "country": "Indonesia", "name": "IDX Composite",
      "symbol": "^JKSE", "currency": "IDR", "valuation": ["EIDO"]},
+    {"key": "my", "country": "Malaysia", "name": "FTSE Bursa Malaysia KLCI",
+     "symbol": "^KLSE", "currency": "MYR", "valuation": ["EWM"]},
+    {"key": "sg", "country": "Singapore", "name": "Straits Times Index",
+     "symbol": "^STI", "currency": "SGD", "valuation": ["ES3.SI", "EWS"]},
     {"key": "cn", "country": "China", "name": "SSE Composite",
      "symbol": "000001.SS", "currency": "CNY", "valuation": ["ASHR", "MCHI"]},
     {"key": "hk", "country": "Hong Kong", "name": "Hang Seng",
      "symbol": "^HSI", "currency": "HKD", "valuation": ["2800.HK", "EWH"]},
+    {"key": "eu", "country": "Europe", "name": "Euro Stoxx 50",
+     "symbol": "^STOXX50E", "currency": "EUR", "valuation": ["FEZ"]},
     {"key": "us", "country": "US", "name": "S&P 500",
      "symbol": "^GSPC", "currency": "USD", "valuation": ["SPY"]},
     {"key": "dji", "country": "US", "name": "Dow Jones",
      "symbol": "^DJI", "currency": "USD", "valuation": ["DIA"]},
     {"key": "ndx", "country": "US", "name": "Nasdaq 100",
      "symbol": "^NDX", "currency": "USD", "valuation": ["QQQ"]},
+    # Macro drivers of Asian / Thai stocks: same price and trend stats, no
+    # valuation. hint = what a rise usually means for stocks.
+    {"key": "usdthb", "group": "macro", "country": "FX", "name": "USD/THB",
+     "symbol": "THB=X", "currency": "THB",
+     "hint": "Weaker baht; foreigners usually selling Thai stocks"},
+    {"key": "us10y", "group": "macro", "country": "Rates", "name": "US 10Y yield",
+     "symbol": "^TNX", "currency": "%", "change_unit": "bp",
+     "hint": "Tighter money; pressure on growth stocks and emerging markets"},
+    {"key": "dxy", "group": "macro", "country": "FX", "name": "US Dollar Index",
+     "symbol": "DX-Y.NYB", "currency": "index",
+     "hint": "Strong dollar; usually a headwind for Asian markets"},
+    {"key": "vix", "group": "macro", "country": "Volatility", "name": "VIX",
+     "symbol": "^VIX", "currency": "index",
+     "hint": "More fear; above ~25 is selloff territory"},
+    {"key": "brent", "group": "macro", "country": "Commodity", "name": "Brent crude",
+     "symbol": "BZ=F", "currency": "USD",
+     "hint": "Helps energy stocks (PTT), adds to inflation"},
+    {"key": "gold", "group": "macro", "country": "Commodity", "name": "Gold",
+     "symbol": "GC=F", "currency": "USD",
+     "hint": "Demand for safety, or a weaker dollar"},
 ]
 
 # Bounded range: Yahoo degrades range=max to sparse bars (see chartData.js).
@@ -186,16 +215,21 @@ def _indicator_stats(close: pd.Series) -> Dict:
     return out
 
 
-def index_stats(df: pd.DataFrame) -> Dict:
-    """Latest close, % changes, drawdowns and indicator state from daily bars."""
+def index_stats(df: pd.DataFrame, change_unit: Optional[str] = None) -> Dict:
+    """Latest close, % changes, drawdowns and indicator state from daily bars.
+    change_unit="bp" (a yield quoted in %) also gives each change in basis
+    points as *_bp, which is how yield moves are normally read."""
     close = _clean_close(df["Close"])
     dates = [d.strftime("%Y-%m-%d") for d in close.index]
     vals = close.tolist()
     last = vals[-1]
 
-    changes = {"d1_pct": _pct(last, vals[-2]) if len(vals) >= 2 else None}
-    for k, i in _reference_indexes(dates).items():
+    refs = {"d1": len(vals) - 2 if len(vals) >= 2 else None, **_reference_indexes(dates)}
+    changes = {}
+    for k, i in refs.items():
         changes[k + "_pct"] = _pct(last, vals[i]) if i is not None else None
+        if change_unit == "bp":
+            changes[k + "_bp"] = round((last - vals[i]) * 100) if i is not None else None
 
     ath_i = int(close.values.argmax())
     year = close[close.index > close.index[-1] - pd.DateOffset(years=1)]
@@ -318,7 +352,19 @@ def _price_row(m: Dict, quotes: Dict[str, Dict], daily: Dict[str, List[Dict]]) -
     df = fetch_data.fetch_history(m["symbol"], "1d", HISTORY_RANGE)
     if df is None or df.empty or "Close" not in df:
         return {"error": "no price data"}
-    return index_stats(df)
+    return index_stats(df, m.get("change_unit"))
+
+
+def _row_valuation(m: Dict, session, crumb, history, today: str) -> Optional[Dict]:
+    """Today's ETF snapshot (also saved to history), else the last saved one."""
+    if not m.get("valuation"):
+        return None  # macro rows: no P/E for a currency or a yield
+    v = market_valuation(session, crumb, m["valuation"])
+    if v:
+        add_point(history, m["key"], {"date": today, **v})
+        return {**v, "date": today}
+    # Keep showing the last saved value rather than a blank.
+    return (history.get(m["key"]) or [None])[-1]
 
 
 def build(markets: List[Dict] = MARKETS):
@@ -335,14 +381,12 @@ def build(markets: List[Dict] = MARKETS):
         if m.get("chart_note"):
             row["chart_note"] = m["chart_note"]
         row["proxy"] = bool(m.get("proxy"))
+        row["group"] = m.get("group", "stocks")
+        for k in ("hint", "change_unit"):
+            if m.get(k):
+                row[k] = m[k]
         row.update(_price_row(m, quotes, daily))
-        v = market_valuation(session, crumb, m["valuation"])
-        if v:
-            add_point(history, m["key"], {"date": today, **v})
-            row["valuation"] = {**v, "date": today}
-        else:
-            # Keep showing the last saved value rather than a blank.
-            row["valuation"] = (history.get(m["key"]) or [None])[-1]
+        row["valuation"] = _row_valuation(m, session, crumb, history, today)
         print("[markets] {:10} {:12} {:11} close={} 1D={} P/E={}".format(
             m["country"], m["name"][:12], m["symbol"], row.get("close"), row.get("d1_pct"),
             (row.get("valuation") or {}).get("pe")))

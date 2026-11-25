@@ -89,6 +89,16 @@ function valAt(arr, idx) {
   return null;
 }
 
+// Value at the hovered bar, or at the *latest* bar when not hovering. Used
+// for price-derived ratios (P/E, P/BV): they are deliberately null while
+// EPS / book value is negative or stale, and valAt's "last non-null"
+// fallback would show a years-old ratio (e.g. a 2024 P/E for a company that
+// is now loss-making).
+function barAt(arr, idx) {
+  if (!arr || !arr.length) return null;
+  return (idx != null ? arr[idx] : arr[arr.length - 1]) ?? null;
+}
+
 const f2 = (v) => (v == null || Number.isNaN(v) ? "–" : Number(v).toFixed(2));
 
 function Legend({ items }) {
@@ -440,28 +450,31 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
     macd: <Legend items={[["MACD", f2(valAt(ind.macdLine, hIdx)), COLORS.macd], ["Signal", f2(valAt(ind.signal, hIdx)), COLORS.signal], ["Hist", f2(valAt(ind.hist, hIdx)), TEXT]]} />,
     rsi: <Legend items={[[`RSI ${criteria.rsiPeriod}`, f2(valAt(ind.rsi, hIdx)), COLORS.rsi]]} />,
     eps: <Legend items={[["Quarterly", f2(valAt(fund?.epsQ, hIdx)), COLORS.epsQ], ["TTM", f2(valAt(fund?.epsTtm, hIdx)), COLORS.epsTtm]]} />,
-    pe: <Legend items={[["Trailing", f2(valAt(fund?.pe, hIdx)), COLORS.pe], ["Forward", f2(valAt(fund?.peFwd, hIdx)), COLORS.peFwd]]} />,
-    pb: <Legend items={[["P/BV", f2(valAt(fund?.pb, hIdx)), COLORS.pb]]} />,
+    pe: <Legend items={[["Trailing", f2(barAt(fund?.pe, hIdx)), COLORS.pe], ["Forward", f2(valAt(fund?.peFwd, hIdx)), COLORS.peFwd]]} />,
+    pb: <Legend items={[["P/BV", f2(barAt(fund?.pb, hIdx)), COLORS.pb]]} />,
   };
 
   // Header chips: latest valuation snapshot.
   const mv = market?.valuation;
   const mvTitle = mv ? `Holdings of ${mv.source}, ${mv.date}` : "No valuation snapshot";
-  const chips = market
+  const chips = market?.macro
+    ? [] // FX, yields, VIX, commodities: no valuation
+    : market
     ? [
         ["P/E", f2(mv?.pe), mvTitle],
         ["P/BV", f2(mv?.pb), mvTitle],
         ["Div yield", mv?.div_yield == null ? "–" : `${f2(mv.div_yield)}%`, mvTitle],
       ]
     : [
-        ["P/E", f2(valAt(fund?.pe, null)), "Latest P/E"],
+        ["P/E", f2(barAt(fund?.pe, null)), "Trailing P/E at the latest close (blank when TTM EPS is negative)"],
         ["Fwd P/E", f2(valAt(fund?.peFwd, null)), "Latest Fwd P/E"],
-        ["P/BV", f2(valAt(fund?.pb, null)), "Latest P/BV"],
+        ["P/BV", f2(barAt(fund?.pb, null)), "P/BV at the latest close (blank when book value is negative)"],
         ["EPS TTM", f2(valAt(fund?.epsTtm, null)), "Latest EPS TTM"],
       ];
-  // EPS doesn't exist for an index.
-  const paneOptions = market ? PANES.filter((p) => p.key !== "eps") : PANES;
-  const shownPanes = market ? panes.filter((k) => k !== "eps") : panes;
+  // EPS doesn't exist for an index; macro rows have no P/E or P/BV either.
+  const hiddenPanes = market?.macro ? ["eps", "pe", "pb"] : market ? ["eps"] : [];
+  const paneOptions = PANES.filter((p) => !hiddenPanes.includes(p.key));
+  const shownPanes = panes.filter((k) => !hiddenPanes.includes(k));
 
   const tf = criteria.timeframe || "1wk";
 
@@ -475,10 +488,23 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
         <div className="chart-title">
           <b>{data.symbol}</b>
           <span className="muted">{data.name}</span>
-          {typeof data.stats?.drawdown_pct === "number" && (
-            <span className="chip danger" title={`Peak ${data.stats.peak} on ${data.stats.peak_date}`}>
-              −{data.stats.drawdown_pct}% from peak
+          {data.fundamentals?.statement_date && (
+            <span
+              className="chip"
+              title={"Latest quarterly statement (quarter end). The P/E / P/BV chips use the latest price "
+                + "with the last reported EPS / book value; the screener's current values use this statement."}
+            >
+              Statement <b>{data.fundamentals.statement_date}</b>
             </span>
+          )}
+          {typeof data.stats?.drawdown_pct === "number" && (
+            data.stats.drawdown_pct > 0 ? (
+              <span className="chip danger" title={`Peak ${data.stats.peak} on ${data.stats.peak_date}`}>
+                −{data.stats.drawdown_pct}% from peak
+              </span>
+            ) : (
+              <span className="chip" title={`Peak ${data.stats.peak} on ${data.stats.peak_date}`}>At all-time high</span>
+            )
           )}
           {data.stats?.dilution_date && (
             <span className="chip warn">post-dilution since {data.stats.dilution_date}</span>
@@ -489,6 +515,7 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
             </span>
           ))}
           {market && mv?.source && <span className="muted" title={mvTitle}>via {mv.source}</span>}
+          {market?.hint && <span className="chip" title="What a rise usually means for stocks">Rising: {market.hint}</span>}
           {valuationError && <span className="chip danger" title={valuationError}>fundamentals unavailable</span>}
         </div>
 

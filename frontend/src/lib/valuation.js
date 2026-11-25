@@ -10,6 +10,11 @@ export function buildTtm(v) {
   for (const p of v?.eps_ttm || []) m.set(p.time, p.value);
   const q = v?.eps_quarterly || [];
   for (let i = 3; i < q.length; i++) {
+    // Only 4 *consecutive* quarters (~9 months from first to last); Yahoo's
+    // quarterly series can skip a quarter, and summing across the gap would
+    // count 15+ months of earnings as one year.
+    const spanDays = (Date.parse(q[i].time) - Date.parse(q[i - 3].time)) / 86400000;
+    if (spanDays > 300) continue;
     if (!m.has(q[i].time)) {
       const s = q[i].value + q[i - 1].value + q[i - 2].value + q[i - 3].value;
       m.set(q[i].time, Math.round(s * 100) / 100);

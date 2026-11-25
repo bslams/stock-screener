@@ -249,13 +249,19 @@ export default function App() {
         name: rawChart.symbol === m.symbol
           ? `${m.country} · ${m.name}`
           : `${m.country} · ${m.name} — chart: ${rawChart.symbol}${m.chart_note ? ` (${m.chart_note})` : ""}`,
-        stats: rawChart.symbol === m.symbol ? {
+        // "x% from peak" means nothing for VIX, a yield or a currency.
+        stats: rawChart.symbol === m.symbol && m.group !== "macro" ? {
           peak: m.ath,
           peak_date: m.ath_date,
           drawdown_pct: typeof m.from_ath_pct === "number" ? Math.round(-m.from_ath_pct * 10) / 10 : undefined,
         } : {},
         fundamentals: {},
-        market: { valuation: m.valuation || null, history: marketValuation?.[m.key] || [] },
+        market: {
+          valuation: m.valuation || null,
+          history: marketValuation?.[m.key] || [],
+          macro: m.group === "macro",
+          hint: m.hint || null,
+        },
       };
     }
     const row = screener?.all?.find((r) => r.symbol === rawChart.symbol);

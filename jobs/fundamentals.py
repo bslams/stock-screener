@@ -133,8 +133,20 @@ def _fetch_series(symbol: str, types: List[str], years: int
     return out
 
 
+# Latest-quarter statement lines for the "current" values (one request, together
+# with the annual lines used for the averages).
+_QUARTERLY_TYPES = [
+    "quarterlyNetIncome", "trailingNetIncome",
+    "quarterlyTotalRevenue", "trailingTotalRevenue",
+    "quarterlyDilutedEPS", "trailingDilutedEPS",
+    "quarterlyStockholdersEquity", "quarterlyTotalAssets", "quarterlyTotalDebt",
+    "quarterlyOrdinarySharesNumber", "quarterlyShareIssued",
+]
+
+
 def _timeseries(symbol: str, years: int) -> Dict[str, List[Tuple[str, float]]]:
-    """Fetch annual financial-statement series for the last `years`+ years."""
+    """Fetch annual statement series for the last `years`+ years plus the
+    latest quarterly / trailing-twelve-month lines."""
     return _fetch_series(symbol, [
         "annualNetIncome",
         "annualTotalRevenue",
@@ -144,7 +156,65 @@ def _timeseries(symbol: str, years: int) -> Dict[str, List[Tuple[str, float]]]:
         "annualDilutedEPS",
         "annualOrdinarySharesNumber",
         "annualShareIssued",
-    ], years)
+    ] + _QUARTERLY_TYPES, years)
+
+
+def _days_between(a: str, b: str) -> int:
+    return abs((datetime.strptime(b, "%Y-%m-%d") - datetime.strptime(a, "%Y-%m-%d")).days)
+
+
+def _ttm(quarterly: List[Tuple[str, float]], trailing: List[Tuple[str, float]],
+         end: str) -> Optional[float]:
+    """Trailing-twelve-month value for the quarter ending `end`: Yahoo's
+    trailing figure for that exact quarter, else the sum of 4 consecutive
+    quarters ending there. None if neither reaches `end` (never a stale TTM)."""
+    t = _by_date(trailing).get(end)
+    if t is not None:
+        return t
+    q = sorted(p for p in quarterly if p[0] <= end)[-4:]
+    if len(q) == 4 and q[-1][0] == end and _days_between(q[0][0], end) <= 300:
+        return sum(v for _, v in q)
+    return None
+
+
+def latest_statement(ts: Dict[str, List[Tuple[str, float]]], ks: Dict) -> Dict:
+    """Figures from the most recent quarterly statement.
+
+    `date` is the latest quarter that has both an income statement and a
+    balance sheet; every value returned belongs to that quarter (TTM for
+    income lines, quarter-end for balance-sheet lines)."""
+    inc = {d for d, _ in ts.get("quarterlyNetIncome", [])}
+    bal = {d for d, _ in ts.get("quarterlyStockholdersEquity", [])}
+    common = sorted(inc & bal)
+    if not common:
+        return {}
+    end = common[-1]
+    at = lambda key: _by_date(ts.get(key, [])).get(end)  # noqa: E731
+    shares = at("quarterlyOrdinarySharesNumber") or at("quarterlyShareIssued")
+    out = {
+        "date": end,
+        "net_income_ttm": _ttm(ts.get("quarterlyNetIncome", []), ts.get("trailingNetIncome", []), end),
+        "revenue_ttm": _ttm(ts.get("quarterlyTotalRevenue", []), ts.get("trailingTotalRevenue", []), end),
+        "eps_ttm": _ttm(ts.get("quarterlyDilutedEPS", []), ts.get("trailingDilutedEPS", []), end),
+        "equity": at("quarterlyStockholdersEquity"),
+        "assets": at("quarterlyTotalAssets"),
+        "debt": at("quarterlyTotalDebt"),
+        "shares": shares,
+    }
+    # Yahoo's statement dates are month-ends; its quoteSummary carries the
+    # exact fiscal quarter end (e.g. Apple's 2026-09-26 vs "2026-09-30").
+    mrq = _raw(ks.get("mostRecentQuarter"))
+    if mrq:
+        exact = datetime.fromtimestamp(mrq, tz=timezone.utc).strftime("%Y-%m-%d")
+        if _days_between(exact, end) <= 10:
+            out["date"] = exact
+            # The quarterly EPS series sometimes lags a quarter behind net
+            # income; Yahoo's trailingEps is the TTM EPS for this quarter.
+            if out["eps_ttm"] is None:
+                out["eps_ttm"] = _raw(ks.get("trailingEps"))
+    if out["eps_ttm"] is None and out["net_income_ttm"] is not None and shares:
+        out["eps_ttm"] = out["net_income_ttm"] / shares
+    return out
 
 
 def fetch_shares_series(symbol: str, years: int = 10) -> List[Tuple[str, float]]:
@@ -211,20 +281,60 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
     sd = qs.get("summaryDetail", {}) or {}
     ks = qs.get("defaultKeyStatistics", {}) or {}
 
-    # --- Current (trailing) values ----------------------------------------
-    pe_cur = _raw(sd.get("trailingPE")) or _raw(ks.get("trailingPE"))
-    pbv_cur = _raw(ks.get("priceToBook")) or _raw(sd.get("priceToBook"))
-    de_raw = _raw(fd.get("debtToEquity"))          # Yahoo gives this as a percent
-    de_cur = de_raw / 100.0 if de_raw is not None else None
-    roe_cur = _raw(fd.get("returnOnEquity"))       # fraction
-    roe_cur = roe_cur * 100.0 if roe_cur is not None else None
-    roa_cur = _raw(fd.get("returnOnAssets"))       # fraction
-    roa_cur = roa_cur * 100.0 if roa_cur is not None else None
-    np_cur = _raw(fd.get("netIncomeToCommon"))     # absolute $
-    rev_cur = _raw(fd.get("totalRevenue"))         # absolute $
+    ts = _timeseries(symbol, years)
+
+    # --- Current values: latest quarterly statement + latest price ---------
+    # Same definitions as the annual averages below (ROE = net income /
+    # equity, D/E = total debt / equity, ...), so "current vs average" compares
+    # like with like. Yahoo's own ratios use other definitions (ROE on average
+    # equity, D/E with a different debt figure -- Apple 0.84 vs 0.71) and are
+    # only a fallback when the quarterly statement lacks a line.
+    price = None
+    try:
+        if price_df is not None and not price_df.empty:
+            price = float(price_df["Close"].iloc[-1])
+    except Exception:  # noqa: BLE001
+        price = None
+    price = price or _raw(fd.get("currentPrice"))
+    st = latest_statement(ts, ks)
+    q_eq, q_sh = st.get("equity"), st.get("shares")
+    q_ni, q_eps = st.get("net_income_ttm"), st.get("eps_ttm")
+    q_debt, q_assets = st.get("debt"), st.get("assets")
+
+    def yahoo_pct(node):           # Yahoo fractions / percents -> %
+        v = _raw(node)
+        return v * 100.0 if v is not None else None
+
+    negative_equity = (q_eq is not None and q_eq <= 0) or (
+        q_eq is None and (_raw(fd.get("debtToEquity")) or 0) < 0)
+    pos_eq = q_eq if (q_eq is not None and q_eq > 0) else None
+
+    pe_cur = price / q_eps if (price and q_eps and q_eps > 0) else None
+    if pe_cur is None and q_eps is None:
+        pe_cur = _raw(sd.get("trailingPE")) or _raw(ks.get("trailingPE"))
+    pbv_cur = price / (pos_eq / q_sh) if (price and pos_eq and q_sh) else None
+    if pbv_cur is None and q_eq is None:
+        pbv_cur = _raw(ks.get("priceToBook"))
+    de_cur = q_debt / pos_eq if (q_debt is not None and pos_eq) else None
+    if de_cur is None and q_debt is None and not negative_equity:
+        de_raw = _raw(fd.get("debtToEquity"))      # Yahoo gives this as a percent
+        de_cur = de_raw / 100.0 if de_raw is not None else None
+    roe_cur = q_ni / pos_eq * 100.0 if (q_ni is not None and pos_eq) else None
+    if roe_cur is None and q_ni is None and not negative_equity:
+        roe_cur = yahoo_pct(fd.get("returnOnEquity"))
+    roa_cur = q_ni / q_assets * 100.0 if (q_ni is not None and q_assets) else None
+    if roa_cur is None and q_ni is None:
+        roa_cur = yahoo_pct(fd.get("returnOnAssets"))
+    np_cur = q_ni if q_ni is not None else _raw(fd.get("netIncomeToCommon"))
+    rev_cur = st.get("revenue_ttm")
+    if rev_cur is None:
+        rev_cur = _raw(fd.get("totalRevenue"))
+    statement_date = st.get("date")
+    if statement_date is None and _raw(ks.get("mostRecentQuarter")):
+        statement_date = datetime.fromtimestamp(
+            _raw(ks.get("mostRecentQuarter")), tz=timezone.utc).strftime("%Y-%m-%d")
 
     # --- Historical annual series -> N-year averages ----------------------
-    ts = _timeseries(symbol, years)
     ni = _by_date(ts.get("annualNetIncome", []))
     rev = _by_date(ts.get("annualTotalRevenue", []))
     eq = _by_date(ts.get("annualStockholdersEquity", []))
@@ -248,53 +358,32 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
         debt = td.get(d)
         ep = eps.get(d)
         sh = shares.get(d)
+        # ROE and D/E are meaningless with zero/negative equity (buyback-heavy
+        # names like DELL, HPQ, BKNG: a profit / negative equity shows as a
+        # large negative ROE), and P/E is meaningless with a loss -- those
+        # years are left out of the averages rather than dragging them negative.
         if n is not None:
             np_hist.append(n)
-            if e:
+            if e and e > 0:
                 roe_hist.append(n / e * 100.0)
-            if a:
+            if a and a > 0:
                 roa_hist.append(n / a * 100.0)
         if r is not None:
             rev_hist.append(r)
-        if debt is not None and e:
+        if debt is not None and e and e > 0:
             de_hist.append(debt / e)
         price = _price_on(price_df, d)
-        if ep and price:
+        if ep and ep > 0 and price:
             pe_hist.append(price / ep)
         if price and e and sh:
             bvps = e / sh
             if bvps > 0:
                 pbv_hist.append(price / bvps)
 
-    # Fall back to the most recent annual figure when a trailing value is absent.
-    recent = dates[-1] if dates else None
-    if np_cur is None and recent is not None:
-        np_cur = ni.get(recent)
-    if rev_cur is None and recent is not None:
-        rev_cur = rev.get(recent)
-    if de_cur is None and de_hist:
-        de_cur = de_hist[-1]
-    if roe_cur is None and roe_hist:
-        roe_cur = roe_hist[-1]
-    if roa_cur is None and roa_hist:
-        roa_cur = roa_hist[-1]
-    # Yahoo omits priceToBook for some symbols: derive it from the latest
-    # reported equity / shares outstanding and the most recent close.
-    if pbv_cur is None and recent is not None:
-        last_price = None
-        try:
-            if price_df is not None and not price_df.empty:
-                last_price = float(price_df["Close"].iloc[-1])
-        except Exception:  # noqa: BLE001
-            last_price = None
-        e = eq.get(recent)
-        sh = shares.get(recent)
-        if last_price and e and sh:
-            bvps = e / sh
-            if bvps > 0:
-                pbv_cur = last_price / bvps
-    if pbv_cur is None and pbv_hist:
-        pbv_cur = pbv_hist[-1]
+    if negative_equity:
+        de_cur = roe_cur = pbv_cur = None
+    if pe_cur is not None and pe_cur <= 0:
+        pe_cur = None
 
     def pack(cur, avg):
         return {
@@ -302,15 +391,29 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
             "avg5": round(avg, 4) if isinstance(avg, (int, float)) else None,
         }
 
+    de_pack, roe_pack = pack(de_cur, _mean(de_hist)), pack(roe_cur, _mean(roe_hist))
+    pbv_pack = pack(pbv_cur, _mean(pbv_hist))
+    if negative_equity:
+        # Shown as "neg. equity" in the email / website instead of a number
+        # (book value per share is negative, so P/BV has no meaning either).
+        de_pack["note"] = roe_pack["note"] = pbv_pack["note"] = "neg. equity"
     return {
         "pe": pack(pe_cur, _mean(pe_hist)),
-        "pbv": pack(pbv_cur, _mean(pbv_hist)),
-        "de": pack(de_cur, _mean(de_hist)),
-        "roe": pack(roe_cur, _mean(roe_hist)),
+        "pbv": pbv_pack,
+        "de": de_pack,
+        "roe": roe_pack,
         "roa": pack(roa_cur, _mean(roa_hist)),
         "revenue": pack(rev_cur, _mean(rev_hist)),
         "net_profit": pack(np_cur, _mean(np_hist)),
+        # Yahoo's free annual series usually holds 4 fiscal years, so the
+        # "5y" average is in practice the last 4 annual reports.
         "years": len(dates),
+        "negative_equity": bool(negative_equity),
+        # Quarter end of the statement the current values come from (the
+        # report itself is published ~4-8 weeks later), and the fiscal years
+        # behind the average.
+        "statement_date": statement_date,
+        "avg_period": "{}..{}".format(dates[0], dates[-1]) if dates else None,
     }
 
 

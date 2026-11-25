@@ -1,16 +1,38 @@
 // Client-side indicator math so on-screen criteria changes recompute live.
 
+// EMA seeded like TradingView's ta.ema: null until `length` valid values,
+// then the SMA of those values, then the usual recursion. (Seeding with the
+// first price instead skews long EMAs -- e.g. EMA200 on a monthly chart --
+// for hundreds of bars.) Null/NaN inputs are skipped, so this also works on
+// series with leading gaps such as the MACD line.
 export function ema(values, length) {
   const k = 2 / (length + 1);
   const out = new Array(values.length).fill(null);
   let prev = null;
+  let count = 0;
+  let sum = 0;
   for (let i = 0; i < values.length; i++) {
     const v = values[i];
     if (v == null || Number.isNaN(v)) continue;
-    prev = prev == null ? v : v * k + prev * (1 - k);
+    if (prev == null) {
+      sum += v;
+      count++;
+      if (count === length) prev = sum / length;
+      else continue;
+    } else {
+      prev = v * k + prev * (1 - k);
+    }
     out[i] = prev;
   }
   return out;
+}
+
+// Wilder RSI (TradingView ta.rsi): SMA seed over the first `period` changes,
+// then RMA smoothing. All gains / no losses = 100, no gains = 0.
+function rsiFrom(avgGain, avgLoss) {
+  if (avgLoss === 0) return 100;
+  if (avgGain === 0) return 0;
+  return 100 - 100 / (1 + avgGain / avgLoss);
 }
 
 export function rsi(values, period = 14) {
@@ -23,15 +45,11 @@ export function rsi(values, period = 14) {
     if (i <= period) {
       avgGain += gain / period;
       avgLoss += loss / period;
-      if (i === period) {
-        const rs = avgLoss === 0 ? 100 : avgGain / avgLoss;
-        out[i] = 100 - 100 / (1 + rs);
-      }
+      if (i === period) out[i] = rsiFrom(avgGain, avgLoss);
     } else {
       avgGain = (avgGain * (period - 1) + gain) / period;
       avgLoss = (avgLoss * (period - 1) + loss) / period;
-      const rs = avgLoss === 0 ? 100 : avgGain / avgLoss;
-      out[i] = 100 - 100 / (1 + rs);
+      out[i] = rsiFrom(avgGain, avgLoss);
     }
   }
   return out;
@@ -43,8 +61,9 @@ export function macd(values, fast = 12, slow = 26, signal = 9) {
   const macdLine = values.map((_, i) =>
     emaFast[i] != null && emaSlow[i] != null ? emaFast[i] - emaSlow[i] : null
   );
-  const macdVals = macdLine.map((v) => (v == null ? 0 : v));
-  const signalLine = ema(macdVals, signal);
+  // Signal = EMA of the MACD line where it exists (was previously averaged
+  // over zeros for the warm-up bars, dragging the early signal line to 0).
+  const signalLine = ema(macdLine, signal);
   const hist = macdLine.map((v, i) =>
     v != null && signalLine[i] != null ? v - signalLine[i] : null
   );
@@ -125,7 +144,6 @@ export function vpvr(candles, rows = 100) {
     const v = c.volume || 0;
     // Determine if candle is bullish (close >= open) or bearish (close < open)
     const isBullish = c.close >= c.open;
-    const vDir = isBullish ? v : -v; // negative for bearish
 
     let loIdx = Math.floor((c.low - low) / step);
     let hiIdx = Math.floor((c.high - low) / step);
@@ -133,9 +151,8 @@ export function vpvr(candles, rows = 100) {
     hiIdx = Math.min(Math.max(hiIdx, 0), rows - 1);
     const span = hiIdx - loIdx + 1;
 
+    const vShare = v / span;
     for (let i = loIdx; i <= hiIdx; i++) {
-      const vShare = v / span;
-      const vDirShare = vDir / span;
       bins[i] += vShare;
       if (isBullish) {
         upBins[i] += vShare;

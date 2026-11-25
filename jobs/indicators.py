@@ -11,8 +11,28 @@ import pandas as pd
 from . import config
 
 
-def ema(series: pd.Series, length: int) -> pd.Series:
-    return series.ewm(span=length, adjust=False).mean()
+def _seeded_recursion(s: pd.Series, length: int, alpha: float, seed_from: int = 0) -> pd.Series:
+    """TradingView-style smoothing of one series: NaN until `length` valid
+    values (counting from `seed_from`), then their SMA, then
+    x_t = alpha * v_t + (1 - alpha) * x_{t-1}. Leading / interior NaNs are
+    skipped (same as frontend/src/lib/indicators.js)."""
+    s = pd.to_numeric(s, errors="coerce")
+    valid = s.dropna().iloc[seed_from:]
+    out = pd.Series(np.nan, index=s.index, dtype=float)
+    if len(valid) < length:
+        return out
+    tail = valid.iloc[length - 1:].astype(float).copy()
+    tail.iloc[0] = valid.iloc[:length].mean()
+    out.loc[tail.index] = tail.ewm(alpha=alpha, adjust=False).mean().to_numpy()
+    return out
+
+
+def ema(series, length: int):
+    """EMA seeded with the SMA of the first `length` values (TradingView
+    ta.ema). Works on a Series or column-wise on a DataFrame."""
+    if isinstance(series, pd.DataFrame):
+        return series.apply(lambda col: _seeded_recursion(col, length, 2.0 / (length + 1)))
+    return _seeded_recursion(series, length, 2.0 / (length + 1))
 
 
 def macd(close: pd.Series,
@@ -20,7 +40,7 @@ def macd(close: pd.Series,
          slow: int = config.MACD_SLOW,
          signal: int = config.MACD_SIGNAL) -> pd.DataFrame:
     macd_line = ema(close, fast) - ema(close, slow)
-    signal_line = macd_line.ewm(span=signal, adjust=False).mean()
+    signal_line = ema(macd_line, signal)
     hist = macd_line - signal_line
     return pd.DataFrame({
         "macd": macd_line,
@@ -29,16 +49,31 @@ def macd(close: pd.Series,
     })
 
 
-def rsi(close: pd.Series, period: int = config.RSI_PERIOD) -> pd.Series:
-    delta = close.diff()
-    gain = delta.clip(lower=0.0)
-    loss = -delta.clip(upper=0.0)
-    # Wilder's smoothing
-    avg_gain = gain.ewm(alpha=1.0 / period, adjust=False).mean()
-    avg_loss = loss.ewm(alpha=1.0 / period, adjust=False).mean()
-    rs = avg_gain / avg_loss.replace(0.0, np.nan)
-    out = 100.0 - (100.0 / (1.0 + rs))
-    return out.fillna(50.0)
+def _rsi_series(close: pd.Series, period: int) -> pd.Series:
+    c = pd.to_numeric(close, errors="coerce")
+    delta = c.dropna().diff()
+    out = pd.Series(np.nan, index=c.index, dtype=float)
+    if len(delta) <= period:
+        return out
+    # Wilder: SMA of the first `period` changes, then RMA (alpha = 1/period).
+    avg_gain = _seeded_recursion(delta.clip(lower=0.0), period, 1.0 / period, seed_from=0)
+    avg_loss = _seeded_recursion((-delta).clip(lower=0.0), period, 1.0 / period, seed_from=0)
+    g, l = avg_gain.to_numpy(), avg_loss.to_numpy()
+    with np.errstate(divide="ignore", invalid="ignore"):
+        vals = 100.0 - 100.0 / (1.0 + g / l)
+    # All gains / no losses -> 100, no gains -> 0 (TradingView ta.rsi).
+    vals = np.where(l == 0, 100.0, np.where(g == 0, 0.0, vals))
+    vals[np.isnan(g)] = np.nan
+    out.loc[avg_gain.index] = vals
+    return out
+
+
+def rsi(close, period: int = config.RSI_PERIOD):
+    """Wilder RSI matching TradingView / the chart (NaN during warm-up).
+    Works on a Series or column-wise on a DataFrame."""
+    if isinstance(close, pd.DataFrame):
+        return close.apply(lambda col: _rsi_series(col, period))
+    return _rsi_series(close, period)
 
 
 def cdc_action_zone(close: pd.Series, fast_len: int = 12, slow_len: int = 26):

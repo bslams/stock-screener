@@ -111,6 +111,27 @@ def _calculate_duration(date_str):
     return " ".join(parts) if parts else "0d"
 
 
+STALE_STATEMENT_DAYS = 200   # older than ~2 quarters -> highlighted
+
+
+def _stmt_cell(f: Optional[Dict]) -> str:
+    """<td> with the quarter-end date the current fundamentals come from;
+    orange when the latest statement is more than ~6 months old."""
+    f = f or {}
+    d = f.get("statement_date")
+    if not d:
+        return "<td style='color:#888'>-</td>"
+    age = None
+    parsed = _parse_date(d)
+    if parsed:
+        age = (datetime.now().date() - parsed).days
+    title = "Current values: quarter ended {}".format(d)
+    if f.get("avg_period"):
+        title += "; average: fiscal years {}".format(f["avg_period"].replace("..", " to "))
+    style = "color:#d97706;font-weight:600" if age is not None and age > STALE_STATEMENT_DAYS else ""
+    return "<td style='{}' title='{}'>{}</td>".format(style, html.escape(title), html.escape(d))
+
+
 def _cell(m, suffix="", money=False, higher_is_better=None):
     """Render 'current (5y-avg)' for a fundamentals metric dict.
 
@@ -139,6 +160,9 @@ def _cell(m, suffix="", money=False, higher_is_better=None):
             # For metrics where lower is better (P/E, D/E)
             color = "#080" if current < avg5 else "#c00"
 
+    if current is None and m.get("note"):
+        # e.g. "neg. equity": ROE / D/E are not meaningful for this company.
+        return "<span style='color:#888'>{}</span>".format(html.escape(str(m["note"])))
     current_html = fmt(current)
     if color:
         current_html = "<span style='color:{}'>{}</span>".format(color, current_html)
@@ -147,12 +171,20 @@ def _cell(m, suffix="", money=False, higher_is_better=None):
         current_html, fmt(avg5))
 
 
+# Shared compact table style. Cells don't wrap (dates and "current (5y avg)"
+# stay on one line); name / sector cells opt back in with WRAP.
+TABLE_OPEN = ("<table border='1' cellpadding='4' cellspacing='0' style='border-collapse:"
+              "collapse;font-family:Arial;font-size:12px;white-space:nowrap'>")
+WRAP = " style='white-space:normal;min-width:110px'"
+
+
 def _table_header() -> str:
     """Return the HTML header row for the screener table."""
     return (
         "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th><th>Sector</th>"
         "<th>Score</th>"
         "<th>Drawdown %</th><th>Price</th><th>High</th><th>High Date</th><th>Duration Since High</th>"
+        "<th>Statement</th>"
         "<th>P/E (5y)</th><th>P/BV (5y)</th><th>D/E (5y)</th><th>ROE% (5y)</th>"
         "<th>ROA% (5y)</th><th>Revenue (5y)</th><th>Net Profit (5y)</th></tr>"
     )
@@ -168,13 +200,13 @@ def _render_row(m: Dict, f: Dict) -> str:
     score_html = format_score_html(score_val, rationale)
 
     return (
-        "<tr><td>{symbol}</td><td>{name}</td><td>{sector}</td>"
+        "<tr><td>{symbol}</td><td" + WRAP + ">{name}</td><td" + WRAP + ">{sector}</td>"
         "<td style='text-align:right'>{score}</td>"
         "<td style='color:#c00;text-align:right'>{dd}%</td>"
         "<td style='text-align:right'>{price}</td>"
         "<td style='text-align:right'>{peak}</td>"
         "<td style='text-align:right'>{peak_date}</td>"
-        "<td style='text-align:right'>{duration}</td>"
+        "<td style='text-align:right'>{duration}</td>{stmt}"
         "<td style='text-align:right'>{pe}</td>"
         "<td style='text-align:right'>{pbv}</td>"
         "<td style='text-align:right'>{de}</td>"
@@ -192,6 +224,7 @@ def _render_row(m: Dict, f: Dict) -> str:
         peak=m.get("peak", ""),
         peak_date=m.get("peak_date", ""),
         duration=_calculate_duration(m.get("peak_date")),
+        stmt=_stmt_cell(f),
         pe=_cell(f.get("pe"), higher_is_better=False),
         pbv=_cell(f.get("pbv"), higher_is_better=False),
         de=_cell(f.get("de"), higher_is_better=False),
@@ -340,14 +373,26 @@ _FUNDAMENTAL_COLS = [
 
 
 def fundamentals_heads() -> str:
-    return "".join("<th>{}</th>".format(label) for label, _, _ in _FUNDAMENTAL_COLS)
+    return "<th>Statement</th>" + "".join(
+        "<th>{}</th>".format(label) for label, _, _ in _FUNDAMENTAL_COLS)
 
 
 def fundamentals_cells(f: Optional[Dict]) -> str:
-    """'current (5y avg)' cells for one stock's fundamentals dict."""
+    """Statement date + 'current (5y avg)' cells for one stock's fundamentals dict."""
     f = f or {}
-    return "".join("<td style='text-align:right'>{}</td>".format(_cell(f.get(key), **kw))
-                   for _, key, kw in _FUNDAMENTAL_COLS)
+    return _stmt_cell(f) + "".join(
+        "<td style='text-align:right'>{}</td>".format(_cell(f.get(key), **kw))
+        for _, key, kw in _FUNDAMENTAL_COLS)
+
+
+def _desc(text: str) -> str:
+    """Short 'what is this table' line under a section heading."""
+    return "<p style='color:#555;font-size:12px;margin:2px 0 8px'>{}</p>".format(text)
+
+
+def _note(text: str) -> str:
+    """Small footnote under a table."""
+    return "<p style='color:#888;font-size:11px;margin:4px 0 0'>{}</p>".format(text)
 
 
 def _pct_cell(v, bold=False) -> str:
@@ -365,8 +410,7 @@ def _movers_block(title: str, rows, info: Dict, prev_date: str, ref_dates: Dict)
     if not rows:
         block.append("<p>No stocks in this group today.</p>")
         return "".join(block)
-    block.append("<table border='1' cellpadding='6' cellspacing='0' "
-                 "style='border-collapse:collapse;font-family:Arial;font-size:13px'>")
+    block.append(TABLE_OPEN)
     period_heads = "".join(
         "<th title='vs close of {}'>{}</th>".format(html.escape(str(ref_dates.get(ref) or "-")), label)
         for _, label, ref in _MOVERS_PERIODS)
@@ -378,10 +422,10 @@ def _movers_block(title: str, rows, info: Dict, prev_date: str, ref_dates: Dict)
     for i, r in enumerate(rows, 1):
         meta = info.get(r.get("symbol")) or {}
         block.append(
-            "<tr><td style='text-align:right'>{i}</td><td>{symbol}</td><td>{name}</td>"
-            "<td>{sector}</td>{change}{periods}"
-            "<td style='text-align:right'>{prev}</td>"
-            "<td style='text-align:right'>{price}</td>{fund}</tr>".format(
+            ("<tr><td style='text-align:right'>{i}</td><td>{symbol}</td><td" + WRAP + ">{name}</td>"
+             "<td" + WRAP + ">{sector}</td>{change}{periods}"
+             "<td style='text-align:right'>{prev}</td>"
+             "<td style='text-align:right'>{price}</td>{fund}</tr>").format(
                 i=i,
                 symbol=html.escape(str(r.get("symbol", ""))),
                 name=html.escape(str(meta.get("name") or "")),
@@ -404,22 +448,14 @@ def build_movers_html(movers: Dict, screener: Dict) -> str:
                 "<code>python -m jobs.performance</code>).</p>")
     info ={r.get("symbol"): r for r in screener.get("all", [])}
     prev_date = movers.get("prev_date") or ""
-    parts = ["<hr><h2>Daily Movers</h2>"]
-    parts.append("<p style='color:#666;font-size:12px'>1-day change: close {} vs {} "
-                 "&middot; {} stocks compared</p>".format(
-                     html.escape(str(movers.get("as_of") or "-")),
-                     html.escape(prev_date or "-"),
-                     movers.get("count_total", 0)))
     ref_dates = movers.get("reference_dates") or {}
-    refs_text = " &middot; ".join(
-        "{} vs {}".format(label.replace("% ", ""), html.escape(str(ref_dates[ref])))
-        for _, label, ref in _MOVERS_PERIODS if ref_dates.get(ref))
-    if refs_text:
-        parts.append("<p style='color:#666;font-size:12px'>{}</p>".format(refs_text))
-    parts.append(_movers_block("Most Change % (Top Gainers)",
-                               movers.get("gainers", []), info, prev_date, ref_dates))
-    parts.append(_movers_block("Worst Change % (Top Losers)",
-                               movers.get("losers", []), info, prev_date, ref_dates))
+    parts = ["<hr><h2>Daily Movers</h2>", _desc(
+        "Biggest 1-day moves among {} S&amp;P 500 stocks (close {} vs {}). "
+        "WoW / MoM / YoY / YTD show the longer trend.".format(
+            movers.get("count_total", 0), html.escape(str(movers.get("as_of") or "-")),
+            html.escape(prev_date or "-")))]
+    parts.append(_movers_block("Top Gainers", movers.get("gainers", []), info, prev_date, ref_dates))
+    parts.append(_movers_block("Top Losers", movers.get("losers", []), info, prev_date, ref_dates))
     return "".join(parts)
 
 
@@ -437,14 +473,14 @@ def _rebound_row(s: Dict, cols: Dict, fund_keys) -> str:
         "{name}</span></td><td>{tier}</td><td style='text-align:right'>{close}</td>"
         "<td style='text-align:right'>{dd:.0f}%</td>"
         "<td style='text-align:right'>{rsi:.0f}</td><td>{points}</td>"
-        "<td style='text-align:right'>{score}</td>{fund}</tr>").format(
+        "{stmt}<td style='text-align:right'>{score}</td>{fund}</tr>").format(
             date=html.escape(str(s.get("date", ""))),
             sym=html.escape(str(s.get("symbol", ""))),
             name=html.escape(str(s.get("name", ""))),
             tier=tier_html, close=_fmt(s.get("close")),
             dd=s.get("drawdown_pct") or 0, rsi=s.get("rsi") or 0,
             points=html.escape(", ".join(s.get("point_labels") or [])),
-            score=fund_score,
+            score=fund_score, stmt=_stmt_cell(f),
             fund="".join("<td style='text-align:right'>{}</td>".format(
                 _cell(f.get(k), **cols[k][1])) for k in fund_keys))
 
@@ -457,43 +493,38 @@ def build_rebound_html(rebound: Dict) -> str:
                        "is written by <code>python -m jobs.performance</code>).</p>")
     plan = rebound.get("plan") or {}
     as_of = html.escape(str(rebound.get("as_of") or "-"))
-    parts = [head, (
-        "<p style='color:#666;font-size:12px'>New signals at the {as_of} close: down "
-        "&ge; 40% from 52-week high, RSI &lt; 30 (last 10 days), below EMA200, with a "
-        "reversal trigger. <b>Strong</b>: 3+ points. <b>Good</b>: 2+ points and 3+ of 7 "
-        "fundamentals above their 5-year average. Plan: take profit +{tp}%, stop-loss "
-        "&minus;{sl}%, or sell after {hold} trading days.</p>").format(as_of=as_of, tp=plan.get("take_profit_pct", 30),
-                                  sl=plan.get("stop_loss_pct", 35),
-                                  hold=plan.get("max_hold_days", 250))]
+    parts = [head, _desc(
+        "Beaten-down stocks showing a first sign of turning up (&ge; 40% below the "
+        "52-week high, RSI &lt; 30, a reversal trigger). <b>Strong</b> = 3+ points; "
+        "<b>Good</b> = 2+ points with solid fundamentals. Plan: +{tp}% take profit, "
+        "&minus;{sl}% stop-loss, or sell after {hold} days.".format(
+            tp=plan.get("take_profit_pct", 30), sl=plan.get("stop_loss_pct", 35),
+            hold=plan.get("max_hold_days", 250)))]
     signals = rebound.get("signals") or []
     if not signals:
-        parts.append("<p>No new rebound signals at the close of {}.</p>".format(as_of))
+        parts.append("<p style='font-size:13px'>No new signals at the {} close.</p>".format(as_of))
     else:
         cols = {key: (label, kw) for label, key, kw in _FUNDAMENTAL_COLS}
         lead = ["roe", "net_profit"]          # shown right after the score
         rest = [k for k in cols if k not in lead]
-        parts.append("<table border='1' cellpadding='6' cellspacing='0' "
-                     "style='border-collapse:collapse;font-family:Arial;font-size:13px'>")
+        parts.append(TABLE_OPEN)
         parts.append(
             "<tr style='background:#f0f0f0'><th>Date</th><th>Symbol</th><th>Tier</th>"
             "<th>Close</th><th>Below 52w high</th><th>RSI</th><th>Points</th>"
-            "<th>Fundamentals</th>{}</tr>".format(
+            "<th>Statement</th><th>Fundamentals</th>{}</tr>".format(
                 "".join("<th>{}</th>".format(cols[k][0]) for k in lead + rest)))
         parts += [_rebound_row(s, cols, lead + rest) for s in signals]
         parts.append("</table>")
         if rebound.get("count_alerts", 0) > len(signals):
-            parts.append("<p style='color:#888;font-size:11px'>Showing the top {} of {} "
-                         "alerts.</p>".format(len(signals), rebound["count_alerts"]))
+            parts.append(_note("Showing the top {} of {} alerts.".format(
+                len(signals), rebound["count_alerts"])))
     skipped = rebound.get("count_bottoming", 0) - rebound.get("count_alerts", 0)
-    parts.append(
-        "<p style='color:#888;font-size:11px'>Points: Market selloff = at least 10% of "
-        "S&amp;P 500 stocks oversold today &middot; Drop &ge; 50% from the 52-week high "
-        "&middot; Above 3y-ago price &middot; bullish RSI Divergence &middot; Selling "
-        "climax = a down day on &ge; 3&times; average volume in the last 10 days.{} "
-        "Fundamental cells show current (5-year average). Backtest: "
-        "docs/rebound-signal-backtest.md.</p>".format(
-            " {} other stock(s) gave a basic signal today but scored too low to alert."
-            .format(skipped) if skipped > 0 else ""))
+    parts.append(_note(
+        "Points: market selloff &middot; drop &ge; 50% &middot; above its 3-year-ago "
+        "price &middot; RSI divergence &middot; selling climax (down day on 3&times; "
+        "volume).{} Fundamentals: current (average of the last 4&ndash;5 annual reports).".format(
+            " {} more stock(s) signalled but scored too low.".format(skipped)
+            if skipped > 0 else "")))
     return "".join(parts)
 
 
@@ -503,15 +534,26 @@ _MARKET_PCTS = [("d1_pct", "1D"), ("wow_pct", "1W"), ("mom_pct", "1M"),
                 ("ytd_pct", "YTD"), ("yoy_pct", "1Y"), ("from_ath_pct", "From ATH")]
 
 
+VIX_FEAR_LEVEL = 25
+
+
+def _rsi_style(rsi) -> str:
+    if not isinstance(rsi, (int, float)):
+        return ""
+    return ("color:#080;font-weight:600" if rsi <= 30
+            else "color:#c00;font-weight:600" if rsi >= 70 else "")
+
+
+def _cdc_html(zone) -> str:
+    return ("<span style='display:inline-block;width:9px;height:9px;background:{}'></span> {}"
+            .format(_CDC_COLORS.get(zone, "#787b86"), zone) if zone else "-")
+
+
 def _market_row(m: Dict) -> str:
     v = m.get("valuation") or {}
     rsi = m.get("rsi")
-    rsi_style = ("color:#080;font-weight:600" if isinstance(rsi, (int, float)) and rsi <= 30
-                 else "color:#c00;font-weight:600" if isinstance(rsi, (int, float)) and rsi >= 70
-                 else "")
-    zone = m.get("cdc_zone")
-    cdc = ("<span style='display:inline-block;width:9px;height:9px;background:{}'></span> {}"
-           .format(_CDC_COLORS.get(zone, "#787b86"), zone) if zone else "-")
+    rsi_style = _rsi_style(rsi)
+    cdc = _cdc_html(m.get("cdc_zone"))
     name = html.escape(str(m.get("name", "")))
     if (m.get("chart_symbol") or m.get("symbol")) != m.get("symbol") or m.get("proxy"):
         name += "<br><span style='color:#888;font-size:11px'>{}</span>".format(
@@ -521,7 +563,7 @@ def _market_row(m: Dict) -> str:
         "{pcts}<td style='text-align:right;{rsi_style}'>{rsi}</td>{ema}"
         "<td>{cdc}</td><td style='text-align:right'>{pe}</td>"
         "<td style='text-align:right'>{pb}</td><td style='text-align:right'>{dy}</td>"
-        "<td style='color:#888'>{date}</td></tr>").format(
+        "<td style='color:#888'>{vdate}</td><td style='color:#888'>{date}</td></tr>").format(
             country=html.escape(str(m.get("country", ""))), name=name,
             close=_fmt(m.get("close")),
             pcts="".join(_pct_cell(m.get(k), bold=(k == "d1_pct")) for k, _ in _MARKET_PCTS),
@@ -529,6 +571,7 @@ def _market_row(m: Dict) -> str:
             ema=_pct_cell(m.get("vs_ema200_pct")), cdc=cdc,
             pe=_fmt(v.get("pe")), pb=_fmt(v.get("pb")),
             dy=_fmt(v.get("div_yield"), "%") if v.get("div_yield") is not None else "-",
+            vdate=html.escape(str(v.get("date") or "-")),
             date=html.escape(str(m.get("date") or "-")))
 
 
@@ -552,40 +595,102 @@ def _market_callouts(rows) -> str:
     return "<p style='font-size:13px'>{}</p>".format(" &middot; ".join(bits)) if bits else ""
 
 
-def build_markets_html(markets: Dict) -> str:
-    """'World Markets': one row per index (data/markets.json, jobs/markets.py)."""
-    head = "<hr><h2>World Markets</h2>"
-    rows = [m for m in (markets or {}).get("markets", []) if not m.get("error")]
+_BP_KEYS = {"d1_pct", "wow_pct", "mom_pct", "ytd_pct", "yoy_pct"}
+
+
+def _change_cell(m: Dict, key: str, bold: bool = False) -> str:
+    """Macro change: no green/red (a rising VIX or dollar is bad for stocks);
+    a yield (change_unit "bp") shows basis points."""
+    if m.get("change_unit") == "bp" and key in _BP_KEYS:
+        v, text = m.get(key.replace("_pct", "_bp")), "{:+d} bp"
+    else:
+        v, text = m.get(key), "{:+.2f}%"
+    if not isinstance(v, (int, float)):
+        return "<td style='text-align:right;color:#888'>-</td>"
+    arrow = "&#9650; " if v > 0 else "&#9660; " if v < 0 else ""
+    weight = ";font-weight:600" if bold else ""
+    return "<td style='text-align:right{}'>{}{}</td>".format(
+        weight, arrow, text.format(int(v) if "bp" in text else v))
+
+
+def _macro_row(m: Dict) -> str:
+    rsi = m.get("rsi")
+    level = _fmt(m.get("close"), "%" if m.get("change_unit") == "bp" else "")
+    return (
+        "<tr><td>{kind}</td><td>{name}</td><td style='text-align:right'>{level}</td>{chg}"
+        "<td style='text-align:right;{rsi_style}'>{rsi}</td>{ema}<td>{cdc}</td>"
+        "<td style='color:#555;white-space:normal;min-width:180px'>{hint}</td>"
+        "<td style='color:#888'>{date}</td></tr>").format(
+            kind=html.escape(str(m.get("country", ""))),
+            name=html.escape(str(m.get("name", ""))), level=level,
+            chg="".join(_change_cell(m, k, bold=(k == "d1_pct"))
+                        for k in ("d1_pct", "wow_pct", "mom_pct", "ytd_pct", "yoy_pct",
+                                  "from_52w_high_pct")),
+            rsi_style=_rsi_style(rsi), rsi=_fmt(rsi) if rsi is not None else "-",
+            ema=_change_cell(m, "vs_ema200_pct"), cdc=_cdc_html(m.get("cdc_zone")),
+            hint=html.escape(str(m.get("hint") or "")),
+            date=html.escape(str(m.get("date") or "-")))
+
+
+def build_macro_html(rows) -> str:
+    """'Macro' sub-table of World Markets: FX, yields, VIX, commodities."""
     if not rows:
+        return ""
+    parts = ["<h3 style='margin:14px 0 2px'>Macro</h3>",
+             _desc("Currency, rates, fear and commodities that move Asian stocks. Changes are "
+                   "not coloured: a rise can be good or bad, see &ldquo;When it rises&rdquo;.")]
+    vix = next((m for m in rows if m.get("key") == "vix"), None)
+    if vix and isinstance(vix.get("close"), (int, float)) and vix["close"] >= VIX_FEAR_LEVEL:
+        parts.append("<p style='font-size:13px'><b style='color:#c00'>VIX {:.1f}</b>: fear is "
+                     "high (&ge; {}), a level typical of market selloffs.</p>".format(vix["close"], VIX_FEAR_LEVEL))
+    parts.append(TABLE_OPEN)
+    parts.append(
+        "<tr style='background:#f0f0f0'><th>Type</th><th>Indicator</th><th>Level</th>"
+        "<th>1D</th><th>1W</th><th>1M</th><th>YTD</th><th>1Y</th><th>From 52w high</th>"
+        "<th>RSI</th><th>vs EMA200</th><th>CDC</th><th>When it rises</th><th>Last bar</th></tr>")
+    parts += [_macro_row(m) for m in rows]
+    parts.append("</table>")
+    if any(m.get("change_unit") == "bp" for m in rows):
+        parts.append(_note("US 10Y yield changes are in basis points (1 bp = 0.01%)."))
+    return "".join(parts)
+
+
+def build_markets_html(markets: Dict) -> str:
+    """'World Markets': one row per index (data/markets.json, jobs/markets.py),
+    then the Macro table."""
+    head = "<hr><h2>World Markets</h2>"
+    ok = [m for m in (markets or {}).get("markets", []) if not m.get("error")]
+    rows = [m for m in ok if m.get("group") != "macro"]
+    macro = [m for m in ok if m.get("group") == "macro"]
+    if not rows and not macro:
         return head + ("<p style='color:#888'>Market data unavailable (data/markets.json "
                        "is written by <code>python -m jobs.markets</code>).</p>")
-    parts = [head, _market_callouts(rows)]
-    parts.append("<table border='1' cellpadding='6' cellspacing='0' "
-                 "style='border-collapse:collapse;font-family:Arial;font-size:13px'>")
+    parts = [head, _desc("Main stock index of each market: price trend, momentum (RSI, "
+                         "EMA200, CDC zone) and valuation (P/E, P/BV, dividend yield)."),
+             _market_callouts(rows)]
+    parts.append(TABLE_OPEN)
     parts.append(
         "<tr style='background:#f0f0f0'><th>Country</th><th>Index</th><th>Close</th>{}"
         "<th>RSI</th><th>vs EMA200</th><th>CDC</th><th>P/E</th><th>P/BV</th>"
-        "<th>Div yield</th><th>Last bar</th></tr>".format(
+        "<th>Div yield</th><th>Valuation date</th><th>Last bar</th></tr>".format(
             "".join("<th>{}</th>".format(label) for _, label in _MARKET_PCTS)))
     parts += [_market_row(m) for m in rows]
     parts.append("</table>")
-    notes = ["Daily RSI(14), EMA200 and CDC zone. P/E, P/BV and dividend yield are the "
-             "holdings of an ETF tracking each market"]
-    srcs = ", ".join("{} {}".format(html.escape(m["name"]), html.escape(m["valuation"]["source"]))
+    notes = []
+    srcs = ", ".join(html.escape(m["valuation"]["source"])
                      for m in rows if (m.get("valuation") or {}).get("source"))
     if srcs:
-        notes[0] += " ({})".format(srcs)
+        notes.append("Valuation from ETF holdings: " + srcs)
     for m in rows:
         if m.get("saved_days") is not None:
-            notes.append("{}: Yahoo has no daily history, so 1W / 1M / YTD / RSI / CDC "
-                         "fill in from closes saved daily since {}{}".format(
-                             html.escape(m["name"]), html.escape(str(m.get("history_start"))),
-                             "; vs EMA200 uses the 200-day simple average for now"
-                             if m.get("ma_basis") else ""))
+            notes.append("{}: blank cells fill in as daily closes are saved (since {})".format(
+                html.escape(m["name"]), html.escape(str(m.get("history_start")))))
         elif m.get("proxy"):
-            notes.append("{} uses the ETF {} (no index history on Yahoo)".format(
+            notes.append("{}: ETF {} (no index history)".format(
                 html.escape(m["country"]), html.escape(m["symbol"])))
-    parts.append("<p style='color:#888;font-size:11px'>{}.</p>".format(". ".join(notes)))
+    if notes:
+        parts.append(_note(" &middot; ".join(notes) + "."))
+    parts.append(build_macro_html(macro))
     return "".join(parts)
 
 
@@ -595,22 +700,28 @@ def build_html(screener: Dict, news: Dict, movers: Optional[Dict] = None,
     threshold = screener.get("threshold", config.DRAWDOWN_THRESHOLD)
     parts = []
     parts.append("<h2>S&amp;P 500 Drawdown Screener</h2>")
-    parts.append("<p>Generated: {} &middot; Threshold: &ge; {}% from peak "
-                 "&middot; {} matches</p>".format(
-                     screener.get("generated_at", ""), threshold, len(matches)))
+    parts.append(_desc(
+        "{} S&amp;P 500 stocks trading &ge; {:g}% below their all-time high. Score "
+        "(0&ndash;10) rates fundamentals, valuation and the size of the drop. "
+        "Data as of {}.".format(len(matches), float(threshold),
+                                html.escape(str(screener.get("generated_at", ""))))))
 
     if matches:
-        parts.append("<table border='1' cellpadding='6' cellspacing='0' "
-                     "style='border-collapse:collapse;font-family:Arial;font-size:13px'>")
+        parts.append(TABLE_OPEN)
         parts.append(_table_header())
         for m in matches:
             f = m.get("fundamentals") or {}
             parts.append(_render_row(m, f))
         parts.append("</table>")
-        parts.append("<p style='color:#888;font-size:11px'>Fundamental cells show "
-                     "current (5-year average).</p>")
+        parts.append(_note("Fundamentals: current (average of the last 4&ndash;5 annual "
+                           "reports; Yahoo's free data usually has 4). Current = latest "
+                           "quarterly statement (Statement = quarter end; profit, revenue "
+                           "and EPS are the last 12 months) with today's price; orange "
+                           "date = statement older than 6 months. Green = better than the "
+                           "average, red = worse. P/E is blank for loss-makers; ROE and "
+                           "D/E show &ldquo;neg. equity&rdquo; when equity is below zero."))
     else:
-        parts.append("<p>No stocks met the drawdown threshold today.</p>")
+        parts.append("<p style='font-size:13px'>No stocks met the drawdown threshold today.</p>")
 
     parts.append(build_movers_html(movers or {}, screener))
     parts.append(build_rebound_html(rebound or {}))
@@ -643,8 +754,8 @@ def build_html(screener: Dict, news: Dict, movers: Optional[Dict] = None,
         return "".join(block)
 
     parts.append("<hr><h2>Market News Digest</h2>")
-    parts.append("<p style='color:#666;font-size:12px'>Ranked by {}</p>".format(
-        news.get("ranking", "recency")))
+    parts.append(_desc("Top market stories of the last day from each source, ranked by "
+                       "{}.".format(html.escape(str(news.get("ranking", "recency"))))))
 
     # Prefer the per-source sections; fall back to the investing/yahoo aliases.
     sections = news.get("sections")

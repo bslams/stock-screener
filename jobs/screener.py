@@ -54,30 +54,10 @@ def compute_drawdown(df: pd.DataFrame, since: Optional[str] = None) -> Dict:
 
 def process_symbol(symbol: str, name: str, sector: str,
                    with_fundamentals: bool = True) -> Optional[Dict]:
-    # Weekly data is the canonical basis for drawdown/peak and fundamentals.
-    # Try to load cached weekly history first; fetch events only when needed.
+    # Weekly closes are the basis for drawdown/peak and fundamentals. Yahoo's
+    # closes are already split-adjusted, so a split needs no special handling
+    # (the old split reset relied on events that were never fetched).
     weekly = fetch_data.get_history(symbol, "1wk")
-    # If get_history returned None, try a direct fetch that also returns events.
-    events = {}
-    if weekly is None:
-        weekly, events = fetch_data.fetch_history_with_events(
-            symbol, config.TIMEFRAMES["1wk"]["interval"], config.TIMEFRAMES["1wk"]["range"]
-        )
-    else:
-        # Try to read any attached events (newer pandas stores these in df.attrs)
-        try:
-            events = getattr(weekly, "attrs", {}).get("events") or {}
-        except Exception:
-            events = {}
-        # If there are no events attached, attempt a lightweight fetch for events
-        # (best-effort; failures should not stop the screener).
-        if not events:
-            try:
-                _, events = fetch_data.fetch_history_with_events(
-                    symbol, config.TIMEFRAMES["1wk"]["interval"], config.TIMEFRAMES["1wk"]["range"]
-                )
-            except Exception:
-                events = {}
     if weekly is None or weekly.empty or len(weekly) < 2:
         return None
 
@@ -90,49 +70,7 @@ def process_symbol(symbol: str, name: str, sector: str,
         dilution_date = fundamentals.latest_dilution_date(shares, 5.0)
     except Exception as exc:  # noqa: BLE001
         print("[screener] dilution check for {} failed: {}".format(symbol, exc))
-
-    # Detect most recent split event (if any) from the weekly events payload.
-    split_date = None
-    try:
-        splits = events.get("splits") if isinstance(events, dict) else None
-        dates = []
-        if splits:
-            # splits may be a dict keyed by timestamp or a list of objects
-            if isinstance(splits, dict):
-                for k, v in splits.items():
-                    d = None
-                    if isinstance(v, dict):
-                        d = v.get("date")
-                    if not d:
-                        try:
-                            ts = int(k)
-                            d = pd.to_datetime(ts, unit="s").strftime("%Y-%m-%d")
-                        except Exception:
-                            d = None
-                    if d:
-                        dates.append(pd.Timestamp(d))
-            elif isinstance(splits, list):
-                for v in splits:
-                    if isinstance(v, dict) and v.get("date"):
-                        dates.append(pd.Timestamp(v.get("date")))
-        if dates:
-            split_date = max(dates).strftime("%Y-%m-%d")
-    except Exception:
-        split_date = None
-
-    # Use the most recent (latest) of dilution_date and split_date when computing
-    # drawdown. If neither is present, compute over the full history.
-    since = None
-    try:
-        cand = []
-        if dilution_date:
-            cand.append(pd.Timestamp(dilution_date))
-        if split_date:
-            cand.append(pd.Timestamp(split_date))
-        if cand:
-            since = max(cand).strftime("%Y-%m-%d")
-    except Exception:
-        since = None
+    since = dilution_date
 
     stats = compute_drawdown(weekly, since=since)
 
@@ -158,7 +96,6 @@ def process_symbol(symbol: str, name: str, sector: str,
         "current": stats["current"],
         "drawdown_pct": stats["drawdown_pct"],
         "dilution_date": dilution_date,
-        "split_date": split_date,
         "fundamentals": funds,
     }
     return row

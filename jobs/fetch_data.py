@@ -36,9 +36,15 @@ def _get(url: str, **kwargs):
         urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
         return requests.get(url, timeout=timeout, verify=False, **kwargs)
 
+# Yahoo silently degrades range=max to a sparse series (~quarterly bars even
+# for interval=1wk -- e.g. 169 bars for INTC instead of ~2,400 weeks), which
+# made the screener measure peaks on quarter-end closes. A bounded 50y range
+# returns the real bars (same choice as frontend/api/_lib/chartData.js).
+FULL_RANGE = "50y"
+
 # Map yfinance-style periods to Yahoo chart API "range" values.
 _PERIOD_TO_RANGE = {
-    "max": "max", "10y": "10y", "5y": "5y", "2y": "2y", "1y": "1y",
+    "max": FULL_RANGE, "10y": "10y", "5y": "5y", "2y": "2y", "1y": "1y",
     "6mo": "6mo", "3mo": "3mo", "1mo": "1mo",
 }
 
@@ -153,7 +159,7 @@ def get_history(symbol: str, tf_key: str) -> Optional[pd.DataFrame]:
     tf = config.TIMEFRAMES[tf_key]
     df = load_cached_history(symbol, tf["interval"])
     if df is None:
-        df = fetch_history(symbol, tf["interval"], "max")
+        df = fetch_history(symbol, tf["interval"], FULL_RANGE)
         if df is not None:
             cache_history(symbol, df, tf["interval"])
     return df
@@ -233,7 +239,7 @@ def main(argv: List[str]) -> None:
     print("[fetch_data] Fetching {} symbols ({})...".format(len(tickers), tf["label"]))
     for i, t in enumerate(tickers, 1):
         sym = t["symbol"]
-        df = fetch_history(sym, tf["interval"], "max")
+        df = fetch_history(sym, tf["interval"], FULL_RANGE)
         if df is not None:
             cache_history(sym, df, tf["interval"])
             status = "{}:{}".format(tf["label"], len(df))
