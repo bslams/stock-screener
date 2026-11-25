@@ -101,6 +101,22 @@ def process_symbol(symbol: str, name: str, sector: str,
     return row
 
 
+def _previous_run(generated_at: str) -> Dict:
+    """{"previous_generated_at", "previous_matches"} from the screener.json
+    being replaced. A second run on the same day keeps the earlier day's list,
+    so re-running the workflow doesn't wipe out today's "new" markers."""
+    try:
+        old = json.loads(config.SCREENER_JSON.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if str(old.get("generated_at", ""))[:10] == generated_at[:10]:
+        if "previous_matches" not in old:
+            return {}
+        return {k: old[k] for k in ("previous_generated_at", "previous_matches") if k in old}
+    return {"previous_generated_at": old.get("generated_at"),
+            "previous_matches": [m.get("symbol") for m in old.get("matches", [])]}
+
+
 def main(argv: List[str]) -> None:
     config.ensure_dirs()
     if argv:
@@ -126,8 +142,9 @@ def main(argv: List[str]) -> None:
     all_rows.sort(key=lambda r: r["drawdown_pct"], reverse=True)
     matches.sort(key=lambda r: r["drawdown_pct"], reverse=True)
 
+    generated_at = pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M UTC")
     payload = {
-        "generated_at": pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+        "generated_at": generated_at,
         "threshold": threshold,
         "interval": config.INTERVAL,
         "timeframes": {k: v["label"] for k, v in config.TIMEFRAMES.items()},
@@ -136,6 +153,8 @@ def main(argv: List[str]) -> None:
         "count_matches": len(matches),
         "matches": matches,
         "all": all_rows,
+        # The email marks stocks that joined / left the list since this run.
+        **_previous_run(generated_at),
     }
     config.SCREENER_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print("[screener] {} of {} stocks fell >= {}% from peak.".format(

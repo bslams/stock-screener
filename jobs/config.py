@@ -96,6 +96,13 @@ REBOUND_MAX_ALERTS = _get_int("REBOUND_MAX_ALERTS", 10)
 
 # --- News / email ----------------------------------------------------------
 NEWS_PER_SOURCE = _get_int("NEWS_PER_SOURCE", 10)
+# Daily email size: screener rows (top by score, plus any stock new to the
+# list today), gainers / losers each, and news headlines overall.
+EMAIL_SCREENER_TOP = _get_int("EMAIL_SCREENER_TOP", 10)
+EMAIL_MOVERS_TOP = _get_int("EMAIL_MOVERS_TOP", 5)
+EMAIL_NEWS_TOP = _get_int("EMAIL_NEWS_TOP", 8)
+# Website link for "see the full list" (optional; e.g. https://xxx.vercel.app).
+SITE_URL = _get("SITE_URL", "")
 SUMMARY_MAX_WORDS = _get_int("SUMMARY_MAX_WORDS", 100)
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")

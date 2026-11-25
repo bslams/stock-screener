@@ -1,5 +1,7 @@
-"""Compose and send the daily email: falling-stock list + daily movers + rebound signals
-+ news digest.
+"""Compose and send the daily email, a short briefing in this order:
+summary box -> rebound signals -> world markets + macro -> drawdown screener
+(top by score + new today) -> daily movers -> top news headlines.
+Row counts: EMAIL_SCREENER_TOP / EMAIL_MOVERS_TOP / EMAIL_NEWS_TOP (config).
 
 Reads `data/screener.json`, `data/movers.json`, `data/rebound.json` and `data/news.json` and
 sends an HTML email via SMTP. Credentials come from environment variables / GitHub secrets.
@@ -181,57 +183,40 @@ WRAP = " style='white-space:normal;min-width:110px'"
 def _table_header() -> str:
     """Return the HTML header row for the screener table."""
     return (
-        "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th><th>Sector</th>"
-        "<th>Score</th>"
-        "<th>Drawdown %</th><th>Price</th><th>High</th><th>High Date</th><th>Duration Since High</th>"
-        "<th>Statement</th>"
-        "<th>P/E (5y)</th><th>P/BV (5y)</th><th>D/E (5y)</th><th>ROE% (5y)</th>"
-        "<th>ROA% (5y)</th><th>Revenue (5y)</th><th>Net Profit (5y)</th></tr>"
+        "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th><th>Score</th>"
+        "<th>Drawdown</th><th>Price</th><th>P/E (5y)</th><th>ROE% (5y)</th>"
+        "<th>Statement</th></tr>"
     )
 
 
-def _render_row(m: Dict, f: Dict) -> str:
-    """Render a single table row for match `m` using fundamentals `f`.
+NEW_BADGE = ("<span style='background:#2962ff;color:#fff;font-size:10px;padding:0 4px;"
+             "border-radius:3px;margin-left:4px'>NEW</span>")
 
-    This extracts row formatting out of build_html to reduce its complexity.
-    """
-    # compute an internal heuristic score and short rationale
+
+def _render_row(m: Dict, f: Dict, new: bool = False) -> str:
+    """One screener row; `new` = joined the list since the previous run.
+    Hover the score for its rationale, the drawdown for the high and its date."""
     score_val, rationale = score_stock(m, f)
-    score_html = format_score_html(score_val, rationale)
-
+    peak_title = "High {} on {} ({} ago)".format(
+        m.get("peak", "-"), m.get("peak_date", "-"), _calculate_duration(m.get("peak_date")))
     return (
-        "<tr><td>{symbol}</td><td" + WRAP + ">{name}</td><td" + WRAP + ">{sector}</td>"
+        "<tr><td><b>{symbol}</b>{badge}</td><td" + WRAP + ">{name}</td>"
         "<td style='text-align:right'>{score}</td>"
-        "<td style='color:#c00;text-align:right'>{dd}%</td>"
+        "<td style='color:#c00;text-align:right' title='{peak_title}'>{dd}%</td>"
         "<td style='text-align:right'>{price}</td>"
-        "<td style='text-align:right'>{peak}</td>"
-        "<td style='text-align:right'>{peak_date}</td>"
-        "<td style='text-align:right'>{duration}</td>{stmt}"
         "<td style='text-align:right'>{pe}</td>"
-        "<td style='text-align:right'>{pbv}</td>"
-        "<td style='text-align:right'>{de}</td>"
-        "<td style='text-align:right'>{roe}</td>"
-        "<td style='text-align:right'>{roa}</td>"
-        "<td style='text-align:right'>{rev}</td>"
-        "<td style='text-align:right'>{np}</td></tr>"
+        "<td style='text-align:right'>{roe}</td>{stmt}</tr>"
     ).format(
-        symbol=m.get("symbol", ""),
-        name=m.get("name", ""),
-        sector=m.get("sector", ""),
-        score=score_html,
+        symbol=html.escape(str(m.get("symbol", ""))),
+        badge=NEW_BADGE if new else "",
+        name=html.escape(str(m.get("name", ""))),
+        score=format_score_html(score_val, rationale),
+        peak_title=html.escape(peak_title),
         dd=m.get("drawdown_pct", ""),
         price=m.get("current", ""),
-        peak=m.get("peak", ""),
-        peak_date=m.get("peak_date", ""),
-        duration=_calculate_duration(m.get("peak_date")),
-        stmt=_stmt_cell(f),
         pe=_cell(f.get("pe"), higher_is_better=False),
-        pbv=_cell(f.get("pbv"), higher_is_better=False),
-        de=_cell(f.get("de"), higher_is_better=False),
         roe=_cell(f.get("roe"), "%", higher_is_better=True),
-        roa=_cell(f.get("roa"), "%", higher_is_better=True),
-        rev=_cell(f.get("revenue"), money=True, higher_is_better=True),
-        np=_cell(f.get("net_profit"), money=True, higher_is_better=True),
+        stmt=_stmt_cell(f),
     )
 
 
@@ -350,15 +335,6 @@ def format_score_html(score: float, rationale: str) -> str:
         html.escape(rationale), color, s)
 
 
-# Extra context columns on the movers tables: (row key, header, reference-date key).
-_MOVERS_PERIODS = [
-    ("wow_pct", "% WoW", "wow"),
-    ("mom_pct", "% MoM", "mom"),
-    ("yoy_pct", "% YoY", "yoy"),
-    ("ytd_pct", "% YTD", "ytd"),
-]
-
-
 # Fundamentals columns shared by the screener and movers tables:
 # (header, fundamentals key, _cell kwargs).
 _FUNDAMENTAL_COLS = [
@@ -404,58 +380,60 @@ def _pct_cell(v, bold=False) -> str:
     return "<td style='text-align:right;color:{}{}'>{:+.2f}%</td>".format(color, weight, v)
 
 
-def _movers_block(title: str, rows, info: Dict, prev_date: str, ref_dates: Dict) -> str:
-    """Render one 'most / worst change %' table."""
-    block = ["<h3>{}</h3>".format(title)]
+# Movers keep valuation, debt and size; ROE / ROA are left to the screener.
+_MOVERS_FUND_COLS = [c for c in _FUNDAMENTAL_COLS if c[1] not in ("roe", "roa")]
+
+
+def _movers_block(title: str, rows, info: Dict) -> str:
+    """One 'top gainers / losers' table."""
+    block = ["<h3 style='margin:10px 0 4px'>{}</h3>".format(title)]
     if not rows:
         block.append("<p>No stocks in this group today.</p>")
         return "".join(block)
     block.append(TABLE_OPEN)
-    period_heads = "".join(
-        "<th title='vs close of {}'>{}</th>".format(html.escape(str(ref_dates.get(ref) or "-")), label)
-        for _, label, ref in _MOVERS_PERIODS)
     block.append(
-        "<tr style='background:#f0f0f0'><th>#</th><th>Symbol</th><th>Name</th>"
-        "<th>Sector</th><th>% Change</th>{}<th>Prev Close{}</th><th>Price</th>{}</tr>".format(
-            period_heads, " ({})".format(html.escape(prev_date)) if prev_date else "",
-            fundamentals_heads()))
-    for i, r in enumerate(rows, 1):
+        "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th><th>Sector</th>"
+        "<th>1D</th><th>1W</th><th>1M</th><th>YTD</th><th>1Y</th><th>Price</th>"
+        "<th>Drawdown</th><th>Statement</th>{}</tr>".format(
+            "".join("<th>{}</th>".format(label) for label, _, _ in _MOVERS_FUND_COLS)))
+    for r in rows:
         meta = info.get(r.get("symbol")) or {}
+        f = meta.get("fundamentals") or {}
+        dd = meta.get("drawdown_pct")
         block.append(
-            ("<tr><td style='text-align:right'>{i}</td><td>{symbol}</td><td" + WRAP + ">{name}</td>"
-             "<td" + WRAP + ">{sector}</td>{change}{periods}"
-             "<td style='text-align:right'>{prev}</td>"
-             "<td style='text-align:right'>{price}</td>{fund}</tr>").format(
-                i=i,
+            ("<tr><td><b>{symbol}</b></td><td" + WRAP + ">{name}</td><td" + WRAP + ">{sector}</td>"
+             "{changes}<td style='text-align:right'>{price}</td>"
+             "<td style='text-align:right;color:#888'>{dd}</td>{stmt}{fund}</tr>").format(
                 symbol=html.escape(str(r.get("symbol", ""))),
                 name=html.escape(str(meta.get("name") or "")),
                 sector=html.escape(str(meta.get("sector") or "")),
-                change=_pct_cell(r.get("change_pct"), bold=True),
-                periods="".join(_pct_cell(r.get(key)) for key, _, _ in _MOVERS_PERIODS),
-                prev=_fmt(r.get("prev_close")),
+                changes=_pct_cell(r.get("change_pct"), bold=True) + "".join(
+                    _pct_cell(r.get(k)) for k in ("wow_pct", "mom_pct", "ytd_pct", "yoy_pct")),
                 price=_fmt(r.get("price")),
-                fund=fundamentals_cells(meta.get("fundamentals")),
+                dd="&minus;{:.0f}%".format(dd) if isinstance(dd, (int, float)) and dd > 0 else "-",
+                stmt=_stmt_cell(f),
+                fund="".join("<td style='text-align:right'>{}</td>".format(_cell(f.get(key), **kw))
+                             for _, key, kw in _MOVERS_FUND_COLS),
             ))
     block.append("</table>")
     return "".join(block)
 
 
-def build_movers_html(movers: Dict, screener: Dict) -> str:
-    """Two sections: most change % (top gainers) and worst change % (top losers)."""
+def build_movers_html(movers: Dict, screener: Dict, top: Optional[int] = None) -> str:
+    """Top gainers and top losers of the day (`top` rows each)."""
     if not movers:
         return ("<hr><h2>Daily Movers</h2><p style='color:#888'>Movers data unavailable "
                 "(data/movers.json not found &mdash; it is written by "
                 "<code>python -m jobs.performance</code>).</p>")
-    info ={r.get("symbol"): r for r in screener.get("all", [])}
-    prev_date = movers.get("prev_date") or ""
-    ref_dates = movers.get("reference_dates") or {}
+    top = top or config.EMAIL_MOVERS_TOP
+    info = {r.get("symbol"): r for r in screener.get("all", [])}
     parts = ["<hr><h2>Daily Movers</h2>", _desc(
-        "Biggest 1-day moves among {} S&amp;P 500 stocks (close {} vs {}). "
-        "WoW / MoM / YoY / YTD show the longer trend.".format(
+        "Biggest 1-day moves among {} S&amp;P 500 stocks (close {} vs {}). Drawdown = "
+        "below the all-time high.".format(
             movers.get("count_total", 0), html.escape(str(movers.get("as_of") or "-")),
-            html.escape(prev_date or "-")))]
-    parts.append(_movers_block("Top Gainers", movers.get("gainers", []), info, prev_date, ref_dates))
-    parts.append(_movers_block("Top Losers", movers.get("losers", []), info, prev_date, ref_dates))
+            html.escape(str(movers.get("prev_date") or "-"))))]
+    parts.append(_movers_block("Top Gainers", (movers.get("gainers") or [])[:top], info))
+    parts.append(_movers_block("Top Losers", (movers.get("losers") or [])[:top], info))
     return "".join(parts)
 
 
@@ -694,83 +672,265 @@ def build_markets_html(markets: Dict) -> str:
     return "".join(parts)
 
 
-def build_html(screener: Dict, news: Dict, movers: Optional[Dict] = None,
-               rebound: Optional[Dict] = None, markets: Optional[Dict] = None) -> str:
+def _site_link(text: str) -> str:
+    if not config.SITE_URL:
+        return ""
+    return " <a href='{}'>{}</a>".format(html.escape(config.SITE_URL, quote=True), text)
+
+
+def screener_changes(screener: Dict) -> Tuple[Optional[set], list]:
+    """(symbols new to the list since the previous run, rows that left it).
+    (None, []) when the previous run isn't known."""
+    prev = screener.get("previous_matches")
+    if prev is None:
+        return None, []
+    prev = set(prev)
+    now = {m.get("symbol") for m in screener.get("matches", [])}
+    by_symbol = {r.get("symbol"): r for r in screener.get("all", [])}
+    left = [by_symbol.get(sym) or {"symbol": sym} for sym in sorted(prev - now)]
+    return now - prev, left
+
+
+def build_screener_html(screener: Dict, top: Optional[int] = None) -> str:
+    """Top `top` stocks by score plus any stock new to the list today."""
     matches = screener.get("matches", [])
     threshold = screener.get("threshold", config.DRAWDOWN_THRESHOLD)
-    parts = []
-    parts.append("<h2>S&amp;P 500 Drawdown Screener</h2>")
-    parts.append(_desc(
+    top = top or config.EMAIL_SCREENER_TOP
+    parts = ["<hr><h2>S&amp;P 500 Drawdown Screener</h2>", _desc(
         "{} S&amp;P 500 stocks trading &ge; {:g}% below their all-time high. Score "
         "(0&ndash;10) rates fundamentals, valuation and the size of the drop. "
         "Data as of {}.".format(len(matches), float(threshold),
-                                html.escape(str(screener.get("generated_at", ""))))))
-
-    if matches:
-        parts.append(TABLE_OPEN)
-        parts.append(_table_header())
-        for m in matches:
-            f = m.get("fundamentals") or {}
-            parts.append(_render_row(m, f))
-        parts.append("</table>")
-        parts.append(_note("Fundamentals: current (average of the last 4&ndash;5 annual "
-                           "reports; Yahoo's free data usually has 4). Current = latest "
-                           "quarterly statement (Statement = quarter end; profit, revenue "
-                           "and EPS are the last 12 months) with today's price; orange "
-                           "date = statement older than 6 months. Green = better than the "
-                           "average, red = worse. P/E is blank for loss-makers; ROE and "
-                           "D/E show &ldquo;neg. equity&rdquo; when equity is below zero."))
-    else:
+                                html.escape(str(screener.get("generated_at", "")))))]
+    if not matches:
         parts.append("<p style='font-size:13px'>No stocks met the drawdown threshold today.</p>")
+        return "".join(parts)
 
-    parts.append(build_movers_html(movers or {}, screener))
-    parts.append(build_rebound_html(rebound or {}))
-    parts.append(build_markets_html(markets or {}))
+    new, left = screener_changes(screener)
+    new = new or set()
+    scored = sorted(matches, key=lambda m: score_stock(m, m.get("fundamentals") or {})[0],
+                    reverse=True)
+    shown = [m for i, m in enumerate(scored) if i < top or m.get("symbol") in new]
+    parts.append(TABLE_OPEN)
+    parts.append(_table_header())
+    parts += [_render_row(m, m.get("fundamentals") or {}, new=m.get("symbol") in new)
+              for m in shown]
+    parts.append("</table>")
+    notes = []
+    if len(shown) < len(matches):
+        extra = len(shown) - min(top, len(matches))
+        notes.append("Top {} by score{} of {}.{}".format(
+            top, " + {} new".format(extra) if extra > 0 else "", len(matches),
+            _site_link("See the full list")))
+    if left:
+        notes.append("Left the list: " + ", ".join(
+            "{} (now &minus;{:.0f}%)".format(html.escape(str(r["symbol"])), r["drawdown_pct"])
+            if isinstance(r.get("drawdown_pct"), (int, float)) else html.escape(str(r["symbol"]))
+            for r in left) + ".")
+    notes.append("Current = latest quarterly statement (Statement = quarter end; orange = "
+                 "over 6 months old) at today's price; (5y) = average of the last 4&ndash;5 "
+                 "annual reports. Green = better than the average, red = worse. P/E is blank "
+                 "for loss-makers.")
+    parts.append(_note(" ".join(notes)))
+    return "".join(parts)
 
-    def news_block(title, items):
-        def normalize_text(text):
-            """Normalize text for comparison: decode HTML entities, remove punctuation, collapse whitespace."""
-            # Decode HTML entities like &nbsp;
-            text = html.unescape(text)
-            # Remove all punctuation and collapse whitespace
-            text = re.sub(r'[^\w\s]', ' ', text)
-            text = re.sub(r'\s+', ' ', text)
-            return text.strip()
 
-        block = ["<h3>{}</h3>".format(title)]
-        if not items:
-            block.append("<p>No items.</p>")
-        for it in items:
-            link_html = "<a href='{link}'>{title}</a>".format(**it)
-            # Only show summary if it's different from the title
-            summary_text = it.get("summary", "").strip()
-            title_text = it.get("title", "").strip()
-            summary_html = ""
-            # Use normalized comparison to detect duplicate content (ignoring punctuation and HTML entities)
-            if summary_text and normalize_text(summary_text) != normalize_text(title_text):
-                summary_html = "<br><span style='color:#444'>{}</span>".format(summary_text)
-            block.append(
-                "<p style='margin:8px 0'>{}{}</p>".format(link_html, summary_html))
-        return "".join(block)
+# ---- news: top stories across all sources ---------------------------------
 
-    parts.append("<hr><h2>Market News Digest</h2>")
-    parts.append(_desc("Top market stories of the last day from each source, ranked by "
-                       "{}.".format(html.escape(str(news.get("ranking", "recency"))))))
+_NEWS_STOP = {"the", "and", "for", "with", "from", "that", "this", "after", "over", "into",
+              "stock", "stocks", "shares", "says", "said", "will", "amid", "more", "than",
+              "what", "why", "how", "are", "its", "about", "market", "markets"}
 
-    # Prefer the per-source sections; fall back to the investing/yahoo aliases.
-    sections = news.get("sections")
-    if not sections:
-        sections = [
-            {"source": "Investing.com", "items": news.get("investing", [])},
-            {"source": "Yahoo Finance", "items": news.get("yahoo", [])},
-        ]
-    for i, sec in enumerate(sections):
-        # add a subtle divider between sources for readability
-        if i > 0:
-            parts.append("<hr style='border:none;border-top:1px solid #ddd;margin:10px 0' />")
-        parts.append(news_block("{} — Top Topics".format(sec["source"]),
-                                sec.get("items", [])))
 
+def _story_title(item: Dict) -> Tuple[str, Optional[str]]:
+    """(title, publisher): Google News titles end with ' - Publisher'."""
+    title = html.unescape(str(item.get("title") or "")).strip()
+    if str(item.get("source", "")).startswith("Google"):
+        m = re.match(r"^(.*\S)\s+-\s+([^-]{2,40})$", title)
+        if m:
+            return m.group(1), m.group(2).strip()
+    return title, None
+
+
+def _story_words(title: str) -> set:
+    return {w for w in re.findall(r"[a-z0-9][a-z0-9'&.-]+", title.lower())
+            if len(w) > 2 and w not in _NEWS_STOP}
+
+
+def _same_story(a: set, b: set) -> bool:
+    """Most of the shorter headline's words appear in the other one."""
+    common = len(a & b)
+    return bool(a and b) and common >= 3 and common / min(len(a), len(b)) >= 0.6
+
+
+NEWS_PER_FEED = 2  # Google News titles score highest; keep the list mixed.
+
+
+def top_news(news: Dict, n: int) -> list:
+    """The `n` most popular stories across every source (news.json's
+    cross-source popularity), near-duplicate headlines merged, at most
+    NEWS_PER_FEED new stories from each feed.
+    Each: {title, link, sources, popularity}."""
+    sections = news.get("sections") or [
+        {"source": "Investing.com", "items": news.get("investing", [])},
+        {"source": "Yahoo Finance", "items": news.get("yahoo", [])}]
+    items = [it for sec in sections for it in sec.get("items", [])]
+    stories, per_feed = [], {}
+    for it in sorted(items, key=lambda x: -(x.get("popularity") or 0)):
+        title, publisher = _story_title(it)
+        source = publisher or it.get("source") or ""
+        words = _story_words(title)
+        same = next((st for st in stories if _same_story(words, st["words"])), None)
+        if same:
+            if source and source not in same["sources"]:
+                same["sources"].append(source)
+            continue
+        feed = it.get("source") or ""
+        if per_feed.get(feed, 0) >= NEWS_PER_FEED:
+            continue
+        per_feed[feed] = per_feed.get(feed, 0) + 1
+        stories.append({"title": title, "link": it.get("link") or "", "words": words,
+                        "sources": [source] if source else [],
+                        "popularity": it.get("popularity") or 0})
+    return stories[:n]
+
+
+def build_news_html(stories: list) -> str:
+    parts = ["<hr><h2>Top News</h2>", _desc(
+        "The most-covered market stories of the last day across Investing.com, Yahoo "
+        "Finance, MarketWatch, CNBC and Google News. Sources in brackets.")]
+    if not stories:
+        parts.append("<p style='color:#888'>No news today.</p>")
+        return "".join(parts)
+    parts.append("<ol style='margin:4px 0;padding-left:22px;font-size:13px'>")
+    for st in stories:
+        parts.append("<li style='margin:4px 0'><a href='{}'>{}</a> <span style='color:#888;"
+                     "font-size:11px'>({})</span></li>".format(
+                         html.escape(st["link"], quote=True), html.escape(st["title"]),
+                         html.escape(", ".join(st["sources"][:3]))))
+    parts.append("</ol>")
+    return "".join(parts)
+
+
+# ---- "Today in 30 seconds" -------------------------------------------------
+
+_ASIA_KEYS = ("th", "jp", "kr", "tw", "in", "vn", "id", "my", "sg", "cn", "hk")
+
+
+def _signed(v, suffix="%") -> str:
+    """Coloured signed number: +1.23% / -4 bp."""
+    if not isinstance(v, (int, float)):
+        return "-"
+    color = "#080" if v > 0 else "#c00" if v < 0 else "#444"
+    text = "{:+.0f} bp".format(v) if suffix == " bp" else "{:+.2f}{}".format(v, suffix)
+    return "<span style='color:{}'>{}</span>".format(color, text)
+
+
+def _summary_markets(markets: Dict) -> list:
+    rows = {m.get("key"): m for m in (markets or {}).get("markets", []) if not m.get("error")}
+    lines = []
+    lead = [("us", "S&amp;P 500"), ("ndx", "Nasdaq 100"), ("th", "SET")]
+    bits = ["{} {}".format(label, _signed(rows[k].get("d1_pct"))) for k, label in lead if k in rows]
+    asia = [rows[k] for k in _ASIA_KEYS
+            if k in rows and isinstance(rows[k].get("d1_pct"), (int, float))]
+    if len(asia) >= 2:
+        best = max(asia, key=lambda m: m["d1_pct"])
+        worst = min(asia, key=lambda m: m["d1_pct"])
+        bits.append("Asia: best {} {}, worst {} {}".format(
+            html.escape(best["country"]), _signed(best["d1_pct"]),
+            html.escape(worst["country"]), _signed(worst["d1_pct"])))
+    if bits:
+        lines.append("<b>Markets</b>: " + " &middot; ".join(bits))
+
+    macro = []
+    vix = rows.get("vix")
+    if vix and isinstance(vix.get("close"), (int, float)):
+        if vix["close"] >= VIX_FEAR_LEVEL:
+            macro.append("<b style='color:#c00'>VIX {:.1f}</b> (fear high)".format(vix["close"]))
+        else:
+            macro.append("VIX {:.1f}".format(vix["close"]))
+    thb = rows.get("usdthb")
+    if thb and isinstance(thb.get("close"), (int, float)):
+        macro.append("USD/THB {:.2f} ({})".format(thb["close"], _signed(thb.get("d1_pct"))))
+    tnx = rows.get("us10y")
+    if tnx and isinstance(tnx.get("close"), (int, float)):
+        macro.append("US 10Y {:.2f}% ({})".format(tnx["close"], _signed(tnx.get("d1_bp"), " bp")))
+    if macro:
+        lines.append("<b>Macro</b>: " + " &middot; ".join(macro))
+    return lines
+
+
+def _summary_rebound(rebound: Dict) -> Optional[str]:
+    if not rebound:
+        return None
+    signals = rebound.get("signals") or []
+    if not signals:
+        return "<b>Rebound signals</b>: none today"
+    shown = ", ".join(
+        "{} ({})".format(
+            "<b>{}</b>".format(html.escape(s["symbol"])) if s.get("tier") == "Strong"
+            else html.escape(s["symbol"]), html.escape(str(s.get("tier", ""))))
+        for s in signals[:6])
+    more = " + {} more".format(len(signals) - 6) if len(signals) > 6 else ""
+    return "<b>Rebound signals</b>: " + shown + more
+
+
+def _summary_screener(screener: Dict) -> Optional[str]:
+    if not screener:
+        return None
+    line = "<b>Drawdown list</b>: {} stocks".format(len(screener.get("matches", [])))
+    new, left = screener_changes(screener)
+    if new is not None:
+        line += " &middot; new: {}".format(
+            ", ".join(html.escape(str(x)) for x in sorted(new)) if new else "none")
+        if left:
+            line += " &middot; left: {}".format(
+                ", ".join(html.escape(str(r["symbol"])) for r in left))
+    return line
+
+
+def _summary_movers(movers: Dict) -> Optional[str]:
+    if not movers:
+        return None
+
+    def few(rows):
+        return ", ".join("{} {}".format(html.escape(str(r.get("symbol"))), _signed(r.get("change_pct")))
+                         for r in (rows or [])[:3]) or "-"
+    return "<b>Movers</b>: up {} &middot; down {}".format(
+        few(movers.get("gainers")), few(movers.get("losers")))
+
+
+def build_summary_html(screener: Dict, movers: Dict, rebound: Dict, markets: Dict,
+                       stories: list) -> str:
+    """'Today in 30 seconds': one line per section."""
+    lines = _summary_markets(markets)
+    lines += [x for x in (_summary_rebound(rebound), _summary_screener(screener),
+                          _summary_movers(movers)) if x]
+    if stories:
+        lines.append("<b>Top story</b>: <a href='{}'>{}</a>".format(
+            html.escape(stories[0]["link"], quote=True), html.escape(stories[0]["title"])))
+    if not lines:
+        return ""
+    return ("<div style='background:#f5f7fb;border:1px solid #dde3ee;border-radius:6px;"
+            "padding:8px 12px;margin:0 0 6px;font-size:13px;line-height:1.6'>"
+            "<div style='font-weight:700;font-size:15px;margin-bottom:2px'>Today in 30 seconds</div>"
+            + "<br>".join(lines) + "</div>")
+
+
+def build_html(screener: Dict, news: Dict, movers: Optional[Dict] = None,
+               rebound: Optional[Dict] = None, markets: Optional[Dict] = None) -> str:
+    """Summary first, then the sections from most to least actionable."""
+    stories = top_news(news or {}, config.EMAIL_NEWS_TOP)
+    parts = [
+        build_summary_html(screener, movers or {}, rebound or {}, markets or {}, stories),
+        build_rebound_html(rebound or {}),
+        build_markets_html(markets or {}),
+        build_screener_html(screener),
+        build_movers_html(movers or {}, screener),
+        build_news_html(stories),
+    ]
+    if config.SITE_URL:
+        parts.append(_note("Charts, full tables and every news source:"
+                           + _site_link("open the website") + "."))
     return ("<html><body style='font-family:Arial,sans-serif'>"
             + "".join(parts) + "</body></html>")
 
