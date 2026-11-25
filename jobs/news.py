@@ -154,7 +154,14 @@ FEED_FALLBACKS = {
 }
 
 # Feeds used to build the cross-source popularity index (all named sources).
-POPULARITY_FEEDS = [url for _name, url in NAMED_FEEDS]
+POPULARITY_FEEDS = list(NAMED_FEEDS)
+
+# Google News headlines end with " - Publisher" (Reuters, Bloomberg...). The
+# publisher name repeats across many headlines, so it must not count as a topic.
+_PUBLISHER_SUFFIX_RE = re.compile(r"\s+-\s+[^-]{2,40}$")
+
+# A headline's popularity = mean trending strength of its strongest keywords.
+POPULARITY_TOP_KEYWORDS = 3
 
 _STOPWORDS = set("""
 a an and the of to in on for with from at by as is are was were be been being this that these those
@@ -227,10 +234,17 @@ def _keywords(title: str) -> set:
     return kws
 
 
+def _scoring_title(title: str, source: str) -> str:
+    """The part of the headline that describes the story."""
+    if source.startswith("Google"):
+        return _PUBLISHER_SUFFIX_RE.sub("", title)
+    return title
+
+
 def _build_popularity_index(lookback_hours: int) -> Dict[str, int]:
     """Document-frequency of keywords across many feeds = 'trending' strength."""
     df: Dict[str, int] = {}
-    for url in POPULARITY_FEEDS:
+    for name, url in POPULARITY_FEEDS:
         try:
             feed = _parse_feed(url)
         except Exception:  # noqa: BLE001
@@ -238,14 +252,18 @@ def _build_popularity_index(lookback_hours: int) -> Dict[str, int]:
         for entry in feed.entries:
             if not _within_lookback(entry, lookback_hours):
                 continue
-            title = _strip_html(entry.get("title", ""))
+            title = _scoring_title(_strip_html(entry.get("title", "")), name)
             for kw in _keywords(title):
                 df[kw] = df.get(kw, 0) + 1
     return df
 
 
-def _popularity_score(title: str, df: Dict[str, int]) -> int:
-    return sum(df.get(kw, 0) for kw in _keywords(title))
+def _popularity_score(title: str, df: Dict[str, int]) -> float:
+    """Mean frequency of the headline's top keywords. A mean, not a sum, so a
+    long headline doesn't outrank a short one just by having more words."""
+    counts = sorted((df.get(kw, 0) for kw in _keywords(title)), reverse=True)
+    top = counts[:POPULARITY_TOP_KEYWORDS]
+    return round(sum(top) / len(top), 1) if top else 0.0
 
 
 def _clean_title(entry, strip_suffix: str = "") -> str:
@@ -271,7 +289,7 @@ def fetch_feed(url: str, source: str, limit: int,
         candidates.append({
             "entry": entry,
             "title": title,
-            "score": _popularity_score(title, df),
+            "score": _popularity_score(_scoring_title(title, source), df),
             "ts": dt.timestamp() if dt else 0.0,
         })
 
@@ -282,7 +300,8 @@ def fetch_feed(url: str, source: str, limit: int,
             title = _clean_title(entry, strip_suffix)
             if title:
                 candidates.append({"entry": entry, "title": title,
-                                   "score": _popularity_score(title, df), "ts": 0.0})
+                                   "score": _popularity_score(_scoring_title(title, source), df),
+                                   "ts": 0.0})
 
     # Most popular first, then most recent as a tie-breaker.
     candidates.sort(key=lambda c: (c["score"], c["ts"]), reverse=True)

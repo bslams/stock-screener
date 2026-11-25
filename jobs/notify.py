@@ -738,7 +738,8 @@ def build_screener_html(screener: Dict, top: Optional[int] = None) -> str:
 
 _NEWS_STOP = {"the", "and", "for", "with", "from", "that", "this", "after", "over", "into",
               "stock", "stocks", "shares", "says", "said", "will", "amid", "more", "than",
-              "what", "why", "how", "are", "its", "about", "market", "markets"}
+              "what", "why", "how", "are", "its", "about", "market", "markets",
+              "ahead", "wall", "street", "million", "billion", "week", "today", "new"}
 
 
 def _story_title(item: Dict) -> Tuple[str, Optional[str]]:
@@ -762,19 +763,22 @@ def _same_story(a: set, b: set) -> bool:
     return bool(a and b) and common >= 3 and common / min(len(a), len(b)) >= 0.6
 
 
-NEWS_PER_FEED = 2  # Google News titles score highest; keep the list mixed.
+NEWS_PER_FEED = 3  # safety net so one feed can't fill the whole list
+NEWS_PER_TOPIC = 2  # stories sharing the same lead keyword (e.g. "nvidia")
 
 
 def top_news(news: Dict, n: int) -> list:
-    """The `n` most popular stories across every source (news.json's
-    cross-source popularity), near-duplicate headlines merged, at most
-    NEWS_PER_FEED new stories from each feed.
+    """The `n` biggest stories across every source. Near-duplicate headlines
+    are merged into one story; stories are ranked by how many different outlets
+    carried them, then by keyword popularity (news.json). At most
+    NEWS_PER_FEED stories from the same feed and NEWS_PER_TOPIC per topic (a
+    story's topic = its keyword used by the most headlines today).
     Each: {title, link, sources, popularity}."""
     sections = news.get("sections") or [
         {"source": "Investing.com", "items": news.get("investing", [])},
         {"source": "Yahoo Finance", "items": news.get("yahoo", [])}]
     items = [it for sec in sections for it in sec.get("items", [])]
-    stories, per_feed = [], {}
+    stories = []
     for it in sorted(items, key=lambda x: -(x.get("popularity") or 0)):
         title, publisher = _story_title(it)
         source = publisher or it.get("source") or ""
@@ -784,14 +788,27 @@ def top_news(news: Dict, n: int) -> list:
             if source and source not in same["sources"]:
                 same["sources"].append(source)
             continue
-        feed = it.get("source") or ""
-        if per_feed.get(feed, 0) >= NEWS_PER_FEED:
-            continue
-        per_feed[feed] = per_feed.get(feed, 0) + 1
         stories.append({"title": title, "link": it.get("link") or "", "words": words,
+                        "feed": it.get("source") or "",
                         "sources": [source] if source else [],
                         "popularity": it.get("popularity") or 0})
-    return stories[:n]
+    stories.sort(key=lambda st: (len(st["sources"]), st["popularity"]), reverse=True)
+    freq = {}
+    for st in stories:
+        for w in st["words"]:
+            freq[w] = freq.get(w, 0) + 1
+    picked, per_feed, per_topic = [], {}, {}
+    for st in stories:
+        topic = max(st["words"], key=lambda w: (freq[w], w)) if st["words"] else ""
+        if per_feed.get(st["feed"], 0) >= NEWS_PER_FEED or                 (freq.get(topic, 0) > 1 and per_topic.get(topic, 0) >= NEWS_PER_TOPIC):
+            continue
+        per_feed[st["feed"]] = per_feed.get(st["feed"], 0) + 1
+        per_topic[topic] = per_topic.get(topic, 0) + 1
+        st["topic"] = topic
+        picked.append(st)
+        if len(picked) == n:
+            break
+    return picked
 
 
 def build_news_html(stories: list) -> str:
