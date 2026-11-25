@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-24 21:49 UTC",
+  "generated_at": "2026-11-25 04:57 UTC",
   "as_of": "2026-11-24",
   "prev_date": "2026-11-23",
   "period": "1d",
@@ -75,9 +75,9 @@
       "symbol": "AMGN",
       "price": 473.94,
       "prev_close": 449.04,
-      "change_pct": 5.54,
+      "change_pct": 5.55,
       "wow_pct": 3.5,
-      "mom_pct": 7.89,
+      "mom_pct": 7.9,
       "yoy_pct": 41.77,
       "ytd_pct": 44.8
     },
@@ -113,16 +113,6 @@
     }
   ],
   "losers": [
-    {
-      "symbol": "SNDK",
-      "price": 77.95,
-      "prev_close": 94.39,
-      "change_pct": -17.42,
-      "wow_pct": -21.78,
-      "mom_pct": -49.63,
-      "yoy_pct": 174.76,
-      "ytd_pct": 162.7
-    },
     {
       "symbol": "ADI",
       "price": 312.95,
@@ -212,6 +202,16 @@
       "mom_pct": -25.29,
       "yoy_pct": 22.89,
       "ytd_pct": 2.31
+    },
+    {
+      "symbol": "MRVL",
+      "price": 131.57,
+      "prev_close": 144.74,
+      "change_pct": -9.1,
+      "wow_pct": -11.54,
+      "mom_pct": -42.42,
+      "yoy_pct": 57.02,
+      "ytd_pct": 54.82
     }
   ]
 }
