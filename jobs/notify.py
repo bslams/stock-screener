@@ -908,7 +908,34 @@ def build_ai_news_html(ai: Dict) -> str:
         parts.append("</div>")
     parts.append(_note("AI summaries (Google Gemini) can contain mistakes; open the story to check. "
                        "[headline only] = the site blocked reading the article."))
+    if ai.get("social"):
+        parts.append(build_social_html(ai["social"]))
     return "".join(parts)
+
+
+def build_social_html(social: Dict) -> str:
+    """Facebook / TikTok post drafts (jobs/ai_news.py) to copy and post by hand."""
+    box = ("<div style='border:1px solid #ddd;border-radius:6px;padding:8px 12px;margin:6px 0 10px;"
+           "font-size:13px;line-height:1.5;background:#fafafa'>{}</div>")
+
+    def lines(text):
+        return "<br>".join(html.escape(l) for l in str(text).split("\n"))
+
+    script = social.get("tiktok_script") or {}
+    tiktok = ["<b>On-screen hook (0-3 s):</b> " + html.escape(script.get("hook", ""))]
+    tiktok += ["<b>Point {}:</b> {}".format(n + 1, html.escape(p))
+               for n, p in enumerate(script.get("points") or [])]
+    tiktok += ["<b>Ending:</b> " + html.escape(script.get("outro", "")),
+               "<br><b>Caption:</b><br>" + lines(social.get("tiktok_caption", ""))]
+    return "".join([
+        "<h3 style='margin:14px 0 4px;font-size:14px'>Social post drafts (Thai)</h3>",
+        _desc("Written by AI from the stories above. Check the facts, then copy and post "
+              "yourself; nothing is posted automatically."),
+        "<div style='font-size:12px;color:#555'><b>Facebook</b></div>",
+        box.format(lines(social.get("facebook", ""))),
+        "<div style='font-size:12px;color:#555'><b>TikTok</b></div>",
+        box.format("<br>".join(tiktok)),
+    ])
 
 
 def build_news_html(stories: list, ai: Optional[Dict] = None) -> str:

@@ -56,6 +56,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           AI_NEWS_STYLE: ${{ vars.AI_NEWS_STYLE }}
+          AI_SOCIAL: ${{ vars.AI_SOCIAL }}
+          AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          AI_SOCIAL_SERIES: ${{ vars.AI_SOCIAL_SERIES }}
         run: |
           python -m jobs.run_all ${{ github.event.inputs.symbols }}
 

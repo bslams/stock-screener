@@ -5,7 +5,9 @@ For the day's top-ranked stories (the same ranking as the email's Top News):
      respected, no retries on a block) and extract the story text;
   2. send all of them to Gemini in ONE request, which returns
        - "brief":   a short summary across all AI_NEWS_STORIES stories, and
-       - "stories": a 2-3 sentence summary of each of the top AI_NEWS_DETAILED.
+       - "stories": a 2-3 sentence summary of each of the top AI_NEWS_DETAILED,
+       - "social":  Thai Facebook / TikTok post drafts (AI_SOCIAL; copy-paste
+                    only, nothing is posted automatically).
 Articles that can't be read (blocked, paywalled, Google News redirect, too
 short) fall back to the headline + RSS description, and are marked
 basis="headline" so the reader knows.
@@ -21,7 +23,7 @@ import json
 import re
 import time
 import urllib.robotparser
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 from urllib.parse import urlparse
 
@@ -160,7 +162,12 @@ def _model_chain(key: str) -> List[str]:
 
 
 def _generate(key: str, model: str, prompt: str) -> Dict:
-    system = "Style: {}\n\n{}".format(config.AI_NEWS_STYLE.strip(), RULES)
+    system = 'Style for "brief", "takeaway" and "stories": {}\n'.format(config.AI_NEWS_STYLE.strip())
+    if config.AI_SOCIAL:
+        system += ('Style for "social": {} Write every "social" text in {}, whatever '
+                   'language the stories are in.\n').format(config.AI_SOCIAL_STYLE.strip(),
+                                                          config.AI_SOCIAL_LANG)
+    system += "\n" + RULES
     body = {
         "systemInstruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -183,7 +190,10 @@ RULES = """Fixed rules (always apply, whatever the style says):
 - Use ONLY the text given for each story. Do not add facts, numbers, names or
   events that are not in that text. If a story only has a headline, say no
   more than the headline supports. Copy names and tickers exactly.
-- No investment advice (no "buy", "sell" or price targets).
+- No investment advice: no "buy", "sell" or price targets, and no questions or
+  lines that nudge readers to trade (e.g. "time to buy?", "buy the dip?").
+- No exaggeration: words like "crash", "collapse" or "soar" only if the story
+  text itself says so.
 - Answer only with the JSON asked for."""
 
 PROMPT = """You summarise financial news for a stock investor's daily email.
@@ -196,10 +206,147 @@ Return JSON exactly in this shape:
   "stories": [{{"id": 1, "summary": "2-3 sentences for story 1"}}, ...]
 }}
 "stories" must contain exactly stories 1 to {n_detail}, in order.
-
+{social}
 STORIES:
 {stories}
 """
+
+SOCIAL_PROMPT = """
+Also add a "social" key: a draft for a Facebook / TikTok post about today's news,
+written in {lang} in the "social" style.
+"social": {{
+  "hook": "catchy first line, max ~12 words, built on today's biggest theme or a contrast between stories",
+  "points": [{{"id": 1, "text": "one short line, max ~20 words, about story 1"}}],
+  "takeaway": "one short sentence: what it means overall",
+  "question": "one genuine question for readers to discuss in the comments (about the news, not about trading)",
+  "tiktok_hook": "big on-screen text for the first 3 seconds of a video, max ~8 words",
+  "tiktok_caption": "one or two short lines for the TikTok caption, ending with a question",
+  "hashtags": ["#3 to #6 hashtags, no spaces"]
+}}
+"points": the 3 to 5 most important stories, most important first; ids from the STORIES list.
+Social rules: exciting wording is fine but the facts must not change (no "crash" for a small fall);
+a point about a "basis: headline" story says no more than its headline; no emoji in the text
+(they are added later); no engagement bait ("like / share / type 1 if...").
+"""
+
+# Fixed lines of the post (Thai). The AI writes the hook, points, question and
+# hashtags; the date, disclaimer and sources are added here so they're always right.
+_TH_DAYS = ["จันทร์", "อังคาร",
+            "พุธ", "พฤหัสบดี",
+            "ศุกร์", "เสาร์",
+            "อาทิตย์"]
+_TH_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.",
+              "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.",
+              "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
+_TH_SUMMARY = "สรุปสั้น ๆ"            # "in short"
+_TH_DISCLAIMER = ("สรุปข่าวเพื่อ"
+                  "การศึกษา ไม่ใช"
+                  "่คำแนะนำการลง"
+                  "ทุน")  # "news summary for education, not investment advice"
+_TH_SOURCES = "ที่มา"                                   # "sources"
+_TH_OUTRO = ("กดติดตามไว้ "
+             "สรุปข่าวหุ้นใ"
+             "ห้ทุกวัน")  # "follow for a daily summary"
+_NUM_EMOJI = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
+
+
+def _clean_line(s) -> str:
+    """One line of AI text: no list markers / leading emoji, single spaces."""
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    return re.sub(r"^(?:\d+[.)]\s|\d️?⃣|[-*•]|[\U0001F000-\U0001FAFF☀-➿️⃣])+\s*",
+                  "", s).strip()
+
+
+def _lang_ok(text: str) -> bool:
+    """Thai drafts must contain Thai script (other languages aren't checked)."""
+    return config.AI_SOCIAL_LANG.lower() != "thai" or bool(re.search("[฀-๿]", text))
+
+
+REWRITE_PROMPT = """Rewrite every text value in this JSON in {lang}, in the "social" style.
+Keep the same keys, ids and facts; keep company names, people's names and tickers
+exactly as written. Return only the JSON.
+
+{json}
+"""
+
+
+def _social_in_lang(key: str, model: str, raw):
+    """Lighter models sometimes write the social draft in the stories' language
+    (English). Then one small extra request rewrites just that part."""
+    if not isinstance(raw, dict):
+        return raw
+    texts = [raw.get("hook")] + [p.get("text") for p in raw.get("points") or [] if isinstance(p, dict)]
+    if _lang_ok(" ".join(str(t or "") for t in texts)):
+        return raw
+    print("[ai_news] social draft not in {}; asking {} to rewrite it".format(config.AI_SOCIAL_LANG, model))
+    try:
+        fixed = _generate(key, model, REWRITE_PROMPT.format(
+            lang=config.AI_SOCIAL_LANG, json=json.dumps(raw, ensure_ascii=False, indent=1)))
+        return fixed.get("social", fixed) if isinstance(fixed, dict) else raw
+    except Exception as exc:  # noqa: BLE001
+        print("[ai_news] rewrite failed: {}".format(" ".join(str(exc).split())[:160]))
+        return raw
+
+
+def _social(raw, stories: List[Dict]) -> Optional[Dict]:
+    """Assemble the Facebook caption and TikTok script / caption from the AI's
+    pieces, or None when the AI didn't return usable ones."""
+    if not isinstance(raw, dict):
+        return None
+    points = []
+    for p in raw.get("points") or []:
+        try:
+            i = int(p.get("id"))
+        except Exception:  # noqa: BLE001
+            continue
+        text = _clean_line(p.get("text"))
+        if 1 <= i <= len(stories) and text and i not in [q[0] for q in points]:
+            points.append((i, text))
+    points = points[:5]
+    hook = _clean_line(raw.get("hook"))
+    if not hook or len(points) < 2:
+        return None
+    if not _lang_ok(hook + " ".join(t for _, t in points)):
+        print("[ai_news] social draft not in {}; skipped".format(config.AI_SOCIAL_LANG))
+        return None
+    takeaway, question = _clean_line(raw.get("takeaway")), _clean_line(raw.get("question"))
+    tags = []
+    for t in raw.get("hashtags") or []:
+        t = "#" + re.sub(r"[\s#]+", "", str(t))
+        if len(t) > 1 and t.lower() not in [x.lower() for x in tags]:
+            tags.append(t)
+    tags = tags[:6]
+    sources = []
+    for i, _ in points:
+        for s in stories[i - 1]["sources"]:
+            if s not in sources:
+                sources.append(s)
+
+    now = datetime.now(timezone(timedelta(hours=7)))  # Thai date
+    date = "{} {} {} {}".format(_TH_DAYS[now.weekday()], now.day,
+                                _TH_MONTHS[now.month - 1], now.year + 543)
+    fb = [hook, "\U0001f5de️ {} | {}".format(config.AI_SOCIAL_SERIES, date), ""]
+    fb += ["{} {}".format(_NUM_EMOJI[n], text) for n, (_, text) in enumerate(points)]
+    if takeaway:
+        fb += ["", "\U0001f4a1 {}: {}".format(_TH_SUMMARY, takeaway)]
+    if question:
+        fb += ["", "\U0001f447 " + question]
+    fb += ["", "⚠️ " + _TH_DISCLAIMER,
+           "\U0001f4f0 {}: {}".format(_TH_SOURCES, ", ".join(sources[:5]))]
+    if tags:
+        fb += ["", " ".join(tags)]
+
+    tiktok_caption = _clean_line(raw.get("tiktok_caption")) or question or hook
+    return {
+        "facebook": "\n".join(fb),
+        "tiktok_script": {
+            "hook": _clean_line(raw.get("tiktok_hook")) or hook,
+            "points": [text for _, text in points[:3]],
+            "outro": _TH_OUTRO + " \U0001f514",
+        },
+        "tiktok_caption": tiktok_caption + ("\n" + " ".join(tags[:5]) if tags else ""),
+        "story_ranks": [i for i, _ in points],
+    }
 
 
 def _story_block(i: int, st: Dict) -> str:
@@ -249,7 +396,8 @@ def build(news: Dict) -> Optional[Dict]:
         print("[ai_news] {:<8} {:<34} {}".format(st["basis"], st["fetch"][:34], st["title"][:70]))
 
     n_detail = min(config.AI_NEWS_DETAILED, len(stories))
-    prompt = PROMPT.format(n_all=len(stories), n_detail=n_detail,
+    social = SOCIAL_PROMPT.format(lang=config.AI_SOCIAL_LANG) if config.AI_SOCIAL else ""
+    prompt = PROMPT.format(n_all=len(stories), n_detail=n_detail, social=social,
                            stories="\n".join(_story_block(i + 1, st) for i, st in enumerate(stories)))
 
     out, model = None, None
@@ -297,6 +445,8 @@ def build(news: Dict) -> Optional[Dict]:
             "basis": st["basis"],
             "summary": by_id.get(i + 1, "") if i < n_detail else "",
         } for i, st in enumerate(stories)],
+        "social": (_social(_social_in_lang(key, model, out.get("social")), stories)
+                   if config.AI_SOCIAL else None),
     }
 
 

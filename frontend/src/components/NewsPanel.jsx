@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 function Section({ title, items }) {
   // Normalize text for comparison: decode HTML entities, remove punctuation, collapse whitespace
@@ -43,6 +43,55 @@ function Section({ title, items }) {
           );
         })}
     </>
+  );
+}
+
+// Copy-to-clipboard button; shows "Copied" for 1.5 s.
+function CopyButton({ text }) {
+  const [done, setDone] = useState(false);
+  const copy = () => {
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        setDone(true);
+        setTimeout(() => setDone(false), 1500);
+      })
+      .catch(() => {});
+  };
+  return (
+    <button type="button" className="copy-btn" onClick={copy}>
+      {done ? "Copied ✓" : "Copy"}
+    </button>
+  );
+}
+
+// Thai Facebook / TikTok drafts from the same AI call; copy and post by hand.
+function SocialDrafts({ social }) {
+  const script = social.tiktok_script || {};
+  const scriptText = [
+    "Hook (0-3 s): " + (script.hook || ""),
+    ...(script.points || []).map((p, i) => `Point ${i + 1}: ${p}`),
+    "Ending: " + (script.outro || ""),
+  ].join("\n");
+  return (
+    <details className="social-drafts">
+      <summary>Social post drafts (Thai) · AI, check before posting</summary>
+      <div className="social-head">
+        <b>Facebook</b>
+        <CopyButton text={social.facebook || ""} />
+      </div>
+      <pre>{social.facebook}</pre>
+      <div className="social-head">
+        <b>TikTok: on-screen script</b>
+        <CopyButton text={scriptText} />
+      </div>
+      <pre>{scriptText}</pre>
+      <div className="social-head">
+        <b>TikTok: caption</b>
+        <CopyButton text={social.tiktok_caption || ""} />
+      </div>
+      <pre>{social.tiktok_caption}</pre>
+    </details>
   );
 }
 
@@ -100,6 +149,7 @@ function AiNews({ ai }) {
       <p style={{ fontSize: 11 }}>
         AI summaries ({ai.model || "Google Gemini"}, {ai.generated_at}) can contain mistakes; open the story to check.
       </p>
+      {ai.social && ai.social.facebook && <SocialDrafts social={ai.social} />}
     </>
   );
 }

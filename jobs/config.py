@@ -121,6 +121,15 @@ AI_NEWS_STYLE = _get("AI_NEWS_STYLE",
                      "no hype or emotional words. Lead with what matters for stock prices.")
 AI_NEWS_STORIES = _get_int("AI_NEWS_STORIES", 15)   # stories in the overall brief
 AI_NEWS_DETAILED = _get_int("AI_NEWS_DETAILED", 10)  # top stories summarised one by one
+# Social post drafts (Facebook caption + TikTok hook / script / caption) made in
+# the same Gemini call. Shown in the email and News tab to copy; never posted.
+AI_SOCIAL = str(_get("AI_SOCIAL", "1")).strip().lower() not in ("0", "false", "no", "off")
+AI_SOCIAL_STYLE = _get("AI_SOCIAL_STYLE",
+                       "Thai social media writer for Thai retail investors. Natural, lively "
+                       "Thai (not a word-for-word translation); keep company names, people's "
+                       "names and tickers in English. Catchy but never exaggerated.")
+AI_SOCIAL_LANG = _get("AI_SOCIAL_LANG", "Thai")  # the post's fixed lines (date, disclaimer) are Thai
+AI_SOCIAL_SERIES = _get("AI_SOCIAL_SERIES", "สรุปข่าวการลงทุนประจำวันนี้")  # series name on every post (Thai for "Today's investment news summary")
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.
