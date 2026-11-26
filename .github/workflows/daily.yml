@@ -60,6 +60,8 @@ jobs:
           AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
           AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
           AI_SOCIAL_SERIES: ${{ vars.AI_SOCIAL_SERIES }}
+          NEWS_MIN_WORLD: ${{ vars.NEWS_MIN_WORLD }}
+          NEWS_MIN_CRYPTO: ${{ vars.NEWS_MIN_CRYPTO }}
         run: |
           python -m jobs.run_all ${{ github.event.inputs.symbols }}
 

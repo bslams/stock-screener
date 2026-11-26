@@ -103,7 +103,20 @@ NAMED_FEEDS = [
     ("MarketWatch", config.MARKETWATCH_RSS),
     ("CNBC", config.CNBC_RSS),
     ("Google News", config.GOOGLE_NEWS_RSS),
+    ("CNBC World", config.CNBC_WORLD_RSS),
+    ("Google News World", config.GOOGLE_WORLD_RSS),
+    ("Investing.com Crypto", config.INVESTING_CRYPTO_RSS),
+    ("CoinDesk", config.COINDESK_RSS),
 ]
+
+# Category of each feed's stories ("stocks" when not listed). A story about
+# bitcoin etc. from any feed is still tagged crypto (notify.story_category).
+FEED_CATEGORY = {
+    "CNBC World": "world",
+    "Google News World": "world",
+    "Investing.com Crypto": "crypto",
+    "CoinDesk": "crypto",
+}
 
 # Alternate feed per source, used when the primary returns no items.
 FEED_FALLBACKS = {
@@ -287,6 +300,7 @@ def fetch_feed(url: str, source: str, limit: int,
 
         items.append({
             "source": source,
+            "category": FEED_CATEGORY.get(source, "stocks"),
             "title": c["title"],
             "link": entry.get("link", ""),
             "published": entry.get("published", ""),
@@ -309,7 +323,8 @@ def gather_news() -> Dict:
             print("[news] {} feed empty; using fallback feed.".format(name))
             items = fetch_feed(fallback, name, config.NEWS_PER_SOURCE, df, lookback,
                                strip_suffix=" - " + name)
-        sections.append({"source": name, "items": items})
+        sections.append({"source": name, "category": FEED_CATEGORY.get(name, "stocks"),
+                         "items": items})
 
     # Convenience aliases (Investing.com / Yahoo) for any consumer that still
     # references them directly.

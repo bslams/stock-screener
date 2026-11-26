@@ -157,6 +157,20 @@ GOOGLE_NEWS_RSS = _get(
 )
 
 # Only keep news published within this many hours ("news of the day").
+# World (economy / trade / geopolitics) and crypto feeds. Their stories are
+# tagged and get reserved places in the Top News (NEWS_MIN_WORLD / _CRYPTO).
+CNBC_WORLD_RSS = _get("CNBC_WORLD_RSS", "https://www.cnbc.com/id/100727362/device/rss/rss.html")
+GOOGLE_WORLD_RSS = _get(
+    "GOOGLE_WORLD_RSS",
+    "https://news.google.com/rss/search?q=(economy+OR+tariffs+OR+%22central+bank%22+OR+geopolitics)"
+    "+when:1d&hl=en-US&gl=US&ceid=US:en",
+)
+INVESTING_CRYPTO_RSS = _get("INVESTING_CRYPTO_RSS", "https://www.investing.com/rss/news_301.rss")
+COINDESK_RSS = _get("COINDESK_RSS", "https://www.coindesk.com/arc/outboundfeeds/rss/")
+# At least this many world / crypto stories in the Top News (and in the AI's
+# detailed top 10) when there are any that day; the rest is ranked as usual.
+NEWS_MIN_WORLD = _get_int("NEWS_MIN_WORLD", 2)
+NEWS_MIN_CRYPTO = _get_int("NEWS_MIN_CRYPTO", 2)
 NEWS_LOOKBACK_HOURS = _get_int("NEWS_LOOKBACK_HOURS", 30)
 
 # SMTP (read from environment / GitHub secrets)

@@ -201,7 +201,7 @@ PROMPT = """You summarise financial news for a stock investor's daily email.
 Return JSON exactly in this shape:
 {{
   "brief": ["3 to 5 bullet points, each one sentence, covering the most important
-             themes across ALL {n_all} stories; mention the story ids in brackets, e.g. (1, 4)"],
+             themes across ALL {n_all} stories (stocks, world, crypto); mention the story ids in brackets, e.g. (1, 4)"],
   "takeaway": "one sentence: what today's news means for stock investors overall",
   "stories": [{{"id": 1, "summary": "2-3 sentences for story 1"}}, ...]
 }}
@@ -224,6 +224,7 @@ written in {lang} in the "social" style.
   "hashtags": ["#3 to #6 hashtags, no spaces"]
 }}
 "points": the 3 to 5 most important stories, most important first; ids from the STORIES list.
+Include at least one "category: world" or "category: crypto" story when there is one.
 Social rules: exciting wording is fine but the facts must not change (no "crash" for a small fall);
 a point about a "basis: headline" story says no more than its headline; no emoji in the text
 (they are added later); no engagement bait ("like / share / type 1 if...").
@@ -350,8 +351,9 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
 
 
 def _story_block(i: int, st: Dict) -> str:
-    head = "### Story {} | sources: {} | basis: {}\nHeadline: {}\n".format(
-        i, ", ".join(st["sources"][:4]) or "-", st["basis"], st["title"])
+    head = "### Story {} | category: {} | sources: {} | basis: {}\nHeadline: {}\n".format(
+        i, st.get("category") or "stocks", ", ".join(st["sources"][:4]) or "-", st["basis"],
+        st["title"])
     if st["basis"] == "article":
         return head + "Article text: " + st["_text"] + "\n"
     snippet = st.get("_snippet") or ""
@@ -365,7 +367,8 @@ def build(news: Dict) -> Optional[Dict]:
         print("[ai_news] GEMINI_API_KEY not set; skipping AI summaries.")
         return None
     from .notify import top_news  # same ranking as the email's Top News
-    stories = top_news(news, config.AI_NEWS_STORIES)
+    # reserved world / crypto stories land inside the detailed top 10
+    stories = top_news(news, config.AI_NEWS_STORIES, reserve_within=config.AI_NEWS_DETAILED)
     if not stories:
         return None
 
@@ -442,6 +445,7 @@ def build(news: Dict) -> Optional[Dict]:
             "title": st["title"],
             "link": st["link"],
             "sources": st["sources"],
+            "category": st.get("category") or "stocks",
             "basis": st["basis"],
             "summary": by_id.get(i + 1, "") if i < n_detail else "",
         } for i, st in enumerate(stories)],

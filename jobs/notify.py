@@ -817,14 +817,35 @@ def _same_story(a: set, b: set) -> bool:
 NEWS_PER_FEED = 3  # safety net so one feed can't fill the whole list
 NEWS_PER_TOPIC = 2  # stories sharing the same lead keyword (e.g. "nvidia")
 
+_CRYPTO_RE = re.compile(r"\b(bitcoin|btc|crypto\w*|ethereum|ether|stablecoins?|solana|xrp|"
+                        r"dogecoin|blockchain|tokeni[sz]\w*|defi|binance|coinbase)\b", re.I)
+CATEGORY_TAG = {"world": "\U0001f30d World", "crypto": "\u20bf Crypto"}  # stocks: no tag
 
-def top_news(news: Dict, n: int) -> list:
+
+def story_category(title: str, feed_category: str) -> str:
+    """crypto when the headline is about crypto (from any feed: crypto sites
+    also run general market stories), world when a world feed carried it,
+    else stocks."""
+    if _CRYPTO_RE.search(title or ""):
+        return "crypto"
+    return "world" if feed_category == "world" else "stocks"
+
+
+def _outlet(feed: str) -> str:
+    """'CNBC World' / 'Investing.com Crypto' -> the outlet, so one newsroom's
+    two feeds count as one source when ranking by coverage."""
+    return re.sub(r"\s+(World|Crypto)$", "", feed or "")
+
+
+def top_news(news: Dict, n: int, reserve_within: Optional[int] = None) -> list:
     """The `n` biggest stories across every source. Near-duplicate headlines
     are merged into one story; stories are ranked by how many different outlets
     carried them, then by keyword popularity (news.json). At most
     NEWS_PER_FEED stories from the same feed and NEWS_PER_TOPIC per topic (a
     story's topic = its keyword used by the most headlines today).
-    Each: {title, link, links (every outlet's link), sources, popularity}."""
+    At least NEWS_MIN_WORLD world and NEWS_MIN_CRYPTO crypto stories (when
+    there are any) are placed within the first `reserve_within` (default n).
+    Each: {title, link, links (every outlet's link), sources, popularity, category}."""
     sections = news.get("sections") or [
         {"source": "Investing.com", "items": news.get("investing", [])},
         {"source": "Yahoo Finance", "items": news.get("yahoo", [])}]
@@ -832,10 +853,13 @@ def top_news(news: Dict, n: int) -> list:
     stories = []
     for it in sorted(items, key=lambda x: -(x.get("popularity") or 0)):
         title, publisher = _story_title(it)
-        source = publisher or it.get("source") or ""
+        source = publisher or _outlet(it.get("source"))
         words = _story_words(title)
         same = next((st for st in stories if _same_story(words, st["words"])), None)
+        cat = story_category(title, it.get("category") or "")
         if same:
+            if cat != "stocks" and same["category"] == "stocks":
+                same["category"] = cat
             if source and source not in same["sources"]:
                 same["sources"].append(source)
             if it.get("link") and it["link"] not in same["links"]:
@@ -845,6 +869,7 @@ def top_news(news: Dict, n: int) -> list:
                         "links": [it["link"]] if it.get("link") else [],
                         "feed": it.get("source") or "",
                         "sources": [source] if source else [],
+                        "category": cat,
                         "popularity": it.get("popularity") or 0})
     stories.sort(key=lambda st: (len(st["sources"]), st["popularity"]), reverse=True)
     freq = {}
@@ -860,9 +885,31 @@ def top_news(news: Dict, n: int) -> list:
         per_topic[topic] = per_topic.get(topic, 0) + 1
         st["topic"] = topic
         picked.append(st)
-        if len(picked) == n:
+    return _reserve(picked, n, n if reserve_within is None else min(reserve_within, n))
+
+
+def _reserve(ranked: list, n: int, k: int) -> list:
+    """First n of `ranked`, but with the reserved world / crypto stories moved
+    up into the first k places (bumping the lowest-ranked others down)."""
+    mins = {"world": config.NEWS_MIN_WORLD, "crypto": config.NEWS_MIN_CRYPTO}
+    must = []
+    for cat, m in mins.items():
+        must += [st for st in ranked if st["category"] == cat][:max(m, 0)]
+    head = [st for st in ranked if st in must][:k]
+    for st in ranked:
+        if len(head) >= k:
             break
-    return picked
+        if st not in head:
+            head.append(st)
+    head.sort(key=ranked.index)
+    tail = [st for st in ranked if st not in head]
+    return head + tail[:max(n - len(head), 0)]
+
+
+def _tag_html(st: Dict) -> str:
+    tag = CATEGORY_TAG.get(st.get("category"))
+    return ("<span style='font-size:11px;color:#555;background:#eef2f7;border-radius:3px;"
+            "padding:0 4px;margin-right:4px'>{}</span>".format(tag) if tag else "")
 
 
 def build_ai_news_html(ai: Dict) -> str:
@@ -871,7 +918,8 @@ def build_ai_news_html(ai: Dict) -> str:
     stories = ai.get("stories") or []
     parts = ["<hr><h2>Top News</h2>", _desc(
         "The most-covered market stories of the last day across Investing.com, Yahoo "
-        "Finance, MarketWatch, CNBC and Google News, summarised by AI.")]
+        "Finance, MarketWatch, CNBC, Google News and CoinDesk, summarised by AI. "
+        "World and crypto stories are tagged; a few places are kept for them.")]
     if ai.get("brief"):
         parts.append("<div style='background:#f3f6fb;border-left:3px solid #2563eb;"
                      "padding:8px 12px;margin:6px 0 10px;font-size:13px'>"
@@ -894,17 +942,18 @@ def build_ai_news_html(ai: Dict) -> str:
                  " <span style='color:#d97706;font-size:11px' title='The article could not be "
                  "read (blocked or paywalled); summary is from the headline and RSS text'>"
                  "[headline only]</span>")
-        parts.append("<li style='margin:6px 0'><a href='{}'><b>{}</b></a> <span style='color:#888;"
+        parts.append("<li style='margin:6px 0'>{}<a href='{}'><b>{}</b></a> <span style='color:#888;"
                      "font-size:11px'>({})</span>{}<br><span style='color:#333'>{}</span></li>".format(
-                         html.escape(st["link"], quote=True), html.escape(st["title"]),
+                         _tag_html(st), html.escape(st["link"], quote=True), html.escape(st["title"]),
                          html.escape(", ".join(st["sources"][:3])), basis,
                          html.escape(st["summary"])))
     parts.append("</ol>")
     if rest:
         parts.append("<div style='font-size:12px;color:#555;margin-top:6px'>Also in the brief: ")
         parts.append(" &middot; ".join(
-            "{}. <a href='{}'>{}</a>".format(st["rank"], html.escape(st["link"], quote=True),
-                                             html.escape(st["title"])) for st in rest))
+            "{}. {}<a href='{}'>{}</a>".format(st["rank"], _tag_html(st),
+                                               html.escape(st["link"], quote=True),
+                                               html.escape(st["title"])) for st in rest))
         parts.append("</div>")
     parts.append(_note("AI summaries (Google Gemini) can contain mistakes; open the story to check. "
                        "[headline only] = the site blocked reading the article."))
@@ -949,9 +998,9 @@ def build_news_html(stories: list, ai: Optional[Dict] = None) -> str:
         return "".join(parts)
     parts.append("<ol style='margin:4px 0;padding-left:22px;font-size:13px'>")
     for st in stories:
-        parts.append("<li style='margin:4px 0'><a href='{}'>{}</a> <span style='color:#888;"
+        parts.append("<li style='margin:4px 0'>{}<a href='{}'>{}</a> <span style='color:#888;"
                      "font-size:11px'>({})</span></li>".format(
-                         html.escape(st["link"], quote=True), html.escape(st["title"]),
+                         _tag_html(st), html.escape(st["link"], quote=True), html.escape(st["title"]),
                          html.escape(", ".join(st["sources"][:3]))))
     parts.append("</ol>")
     return "".join(parts)

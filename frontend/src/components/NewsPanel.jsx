@@ -46,6 +46,13 @@ function Section({ title, items }) {
   );
 }
 
+const CATEGORY_TAG = { world: "\u{1F30D} World", crypto: "\u20BF Crypto" }; // stocks: no tag
+
+function CategoryTag({ category }) {
+  const tag = CATEGORY_TAG[category];
+  return tag ? <span className="news-tag">{tag}</span> : null;
+}
+
 // Copy-to-clipboard button; shows "Copied" for 1.5 s.
 function CopyButton({ text }) {
   const [done, setDone] = useState(false);
@@ -121,6 +128,7 @@ function AiNews({ ai }) {
       <ol className="ai-stories">
         {detailed.map((s) => (
           <li key={s.rank}>
+            <CategoryTag category={s.category} />
             <a href={s.link} target="_blank" rel="noreferrer">{s.title}</a>{" "}
             <span className="muted" style={{ fontSize: 11 }}>({(s.sources || []).slice(0, 3).join(", ")})</span>
             {s.basis !== "article" && (
@@ -141,7 +149,8 @@ function AiNews({ ai }) {
           {rest.map((s, i) => (
             <span key={s.rank}>
               {i > 0 && " · "}
-              {s.rank}. <a href={s.link} target="_blank" rel="noreferrer" style={{ fontWeight: 400 }}>{s.title}</a>
+              {s.rank}. <CategoryTag category={s.category} />
+              <a href={s.link} target="_blank" rel="noreferrer" style={{ fontWeight: 400 }}>{s.title}</a>
             </span>
           ))}
         </p>
