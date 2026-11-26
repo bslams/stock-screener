@@ -160,7 +160,9 @@ def _model_chain(key: str) -> List[str]:
 
 
 def _generate(key: str, model: str, prompt: str) -> Dict:
+    system = "Style: {}\n\n{}".format(config.AI_NEWS_STYLE.strip(), RULES)
     body = {
+        "systemInstruction": {"parts": [{"text": system}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
     }
@@ -175,10 +177,16 @@ def _generate(key: str, model: str, prompt: str) -> Dict:
     return json.loads(text)
 
 
+# The AI's character: config.AI_NEWS_STYLE (env / .env / GitHub variable).
+# RULES below always apply on top of it and can't be switched off by a style.
+RULES = """Fixed rules (always apply, whatever the style says):
+- Use ONLY the text given for each story. Do not add facts, numbers, names or
+  events that are not in that text. If a story only has a headline, say no
+  more than the headline supports. Copy names and tickers exactly.
+- No investment advice (no "buy", "sell" or price targets).
+- Answer only with the JSON asked for."""
+
 PROMPT = """You summarise financial news for a stock investor's daily email.
-Use ONLY the text given below for each story. Do not add facts, numbers, names
-or opinions that are not in that text. If a story only has a headline, say no
-more than the headline supports. Plain English, no hype, no investment advice.
 
 Return JSON exactly in this shape:
 {{

@@ -114,6 +114,11 @@ GEMINI_API_KEY = _get("GEMINI_API_KEY", "")
 # "-latest" follows Google's current Flash; when busy or retired, ai_news falls
 # back to the newest Flash, then Flash-Lite.
 GEMINI_MODEL = _get("GEMINI_MODEL", "gemini-flash-latest")
+# The AI's character: tone, language, focus, length. Fixed accuracy rules
+# (only the given text, no advice) always apply on top; see ai_news.RULES.
+AI_NEWS_STYLE = _get("AI_NEWS_STYLE",
+                     "Calm, neutral financial journalist. Plain English, short sentences, "
+                     "no hype or emotional words. Lead with what matters for stock prices.")
 AI_NEWS_STORIES = _get_int("AI_NEWS_STORIES", 15)   # stories in the overall brief
 AI_NEWS_DETAILED = _get_int("AI_NEWS_DETAILED", 10)  # top stories summarised one by one
 
