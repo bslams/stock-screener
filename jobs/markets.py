@@ -4,7 +4,11 @@ One row per index: latest close, % change (1D / 1W / 1M / YTD / 1Y), distance
 from its all-time and 52-week highs, RSI(14), distance from EMA200, the CDC
 Action Zone colour, and a valuation snapshot (P/E, P/BV, dividend yield).
 Rows with group="macro" (USD/THB, US 10Y yield, dollar index, VIX, Brent,
-gold) get the same price/trend stats but no valuation. The website's Markets tab lists these rows; clicking one opens the normal
+gold, copper, bitcoin) get the same price/trend stats but no valuation.
+Two macro rows are calculated rather than quoted, so they have no chart:
+the US yield curve (10Y minus 3-month yield, changes in bp) and S&P 500
+breadth (% of stocks above their 200-day average, from data/breadth.json
+written by jobs.performance; changes in percentage points). The website's Markets tab lists these rows; clicking one opens the normal
 chart (candles, EMA, MACD, RSI, VPVR, CDC) for the index.
 
 Data gaps on Yahoo, and what is used instead:
@@ -96,6 +100,19 @@ MARKETS: List[Dict] = [
     {"key": "gold", "group": "macro", "country": "Commodity", "name": "Gold",
      "symbol": "GC=F", "currency": "USD",
      "hint": "Demand for safety, or a weaker dollar"},
+    {"key": "copper", "group": "macro", "country": "Commodity", "name": "Copper",
+     "symbol": "HG=F", "currency": "USD",
+     "hint": "Stronger factory demand (China, Asia); good for cyclical stocks"},
+    {"key": "curve", "group": "macro", "country": "Rates", "name": "US yield curve (10Y-3M)",
+     "symbol": "^TNX-^IRX", "spread": ["^TNX", "^IRX"], "currency": "%", "change_unit": "bp",
+     "hint": "Healthier outlook; below 0 (inverted) has come before most US recessions"},
+    {"key": "breadth", "group": "macro", "country": "Breadth",
+     "name": "S&P 500 above 200-day avg", "symbol": "breadth", "breadth": True,
+     "currency": "%", "change_unit": "pt",
+     "hint": "More stocks in uptrends; below ~20% = washed out (often near lows), above ~80% = stretched"},
+    {"key": "btc", "group": "macro", "country": "Crypto", "name": "Bitcoin",
+     "symbol": "BTC-USD", "currency": "USD",
+     "hint": "Risk appetite; tends to move with tech and growth stocks"},
 ]
 
 # Bounded range: Yahoo degrades range=max to sparse bars (see chartData.js).
@@ -246,6 +263,55 @@ def index_stats(df: pd.DataFrame, change_unit: Optional[str] = None) -> Dict:
     }
 
 
+def derived_stats(close: pd.Series, unit: str) -> Dict:
+    """Stats for a calculated series (yield spread, breadth %): level and its
+    changes in bp (unit="bp", series in %) or percentage points (unit="pt").
+    % changes, highs and EMA distance mean nothing for a value that crosses
+    zero or is itself a percentage, so they are left blank."""
+    close = _clean_close(close)
+    dates = [d.strftime("%Y-%m-%d") for d in close.index]
+    vals = close.tolist()
+    last = vals[-1]
+    scale = 100 if unit == "bp" else 1
+    refs = {"d1": len(vals) - 2 if len(vals) >= 2 else None, **_reference_indexes(dates)}
+    out = {"date": dates[-1], "close": round(last, 2),
+           "from_ath_pct": None, "from_52w_high_pct": None}
+    for k, i in refs.items():
+        out[k + "_pct"] = None
+        diff = (last - vals[i]) * scale if i is not None else None
+        out["{}_{}".format(k, unit)] = (None if diff is None else
+                                        round(diff) if unit == "bp" else round(diff, 1))
+    year = close[close.index > close.index[-1] - pd.DateOffset(years=1)]
+    out.update({"low_52w": round(float(year.min()), 2), "high_52w": round(float(year.max()), 2)})
+    stats = _indicator_stats(close)
+    out.update({"rsi": stats["rsi"], "cdc_zone": stats["cdc_zone"], "vs_ema200_pct": None,
+                "history_start": dates[0]})
+    return out
+
+
+def spread_series(a: str, b: str) -> Optional[pd.Series]:
+    """Daily close of `a` minus `b` on the dates both traded."""
+    closes = []
+    for sym in (a, b):
+        df = fetch_data.fetch_history(sym, "1d", HISTORY_RANGE)
+        if df is None or df.empty or "Close" not in df:
+            return None
+        closes.append(_clean_close(df["Close"]))
+    both = pd.concat(closes, axis=1, join="inner").dropna()
+    return both.iloc[:, 0] - both.iloc[:, 1] if len(both) else None
+
+
+def breadth_series() -> Optional[pd.Series]:
+    if not config.BREADTH_JSON.exists():
+        return None
+    try:
+        data = json.loads(config.BREADTH_JSON.read_text(encoding="utf-8"))
+    except ValueError:
+        return None
+    pts = data.get("series") or []
+    return pd.Series({p["date"]: p["pct"] for p in pts}) if pts else None
+
+
 def _quote_date(q: Dict) -> Optional[str]:
     t = q.get("regularMarketTime")
     if not isinstance(t, (int, float)):
@@ -342,6 +408,12 @@ def add_point(history: Dict[str, List[Dict]], key: str, point: Dict) -> List[Dic
 
 
 def _price_row(m: Dict, quotes: Dict[str, Dict], daily: Dict[str, List[Dict]]) -> Dict:
+    if m.get("spread") or m.get("breadth"):
+        series = spread_series(*m["spread"]) if m.get("spread") else breadth_series()
+        if series is None or series.empty:
+            return {"error": "no data" if m.get("spread") else
+                    "no breadth yet (written by jobs.performance)"}
+        return derived_stats(series, m["change_unit"])
     if m.get("quote_only"):
         q = quotes.get(m["symbol"]) or {}
         bar = quote_bar(q)
@@ -377,7 +449,11 @@ def build(markets: List[Dict] = MARKETS):
     rows = []
     for m in markets:
         row = {k: m[k] for k in ("key", "country", "name", "symbol", "currency")}
-        row["chart_symbol"] = m.get("chart_symbol") or m["symbol"]
+        # Calculated rows (yield curve, breadth) have no Yahoo symbol to chart.
+        derived = bool(m.get("spread") or m.get("breadth"))
+        row["chart_symbol"] = None if derived else (m.get("chart_symbol") or m["symbol"])
+        if derived:
+            row["derived"] = True
         if m.get("chart_note"):
             row["chart_note"] = m["chart_note"]
         row["proxy"] = bool(m.get("proxy"))

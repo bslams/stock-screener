@@ -148,7 +148,10 @@ function scoreStock(row) {
   const pbvScore = 1.0 - _normalize(pbv !== null ? pbv : 5.0, 0.0, 5.0);
   const deForNorm = typeof de === "number" && Number.isFinite(de) ? de : 5.0;
   const deScore = 1.0 - _normalize(deForNorm, 0.0, 3.0);
-  const valuation = Math.max(0.0, Math.min(1.0, 0.6 * peScore + 0.3 * pbvScore + 0.1 * deScore));
+  // FCF yield: 0% (or cash burn / unknown) -> 0, 10%+ -> 1 (same as jobs/notify.py).
+  const fcfy = cur("fcf_yield");
+  const fcfScore = _normalize(fcfy !== null ? fcfy : 0.0, 0.0, 10.0);
+  const valuation = Math.max(0.0, Math.min(1.0, 0.45 * peScore + 0.25 * pbvScore + 0.1 * deScore + 0.2 * fcfScore));
 
   // Drawdown sub-score (0..1)
   const ddClamped = Math.max(0.0, Math.min(100.0, dd));
@@ -212,6 +215,27 @@ function statementCell(r) {
   return `<span title="${title}"${style}>${d}</span>`;
 }
 
+// Next quarterly report. Orange when it is within EARNINGS_SOON_DAYS (prices of
+// beaten-down stocks often gap on the day); "~" = Yahoo's estimate.
+const EARNINGS_SOON_DAYS = 14;
+export function daysUntil(dateStr) {
+  const t = Date.parse(dateStr);
+  if (!Number.isFinite(t)) return null;
+  const now = new Date();
+  return Math.round((t - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+}
+function earningsCell(r) {
+  const f = r.fundamentals || {};
+  const d = f.next_earnings;
+  if (!d) return "–";
+  const n = daysUntil(d);
+  const est = f.earnings_estimate ? "~" : "";
+  let title = `Next earnings report ${d}` + (n != null ? ` (in ${n} day${n === 1 ? "" : "s"})` : "");
+  title += f.earnings_estimate ? "; estimated by Yahoo, not yet confirmed" : "; confirmed date";
+  const style = n != null && n <= EARNINGS_SOON_DAYS ? ' style="color:#d97706;font-weight:600"' : "";
+  return `<span title="${title}"${style}>${est}${d}</span>`;
+}
+
 const COLS = [
   { key: "symbol", label: "Symbol", cls: "", cell: (r) => r.symbol, sort: (r) => r.symbol },
   { key: "name", label: "Name", cls: "", cell: (r) => r.name || "–", sort: (r) => (r.name || "").toLowerCase() },
@@ -225,12 +249,18 @@ const COLS = [
   { key: "dilution_date", label: "Dilution", cls: "", cell: (r) => r.dilution_date || "–", sort: (r) => r.dilution_date || "" },
   { key: "statement_date", label: "Statement", cls: "", html: true, cell: (r) => statementCell(r),
     sort: (r) => r.fundamentals?.statement_date || "" },
+  { key: "next_earnings", label: "Earnings", cls: "", html: true, cell: (r) => earningsCell(r),
+    sort: (r) => r.fundamentals?.next_earnings || "9999" },
   { key: "pe5", label: "P/E (5y)", cls: "num muted-col", html: true,
     cell: (r) => cellWithHighlight(metric(r, "pe"), "", false, false),
     sort: (r) => mval(r, "pe", "current") },
   { key: "pbv5", label: "P/BV (5y)", cls: "num muted-col", html: true,
     cell: (r) => cellWithHighlight(metric(r, "pbv"), "", false, false),
     sort: (r) => mval(r, "pbv", "current") },
+  { key: "fcf5", label: "FCF yield% (5y)", cls: "num muted-col", html: true,
+    title: "Free cash flow (last 12 months) / market cap. Higher = more cash per $ of price; negative = burning cash",
+    cell: (r) => cellWithHighlight(metric(r, "fcf_yield"), "%", false, true),
+    sort: (r) => mval(r, "fcf_yield", "current") },
   { key: "de5", label: "D/E (5y)", cls: "num muted-col", html: true,
     cell: (r) => cellWithHighlight(metric(r, "de"), "", false, false),
     sort: (r) => mval(r, "de", "current") },
@@ -249,8 +279,8 @@ const COLS = [
 ];
 
 // Narrow column set for the side "watchlist" view.
-const COMPACT_KEYS = ["symbol", "score", "drawdown_pct", "current", "pe5", "pbv5", "statement_date"];
-const COMPACT_WIDTHS = { symbol: 70, score: 56, drawdown_pct: 64, current: 70, pe5: 110, pbv5: 110, statement_date: 92 };
+const COMPACT_KEYS = ["symbol", "score", "drawdown_pct", "current", "pe5", "pbv5", "fcf5", "statement_date", "next_earnings"];
+const COMPACT_WIDTHS = { symbol: 70, score: 56, drawdown_pct: 64, current: 70, pe5: 110, pbv5: 110, fcf5: 110, statement_date: 92, next_earnings: 92 };
 
 export default function ResultsTable({ rows, selected, onSelect, compact = false, keyboardNav = false }) {
   const cols = compact ? COLS.filter((c) => COMPACT_KEYS.includes(c.key)) : COLS;
@@ -268,8 +298,10 @@ export default function ResultsTable({ rows, selected, onSelect, compact = false
     duration_since_high: 130,
     dilution_date: 100,
     statement_date: 100,
+    next_earnings: 100,
     pe5: 120,
     pbv5: 120,
+    fcf5: 130,
     de5: 120,
     roe5: 120,
     roa5: 120,
@@ -367,6 +399,7 @@ export default function ResultsTable({ rows, selected, onSelect, compact = false
             {cols.map((c) => (
               <th
                 key={c.key}
+                title={c.title}
                 onClick={() => toggle(c.key)}
                 style={{
                   position: "relative",

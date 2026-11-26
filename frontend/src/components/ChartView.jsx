@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createChart, CrosshairMode } from "lightweight-charts";
 import { ema, macd, rsi, vpvr, cdcActionZone, CDC_ZONE_COLORS } from "../lib/indicators.js";
 import { fetchValuation } from "../api.js";
-import { buildTtm, stepOnto, stepIntoBars, lerpOnto, derivedPE, derivedPB, lagSeries } from "../lib/valuation.js";
+import { buildTtm, stepOnto, stepIntoBars, lerpOnto, derivedPE, derivedPB, lagSeries, applySplit } from "../lib/valuation.js";
 
 const CHART_BG = "#0e1117";
 const GRID = "#1c2230";
@@ -197,16 +197,54 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
       return { epsQ: none, epsTtm: none, pe: stepIntoBars(times, series("pe")), peFwd: none, pb: stepIntoBars(times, series("pb")) };
     }
     if (!valuation || valuation.symbol !== data.symbol) return null;
-    const ttm = buildTtm(valuation);
+    const v = applySplit(valuation, data.fundamentals?.split);
+    const ttm = buildTtm(v);
     return {
-      epsQ: lerpOnto(times, valuation.eps_quarterly),
+      epsQ: lerpOnto(times, v.eps_quarterly),
       epsTtm: lerpOnto(times, ttm),
       // Price-derived ratios use the last *reported* figures (no look-ahead).
       pe: derivedPE(closes, stepOnto(times, lagSeries(ttm))),
-      peFwd: lerpOnto(times, valuation.pe_forward),
-      pb: derivedPB(closes, stepOnto(times, lagSeries(valuation.bvps || []))),
+      peFwd: lerpOnto(times, v.pe_forward),
+      pb: derivedPB(closes, stepOnto(times, lagSeries(v.bvps || []))),
     };
-  }, [market, valuation, data.symbol, times, closes]);
+  }, [market, valuation, data.symbol, data.fundamentals, times, closes]);
+
+  // ---- statement dates (quarter / fiscal-year ends) ----
+  // From the EPS history: each reported quarter is a statement; dates that are
+  // also an annual EPS date are fiscal year ends ("FY"). Plus the screener's
+  // latest statement in case Yahoo's EPS series hasn't caught up.
+  const statements = useMemo(() => {
+    if (market || !times.length) return [];
+    const ok = valuation && valuation.symbol === data.symbol;
+    const annual = new Set(ok ? (valuation.eps_annual || []).map((p) => p.time) : []);
+    const dates = new Set([...(ok ? valuation.eps_quarterly || [] : []).map((p) => p.time), ...annual]);
+    // The screener's date is the exact fiscal quarter end (e.g. 2026-10-02);
+    // Yahoo's EPS series uses the month end (2026-09-30): same statement.
+    const latest = data.fundamentals?.statement_date;
+    if (latest) {
+      for (const d of [...dates]) {
+        if (Math.abs(Date.parse(d) - Date.parse(latest)) <= 10 * 86400000) {
+          dates.delete(d);
+          if (annual.has(d)) annual.add(latest);
+        }
+      }
+      dates.add(latest);
+    }
+    const lastDate = [...dates].sort().pop();
+    const stale = lastDate && (Date.now() - Date.parse(lastDate)) / 86400000 > 200;
+    const out = [];
+    for (const date of [...dates].sort()) {
+      // The bar that contains the date: the last bar starting on or before it.
+      let lo = 0, hi = times.length - 1, idx = -1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        if (times[mid] <= date) { idx = mid; lo = mid + 1; } else hi = mid - 1;
+      }
+      if (idx < 0) continue;
+      out.push({ date, idx, time: times[idx], kind: annual.has(date) ? "FY" : "Q", latest: date === lastDate, stale: date === lastDate && stale });
+    }
+    return out;
+  }, [market, valuation, data.symbol, data.fundamentals, times]);
 
   // ---- build charts once per symbol ----
   useEffect(() => {
@@ -328,6 +366,11 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
     if (!o.s) return;
     const { s } = o;
     const candles = data.candles;
+    const markers = criteria.statementMarkers ? statements.map((st) => ({
+      time: st.time, position: "belowBar", shape: "square", text: st.kind,
+      color: st.stale ? "#d97706" : st.kind === "FY" ? "#a371f7" : "#58a6ff",
+    })) : [];
+    const byTime = (a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0);
     if (criteria.cdcActionZone) {
       const { zones, buy, sell } = cdcActionZone(closes);
       s.candle.setData(candles.map((c, i) => {
@@ -338,10 +381,10 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
         if (buy[i]) acc.push({ time: c.time, position: "belowBar", color: CDC_ZONE_COLORS.green, shape: "arrowUp", text: "BUY" });
         if (sell[i]) acc.push({ time: c.time, position: "aboveBar", color: CDC_ZONE_COLORS.red, shape: "arrowDown", text: "SELL" });
         return acc;
-      }, []));
+      }, markers).sort(byTime));
     } else {
       s.candle.setData(candles.map((c) => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
-      s.candle.setMarkers([]);
+      s.candle.setMarkers(markers.sort(byTime));
     }
     s.emaFast.setData(toLine(ind.emaFast));
     s.emaSlow.setData(toLine(ind.emaSlow));
@@ -353,7 +396,7 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
     s.rsi.setData(toLine(ind.rsi));
     if (o.redrawVPVR) requestAnimationFrame(o.redrawVPVR);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, ind, criteria.cdcActionZone]);
+  }, [data, ind, criteria.cdcActionZone, criteria.statementMarkers, statements]);
 
   // ---- default zoom when a new dataset loads ----
   useEffect(() => {
@@ -439,12 +482,16 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
   // ---- legends ----
   const hIdx = hoverTime != null ? idxByTime.get(hoverTime) ?? null : null;
   const bar = data.candles[hIdx ?? data.candles.length - 1];
+  const barStatements = hIdx != null && criteria.statementMarkers ? statements.filter((st) => st.idx === hIdx) : [];
   const legends = {
     price: bar && (
       <Legend items={[
         ["O", f2(bar.open), TEXT], ["H", f2(bar.high), TEXT], ["L", f2(bar.low), TEXT], ["C", f2(bar.close), "#e6edf3"],
         [`EMA ${criteria.emaFast}`, f2(valAt(ind.emaFast, hIdx)), COLORS.emaFast],
         [`EMA ${criteria.emaSlow}`, f2(valAt(ind.emaSlow, hIdx)), COLORS.emaSlow],
+        ...barStatements.map((st) => [
+          st.kind === "FY" ? "Annual statement" : "Quarterly statement",
+          st.date, st.stale ? "#d97706" : st.kind === "FY" ? "#a371f7" : "#58a6ff"]),
       ]} />
     ),
     macd: <Legend items={[["MACD", f2(valAt(ind.macdLine, hIdx)), COLORS.macd], ["Signal", f2(valAt(ind.signal, hIdx)), COLORS.signal], ["Hist", f2(valAt(ind.hist, hIdx)), TEXT]]} />,
@@ -488,15 +535,43 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
         <div className="chart-title">
           <b>{data.symbol}</b>
           <span className="muted">{data.name}</span>
-          {data.fundamentals?.statement_date && (
-            <span
-              className="chip"
-              title={"Latest quarterly statement (quarter end). The P/E / P/BV chips use the latest price "
-                + "with the last reported EPS / book value; the screener's current values use this statement."}
-            >
-              Statement <b>{data.fundamentals.statement_date}</b>
-            </span>
-          )}
+          {data.fundamentals?.statement_date && (() => {
+            const d = data.fundamentals.statement_date;
+            const days = Math.floor((Date.now() - Date.parse(d)) / 86400000);
+            const months = Math.round(days / 30.4);
+            const age = days < 45 ? `${days}d ago` : `${months}m ago`;
+            // Same rule as the table's Statement column: over ~6 months = late filing.
+            const stale = days > 200;
+            return (
+              <span
+                className={`chip${stale ? " warn" : ""}`}
+                title={`Latest quarterly statement: quarter ended ${d} (${age}).`
+                  + (stale ? " Over 6 months old: the next filing is late or missing on Yahoo." : "")
+                  + " The screener's current P/E, P/BV, ROE... use this statement."
+                  + (data.fundamentals.avg_period
+                    ? ` 5y averages: fiscal years ${data.fundamentals.avg_period.replace("..", " to ")}.` : "")}
+              >
+                Statement <b>{d}</b> · {age}
+              </span>
+            );
+          })()}
+          {data.fundamentals?.next_earnings && (() => {
+            const d = data.fundamentals.next_earnings;
+            const now = new Date();
+            const days = Math.round((Date.parse(d) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+            const est = data.fundamentals.earnings_estimate;
+            const soon = days <= 14;
+            return (
+              <span
+                className={`chip${soon ? " warn" : ""}`}
+                title={`Next earnings report ${d} (in ${days} day${days === 1 ? "" : "s"}); `
+                  + (est ? "estimated by Yahoo, not yet confirmed by the company." : "date confirmed.")
+                  + (soon ? " Within 2 weeks: the price can gap on the report." : "")}
+              >
+                Earnings <b>{est ? "~" : ""}{d}</b> · {days === 0 ? "today" : `in ${days}d`}
+              </span>
+            );
+          })()}
           {typeof data.stats?.drawdown_pct === "number" && (
             data.stats.drawdown_pct > 0 ? (
               <span className="chip danger" title={`Peak ${data.stats.peak} on ${data.stats.peak_date}`}>
@@ -533,6 +608,20 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
                 {p.label}
               </button>
             ))}
+          </div>
+
+          {/* CDC Action Zone: candle colours + BUY / SELL arrows on the price chart.
+              Also in the settings menu; here so it is one click away. */}
+          <div className="seg" role="group" aria-label="Price overlays">
+            <button
+              type="button"
+              className={criteria.cdcActionZone ? "on" : ""}
+              aria-pressed={!!criteria.cdcActionZone}
+              title={`${criteria.cdcActionZone ? "Hide" : "Show"} CDC Action Zone (EMA 12/26): colours candles by zone and marks BUY / SELL crossovers`}
+              onClick={() => onCriteriaChange && onCriteriaChange({ cdcActionZone: !criteria.cdcActionZone })}
+            >
+              CDC
+            </button>
           </div>
 
           <div className="seg" role="group" aria-label="Timeframe">
@@ -580,6 +669,14 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
                       onChange={(e) => onCriteriaChange && onCriteriaChange({ cdcActionZone: e.target.checked })}
                     />
                     CDC Action Zone candles
+                  </label>
+                  <label className="row">
+                    <input
+                      type="checkbox"
+                      checked={criteria.statementMarkers !== false}
+                      onChange={(e) => onCriteriaChange && onCriteriaChange({ statementMarkers: e.target.checked })}
+                    />
+                    Statement dates (Q / FY icons)
                   </label>
                   <button type="button" className="link-btn" onClick={() => { setPanes(DEFAULT_PANES); setPriceWeight(DEFAULT_PRICE_WEIGHT); }}>
                     Reset pane layout

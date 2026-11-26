@@ -16,6 +16,7 @@ const DEFAULT_CRITERIA = {
   vpvrRows: 100,
   rsiPeriod: 14,
   cdcActionZone: false, // colors candles by CDC Action Zone (EMA12/26) zone
+  statementMarkers: true, // Q / FY icons on the price chart at statement dates
   // Fundamental filters (empty string = no filter)
   peMax: "",
   deMax: "",
@@ -142,16 +143,23 @@ export default function App() {
   const [chartLoading, setChartLoading] = useState(false);
   const [chartError, setChartError] = useState(null);
 
-  const wide = useMediaQuery("(min-width: 1280px)");
   // Phones in landscape are wider than 900px but very short — treat them as narrow too.
   const narrow = useMediaQuery("(max-width: 900px), (max-height: 500px) and (pointer: coarse)");
-  const [filtersOpen, setFiltersOpen] = useState(() => load("filters_open_v1", wide));
-  useEffect(() => save("filters_open_v1", filtersOpen), [filtersOpen]);
+  // Filters open as a drop-down over the chart (closed on every visit) so the
+  // chart keeps the full width; Esc closes them.
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  useEffect(() => {
+    if (!filtersOpen) return;
+    const onKey = (e) => e.key === "Escape" && setFiltersOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [filtersOpen]);
 
   const [tab, setTab] = useState(() => load("bottom_tab_v1", "backtest"));
-  const [bottomCollapsed, setBottomCollapsed] = useState(() => load("bottom_collapsed_v1", false));
+  // Desktop: the tabs start collapsed to their tab bar so the chart gets the height.
+  const [bottomCollapsed, setBottomCollapsed] = useState(() => load("bottom_collapsed_v2", true));
   useEffect(() => save("bottom_tab_v1", tab), [tab]);
-  useEffect(() => save("bottom_collapsed_v1", bottomCollapsed), [bottomCollapsed]);
+  useEffect(() => save("bottom_collapsed_v2", bottomCollapsed), [bottomCollapsed]);
 
   const centerRef = useRef(null);
   // Mobile: sections the always-visible bottom nav scrolls to.
@@ -283,9 +291,6 @@ export default function App() {
 
   if (error) return <div className="error">Error: {error}</div>;
 
-  const showFiltersInline = filtersOpen && wide && !narrow;
-  const showFiltersDrawer = filtersOpen && !showFiltersInline;
-
   const filters = (
     <CriteriaPanel
       criteria={criteria}
@@ -335,11 +340,10 @@ export default function App() {
 
       {/* ---------------- workspace ---------------- */}
       <div className={`workspace${narrow ? " narrow" : ""}`}>
-        {showFiltersInline && <aside className="filters-col">{filters}</aside>}
-        {showFiltersDrawer && (
+        {filtersOpen && (
           <>
             <div className="drawer-backdrop" onClick={() => setFiltersOpen(false)} />
-            <aside className="filters-drawer">{filters}</aside>
+            <aside className="filters-drawer" aria-label="Filters">{filters}</aside>
           </>
         )}
 

@@ -59,6 +59,9 @@ MARKETS_VALUATION_JSON = DATA_DIR / "markets_valuation.json"
 # Daily bars saved from the live quote for indices Yahoo has no history for
 # (the SET index); 1W / 1M / YTD / RSI for them build up from this file.
 MARKETS_DAILY_JSON = DATA_DIR / "markets_daily.json"
+# Market breadth: daily % of S&P 500 stocks above their 200-day average
+# (written by jobs.performance, shown as a Macro row by jobs.markets).
+BREADTH_JSON = DATA_DIR / "breadth.json"
 
 # --- Screener defaults -----------------------------------------------------
 DRAWDOWN_THRESHOLD = _get_float("DRAWDOWN_THRESHOLD", 70)

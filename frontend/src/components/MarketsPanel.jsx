@@ -2,8 +2,9 @@ import React, { useMemo, useState } from "react";
 import { CDC_ZONE_COLORS } from "../lib/indicators.js";
 
 // Market overview (data/markets.json, written by jobs/markets.py): stock
-// indices, then macro drivers (FX, yields, VIX, commodities).
-// Clicking a row opens it in the main chart.
+// indices, then macro drivers (FX, yields, VIX, commodities, bitcoin,
+// yield curve, breadth). Clicking a row opens it in the main chart, except the
+// calculated rows (yield curve, breadth), which have no symbol to chart.
 
 const CHANGE_COLUMNS = [
   { key: "d1_pct", label: "1D", pct: true },
@@ -33,15 +34,15 @@ const STOCK_COLUMNS = [
   { key: "date", label: "Last bar" },
 ];
 
-// Macro rows: changes are shown without good/bad colours (a rising VIX or
-// dollar is bad for stocks); "When it rises" says what a rise usually means.
+// Macro rows: changes are coloured like the market table (green up, red down);
+// "When it rises" says what a rise usually means for stocks.
 const MACRO_COLUMNS = [
   { key: "country", label: "Type" },
   { key: "name", label: "Indicator" },
   { key: "close", label: "Level", num: true },
-  ...CHANGE_COLUMNS.map((c) => ({ ...c, neutral: true })),
-  { key: "from_52w_high_pct", label: "From 52w high", pct: true, neutral: true },
-  ...TREND_COLUMNS.map((c) => (c.pct ? { ...c, neutral: true } : c)),
+  ...CHANGE_COLUMNS,
+  { key: "from_52w_high_pct", label: "From 52w high", pct: true },
+  ...TREND_COLUMNS,
   { key: "hint", label: "When it rises", title: "What a rise usually means for stocks", left: true },
   { key: "date", label: "Last bar" },
 ];
@@ -50,14 +51,10 @@ const VALUATION_KEYS = new Set(["pe", "pb", "div_yield"]);
 const MUTED_KEYS = new Set(["date", "valuation_date", "hint"]);
 const DASH = <span className="muted-col">–</span>;
 
-function Pct({ v, neutral, bp }) {
+function Pct({ v, unit }) {
   if (typeof v !== "number") return DASH;
   const sign = v > 0 ? "+" : "";
-  const text = bp ? `${sign}${v} bp` : `${sign}${v.toFixed(2)}%`;
-  if (neutral) {
-    const arrow = v > 0 ? "▲ " : v < 0 ? "▼ " : "";
-    return <span style={{ fontWeight: 600 }}>{arrow}{text}</span>;
-  }
+  const text = unit === "bp" ? `${sign}${v} bp` : unit === "pt" ? `${sign}${v.toFixed(1)} pt` : `${sign}${v.toFixed(2)}%`;
   const color = v > 0 ? "#2ea043" : v < 0 ? "var(--danger)" : "var(--muted)";
   return <span style={{ color, fontWeight: 600 }}>{text}</span>;
 }
@@ -75,18 +72,30 @@ function rsiColor(v) {
   return undefined;
 }
 
-// Yields move in basis points: 4.90% -> 4.95% is +5 bp, not +1.02%.
-const bpKey = (col, row) =>
-  row.change_unit === "bp" && CHANGE_COLUMNS.some((c) => c.key === col.key) ? col.key.replace(/_pct$/, "_bp") : null;
+// Yields move in basis points: 4.90% -> 4.95% is +5 bp, not +1.02%; breadth
+// (itself a %) moves in percentage points: 50% -> 55% is +5 pt.
+const UNITS = new Set(["bp", "pt"]);
+const unitKey = (col, row) =>
+  UNITS.has(row.change_unit) && CHANGE_COLUMNS.some((c) => c.key === col.key)
+    ? col.key.replace(/_pct$/, `_${row.change_unit}`) : null;
 
 function Cell({ col, row }) {
   const v = row[col.key];
+  if (col.key === "from_52w_high_pct" && row.derived) {
+    // A spread / breadth % has no meaningful "% below the high": show the range.
+    return typeof row.low_52w === "number"
+      ? <span className="muted-col" title="52-week low – high">{fmtNum(row.low_52w, "%")} – {fmtNum(row.high_52w, "%")}</span>
+      : DASH;
+  }
   if (col.pct) {
-    const bk = bpKey(col, row);
-    return bk ? <Pct v={row[bk]} neutral={col.neutral} bp /> : <Pct v={v} neutral={col.neutral} />;
+    const uk = unitKey(col, row);
+    return uk ? <Pct v={row[uk]} unit={row.change_unit} /> : <Pct v={v} />;
   }
   if (col.key === "rsi") return <span style={{ color: rsiColor(v), fontWeight: rsiColor(v) ? 600 : undefined }}>{fmtNum(v)}</span>;
-  if (col.key === "close" && row.change_unit === "bp") return fmtNum(v, "%");
+  if (col.key === "close" && UNITS.has(row.change_unit)) {
+    const inverted = row.key === "curve" && typeof v === "number" && v < 0;
+    return <span style={inverted ? { color: "var(--danger)", fontWeight: 600 } : undefined}>{fmtNum(v, "%")}</span>;
+  }
   if (col.num) return fmtNum(v, col.suffix);
   if (col.key === "cdc_zone") {
     if (!v) return DASH;
@@ -104,7 +113,13 @@ function Cell({ col, row }) {
 // The chart can differ from the index (SET: no daily history on Yahoo).
 const chartOf = (r) => r.chart_symbol || r.symbol;
 
+const DERIVED_TITLES = {
+  curve: "US 10-year Treasury yield minus the 3-month T-bill yield (^TNX − ^IRX). Below 0 = inverted",
+  breadth: "Share of S&P 500 stocks whose close is above their own 200-day average",
+};
+
 function nameTitle(r) {
+  if (r.derived) return `${DERIVED_TITLES[r.key] || r.name} · calculated, so no chart`;
   if (chartOf(r) !== r.symbol) return `${r.symbol} — chart shows ${chartOf(r)} (Yahoo has no daily ${r.name} history)`;
   if (r.proxy) return `${r.symbol} — ETF used because Yahoo has no daily index history`;
   return r.symbol;
@@ -113,7 +128,7 @@ function nameTitle(r) {
 function cellTitle(c, r) {
   if (VALUATION_KEYS.has(c.key)) return r.valuation ? `${r.valuation.source}, ${r.valuation.date}` : undefined;
   if (c.key === "vs_ema200_pct" && r.ma_basis) return `vs ${r.ma_basis}`;
-  if (bpKey(c, r) && typeof r[c.key] === "number") return `${r[c.key] > 0 ? "+" : ""}${r[c.key].toFixed(2)}% of the yield`;
+  if (unitKey(c, r) === c.key.replace(/_pct$/, "_bp") && typeof r[c.key] === "number") return `${r[c.key] > 0 ? "+" : ""}${r[c.key].toFixed(2)}% of the yield`;
   if (r[c.key] == null && r.saved_days != null) {
     return `Builds up from daily ${r.name} closes saved since ${r.history_start} (${r.saved_days} day${r.saved_days === 1 ? "" : "s"} so far)`;
   }
@@ -160,10 +175,10 @@ function MarketTable({ rows, columns, selected, onSelect }) {
         {sorted.map((r) => (
           <tr
             key={r.key}
-            className={chartOf(r) === selected ? "active" : ""}
-            onClick={() => onSelect && onSelect(chartOf(r))}
-            style={r.error ? { opacity: 0.5 } : undefined}
-            title={r.error ? `${r.country}: ${r.error}` : undefined}
+            className={chartOf(r) && chartOf(r) === selected ? "active" : ""}
+            onClick={() => onSelect && chartOf(r) && onSelect(chartOf(r))}
+            style={{ ...(r.error ? { opacity: 0.5 } : {}), ...(chartOf(r) ? {} : { cursor: "default" }) }}
+            title={r.error ? `${r.country}: ${r.error}` : r.derived ? "Calculated indicator (no chart)" : undefined}
           >
             {columns.map((c) => (
               <td
@@ -221,8 +236,9 @@ export default function MarketsPanel({ markets, selected, onSelect }) {
         {macro.length > 0 && (
           <>
             <div style={sectionTitle}>
-              Macro <span className="muted" style={{ fontWeight: 400 }}>· currency, rates, fear and commodities
-                that move Asian stocks; changes are not coloured because a rise can be good or bad</span>
+              Macro <span className="muted" style={{ fontWeight: 400 }}>· currency, rates, fear, commodities, crypto
+                and market breadth that move Asian stocks; green = up, red = down, see "When it rises" for what that
+                means; bp = 0.01%, pt = percentage point</span>
             </div>
             <MarketTable rows={macro} columns={MACRO_COLUMNS} selected={selected} onSelect={onSelect} />
           </>

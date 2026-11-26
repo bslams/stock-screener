@@ -114,6 +114,23 @@ def _calculate_duration(date_str):
 
 
 STALE_STATEMENT_DAYS = 200   # older than ~2 quarters -> highlighted
+EARNINGS_SOON_DAYS = 14      # next report within 2 weeks -> highlighted
+
+
+def _earnings_cell(f: Optional[Dict]) -> str:
+    """<td> with the next earnings date ("~" = Yahoo's estimate); orange when
+    it is within EARNINGS_SOON_DAYS (beaten-down stocks often gap on the day)."""
+    f = f or {}
+    d = f.get("next_earnings")
+    parsed = _parse_date(d)
+    if not parsed:
+        return "<td style='color:#888'>-</td>"
+    days = (parsed - datetime.now().date()).days
+    title = "Next earnings report in {} day(s); {}".format(
+        days, "estimated by Yahoo" if f.get("earnings_estimate") else "confirmed")
+    style = "color:#d97706;font-weight:600" if days <= EARNINGS_SOON_DAYS else ""
+    return "<td style='{}' title='{}'>{}{}</td>".format(
+        style, html.escape(title), "~" if f.get("earnings_estimate") else "", html.escape(d))
 
 
 def _stmt_cell(f: Optional[Dict]) -> str:
@@ -185,7 +202,7 @@ def _table_header() -> str:
     return (
         "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th><th>Score</th>"
         "<th>Drawdown</th><th>Price</th><th>P/E (5y)</th><th>ROE% (5y)</th>"
-        "<th>Statement</th></tr>"
+        "<th>FCF yield (5y)</th><th>Statement</th><th>Earnings</th></tr>"
     )
 
 
@@ -205,7 +222,8 @@ def _render_row(m: Dict, f: Dict, new: bool = False) -> str:
         "<td style='color:#c00;text-align:right' title='{peak_title}'>{dd}%</td>"
         "<td style='text-align:right'>{price}</td>"
         "<td style='text-align:right'>{pe}</td>"
-        "<td style='text-align:right'>{roe}</td>{stmt}</tr>"
+        "<td style='text-align:right'>{roe}</td>"
+        "<td style='text-align:right'>{fcf}</td>{stmt}{earn}</tr>"
     ).format(
         symbol=html.escape(str(m.get("symbol", ""))),
         badge=NEW_BADGE if new else "",
@@ -216,7 +234,9 @@ def _render_row(m: Dict, f: Dict, new: bool = False) -> str:
         price=m.get("current", ""),
         pe=_cell(f.get("pe"), higher_is_better=False),
         roe=_cell(f.get("roe"), "%", higher_is_better=True),
+        fcf=_cell(f.get("fcf_yield"), "%", higher_is_better=True),
         stmt=_stmt_cell(f),
+        earn=_earnings_cell(f),
     )
 
 
@@ -241,7 +261,8 @@ def score_stock(m: Dict, f: Dict) -> Tuple[float, str]:
 
     We combine several components:
       - fundamentals (ROE, ROA, revenue, net profit): weight 0.5
-      - valuation & balance (PE low is better, D/E low is better): weight 0.25
+      - valuation & balance (P/E, P/BV, D/E low is better; free-cash-flow
+        yield high is better): weight 0.25
       - drawdown opportunity (bigger drawdown up to a point is more attractive): weight 0.25
 
     Returns:
@@ -276,8 +297,13 @@ def score_stock(m: Dict, f: Dict) -> Tuple[float, str]:
     pbv_score = 1.0 - _normalize(pbv if pbv is not None else 5.0, 0.0, 5.0)
     de_for_norm = de if (isinstance(de, (int, float)) and not math.isnan(de)) else 5.0
     de_score = 1.0 - _normalize(de_for_norm, 0.0, 3.0)
-    # Combine PE, P/BV, and D/E with weights (PE heavier)
-    valuation = max(0.0, min(1.0, 0.6 * pe_score + 0.3 * pbv_score + 0.1 * de_score))
+    # FCF yield: 0% (or cash burn / unknown) -> 0, 10%+ -> 1. Cash backs up
+    # the profit behind a low P/E (a cheap P/E with no cash is a value trap).
+    fcfy = cur("fcf_yield")
+    fcf_score = _normalize(fcfy if fcfy is not None else 0.0, 0.0, 10.0)
+    # Combine PE, P/BV, D/E and FCF yield with weights (PE heavier)
+    valuation = max(0.0, min(1.0, 0.45 * pe_score + 0.25 * pbv_score + 0.1 * de_score
+                             + 0.2 * fcf_score))
 
     # Drawdown: prefer some drawdown as opportunity but penalize extremely large drawdowns
     try:
@@ -577,23 +603,36 @@ _BP_KEYS = {"d1_pct", "wow_pct", "mom_pct", "ytd_pct", "yoy_pct"}
 
 
 def _change_cell(m: Dict, key: str, bold: bool = False) -> str:
-    """Macro change: no green/red (a rising VIX or dollar is bad for stocks);
-    a yield (change_unit "bp") shows basis points."""
-    if m.get("change_unit") == "bp" and key in _BP_KEYS:
-        v, text = m.get(key.replace("_pct", "_bp")), "{:+d} bp"
+    """Macro change, coloured like the market table (green up, red down);
+    a yield / the yield curve (change_unit "bp") shows basis points, breadth
+    (change_unit "pt") percentage points."""
+    unit = m.get("change_unit")
+    if unit in ("bp", "pt") and key in _BP_KEYS:
+        v = m.get(key.replace("_pct", "_" + unit))
+        text = "{:+d} bp" if unit == "bp" else "{:+.1f} pt"
     else:
         v, text = m.get(key), "{:+.2f}%"
     if not isinstance(v, (int, float)):
         return "<td style='text-align:right;color:#888'>-</td>"
-    arrow = "&#9650; " if v > 0 else "&#9660; " if v < 0 else ""
+    color = "#080" if v > 0 else "#c00" if v < 0 else "#444"
     weight = ";font-weight:600" if bold else ""
-    return "<td style='text-align:right{}'>{}{}</td>".format(
-        weight, arrow, text.format(int(v) if "bp" in text else v))
+    return "<td style='text-align:right;color:{}{}'>{}</td>".format(
+        color, weight, text.format(int(v) if "bp" in text else v))
+
+
+def _range_cell(m: Dict) -> str:
+    """52-week low - high, for calculated rows where "% from the high" means nothing."""
+    lo, hi = m.get("low_52w"), m.get("high_52w")
+    if not isinstance(lo, (int, float)) or not isinstance(hi, (int, float)):
+        return "<td style='text-align:right;color:#888'>-</td>"
+    return "<td style='text-align:right;color:#888' title='52-week low - high'>{:.2f}% &ndash; {:.2f}%</td>".format(lo, hi)
 
 
 def _macro_row(m: Dict) -> str:
     rsi = m.get("rsi")
-    level = _fmt(m.get("close"), "%" if m.get("change_unit") == "bp" else "")
+    level = _fmt(m.get("close"), "%" if m.get("change_unit") in ("bp", "pt") else "")
+    if m.get("key") == "curve" and isinstance(m.get("close"), (int, float)) and m["close"] < 0:
+        level = "<b style='color:#c00'>{}</b> (inverted)".format(level)
     return (
         "<tr><td>{kind}</td><td>{name}</td><td style='text-align:right'>{level}</td>{chg}"
         "<td style='text-align:right;{rsi_style}'>{rsi}</td>{ema}<td>{cdc}</td>"
@@ -602,8 +641,8 @@ def _macro_row(m: Dict) -> str:
             kind=html.escape(str(m.get("country", ""))),
             name=html.escape(str(m.get("name", ""))), level=level,
             chg="".join(_change_cell(m, k, bold=(k == "d1_pct"))
-                        for k in ("d1_pct", "wow_pct", "mom_pct", "ytd_pct", "yoy_pct",
-                                  "from_52w_high_pct")),
+                        for k in ("d1_pct", "wow_pct", "mom_pct", "ytd_pct", "yoy_pct"))
+            + (_range_cell(m) if m.get("derived") else _change_cell(m, "from_52w_high_pct")),
             rsi_style=_rsi_style(rsi), rsi=_fmt(rsi) if rsi is not None else "-",
             ema=_change_cell(m, "vs_ema200_pct"), cdc=_cdc_html(m.get("cdc_zone")),
             hint=html.escape(str(m.get("hint") or "")),
@@ -611,12 +650,14 @@ def _macro_row(m: Dict) -> str:
 
 
 def build_macro_html(rows) -> str:
-    """'Macro' sub-table of World Markets: FX, yields, VIX, commodities."""
+    """'Macro' sub-table of World Markets: FX, yields, VIX, commodities,
+    bitcoin, the US yield curve and S&P 500 breadth."""
     if not rows:
         return ""
     parts = ["<h3 style='margin:14px 0 2px'>Macro</h3>",
-             _desc("Currency, rates, fear and commodities that move Asian stocks. Changes are "
-                   "not coloured: a rise can be good or bad, see &ldquo;When it rises&rdquo;.")]
+             _desc("Currency, rates, fear, commodities, crypto and market breadth that move Asian "
+                   "stocks. Green = up, red = down; whether a rise is good for stocks: see "
+                   "&ldquo;When it rises&rdquo;.")]
     vix = next((m for m in rows if m.get("key") == "vix"), None)
     if vix and isinstance(vix.get("close"), (int, float)) and vix["close"] >= VIX_FEAR_LEVEL:
         parts.append("<p style='font-size:13px'><b style='color:#c00'>VIX {:.1f}</b>: fear is "
@@ -628,8 +669,16 @@ def build_macro_html(rows) -> str:
         "<th>RSI</th><th>vs EMA200</th><th>CDC</th><th>When it rises</th><th>Last bar</th></tr>")
     parts += [_macro_row(m) for m in rows]
     parts.append("</table>")
+    notes = []
     if any(m.get("change_unit") == "bp" for m in rows):
-        parts.append(_note("US 10Y yield changes are in basis points (1 bp = 0.01%)."))
+        notes.append("Yield and yield-curve changes are in basis points (1 bp = 0.01%).")
+    if any(m.get("change_unit") == "pt" for m in rows):
+        notes.append("Breadth = % of S&amp;P 500 stocks above their 200-day average; changes in "
+                     "percentage points (pt).")
+    if any(m.get("derived") for m in rows):
+        notes.append("Calculated rows show the 52-week range instead of the distance from the high.")
+    if notes:
+        parts.append(_note(" ".join(notes)))
     return "".join(parts)
 
 
@@ -728,7 +777,9 @@ def build_screener_html(screener: Dict, top: Optional[int] = None) -> str:
             for r in left) + ".")
     notes.append("Current = latest quarterly statement (Statement = quarter end; orange = "
                  "over 6 months old) at today's price; (5y) = average of the last 4&ndash;5 "
-                 "annual reports. Green = better than the average, red = worse. P/E is blank "
+                 "annual reports. FCF yield = free cash flow / market cap. Earnings = next "
+                 "report (~ = estimated; orange = within 2 weeks). "
+                 "Green = better than the average, red = worse. P/E is blank "
                  "for loss-makers.")
     parts.append(_note(" ".join(notes)))
     return "".join(parts)
@@ -871,8 +922,22 @@ def _summary_markets(markets: Dict) -> list:
     tnx = rows.get("us10y")
     if tnx and isinstance(tnx.get("close"), (int, float)):
         macro.append("US 10Y {:.2f}% ({})".format(tnx["close"], _signed(tnx.get("d1_bp"), " bp")))
+    btc = rows.get("btc")
+    if btc and isinstance(btc.get("close"), (int, float)):
+        macro.append("Bitcoin {:,.0f} ({})".format(btc["close"], _signed(btc.get("d1_pct"))))
+    curve = rows.get("curve")
+    if curve and isinstance(curve.get("close"), (int, float)) and curve["close"] < 0:
+        macro.append("<b style='color:#c00'>Yield curve inverted ({:.2f}%)</b>".format(curve["close"]))
     if macro:
         lines.append("<b>Macro</b>: " + " &middot; ".join(macro))
+    breadth = rows.get("breadth")
+    if breadth and isinstance(breadth.get("close"), (int, float)):
+        b = breadth["close"]
+        tag = (" <b style='color:#080'>(washed out)</b>" if b <= 20
+               else " <b style='color:#c00'>(stretched)</b>" if b >= 80 else "")
+        wk = breadth.get("wow_pt")
+        lines.append("<b>Breadth</b>: {:.0f}% of S&amp;P 500 above their 200-day average{}{}".format(
+            b, " ({:+.0f} pt this week)".format(wk) if isinstance(wk, (int, float)) else "", tag))
     return lines
 
 

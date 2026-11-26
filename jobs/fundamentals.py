@@ -1,6 +1,7 @@
 """Fetch fundamental metrics from Yahoo Finance and compute 5-year averages.
 
-Metrics: P/E, Debt/Equity, ROE %, ROA %, Net Profit. For each we return the
+Metrics: P/E, P/BV, Debt/Equity, ROE %, ROA %, revenue, net profit and
+free-cash-flow yield, plus the next earnings date. For each we return the
 current (trailing) value and a backward N-year average (default 5) computed
 from annual financial statements.
 
@@ -8,8 +9,10 @@ Yahoo's quoteSummary / fundamentals-timeseries endpoints require a cookie +
 crumb. Everything degrades gracefully to ``None`` if a value can't be fetched,
 so the screener never fails because of missing fundamentals.
 """
+import math
 import time
 from datetime import datetime, timezone
+from functools import lru_cache
 from typing import Optional, Dict, List, Tuple
 
 import requests
@@ -75,9 +78,12 @@ def _raw(node) -> Optional[float]:
     return None
 
 
+@lru_cache(maxsize=8)
 def _quote_summary(symbol: str) -> Dict:
+    """quoteSummary for a symbol; cached so the dilution check and the
+    fundamentals of the same stock share one request."""
     s, crumb = _session_and_crumb()
-    modules = "financialData,defaultKeyStatistics,summaryDetail"
+    modules = "financialData,defaultKeyStatistics,summaryDetail,calendarEvents"
     for host in ("query1", "query2"):
         url = "https://{}.finance.yahoo.com/v10/finance/quoteSummary/{}".format(
             host, symbol)
@@ -141,6 +147,7 @@ _QUARTERLY_TYPES = [
     "quarterlyDilutedEPS", "trailingDilutedEPS",
     "quarterlyStockholdersEquity", "quarterlyTotalAssets", "quarterlyTotalDebt",
     "quarterlyOrdinarySharesNumber", "quarterlyShareIssued",
+    "quarterlyFreeCashFlow", "trailingFreeCashFlow",
 ]
 
 
@@ -156,7 +163,74 @@ def _timeseries(symbol: str, years: int) -> Dict[str, List[Tuple[str, float]]]:
         "annualDilutedEPS",
         "annualOrdinarySharesNumber",
         "annualShareIssued",
+        "annualFreeCashFlow",
     ] + _QUARTERLY_TYPES, years)
+
+
+# --- stock splits ------------------------------------------------------------
+# Yahoo's prices are split-adjusted at once, but its statement series (EPS,
+# share counts) keep the pre-split per-share units until the figures are
+# restated, usually with the next report. SNDK's 8:1 split on 2026-11-20:
+# price 73.61 (post-split) / EPS TTM 125.61 (pre-split) = P/E 0.59 instead of ~5.
+_PER_SHARE_KEYS = ("quarterlyDilutedEPS", "trailingDilutedEPS", "annualDilutedEPS")
+_SHARE_COUNT_KEYS = ("quarterlyOrdinarySharesNumber", "annualOrdinarySharesNumber",
+                     "quarterlyShareIssued", "annualShareIssued")
+
+
+def pending_split(ts: Dict[str, List[Tuple[str, float]]], ks: Dict) -> Optional[Dict]:
+    """{"date", "ratio"} when Yahoo's statement figures are still in pre-split
+    units for the latest split, else None.
+
+    Pre-split units = the last share count reported before the split is closer
+    to today's share count / ratio than to today's share count (so a split that
+    Yahoo has already restated is never applied twice)."""
+    factor = str(ks.get("lastSplitFactor") or "")
+    when = _raw(ks.get("lastSplitDate"))
+    try:
+        num, den = (float(x) for x in factor.split(":"))
+        ratio = num / den
+    except (ValueError, ZeroDivisionError):
+        return None
+    if not when or ratio <= 0 or abs(math.log(ratio)) < math.log(1.05):
+        return None
+    date = datetime.fromtimestamp(when, tz=timezone.utc).strftime("%Y-%m-%d")
+    now = _raw(ks.get("sharesOutstanding")) or _raw(ks.get("impliedSharesOutstanding"))
+    before = sorted((d, v) for key in _SHARE_COUNT_KEYS for d, v in ts.get(key, [])
+                    if d < date and v and v > 0)
+    if not now or not before:
+        return None
+    x = math.log(now / before[-1][1])
+    if abs(x - math.log(ratio)) >= abs(x):
+        return None
+    return {"date": date, "ratio": round(ratio, 6)}
+
+
+def apply_split(ts: Dict[str, List[Tuple[str, float]]], split: Optional[Dict]) -> None:
+    """Restate pre-split per-share figures and share counts in today's units."""
+    if not split:
+        return
+    date, r = split["date"], split["ratio"]
+    for key in _PER_SHARE_KEYS:
+        if key in ts:
+            ts[key] = [(d, v / r if d < date else v) for d, v in ts[key]]
+    for key in _SHARE_COUNT_KEYS:
+        if key in ts:
+            ts[key] = [(d, v * r if d < date else v) for d, v in ts[key]]
+
+
+def next_earnings(qs: Dict, today: Optional[str] = None) -> Dict:
+    """{"date", "estimate"} of the next earnings report from quoteSummary
+    calendarEvents (estimate = Yahoo's guess, not yet confirmed by the
+    company), or {} when none is scheduled on or after today."""
+    ev = ((qs.get("calendarEvents") or {}).get("earnings") or {})
+    today = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    dates = sorted(datetime.fromtimestamp(t, tz=timezone.utc).strftime("%Y-%m-%d")
+                   for t in (_raw(x) for x in ev.get("earningsDate") or []) if t)
+    upcoming = [d for d in dates if d >= today]
+    if not upcoming:
+        return {}
+    est = ev.get("isEarningsDateEstimate")
+    return {"date": upcoming[0], "estimate": bool(est) if est is not None else None}
 
 
 def _days_between(a: str, b: str) -> int:
@@ -196,6 +270,7 @@ def latest_statement(ts: Dict[str, List[Tuple[str, float]]], ks: Dict) -> Dict:
         "net_income_ttm": _ttm(ts.get("quarterlyNetIncome", []), ts.get("trailingNetIncome", []), end),
         "revenue_ttm": _ttm(ts.get("quarterlyTotalRevenue", []), ts.get("trailingTotalRevenue", []), end),
         "eps_ttm": _ttm(ts.get("quarterlyDilutedEPS", []), ts.get("trailingDilutedEPS", []), end),
+        "fcf_ttm": _ttm(ts.get("quarterlyFreeCashFlow", []), ts.get("trailingFreeCashFlow", []), end),
         "equity": at("quarterlyStockholdersEquity"),
         "assets": at("quarterlyTotalAssets"),
         "debt": at("quarterlyTotalDebt"),
@@ -229,6 +304,9 @@ def fetch_shares_series(symbol: str, years: int = 10) -> List[Tuple[str, float]]
         "quarterlyShareIssued",
         "annualShareIssued",
     ], years)
+    # A split is not a capital increase: restate older counts in today's units.
+    ks = _quote_summary(symbol).get("defaultKeyStatistics", {}) or {}
+    apply_split(data, pending_split(data, ks))
     for key in ("quarterlyOrdinarySharesNumber", "annualOrdinarySharesNumber",
                 "quarterlyShareIssued", "annualShareIssued"):
         if data.get(key):
@@ -282,6 +360,8 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
     ks = qs.get("defaultKeyStatistics", {}) or {}
 
     ts = _timeseries(symbol, years)
+    split = pending_split(ts, ks)
+    apply_split(ts, split)
 
     # --- Current values: latest quarterly statement + latest price ---------
     # Same definitions as the annual averages below (ROE = net income /
@@ -300,6 +380,11 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
     q_eq, q_sh = st.get("equity"), st.get("shares")
     q_ni, q_eps = st.get("net_income_ttm"), st.get("eps_ttm")
     q_debt, q_assets = st.get("debt"), st.get("assets")
+    # Free-cash-flow yield = FCF (TTM) / market cap, in %. Negative = burning cash.
+    mcap = price * q_sh if (price and q_sh) else _raw(sd.get("marketCap"))
+    fcf_cur = st.get("fcf_ttm")
+    fcfy_cur = fcf_cur / mcap * 100.0 if (fcf_cur is not None and mcap) else None
+    earnings = next_earnings(qs)
 
     def yahoo_pct(node):           # Yahoo fractions / percents -> %
         v = _raw(node)
@@ -341,6 +426,7 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
     ta = _by_date(ts.get("annualTotalAssets", []))
     td = _by_date(ts.get("annualTotalDebt", []))
     eps = _by_date(ts.get("annualDilutedEPS", []))
+    fcf = _by_date(ts.get("annualFreeCashFlow", []))
     # Shares outstanding per fiscal year -> book value per share for P/BV.
     shares = _by_date(ts.get("annualOrdinarySharesNumber", []))
     if not shares:
@@ -349,7 +435,7 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
     dates = sorted(ni.keys())[-years:] if ni else []
 
     roe_hist, roa_hist, de_hist, np_hist, pe_hist, rev_hist = [], [], [], [], [], []
-    pbv_hist = []
+    pbv_hist, fcfy_hist = [], []
     for d in dates:
         n = ni.get(d)
         r = rev.get(d)
@@ -375,6 +461,8 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
         price = _price_on(price_df, d)
         if ep and ep > 0 and price:
             pe_hist.append(price / ep)
+        if price and sh and fcf.get(d) is not None:
+            fcfy_hist.append(fcf[d] / (price * sh) * 100.0)
         if price and e and sh:
             bvps = e / sh
             if bvps > 0:
@@ -405,6 +493,10 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
         "roa": pack(roa_cur, _mean(roa_hist)),
         "revenue": pack(rev_cur, _mean(rev_hist)),
         "net_profit": pack(np_cur, _mean(np_hist)),
+        "fcf_yield": pack(fcfy_cur, _mean(fcfy_hist)),
+        # Next quarterly report: big drawdown stocks often gap on the day.
+        "next_earnings": earnings.get("date"),
+        "earnings_estimate": earnings.get("estimate"),
         # Yahoo's free annual series usually holds 4 fiscal years, so the
         # "5y" average is in practice the last 4 annual reports.
         "years": len(dates),
@@ -414,6 +506,9 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
         # behind the average.
         "statement_date": statement_date,
         "avg_period": "{}..{}".format(dates[0], dates[-1]) if dates else None,
+        # Set while Yahoo's per-share figures predate the latest split; the
+        # website's chart applies the same restatement to its EPS / book value.
+        "split": split,
     }
 
 

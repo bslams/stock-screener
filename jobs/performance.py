@@ -239,6 +239,38 @@ def write_movers(payload: Dict) -> None:
         movers["as_of"], movers["prev_date"]))
 
 
+# Days of breadth history kept in data/breadth.json (enough for 1Y / YTD).
+BREADTH_DAYS = 400
+
+
+def build_breadth(close: pd.DataFrame, window: int = 200) -> Dict:
+    """Daily % of stocks closing above their `window`-day simple average.
+    A stock counts from its 200th close; days where fewer than half the
+    symbols have a 200-day average yet are dropped."""
+    sma = close.rolling(window, min_periods=window).mean()
+    valid = sma.notna() & close.notna()
+    count = valid.sum(axis=1)
+    above = ((close > sma) & valid).sum(axis=1)
+    keep = count >= max(1, close.shape[1] // 2)
+    pct = (above[keep] / count[keep] * 100.0).round(1).tail(BREADTH_DAYS)
+    return {
+        "generated_at": pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M UTC"),
+        "window": window,
+        "symbols": int(count.iloc[-1]) if len(count) else 0,
+        "series": [{"date": d.strftime("%Y-%m-%d"), "pct": float(v)} for d, v in pct.items()],
+    }
+
+
+def write_breadth(close: pd.DataFrame) -> None:
+    import json
+
+    out = build_breadth(close)
+    config.BREADTH_JSON.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    last = out["series"][-1] if out["series"] else {}
+    print("[performance] breadth {}: {}% of {} above the 200-day average -> {}".format(
+        last.get("date"), last.get("pct"), out["symbols"], config.BREADTH_JSON))
+
+
 def main(argv: List[str]) -> None:
     config.ensure_dirs()
     # --no-store: build data/movers.json only and skip the Redis upload, so a
@@ -261,6 +293,10 @@ def main(argv: List[str]) -> None:
         write_movers(payload)
     except Exception as exc:  # noqa: BLE001
         print("[performance] movers summary failed: {}".format(exc))
+    try:
+        write_breadth(close)
+    except Exception as exc:  # noqa: BLE001
+        print("[performance] breadth failed: {}".format(exc))
     try:
         rebound_signals.write(close, volume)
     except Exception as exc:  # noqa: BLE001

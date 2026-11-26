@@ -119,3 +119,19 @@ export function derivedPB(closes, bvpsStepped) {
     return b != null && b > 0 ? Math.round((c / b) * 100) / 100 : null;
   });
 }
+
+// Yahoo's per-share statement figures lag a stock split (prices are adjusted
+// at once). The screener records such a split in fundamentals.split
+// ({date, ratio}); restate EPS and book value per share dated before it.
+export function applySplit(v, split) {
+  if (!v || !split?.ratio || !split?.date) return v;
+  const fix = (arr) => (arr || []).map((p) => (p.time < split.date
+    ? { time: p.time, value: Math.round((p.value / split.ratio) * 10000) / 10000 } : p));
+  return {
+    ...v,
+    eps_quarterly: fix(v.eps_quarterly),
+    eps_annual: fix(v.eps_annual),
+    eps_ttm: fix(v.eps_ttm),
+    bvps: fix(v.bvps),
+  };
+}
