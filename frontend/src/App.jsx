@@ -14,6 +14,7 @@ const DEFAULT_CRITERIA = {
   emaFast: 50,
   emaSlow: 200,
   vpvrRows: 100,
+  vpvr: true, // volume profile bars on the right of the price chart
   rsiPeriod: 14,
   cdcActionZone: false, // colors candles by CDC Action Zone (EMA12/26) zone
   statementMarkers: true, // Q / FY icons on the price chart at statement dates

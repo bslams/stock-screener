@@ -312,6 +312,25 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
       drawVPVR(objs.current, vpvrCanvasRef.current, host.price.current, criteriaRef.current, dataRef.current);
     charts.price.timeScale().subscribeVisibleLogicalRangeChange(redrawVPVR);
 
+    // lightweight-charts has no "price scale changed" event: dragging / zooming
+    // the price axis or auto-scale moving it would leave the bars behind. Each
+    // frame, check where two fixed prices land on screen and redraw when the
+    // mapping (or the pane size) changed. Cheap: two coordinate lookups a frame.
+    let vpvrKey = "";
+    let vpvrFrame = 0;
+    const watchPriceScale = () => {
+      vpvrFrame = requestAnimationFrame(watchPriceScale);
+      const o = objs.current;
+      const el = host.price.current;
+      if (!o.s?.candle || !el) return;
+      const key = `${o.s.candle.priceToCoordinate(100)}|${o.s.candle.priceToCoordinate(1000)}|${el.clientWidth}|${el.clientHeight}`;
+      if (key !== vpvrKey) {
+        vpvrKey = key;
+        redrawVPVR();
+      }
+    };
+    vpvrFrame = requestAnimationFrame(watchPriceScale);
+
     // Size every visible pane from its flex wrapper; re-align ranges when a
     // pane becomes visible again (hidden panes keep their chart instance).
     const applySizes = () => {
@@ -337,6 +356,7 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
     applySizes();
 
     return () => {
+      cancelAnimationFrame(vpvrFrame);
       ro.disconnect();
       list.forEach((c) => c.remove());
       objs.current = {};
@@ -441,7 +461,7 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
       o.applySizes && o.applySizes();
       o.redrawVPVR && o.redrawVPVR();
     });
-  }, [panes, isMarket, priceWeight, expanded, criteria.vpvrRows]);
+  }, [panes, isMarket, priceWeight, expanded, criteria.vpvrRows, criteria.vpvr]);
 
   // ---- drag the divider under the price pane to resize it ----
   const startPriceDrag = (e) => {
@@ -622,6 +642,15 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
             >
               CDC
             </button>
+            <button
+              type="button"
+              className={criteria.vpvr !== false ? "on" : ""}
+              aria-pressed={criteria.vpvr !== false}
+              title={`${criteria.vpvr !== false ? "Hide" : "Show"} volume profile (VPVR): volume traded at each price in the visible range, green = up bars, red = down bars`}
+              onClick={() => onCriteriaChange && onCriteriaChange({ vpvr: criteria.vpvr === false })}
+            >
+              VPVR
+            </button>
           </div>
 
           <div className="seg" role="group" aria-label="Timeframe">
@@ -711,7 +740,9 @@ export default function ChartView({ data, criteria, onTimeframeChange, onCriteri
         <div className="pane-label">{legends.price}</div>
         <div ref={wrap.price} className="pane" style={{ flex: `${priceWeight} 1 0`, minHeight: 160, position: "relative" }}>
           <div ref={host.price} />
-          <canvas ref={vpvrCanvasRef} style={{ position: "absolute", top: 0, left: 0, pointerEvents: "none" }} />
+          {/* Above lightweight-charts' own canvases (z-index 1-2, opaque background),
+              or the volume profile is drawn but hidden behind the chart. */}
+          <canvas ref={vpvrCanvasRef} style={{ position: "absolute", top: 0, left: 0, pointerEvents: "none", zIndex: 3 }} />
         </div>
 
         {shownPanes.length > 0 && (
@@ -765,13 +796,18 @@ function drawVPVR(o, canvas, container, criteria, data) {
   const h = container.clientHeight;
   if (!w || !h) return;
   const dpr = window.devicePixelRatio || 1;
-  canvas.width = w * dpr;
-  canvas.height = h * dpr;
-  canvas.style.width = w + "px";
-  canvas.style.height = h + "px";
+  // Whole device pixels: a fractional backing size makes the browser rescale
+  // the canvas, which blurs every bar.
+  const cw = Math.round(w * dpr);
+  const ch = Math.round(h * dpr);
+  if (canvas.width !== cw) canvas.width = cw;
+  if (canvas.height !== ch) canvas.height = ch;
+  canvas.style.width = cw / dpr + "px";
+  canvas.style.height = ch / dpr + "px";
   const ctx = canvas.getContext("2d");
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, w, h);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+  if (criteria.vpvr === false) return;
 
   // Scope VPVR to the visible range only.
   let visible = data.candles;
@@ -786,25 +822,55 @@ function drawVPVR(o, canvas, container, criteria, data) {
 
   const { bins, max } = vpvr(visible, criteria.vpvrRows);
   if (!bins.length || !max) return;
-  const maxBarW = w * 0.22;
-  const barH = Math.max(1, (h / bins.length) * 0.9);
+
+  // Plot area only (not over the price axis or the time axis).
+  let axisW = 0;
+  let timeH = 0;
+  try {
+    axisW = o.charts.price.priceScale("right").width() || 0;
+    timeH = o.charts.price.timeScale().height() || 0;
+  } catch {}
+  const plotW = Math.max(0, w - axisW);
+  const plotH = Math.max(0, h - timeH);
+
+  // Draw in device pixels with whole-pixel edges so bars stay sharp.
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, Math.round(plotW * dpr), Math.round(plotH * dpr));
+  ctx.clip();
+
+  const maxBarW = plotW * 0.22 * dpr;
+  // Bars grow leftwards from the right edge of the plot (next to the price axis).
+  const rightX = Math.round(plotW * dpr);
+  // Each bar spans exactly its price bucket, so it follows the price scale
+  // when the axis is stretched, squeezed or scrolled.
+  const half = bins.length > 1 ? (bins[1].price - bins[0].price) / 2 : 0;
+  const UP = "rgba(38, 162, 105, 0.55)";
+  const DOWN = "rgba(224, 27, 36, 0.55)";
 
   for (const b of bins) {
     if (!b.volume) continue;
-    const y = o.s.candle.priceToCoordinate(b.price);
-    if (y == null) continue;
-    let x = 0;
-    if (b.upVol > 0) {
-      const bw = (b.upVol / max) * maxBarW;
-      ctx.fillStyle = "#26a269";
-      ctx.fillRect(x, y - barH / 2, bw, barH);
-      x += bw;
+    const yA = o.s.candle.priceToCoordinate(b.price + half);
+    const yB = o.s.candle.priceToCoordinate(b.price - half);
+    if (yA == null || yB == null) continue;
+    let top = Math.round(Math.min(yA, yB) * dpr);
+    let bottom = Math.round(Math.max(yA, yB) * dpr);
+    if (bottom - top >= 3 * dpr) bottom -= Math.round(dpr); // 1px gap between rows
+    if (bottom <= top) bottom = top + 1;
+    if (bottom < 0 || top > plotH * dpr) continue;
+    const barH = bottom - top;
+    const upW = Math.round((b.upVol / max) * maxBarW);
+    const downW = Math.round((b.downVol / max) * maxBarW);
+    if (upW > 0) {
+      ctx.fillStyle = UP;
+      ctx.fillRect(rightX - upW, top, upW, barH);
     }
-    if (b.downVol > 0) {
-      const bw = (b.downVol / max) * maxBarW;
-      ctx.fillStyle = "#e01b24";
-      ctx.fillRect(x, y - barH / 2, bw, barH);
+    if (downW > 0) {
+      ctx.fillStyle = DOWN;
+      ctx.fillRect(rightX - upW - downW, top, downW, barH);
     }
   }
+  ctx.restore();
 }
 
