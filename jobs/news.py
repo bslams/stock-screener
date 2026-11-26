@@ -84,57 +84,14 @@ def summarize(text: str, max_words: int = config.SUMMARY_MAX_WORDS) -> str:
 
 
 def _get_article_summary(url: str, title: str) -> str:
-    """Try to fetch and summarize article content from URL if available."""
+    """Extractive summary of the article page, fetched honestly (plain bot
+    User-Agent, robots.txt respected; blocked sites are skipped, never worked
+    around). Falls back to the title."""
     if not url or not title:
         return ""
-    try:
-        import requests as req_module
-        # Add sophisticated headers to bypass blocking
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-            "Accept-Language": "en-US,en;q=0.9",
-            "Accept-Encoding": "gzip, deflate",
-            "Cache-Control": "no-cache",
-            "Pragma": "no-cache",
-            "Referer": "https://www.google.com/",
-        }
-        resp = req_module.get(url, timeout=5, headers=headers)
-
-        # Skip if rate-limited or forbidden (fallback to title)
-        if resp.status_code in (403, 429):
-            return title
-
-        if resp.status_code == 200:
-            from bs4 import BeautifulSoup
-            soup = BeautifulSoup(resp.content, "html.parser")
-            # Remove script and style elements
-            for elem in soup(["script", "style"]):
-                elem.decompose()
-
-            # Try common content selectors - more comprehensive list
-            selectors = (
-                "article", "main", "[role='main']", ".article-content", ".content",
-                ".article-body", ".story-body", ".entry-content", ".post-content",
-                "div.news-wrapper", "div.article", "[data-content]", ".text"
-            )
-            for selector in selectors:
-                elem = soup.select_one(selector)
-                if elem:
-                    text = elem.get_text(separator=" ", strip=True)
-                    if text and len(text) > 50:  # Only use if substantial content
-                        return summarize(text)
-
-            # Fallback: try to extract all paragraphs
-            paragraphs = soup.find_all("p")
-            if paragraphs:
-                text = " ".join(p.get_text(strip=True) for p in paragraphs[:10])
-                if text and len(text) > 50:
-                    return summarize(text)
-    except Exception:  # noqa: BLE001
-        pass
-    # Final fallback: use title as summary (ensures non-empty content)
-    return title
+    from .ai_news import fetch_article
+    got = fetch_article(url)
+    return summarize(got["text"]) if got["text"] else title
 
 
 # Named finance sources. Investing.com and Yahoo are the primary two; the rest
@@ -371,6 +328,12 @@ def gather_news() -> Dict:
 def main() -> None:
     config.ensure_dirs()
     data = gather_news()
+    try:
+        from . import ai_news
+        data["ai"] = ai_news.build(data)
+    except Exception as exc:  # noqa: BLE001  (AI is optional; never block the email)
+        print("[news] AI summary failed: {}".format(exc))
+        data["ai"] = None
     config.NEWS_JSON.write_text(json.dumps(data, indent=2), encoding="utf-8")
     counts = ", ".join("{}: {}".format(s["source"], len(s["items"]))
                        for s in data["sections"])

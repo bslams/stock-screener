@@ -46,6 +46,64 @@ function Section({ title, items }) {
   );
 }
 
+// AI summaries (jobs/ai_news.py): 1) a brief across all ranked stories,
+// 2) a short summary under each of the top 10.
+function AiNews({ ai }) {
+  const stories = ai.stories || [];
+  const detailed = stories.filter((s) => s.summary);
+  const rest = stories.filter((s) => !s.summary);
+  return (
+    <>
+      {ai.brief && ai.brief.length > 0 && (
+        <div className="ai-brief">
+          <h3>
+            Today in brief{" "}
+            <span style={{ fontWeight: 400, color: "var(--muted)" }}>
+              · AI, from the top {stories.length} stories; numbers = story ranks below
+            </span>
+          </h3>
+          <ul>
+            {ai.brief.map((b, i) => <li key={i}>{b}</li>)}
+          </ul>
+          {ai.takeaway && <div><b>Takeaway:</b> {ai.takeaway}</div>}
+        </div>
+      )}
+      <h3>Top {detailed.length} stories (AI summary)</h3>
+      <ol className="ai-stories">
+        {detailed.map((s) => (
+          <li key={s.rank}>
+            <a href={s.link} target="_blank" rel="noreferrer">{s.title}</a>{" "}
+            <span className="muted" style={{ fontSize: 11 }}>({(s.sources || []).slice(0, 3).join(", ")})</span>
+            {s.basis !== "article" && (
+              <span
+                className="ai-basis"
+                title="The article could not be read (blocked or paywalled); this summary is from the headline and RSS text only"
+              >
+                headline only
+              </span>
+            )}
+            <p>{s.summary}</p>
+          </li>
+        ))}
+      </ol>
+      {rest.length > 0 && (
+        <p>
+          Also in the brief:{" "}
+          {rest.map((s, i) => (
+            <span key={s.rank}>
+              {i > 0 && " · "}
+              {s.rank}. <a href={s.link} target="_blank" rel="noreferrer" style={{ fontWeight: 400 }}>{s.title}</a>
+            </span>
+          ))}
+        </p>
+      )}
+      <p style={{ fontSize: 11 }}>
+        AI summaries ({ai.model || "Google Gemini"}, {ai.generated_at}) can contain mistakes; open the story to check.
+      </p>
+    </>
+  );
+}
+
 export default function NewsPanel({ news }) {
   if (!news) return null;
 
@@ -65,6 +123,7 @@ export default function NewsPanel({ news }) {
           Ranked by {news.ranking}
         </p>
       )}
+      {news.ai && news.ai.stories && news.ai.stories.length > 0 && <AiNews ai={news.ai} />}
       {sections.map((sec) => (
         <Section
           key={sec.source}

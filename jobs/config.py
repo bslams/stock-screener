@@ -108,6 +108,15 @@ EMAIL_NEWS_TOP = _get_int("EMAIL_NEWS_TOP", 8)
 SITE_URL = _get("SITE_URL", "")
 SUMMARY_MAX_WORDS = _get_int("SUMMARY_MAX_WORDS", 100)
 
+# AI news summaries (jobs/ai_news.py, Google Gemini free tier). Without the key
+# the email / site keep the plain headline list.
+GEMINI_API_KEY = _get("GEMINI_API_KEY", "")
+# "-latest" follows Google's current Flash; when busy or retired, ai_news falls
+# back to the newest Flash, then Flash-Lite.
+GEMINI_MODEL = _get("GEMINI_MODEL", "gemini-flash-latest")
+AI_NEWS_STORIES = _get_int("AI_NEWS_STORIES", 15)   # stories in the overall brief
+AI_NEWS_DETAILED = _get_int("AI_NEWS_DETAILED", 10)  # top stories summarised one by one
+
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.
 YAHOO_RSS = _get(

@@ -824,7 +824,7 @@ def top_news(news: Dict, n: int) -> list:
     carried them, then by keyword popularity (news.json). At most
     NEWS_PER_FEED stories from the same feed and NEWS_PER_TOPIC per topic (a
     story's topic = its keyword used by the most headlines today).
-    Each: {title, link, sources, popularity}."""
+    Each: {title, link, links (every outlet's link), sources, popularity}."""
     sections = news.get("sections") or [
         {"source": "Investing.com", "items": news.get("investing", [])},
         {"source": "Yahoo Finance", "items": news.get("yahoo", [])}]
@@ -838,8 +838,11 @@ def top_news(news: Dict, n: int) -> list:
         if same:
             if source and source not in same["sources"]:
                 same["sources"].append(source)
+            if it.get("link") and it["link"] not in same["links"]:
+                same["links"].append(it["link"])
             continue
         stories.append({"title": title, "link": it.get("link") or "", "words": words,
+                        "links": [it["link"]] if it.get("link") else [],
                         "feed": it.get("source") or "",
                         "sources": [source] if source else [],
                         "popularity": it.get("popularity") or 0})
@@ -862,7 +865,55 @@ def top_news(news: Dict, n: int) -> list:
     return picked
 
 
-def build_news_html(stories: list) -> str:
+def build_ai_news_html(ai: Dict) -> str:
+    """Top News with AI summaries: (1) a brief across all ranked stories,
+    (2) a short summary under each of the top AI_NEWS_DETAILED stories."""
+    stories = ai.get("stories") or []
+    parts = ["<hr><h2>Top News</h2>", _desc(
+        "The most-covered market stories of the last day across Investing.com, Yahoo "
+        "Finance, MarketWatch, CNBC and Google News, summarised by AI.")]
+    if ai.get("brief"):
+        parts.append("<div style='background:#f3f6fb;border-left:3px solid #2563eb;"
+                     "padding:8px 12px;margin:6px 0 10px;font-size:13px'>"
+                     "<b>Today in brief</b> <span style='color:#888;font-size:11px'>"
+                     "(AI, from the top {} stories; numbers = story ranks below)</span>"
+                     "<ul style='margin:4px 0;padding-left:18px'>".format(len(stories)))
+        for b in ai["brief"]:
+            parts.append("<li style='margin:3px 0'>{}</li>".format(html.escape(b)))
+        parts.append("</ul>")
+        if ai.get("takeaway"):
+            parts.append("<div style='margin-top:4px'><b>Takeaway:</b> {}</div>".format(
+                html.escape(ai["takeaway"])))
+        parts.append("</div>")
+    detailed = [st for st in stories if st.get("summary")]
+    rest = [st for st in stories if not st.get("summary")]
+    parts.append("<h3 style='margin:10px 0 4px;font-size:14px'>Top {} stories</h3>"
+                 "<ol style='margin:4px 0;padding-left:22px;font-size:13px'>".format(len(detailed)))
+    for st in detailed:
+        basis = ("" if st.get("basis") == "article" else
+                 " <span style='color:#d97706;font-size:11px' title='The article could not be "
+                 "read (blocked or paywalled); summary is from the headline and RSS text'>"
+                 "[headline only]</span>")
+        parts.append("<li style='margin:6px 0'><a href='{}'><b>{}</b></a> <span style='color:#888;"
+                     "font-size:11px'>({})</span>{}<br><span style='color:#333'>{}</span></li>".format(
+                         html.escape(st["link"], quote=True), html.escape(st["title"]),
+                         html.escape(", ".join(st["sources"][:3])), basis,
+                         html.escape(st["summary"])))
+    parts.append("</ol>")
+    if rest:
+        parts.append("<div style='font-size:12px;color:#555;margin-top:6px'>Also in the brief: ")
+        parts.append(" &middot; ".join(
+            "{}. <a href='{}'>{}</a>".format(st["rank"], html.escape(st["link"], quote=True),
+                                             html.escape(st["title"])) for st in rest))
+        parts.append("</div>")
+    parts.append(_note("AI summaries (Google Gemini) can contain mistakes; open the story to check. "
+                       "[headline only] = the site blocked reading the article."))
+    return "".join(parts)
+
+
+def build_news_html(stories: list, ai: Optional[Dict] = None) -> str:
+    if ai and ai.get("stories"):
+        return build_ai_news_html(ai)
     parts = ["<hr><h2>Top News</h2>", _desc(
         "The most-covered market stories of the last day across Investing.com, Yahoo "
         "Finance, MarketWatch, CNBC and Google News. Sources in brackets.")]
@@ -1008,7 +1059,7 @@ def build_html(screener: Dict, news: Dict, movers: Optional[Dict] = None,
         build_markets_html(markets or {}),
         build_screener_html(screener),
         build_movers_html(movers or {}, screener),
-        build_news_html(stories),
+        build_news_html(stories, (news or {}).get("ai")),
     ]
     if config.SITE_URL:
         parts.append(_note("Charts, full tables and every news source:"
