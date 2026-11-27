@@ -1,13 +1,80 @@
 {
-  "generated_at": "2026-11-27 14:11 UTC",
-  "as_of": "2026-11-25",
+  "generated_at": "2026-11-27 22:07 UTC",
+  "as_of": "2026-11-27",
   "stocks_scanned": 503,
-  "count_bottoming": 0,
-  "count_alerts": 0,
+  "count_bottoming": 1,
+  "count_alerts": 1,
   "plan": {
     "take_profit_pct": 30,
     "stop_loss_pct": 35,
     "max_hold_days": 250
   },
-  "signals": []
+  "signals": [
+    {
+      "symbol": "COIN",
+      "name": "Coinbase",
+      "sector": "Financials",
+      "tier": "Good",
+      "date": "2026-11-27",
+      "close": 107.04,
+      "drawdown_pct": 61.4,
+      "rsi": 32.0,
+      "triggers": [
+        "rsi_cross"
+      ],
+      "points": [
+        "very_deep",
+        "long_term_winner"
+      ],
+      "point_labels": [
+        "Drop \u2265 50%",
+        "Above 3y-ago price"
+      ],
+      "fund_score": 3,
+      "fund_available": 6,
+      "take_profit": 139.15,
+      "stop_loss": 69.58,
+      "fundamentals": {
+        "pe": {
+          "current": null,
+          "avg5": 183.9188
+        },
+        "pbv": {
+          "current": 2.0329,
+          "avg5": 4.7905
+        },
+        "de": {
+          "current": 0.4939,
+          "avg5": 0.5252
+        },
+        "roe": {
+          "current": -5.0331,
+          "avg5": -3.2495
+        },
+        "roa": {
+          "current": -2.562,
+          "avg5": 3.3516
+        },
+        "revenue": {
+          "current": 5629761000.0,
+          "avg5": 5011986000.0
+        },
+        "net_profit": {
+          "current": -701621000.0,
+          "avg5": 327328750.0
+        },
+        "fcf_yield": {
+          "current": 4.9726,
+          "avg5": -2.3633
+        },
+        "next_earnings": "2027-02-11",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null
+      }
+    }
+  ]
 }
