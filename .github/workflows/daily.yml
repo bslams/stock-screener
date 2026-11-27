@@ -61,6 +61,8 @@ jobs:
           AI_SOCIAL: ${{ vars.AI_SOCIAL }}
           AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
           AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          AI_SOCIAL_POINTS: ${{ vars.AI_SOCIAL_POINTS }}
+          AI_SOCIAL_TAGS: ${{ vars.AI_SOCIAL_TAGS }}
           AI_SOCIAL_SERIES: ${{ vars.AI_SOCIAL_SERIES }}
           NEWS_MIN_WORLD: ${{ vars.NEWS_MIN_WORLD }}
           NEWS_MIN_CRYPTO: ${{ vars.NEWS_MIN_CRYPTO }}

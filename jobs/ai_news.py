@@ -212,23 +212,50 @@ STORIES:
 """
 
 SOCIAL_PROMPT = """
-Also add a "social" key: a draft for a Facebook / TikTok post about today's news,
-written in {lang} in the "social" style.
+Also add a "social" key: a Facebook / TikTok post about today's news, written in
+{lang} in the "social" style. Only the first two lines show before "See more", so
+they must make a scrolling investor stop and want to read on.
 "social": {{
-  "hook": "catchy first line, max ~12 words, built on today's biggest theme or a contrast between stories",
-  "points": [{{"id": 1, "text": "one short line, max ~20 words, about story 1"}}],
-  "takeaway": "one short sentence: what it means overall",
-  "question": "one genuine question for readers to discuss in the comments (about the news, not about trading)",
+  "hook": "first line, max ~12 words: the most surprising fact, a striking number or a contrast
+           between today's stories (e.g. 'X is up, but Y is worrying'); it must be true and
+           the post must answer it - no clickbait",
+  "hook_icon": "one of: {icons}",
+  "subhook": "second line, max ~14 words: why an ordinary investor should care today",
+  "points": [{{"id": 1, "icon": "one of: {icons}",
+              "title": "the fact, max ~14 words, with its key number if the story has one",
+              "why": "max ~16 words: what it means / why it matters, in plain words, only from
+                      the story text; empty string if the text doesn't support it"}}],
+  "takeaway": "one short sentence tying the points together",
+  "question": "one specific question that is easy to answer in a few words, asking readers'
+               opinion or experience about the news (two clear sides to pick from is fine);
+               not about buying or selling",
   "tiktok_hook": "big on-screen text for the first 3 seconds of a video, max ~8 words",
   "tiktok_caption": "one or two short lines for the TikTok caption, ending with a question",
-  "hashtags": ["#3 to #6 hashtags, no spaces"]
+  "hashtags": ["#3 to #5 hashtags in {lang}, no spaces: one or two broad ones plus today's topics"],
+  "hashtags_en": ["#2 to #4 English hashtags for the topics of today's points, no spaces,
+                  e.g. #Stocks #Gold #Crypto #Bitcoin #Bonds #Oil #Fed #InterestRates #AI #Tech
+                  #China; only topics that are in the points"]
 }}
-"points": the 3 to 5 most important stories, most important first; ids from the STORIES list.
+"points": exactly {n_points} stories (fewer only if the STORIES list is shorter), most
+important first, each about a different story; ids from the STORIES list.
 Include at least one "category: world" or "category: crypto" story when there is one.
-Social rules: exciting wording is fine but the facts must not change (no "crash" for a small fall);
+Write like a friend explaining the news: short, punchy, conversational lines, no jargon
+(or explain it in a few words).
+Social rules: exciting wording is fine but the facts must not change (no "crash" for a small fall;
+nothing scarier or more certain than the story: "could hurt" stays "could", not "will smash");
+no time spans, numbers or causes the story text doesn't give;
 a point about a "basis: headline" story says no more than its headline; no emoji in the text
-(they are added later); no engagement bait ("like / share / type 1 if...").
+(they are added from the icons); no engagement bait ("like / share / type 1 if...").
 """
+
+# Icons the AI may pick for the hook and each point (anything else -> by category).
+_ICONS = {"up": "\U0001f4c8", "down": "\U0001f4c9", "tech": "\U0001f4bb", "ai": "\U0001f916",
+          "crypto": "\U0001fa99", "rates": "\U0001f3e6", "oil": "\U0001f6e2️",
+          "trade": "\U0001f6a2", "politics": "\U0001f3db️", "company": "\U0001f3e2",
+          "money": "\U0001f4b0", "world": "\U0001f30f", "warning": "⚠️",
+          "hot": "\U0001f525", "eyes": "\U0001f440"}
+_CATEGORY_ICON = {"crypto": "\U0001fa99", "world": "\U0001f30f"}
+_DEFAULT_ICON = "\U0001f4ca"  # bar chart
 
 # Fixed lines of the post (Thai). The AI writes the hook, points, question and
 # hashtags; the date, disclaimer and sources are added here so they're always right.
@@ -248,7 +275,10 @@ _TH_SOURCES = "ที่มา"                                   # "sources"
 _TH_OUTRO = ("กดติดตามไว้ "
              "สรุปข่าวหุ้นใ"
              "ห้ทุกวัน")  # "follow for a daily summary"
-_NUM_EMOJI = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣"]
+_SEP = "."  # line between blocks of the Facebook post
+_NUM_EMOJI = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣",
+              "6️⃣", "7️⃣", "8️⃣", "9️⃣", "\U0001f51f"]
+_TH_FOLLOW ="กดติดตามเพจไว้ สรุปข่าวหุ้นสั้น ๆ ให้ทุกวัน"  # "follow the page: a short daily summary"
 
 
 def _clean_line(s) -> str:
@@ -265,7 +295,7 @@ def _lang_ok(text: str) -> bool:
 
 REWRITE_PROMPT = """Rewrite every text value in this JSON in {lang}, in the "social" style.
 Keep the same keys, ids and facts; keep company names, people's names and tickers
-exactly as written. Return only the JSON.
+exactly as written, and keep "hashtags_en" and "icon" values unchanged. Return only the JSON.
 
 {json}
 """
@@ -276,7 +306,8 @@ def _social_in_lang(key: str, model: str, raw):
     (English). Then one small extra request rewrites just that part."""
     if not isinstance(raw, dict):
         return raw
-    texts = [raw.get("hook")] + [p.get("text") for p in raw.get("points") or [] if isinstance(p, dict)]
+    texts = [raw.get("hook")] + [p.get("title") or p.get("text")
+                                 for p in raw.get("points") or [] if isinstance(p, dict)]
     if _lang_ok(" ".join(str(t or "") for t in texts)):
         return raw
     print("[ai_news] social draft not in {}; asking {} to rewrite it".format(config.AI_SOCIAL_LANG, model))
@@ -287,6 +318,26 @@ def _social_in_lang(key: str, model: str, raw):
     except Exception as exc:  # noqa: BLE001
         print("[ai_news] rewrite failed: {}".format(" ".join(str(exc).split())[:160]))
         return raw
+
+
+def _points_wanted() -> int:
+    """News points in the Facebook post (AI_SOCIAL_POINTS, 2 to 10)."""
+    return max(2, min(len(_NUM_EMOJI), config.AI_SOCIAL_POINTS))
+
+
+# Letters of other scripts (Greek, Cyrillic, Hebrew, Arabic, Indic, Myanmar, Japanese,
+# Chinese, Korean): lighter models sometimes slip them into Thai words ("ภาคอستกษม").
+_FOREIGN_SCRIPT = re.compile("[Ͱ-ϿЀ-ӿ֐-ۿऀ-෿"
+                             "က-႟぀-ヿ㐀-鿿가-힯]")
+
+
+def _social_line(s) -> str:
+    """_clean_line, or "" when a Thai line has stray letters of another script."""
+    s = _clean_line(s)
+    if s and config.AI_SOCIAL_LANG.lower() == "thai" and _FOREIGN_SCRIPT.search(s):
+        print("[ai_news] social line dropped (garbled text): {}".format(s[:80]))
+        return ""
+    return s
 
 
 def _social(raw, stories: List[Dict]) -> Optional[Dict]:
@@ -300,25 +351,37 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
             i = int(p.get("id"))
         except Exception:  # noqa: BLE001
             continue
-        text = _clean_line(p.get("text"))
+        text = _social_line(p.get("title") or p.get("text"))
         if 1 <= i <= len(stories) and text and i not in [q[0] for q in points]:
-            points.append((i, text))
-    points = points[:5]
-    hook = _clean_line(raw.get("hook"))
+            icon = _ICONS.get(str(p.get("icon") or "").strip().lower()) or _CATEGORY_ICON.get(
+                stories[i - 1].get("category"), _DEFAULT_ICON)
+            points.append((i, text, _social_line(p.get("why")), icon))
+    points = points[:_points_wanted()]
+    if len(points) < _points_wanted():
+        print("[ai_news] social draft has {} of {} news points".format(len(points), _points_wanted()))
+    hook = _social_line(raw.get("hook"))
     if not hook or len(points) < 2:
         return None
-    if not _lang_ok(hook + " ".join(t for _, t in points)):
+    if not _lang_ok(hook + " ".join(p[1] for p in points)):
         print("[ai_news] social draft not in {}; skipped".format(config.AI_SOCIAL_LANG))
         return None
-    takeaway, question = _clean_line(raw.get("takeaway")), _clean_line(raw.get("question"))
+    takeaway, question = _social_line(raw.get("takeaway")), _social_line(raw.get("question"))
+    # Thai tags from the AI, then the fixed English ones, then the AI's English topic tags
     tags = []
-    for t in raw.get("hashtags") or []:
-        t = "#" + re.sub(r"[\s#]+", "", str(t))
-        if len(t) > 1 and t.lower() not in [x.lower() for x in tags]:
-            tags.append(t)
-    tags = tags[:6]
+
+    def _add_tags(items, most):
+        n = 0
+        for t in items or []:
+            t = "#" + re.sub(r"[\s#]+", "", str(t))
+            if n < most and len(t) > 1 and t.lower() not in [x.lower() for x in tags]:
+                tags.append(t)
+                n += 1
+
+    _add_tags(raw.get("hashtags"), 5)
+    _add_tags(str(config.AI_SOCIAL_TAGS).split(), 6)
+    _add_tags(raw.get("hashtags_en"), 4)
     sources = []
-    for i, _ in points:
+    for i, *_ in points:
         for s in stories[i - 1]["sources"]:
             if s not in sources:
                 sources.append(s)
@@ -326,27 +389,38 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
     now = datetime.now(timezone(timedelta(hours=7)))  # Thai date
     date = "{} {} {} {}".format(_TH_DAYS[now.weekday()], now.day,
                                 _TH_MONTHS[now.month - 1], now.year + 543)
-    fb = [hook, "\U0001f5de️ {} | {}".format(config.AI_SOCIAL_SERIES, date), ""]
-    fb += ["{} {}".format(_NUM_EMOJI[n], text) for n, (_, text) in enumerate(points)]
+    # first two lines = what shows before "See more": hook + why it matters
+    hook_icon = _ICONS.get(str(raw.get("hook_icon") or "").strip().lower(), "\U0001f525")
+    fb = ["{} {}".format(hook_icon, hook)]
+    subhook = _social_line(raw.get("subhook"))
+    if subhook:
+        fb.append(subhook)
+    # blocks are split by a "." line: Facebook drops plain empty lines
+    fb += [_SEP, "\U0001f5de️ {} | {}".format(config.AI_SOCIAL_SERIES, date)]
+    for n, (_, text, why, icon) in enumerate(points):
+        fb += [_SEP, "{}{} {}".format(_NUM_EMOJI[n], icon, text)]
+        if why:
+            fb.append("\U0001f449 " + why)
     if takeaway:
-        fb += ["", "\U0001f4a1 {}: {}".format(_TH_SUMMARY, takeaway)]
+        fb += [_SEP, "\U0001f4a1 {}: {}".format(_TH_SUMMARY, takeaway)]
     if question:
-        fb += ["", "\U0001f447 " + question]
-    fb += ["", "⚠️ " + _TH_DISCLAIMER,
+        fb += [_SEP, "\U0001f4ac " + question]
+    fb += [_SEP, "\U0001f514 " + _TH_FOLLOW,
+           "⚠️ " + _TH_DISCLAIMER,
            "\U0001f4f0 {}: {}".format(_TH_SOURCES, ", ".join(sources[:5]))]
     if tags:
-        fb += ["", " ".join(tags)]
+        fb += [_SEP, " ".join(tags)]
 
     tiktok_caption = _clean_line(raw.get("tiktok_caption")) or question or hook
     return {
         "facebook": "\n".join(fb),
         "tiktok_script": {
             "hook": _clean_line(raw.get("tiktok_hook")) or hook,
-            "points": [text for _, text in points[:3]],
+            "points": [p[1] for p in points[:3]],
             "outro": _TH_OUTRO + " \U0001f514",
         },
-        "tiktok_caption": tiktok_caption + ("\n" + " ".join(tags[:5]) if tags else ""),
-        "story_ranks": [i for i, _ in points],
+        "tiktok_caption": tiktok_caption + ("\n" + " ".join(tags[:6]) if tags else ""),
+        "story_ranks": [p[0] for p in points],
     }
 
 
@@ -402,7 +476,9 @@ def build(news: Dict) -> Optional[Dict]:
         print("[ai_news] {:<8} {:<34} {}".format(st["basis"], st["fetch"][:34], st["title"][:70]))
 
     n_detail = min(config.AI_NEWS_DETAILED, len(stories))
-    social = SOCIAL_PROMPT.format(lang=config.AI_SOCIAL_LANG) if config.AI_SOCIAL else ""
+    social = (SOCIAL_PROMPT.format(lang=config.AI_SOCIAL_LANG, n_points=_points_wanted(), icons=", ".join(
+        k for k in _ICONS if k not in ("hot", "eyes")) + " (hook may also use: hot, eyes)")
+              if config.AI_SOCIAL else "")
     prompt = PROMPT.format(n_all=len(stories), n_detail=n_detail, social=social,
                            stories="\n".join(_story_block(i + 1, st) for i, st in enumerate(stories)))
 

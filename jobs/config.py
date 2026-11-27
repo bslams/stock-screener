@@ -125,9 +125,15 @@ AI_NEWS_DETAILED = _get_int("AI_NEWS_DETAILED", 10)  # top stories summarised on
 # the same Gemini call. Shown in the email and News tab to copy; never posted.
 AI_SOCIAL = str(_get("AI_SOCIAL", "1")).strip().lower() not in ("0", "false", "no", "off")
 AI_SOCIAL_STYLE = _get("AI_SOCIAL_STYLE",
-                       "Thai social media writer for Thai retail investors. Natural, lively "
-                       "Thai (not a word-for-word translation); keep company names, people's "
-                       "names and tickers in English. Catchy but never exaggerated.")
+                       "Thai finance content creator for Thai retail investors. Friendly, "
+                       "energetic, conversational Thai, like explaining the news to a friend "
+                       "(casual but polite, not a word-for-word translation); short punchy "
+                       "lines; say in plain words what the news means for ordinary investors. "
+                       "Keep company names, people's names and tickers in English. Catchy "
+                       "but never exaggerated or clickbait.")
+# English hashtags on every post (after the AI's Thai ones; the AI adds English topic tags too)
+AI_SOCIAL_TAGS = _get("AI_SOCIAL_TAGS", "#Investment #Invest #News #Economy")
+AI_SOCIAL_POINTS = _get_int("AI_SOCIAL_POINTS", 8)  # news in the Facebook post (1️⃣..; max 10)
 AI_SOCIAL_LANG = _get("AI_SOCIAL_LANG", "Thai")  # the post's fixed lines (date, disclaimer) are Thai
 AI_SOCIAL_SERIES = _get("AI_SOCIAL_SERIES", "สรุปข่าวการลงทุนประจำวันนี้")  # series name on every post (Thai for "Today's investment news summary")
 
