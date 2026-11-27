@@ -1,10 +1,12 @@
 name: Daily Screener & Notify
 
 on:
-  schedule:
-    # 06:00 Thailand time (UTC+7) = 23:00 previous day UTC
-    - cron: "0 22 * * *"
-    - cron: "0 12 * * *"
+  # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
+  # starts late by minutes to hours). QStash calls the workflow_dispatch API
+  # at 05:00 and 21:00 Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 0 5,21 * * *
+  # To change the times, update the schedule in the Upstash console
+  # (QStash -> Schedules), not here.
   workflow_dispatch:
     inputs:
       symbols:

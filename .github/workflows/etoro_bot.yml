@@ -10,10 +10,13 @@ name: eToro CDC Action Zone Bot
 # repository Variables (not secrets) after testing thoroughly on demo.
 
 on:
-  schedule:
-    # ~weekdays, shortly after US market close (buffers both EDT/EST so the
-    # day's final daily candle is available from Yahoo before we check it).
-    - cron: "15 22 * * 1-5"
+  # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
+  # starts late by minutes to hours). QStash calls the workflow_dispatch API
+  # weekdays shortly after US market close (buffers both EDT/EST so the day's
+  # final daily candle is available from Yahoo before we check it):
+  #   cron: CRON_TZ=Asia/Bangkok 0 5 * * 2-6   (= 22:00 UTC Mon-Fri)
+  # To change the time, update the schedule in the Upstash console
+  # (QStash -> Schedules), not here.
   workflow_dispatch:
     inputs:
       symbols:

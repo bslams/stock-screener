@@ -4,10 +4,12 @@ name: Weekly Movers Notify
 # Reads the price dataset the daily workflow stores in Redis (read-only).
 
 on:
-  schedule:
-    # Sunday 03:00 Thailand time (UTC+7) = Saturday 20:00 UTC.
-    # (GitHub may start scheduled runs a few minutes late.)
-    - cron: "0 20 * * 6"
+  # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
+  # starts late by minutes to hours). QStash calls the workflow_dispatch API
+  # every Sunday 07:00 Thailand time (= Sunday 00:00 UTC):
+  #   cron: CRON_TZ=Asia/Bangkok 0 7 * * 0
+  # To change the time, update the schedule in the Upstash console
+  # (QStash -> Schedules), not here.
   workflow_dispatch:   # on-demand: Actions tab -> "Weekly Movers Notify" -> Run workflow
 
 permissions:
