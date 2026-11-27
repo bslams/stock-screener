@@ -807,13 +807,16 @@ _NEWS_SYNONYMS = {w: canon for canon, words in {
     "slam": "slams condemn condemns criticize criticizes criticise criticises blast blasts",
     "pledge": "pledges pledged vow vows vowed promise promises promised",
     "rise": "rises rising rose rally rallies gain gains climb climbs jump jumps surge "
-            "surges soar soars rebound rebounds recover recovers recovered recovery comeback",
+            "surges soar soars rebound rebounds recover recovers recovered recovery comeback "
+            "higher advance advances advanced",
     "fall": "falls falling fell drop drops slide slides slump slumps sink sinks tumble "
-            "tumbles plunge plunges decline declines",
+            "tumbles plunge plunges decline declines lower",
+    "undermine": "undermines undermined undermining",
     "cut": "cuts slash slashes",
     "deal": "deals agreement agreements pact",
     "probe": "investigation investigate investigates",
     "china": "chinese beijing",
+    "spain": "spanish",
     "japan": "japanese tokyo",
     "bitcoin": "btc",
 }.items() for w in words.split()}
@@ -840,8 +843,16 @@ def _story_title(item: Dict) -> Tuple[str, Optional[str]]:
     return title, None
 
 
+_NEWS_PHRASES = [(re.compile(r"\b" + a + r"\b"), b) for a, b in (
+    ("european central bank", "ecb"), ("federal reserve", "fed"), ("bank of japan", "boj"),
+    ("bank of england", "boe"), ("artificial intelligence", "ai"))]
+
+
 def _story_words(title: str) -> set:
-    words = (_news_word(w) for w in re.findall(r"[a-z0-9][a-z0-9'&.-]+", title.lower()))
+    t = title.lower()
+    for rx, short in _NEWS_PHRASES:
+        t = rx.sub(short, t)
+    words = (_news_word(w) for w in re.findall(r"[a-z0-9][a-z0-9'&.-]+", t))
     return {w for w in words if (len(w) > 2 or w in _NEWS_SHORT) and w not in _NEWS_STOP}
 
 
@@ -855,12 +866,20 @@ def _same_story(a: set, b: set) -> bool:
 
 
 NEWS_PER_FEED = 3  # safety net so one feed can't fill the whole list
-NEWS_PER_TOPIC = 2  # stories sharing the same lead keyword (e.g. "nvidia")
-NEWS_PER_THEME = 2  # stories sharing 2+ of today's busiest words (e.g. china + tariff)
+NEWS_PER_THEME = 2  # stories per theme (e.g. "tariff", "nvidia", "ecb")
 NEWS_THEME_MIN = 3  # a word in this many stories today is a theme word
-# too general to tie two stories together on their own
+# Broad words in many unrelated headlines get a looser limit (None = no limit
+# on their own: "trump" = tariffs, Iran, GDP, NATO...). Any two stories sharing
+# two theme words ("trump" + "iran") still count as one theme.
+_BROAD_THEME = {"trump": None, "ai": 3, "china": 3, "japan": 3, "india": 3, "tech": 3,
+                "fed": 3}
+# too general to make a theme
 _THEME_SKIP = {"rise", "fall", "u.s.", "trade", "global", "world", "investor", "price",
-               "report", "data", "year", "day", "economy", "rate", "trading", "trader"}
+               "report", "data", "year", "day", "economy", "rate", "trading", "trader",
+               "asian", "asia", "europe", "european", "week", "month", "investing"}
+# promotional press releases, not news ("X Celebrates 8 Years ... 50% Deposit Bonus")
+_PROMO_RE = re.compile(r"\b(celebrates|deposit bonus|giveaway|sponsored|press release|"
+                       r"publishes (a )?review)\b", re.I)
 
 _CRYPTO_RE = re.compile(r"\b(bitcoin|btc|crypto\w*|ethereum|ether|stablecoins?|solana|xrp|"
                         r"dogecoin|blockchain|tokeni[sz]\w*|defi|binance|coinbase)\b", re.I)
@@ -886,11 +905,11 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None) -> list:
     """The `n` biggest stories across every source. Near-duplicate headlines
     are merged into one story; stories are ranked by how many different outlets
     carried them, then by keyword popularity (news.json). At most
-    NEWS_PER_FEED stories from the same feed, NEWS_PER_TOPIC per topic (a
-    story's topic = its keyword used by the most headlines today) and
-    NEWS_PER_THEME per theme (stories sharing 2+ of today's busiest words);
-    a story left out for its topic or theme is listed under the kept story's
-    "related" instead.
+    NEWS_PER_FEED stories from the same feed and NEWS_PER_THEME per theme
+    (a word in NEWS_THEME_MIN+ headlines today, e.g. "tariff", or for broad
+    words like "trump" a pair of such words); a story left out for its theme
+    is listed under the kept story's "related" instead.
+    Promotional press releases are skipped.
     At least NEWS_MIN_WORLD world and NEWS_MIN_CRYPTO crypto stories (when
     there are any) are placed within the first `reserve_within` (default n).
     Each: {title, link, links (every outlet's link), sources, popularity, category,
@@ -902,6 +921,8 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None) -> list:
     stories = []
     for it in sorted(items, key=lambda x: -(x.get("popularity") or 0)):
         title, publisher = _story_title(it)
+        if _PROMO_RE.search(title):
+            continue
         source = publisher or _outlet(it.get("source"))
         words = _story_words(title)
         same = next((st for st in stories if _same_story(words, st["words"])), None)
@@ -925,23 +946,24 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None) -> list:
     for st in stories:
         for w in st["words"]:
             freq[w] = freq.get(w, 0) + 1
-    picked, per_feed, per_topic = [], {}, {}
+    picked, per_feed, per_theme = [], {}, {}
     for st in stories:
-        lead = st["words"] - _THEME_SKIP
-        topic = max(lead, key=lambda w: (freq[w], w)) if lead else ""
         st["hot"] = {w for w in st["words"] if freq[w] >= NEWS_THEME_MIN and w not in _THEME_SKIP}
         if per_feed.get(st["feed"], 0) >= NEWS_PER_FEED:
             continue
-        theme = [p for p in picked if len(st["hot"] & p["hot"]) >= 2]
-        if len(theme) >= NEWS_PER_THEME or (freq.get(topic, 0) > 1 and
-                                            per_topic.get(topic, 0) >= NEWS_PER_TOPIC):
-            host = (max(theme, key=lambda p: len(st["hot"] & p["hot"])) if theme else
-                    next(p for p in picked if p["topic"] == topic))
+        # its theme already has its places: fold it into the closest kept story
+        full = {w for w in st["hot"]
+                if _BROAD_THEME.get(w, NEWS_PER_THEME) is not None and
+                per_theme.get(w, 0) >= _BROAD_THEME.get(w, NEWS_PER_THEME)}
+        pairs = [p for p in picked if len(st["hot"] & p["hot"]) >= 2]
+        if full or len(pairs) >= NEWS_PER_THEME:
+            host = max((p for p in picked if p["hot"] & full) if full else pairs,
+                       key=lambda p: (len(st["hot"] & p["hot"]), len(st["words"] & p["words"])))
             host["related"].append({"title": st["title"], "link": st["link"]})
             continue
         per_feed[st["feed"]] = per_feed.get(st["feed"], 0) + 1
-        per_topic[topic] = per_topic.get(topic, 0) + 1
-        st["topic"] = topic
+        for w in st["hot"]:
+            per_theme[w] = per_theme.get(w, 0) + 1
         picked.append(st)
     return _reserve(picked, n, n if reserve_within is None else min(reserve_within, n))
 
