@@ -790,7 +790,42 @@ def build_screener_html(screener: Dict, top: Optional[int] = None) -> str:
 _NEWS_STOP = {"the", "and", "for", "with", "from", "that", "this", "after", "over", "into",
               "stock", "stocks", "shares", "says", "said", "will", "amid", "more", "than",
               "what", "why", "how", "are", "its", "about", "market", "markets",
-              "ahead", "wall", "street", "million", "billion", "week", "today", "new"}
+              "ahead", "wall", "street", "million", "billion", "week", "today", "new",
+              "share", "set", "could", "may", "might", "can", "look", "watch", "here", "now",
+              "just", "still", "make"}
+_NEWS_SHORT = {"ai", "eu", "uk", "ev", "oil", "fed"}  # short words that still name a topic
+
+# Headline words that mean the same thing, so "China warns of retaliation" and
+# "Beijing threatens a response" count as the same story.
+_NEWS_SYNONYMS = {w: canon for canon, words in {
+    "tariff": "tariffs duty duties levy levies",
+    "warn": "warns warned warning threat threats threaten threatens threatened",
+    "retaliate": "retaliates retaliation retaliatory response respond responds "
+                 "countermeasure countermeasures",
+    "slam": "slams condemn condemns criticize criticizes criticise criticises blast blasts",
+    "pledge": "pledges pledged vow vows vowed promise promises promised",
+    "rise": "rises rising rose rally rallies gain gains climb climbs jump jumps surge "
+            "surges soar soars rebound rebounds recover recovers recovered recovery comeback",
+    "fall": "falls falling fell drop drops slide slides slump slumps sink sinks tumble "
+            "tumbles plunge plunges decline declines",
+    "cut": "cuts slash slashes",
+    "deal": "deals agreement agreements pact",
+    "probe": "investigation investigate investigates",
+    "china": "chinese beijing",
+    "japan": "japanese tokyo",
+    "bitcoin": "btc",
+}.items() for w in words.split()}
+
+
+def _news_word(w: str) -> str:
+    """One headline word in a common form: synonyms -> one word, plurals -> singular."""
+    if w.endswith("'s"):
+        w = w[:-2]
+    if w in _NEWS_SYNONYMS:
+        return _NEWS_SYNONYMS[w]
+    if len(w) > 4 and w.endswith("s") and not w.endswith(("ss", "us", "is")):
+        w = w[:-1]
+    return _NEWS_SYNONYMS.get(w, w)
 
 
 def _story_title(item: Dict) -> Tuple[str, Optional[str]]:
@@ -804,18 +839,26 @@ def _story_title(item: Dict) -> Tuple[str, Optional[str]]:
 
 
 def _story_words(title: str) -> set:
-    return {w for w in re.findall(r"[a-z0-9][a-z0-9'&.-]+", title.lower())
-            if len(w) > 2 and w not in _NEWS_STOP}
+    words = (_news_word(w) for w in re.findall(r"[a-z0-9][a-z0-9'&.-]+", title.lower()))
+    return {w for w in words if (len(w) > 2 or w in _NEWS_SHORT) and w not in _NEWS_STOP}
 
 
 def _same_story(a: set, b: set) -> bool:
-    """Most of the shorter headline's words appear in the other one."""
+    """Most of the shorter headline's words appear in the other one (half is
+    enough when 4+ words match)."""
     common = len(a & b)
-    return bool(a and b) and common >= 3 and common / min(len(a), len(b)) >= 0.6
+    if not (a and b) or common < 3:
+        return False
+    return common / min(len(a), len(b)) >= (0.5 if common >= 4 else 0.6)
 
 
 NEWS_PER_FEED = 3  # safety net so one feed can't fill the whole list
 NEWS_PER_TOPIC = 2  # stories sharing the same lead keyword (e.g. "nvidia")
+NEWS_PER_THEME = 2  # stories sharing 2+ of today's busiest words (e.g. china + tariff)
+NEWS_THEME_MIN = 3  # a word in this many stories today is a theme word
+# too general to tie two stories together on their own
+_THEME_SKIP = {"rise", "fall", "u.s.", "trade", "global", "world", "investor", "price",
+               "report", "data", "year", "day", "economy", "rate", "trading", "trader"}
 
 _CRYPTO_RE = re.compile(r"\b(bitcoin|btc|crypto\w*|ethereum|ether|stablecoins?|solana|xrp|"
                         r"dogecoin|blockchain|tokeni[sz]\w*|defi|binance|coinbase)\b", re.I)
@@ -841,11 +884,15 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None) -> list:
     """The `n` biggest stories across every source. Near-duplicate headlines
     are merged into one story; stories are ranked by how many different outlets
     carried them, then by keyword popularity (news.json). At most
-    NEWS_PER_FEED stories from the same feed and NEWS_PER_TOPIC per topic (a
-    story's topic = its keyword used by the most headlines today).
+    NEWS_PER_FEED stories from the same feed, NEWS_PER_TOPIC per topic (a
+    story's topic = its keyword used by the most headlines today) and
+    NEWS_PER_THEME per theme (stories sharing 2+ of today's busiest words);
+    a story left out for its topic or theme is listed under the kept story's
+    "related" instead.
     At least NEWS_MIN_WORLD world and NEWS_MIN_CRYPTO crypto stories (when
     there are any) are placed within the first `reserve_within` (default n).
-    Each: {title, link, links (every outlet's link), sources, popularity, category}."""
+    Each: {title, link, links (every outlet's link), sources, popularity, category,
+    related [{title, link}]}."""
     sections = news.get("sections") or [
         {"source": "Investing.com", "items": news.get("investing", [])},
         {"source": "Yahoo Finance", "items": news.get("yahoo", [])}]
@@ -869,7 +916,7 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None) -> list:
                         "links": [it["link"]] if it.get("link") else [],
                         "feed": it.get("source") or "",
                         "sources": [source] if source else [],
-                        "category": cat,
+                        "category": cat, "related": [],
                         "popularity": it.get("popularity") or 0})
     stories.sort(key=lambda st: (len(st["sources"]), st["popularity"]), reverse=True)
     freq = {}
@@ -878,8 +925,17 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None) -> list:
             freq[w] = freq.get(w, 0) + 1
     picked, per_feed, per_topic = [], {}, {}
     for st in stories:
-        topic = max(st["words"], key=lambda w: (freq[w], w)) if st["words"] else ""
-        if per_feed.get(st["feed"], 0) >= NEWS_PER_FEED or                 (freq.get(topic, 0) > 1 and per_topic.get(topic, 0) >= NEWS_PER_TOPIC):
+        lead = st["words"] - _THEME_SKIP
+        topic = max(lead, key=lambda w: (freq[w], w)) if lead else ""
+        st["hot"] = {w for w in st["words"] if freq[w] >= NEWS_THEME_MIN and w not in _THEME_SKIP}
+        if per_feed.get(st["feed"], 0) >= NEWS_PER_FEED:
+            continue
+        theme = [p for p in picked if len(st["hot"] & p["hot"]) >= 2]
+        if len(theme) >= NEWS_PER_THEME or (freq.get(topic, 0) > 1 and
+                                            per_topic.get(topic, 0) >= NEWS_PER_TOPIC):
+            host = (max(theme, key=lambda p: len(st["hot"] & p["hot"])) if theme else
+                    next(p for p in picked if p["topic"] == topic))
+            host["related"].append({"title": st["title"], "link": st["link"]})
             continue
         per_feed[st["feed"]] = per_feed.get(st["feed"], 0) + 1
         per_topic[topic] = per_topic.get(topic, 0) + 1
@@ -910,6 +966,15 @@ def _tag_html(st: Dict) -> str:
     tag = CATEGORY_TAG.get(st.get("category"))
     return ("<span style='font-size:11px;color:#555;background:#eef2f7;border-radius:3px;"
             "padding:0 4px;margin-right:4px'>{}</span>".format(tag) if tag else "")
+
+
+def _related_html(st: Dict) -> str:
+    """' +2 related' after a story that had same-theme stories folded into it."""
+    rel = st.get("related") or []
+    if not rel:
+        return ""
+    return (" <span style='color:#888;font-size:11px' title='{}'>+{} related</span>".format(
+        html.escape(" | ".join(r["title"] for r in rel), quote=True), len(rel)))
 
 
 def build_ai_news_html(ai: Dict) -> str:
@@ -943,9 +1008,9 @@ def build_ai_news_html(ai: Dict) -> str:
                  "read (blocked or paywalled); summary is from the headline and RSS text'>"
                  "[headline only]</span>")
         parts.append("<li style='margin:6px 0'>{}<a href='{}'><b>{}</b></a> <span style='color:#888;"
-                     "font-size:11px'>({})</span>{}<br><span style='color:#333'>{}</span></li>".format(
+                     "font-size:11px'>({})</span>{}{}<br><span style='color:#333'>{}</span></li>".format(
                          _tag_html(st), html.escape(st["link"], quote=True), html.escape(st["title"]),
-                         html.escape(", ".join(st["sources"][:3])), basis,
+                         html.escape(", ".join(st["sources"][:3])), _related_html(st), basis,
                          html.escape(st["summary"])))
     parts.append("</ol>")
     if rest:
@@ -999,9 +1064,9 @@ def build_news_html(stories: list, ai: Optional[Dict] = None) -> str:
     parts.append("<ol style='margin:4px 0;padding-left:22px;font-size:13px'>")
     for st in stories:
         parts.append("<li style='margin:4px 0'>{}<a href='{}'>{}</a> <span style='color:#888;"
-                     "font-size:11px'>({})</span></li>".format(
+                     "font-size:11px'>({})</span>{}</li>".format(
                          _tag_html(st), html.escape(st["link"], quote=True), html.escape(st["title"]),
-                         html.escape(", ".join(st["sources"][:3]))))
+                         html.escape(", ".join(st["sources"][:3])), _related_html(st)))
     parts.append("</ol>")
     return "".join(parts)
 

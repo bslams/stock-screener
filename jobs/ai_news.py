@@ -351,9 +351,12 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
 
 
 def _story_block(i: int, st: Dict) -> str:
-    head = "### Story {} | category: {} | sources: {} | basis: {}\nHeadline: {}\n".format(
-        i, st.get("category") or "stocks", ", ".join(st["sources"][:4]) or "-", st["basis"],
-        st["title"])
+    # only the count of same-theme headlines folded into this story (how big the
+    # theme is); their text is left out so it can't leak into this summary
+    related = " | same-theme headlines: {}".format(len(st["related"])) if st.get("related") else ""
+    head = "### Story {} | category: {} | sources: {}{} | basis: {}\nHeadline: {}\n".format(
+        i, st.get("category") or "stocks", ", ".join(st["sources"][:4]) or "-", related,
+        st["basis"], st["title"])
     if st["basis"] == "article":
         return head + "Article text: " + st["_text"] + "\n"
     snippet = st.get("_snippet") or ""
@@ -446,6 +449,7 @@ def build(news: Dict) -> Optional[Dict]:
             "link": st["link"],
             "sources": st["sources"],
             "category": st.get("category") or "stocks",
+            "related": st.get("related") or [],
             "basis": st["basis"],
             "summary": by_id.get(i + 1, "") if i < n_detail else "",
         } for i, st in enumerate(stories)],

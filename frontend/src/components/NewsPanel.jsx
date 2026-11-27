@@ -53,6 +53,29 @@ function CategoryTag({ category }) {
   return tag ? <span className="news-tag">{tag}</span> : null;
 }
 
+// "+N related": same-theme stories folded into this one (jobs/notify.py top_news).
+function RelatedNote({ related }) {
+  const [open, setOpen] = useState(false);
+  if (!related || related.length === 0) return null;
+  return (
+    <>
+      {" "}
+      <button type="button" className="related-btn" onClick={() => setOpen(!open)}>
+        +{related.length} related {open ? "▴" : "▾"}
+      </button>
+      {open && (
+        <ul className="related-list">
+          {related.map((r, i) => (
+            <li key={i}>
+              <a href={r.link} target="_blank" rel="noreferrer">{r.title}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
 // Copy-to-clipboard button; shows "Copied" for 1.5 s.
 function CopyButton({ text }) {
   const [done, setDone] = useState(false);
@@ -131,6 +154,7 @@ function AiNews({ ai }) {
             <CategoryTag category={s.category} />
             <a href={s.link} target="_blank" rel="noreferrer">{s.title}</a>{" "}
             <span className="muted" style={{ fontSize: 11 }}>({(s.sources || []).slice(0, 3).join(", ")})</span>
+            <RelatedNote related={s.related} />
             {s.basis !== "article" && (
               <span
                 className="ai-basis"

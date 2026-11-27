@@ -213,6 +213,13 @@ tbody td { text-align: center; vertical-align: middle; }
   font-size: 10px; margin-right: 5px; padding: 0 4px; border-radius: 3px;
   border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
 }
+.news .related-btn {
+  font-size: 10px; padding: 0 4px; margin-left: 4px; cursor: pointer; color: var(--muted);
+  background: transparent; border: 1px solid var(--border); border-radius: 3px;
+}
+.news .related-btn:hover { border-color: var(--accent); color: var(--accent); }
+.news .related-list { margin: 4px 0 2px; padding-left: 16px; font-size: 12px; }
+.news .related-list a { font-weight: 400; }
 .news .ai-basis {
   margin-left: 6px; font-size: 10px; color: #d97706;
   border: 1px solid #d97706; border-radius: 3px; padding: 0 4px; cursor: help;
