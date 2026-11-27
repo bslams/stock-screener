@@ -201,8 +201,9 @@ def _table_header() -> str:
     """Return the HTML header row for the screener table."""
     return (
         "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th><th>Score</th>"
-        "<th>Drawdown</th><th>Price</th><th>P/E (5y)</th><th>ROE% (5y)</th>"
-        "<th>FCF yield (5y)</th><th>Statement</th><th>Earnings</th></tr>"
+        "<th>Drawdown</th><th>Price</th><th>P/E (5y)</th><th>P/BV (5y)</th>"
+        "<th>D/E (5y)</th><th>ROE% (5y)</th><th>FCF yield (5y)</th>"
+        "<th>Revenue (5y)</th><th>Net profit (5y)</th><th>Statement</th><th>Earnings</th></tr>"
     )
 
 
@@ -222,8 +223,12 @@ def _render_row(m: Dict, f: Dict, new: bool = False) -> str:
         "<td style='color:#c00;text-align:right' title='{peak_title}'>{dd}%</td>"
         "<td style='text-align:right'>{price}</td>"
         "<td style='text-align:right'>{pe}</td>"
+        "<td style='text-align:right'>{pbv}</td>"
+        "<td style='text-align:right'>{de}</td>"
         "<td style='text-align:right'>{roe}</td>"
-        "<td style='text-align:right'>{fcf}</td>{stmt}{earn}</tr>"
+        "<td style='text-align:right'>{fcf}</td>"
+        "<td style='text-align:right'>{rev}</td>"
+        "<td style='text-align:right'>{np}</td>{stmt}{earn}</tr>"
     ).format(
         symbol=html.escape(str(m.get("symbol", ""))),
         badge=NEW_BADGE if new else "",
@@ -233,8 +238,12 @@ def _render_row(m: Dict, f: Dict, new: bool = False) -> str:
         dd=m.get("drawdown_pct", ""),
         price=m.get("current", ""),
         pe=_cell(f.get("pe"), higher_is_better=False),
+        pbv=_cell(f.get("pbv"), higher_is_better=False),
+        de=_cell(f.get("de"), higher_is_better=False),
         roe=_cell(f.get("roe"), "%", higher_is_better=True),
         fcf=_cell(f.get("fcf_yield"), "%", higher_is_better=True),
+        rev=_cell(f.get("revenue"), money=True, higher_is_better=True),
+        np=_cell(f.get("net_profit"), money=True, higher_is_better=True),
         stmt=_stmt_cell(f),
         earn=_earnings_cell(f),
     )
@@ -566,17 +575,14 @@ def _market_row(m: Dict) -> str:
         "<tr><td>{country}</td><td>{name}</td><td style='text-align:right'>{close}</td>"
         "{pcts}<td style='text-align:right;{rsi_style}'>{rsi}</td>{ema}"
         "<td>{cdc}</td><td style='text-align:right'>{pe}</td>"
-        "<td style='text-align:right'>{pb}</td><td style='text-align:right'>{dy}</td>"
-        "<td style='color:#888'>{vdate}</td><td style='color:#888'>{date}</td></tr>").format(
+        "<td style='text-align:right'>{pb}</td><td style='text-align:right'>{dy}</td></tr>").format(
             country=html.escape(str(m.get("country", ""))), name=name,
             close=_fmt(m.get("close")),
             pcts="".join(_pct_cell(m.get(k), bold=(k == "d1_pct")) for k, _ in _MARKET_PCTS),
             rsi_style=rsi_style, rsi=_fmt(rsi) if rsi is not None else "-",
             ema=_pct_cell(m.get("vs_ema200_pct")), cdc=cdc,
             pe=_fmt(v.get("pe")), pb=_fmt(v.get("pb")),
-            dy=_fmt(v.get("div_yield"), "%") if v.get("div_yield") is not None else "-",
-            vdate=html.escape(str(v.get("date") or "-")),
-            date=html.escape(str(m.get("date") or "-")))
+            dy=_fmt(v.get("div_yield"), "%") if v.get("div_yield") is not None else "-")
 
 
 def _market_callouts(rows) -> str:
@@ -635,18 +641,14 @@ def _macro_row(m: Dict) -> str:
         level = "<b style='color:#c00'>{}</b> (inverted)".format(level)
     return (
         "<tr><td>{kind}</td><td>{name}</td><td style='text-align:right'>{level}</td>{chg}"
-        "<td style='text-align:right;{rsi_style}'>{rsi}</td>{ema}<td>{cdc}</td>"
-        "<td style='color:#555;white-space:normal;min-width:180px'>{hint}</td>"
-        "<td style='color:#888'>{date}</td></tr>").format(
+        "<td style='text-align:right;{rsi_style}'>{rsi}</td>{ema}<td>{cdc}</td></tr>").format(
             kind=html.escape(str(m.get("country", ""))),
             name=html.escape(str(m.get("name", ""))), level=level,
             chg="".join(_change_cell(m, k, bold=(k == "d1_pct"))
                         for k in ("d1_pct", "wow_pct", "mom_pct", "ytd_pct", "yoy_pct"))
             + (_range_cell(m) if m.get("derived") else _change_cell(m, "from_52w_high_pct")),
             rsi_style=_rsi_style(rsi), rsi=_fmt(rsi) if rsi is not None else "-",
-            ema=_change_cell(m, "vs_ema200_pct"), cdc=_cdc_html(m.get("cdc_zone")),
-            hint=html.escape(str(m.get("hint") or "")),
-            date=html.escape(str(m.get("date") or "-")))
+            ema=_change_cell(m, "vs_ema200_pct"), cdc=_cdc_html(m.get("cdc_zone")))
 
 
 def build_macro_html(rows) -> str:
@@ -656,8 +658,7 @@ def build_macro_html(rows) -> str:
         return ""
     parts = ["<h3 style='margin:14px 0 2px'>Macro</h3>",
              _desc("Currency, rates, fear, commodities, crypto and market breadth that move Asian "
-                   "stocks. Green = up, red = down; whether a rise is good for stocks: see "
-                   "&ldquo;When it rises&rdquo;.")]
+                   "stocks. Green = up, red = down.")]
     vix = next((m for m in rows if m.get("key") == "vix"), None)
     if vix and isinstance(vix.get("close"), (int, float)) and vix["close"] >= VIX_FEAR_LEVEL:
         parts.append("<p style='font-size:13px'><b style='color:#c00'>VIX {:.1f}</b>: fear is "
@@ -666,7 +667,7 @@ def build_macro_html(rows) -> str:
     parts.append(
         "<tr style='background:#f0f0f0'><th>Type</th><th>Indicator</th><th>Level</th>"
         "<th>1D</th><th>1W</th><th>1M</th><th>YTD</th><th>1Y</th><th>From 52w high</th>"
-        "<th>RSI</th><th>vs EMA200</th><th>CDC</th><th>When it rises</th><th>Last bar</th></tr>")
+        "<th>RSI</th><th>vs EMA200</th><th>CDC</th></tr>")
     parts += [_macro_row(m) for m in rows]
     parts.append("</table>")
     notes = []
@@ -699,7 +700,7 @@ def build_markets_html(markets: Dict) -> str:
     parts.append(
         "<tr style='background:#f0f0f0'><th>Country</th><th>Index</th><th>Close</th>{}"
         "<th>RSI</th><th>vs EMA200</th><th>CDC</th><th>P/E</th><th>P/BV</th>"
-        "<th>Div yield</th><th>Valuation date</th><th>Last bar</th></tr>".format(
+        "<th>Div yield</th></tr>".format(
             "".join("<th>{}</th>".format(label) for _, label in _MARKET_PCTS)))
     parts += [_market_row(m) for m in rows]
     parts.append("</table>")
@@ -777,7 +778,8 @@ def build_screener_html(screener: Dict, top: Optional[int] = None) -> str:
             for r in left) + ".")
     notes.append("Current = latest quarterly statement (Statement = quarter end; orange = "
                  "over 6 months old) at today's price; (5y) = average of the last 4&ndash;5 "
-                 "annual reports. FCF yield = free cash flow / market cap. Earnings = next "
+                 "annual reports. Revenue and net profit = last 12 months. D/E = debt / equity. "
+                 "FCF yield = free cash flow / market cap. Earnings = next "
                  "report (~ = estimated; orange = within 2 weeks). "
                  "Green = better than the average, red = worse. P/E is blank "
                  "for loss-makers.")
