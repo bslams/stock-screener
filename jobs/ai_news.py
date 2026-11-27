@@ -6,8 +6,9 @@ For the day's top-ranked stories (the same ranking as the email's Top News):
   2. send all of them to Gemini in ONE request, which returns
        - "brief":   a short summary across all AI_NEWS_STORIES stories, and
        - "stories": a 2-3 sentence summary of each of the top AI_NEWS_DETAILED,
-       - "social":  Thai Facebook / TikTok post drafts (AI_SOCIAL; copy-paste
-                    only, nothing is posted automatically).
+       - "social":  Thai Facebook / TikTok post drafts (AI_SOCIAL; the morning
+                    run's Facebook post is posted by jobs/fb_post.py at 07:30
+                    Thai time, TikTok is copy-paste only).
 Articles that can't be read (blocked, paywalled, Google News redirect, too
 short) fall back to the headline + RSS description, and are marked
 basis="headline" so the reader knows.

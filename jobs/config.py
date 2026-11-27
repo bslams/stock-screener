@@ -122,7 +122,8 @@ AI_NEWS_STYLE = _get("AI_NEWS_STYLE",
 AI_NEWS_STORIES = _get_int("AI_NEWS_STORIES", 15)   # stories in the overall brief
 AI_NEWS_DETAILED = _get_int("AI_NEWS_DETAILED", 10)  # top stories summarised one by one
 # Social post drafts (Facebook caption + TikTok hook / script / caption) made in
-# the same Gemini call. Shown in the email and News tab to copy; never posted.
+# the same Gemini call. Shown in the email and News tab; the morning run's Facebook
+# text is posted to the Page by jobs/fb_post.py, TikTok is copy-paste only.
 AI_SOCIAL = str(_get("AI_SOCIAL", "1")).strip().lower() not in ("0", "false", "no", "off")
 AI_SOCIAL_STYLE = _get("AI_SOCIAL_STYLE",
                        "Thai finance content creator for Thai retail investors. Friendly, "
@@ -136,6 +137,12 @@ AI_SOCIAL_TAGS = _get("AI_SOCIAL_TAGS", "#Investment #Invest #News #Economy")
 AI_SOCIAL_POINTS = _get_int("AI_SOCIAL_POINTS", 8)  # news in the Facebook post (1️⃣..; max 10)
 AI_SOCIAL_LANG = _get("AI_SOCIAL_LANG", "Thai")  # the post's fixed lines (date, disclaimer) are Thai
 AI_SOCIAL_SERIES = _get("AI_SOCIAL_SERIES", "สรุปข่าวการลงทุนประจำวันนี้")  # series name on every post (Thai for "Today's investment news summary")
+# Facebook Page posting (jobs/fb_post.py; .github/workflows/fb_post.yml, 07:30 Thai
+# time via QStash): posts the Facebook text the morning run made. Unset = skipped.
+FACEBOOK_PAGE_ID = _get("FACEBOOK_PAGE_ID", "")
+FACEBOOK_PAGE_ACCESS_TOKEN = _get("FACEBOOK_PAGE_ACCESS_TOKEN", "")
+# an older post means the morning run failed: last evening's news isn't posted as today's
+FB_POST_MAX_AGE_HOURS = _get_float("FB_POST_MAX_AGE_HOURS", 6)
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.
