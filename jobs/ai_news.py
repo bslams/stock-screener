@@ -345,6 +345,7 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
     """Assemble the Facebook caption and TikTok script / caption from the AI's
     pieces, or None when the AI didn't return usable ones."""
     if not isinstance(raw, dict):
+        print("[ai_news] social draft missing from the AI's answer")
         return None
     points = []
     for p in raw.get("points") or []:
@@ -362,6 +363,8 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
         print("[ai_news] social draft has {} of {} news points".format(len(points), _points_wanted()))
     hook = _social_line(raw.get("hook"))
     if not hook or len(points) < 2:
+        print("[ai_news] social draft unusable: {}".format(
+            "no hook" if not hook else "only {} usable news points".format(len(points))))
         return None
     if not _lang_ok(hook + " ".join(p[1] for p in points)):
         print("[ai_news] social draft not in {}; skipped".format(config.AI_SOCIAL_LANG))
@@ -480,27 +483,11 @@ def build(news: Dict) -> Optional[Dict]:
     social = (SOCIAL_PROMPT.format(lang=config.AI_SOCIAL_LANG, n_points=_points_wanted(), icons=", ".join(
         k for k in _ICONS if k not in ("hot", "eyes")) + " (hook may also use: hot, eyes)")
               if config.AI_SOCIAL else "")
+    stories_text = "\n".join(_story_block(i + 1, st) for i, st in enumerate(stories))
     prompt = PROMPT.format(n_all=len(stories), n_detail=n_detail, social=social,
-                           stories="\n".join(_story_block(i + 1, st) for i, st in enumerate(stories)))
+                           stories=stories_text)
 
-    out, model = None, None
-    for model in _model_chain(key):
-        for attempt in range(2):
-            try:
-                out = _generate(key, model, prompt)
-                break
-            except RuntimeError as exc:
-                msg = str(exc)
-                print("[ai_news] Gemini error ({}): {}".format(model, " ".join(msg.split())[:160]))
-                if msg.startswith(("HTTP 429", "HTTP 500", "HTTP 503")) and attempt == 0:
-                    time.sleep(15)  # busy: one retry, then the next model
-                    continue
-                break  # retired / bad request -> next model
-            except Exception as exc:  # noqa: BLE001  (bad JSON, timeout...)
-                print("[ai_news] Gemini failed ({}): {}".format(model, exc))
-                break
-        if isinstance(out, dict):
-            break
+    out, model = _ask(key, prompt)
     if not isinstance(out, dict):
         return None
 
@@ -530,9 +517,59 @@ def build(news: Dict) -> Optional[Dict]:
             "basis": st["basis"],
             "summary": by_id.get(i + 1, "") if i < n_detail else "",
         } for i, st in enumerate(stories)],
-        "social": (_social(_social_in_lang(key, model, out.get("social")), stories)
-                   if config.AI_SOCIAL else None),
+        "social": _social_draft(key, model, out.get("social"), social, stories_text, stories)
+                  if config.AI_SOCIAL else None,
     }
+
+
+def _ask(key: str, prompt: str):
+    """(JSON answer, model) from the first model in the chain that answers,
+    or (None, last model tried)."""
+    out, model = None, None
+    for model in _model_chain(key):
+        for attempt in range(2):
+            try:
+                out = _generate(key, model, prompt)
+                break
+            except RuntimeError as exc:
+                msg = str(exc)
+                print("[ai_news] Gemini error ({}): {}".format(model, " ".join(msg.split())[:160]))
+                if msg.startswith(("HTTP 429", "HTTP 500", "HTTP 503")) and attempt == 0:
+                    time.sleep(15)  # busy: one retry, then the next model
+                    continue
+                break  # retired / bad request -> next model
+            except Exception as exc:  # noqa: BLE001  (bad JSON, timeout...)
+                print("[ai_news] Gemini failed ({}): {}".format(model, exc))
+                break
+        if isinstance(out, dict):
+            break
+    return out, model
+
+
+SOCIAL_ONLY_PROMPT = """You write a social media post about today's financial news.
+Return JSON with only the "social" key: {{"social": {{...}}}}.
+{social}
+STORIES:
+{stories}
+"""
+
+
+def _social_draft(key: str, model: str, raw, social_prompt: str, stories_text: str,
+                  stories: List[Dict]) -> Optional[Dict]:
+    """The social post from the main answer; when that one is missing or
+    unusable (lighter models sometimes drop or garble it), one smaller request
+    asks for the post alone."""
+    got = _social(_social_in_lang(key, model, raw), stories)
+    if got:
+        return got
+    print("[ai_news] no usable social draft in the main answer; asking for it alone")
+    out, model = _ask(key, SOCIAL_ONLY_PROMPT.format(social=social_prompt, stories=stories_text))
+    if not isinstance(out, dict):
+        return None
+    raw = out.get("social", out)
+    got = _social(_social_in_lang(key, model, raw), stories)
+    print("[ai_news] social draft from the second request: {}".format("ok" if got else "unusable"))
+    return got
 
 
 def main() -> None:
