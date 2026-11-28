@@ -63,7 +63,11 @@ def main(argv=None) -> int:
     has_page = bool(config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN)
     if not args.dry_run:
         if not has_page:
-            print("[fb_post] FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN not set; nothing posted")
+            missing = [k for k in ("FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_ACCESS_TOKEN")
+                       if not getattr(config, k)]
+            print("[fb_post] {} empty; nothing posted. Add it as a repository secret (or "
+                  "variable) under Settings -> Secrets and variables -> Actions, not as an "
+                  "environment secret.".format(" and ".join(missing)))
             return 0
         # before the slow news fetch + AI call
         try:
