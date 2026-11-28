@@ -153,6 +153,12 @@ MOVERS_POST_TOP = _get_int("MOVERS_POST_TOP", 5)  # gainers and losers each (max
 MOVERS_SERIES = _get("MOVERS_SERIES", "หุ้นเด่น S&P 500")  # Thai for "S&P 500 standout stocks"
 MOVERS_TAGS = _get("MOVERS_TAGS", "#หุ้นอเมริกา #หุ้นUS #SP500 #USStocks #Stocks #Investment")
 MOVERS_THREADS_TOPIC = _get("MOVERS_THREADS_TOPIC", "หุ้นอเมริกา")  # Thai for "US stocks"
+# World market summary post (jobs/market_post.py; .github/workflows/market_post.yml, 08:00
+# Thai time via QStash): data/markets.json, daily (1D) and after Friday weekly (1W).
+MARKETS_SERIES = _get("MARKETS_SERIES", "สรุปตลาดโลก")  # Thai for "world market summary"
+MARKETS_WEEKLY_SERIES = _get("MARKETS_WEEKLY_SERIES", "สรุปตลาดโลกประจำสัปดาห์")  # "... of the week"
+MARKETS_TAGS = _get("MARKETS_TAGS", "#ข่าวการลงทุน #ตลาดหุ้นโลก #หุ้น #SET #SP500 #GlobalMarkets #Stocks #Investment")
+MARKETS_THREADS_TOPIC = _get("MARKETS_THREADS_TOPIC", "ตลาดหุ้นโลก")  # Thai for "world stock markets"
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.
