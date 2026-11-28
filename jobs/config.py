@@ -159,6 +159,16 @@ MARKETS_SERIES = _get("MARKETS_SERIES", "สรุปตลาดโลก")  # 
 MARKETS_WEEKLY_SERIES = _get("MARKETS_WEEKLY_SERIES", "สรุปตลาดโลกประจำสัปดาห์")  # "... of the week"
 MARKETS_TAGS = _get("MARKETS_TAGS", "#ข่าวการลงทุน #ตลาดหุ้นโลก #หุ้น #SP500 #GlobalMarkets #Investment")
 MARKETS_THREADS_TOPIC = _get("MARKETS_THREADS_TOPIC", "ตลาดหุ้นโลก")  # Thai for "world stock markets"
+# Week-ahead outlook post (jobs/outlook_post.py; .github/workflows/outlook_post.yml, Sunday 19:00
+# Thai time via QStash): next week's economic calendar (Forex Factory + jobs/th_calendar.json),
+# big S&P 500 earnings (screener.json) and where the main markets stand (markets.json).
+OUTLOOK_SERIES = _get("OUTLOOK_SERIES", "จับตาสัปดาห์หน้า")  # Thai for "watch next week"
+OUTLOOK_TAGS = _get("OUTLOOK_TAGS", "#ข่าวการลงทุน #ปฏิทินเศรษฐกิจ #ตลาดหุ้นโลก #หุ้น #EconomicCalendar #Investment")
+OUTLOOK_THREADS_TOPIC = _get("OUTLOOK_THREADS_TOPIC", "ปฏิทินเศรษฐกิจ")  # Thai for "economic calendar"
+OUTLOOK_EVENTS = _get_int("OUTLOOK_EVENTS", 8)      # economic events at most (holidays not counted)
+OUTLOOK_EARNINGS = _get_int("OUTLOOK_EARNINGS", 8)  # companies at most (largest revenue first)
+FOREX_FACTORY_URL = _get("FOREX_FACTORY_URL", "https://nfs.faireconomy.media/ff_calendar_thisweek.json")
+TH_CALENDAR_JSON = REPO_ROOT / "jobs" / "th_calendar.json"
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.

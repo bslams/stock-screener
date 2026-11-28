@@ -1,0 +1,78 @@
+name: Week Ahead Post (Facebook + Threads)
+
+on:
+  # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
+  # starts late by minutes to hours). QStash calls the workflow_dispatch API
+  # on Sunday at 19:00 Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 0 19 * * 0
+  # To change the time, update the schedule in the Upstash console
+  # (QStash -> Schedules), not here.
+  # Posts the coming week's outlook: the economic calendar (Forex Factory feed +
+  # jobs/th_calendar.json), big S&P 500 earnings (data/screener.json) and where the
+  # main markets stand (data/markets.json). Each week is posted once.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print the post, don't publish it"
+        type: boolean
+        required: false
+        default: false
+      force:
+        description: "Post even if this week's post is already up"
+        type: boolean
+        required: false
+        default: false
+      week:
+        description: "Another week (its Monday, YYYY-MM-DD); empty = the coming Monday"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+# a second trigger waits for the first, then sees the post is already up
+concurrency:
+  group: outlook-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r jobs/requirements.txt
+
+      - name: Write the week-ahead post and publish it
+        env:
+          # repository secret or variable (Settings -> Secrets and variables -> Actions)
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID || vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          OUTLOOK_SERIES: ${{ vars.OUTLOOK_SERIES }}
+          OUTLOOK_TAGS: ${{ vars.OUTLOOK_TAGS }}
+          OUTLOOK_THREADS_TOPIC: ${{ vars.OUTLOOK_THREADS_TOPIC }}
+          OUTLOOK_EVENTS: ${{ vars.OUTLOOK_EVENTS }}
+          OUTLOOK_EARNINGS: ${{ vars.OUTLOOK_EARNINGS }}
+          # passed through the environment, not pasted into the command
+          OUTLOOK_WEEK: ${{ inputs.week }}
+        run: >-
+          python -m jobs.outlook_post
+          ${OUTLOOK_WEEK:+--week "$OUTLOOK_WEEK"}
+          ${{ inputs.dry_run && '--dry-run' || '' }}
+          ${{ inputs.force && '--force' || '' }}

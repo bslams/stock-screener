@@ -1,0 +1,8 @@
+{
+  "note": "Thai events for the week-ahead post (jobs/outlook_post.py); the Forex Factory calendar has none. Update once a year: BOT MPC dates from https://www.bot.or.th/en/our-roles/monetary-policy/mpc-meeting.html, SET holidays from https://www.set.or.th/en/about/event-calendar/holiday. kind: event | holiday (the SET is closed). 2027 dates are not added yet.",
+  "events": [
+    {"date": "2026-12-09", "kind": "event", "title": "กนง. ประชุมกำหนดอัตราดอกเบี้ยนโยบาย (ครั้งที่ 6/2569)"},
+    {"date": "2026-12-10", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันรัฐธรรมนูญ"},
+    {"date": "2026-12-31", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันสิ้นปี"}
+  ]
+}
