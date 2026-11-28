@@ -2,7 +2,7 @@
 and to Threads, each with a short reason from that stock's news.
 
 Run by .github/workflows/movers_post.yml (started by an Upstash QStash
-schedule, e.g. 12:00 Thai time). It reads data/movers.json, which the daily
+schedule, 08:30 Thai time). It reads data/movers.json, which the daily
 05:00 run commits after the US close, so it needs no price download of its own:
   - looks up each mover's recent headlines (Google News search by company name),
   - asks Gemini for the hook, a one-line reason per stock (only from those

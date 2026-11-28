@@ -3,8 +3,8 @@ name: Movers Post (Facebook + Threads)
 on:
   # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
   # starts late by minutes to hours). QStash calls the workflow_dispatch API
-  # at 12:00 Thailand time:
-  #   cron: CRON_TZ=Asia/Bangkok 0 12 * * *
+  # at 08:30 Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 30 8 * * *
   # To change the time, update the schedule in the Upstash console
   # (QStash -> Schedules), not here.
   # Posts the S&P 500 top gainers / losers of data/movers.json (committed by the
