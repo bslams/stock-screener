@@ -224,8 +224,9 @@ they must make a scrolling investor stop and want to read on.
   "subhook": "second line, max ~14 words: why an ordinary investor should care today",
   "points": [{{"id": 1, "icon": "one of: {icons}",
               "title": "the fact, max ~14 words, with its key number if the story has one",
-              "why": "max ~16 words: what it means / why it matters, in plain words, only from
-                      the story text; empty string if the text doesn't support it"}}],
+              "why": "always filled, max ~16 words: what it means / why it matters, in plain
+                      words, only from the story text; for a 'basis: headline' story, explain
+                      the headline itself in plain words (no new facts or causes)"}}],
   "takeaway": "one short sentence tying the points together",
   "question": "one specific question that is easy to answer in a few words, asking readers'
                opinion or experience about the news (two clear sides to pick from is fine);
