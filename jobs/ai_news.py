@@ -410,7 +410,7 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
     for n, (_, text, why, icon) in enumerate(points):
         fb += [_SEP, "{}{} {}".format(_NUM_EMOJI[n], icon, text)]
         if why:
-            fb.append("\U0001f449 " + why)
+            fb.append("↳ " + why)
     if takeaway:
         fb += [_SEP, "\U0001f4a1 {}: {}".format(_TH_SUMMARY, takeaway)]
     if question:
