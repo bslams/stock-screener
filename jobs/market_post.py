@@ -34,7 +34,7 @@ from urllib.parse import urlencode
 from . import ai_news as ai, config, fb_post
 
 _UP, _DOWN, _FLAT = "\U0001f7e2", "\U0001f534", "⚪"  # green / red / white circle
-_ICON = "\U0001f310"                                         # globe with meridians
+_ICON = "\U0001f310"                    # globe: only in the date line (how a repeat is spotted)
 
 # (region key for the AI, header, rows of markets.json in order)
 REGIONS = [
@@ -45,20 +45,16 @@ REGIONS = [
     ("macro", "\U0001f4b5 ค่าเงิน ดอกเบี้ย & สินค้าโภคภัณฑ์",
      ["usdthb", "us10y", "dxy", "vix", "gold", "brent", "copper", "btc"]),
 ]
-# row key: (flag / icon, short name in the post)
+# row key: name in the post (with the country in Thai where the index name doesn't say it)
 _LABEL = {
-    "us": ("\U0001f1fa\U0001f1f8", "S&P 500"), "ndx": ("\U0001f1fa\U0001f1f8", "Nasdaq 100"),
-    "dji": ("\U0001f1fa\U0001f1f8", "Dow Jones"), "eu": ("\U0001f1ea\U0001f1fa", "Euro Stoxx 50"),
-    "jp": ("\U0001f1ef\U0001f1f5", "Nikkei 225"), "kr": ("\U0001f1f0\U0001f1f7", "KOSPI"),
-    "tw": ("\U0001f1f9\U0001f1fc", "TAIEX"), "cn": ("\U0001f1e8\U0001f1f3", "SSE (จีน)"),
-    "hk": ("\U0001f1ed\U0001f1f0", "Hang Seng"), "in": ("\U0001f1ee\U0001f1f3", "SENSEX"),
-    "th": ("\U0001f1f9\U0001f1ed", "SET"), "sg": ("\U0001f1f8\U0001f1ec", "STI"),
-    "my": ("\U0001f1f2\U0001f1fe", "KLCI"), "id": ("\U0001f1ee\U0001f1e9", "IDX"),
-    "vn": ("\U0001f1fb\U0001f1f3", "VN30 ETF"),
-    "usdthb": ("\U0001f4b5", "USD/THB"), "us10y": ("\U0001f3e6", "บอนด์สหรัฐฯ 10 ปี"),
-    "dxy": ("\U0001f4b2", "ดัชนีดอลลาร์ DXY"), "vix": ("\U0001f628", "VIX ดัชนีความกลัว"),
-    "gold": ("\U0001f947", "ทองคำ"), "brent": ("\U0001f6e2️", "น้ำมัน Brent"),
-    "copper": ("\U0001f536", "ทองแดง"), "btc": ("\U0001fa99", "Bitcoin"),
+    "us": "S&P 500", "ndx": "Nasdaq 100", "dji": "Dow Jones", "eu": "Euro Stoxx 50",
+    "jp": "Nikkei 225 (ญี่ปุ่น)", "kr": "KOSPI (เกาหลีใต้)", "tw": "TAIEX (ไต้หวัน)",
+    "cn": "SSE (จีน)", "hk": "Hang Seng (ฮ่องกง)", "in": "SENSEX (อินเดีย)",
+    "th": "SET (ไทย)", "sg": "STI (สิงคโปร์)", "my": "KLCI (มาเลเซีย)",
+    "id": "IDX (อินโดนีเซีย)", "vn": "VN30 ETF (เวียดนาม)",
+    "usdthb": "เงินบาท USD/THB", "us10y": "บอนด์สหรัฐฯ 10 ปี", "dxy": "ดัชนีดอลลาร์ (DXY)",
+    "vix": "VIX (ดัชนีความกลัว)", "gold": "ทองคำ", "brent": "น้ำมันดิบ Brent",
+    "copper": "ทองแดง", "btc": "Bitcoin",
 }
 # the main Threads post: one line each
 _HEADLINE_KEYS = ["us", "ndx", "eu", "jp", "hk", "th", "gold", "btc"]
@@ -92,7 +88,10 @@ Return JSON with only the "social" key, written in {lang} in the "social" style:
 "regions": max ~18 words each: why that region moved, ONLY from the headlines below (a cause
 they name: central banks, data, earnings, trade, oil, politics); empty string when no headline
 clearly explains it. The reason must fit the direction of that region's
-moves (most of a region fell -> a reason it fell). Say no more than the headlines. "macro" is about the baht, US yields, the
+moves as counted below (a region that mostly fell -> a reason it fell). Say no more than the
+headlines. The hook and takeaway must not say all / global markets rose or fell unless every
+region below moved that way. A region line gives the cause; don't say which of its markets
+rose or fell (the numbers are shown next to it). "macro" is about the baht, US yields, the
 dollar, VIX, gold, oil, copper and bitcoin; "asean" includes Thailand's SET.
 Numbers in any text: only the % changes given below, written the same way; don't repeat a
 region's numbers in its line (they are shown already). Keep index and company names in English;
@@ -113,6 +112,32 @@ def _dot(v) -> str:
     return _FLAT if not v else (_UP if v > 0 else _DOWN)
 
 
+def _signed(r: Dict, mode: str) -> str:
+    """The change with its sign, for the AI: "+5.60%", "-9 bp"."""
+    v, text = _change(r, mode)
+    return "-" if v is None else ("-" if v < 0 else "+") + text
+
+
+def _mood(rows: List[Dict], mode: str) -> str:
+    """"up" / "down" when most of the rows rose / fell, else "mixed"."""
+    vals = [_change(r, mode)[0] or 0 for r in rows]
+    up, down = sum(v > 0 for v in vals), sum(v < 0 for v in vals)
+    return "up" if up > down else "down" if down > up else "mixed"
+
+
+# Thai words for a rise / a fall: a region line must not claim the opposite of its numbers
+_UP_WORDS = re.compile("ขึ้น|บวก|ฟื้น|รีบาวด์|พุ่ง|ทะยาน|คึกคัก")
+_DOWN_WORDS = re.compile("ลง|ลบ|ร่วง|ดิ่ง|ทรุด|เทขาย|แรงขาย|ซบเซา")
+# "the whole world / all markets" in a hook: only true when every region moved the same way
+_WHOLE_WORLD = re.compile("ทั่วโลก|พร้อมกัน|ทุกภูมิภาค|ทุกตลาด")
+
+
+def _fits(text: str, mood: str) -> bool:
+    """False when the line only talks of a rise while the region mostly fell (or the reverse)."""
+    up, down = bool(_UP_WORDS.search(text)), bool(_DOWN_WORDS.search(text))
+    return not ((mood == "down" and up and not down) or (mood == "up" and down and not up))
+
+
 def _close(v: float) -> str:
     return "{:,.2f}".format(v)
 
@@ -123,18 +148,18 @@ def _change(r: Dict, mode: str):
     unit = r.get("change_unit")
     if unit in ("bp", "pt"):
         v = r.get("{}_{}".format(k, unit))
-        return (v, "{:+d} {}".format(int(v), unit)) if isinstance(v, (int, float)) else (None, None)
-    v = r.get(k + "_pct")
-    return (v, _pct(v)) if isinstance(v, (int, float)) else (None, None)
+        return (v, "{:d} {}".format(abs(int(v)), unit)) if isinstance(v, (int, float)) else (None, None)
+    v = r.get(k + "_pct")  # the arrow shows the direction
+    return (v, "{:.2f}%".format(abs(v))) if isinstance(v, (int, float)) else (None, None)
 
 
 def _line(r: Dict, mode: str) -> Optional[str]:
     v, text = _change(r, mode)
     if text is None or not isinstance(r.get("close"), (int, float)):
         return None
-    icon, name = _LABEL.get(r["key"], ("", r.get("name") or r["key"]))
+    name = _LABEL.get(r["key"]) or r.get("name") or r["key"]
     level = _close(r["close"]) + ("%" if r["key"] == "us10y" else "")
-    s = "{} {} {} {} {}".format(icon, name, level, _dot(v), text)
+    s = "{} {} {} {}".format(name, level, _dot(v), text)
     if r["key"] == "usdthb" and v:
         s += " ({})".format(_TH_THB_UP if v > 0 else _TH_THB_DOWN)
     return s
@@ -225,12 +250,16 @@ def _ask_ai(mode: str, groups, heads: List[Dict], as_of: date) -> Optional[Dict]
     if not key:
         print("[market_post] GEMINI_API_KEY not set; numbers only")
         return None
-    parts = []
+    parts, moods = [], {}
     for rkey, _, rows in groups:
-        parts.append(rkey.upper() + ":")
+        moods[rkey] = _mood(rows, mode)
+        vals = [_change(r, mode)[0] or 0 for r in rows]
+        parts.append("{}: {} rose, {} fell{}".format(
+            rkey.upper(), sum(v > 0 for v in vals), sum(v < 0 for v in vals),
+            " (mostly {})".format(moods[rkey]) if rkey != "macro" and moods[rkey] != "mixed" else ""))
         for r in rows:
-            _, text = _change(r, mode)
-            parts.append("- {} ({}): {} | session {}".format(r.get("name"), r.get("country"), text, r.get("date")))
+            parts.append("- {} ({}): {} | session {}".format(r.get("name"), r.get("country"),
+                                                            _signed(r, mode), r.get("date")))
     lines = ["- [{}{}] {}".format(h["time"].strftime("%b %d %H:%M UTC") if h["time"] else "no date",
                                   ", " + h["publisher"] if h["publisher"] else "", h["title"])
              for h in heads] or ["(no headlines found)"]
@@ -258,11 +287,21 @@ def _ask_ai(mode: str, groups, heads: List[Dict], as_of: date) -> Optional[Dict]
                 return ""
             return s if s and ai._lang_ok(s) else ""
         hook = line(raw.get("hook"), "hook")
+        if hook and _WHOLE_WORLD.search(hook) and any(
+                m != moods.get("us") for k, m in moods.items() if k != "macro"):
+            print("[market_post] hook dropped (says the whole world moved together): {}".format(hook[:80]))
+            hook = ""
         if not hook:
             print("[market_post] AI attempt {}: no usable hook".format(attempt))
             continue
         regions = raw.get("regions") if isinstance(raw.get("regions"), dict) else {}
-        why = {k: line(regions.get(k), k) for k, _, _ in groups} if heads else {}
+        why = {}
+        for k, _, _ in groups if heads else []:
+            text = line(regions.get(k), k)
+            if text and k != "macro" and not _fits(text, moods[k]):
+                print("[market_post] {} dropped (direction doesn't fit: mostly {}): {}".format(k, moods[k], text[:80]))
+                text = ""
+            why[k] = text
         return {"hook": hook,
                 "hook_icon": ai._ICONS.get(str(raw.get("hook_icon") or "").strip().lower(), "\U0001f30d"),
                 "subhook": line(raw.get("subhook"), "subhook"), "takeaway": line(raw.get("takeaway"), "takeaway"),
@@ -289,6 +328,8 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
     groups = []
     for rkey, title, keys in REGIONS:
         got = [rows[k] for k in keys if k in rows and _line(rows[k], mode)]
+        # risers first (biggest gain at the top), then fallers (biggest loss at the bottom)
+        got.sort(key=lambda r: -(_change(r, mode)[0] or 0))
         if got:
             groups.append((rkey, title, got))
     if not groups:
@@ -300,7 +341,7 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
     if got.get("hook"):
         hook, subhook = "{} {}".format(got["hook_icon"], got["hook"]), got.get("subhook") or ""
     else:
-        hook = "\U0001f30d " + " · ".join("{} {}".format(_LABEL[k][1], _change(rows[k], mode)[1])
+        hook = "\U0001f30d " + " · ".join("{} {} {}".format(_LABEL[k], _dot(_change(rows[k], mode)[0]), _change(rows[k], mode)[1])
                                           for k in ("us", "th", "gold") if k in rows and _line(rows[k], mode))
         subhook = _TH_SUBHOOK[mode]
     why = got.get("why") or {}
@@ -320,12 +361,12 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
     for h in heads if why else []:
         if h["publisher"] and h["publisher"] not in publishers:
             publishers.append(h["publisher"])
-    sources = "\U0001f4f0 {}: {}".format(ai._TH_SOURCES, _TH_PRICES + (
+    sources = "{}: {}".format(ai._TH_SOURCES, _TH_PRICES + (
         " · {} {}".format(_TH_NEWS, ", ".join(publishers[:4])) if publishers else ""))
     tags = []
-    _tags(got.get("hashtags"), 2, tags)
-    _tags(str(config.MARKETS_TAGS).split(), 8, tags)
-    _tags(got.get("hashtags_en"), 2, tags)
+    _tags(got.get("hashtags"), 1, tags)
+    _tags(str(config.MARKETS_TAGS).split(), 6, tags)
+    _tags(got.get("hashtags_en"), 1, tags)
     line = date_line(mode, as_of)
 
     # Facebook: blocks split by "." lines (Facebook drops plain empty lines)
@@ -339,7 +380,7 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
         end.append("\U0001f4ac " + question)
     for e in end:
         fb += [ai._SEP, e]
-    fb += [ai._SEP, "\U0001f514 " + ai._TH_FOLLOW, "⚠️ " + _TH_DISCLAIMER, sources]
+    fb += [ai._SEP, ai._TH_FOLLOW, "⚠️ " + _TH_DISCLAIMER, sources]
     if tags:
         fb += [ai._SEP, " ".join(tags)]
 
@@ -347,7 +388,7 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
     topic = ai.topic_tag(config.MARKETS_THREADS_TOPIC)
     tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
     head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
-    quick = ["{} {} {} {}".format(_LABEL[k][0], _LABEL[k][1], _dot(_change(rows[k], mode)[0]), _change(rows[k], mode)[1])
+    quick = ["{} {} {}".format(_LABEL[k], _dot(_change(rows[k], mode)[0]), _change(rows[k], mode)[1])
              for k in _HEADLINE_KEYS if k in rows and _line(rows[k], mode)]
     while quick and ai._tlen("\n".join(head + quick + tail)) > ai._THREADS_MAX:
         quick.pop()
@@ -355,7 +396,7 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
     if ai._tlen(main) > ai._THREADS_MAX:
         main = ai._cut("\n".join([hook, "", line] + tail), ai._THREADS_MAX)
     replies = [ai._cut("\n".join(b), ai._THREADS_MAX) for b in blocks]
-    last = "\n".join(end + ["", "\U0001f514 " + ai._TH_OUTRO, "⚠️ " + _TH_DISCLAIMER, sources]).strip()
+    last = "\n".join(end + ["", ai._TH_OUTRO, "⚠️ " + _TH_DISCLAIMER, sources]).strip()
     replies.append(ai.tag_line(ai._cut(last, ai._THREADS_MAX), ([topic] if topic else []) + tags))
     return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(replies),
             "model": got.get("model"), "reasons": len(why)}

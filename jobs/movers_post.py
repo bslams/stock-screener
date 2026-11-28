@@ -275,7 +275,7 @@ def build_post(movers: Dict, screener: Dict, with_news: bool = True) -> Dict:
         sector = _SECTOR_TH.get(r["sector"], r["sector"])
         head = "{} {} {} | {}{}".format(ai._NUM_EMOJI[n], r["symbol"], _pct(r["change_pct"]),
                                        r["name"], " · " + sector if sector else "")
-        stats = "\U0001f4c5 {} {} · {} {}".format(
+        stats = "⏱️ {} {} · {} {}".format(
             _TH_WEEK, _pct(r.get("wow_pct")), _TH_YTD, _pct(r.get("ytd_pct")))
         reason = why.get(r["symbol"])
         return [head, stats] + (["↳ " + reason] if reason else [])

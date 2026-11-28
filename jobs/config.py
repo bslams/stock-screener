@@ -157,7 +157,7 @@ MOVERS_THREADS_TOPIC = _get("MOVERS_THREADS_TOPIC", "หุ้นอเมริ
 # Thai time via QStash): data/markets.json, daily (1D) and after Friday weekly (1W).
 MARKETS_SERIES = _get("MARKETS_SERIES", "สรุปตลาดโลก")  # Thai for "world market summary"
 MARKETS_WEEKLY_SERIES = _get("MARKETS_WEEKLY_SERIES", "สรุปตลาดโลกประจำสัปดาห์")  # "... of the week"
-MARKETS_TAGS = _get("MARKETS_TAGS", "#ข่าวการลงทุน #ตลาดหุ้นโลก #หุ้น #SET #SP500 #GlobalMarkets #Stocks #Investment")
+MARKETS_TAGS = _get("MARKETS_TAGS", "#ข่าวการลงทุน #ตลาดหุ้นโลก #หุ้น #SP500 #GlobalMarkets #Investment")
 MARKETS_THREADS_TOPIC = _get("MARKETS_THREADS_TOPIC", "ตลาดหุ้นโลก")  # Thai for "world stock markets"
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
