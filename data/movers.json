@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27 22:07 UTC",
+  "generated_at": "2026-11-28 14:08 UTC",
   "as_of": "2026-11-27",
   "prev_date": "2026-11-25",
   "period": "1d",
@@ -114,16 +114,6 @@
   ],
   "losers": [
     {
-      "symbol": "SNDK",
-      "price": 85.36,
-      "prev_close": 94.39,
-      "change_pct": -9.57,
-      "wow_pct": -9.57,
-      "mom_pct": -47.67,
-      "yoy_pct": 217.56,
-      "ytd_pct": 187.67
-    },
-    {
       "symbol": "VRTX",
       "price": 534.57,
       "prev_close": 564.12,
@@ -212,6 +202,16 @@
       "mom_pct": 7.5,
       "yoy_pct": 41.67,
       "ytd_pct": 40.19
+    },
+    {
+      "symbol": "HRL",
+      "price": 22.72,
+      "prev_close": 23.09,
+      "change_pct": -1.6,
+      "wow_pct": -3.48,
+      "mom_pct": 8.86,
+      "yoy_pct": -2.2,
+      "ytd_pct": -4.14
     }
   ]
 }
