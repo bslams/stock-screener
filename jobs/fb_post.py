@@ -1,4 +1,5 @@
-"""Write a news post from the news of this moment and post it to the Facebook Page.
+"""Write a news post from the news of this moment and post it to the Facebook
+Page and to Threads.
 
 Run at 07:30 Thai time by .github/workflows/fb_post.yml (started by an Upstash
 QStash schedule). Independent of the daily email run: it fetches all news
@@ -6,12 +7,17 @@ feeds itself (jobs/news.gather_news), ranks them like the email's Top News,
 asks Gemini for the post only (jobs/ai_news.build_social) and posts it right
 away. Nothing is saved or committed.
 
-Not posted (exit 0, with a log line) when:
-  - FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN are not set,
-  - today's post is already on the Page (its "🗞️ <series> | <Thai date>" line;
+Threads allows 500 characters a post, so there the post goes up as a thread:
+the main post (hook, date, headlines) and replies with the details.
+
+Each platform is skipped (with a log line) when:
+  - its settings are not set (FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN,
+    THREADS_ACCESS_TOKEN),
+  - today's post is already up there (its "🗞️ <series> | <Thai date>" line;
     e.g. the workflow was triggered twice), unless --force.
-Fails (exit 1, red in GitHub Actions) when the AI gives no usable post or
-Facebook refuses it. Nothing is retried: a timed-out request may still have posted.
+Fails (exit 1, red in GitHub Actions) when the AI gives no usable post or a
+platform refuses it; the other platform is still posted. Nothing is retried:
+a timed-out request may still have posted.
 
 Usage:
     python -m jobs.fb_post            # fetch news, write the post, publish it
@@ -20,13 +26,15 @@ Usage:
 """
 import argparse
 import sys
-from typing import Optional
+import time
+from typing import List, Optional
 
 import requests
 
 from . import config
 
 GRAPH_URL = "https://graph.facebook.com/v21.0"
+THREADS_URL = "https://graph.threads.net/v1.0"
 
 
 def _error(r: requests.Response) -> str:
@@ -37,9 +45,10 @@ def _error(r: requests.Response) -> str:
         return "HTTP {}: {}".format(r.status_code, r.text[:200])
 
 
-def _todays_post(date_line: str) -> Optional[str]:
+# --- Facebook --------------------------------------------------------------
+def _fb_todays_post(date_line: str) -> Optional[str]:
     """Id of a recent Page post that has today's date line, else None. Raises
-    on an API error (then nothing is posted)."""
+    on an API error (then nothing is posted there)."""
     r = requests.get("{}/{}/posts".format(GRAPH_URL, config.FACEBOOK_PAGE_ID),
                      params={"fields": "message", "limit": 10,
                              "access_token": config.FACEBOOK_PAGE_ACCESS_TOKEN}, timeout=30)
@@ -51,36 +60,135 @@ def _todays_post(date_line: str) -> Optional[str]:
     return None
 
 
+def _fb_post(message: str) -> str:
+    """Post to the Page; the post's link. Raises when it fails."""
+    r = requests.post("{}/{}/feed".format(GRAPH_URL, config.FACEBOOK_PAGE_ID),
+                      data={"message": message,
+                            "access_token": config.FACEBOOK_PAGE_ACCESS_TOKEN}, timeout=60)
+    post_id = (r.json() if r.status_code == 200 else {}).get("id")
+    if not post_id:
+        raise RuntimeError("Facebook refused the post: " + _error(r))
+    return "https://www.facebook.com/" + post_id
+
+
+# --- Threads ---------------------------------------------------------------
+def _th_get(path: str, **params) -> dict:
+    r = requests.get("{}/{}".format(THREADS_URL, path), timeout=30,
+                     params=dict(params, access_token=config.THREADS_ACCESS_TOKEN))
+    if r.status_code != 200:
+        raise RuntimeError("Threads: " + _error(r))
+    return r.json()
+
+
+def _th_todays_post(date_line: str) -> Optional[str]:
+    """Id of a recent Threads post that has today's date line, else None."""
+    data = _th_get("{}/threads".format(config.THREADS_USER_ID), fields="text", limit=10)
+    for post in data.get("data") or []:
+        if date_line in (post.get("text") or ""):
+            return post.get("id")
+    return None
+
+
+def _th_publish(text: str, reply_to: Optional[str] = None) -> str:
+    """One text post (a reply when reply_to is given); its id. Raises when it fails."""
+    data = {"media_type": "TEXT", "text": text, "access_token": config.THREADS_ACCESS_TOKEN}
+    if reply_to:
+        data["reply_to_id"] = reply_to
+    r = requests.post("{}/{}/threads".format(THREADS_URL, config.THREADS_USER_ID),
+                      data=data, timeout=60)
+    container = (r.json() if r.status_code == 200 else {}).get("id")
+    if not container:
+        raise RuntimeError("Threads refused the post: " + _error(r))
+    # Meta asks to wait until the container is processed (text: a few seconds)
+    for _ in range(12):
+        time.sleep(3)
+        try:
+            status = _th_get(container, fields="status,error_message")
+        except (RuntimeError, requests.RequestException):
+            continue
+        if status.get("status") == "FINISHED":
+            break
+        if status.get("status") in ("ERROR", "EXPIRED"):
+            raise RuntimeError("Threads post {}: {}".format(
+                status["status"], status.get("error_message") or "unknown"))
+    r = requests.post("{}/{}/threads_publish".format(THREADS_URL, config.THREADS_USER_ID),
+                      data={"creation_id": container,
+                            "access_token": config.THREADS_ACCESS_TOKEN}, timeout=60)
+    post_id = (r.json() if r.status_code == 200 else {}).get("id")
+    if not post_id:
+        raise RuntimeError("Threads refused the post: " + _error(r))
+    return post_id
+
+
+def _th_post(texts: List[str]) -> str:
+    """The main post, then each reply under the one before; the main post's link."""
+    main = _th_publish(texts[0])
+    try:
+        link = _th_get(main, fields="permalink").get("permalink") or main
+    except (RuntimeError, requests.RequestException):
+        link = main
+    prev = main
+    for n, text in enumerate(texts[1:], 2):
+        try:
+            prev = _th_publish(text, reply_to=prev)
+        except (RuntimeError, requests.RequestException) as exc:
+            raise RuntimeError("main post is up ({}) but part {} of {} failed: {}".format(
+                link, n, len(texts), exc)) from exc
+    return link
+
+
+# --- Job -------------------------------------------------------------------
+def _platforms(force: bool):
+    """{name: True} for each platform to post to, and whether a check failed."""
+    from . import ai_news
+    date_line = ai_news.post_date_line()
+    checks = {
+        "Facebook": (bool(config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN),
+                     [k for k in ("FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_ACCESS_TOKEN")
+                      if not getattr(config, k)], _fb_todays_post),
+        "Threads": (bool(config.THREADS_ACCESS_TOKEN), ["THREADS_ACCESS_TOKEN"], _th_todays_post),
+    }
+    todo, failed = [], False
+    for name, (ready, keys, todays) in checks.items():
+        if not ready:
+            print("[fb_post] {}: {} empty; skipped. Add it as a repository secret under "
+                  "Settings -> Secrets and variables -> Actions (not as an environment "
+                  "secret).".format(name, " and ".join(keys)))
+            continue
+        if force:
+            todo.append(name)
+            continue
+        try:
+            dup = todays(date_line)
+        except (RuntimeError, requests.RequestException) as exc:
+            print("[fb_post] {}: {}; skipped".format(name, exc))
+            failed = True
+            continue
+        if dup:
+            print("[fb_post] {}: today's post is already up (post {}); skipped. "
+                  "Use --force to post again.".format(name, dup))
+        else:
+            todo.append(name)
+    return todo, failed
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true", help="only print the post")
     ap.add_argument("--force", action="store_true",
-                    help="post even if today's post is already on the Page")
+                    help="post even if today's post is already up")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
-    from . import ai_news
-    has_page = bool(config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN)
+    failed = False
     if not args.dry_run:
-        if not has_page:
-            missing = [k for k in ("FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_ACCESS_TOKEN")
-                       if not getattr(config, k)]
-            print("[fb_post] {} empty; nothing posted. Add it as a repository secret (or "
-                  "variable) under Settings -> Secrets and variables -> Actions, not as an "
-                  "environment secret.".format(" and ".join(missing)))
-            return 0
         # before the slow news fetch + AI call
-        try:
-            dup = None if args.force else _todays_post(ai_news.post_date_line())
-        except (RuntimeError, requests.RequestException) as exc:
-            print("[fb_post] {}; nothing posted".format(exc))
-            return 1
-        if dup:
-            print("[fb_post] today's post is already on the Page (post {}); nothing posted. "
-                  "Use --force to post again.".format(dup))
-            return 0
+        todo, failed = _platforms(args.force)
+        if not todo:
+            print("[fb_post] nothing to post")
+            return 1 if failed else 0
 
-    from . import news as news_job
+    from . import ai_news, news as news_job
     print("[fb_post] fetching the news...")
     news = news_job.gather_news()
     print("[fb_post] news: " + ", ".join(
@@ -90,27 +198,39 @@ def main(argv=None) -> int:
         print("[fb_post] the AI gave no usable post; nothing posted")
         return 1
     message = social["facebook"].strip()
+    thread = [t.strip() for t in social.get("threads") or [] if t.strip()]
 
     if args.dry_run:
-        print("[fb_post] dry run ({}); this would be posted:\n".format(social.get("model")))
-        print(message)
+        print("[fb_post] dry run ({}); this would be posted.\n".format(social.get("model")))
+        print("===== Facebook =====\n" + message)
+        for n, t in enumerate(thread, 1):
+            print("\n===== Threads {}/{} ({} characters) =====\n{}".format(
+                n, len(thread), ai_news._tlen(t), t))
         return 0
 
-    try:
-        r = requests.post("{}/{}/feed".format(GRAPH_URL, config.FACEBOOK_PAGE_ID),
-                          data={"message": message,
-                                "access_token": config.FACEBOOK_PAGE_ACCESS_TOKEN}, timeout=60)
-    except requests.RequestException as exc:
-        print("[fb_post] request failed ({}); check the Page before running again".format(
-            type(exc).__name__))
-        return 1
-    post_id = (r.json() if r.status_code == 200 else {}).get("id")
-    if not post_id:
-        print("[fb_post] Facebook refused the post: " + _error(r))
-        return 1
-    print("[fb_post] posted ({}): https://www.facebook.com/{}\n".format(social.get("model"), post_id))
-    print(message)
-    return 0
+    posts = {"Facebook": lambda: _fb_post(message), "Threads": lambda: _th_post(thread)}
+    for name in todo:
+        if name == "Threads" and not thread:
+            print("[fb_post] Threads: no thread in the AI's post; skipped")
+            failed = True
+            continue
+        try:
+            link = posts[name]()
+        except requests.RequestException as exc:
+            print("[fb_post] {}: request failed ({}); check it before running again".format(
+                name, type(exc).__name__))
+            failed = True
+            continue
+        except RuntimeError as exc:
+            print("[fb_post] {}: {}".format(name, exc))
+            failed = True
+            continue
+        print("[fb_post] {}: posted ({}): {}".format(name, social.get("model"), link))
+    if "Facebook" in todo:
+        print("\n===== Facebook =====\n" + message)
+    if "Threads" in todo and thread:
+        print("\n===== Threads =====\n" + "\n----------\n".join(thread))
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

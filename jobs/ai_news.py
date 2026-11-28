@@ -7,8 +7,9 @@ For the day's top-ranked stories (the same ranking as the email's Top News):
        - "brief":   a short summary across all AI_NEWS_STORIES stories, and
        - "stories": a 2-3 sentence summary of each of the top AI_NEWS_DETAILED,
        - "social":  Thai Facebook / TikTok post drafts (AI_SOCIAL; copy-paste
-                    only). The Facebook Page gets its own post: jobs/fb_post.py
-                    fetches the news at 07:30 Thai time and calls build_social().
+                    only). The Facebook Page and Threads get their own post:
+                    jobs/fb_post.py fetches the news at 07:30 Thai time and calls
+                    build_social() (its "threads" key: the post split for Threads).
 Articles that can't be read (blocked, paywalled, Google News redirect, too
 short) fall back to the headline + RSS description, and are marked
 basis="headline" so the reader knows.
@@ -281,6 +282,8 @@ _SEP = "."  # line between blocks of the Facebook post
 _NUM_EMOJI = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣",
               "6️⃣", "7️⃣", "8️⃣", "9️⃣", "\U0001f51f"]
 _TH_FOLLOW ="กดติดตามเพจไว้ สรุปข่าวหุ้นสั้น ๆ ให้ทุกวัน"  # "follow the page: a short daily summary"
+_TH_MORE = "ครบ {} ข่าว พร้อมคำอธิบายในเธรดด้านล่าง"  # "all {n} stories, with explanations, in the thread below"
+_THREADS_MAX = 500  # characters per Threads post
 
 
 def _clean_line(s) -> str:
@@ -425,6 +428,7 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
     tiktok_caption = _clean_line(raw.get("tiktok_caption")) or question or hook
     return {
         "facebook": "\n".join(fb),
+        "threads": _threads(fb[0], subhook, points, takeaway, question, tags, sources),
         "tiktok_script": {
             "hook": _clean_line(raw.get("tiktok_hook")) or hook,
             "points": [p[1] for p in points[:3]],
@@ -433,6 +437,64 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
         "tiktok_caption": tiktok_caption + ("\n" + " ".join(tags[:6]) if tags else ""),
         "story_ranks": [p[0] for p in points],
     }
+
+
+def _tlen(s: str) -> int:
+    """Length as Threads counts it, on the safe side (emoji count as 2 or more)."""
+    return len(s.encode("utf-16-le")) // 2
+
+
+def _cut(s: str, most: int) -> str:
+    """s, shortened with "…" to at most `most` characters."""
+    if _tlen(s) <= most:
+        return s
+    while s and _tlen(s) > most - 1:
+        s = s[:-1]
+    return s.rstrip() + "…"
+
+
+def _threads(hook_line: str, subhook: str, points, takeaway: str, question: str,
+             tags: List[str], sources: List[str]) -> List[str]:
+    """The Facebook post as a Threads thread (500 characters a post): the main
+    post (hook, date, the headlines that fit, the THREADS_TOPIC tag; Threads turns
+    only one hashtag into a topic), then replies with each story's ↳ line, then the
+    summary / question / disclaimer / sources / hashtags."""
+    head = [hook_line] + ([subhook] if subhook else []) + ["", post_date_line()]
+    topic = "#" + re.sub(r"[\s#]+", "", config.THREADS_TOPIC) if config.THREADS_TOPIC.strip("# ") else ""
+    tail = ["", "\U0001f447 " + _TH_MORE.format(len(points))] + ([topic] if topic else tags[:1])
+    titles = ["{}{} {}".format(_NUM_EMOJI[n], icon, text) for n, (_, text, _, icon) in enumerate(points)]
+    while titles and _tlen("\n".join(head + titles + tail)) > _THREADS_MAX:
+        titles.pop()
+    main = "\n".join(head + titles + tail)
+    if _tlen(main) > _THREADS_MAX:  # very long hook: drop the subhook, then cut
+        main = _cut("\n".join([hook_line, "", post_date_line()] + tail), _THREADS_MAX)
+
+    blocks = []
+    for n, (_, text, why, icon) in enumerate(points):
+        blocks.append(_cut("{}{} {}".format(_NUM_EMOJI[n], icon, text)
+                           + ("\n↳ " + why if why else ""), _THREADS_MAX))
+    end = []
+    if takeaway:
+        end.append("\U0001f4a1 {}: {}".format(_TH_SUMMARY, takeaway))
+    if question:
+        end.append("\U0001f4ac " + question)
+    end += ["", "\U0001f514 " + _TH_OUTRO, "⚠️ " + _TH_DISCLAIMER,
+            "\U0001f4f0 {}: {}".format(_TH_SOURCES, ", ".join(sources[:5]))]
+    last = _cut("\n".join(end).strip(), _THREADS_MAX)
+    # the Facebook hashtags at the end (the topic first); whole tags only, while they fit
+    line = ""
+    for t in ([topic] if topic else []) + tags:
+        if t.lower() not in line.lower().split() and _tlen(last + "\n\n" + (line + " " + t).strip()) <= _THREADS_MAX:
+            line = (line + " " + t).strip()
+    blocks.append(last + ("\n\n" + line if line else ""))
+
+    replies = []
+    for b in blocks:  # as many blocks per reply as fit
+        if replies and _tlen(replies[-1] + "\n\n" + b) <= _THREADS_MAX:
+            replies[-1] += "\n\n" + b
+        else:
+            replies.append(b)
+    return [main] + replies
 
 
 def _story_block(i: int, st: Dict) -> str:

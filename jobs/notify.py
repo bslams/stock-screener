@@ -1068,7 +1068,7 @@ def build_social_html(social: Dict) -> str:
     return "".join([
         "<h3 style='margin:14px 0 4px;font-size:14px'>Social post drafts (Thai)</h3>",
         _desc("Written by AI from the stories above, to copy and post yourself. (The "
-              "Facebook Page gets its own post at 07:30 Thai time, written from the news "
+              "Facebook Page and Threads get their own post at 07:30 Thai time, written from the news "
               "at that moment.)"),
         "<div style='font-size:12px;color:#555'><b>Facebook</b></div>",
         box.format(lines(social.get("facebook", ""))),
