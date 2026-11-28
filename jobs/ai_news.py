@@ -6,9 +6,9 @@ For the day's top-ranked stories (the same ranking as the email's Top News):
   2. send all of them to Gemini in ONE request, which returns
        - "brief":   a short summary across all AI_NEWS_STORIES stories, and
        - "stories": a 2-3 sentence summary of each of the top AI_NEWS_DETAILED,
-       - "social":  Thai Facebook / TikTok post drafts (AI_SOCIAL; the morning
-                    run's Facebook post is posted by jobs/fb_post.py at 07:30
-                    Thai time, TikTok is copy-paste only).
+       - "social":  Thai Facebook / TikTok post drafts (AI_SOCIAL; copy-paste
+                    only). The Facebook Page gets its own post: jobs/fb_post.py
+                    fetches the news at 07:30 Thai time and calls build_social().
 Articles that can't be read (blocked, paywalled, Google News redirect, too
 short) fall back to the headline + RSS description, and are marked
 basis="headline" so the reader knows.
@@ -321,6 +321,15 @@ def _social_in_lang(key: str, model: str, raw):
         return raw
 
 
+def post_date_line() -> str:
+    """The post's series + Thai date line, e.g. "🗞️ <series> | ศุกร์ 27 พ.ย. 2569"
+    (also how jobs/fb_post.py spots that today's post is already on the Page)."""
+    now = datetime.now(timezone(timedelta(hours=7)))  # Thai date
+    return "\U0001f5de️ {} | {} {} {} {}".format(
+        config.AI_SOCIAL_SERIES, _TH_DAYS[now.weekday()], now.day,
+        _TH_MONTHS[now.month - 1], now.year + 543)
+
+
 def _points_wanted() -> int:
     """News points in the Facebook post (AI_SOCIAL_POINTS, 2 to 10)."""
     return max(2, min(len(_NUM_EMOJI), config.AI_SOCIAL_POINTS))
@@ -390,9 +399,6 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
             if s not in sources:
                 sources.append(s)
 
-    now = datetime.now(timezone(timedelta(hours=7)))  # Thai date
-    date = "{} {} {} {}".format(_TH_DAYS[now.weekday()], now.day,
-                                _TH_MONTHS[now.month - 1], now.year + 543)
     # first two lines = what shows before "See more": hook + why it matters
     hook_icon = _ICONS.get(str(raw.get("hook_icon") or "").strip().lower(), "\U0001f525")
     fb = ["{} {}".format(hook_icon, hook)]
@@ -400,7 +406,7 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
     if subhook:
         fb.append(subhook)
     # blocks are split by a "." line: Facebook drops plain empty lines
-    fb += [_SEP, "\U0001f5de️ {} | {}".format(config.AI_SOCIAL_SERIES, date)]
+    fb += [_SEP, post_date_line()]
     for n, (_, text, why, icon) in enumerate(points):
         fb += [_SEP, "{}{} {}".format(_NUM_EMOJI[n], icon, text)]
         if why:
@@ -441,17 +447,47 @@ def _story_block(i: int, st: Dict) -> str:
     return head + ("RSS description: " + snippet + "\n" if snippet else "")
 
 
-def build(news: Dict) -> Optional[Dict]:
-    """The "ai" block for news.json, or None (no key / failure)."""
+def _social_prompt() -> str:
+    return SOCIAL_PROMPT.format(
+        lang=config.AI_SOCIAL_LANG, n_points=_points_wanted(),
+        icons=", ".join(k for k in _ICONS if k not in ("hot", "eyes")) + " (hook may also use: hot, eyes)")
+
+
+def build_social(news: Dict) -> Optional[Dict]:
+    """Only the social post (Facebook text + TikTok parts) from the given news,
+    for jobs/fb_post.py: one small Gemini request (no brief / summaries), and a
+    second one when that answer is missing or unusable. None without a key or
+    when both fail. The result also has "model"."""
     key = config.GEMINI_API_KEY
     if not key:
-        print("[ai_news] GEMINI_API_KEY not set; skipping AI summaries.")
+        print("[ai_news] GEMINI_API_KEY not set; no social post.")
         return None
+    stories = _prepare_stories(news)
+    if not stories:
+        print("[ai_news] no news stories; no social post.")
+        return None
+    prompt = SOCIAL_ONLY_PROMPT.format(
+        social=_social_prompt(),
+        stories="\n".join(_story_block(i + 1, st) for i, st in enumerate(stories)))
+    for attempt in (1, 2):
+        out, model = _ask(key, prompt)
+        if isinstance(out, dict):
+            got = _social(_social_in_lang(key, model, out.get("social", out)), stories)
+            if got:
+                got["model"] = model
+                return got
+        print("[ai_news] social post attempt {}: no usable post".format(attempt))
+    return None
+
+
+def _prepare_stories(news: Dict) -> List[Dict]:
+    """Today's top stories (the email's Top News ranking), each with its
+    article text when it can be read (basis "article") or else "headline"."""
     from .notify import top_news  # same ranking as the email's Top News
     # reserved world / crypto stories land inside the detailed top 10
     stories = top_news(news, config.AI_NEWS_STORIES, reserve_within=config.AI_NEWS_DETAILED)
     if not stories:
-        return None
+        return []
 
     # RSS descriptions by link, for stories whose article can't be read.
     # (Google News descriptions only repeat the headline + publisher: skipped.)
@@ -478,11 +514,21 @@ def build(news: Dict) -> Optional[Dict]:
         st["_snippet"] = next((snippets[l] for l in (st.get("links") or [st.get("link")])
                                if l in snippets), "")
         print("[ai_news] {:<8} {:<34} {}".format(st["basis"], st["fetch"][:34], st["title"][:70]))
+    return stories
+
+
+def build(news: Dict) -> Optional[Dict]:
+    """The "ai" block for news.json, or None (no key / failure)."""
+    key = config.GEMINI_API_KEY
+    if not key:
+        print("[ai_news] GEMINI_API_KEY not set; skipping AI summaries.")
+        return None
+    stories = _prepare_stories(news)
+    if not stories:
+        return None
 
     n_detail = min(config.AI_NEWS_DETAILED, len(stories))
-    social = (SOCIAL_PROMPT.format(lang=config.AI_SOCIAL_LANG, n_points=_points_wanted(), icons=", ".join(
-        k for k in _ICONS if k not in ("hot", "eyes")) + " (hook may also use: hot, eyes)")
-              if config.AI_SOCIAL else "")
+    social = _social_prompt() if config.AI_SOCIAL else ""
     stories_text = "\n".join(_story_block(i + 1, st) for i, st in enumerate(stories))
     prompt = PROMPT.format(n_all=len(stories), n_detail=n_detail, social=social,
                            stories=stories_text)
