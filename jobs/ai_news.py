@@ -325,13 +325,16 @@ def _social_in_lang(key: str, model: str, raw):
         return raw
 
 
+def th_date(d) -> str:
+    """A date in Thai, e.g. "ศุกร์ 27 พ.ย. 2569" (Buddhist year)."""
+    return "{} {} {} {}".format(_TH_DAYS[d.weekday()], d.day, _TH_MONTHS[d.month - 1], d.year + 543)
+
+
 def post_date_line() -> str:
     """The post's series + Thai date line, e.g. "🗞️ <series> | ศุกร์ 27 พ.ย. 2569"
     (also how jobs/fb_post.py spots that today's post is already on the Page)."""
     now = datetime.now(timezone(timedelta(hours=7)))  # Thai date
-    return "\U0001f5de️ {} | {} {} {} {}".format(
-        config.AI_SOCIAL_SERIES, _TH_DAYS[now.weekday()], now.day,
-        _TH_MONTHS[now.month - 1], now.year + 543)
+    return "\U0001f5de️ {} | {}".format(config.AI_SOCIAL_SERIES, th_date(now))
 
 
 def _points_wanted() -> int:
@@ -453,6 +456,32 @@ def _cut(s: str, most: int) -> str:
     return s.rstrip() + "…"
 
 
+def topic_tag(name: str) -> str:
+    """"#name" without spaces (Threads turns one hashtag of a post into its topic), or ""."""
+    name = re.sub(r"[\s#]+", "", str(name or ""))
+    return "#" + name if name else ""
+
+
+def tag_line(text: str, tags: List[str]) -> str:
+    """text + a line of whole hashtags (no repeats) while it fits in one Threads post."""
+    line = ""
+    for t in tags:
+        if t.lower() not in line.lower().split() and _tlen(text + "\n\n" + (line + " " + t).strip()) <= _THREADS_MAX:
+            line = (line + " " + t).strip()
+    return text + ("\n\n" + line if line else "")
+
+
+def pack_replies(blocks: List[str]) -> List[str]:
+    """Blocks (each at most 500 characters) joined into as few Threads replies as fit."""
+    replies = []
+    for b in blocks:
+        if replies and _tlen(replies[-1] + "\n\n" + b) <= _THREADS_MAX:
+            replies[-1] += "\n\n" + b
+        else:
+            replies.append(b)
+    return replies
+
+
 def _threads(hook_line: str, subhook: str, points, takeaway: str, question: str,
              tags: List[str], sources: List[str]) -> List[str]:
     """The Facebook post as a Threads thread (500 characters a post): the main
@@ -460,7 +489,7 @@ def _threads(hook_line: str, subhook: str, points, takeaway: str, question: str,
     only one hashtag into a topic), then replies with each story's ↳ line, then the
     summary / question / disclaimer / sources / hashtags."""
     head = [hook_line] + ([subhook] if subhook else []) + ["", post_date_line()]
-    topic = "#" + re.sub(r"[\s#]+", "", config.THREADS_TOPIC) if config.THREADS_TOPIC.strip("# ") else ""
+    topic = topic_tag(config.THREADS_TOPIC)
     tail = ["", "\U0001f447 " + _TH_MORE.format(len(points))] + ([topic] if topic else tags[:1])
     titles = ["{}{} {}".format(_NUM_EMOJI[n], icon, text) for n, (_, text, _, icon) in enumerate(points)]
     while titles and _tlen("\n".join(head + titles + tail)) > _THREADS_MAX:
@@ -480,21 +509,10 @@ def _threads(hook_line: str, subhook: str, points, takeaway: str, question: str,
         end.append("\U0001f4ac " + question)
     end += ["", "\U0001f514 " + _TH_OUTRO, "⚠️ " + _TH_DISCLAIMER,
             "\U0001f4f0 {}: {}".format(_TH_SOURCES, ", ".join(sources[:5]))]
-    last = _cut("\n".join(end).strip(), _THREADS_MAX)
     # the Facebook hashtags at the end (the topic first); whole tags only, while they fit
-    line = ""
-    for t in ([topic] if topic else []) + tags:
-        if t.lower() not in line.lower().split() and _tlen(last + "\n\n" + (line + " " + t).strip()) <= _THREADS_MAX:
-            line = (line + " " + t).strip()
-    blocks.append(last + ("\n\n" + line if line else ""))
-
-    replies = []
-    for b in blocks:  # as many blocks per reply as fit
-        if replies and _tlen(replies[-1] + "\n\n" + b) <= _THREADS_MAX:
-            replies[-1] += "\n\n" + b
-        else:
-            replies.append(b)
-    return [main] + replies
+    blocks.append(tag_line(_cut("\n".join(end).strip(), _THREADS_MAX),
+                           ([topic] if topic else []) + tags))
+    return [main] + pack_replies(blocks)
 
 
 def _story_block(i: int, st: Dict) -> str:

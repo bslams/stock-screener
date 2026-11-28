@@ -138,10 +138,9 @@ def _th_post(texts: List[str]) -> str:
 
 
 # --- Job -------------------------------------------------------------------
-def _platforms(force: bool):
-    """{name: True} for each platform to post to, and whether a check failed."""
-    from . import ai_news
-    date_line = ai_news.post_date_line()
+def platforms(force: bool, date_line: str):
+    """(platforms to post to, whether a check failed). A platform is left out
+    when its settings are missing or a recent post there has date_line."""
     checks = {
         "Facebook": (bool(config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN),
                      [k for k in ("FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_ACCESS_TOKEN")
@@ -165,8 +164,8 @@ def _platforms(force: bool):
             failed = True
             continue
         if dup:
-            print("[fb_post] {}: today's post is already up (post {}); skipped. "
-                  "Use --force to post again.".format(name, dup))
+            print("[fb_post] {}: this post is already up (post {}, \"{}\"); skipped. "
+                  "Use --force to post again.".format(name, dup, date_line))
         else:
             todo.append(name)
     return todo, failed
@@ -180,15 +179,15 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
-    failed = False
+    from . import ai_news, news as news_job
+    todo, failed = [], False
     if not args.dry_run:
         # before the slow news fetch + AI call
-        todo, failed = _platforms(args.force)
+        todo, failed = platforms(args.force, ai_news.post_date_line())
         if not todo:
             print("[fb_post] nothing to post")
             return 1 if failed else 0
 
-    from . import ai_news, news as news_job
     print("[fb_post] fetching the news...")
     news = news_job.gather_news()
     print("[fb_post] news: " + ", ".join(
@@ -201,17 +200,29 @@ def main(argv=None) -> int:
     thread = [t.strip() for t in social.get("threads") or [] if t.strip()]
 
     if args.dry_run:
-        print("[fb_post] dry run ({}); this would be posted.\n".format(social.get("model")))
-        print("===== Facebook =====\n" + message)
-        for n, t in enumerate(thread, 1):
-            print("\n===== Threads {}/{} ({} characters) =====\n{}".format(
-                n, len(thread), ai_news._tlen(t), t))
+        show(message, thread, "dry run ({}); this would be posted".format(social.get("model")))
         return 0
+    return 1 if publish(todo, message, thread, social.get("model")) or failed else 0
 
+
+def show(message: str, thread: List[str], title: str) -> None:
+    """Print the Facebook post and each Threads part with its length."""
+    from .ai_news import _tlen
+    print("[fb_post] {}.".format(title))
+    if message:
+        print("\n===== Facebook =====\n" + message)
+    for n, t in enumerate(thread, 1):
+        print("\n===== Threads {}/{} ({} characters) =====\n{}".format(n, len(thread), _tlen(t), t))
+
+
+def publish(todo: List[str], message: str, thread: List[str], model=None) -> bool:
+    """Post to each platform in todo (Facebook: message, Threads: the thread);
+    True when one of them failed (the others are still posted)."""
+    failed = False
     posts = {"Facebook": lambda: _fb_post(message), "Threads": lambda: _th_post(thread)}
     for name in todo:
         if name == "Threads" and not thread:
-            print("[fb_post] Threads: no thread in the AI's post; skipped")
+            print("[fb_post] Threads: no thread in the post; skipped")
             failed = True
             continue
         try:
@@ -225,12 +236,10 @@ def main(argv=None) -> int:
             print("[fb_post] {}: {}".format(name, exc))
             failed = True
             continue
-        print("[fb_post] {}: posted ({}): {}".format(name, social.get("model"), link))
-    if "Facebook" in todo:
-        print("\n===== Facebook =====\n" + message)
-    if "Threads" in todo and thread:
-        print("\n===== Threads =====\n" + "\n----------\n".join(thread))
-    return 1 if failed else 0
+        print("[fb_post] {}: posted{}: {}".format(name, " ({})".format(model) if model else "", link))
+    show(message if "Facebook" in todo else "",
+         thread if "Threads" in todo else [], "posted to " + (", ".join(todo) or "nothing"))
+    return failed
 
 
 if __name__ == "__main__":

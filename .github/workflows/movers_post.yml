@@ -1,0 +1,69 @@
+name: Movers Post (Facebook + Threads)
+
+on:
+  # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
+  # starts late by minutes to hours). QStash calls the workflow_dispatch API
+  # at 12:00 Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 0 12 * * *
+  # To change the time, update the schedule in the Upstash console
+  # (QStash -> Schedules), not here.
+  # Posts the S&P 500 top gainers / losers of data/movers.json (committed by the
+  # 05:00 daily run) with a reason per stock from its news. Each US session is
+  # posted once, so the Sunday / Monday runs find it already up and skip.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print the post, don't publish it"
+        type: boolean
+        required: false
+        default: false
+      force:
+        description: "Post even if this session's post is already up"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+# a second trigger waits for the first, then sees the post is already up
+concurrency:
+  group: movers-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r jobs/requirements.txt
+
+      - name: Write the movers post and publish it
+        env:
+          # repository secret or variable (Settings -> Secrets and variables -> Actions)
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID || vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          MOVERS_POST_TOP: ${{ vars.MOVERS_POST_TOP }}
+          MOVERS_SERIES: ${{ vars.MOVERS_SERIES }}
+          MOVERS_TAGS: ${{ vars.MOVERS_TAGS }}
+          MOVERS_THREADS_TOPIC: ${{ vars.MOVERS_THREADS_TOPIC }}
+        run: >-
+          python -m jobs.movers_post
+          ${{ inputs.dry_run && '--dry-run' || '' }}
+          ${{ inputs.force && '--force' || '' }}

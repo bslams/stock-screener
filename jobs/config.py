@@ -147,6 +147,12 @@ THREADS_USER_ID = _get("THREADS_USER_ID", "me")
 THREADS_ACCESS_TOKEN = _get("THREADS_ACCESS_TOKEN", "")
 # Topic tag of every Threads post (Threads turns one hashtag into a topic; Thai for "investment news")
 THREADS_TOPIC = _get("THREADS_TOPIC", "ข่าวการลงทุน")
+# Daily movers post (jobs/movers_post.py; .github/workflows/movers_post.yml via QStash):
+# the top gainers / losers of data/movers.json, with a reason from each stock's headlines.
+MOVERS_POST_TOP = _get_int("MOVERS_POST_TOP", 5)  # gainers and losers each (max 10)
+MOVERS_SERIES = _get("MOVERS_SERIES", "หุ้นเด่น S&P 500")  # Thai for "S&P 500 standout stocks"
+MOVERS_TAGS = _get("MOVERS_TAGS", "#หุ้นอเมริกา #หุ้นUS #SP500 #USStocks #Stocks #Investment")
+MOVERS_THREADS_TOPIC = _get("MOVERS_THREADS_TOPIC", "หุ้นอเมริกา")  # Thai for "US stocks"
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.
