@@ -223,7 +223,7 @@ they must make a scrolling investor stop and want to read on.
            the post must answer it - no clickbait",
   "hook_icon": "one of: {icons}",
   "subhook": "second line, max ~14 words: why an ordinary investor should care today",
-  "points": [{{"id": 1, "icon": "one of: {icons}",
+  "points": [{{"id": 1,
               "title": "the fact, max ~14 words, with its key number if the story has one",
               "why": "always filled, max ~16 words: what it means / why it matters, in plain
                       words, only from the story text; for a 'basis: headline' story, explain
@@ -248,17 +248,15 @@ Social rules: exciting wording is fine but the facts must not change (no "crash"
 nothing scarier or more certain than the story: "could hurt" stays "could", not "will smash");
 no time spans, numbers or causes the story text doesn't give;
 a point about a "basis: headline" story says no more than its headline; no emoji in the text
-(they are added from the icons); no engagement bait ("like / share / type 1 if...").
+(they are added); no engagement bait ("like / share / type 1 if...").
 """
 
-# Icons the AI may pick for the hook and each point (anything else -> by category).
+# Icons the AI may pick for a post's first line (the hook).
 _ICONS = {"up": "\U0001f4c8", "down": "\U0001f4c9", "tech": "\U0001f4bb", "ai": "\U0001f916",
           "crypto": "\U0001fa99", "rates": "\U0001f3e6", "oil": "\U0001f6e2️",
           "trade": "\U0001f6a2", "politics": "\U0001f3db️", "company": "\U0001f3e2",
           "money": "\U0001f4b0", "world": "\U0001f30f", "warning": "⚠️",
           "hot": "\U0001f525", "eyes": "\U0001f440"}
-_CATEGORY_ICON = {"crypto": "\U0001fa99", "world": "\U0001f30f"}
-_DEFAULT_ICON = "\U0001f4ca"  # bar chart
 
 # Fixed lines of the post (Thai). The AI writes the hook, points, question and
 # hashtags; the date, disclaimer and sources are added here so they're always right.
@@ -269,7 +267,7 @@ _TH_DAYS = ["จันทร์", "อังคาร",
 _TH_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.",
               "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.",
               "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
-_TH_SUMMARY = "สรุปสั้น ๆ"            # "in short"
+_TH_SUMMARY = "กล่าวโดยสรุป"          # "in summary"
 _TH_DISCLAIMER = ("สรุปข่าวเพื่อ"
                   "การศึกษา ไม่ใช"
                   "่คำแนะนำการลง"
@@ -300,7 +298,7 @@ def _lang_ok(text: str) -> bool:
 
 REWRITE_PROMPT = """Rewrite every text value in this JSON in {lang}, in the "social" style.
 Keep the same keys, ids and facts; keep company names, people's names and tickers
-exactly as written, and keep "hashtags_en" and "icon" values unchanged. Return only the JSON.
+exactly as written, and keep "hashtags_en" and "hook_icon" values unchanged. Return only the JSON.
 
 {json}
 """
@@ -311,7 +309,7 @@ def _social_in_lang(key: str, model: str, raw):
     (English). Then one small extra request rewrites just that part."""
     if not isinstance(raw, dict):
         return raw
-    texts = [raw.get("hook")] + [p.get("title") or p.get("text")
+    texts = [raw.get("hook"), raw.get("headline")] + [p.get("title") or p.get("text")
                                  for p in raw.get("points") or [] if isinstance(p, dict)]
     if _lang_ok(" ".join(str(t or "") for t in texts)):
         return raw
@@ -371,9 +369,7 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
             continue
         text = _social_line(p.get("title") or p.get("text"))
         if 1 <= i <= len(stories) and text and i not in [q[0] for q in points]:
-            icon = _ICONS.get(str(p.get("icon") or "").strip().lower()) or _CATEGORY_ICON.get(
-                stories[i - 1].get("category"), _DEFAULT_ICON)
-            points.append((i, text, _social_line(p.get("why")), icon))
+            points.append((i, text, _social_line(p.get("why"))))
     points = points[:_points_wanted()]
     if len(points) < _points_wanted():
         print("[ai_news] social draft has {} of {} news points".format(len(points), _points_wanted()))
@@ -414,8 +410,8 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
         fb.append(subhook)
     # blocks are split by a "." line: Facebook drops plain empty lines
     fb += [_SEP, post_date_line()]
-    for n, (_, text, why, icon) in enumerate(points):
-        fb += [_SEP, "{}{} {}".format(_NUM_EMOJI[n], icon, text)]
+    for n, (_, text, why) in enumerate(points):
+        fb += [_SEP, "{} {}".format(_NUM_EMOJI[n], text)]
         if why:
             fb.append("↳ " + why)
     if takeaway:
@@ -491,7 +487,7 @@ def _threads(hook_line: str, subhook: str, points, takeaway: str, question: str,
     head = [hook_line] + ([subhook] if subhook else []) + ["", post_date_line()]
     topic = topic_tag(config.THREADS_TOPIC)
     tail = ["", "\U0001f447 " + _TH_MORE.format(len(points))] + ([topic] if topic else tags[:1])
-    titles = ["{}{} {}".format(_NUM_EMOJI[n], icon, text) for n, (_, text, _, icon) in enumerate(points)]
+    titles = ["{} {}".format(_NUM_EMOJI[n], text) for n, (_, text, _) in enumerate(points)]
     while titles and _tlen("\n".join(head + titles + tail)) > _THREADS_MAX:
         titles.pop()
     main = "\n".join(head + titles + tail)
@@ -499,8 +495,8 @@ def _threads(hook_line: str, subhook: str, points, takeaway: str, question: str,
         main = _cut("\n".join([hook_line, "", post_date_line()] + tail), _THREADS_MAX)
 
     blocks = []
-    for n, (_, text, why, icon) in enumerate(points):
-        blocks.append(_cut("{}{} {}".format(_NUM_EMOJI[n], icon, text)
+    for n, (_, text, why) in enumerate(points):
+        blocks.append(_cut("{} {}".format(_NUM_EMOJI[n], text)
                            + ("\n↳ " + why if why else ""), _THREADS_MAX))
     end = []
     if takeaway:
@@ -531,7 +527,7 @@ def _story_block(i: int, st: Dict) -> str:
 def _social_prompt() -> str:
     return SOCIAL_PROMPT.format(
         lang=config.AI_SOCIAL_LANG, n_points=_points_wanted(),
-        icons=", ".join(k for k in _ICONS if k not in ("hot", "eyes")) + " (hook may also use: hot, eyes)")
+        icons=", ".join(_ICONS))
 
 
 def build_social(news: Dict) -> Optional[Dict]:

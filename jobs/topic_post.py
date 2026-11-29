@@ -17,8 +17,8 @@ every day 16:00 Thai time). It needs no data of the daily run:
   - the translated part: that article's headline and its first 2-3 sentences
     (about 50-80 words; a short excerpt with the source named, never the whole
     article). Its headline is the post's "original news" line.
-  - asks Gemini for the post: the hook, the faithful translation of that
-    headline and opening, its analysis, the upside, the risk, what to watch next,
+  - asks Gemini for the post: the faithful translation of that headline (the
+    post's first line) and opening, its analysis (the upside, the risk), what to watch next,
     the question and hashtags (from all the topic's headlines and up to 2
     articles). A line with a number that isn't in the news is dropped, and a
     translation that leaves out one of the opening's numbers is refused (the AI
@@ -56,7 +56,6 @@ _TH_FOLLOW = "กดติดตามเพจไว้ เจาะประ�
 _TH_OUTRO = "กดติดตามไว้ เจาะประเด็นข่าวร้อนให้ทุกวัน"    # "follow: a hot topic explained every day"
 _TH_DISCLAIMER = "เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"     # "for education, not investment advice"
 _TH_ORIGINAL = "ข่าวต้นฉบับ"                               # "original news": also how a posted topic is spotted
-_ICON = "\U0001f50e"                                        # magnifying glass
 _UP, _DOWN = "\U0001f7e2", "\U0001f534"                     # green / red circle
 
 # One outlet with several feeds counts once.
@@ -92,19 +91,16 @@ most-covered financial news topic and gives your analysis of it. The topic is th
 the most publishers in the last {hours} hours; everything you know about it is below.
 Return JSON with only the "social" key, written in {lang} in the "social" style:
 {{"social": {{
-  "hook": "first line, max ~12 words: the heart of the story, true to the text - no clickbait",
-  "hook_icon": "one of: {icons}",
   "headline": "a faithful translation of TO TRANSLATE / HEADLINE below: its full meaning, nothing
                added or left out (not a teaser, not a summary)",
   "what": "a faithful, complete translation of TO TRANSLATE / TEXT below, sentence by sentence:
            every fact, name and number in it, nothing added, left out or summarised, in natural
            news style",
-  "view": ["2 or 3 points, max ~30 words each: your analysis - why it matters and what it may
-            mean for markets, sectors, currencies or the companies in the text, with the reason"],
-  "upside": "max ~25 words: the positive reading or who may benefit; empty string when the
-             text gives no basis for one",
-  "risk": "max ~25 words: the risk or the negative reading; empty string when the text gives
-           no basis for one",
+  "upside": "max ~30 words: your analysis - the positive reading, why it matters and who may
+             benefit (markets, sectors, currencies or the companies in the text), with the
+             reason; empty string only when the text gives no basis for one",
+  "risk": "max ~30 words: your analysis - the risk or negative reading and what it may mean,
+           with the reason; empty string only when the text gives no basis for one",
   "watch": "max ~20 words: the next event, data, date or decision to watch, ONLY when the text
             names one; else empty string",
   "question": "one specific question that is easy to answer in a few words, asking readers'
@@ -112,7 +108,7 @@ Return JSON with only the "social" key, written in {lang} in the "social" style:
   "hashtags": ["#2 to #4 hashtags in {lang}, no spaces, for this topic"],
   "hashtags_en": ["#1 to #3 English hashtags for this topic, no spaces, e.g. #Fed #Nvidia"]
 }}}}
-"view", "upside" and "risk" are your opinion, so write them as one ("may", "could", "likely"
+"upside" and "risk" are your opinion (say different things in each, no repeats), so write them as one ("may", "could", "likely"
 in {lang}), never as a certainty, and never forecast prices or index levels. Base them on the
 facts below; you may name sectors, asset classes, currencies and well-known market relationships
 (e.g. higher rates weigh on growth stocks), but companies, people, numbers and events only when
@@ -426,7 +422,7 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
     # the translation keeps every number of the opening (nothing left out)
     must = {n for n in _numbers(source["excerpt"]) if len(n) > 1}
     prompt = TOPIC_PROMPT.format(hours=config.TOPIC_LOOKBACK_HOURS, lang=config.AI_SOCIAL_LANG,
-                                 icons=", ".join(ai._ICONS), topic=context)
+                                 topic=context)
     for attempt in (1, 2):
         out, model = ai._ask(key, prompt)
         raw = ai._social_in_lang(key, model, out.get("social", out)) if isinstance(out, dict) else None
@@ -451,8 +447,8 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
             print("[topic_post] translation leaves out {}: {}".format(
                 ", ".join(sorted(must - _numbers(what))), what[:80]))
             what = ""
-        got = {"hook": line(raw.get("hook"), "hook"), "headline": line(raw.get("headline"), "headline"),
-               "what": what, "view": lines("view", 3)}
+        got = {"headline": line(raw.get("headline"), "headline"),
+               "what": what}
         if not got["headline"]:
             # lighter models often leave the headline in English or drop it:
             # one small request translates just the headline
@@ -460,22 +456,17 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
                 str(raw.get("headline") or "")[:80], model))
             got["headline"] = line(_translate_headline(key, model, source["title"]), "headline")
         missing = [k for k, v in got.items() if not v]
+        got.update({k: line(raw.get(k), k) for k in ("upside", "risk", "watch")})
+        if not (got["upside"] or got["risk"]):
+            missing.append("upside / risk")
         if missing:
             print("[topic_post] AI attempt {}: no usable {}".format(attempt, ", ".join(missing)))
             continue
-        got.update({k: line(raw.get(k), k) for k in ("upside", "risk", "watch")})
-        got.update(hook_icon=ai._ICONS.get(str(raw.get("hook_icon") or "").strip().lower(), "\U0001f525"),
-                   question=ai._social_line(raw.get("question")),
+        got.update(question=ai._social_line(raw.get("question")),
                    hashtags=raw.get("hashtags") or [], hashtags_en=raw.get("hashtags_en") or [],
                    model=model)
         return got
     return None
-
-
-def date_line(now: Optional[datetime] = None) -> str:
-    """'🔎 <series> | <Thai date>': also how a repeat is spotted."""
-    now = now or datetime.now(timezone(timedelta(hours=7)))
-    return "{} {} | {}".format(_ICON, config.TOPIC_SERIES, ai.th_date(now))
 
 
 def build_post(got: Dict, source: Dict) -> Dict:
@@ -483,25 +474,22 @@ def build_post(got: Dict, source: Dict) -> Dict:
     the translated source."""
     original = "\U0001f4c4 {}: \"{}\" ({})".format(_TH_ORIGINAL, source["title"].replace('"', "'"),
                                                    source["publisher"])
-    hook = "{} {}".format(got["hook_icon"], got["hook"])
     headline = "\U0001f4cc " + got["headline"]
     what = "\U0001f4dd {}\n{}".format(_TH_WHAT, got["what"])
-    view = "\U0001f9e0 {}\n{}".format(_TH_VIEW, "\n".join("• " + v for v in got["view"]))
     sides = [s for s in (
         "{} {}: {}".format(_UP, _TH_UPSIDE, got["upside"]) if got.get("upside") else "",
         "{} {}: {}".format(_DOWN, _TH_RISK, got["risk"]) if got.get("risk") else "",
         "\U0001f440 {}: {}".format(_TH_WATCH, got["watch"]) if got.get("watch") else "") if s]
+    # the analysis: its heading over the upside / risk / watch lines
+    view = "\n".join(["\U0001f9e0 " + _TH_VIEW] + sides)
     question = "\U0001f4ac " + got["question"] if got.get("question") else ""
     tags = []
     _tags(got.get("hashtags"), 4, tags)
     _tags(str(config.TOPIC_TAGS).split(), 8, tags)
     _tags(got.get("hashtags_en"), 3, tags)
-    line = date_line()
 
     # Facebook: blocks split by "." lines (Facebook drops plain empty lines)
-    blocks = [[hook], [line], [headline], what.split("\n"), view.split("\n")]
-    if sides:
-        blocks.append(sides)
+    blocks = [[headline], what.split("\n"), view.split("\n")]
     if question:
         blocks.append([question])
     blocks.append(["\U0001f514 " + _TH_FOLLOW, "⚠️ " + _TH_DISCLAIMER, original])
@@ -514,7 +502,7 @@ def build_post(got: Dict, source: Dict) -> Dict:
     # Threads: the news in the main post, the AI's view in the replies
     topic_tag = ai.topic_tag(config.TOPIC_THREADS_TOPIC)
     tail = ["", "\U0001f447 " + _TH_MORE] + ([topic_tag] if topic_tag else tags[:1])
-    head = [hook, "", line, "", headline, ""]
+    head = [headline, ""]
     # the translation whole: in the main post when it fits, else in the first reply
     replies = []
     if ai._tlen("\n".join(head + [what] + tail)) <= ai._THREADS_MAX:
@@ -524,8 +512,6 @@ def build_post(got: Dict, source: Dict) -> Dict:
         main = ai._cut("\n".join(head[:-1] + tail), ai._THREADS_MAX)
         replies.append(ai._cut(what, ai._THREADS_MAX))
     replies.append(ai._cut(view, ai._THREADS_MAX))
-    if sides:
-        replies.append(ai._cut("\n".join(sides), ai._THREADS_MAX))
     end = ([question, ""] if question else []) + ["\U0001f514 " + _TH_OUTRO, "⚠️ " + _TH_DISCLAIMER,
                                                   original]
     replies.append(ai.tag_line(ai._cut("\n".join(end), ai._THREADS_MAX),
@@ -548,10 +534,12 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
-    line = date_line()
     todo, failed = [], False
     if not (args.dry_run or args.topics):
-        todo, failed = fb_post.platforms(args.force, line)
+        # today's topic post: one from today (Thai date) with the analysis heading
+        # (Facebook) or the "analysis in the thread below" line (Threads)
+        todo, failed = fb_post.platforms(args.force, _TH_VIEW,
+                                         day=datetime.now(timezone(timedelta(hours=7))).date())
         if not todo:
             print("[topic_post] nothing to post")
             return 1 if failed else 0

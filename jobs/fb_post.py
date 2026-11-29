@@ -27,6 +27,7 @@ Usage:
 import argparse
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
 import requests
@@ -46,16 +47,29 @@ def _error(r: requests.Response) -> str:
 
 
 # --- Facebook --------------------------------------------------------------
-def _fb_todays_post(date_line: str) -> Optional[str]:
-    """Id of a recent Page post that has today's date line, else None. Raises
-    on an API error (then nothing is posted there)."""
+def _on_day(stamp, day) -> bool:
+    """A post's time ("2026-11-29T09:00:00+0000") is on `day` (Thai date);
+    always True when no day is given."""
+    if day is None:
+        return True
+    try:
+        t = datetime.strptime(str(stamp), "%Y-%m-%dT%H:%M:%S%z")
+    except ValueError:
+        return False
+    return t.astimezone(timezone(timedelta(hours=7))).date() == day
+
+
+def _fb_todays_post(date_line: str, day=None) -> Optional[str]:
+    """Id of a recent Page post that has date_line (and, with `day`, was posted
+    on that Thai date), else None. Raises on an API error (then nothing is
+    posted there)."""
     r = requests.get("{}/{}/posts".format(GRAPH_URL, config.FACEBOOK_PAGE_ID),
-                     params={"fields": "message", "limit": 10,
+                     params={"fields": "message,created_time", "limit": 10,
                              "access_token": config.FACEBOOK_PAGE_ACCESS_TOKEN}, timeout=30)
     if r.status_code != 200:
         raise RuntimeError("reading the Page's posts failed: " + _error(r))
     for post in r.json().get("data") or []:
-        if date_line in (post.get("message") or ""):
+        if date_line in (post.get("message") or "") and _on_day(post.get("created_time"), day):
             return post.get("id")
     return None
 
@@ -80,11 +94,12 @@ def _th_get(path: str, **params) -> dict:
     return r.json()
 
 
-def _th_todays_post(date_line: str) -> Optional[str]:
-    """Id of a recent Threads post that has today's date line, else None."""
-    data = _th_get("{}/threads".format(config.THREADS_USER_ID), fields="text", limit=10)
+def _th_todays_post(date_line: str, day=None) -> Optional[str]:
+    """Id of a recent Threads post that has date_line (and, with `day`, was
+    posted on that Thai date), else None."""
+    data = _th_get("{}/threads".format(config.THREADS_USER_ID), fields="text,timestamp", limit=10)
     for post in data.get("data") or []:
-        if date_line in (post.get("text") or ""):
+        if date_line in (post.get("text") or "") and _on_day(post.get("timestamp"), day):
             return post.get("id")
     return None
 
@@ -138,9 +153,10 @@ def _th_post(texts: List[str]) -> str:
 
 
 # --- Job -------------------------------------------------------------------
-def platforms(force: bool, date_line: str):
+def platforms(force: bool, date_line: str, day=None):
     """(platforms to post to, whether a check failed). A platform is left out
-    when its settings are missing or a recent post there has date_line."""
+    when its settings are missing or a recent post there has date_line (and,
+    with `day`, was posted on that Thai date)."""
     checks = {
         "Facebook": (bool(config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN),
                      [k for k in ("FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_ACCESS_TOKEN")
@@ -158,7 +174,7 @@ def platforms(force: bool, date_line: str):
             todo.append(name)
             continue
         try:
-            dup = todays(date_line)
+            dup = todays(date_line, day)
         except (RuntimeError, requests.RequestException) as exc:
             print("[fb_post] {}: {}; skipped".format(name, exc))
             failed = True
