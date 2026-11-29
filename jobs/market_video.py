@@ -54,6 +54,8 @@ _FONTS = Path(__file__).resolve().parent / "assets" / "fonts"
 _RATE = 24000                      # Gemini TTS: 16-bit mono PCM at 24 kHz
 _FADE = 0.25                       # seconds of fade at each slide's start and end
 _TAIL = 1.5                        # seconds of the last slide after the voice ends
+_OUTRO = 1.0                       # seconds of the closing logo card (plus _TAIL), no voice
+_LOGO = Path(__file__).resolve().parent / "assets" / "logo.png"   # the Page's round logo
 _GAP = 0.45                        # seconds of quiet after each paragraph (before the speed-up)
 STORY_MAX = 59.5                   # a Facebook video story: 3 to 60 seconds
 _SPENT = set()                     # TTS models whose daily quota ran out in this run
@@ -70,7 +72,9 @@ _TH_WHY = "เพราะอะไร"                                       # 
 _TH_SUM = "สรุป"                                            # "summary"
 _TH_ASK = "คุณคิดยังไง? คอมเมนต์บอกกันหน่อย"               # "what do you think? tell us in the comments"
 _TH_CTA = "กดติดตามไว้ สรุปตลาดโลกให้ทุกวัน"            # "follow: the world market summary every day"
-_TH_CTA_SAY = "กดติดตามไว้ เจอกันพรุ่งนี้เช้าครับ"           # spoken: "follow us, see you tomorrow morning"
+_TH_FOLLOW = "กดติดตาม ลงทุนยังไง"                         # the closing card: "follow ลงทุนยังไง"
+_TH_FOLLOW_SUB = "สรุปตลาดโลกให้ทุกวัน"                     # under it: "the world market summary every day"
+_TH_CTA_SAY ="กดติดตามไว้ เจอกันพรุ่งนี้เช้าครับ"           # spoken: "follow us, see you tomorrow morning"
 _TH_CTA_SAY_WEEK = "กดติดตามไว้ เจอกันสัปดาห์หน้าครับ"       # "... see you next week"
 _TH_DISCLAIMER_SAY = "ไม่ใช่คำแนะนำการลงทุนนะครับ"          # spoken: "not investment advice"
 _TH_PLUS, _TH_MINUS, _TH_FLAT = "บวก", "ลบ", "ทรงตัว"        # "up", "down", "flat"
@@ -163,6 +167,7 @@ def build_slides(parts: Dict) -> List[Dict]:
     end = [s for s in (_plain(parts["question"]),) if s]
     slides.append({"kind": "end", "say": " ".join(end + [
         _TH_CTA_SAY_WEEK if mode == "weekly" else _TH_CTA_SAY, _TH_DISCLAIMER_SAY])})
+    slides.append({"kind": "outro", "say": ""})   # the big logo, no voice
     return slides
 
 
@@ -306,7 +311,13 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
 .top{position:absolute;left:72px;right:72px;top:96px;display:flex;gap:10px}
 .top i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
 .top i.on{background:#ffd43b}
-.brand{position:absolute;left:72px;top:130px;font-size:30px;font-weight:500;color:#9fb4e6;letter-spacing:.5px}
+.brand{position:absolute;left:72px;top:112px;display:flex;align-items:center;gap:18px;
+  font-size:30px;font-weight:500;color:#9fb4e6;letter-spacing:.5px}
+.brand img{width:88px;height:88px}
+.outro{position:absolute;left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center}
+.outro img{width:660px;height:660px;filter:drop-shadow(0 0 70px rgba(255,190,60,.35))}
+.outro .t{font-size:54px;font-weight:700;margin-top:70px;text-align:center}
+.outro .s{font-size:34px;color:#c6d3f5;margin-top:12px;text-align:center}
 .wrap{position:absolute;left:72px;right:150px;top:215px;bottom:400px;display:flex;flex-direction:column}
 .pill{align-self:flex-start;font-size:32px;font-weight:600;color:#081633;background:#ffd43b;
   border-radius:40px;padding:6px 26px}
@@ -406,9 +417,14 @@ def _page(slide: Dict, parts: Dict, i: int, n: int) -> str:
             '<div class="ask"><div class="k">{}</div><div class="t">{}</div></div>'.format(
                 _TH_ASK, e(_plain(parts["question"]))) if parts["question"] else "",
             _TH_CTA, e(mp._TH_DISCLAIMER), e("{}: {}".format(ai._TH_SOURCES, mp._TH_PRICES)))
+    logo = '<img src="{}">'.format(_LOGO.as_uri()) if _LOGO.exists() else ""
+    if slide["kind"] == "outro":   # the closing card: the big logo and the follow line
+        return ('<!doctype html><html><head><meta charset="utf-8"><style>{}</style></head><body>'
+                '<div class="outro">{}<div class="t">{}</div><div class="s">{}</div></div>'
+                '</body></html>').format(css, logo, _TH_FOLLOW, _TH_FOLLOW_SUB)
     return ('<!doctype html><html><head><meta charset="utf-8"><style>{}</style></head><body>'
-            '<div class="top">{}</div><div class="brand">{}</div><div class="wrap{}">{}</div>'
-            '</body></html>').format(css, bars, _TH_BRAND, " mid" if slide["kind"] == "end" else "", body)
+            '<div class="top">{}</div><div class="brand">{}{}</div><div class="wrap{}">{}</div>'
+            '</body></html>').format(css, bars, logo, _TH_BRAND, " mid" if slide["kind"] == "end" else "", body)
 
 
 def _chrome() -> str:
@@ -504,10 +520,11 @@ def _cut(slides: List[Dict], clips: Optional[List[np.ndarray]], parts: Dict, out
             w.setsampwidth(2)
             w.setframerate(_RATE)
             w.writeframes(np.concatenate(clips).tobytes())
-    else:
-        times = [3.0 + len(s["say"]) / 25.0 / TTS_SPEED for s in slides]   # about reading speed
+    else:   # about reading speed; the logo card its fixed length
+        times = [_OUTRO if not s["say"] else 3.0 + len(s["say"]) / 25.0 / TTS_SPEED for s in slides]
     times[-1] += _TAIL
-    pngs = render([_page(s, parts, i, len(slides)) for i, s in enumerate(slides)], folder)
+    n = sum(1 for s in slides if s["kind"] != "outro")   # the progress bar leaves out the logo card
+    pngs = render([_page(s, parts, i, n) for i, s in enumerate(slides)], folder)
     encode(pngs, times, wav, out)
     return times
 
@@ -518,14 +535,19 @@ def make(parts: Dict, out: Path, with_voice: bool = True, keep_slides: bool = Fa
     {"video", "story" (the file for the Story, or None), "caption", "seconds",
      "story_seconds", "voice" (the TTS model or None)}."""
     slides = build_slides(parts)
-    script = "\n\n".join(s["say"] for s in slides)
+    script = "\n\n".join(s["say"] for s in slides if s["say"])
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="market_video_") as tmp:
         tmp = Path(tmp)
-        clips, model = voice([s["say"] for s in slides]) if with_voice else (None, None)
-        if clips:
+        spoken = [s["say"] for s in slides if s["say"]]
+        said, model = voice(spoken) if with_voice else (None, None)
+        clips = None
+        if said:
             print("[market_video] voice {:.1f}s at x{} ({}, {})".format(
-                sum(len(c) for c in clips) / _RATE / TTS_SPEED, TTS_SPEED, model, TTS_VOICE))
+                sum(len(c) for c in said) / _RATE / TTS_SPEED, TTS_SPEED, model, TTS_VOICE))
+            quiet = np.zeros(int(_RATE * _OUTRO * TTS_SPEED), dtype="<i2")   # the logo card
+            it = iter(said)
+            clips = [next(it) if s["say"] else quiet for s in slides]
         times = _cut(slides, clips, parts, out, tmp / "full")
         if keep_slides:   # the slide images next to the video, for checking
             for png in sorted((tmp / "full").glob("slide*.png")):
@@ -533,8 +555,9 @@ def make(parts: Dict, out: Path, with_voice: bool = True, keep_slides: bool = Fa
         print("[market_video] {} ({:.1f}s): {}".format(
             out.name, sum(times), ", ".join("{:.1f}s".format(t) for t in times)))
         story, story_times = (out, times) if sum(times) <= STORY_MAX else (None, [])
-        # too long for a Story: the title, the US slide and the closing slide
-        for pick in ([0, 1, len(slides) - 1], [0, len(slides) - 1]):
+        # too long for a Story: the title, the US slide, the summary and the logo card
+        last = len(slides) - 1
+        for pick in ([0, 1, last - 1, last], [0, last - 1, last]):
             if story:
                 break
             pick = sorted(set(pick))
