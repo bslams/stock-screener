@@ -9,6 +9,7 @@ cards use no emoji (Linux runners may have no emoji font): arrows are CSS.
     path = post_card.topic_card(...)
     path = post_card.news_card(...)
     path = post_card.market_card(...)
+    path = post_card.agenda_card(...)   # tonight's / the week's events and earnings
 """
 import html
 import os
@@ -80,6 +81,20 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
 .tile .l{font-size:34px;font-weight:600;white-space:nowrap}
 .tile .l small{font-size:22px;font-weight:400;color:#9fb4e6;margin-left:8px}
 .tile .c{font-size:34px;font-weight:700;white-space:nowrap}
+.secs{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0;gap:VAR_SECGAP;margin-top:20px}
+.sec .k{font-size:30px;font-weight:600;color:#ffd43b;margin-bottom:12px}
+.sec .k small{font-size:22px;font-weight:400;color:#9fb4e6;margin-left:10px}
+.ev{display:grid;grid-template-columns:max-content max-content 1fr;column-gap:18px;row-gap:VAR_ROWGAP;align-items:center}
+.ev .w{font-size:VAR_EV;font-weight:600;white-space:nowrap;line-height:1.1}
+.ev .w small{display:block;font-size:VAR_EVS;font-weight:400;color:#9fb4e6}
+.ev .b{font-size:20px;font-weight:600;color:#c6d3f5;border:1.5px solid rgba(198,211,245,.45);border-radius:10px;
+  padding:2px 10px;text-align:center}
+.ev .t{font-size:VAR_EV;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev .hot{color:#ffd43b;font-weight:600}
+.ev .b.hot{border-color:#ffd43b}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{font-size:30px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:16px;padding:6px 18px}
 .foot{position:absolute;left:64px;right:64px;bottom:44px;font-size:22px;color:#7f93c4;
   display:flex;justify-content:space-between;gap:24px}
 """
@@ -207,15 +222,54 @@ def market_card(series: str, date_text: str, headline: str, tiles: Sequence[Dict
     e = html.escape
     if not tiles:
         return None
-    cells = []
-    for t in tiles:
-        note = "<small>{}</small>".format(e(t["note"])) if t.get("note") else ""
-        cells.append('<div class="tile"><div class="n">{}</div><div class="v"><span class="l">{}{}</span>'
-                     '{}</div></div>'.format(e(t["name"]), e(t["level"]), note,
-                                             _move(t.get("value"), t.get("change") or "")))
+    cells = ['<div class="tile"><div class="n">{}</div><div class="v"><span class="l">{}{}</span>'
+             '{}</div></div>'.format(e(t["name"]), e(t["level"]), _small(t.get("note")),
+                                     _move(t.get("value"), t.get("change") or "")) for t in tiles]
     body = ('<div class="pill">{}</div><div class="date">{}</div><div class="h">{}</div>'
             '<div class="grid">{}</div>').format(e(series), e(date_text), e(headline), "".join(cells))
     return _make(_page(body, prices_note), "market")
+
+
+def _small(text) -> str:
+    return "<small>{}</small>".format(html.escape(text)) if text else ""
+
+
+def _section(s: Dict) -> str:
+    """An agenda section: its title, the event rows (when, country, text), the chips."""
+    e = html.escape
+    inner = ""
+    if s.get("rows"):
+        inner += '<div class="ev">{}</div>'.format("".join(
+            '<span class="w{0}">{1}{2}</span><span class="b{0}">{3}</span><span class="t{0}">{4}</span>'.format(
+                " hot" if r.get("hot") else "", e(r.get("when") or ""), _small(r.get("sub")),
+                e(r.get("code") or ""), e(r["text"])) for r in s["rows"]))
+    if s.get("chips"):
+        inner += '<div class="chips">{}</div>'.format("".join("<span>{}</span>".format(e(c)) for c in s["chips"]))
+    return '<div class="sec"><div class="k">{}{}</div>{}</div>'.format(e(s["title"]), _small(s.get("note")), inner)
+
+
+def agenda_card(series: str, date_text: str, headline: str, sections: Sequence[Dict],
+                source_note: str, name: str = "agenda") -> Optional[Path]:
+    """A card of what's coming (tonight's / the week's events and earnings):
+    series pill, date, the hook, then sections {"title", "note" (small, after
+    the title), "rows": [{"when", "sub" (small, under it), "code" (country:
+    "US"), "text", "hot" (the key one: yellow)}], "chips": [tickers]}.
+    None (logged) when it can't be made."""
+    e = html.escape
+    sections = [s for s in sections if s.get("rows") or s.get("chips")]
+    if not sections:
+        return None
+    body = ('<div class="pill">{}</div><div class="date">{}</div><div class="h">{}</div>'
+            '<div class="secs">{}</div>').format(e(series), e(date_text), e(headline),
+                                                 "".join(map(_section, sections)))
+    n = sum(len(s.get("rows") or []) for s in sections)
+    # (event font, its small font, row gap, section gap): bigger when there are few events
+    ev, evs, gap, secgap = next(v for most, v in (
+        (3, ("40px", "24px", "30px", "72px")), (5, ("34px", "22px", "22px", "56px")),
+        (7, ("30px", "20px", "16px", "44px")), (99, ("27px", "19px", "12px", "32px"))) if n <= most)
+    page = (_page(body, source_note).replace("VAR_EVS", evs).replace("VAR_EV", ev)
+            .replace("VAR_ROWGAP", gap).replace("VAR_SECGAP", secgap))
+    return _make(page, name)
 
 
 def _make(page: str, name: str) -> Optional[Path]:

@@ -18,6 +18,10 @@ the events' Thai names, one line per event on why it matters, and the question;
 numbers come only from the data. Without Gemini the post goes up with the
 feed's English event names.
 
+The post carries a card image (jobs/post_card.agenda_card: the hook, tonight's
+key events with Thai time, the reporting tickers; skipped when Chrome is
+missing): Facebook a photo post, Threads on the main post.
+
 The post's date line has the Thai date ("🌙 <series> | อังคาร 1 ธ.ค. 2569"), so a
 day is posted once.
 
@@ -225,7 +229,27 @@ def build_post(day: date, events: List[Dict], earn: List[Dict], us: List[str],
     last = "\n".join((["\U0001f4ac " + question, ""] if question else []) + [
         ai._TH_OUTRO, "⚠️ " + op._TH_DISCLAIMER, src])
     blocks.append(ai.tag_line(ai._cut(last, ai._THREADS_MAX), ([topic] if topic else []) + tags))
-    return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks), "model": got.get("model")}
+    card = {"hook": got.get("hook") or _TH_HOOK, "date": ai.th_date(day),
+            "source": op.card_source(bool(events), bool(earn or us)),
+            "sections": [{"title": op.strip_icon(_TH_CAL), "rows": _card_rows(events, names, day)},
+                         op.earn_section(op.strip_icon(_TH_EARN), earn)]}
+    return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks), "model": got.get("model"),
+            "card": card}
+
+
+def _card_rows(events: List[Dict], names: Dict, day: date) -> List[Dict]:
+    """The card's events: the most important ones by time (the first one in yellow),
+    then a US holiday."""
+    order = op.ranked(events)
+    rows = []
+    for i in sorted(order[:op.CARD_EVENTS], key=lambda i: (events[i - 1]["sort"], op._key(events[i - 1]))):
+        e = events[i - 1]
+        rows.append({"when": e["time"] + " น.", "code": op.CODE.get(e["country"], ""), "hot": i == order[0],
+                     "sub": "" if e["day"] == day else "{}{}".format(_TH_MORNING, ai._TH_DAYS[e["day"].weekday()]),
+                     "text": op.short_name(e, names.get(i) or "")})
+    rows += [{"when": "", "code": op.CODE.get(e["country"], ""), "text": op._TH_HOLIDAY}
+             for e in events if e["holiday"]]
+    return rows
 
 
 def main(argv=None) -> int:
@@ -260,10 +284,11 @@ def main(argv=None) -> int:
         return 1 if ff is None else 0
     post = build_post(day, events, earn, us, session)
     print("[{}] written by {}".format(WHO, post["model"] or "no AI"))
+    image = op.show_card(config.TONIGHT_SERIES, post["card"], WHO)
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")
         return 0
-    bad = fb_post.publish(todo, post["facebook"], post["threads"], post["model"])
+    bad = fb_post.publish(todo, post["facebook"], post["threads"], post["model"], image=image)
     return 1 if bad or failed or ff is None else 0
 
 

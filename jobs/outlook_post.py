@@ -16,6 +16,10 @@ Gemini writes the hook, the events' Thai names, one line per event on why it
 matters, and the question. All dates and numbers come from the data. Without
 Gemini the post goes up with the feed's English event names.
 
+The post carries a card image (jobs/post_card.agenda_card: the hook, the
+week's key events with day / Thai time, the reporting tickers; skipped when
+Chrome is missing): Facebook a photo post, Threads on the main post.
+
 The post's date line has the week ("🗓️ <series> | 30 พ.ย.–4 ธ.ค. 2569"), so a
 week is posted once.
 
@@ -34,7 +38,7 @@ from typing import Dict, List, Optional
 
 import requests
 
-from . import ai_news as ai, config, fb_post
+from . import ai_news as ai, config, fb_post, post_card
 from .movers_post import _short_name
 
 TH_TZ = timezone(timedelta(hours=7))
@@ -55,6 +59,10 @@ _FLAG = {"USD": "\U0001f1fa\U0001f1f8", "EUR": "\U0001f1ea\U0001f1fa", "JPY": "\
          "CNY": "\U0001f1e8\U0001f1f3", "GBP": "\U0001f1ec\U0001f1e7", "AUD": "\U0001f1e6\U0001f1fa",
          "CAD": "\U0001f1e8\U0001f1e6", "NZD": "\U0001f1f3\U0001f1ff", "CHF": "\U0001f1e8\U0001f1ed",
          "THB": "\U0001f1f9\U0001f1ed"}
+# the country on the card image (no flag emoji there: Linux runners may have no emoji font)
+CODE = {"USD": "US", "EUR": "EU", "JPY": "JP", "CNY": "CN", "GBP": "GB", "AUD": "AU", "CAD": "CA",
+        "NZD": "NZ", "CHF": "CH", "THB": "TH"}
+CARD_EVENTS, CARD_EARNINGS = 6, 10                            # most events / tickers on the card
 _TH_DAY_ICON = "\U0001f4c5"                                   # calendar: each day's header
 _TH_BIG_DAY = "วันสำคัญของสัปดาห์"                            # "the week's key day"
 _EXPLAIN = 3                                                  # events with a ↳ reason (the most important)
@@ -562,7 +570,44 @@ def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str
     last = "\n".join((["\U0001f4ac " + question, ""] if question else []) + [
         ai._TH_OUTRO, "⚠️ " + _TH_DISCLAIMER, src])
     blocks.append(ai.tag_line(ai._cut(last, ai._THREADS_MAX), ([topic] if topic else []) + tags))
-    return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks), "model": got.get("model")}
+    rows, last_day = [], None
+    for i in sorted(order[:CARD_EVENTS], key=lambda i: (events[i - 1]["sort"], _key(events[i - 1]))):
+        e = events[i - 1]
+        rows.append({"when": _th_day(e["day"]) if e["day"] != last_day else "",  # the day once
+                     "sub": e["time"] + " น." if e["time"] else "", "code": CODE.get(e["country"], ""),
+                     "hot": i == order[0], "text": short_name(e, names.get(i) or "")})
+        last_day = e["day"]
+    card = {"hook": got.get("hook") or _TH_HOOK, "date": week_span(monday),
+            "source": card_source(any(not e.get("thai") for e in events), bool(earn or now)),
+            "sections": [{"title": strip_icon(_TH_CAL), "note": _TH_TIME, "rows": rows},
+                         earn_section(strip_icon(_TH_EARN), earn)]}
+    return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks), "model": got.get("model"),
+            "card": card}
+
+
+def card_source(calendar: bool, yahoo: bool) -> str:
+    """The card's short sources line: "ที่มา: Forex Factory · Yahoo Finance"."""
+    names = (["Forex Factory"] if calendar else []) + (["Yahoo Finance"] if yahoo else [])
+    return "{}: {}".format(ai._TH_SOURCES, " · ".join(names)) if names else ""
+
+
+def strip_icon(title: str) -> str:
+    """A section title without its leading emoji (the card has none)."""
+    return title.split(" ", 1)[-1]
+
+
+def earn_section(title: str, earn: List[Dict]) -> Dict:
+    """The card's earnings: a ticker chip each (the largest first; * date not confirmed)."""
+    top = sorted(earn, key=lambda x: -x["revenue"])[:CARD_EARNINGS]
+    return {"title": title, "note": "* " + _TH_EST if any(x["estimate"] for x in top) else "",
+            "chips": [x["symbol"] + ("*" if x["estimate"] else "") for x in top]}
+
+
+def show_card(series: str, card: Dict, who: str):
+    """The post's card image (jobs/post_card.agenda_card), or None."""
+    image = post_card.agenda_card(series, card["date"], card["hook"], card["sections"], card["source"], who)
+    print("[{}] image: {}".format(who, image or "none (text only)"))
+    return image
 
 
 def _fresh(path, days: int = 4) -> Optional[Dict]:
@@ -615,10 +660,11 @@ def main(argv=None) -> int:
         print("[outlook_post] {}; nothing posted".format(exc))
         return 1
     print("[outlook_post] written by {}".format(post["model"] or "no AI"))
+    image = show_card(config.OUTLOOK_SERIES, post["card"], "outlook_post")
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")
         return 0
-    bad = fb_post.publish(todo, post["facebook"], post["threads"], post["model"])
+    bad = fb_post.publish(todo, post["facebook"], post["threads"], post["model"], image=image)
     return 1 if bad or failed or ff is None else 0
 
 
