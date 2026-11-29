@@ -1,0 +1,70 @@
+name: Topic Post (Facebook + Threads)
+
+on:
+  # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
+  # starts late by minutes to hours). QStash calls the workflow_dispatch API
+  # every day at 16:00 Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 0 16 * * *
+  # To change the time, update the schedule in the Upstash console
+  # (QStash -> Schedules), not here.
+  # Posts the news topic most publishers covered in the last 24 hours, in Thai,
+  # with the AI's view. Each day is posted once (its date line), and a topic of
+  # a recent topic post is not posted again.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print the post, don't publish it"
+        type: boolean
+        required: false
+        default: false
+      force:
+        description: "Post even if today's post is already up"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+# a second trigger waits for the first, then sees the post is already up
+concurrency:
+  group: topic-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r jobs/requirements.txt
+
+      - name: Write the topic post and publish it
+        env:
+          # repository secret or variable (Settings -> Secrets and variables -> Actions)
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID || vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          TOPIC_SERIES: ${{ vars.TOPIC_SERIES }}
+          TOPIC_TAGS: ${{ vars.TOPIC_TAGS }}
+          TOPIC_THREADS_TOPIC: ${{ vars.TOPIC_THREADS_TOPIC }}
+          TOPIC_LOOKBACK_HOURS: ${{ vars.TOPIC_LOOKBACK_HOURS }}
+          TOPIC_MIN_SOURCES: ${{ vars.TOPIC_MIN_SOURCES }}
+        run: >-
+          python -m jobs.topic_post
+          ${{ inputs.dry_run && '--dry-run' || '' }}
+          ${{ inputs.force && '--force' || '' }}

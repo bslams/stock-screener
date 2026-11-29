@@ -169,6 +169,13 @@ OUTLOOK_EVENTS = _get_int("OUTLOOK_EVENTS", 8)      # economic events at most (h
 OUTLOOK_EARNINGS = _get_int("OUTLOOK_EARNINGS", 8)  # companies at most (largest revenue first)
 FOREX_FACTORY_URL = _get("FOREX_FACTORY_URL", "https://nfs.faireconomy.media/ff_calendar_thisweek.json")
 TH_CALENDAR_JSON = REPO_ROOT / "jobs" / "th_calendar.json"
+# Topic of the day post (jobs/topic_post.py; .github/workflows/topic_post.yml, every day
+# 16:00 Thai time via QStash): the news topic most publishers covered, in Thai, with the AI's view.
+TOPIC_SERIES = _get("TOPIC_SERIES", "เจาะประเด็นร้อน")  # Thai for "hot topic, explained"
+TOPIC_TAGS = _get("TOPIC_TAGS", "#ข่าวการลงทุน #ข่าวหุ้น #หุ้น #Investment #StockNews")
+TOPIC_THREADS_TOPIC = _get("TOPIC_THREADS_TOPIC", "ข่าวการลงทุน")  # Thai for "investment news"
+TOPIC_LOOKBACK_HOURS = _get_int("TOPIC_LOOKBACK_HOURS", 24)  # headlines from this many hours
+TOPIC_MIN_SOURCES = _get_int("TOPIC_MIN_SOURCES", 2)  # no post when no topic has this many publishers
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.
