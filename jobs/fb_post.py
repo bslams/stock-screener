@@ -15,6 +15,10 @@ Each platform is skipped (with a log line) when:
     THREADS_ACCESS_TOKEN),
   - today's post is already up there (its "🗞️ <series> | <Thai date>" line;
     e.g. the workflow was triggered twice), unless --force.
+A job may add an image (jobs/post_card.py) with publish(..., image=): Facebook
+gets a photo post; Threads only takes an image link, so it gets the Facebook
+photo's link (or a hidden Page photo's). When the image is refused the post goes
+up as text only.
 Fails (exit 1, red in GitHub Actions) when the AI gives no usable post or a
 platform refuses it; the other platform is still posted. Nothing is retried:
 a timed-out request may still have posted.
@@ -28,6 +32,7 @@ import argparse
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import List, Optional
 
 import requests
@@ -85,6 +90,31 @@ def _fb_post(message: str) -> str:
     return "https://www.facebook.com/" + post_id
 
 
+def _fb_photo(image: Path, caption: str = "", published: bool = True) -> dict:
+    """Upload a photo to the Page: a post with caption, or (published=False) a
+    hidden photo only used for its image link. Facebook's answer ({"id": photo,
+    "post_id": post}). Raises when it fails."""
+    with open(image, "rb") as fh:
+        r = requests.post("{}/{}/photos".format(GRAPH_URL, config.FACEBOOK_PAGE_ID),
+                          data={"caption": caption, "published": "true" if published else "false",
+                                "access_token": config.FACEBOOK_PAGE_ACCESS_TOKEN},
+                          files={"source": (image.name, fh, "image/png")}, timeout=120)
+    got = r.json() if r.status_code == 200 else {}
+    if not got.get("id"):
+        raise RuntimeError("Facebook refused the photo: " + _error(r))
+    return got
+
+
+def _fb_image_url(photo_id: str) -> str:
+    """The public link (Meta's CDN) of a Page photo's largest size."""
+    r = requests.get("{}/{}".format(GRAPH_URL, photo_id), timeout=30,
+                     params={"fields": "images", "access_token": config.FACEBOOK_PAGE_ACCESS_TOKEN})
+    images = (r.json() if r.status_code == 200 else {}).get("images") or []
+    if not images:
+        raise RuntimeError("no link for photo {}: {}".format(photo_id, _error(r)))
+    return max(images, key=lambda i: i.get("width") or 0)["source"]
+
+
 # --- Threads ---------------------------------------------------------------
 def _th_get(path: str, **params) -> dict:
     r = requests.get("{}/{}".format(THREADS_URL, path), timeout=30,
@@ -104,9 +134,12 @@ def _th_todays_post(date_line: str, day=None) -> Optional[str]:
     return None
 
 
-def _th_publish(text: str, reply_to: Optional[str] = None) -> str:
-    """One text post (a reply when reply_to is given); its id. Raises when it fails."""
+def _th_publish(text: str, reply_to: Optional[str] = None, image_url: Optional[str] = None) -> str:
+    """One post (a reply when reply_to is given; with the image at image_url, a
+    public link, when given); its id. Raises when it fails."""
     data = {"media_type": "TEXT", "text": text, "access_token": config.THREADS_ACCESS_TOKEN}
+    if image_url:
+        data.update(media_type="IMAGE", image_url=image_url)
     if reply_to:
         data["reply_to_id"] = reply_to
     r = requests.post("{}/{}/threads".format(THREADS_URL, config.THREADS_USER_ID),
@@ -135,9 +168,16 @@ def _th_publish(text: str, reply_to: Optional[str] = None) -> str:
     return post_id
 
 
-def _th_post(texts: List[str]) -> str:
-    """The main post, then each reply under the one before; the main post's link."""
-    main = _th_publish(texts[0])
+def _th_post(texts: List[str], image_url: Optional[str] = None) -> str:
+    """The main post (with the image when given), then each reply under the one
+    before; the main post's link."""
+    main = None
+    if image_url:
+        try:
+            main = _th_publish(texts[0], image_url=image_url)
+        except RuntimeError as exc:  # refused: nothing is up, so post it as text
+            print("[fb_post] Threads: the image post failed ({}); posting text only".format(exc))
+    main = main or _th_publish(texts[0])
     try:
         link = _th_get(main, fields="permalink").get("permalink") or main
     except (RuntimeError, requests.RequestException):
@@ -231,11 +271,42 @@ def show(message: str, thread: List[str], title: str) -> None:
         print("\n===== Threads {}/{} ({} characters) =====\n{}".format(n, len(thread), _tlen(t), t))
 
 
-def publish(todo: List[str], message: str, thread: List[str], model=None) -> bool:
-    """Post to each platform in todo (Facebook: message, Threads: the thread);
-    True when one of them failed (the others are still posted)."""
-    failed = False
-    posts = {"Facebook": lambda: _fb_post(message), "Threads": lambda: _th_post(thread)}
+def _fb_with_image(message: str, image: Path, photo: dict) -> str:
+    """The Facebook post with the image (its photo id kept in `photo` for the
+    Threads link); as text only when Facebook refuses the photo."""
+    try:
+        got = _fb_photo(image, message)
+    except RuntimeError as exc:  # refused: nothing is up, so post it as text
+        print("[fb_post] Facebook: {}; posting text only".format(exc))
+        return _fb_post(message)
+    photo["id"] = got["id"]
+    return "https://www.facebook.com/" + (got.get("post_id") or got["id"])
+
+
+def _image_link(image: Path, photo: dict) -> Optional[str]:
+    """A public link to the image for Threads (which only takes a link): the
+    Facebook post's photo, else a hidden Page photo. None (logged) when there is
+    none; Threads then goes up as text."""
+    try:
+        if not photo.get("id"):
+            if not (config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN):
+                print("[fb_post] Threads: no Facebook settings to host the image; text only")
+                return None
+            photo["id"] = _fb_photo(image, published=False)["id"]
+        return _fb_image_url(photo["id"])
+    except (RuntimeError, requests.RequestException) as exc:
+        print("[fb_post] Threads: no link for the image ({}); text only".format(exc))
+        return None
+
+
+def publish(todo: List[str], message: str, thread: List[str], model=None,
+            image: Optional[Path] = None) -> bool:
+    """Post to each platform in todo (Facebook: message, Threads: the thread),
+    with the image when given; True when one of them failed (the others are
+    still posted)."""
+    failed, photo = False, {}
+    posts = {"Facebook": lambda: _fb_with_image(message, image, photo) if image else _fb_post(message),
+             "Threads": lambda: _th_post(thread, _image_link(image, photo) if image else None)}
     for name in todo:
         if name == "Threads" and not thread:
             print("[fb_post] Threads: no thread in the post; skipped")

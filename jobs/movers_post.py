@@ -10,8 +10,10 @@ schedule, 08:30 Thai time). It reads data/movers.json, which the daily
     a summary, a question and hashtags. All prices and % changes come from the
     data, never from the AI. Without Gemini (no key / no answer) the post goes
     up with the numbers only.
-  - posts it with jobs/fb_post.py (Facebook: one post; Threads: a main post with
-    the moves and replies with the reasons).
+  - draws a card image of the moves (jobs/post_card.py: headline, price and %
+    change of each stock; skipped when Chrome is missing),
+  - posts it with jobs/fb_post.py (Facebook: one photo post; Threads: a main post
+    with the moves and the image, replies with the reasons).
 
 The post's date line is the US session's date ("📊 <series> | ปิดตลาด <date>"),
 so each session is posted once: on Sunday / Monday (no new session) and when the
@@ -32,7 +34,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List, Optional
 from urllib.parse import urlencode
 
-from . import ai_news as ai, config, fb_post
+from . import ai_news as ai, config, fb_post, post_card
 
 _SECTOR_TH = {  # GICS sectors in Thai
     "Information Technology": "เทคโนโลยี",
@@ -236,8 +238,9 @@ def date_line(as_of: date) -> str:
     return "{} {} | {} {}".format(_ICON, config.MOVERS_SERIES, _TH_CLOSE, ai.th_date(as_of))
 
 
-def build_post(movers: Dict, screener: Dict, with_news: bool = True) -> Dict:
-    """{"facebook": text, "threads": [parts], "model": ...} for movers.json."""
+def build_post(movers: Dict, screener: Dict, with_news: bool = True, with_card: bool = True) -> Dict:
+    """{"facebook": text, "threads": [parts], "model": ..., "image": card PNG or
+    None} for movers.json."""
     top = max(1, min(len(ai._NUM_EMOJI), config.MOVERS_POST_TOP))
     info = {r.get("symbol"): r for r in screener.get("all", [])}
     as_of = date.fromisoformat(movers["as_of"])
@@ -261,13 +264,14 @@ def build_post(movers: Dict, screener: Dict, with_news: bool = True) -> Dict:
     got = _ask_ai(groups, as_of) or {}
     first = {k: g[0] for k, g in zip(("up", "down"), (movers.get("gainers"), movers.get("losers"))) if g}
     if got.get("hook"):
-        hook, subhook = "{} {}".format(got["hook_icon"], got["hook"]), got.get("subhook") or ""
+        icon, hook_text, subhook = got["hook_icon"], got["hook"], got.get("subhook") or ""
     elif len(first) == 2:
-        hook = "\U0001f525 " + _TH_HOOK.format(first["up"]["symbol"], _pct(first["up"]["change_pct"]),
-                                               first["down"]["symbol"], _pct(first["down"]["change_pct"]))
-        subhook = _TH_SUBHOOK
+        icon, subhook = "\U0001f525", _TH_SUBHOOK
+        hook_text = _TH_HOOK.format(first["up"]["symbol"], _pct(first["up"]["change_pct"]),
+                                    first["down"]["symbol"], _pct(first["down"]["change_pct"]))
     else:
-        hook, subhook = "\U0001f525 " + _TH_SUBHOOK, ""
+        icon, hook_text, subhook = "\U0001f525", _TH_SUBHOOK, ""
+    hook = "{} {}".format(icon, hook_text)
     why = got.get("why") or {}
     takeaway, question = got.get("takeaway") or "", got.get("question") or ""
 
@@ -326,8 +330,10 @@ def build_post(movers: Dict, screener: Dict, with_news: bool = True) -> Dict:
         main = ai._cut("\n".join([hook, "", line, ""] + moves + tail), ai._THREADS_MAX)
     last = "\n".join(end + ["", "\U0001f514 " + ai._TH_OUTRO, "⚠️ " + _TH_DISCLAIMER, sources]).strip()
     blocks.append(ai.tag_line(ai._cut(last, ai._THREADS_MAX), ([topic] if topic else []) + tags))
+    card = post_card.movers_card(config.MOVERS_SERIES, "{} {}".format(_TH_CLOSE, ai.th_date(as_of)),
+                                 hook_text, groups, _TH_PRICES) if with_card else None
     return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks),
-            "model": got.get("model"), "reasons": len(why)}
+            "model": got.get("model"), "reasons": len(why), "image": card}
 
 
 def _check(movers: Dict) -> Optional[str]:
@@ -384,10 +390,12 @@ def main(argv=None) -> int:
         return 1
     print("[movers_post] {} reasons from the news ({})".format(
         post["reasons"], post["model"] or "no AI: numbers only"))
+    print("[movers_post] image: {}".format(post["image"] or "none (text only)"))
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")
         return 0
-    return 1 if fb_post.publish(todo, post["facebook"], post["threads"], post["model"]) or failed else 0
+    return 1 if fb_post.publish(todo, post["facebook"], post["threads"], post["model"],
+                                image=post["image"]) or failed else 0
 
 
 if __name__ == "__main__":
