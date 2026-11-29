@@ -169,6 +169,11 @@ OUTLOOK_EVENTS = _get_int("OUTLOOK_EVENTS", 8)      # economic events at most (h
 OUTLOOK_EARNINGS = _get_int("OUTLOOK_EARNINGS", 8)  # companies at most (largest revenue first)
 FOREX_FACTORY_URL = _get("FOREX_FACTORY_URL", "https://nfs.faireconomy.media/ff_calendar_thisweek.json")
 TH_CALENDAR_JSON = REPO_ROOT / "jobs" / "th_calendar.json"
+TONIGHT_SERIES = _get("TONIGHT_SERIES", "คืนนี้ต้องดูอะไร")  # Thai for "what to watch tonight"
+TONIGHT_TAGS = _get("TONIGHT_TAGS", "#ข่าวการลงทุน #ปฏิทินเศรษฐกิจ #หุ้นอเมริกา #หุ้น #EconomicCalendar #USStocks")
+TONIGHT_THREADS_TOPIC = _get("TONIGHT_THREADS_TOPIC", "หุ้นอเมริกา")  # Thai for "US stocks"
+TONIGHT_EVENTS = _get_int("TONIGHT_EVENTS", 6)      # economic events at most (a US holiday not counted)
+TONIGHT_EARNINGS = _get_int("TONIGHT_EARNINGS", 6)  # companies at most (largest revenue first)
 # Topic of the day post (jobs/topic_post.py; .github/workflows/topic_post.yml, every day
 # 16:00 Thai time via QStash): the news topic most publishers covered, in Thai, with the AI's view.
 TOPIC_SERIES = _get("TOPIC_SERIES", "เจาะประเด็นร้อน")  # Thai for "hot topic, explained"

@@ -124,47 +124,66 @@ def coming_monday(today: Optional[date] = None) -> date:
 
 
 # --- data ------------------------------------------------------------------
-def ff_events(monday: date) -> Optional[List[Dict]]:
-    """The week's chosen Forex Factory events (sorted by time), or None when the
-    feed fails or has no event in that week (it still shows another week)."""
+def ff_fetch(who: str = "outlook_post") -> Optional[List[Dict]]:
+    """The Forex Factory feed's events, or None when it fails."""
     try:
         r = requests.get(config.FOREX_FACTORY_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
         r.raise_for_status()
         feed = r.json()
     except (requests.RequestException, ValueError) as exc:
-        print("[outlook_post] Forex Factory feed failed: {}".format(exc))
+        print("[{}] Forex Factory feed failed: {}".format(who, exc))
         return None
-    week, keep = [], []
-    for e in feed if isinstance(feed, list) else []:
-        try:
-            t = datetime.fromisoformat(str(e.get("date")))  # New York time with its offset
-        except ValueError:
-            continue
-        th = t.astimezone(TH_TZ)
-        end = monday + timedelta(days=4)
-        # in the week by New York date (US data) or Thai date (Asian data, holidays)
-        if not (monday <= t.date() <= end or monday <= th.date() <= end):
-            continue
-        week.append(e)
-        impact, cur = e.get("impact"), e.get("country")
-        holiday = impact == "Holiday"
-        row = {"title": str(e.get("title") or "").strip(), "country": cur, "impact": impact,
-               "forecast": str(e.get("forecast") or "").strip(), "previous": str(e.get("previous") or "").strip(),
-               "day": th.date(), "time": None if holiday else th.strftime("%H:%M"),
-               "sort": t.astimezone(timezone.utc), "holiday": holiday}
-        if ((holiday and cur in _HOLIDAY_FOR) or (impact == "High" and cur in _HIGH_FOR)
-                or (impact == "Medium" and cur in _MEDIUM_FOR)):
-            keep.append(row)
+    return [e for e in feed if isinstance(e, dict)] if isinstance(feed, list) else None
+
+
+def ff_row(e: Dict) -> Optional[Dict]:
+    """A feed event as a row (Thai day and time; "ny" is its New York date)."""
+    try:
+        t = datetime.fromisoformat(str(e.get("date")))  # New York time with its offset
+    except ValueError:
+        return None
+    th = t.astimezone(TH_TZ)
+    impact = e.get("impact")
+    holiday = impact == "Holiday"
+    return {"title": str(e.get("title") or "").strip(), "country": e.get("country"), "impact": impact,
+            "forecast": str(e.get("forecast") or "").strip(), "previous": str(e.get("previous") or "").strip(),
+            "day": th.date(), "ny": t.date(), "time": None if holiday else th.strftime("%H:%M"),
+            "at": th, "sort": t.astimezone(timezone.utc), "holiday": holiday}
+
+
+def ff_wanted(row: Dict) -> bool:
+    impact, cur = row["impact"], row["country"]
+    return ((row["holiday"] and cur in _HOLIDAY_FOR) or (impact == "High" and cur in _HIGH_FOR)
+            or (impact == "Medium" and cur in _MEDIUM_FOR))
+
+
+def ff_pick(rows: List[Dict], most: int) -> List[Dict]:
+    """At most `most` events (holidays extra): high impact first, USD first; sorted by time."""
+    events = sorted((x for x in rows if not x["holiday"]),
+                    key=lambda x: (x["impact"] != "High", x["country"] != "USD", x["sort"]))
+    return sorted(events[:max(1, most)] + [x for x in rows if x["holiday"]], key=lambda x: x["sort"])
+
+
+def ff_span(feed: List[Dict]) -> str:
+    dates = sorted(str(e.get("date"))[:10] for e in feed)
+    return "{} to {}".format(dates[0] if dates else "-", dates[-1] if dates else "-")
+
+
+def ff_events(monday: date) -> Optional[List[Dict]]:
+    """The week's chosen Forex Factory events (sorted by time), or None when the
+    feed fails or has no event in that week (it still shows another week)."""
+    feed = ff_fetch()
+    if feed is None:
+        return None
+    end = monday + timedelta(days=4)
+    # in the week by New York date (US data) or Thai date (Asian data, holidays)
+    week = [x for x in map(ff_row, feed)
+            if x and (monday <= x["ny"] <= end or monday <= x["day"] <= end)]
     if not week:
-        dates = sorted(str(e.get("date"))[:10] for e in feed if isinstance(e, dict)) if isinstance(feed, list) else []
-        print("[outlook_post] Forex Factory feed has no event in the week of {} (it has {} to {}); "
-              "calendar left out".format(monday, dates[0] if dates else "-", dates[-1] if dates else "-"))
+        print("[outlook_post] Forex Factory feed has no event in the week of {} (it has {}); "
+              "calendar left out".format(monday, ff_span(feed)))
         return None
-    # at most OUTLOOK_EVENTS events (holidays extra): high impact first, USD first
-    events = [x for x in keep if not x["holiday"]]
-    events.sort(key=lambda x: (x["impact"] != "High", x["country"] != "USD", x["sort"]))
-    chosen = events[:max(1, config.OUTLOOK_EVENTS)] + [x for x in keep if x["holiday"]]
-    return sorted(chosen, key=lambda x: x["sort"])
+    return ff_pick([x for x in week if ff_wanted(x)], config.OUTLOOK_EVENTS)
 
 
 def th_events(monday: date) -> List[Dict]:
@@ -228,10 +247,12 @@ def _numbers_ok(text: str, allowed: set) -> bool:
     return all(m in allowed for m in re.findall(r"\d+(?:\.\d+)?", text))
 
 
-def _ask_ai(monday: date, events: List[Dict], earn: List[Dict], now: List[str]) -> Optional[Dict]:
+def _ask_ai(period: str, events: List[Dict], earn: List[Dict], now: List[str],
+            prompt_text: str = OUTLOOK_PROMPT, who: str = "outlook_post") -> Optional[Dict]:
+    """The AI's hook, event names and reasons for `period` (its text in the prompt)."""
     key = config.GEMINI_API_KEY
     if not key:
-        print("[outlook_post] GEMINI_API_KEY not set; English event names, no reasons")
+        print("[{}] GEMINI_API_KEY not set; English event names, no reasons".format(who))
         return None
     ev_text = []
     for i, e in enumerate(events, 1):
@@ -240,9 +261,8 @@ def _ask_ai(monday: date, events: List[Dict], earn: List[Dict], now: List[str]) 
             e["title"], " | holiday" if e["holiday"] else " | impact {} | forecast {} | previous {}".format(
                 e["impact"], e["forecast"] or "-", e["previous"] or "-")))
     earn_text = ["- {} {} ({}, {})".format(x["day"].isoformat(), x["name"], x["symbol"], x["sector"]) for x in earn]
-    prompt = OUTLOOK_PROMPT.format(
-        week="{} to {}".format(monday.strftime("%d %B %Y"), (monday + timedelta(days=4)).strftime("%d %B %Y")),
-        lang=config.AI_SOCIAL_LANG, icons=", ".join(ai._ICONS),
+    prompt = prompt_text.format(
+        week=period, lang=config.AI_SOCIAL_LANG, icons=", ".join(ai._ICONS),
         events="\n".join(ev_text) or "(none)", earnings="\n".join(earn_text) or "(none)",
         markets="\n".join(now) or "(none)")
     allowed = set()
@@ -253,18 +273,18 @@ def _ask_ai(monday: date, events: List[Dict], earn: List[Dict], now: List[str]) 
         out, model = ai._ask(key, prompt)
         raw = out.get("social", out) if isinstance(out, dict) else None
         if not isinstance(raw, dict):
-            print("[outlook_post] AI attempt {}: no answer".format(attempt))
+            print("[{}] AI attempt {}: no answer".format(who, attempt))
             continue
 
         def line(s, what):
             s = ai._social_line(s)
             if s and not _numbers_ok(s, allowed):
-                print("[outlook_post] {} dropped (a number not in the data): {}".format(what, s[:80]))
+                print("[{}] {} dropped (a number not in the data): {}".format(who, what, s[:80]))
                 return ""
             return s if s and ai._lang_ok(s) else ""
         hook = line(raw.get("hook"), "hook")
         if not hook:
-            print("[outlook_post] AI attempt {}: no usable hook".format(attempt))
+            print("[{}] AI attempt {}: no usable hook".format(who, attempt))
             continue
         names, why = {}, {}
         for x in raw.get("events") or []:
@@ -285,6 +305,17 @@ def _ask_ai(monday: date, events: List[Dict], earn: List[Dict], now: List[str]) 
     return None
 
 
+def event_text(e: Dict, ai_name: str = "") -> str:
+    """An event's name for the post: the AI's Thai name with the feed's English
+    name in brackets (so readers can look it up), then the forecast / previous."""
+    title = e["title"]
+    name = "{} ({})".format(ai_name, title) if ai_name and ai_name.lower() != title.lower() else title
+    nums = " / ".join(p for p in (
+        "{} {}".format(_TH_FORECAST, e["forecast"]) if e["forecast"] else "",
+        "{} {}".format(_TH_PREVIOUS, e["previous"]) if e["previous"] else "") if p)
+    return name + (" · " + nums if nums else "")
+
+
 def _tags(items, most: int, tags: List[str]) -> None:
     n = 0
     for t in items or []:
@@ -298,7 +329,8 @@ def _tags(items, most: int, tags: List[str]) -> None:
 def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str]) -> Dict:
     if not events and not earn:
         raise RuntimeError("no events and no earnings for the week of {}".format(monday))
-    got = _ask_ai(monday, events, earn, now) or {}
+    got = _ask_ai("{} to {}".format(monday.strftime("%d %B %Y"), (monday + timedelta(days=4)).strftime("%d %B %Y")),
+                  events, earn, now) or {}
     names, why = got.get("names") or {}, got.get("why") or {}
     if got.get("hook"):
         hook, subhook = "{} {}".format(got["hook_icon"], got["hook"]), got.get("subhook") or ""
@@ -313,12 +345,11 @@ def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str
         if e["holiday"]:
             head = "{} | {}: {}".format(when, _COUNTRY.get(e["country"], e["country"]),
                                         name if e.get("thai") else _TH_HOLIDAY)
+        elif e.get("thai"):  # Thai events: the title is Thai already
+            head = "{} | {}: {}".format(when, _COUNTRY.get(e["country"], e["country"]), name)
         else:
-            nums = " / ".join(p for p in (
-                "{} {}".format(_TH_FORECAST, e["forecast"]) if e["forecast"] else "",
-                "{} {}".format(_TH_PREVIOUS, e["previous"]) if e["previous"] else "") if p)
-            head = "{} | {}: {}{}".format(when, _COUNTRY.get(e["country"], e["country"]), name,
-                                          " ({})".format(nums) if nums else "")
+            head = "{} | {}: {}".format(when, _COUNTRY.get(e["country"], e["country"]),
+                                        event_text(e, names.get(i) or ""))
         ev_blocks.append(head + ("\n↳ " + why[i] if why.get(i) else ""))
 
     earn_lines, by_day = [], {}
@@ -331,8 +362,8 @@ def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str
         earn_lines.append("* " + _TH_EST)
 
     tags = []
+    _tags(str(config.OUTLOOK_TAGS).split(), 6, tags)  # the series tags first (#ข่าวการลงทุน leads)
     _tags(got.get("hashtags"), 1, tags)
-    _tags(str(config.OUTLOOK_TAGS).split(), 6, tags)
     _tags(got.get("hashtags_en"), 1, tags)
     line = date_line(monday)
     cal_title = "{} ({})".format(_TH_CAL, _TH_TIME)

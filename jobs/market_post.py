@@ -364,8 +364,8 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
     sources = "{}: {}".format(ai._TH_SOURCES, _TH_PRICES + (
         " · {} {}".format(_TH_NEWS, ", ".join(publishers[:4])) if publishers else ""))
     tags = []
+    _tags(str(config.MARKETS_TAGS).split(), 6, tags)  # the series tags first (#ข่าวการลงทุน leads)
     _tags(got.get("hashtags"), 1, tags)
-    _tags(str(config.MARKETS_TAGS).split(), 6, tags)
     _tags(got.get("hashtags_en"), 1, tags)
     line = date_line(mode, as_of)
 
