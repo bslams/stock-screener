@@ -9,6 +9,8 @@ away. Nothing is saved or committed.
 
 Threads allows 500 characters a post, so there the post goes up as a thread:
 the main post (hook, date, headlines) and replies with the details.
+The post carries a card image (jobs/post_card.news_card: the hook and the
+numbered headlines); without Chrome it goes up as text only.
 
 Each platform is skipped (with a log line) when:
   - its settings are not set (FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN,
@@ -254,11 +256,21 @@ def main(argv=None) -> int:
         return 1
     message = social["facebook"].strip()
     thread = [t.strip() for t in social.get("threads") or [] if t.strip()]
+    image = news_card(social.get("card") or {})
+    print("[fb_post] image: {}".format(image or "none (text only)"))
 
     if args.dry_run:
         show(message, thread, "dry run ({}); this would be posted".format(social.get("model")))
         return 0
-    return 1 if publish(todo, message, thread, social.get("model")) or failed else 0
+    return 1 if publish(todo, message, thread, social.get("model"), image=image) or failed else 0
+
+
+def news_card(card: dict) -> Optional[Path]:
+    """The news post's card image (the hook and the news points), or None."""
+    from . import ai_news, post_card
+    return post_card.news_card(
+        config.AI_SOCIAL_SERIES, ai_news.th_date(datetime.now(timezone(timedelta(hours=7))).date()),
+        card.get("hook") or "", card.get("points") or [], card.get("sources") or "")
 
 
 def show(message: str, thread: List[str], title: str) -> None:

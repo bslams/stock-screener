@@ -7,6 +7,7 @@ cards use no emoji (Linux runners may have no emoji font): arrows are CSS.
 
     path = post_card.movers_card(...)   # None when Chrome is missing or fails
     path = post_card.topic_card(...)
+    path = post_card.news_card(...)
 """
 import html
 import os
@@ -63,6 +64,12 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
   display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
 .tease{font-size:34px;color:#c6d3f5;line-height:1.4;border-left:8px solid #ffd43b;padding-left:24px}
 .tease b{color:#ffd43b;font-weight:600}
+.pts{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;min-height:0;margin-top:24px}
+.pt{display:flex;gap:20px;align-items:flex-start}
+.pt i{flex:none;width:VAR_NUM;height:VAR_NUM;border-radius:50%;background:#ffd43b;color:#081633;
+  font-style:normal;font-weight:700;font-size:VAR_NUMF;display:flex;align-items:center;justify-content:center}
+.pt span{font-size:VAR_PT;line-height:1.32;font-weight:500;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .foot{position:absolute;left:64px;right:64px;bottom:44px;font-size:22px;color:#7f93c4;
   display:flex;justify-content:space-between;gap:24px}
 """
@@ -157,6 +164,25 @@ def topic_card(label: str, date_text: str, headline: str, tease: str, more: str,
     size = next(s for most, s in ((45, "76px"), (75, "68px"), (110, "60px"), (10 ** 9, "52px")) if n <= most)
     page = _page(body, source_note).replace("VAR_HL", size)
     return _make(page, "topic")
+
+
+def news_card(series: str, date_text: str, headline: str, points: Sequence[str],
+              source_note: str) -> Optional[Path]:
+    """The news card: series pill, date, the hook, then the numbered news
+    points (each up to 2 lines). None (logged) when it can't be made."""
+    e = html.escape
+    if not headline or not points:
+        return None
+    items = "".join('<div class="pt"><i>{}</i><span>{}</span></div>'.format(n, e(p))
+                    for n, p in enumerate(points, 1))
+    body = ('<div class="pill">{}</div><div class="date">{}</div><div class="h">{}</div>'
+            '<div class="pts">{}</div>').format(e(series), e(date_text), e(headline), items)
+    # (number circle, its font, point font) for up to 5, 8, 10 points
+    num, numf, pt = next(s for most, s in ((5, ("56px", "30px", "36px")), (8, ("48px", "26px", "30px")),
+                                           (99, ("42px", "23px", "27px"))) if len(points) <= most)
+    page = (_page(body, source_note).replace("VAR_NUMF", numf).replace("VAR_NUM", num)
+            .replace("VAR_PT", pt))
+    return _make(page, "news")
 
 
 def _make(page: str, name: str) -> Optional[Path]:

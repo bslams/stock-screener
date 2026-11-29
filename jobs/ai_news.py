@@ -435,6 +435,9 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
         },
         "tiktok_caption": tiktok_caption + ("\n" + " ".join(tags[:6]) if tags else ""),
         "story_ranks": [p[0] for p in points],
+        # for the post's card image (jobs/post_card.news_card)
+        "card": {"hook": hook, "points": [p[1] for p in points],
+                 "sources": "{}: {}".format(_TH_SOURCES, ", ".join(sources[:3]))},
     }
 
 
