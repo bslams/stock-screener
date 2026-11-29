@@ -158,16 +158,20 @@ def build_post(day: date, events: List[Dict], earn: List[Dict], us: List[str],
         hook, subhook = "\U0001f440 " + _TH_HOOK, _TH_SUBHOOK
     question = got.get("question") or ""
 
+    # each event: "🇺🇸 20:30 น. <name>", "คาด x | ครั้งก่อน y" and, for the most
+    # important ones only, "↳ why"
+    explain = set(op.ranked(events)[:op._EXPLAIN])
     ev_blocks, ev_short = [], []
-    for i, e in enumerate(events, 1):
-        country = op._COUNTRY.get(e["country"], e["country"])
+    # by time; at the same time the most important first
+    for i in sorted(range(1, len(events) + 1), key=lambda i: (events[i - 1]["sort"], op._key(events[i - 1]))):
+        e = events[i - 1]
         if e["holiday"]:
-            ev_blocks.append("{}: {}".format(country, op._TH_HOLIDAY))
+            ev_blocks.append("\n".join(op.event_lines(e, "")))
             continue
-        name = names.get(i) or e["title"]
-        ev_blocks.append("{} | {}: {}".format(_when(e, day), country, op.event_text(e, names.get(i) or ""))
-                         + ("\n↳ " + why[i] if why.get(i) else ""))
-        ev_short.append((e, "{} · {}".format(_when(e, day), name)))
+        ev_blocks.append("\n".join(op.event_lines(e, op.event_name(e, names.get(i) or ""),
+                                                  why.get(i, "") if i in explain else "", _when(e, day))))
+        ev_short.append((e, "{} {} · {}".format(op._FLAG.get(e["country"], ""), _when(e, day),
+                                                op.short_name(e, names.get(i) or "")).strip()))
 
     earn_lines = ["{} ({}){}".format(x["name"], x["symbol"], "*" if x["estimate"] else "") for x in earn]
     earn_block = [_TH_EARN, _TH_EARN_NOTE] + earn_lines + (
@@ -200,8 +204,9 @@ def build_post(day: date, events: List[Dict], earn: List[Dict], us: List[str],
     topic = ai.topic_tag(config.TONIGHT_THREADS_TOPIC)
     tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
     head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
-    ranked = sorted(ev_short, key=lambda x: (x[0]["impact"] != "High", x[0]["country"] != "USD", x[0]["sort"]))[:4]
-    top = [s for _, s in sorted(ranked, key=lambda x: x[0]["sort"])]
+    ranked = sorted(ev_short, key=lambda x: (op._key(x[0]), x[0]["impact"] != "High",
+                                             x[0]["country"] != "USD", x[0]["sort"]))[:4]
+    top = [s for _, s in sorted(ranked, key=lambda x: (x[0]["sort"], op._key(x[0])))]
     if earn:
         top.append("{}: {}".format(_TH_EARN_SHORT, ", ".join(x["name"] for x in earn[:4])))
     while top and ai._tlen("\n".join(head + top + tail)) > ai._THREADS_MAX:

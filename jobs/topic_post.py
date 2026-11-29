@@ -23,9 +23,12 @@ every day 16:00 Thai time). It needs no data of the daily run:
     articles). A line with a number that isn't in the news is dropped, and a
     translation that leaves out one of the opening's numbers is refused (the AI
     is asked again). Without Gemini (no key / no answer) nothing is posted (exit 1).
+  - draws a card image (jobs/post_card.py: the translated headline, what the
+    analysis covers, the publisher; skipped when Chrome is missing) and posts
+    it with the text (Facebook: a photo post; Threads: on the main post).
 
-The post's date line has the Thai date ("🔎 <series> | <date>"), so a day is
-posted once.
+A day is posted once: the job skips a platform where a post of today (Thai date)
+has the "วิเคราะห์จากข่าว" heading.
 
 Usage:
     python -m jobs.topic_post            # write the post and publish it
@@ -42,7 +45,7 @@ from typing import Dict, List, Optional, Set
 
 import requests
 
-from . import ai_news as ai, config, fb_post, news
+from . import ai_news as ai, config, fb_post, news, post_card
 from .movers_post import _tags
 
 _TH_WHAT = "เกิดอะไรขึ้น"                                  # "what happened"
@@ -55,6 +58,7 @@ _TH_MORE_NEWS = "อ่านข่าวและวิเคราะห์จ
 _TH_FOLLOW = "กดติดตามเพจไว้ เจาะประเด็นข่าวร้อนให้ทุกวัน"  # "follow the Page: a hot topic explained every day"
 _TH_OUTRO = "กดติดตามไว้ เจาะประเด็นข่าวร้อนให้ทุกวัน"    # "follow: a hot topic explained every day"
 _TH_DISCLAIMER = "เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"     # "for education, not investment advice"
+_TH_READ_ON = "อ่านต่อในโพสต์"                            # "read on in the post"
 _TH_ORIGINAL = "ข่าวต้นฉบับ"                               # "original news": also how a posted topic is spotted
 _UP, _DOWN = "\U0001f7e2", "\U0001f534"                     # green / red circle
 
@@ -469,6 +473,14 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
     return None
 
 
+def card(got: Dict, source: Dict):
+    """The post's card image (headline, what the analysis covers), or None."""
+    covers = [t for k, t in (("upside", _TH_UPSIDE), ("risk", _TH_RISK), ("watch", _TH_WATCH)) if got.get(k)]
+    return post_card.topic_card(
+        _TH_VIEW, ai.th_date(datetime.now(timezone(timedelta(hours=7))).date()), got["headline"],
+        " · ".join(covers), _TH_READ_ON, "{}: {}".format(_TH_ORIGINAL, source["publisher"]))
+
+
 def build_post(got: Dict, source: Dict) -> Dict:
     """{"facebook": text, "threads": [parts]} from the AI's pieces and
     the translated source."""
@@ -568,10 +580,13 @@ def main(argv=None) -> int:
         print("[topic_post] the AI gave no usable post; nothing posted")
         return 1
     post = build_post(got, source)
+    image = card(got, source)
+    print("[topic_post] image: {}".format(image or "none (text only)"))
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run ({}); this would be posted".format(got["model"]))
         return 0
-    return 1 if fb_post.publish(todo, post["facebook"], post["threads"], got["model"]) or failed else 0
+    return 1 if fb_post.publish(todo, post["facebook"], post["threads"], got["model"],
+                                image=image) or failed else 0
 
 
 if __name__ == "__main__":

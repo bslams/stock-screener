@@ -6,6 +6,7 @@ Every number on a card comes from the post's data, never from an AI. The
 cards use no emoji (Linux runners may have no emoji font): arrows are CSS.
 
     path = post_card.movers_card(...)   # None when Chrome is missing or fails
+    path = post_card.topic_card(...)
 """
 import html
 import os
@@ -58,6 +59,10 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
   border-left:.32em solid transparent;border-right:.32em solid transparent}
 .tri.up{border-bottom:.5em solid #34d399;position:relative;top:-.08em}
 .tri.down{border-top:.5em solid #fb7185;position:relative;top:-.04em}
+.hl{font-size:VAR_HL;font-weight:700;line-height:1.28;margin:auto 0;
+  display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.tease{font-size:34px;color:#c6d3f5;line-height:1.4;border-left:8px solid #ffd43b;padding-left:24px}
+.tease b{color:#ffd43b;font-weight:600}
 .foot{position:absolute;left:64px;right:64px;bottom:44px;font-size:22px;color:#7f93c4;
   display:flex;justify-content:space-between;gap:24px}
 """
@@ -102,9 +107,10 @@ def render(page: str, name: str) -> Path:
 def _change(v) -> str:
     if not isinstance(v, (int, float)):
         return '<span class="c flat">-</span>'
-    cls = "flat" if not v else ("up" if v > 0 else "down")
-    tri = '<span class="tri {}"></span>'.format(cls) if v else ""
-    return '<span class="c {}">{}{:+.2f}%</span>'.format(cls, tri, v)
+    if not v:
+        return '<span class="c flat">0.00%</span>'
+    cls = "up" if v > 0 else "down"
+    return '<span class="c {0}"><span class="tri {0}"></span>{1:+.2f}%</span>'.format(cls, v)
 
 
 def _price(v) -> str:
@@ -120,24 +126,42 @@ def movers_card(series: str, date_text: str, headline: str,
     most = max((len(rows) for _, rows in groups), default=0)
     if not most:
         return None
-    big, dense = most <= 5, most >= 8
     cols = []
     for title, rows in groups:
-        up = (rows[0].get("change_pct") or 0) > 0
-        cols.append('<div class="col"><div class="k {}"><span class="tri {}"></span>{}</div>'
-                    '<div class="rows">{}</div></div>'.format(
-                        "up" if up else "down", "up" if up else "down", e(title), "".join(
-                            '<div class="row"><span class="n">{}<span class="p">{}</span></span>{}</div>'.format(
-                                e(r["symbol"]), e(_price(r.get("price"))), _change(r.get("change_pct")))
-                            for r in rows)))
+        side = "up" if (rows[0].get("change_pct") or 0) > 0 else "down"
+        cells = "".join('<div class="row"><span class="n">{}<span class="p">{}</span></span>{}</div>'.format(
+            e(r["symbol"]), e(_price(r.get("price"))), _change(r.get("change_pct"))) for r in rows)
+        cols.append('<div class="col"><div class="k {0}"><span class="tri {0}"></span>{1}</div>'
+                    '<div class="rows">{2}</div></div>'.format(side, e(title), cells))
     body = ('<div class="pill">{}</div><div class="date">{}</div><div class="h">{}</div>'
             '<div class="cols">{}</div>').format(e(series), e(date_text), e(headline), "".join(cols))
-    page = (_page(body, prices_note)
-            .replace("VAR_GAP", "14px" if big else "8px" if dense else "10px")
-            .replace("VAR_SYM", "38px" if big else "28px" if dense else "32px")
-            .replace("VAR_PRICE", "24px" if big else "19px" if dense else "21px"))
+    # (row gap, ticker / % size, price size) for up to 5, 6-7, 8+ rows a column
+    gap, sym, price = next(s for n, s in ((5, ("14px", "38px", "24px")), (7, ("10px", "32px", "21px")),
+                                          (99, ("8px", "28px", "19px"))) if most <= n)
+    page = _page(body, prices_note).replace("VAR_GAP", gap).replace("VAR_SYM", sym).replace("VAR_PRICE", price)
+    return _make(page, "movers")
+
+
+def topic_card(label: str, date_text: str, headline: str, tease: str, more: str,
+               source_note: str) -> Optional[Path]:
+    """The topic card: label pill, date, the headline in big type, then a
+    line saying what the post adds (`tease`, `more` in yellow). None (logged)
+    when it can't be made."""
+    e = html.escape
+    if not headline:
+        return None
+    n = len(headline)
+    body = ('<div class="pill">{}</div><div class="date">{}</div><div class="hl">{}</div>'
+            '<div class="tease">{} <b>{}</b></div>').format(
+                e(label), e(date_text), e(headline), e(tease), e(more))
+    size = next(s for most, s in ((45, "76px"), (75, "68px"), (110, "60px"), (10 ** 9, "52px")) if n <= most)
+    page = _page(body, source_note).replace("VAR_HL", size)
+    return _make(page, "topic")
+
+
+def _make(page: str, name: str) -> Optional[Path]:
     try:
-        return render(page, "movers")
+        return render(page, name)
     except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
-        print("[post_card] movers card failed: {}".format(" ".join(str(exc).split())[:200]))
+        print("[post_card] {} card failed: {}".format(name, " ".join(str(exc).split())[:200]))
         return None

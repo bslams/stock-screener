@@ -40,9 +40,6 @@ from .movers_post import _short_name
 TH_TZ = timezone(timedelta(hours=7))
 _ICON = "\U0001f5d3️"  # spiral calendar: only in the date line (how a repeat is spotted)
 
-_COUNTRY = {"USD": "สหรัฐฯ", "EUR": "ยุโรป", "JPY": "ญี่ปุ่น", "CNY": "จีน", "GBP": "อังกฤษ",
-            "AUD": "ออสเตรเลีย", "CAD": "แคนาดา", "NZD": "นิวซีแลนด์", "CHF": "สวิตเซอร์แลนด์",
-            "THB": "ไทย"}
 _HIGH_FOR = {"USD", "EUR", "JPY", "CNY", "GBP"}  # high-impact events kept for these
 _MEDIUM_FOR = {"USD", "CNY", "JPY"}               # medium-impact events kept for these
 _HOLIDAY_FOR = {"USD", "CNY", "JPY"}              # bank holidays shown for these
@@ -53,7 +50,88 @@ _COUNTRY_TAIL = re.compile(r"\s*(?:ของ)?(?:สหรัฐฯ?|อเม�
 _TH_CAL = "\U0001f4cc ตัวเลขเศรษฐกิจและเหตุการณ์สำคัญ"   # "key economic data and events"
 _TH_EARN = "\U0001f4ca หุ้นใหญ่สหรัฐฯ ประกาศงบ"            # "big US companies reporting"
 _TH_NOW = "\U0001f4cd ตลาดตอนนี้อยู่ตรงไหน"                # "where markets stand now"
-_TH_FORECAST, _TH_PREVIOUS = "คาด", "ก่อนหน้า"              # "forecast", "previous"
+_TH_FORECAST, _TH_PREVIOUS = "คาด", "ครั้งก่อน"             # "forecast", "previous"
+_FLAG = {"USD": "\U0001f1fa\U0001f1f8", "EUR": "\U0001f1ea\U0001f1fa", "JPY": "\U0001f1ef\U0001f1f5",
+         "CNY": "\U0001f1e8\U0001f1f3", "GBP": "\U0001f1ec\U0001f1e7", "AUD": "\U0001f1e6\U0001f1fa",
+         "CAD": "\U0001f1e8\U0001f1e6", "NZD": "\U0001f1f3\U0001f1ff", "CHF": "\U0001f1e8\U0001f1ed",
+         "THB": "\U0001f1f9\U0001f1ed"}
+_TH_DAY_ICON = "\U0001f4c5"                                   # calendar: each day's header
+_TH_BIG_DAY = "วันสำคัญของสัปดาห์"                            # "the week's key day"
+_EXPLAIN = 3                                                  # events with a ↳ reason (the most important)
+
+# Thai names of the usual Forex Factory events, so the post has them even when the
+# AI gives none: core title -> (Thai name, short English name in brackets or "").
+# A leading "Prelim" / "Flash"... and a trailing "m/m" / "y/y"... are read separately.
+_NAME_PREFIX = {"Prelim": "เบื้องต้น", "Flash": "เบื้องต้น", "Advance": "ประมาณการแรก",
+                "Final": "ฉบับสุดท้าย", "Revised": "ฉบับปรับปรุง"}
+_NAME_PERIOD = {"m/m": "รายเดือน", "y/y": "รายปี", "q/q": "รายไตรมาส", "q/y": "เทียบปีก่อน"}
+_NAMES = {
+    "Non-Farm Employment Change": ("การจ้างงานนอกภาคเกษตร", "Non-Farm Payrolls"),
+    "ADP Non-Farm Employment Change": ("การจ้างงานภาคเอกชน", "ADP"),
+    "Unemployment Rate": ("อัตราว่างงาน", ""),
+    "Unemployment Claims": ("ผู้ขอสวัสดิการว่างงานรายสัปดาห์", "Jobless Claims"),
+    "Average Hourly Earnings": ("ค่าจ้างเฉลี่ยรายชั่วโมง", ""),
+    "JOLTS Job Openings": ("ตำแหน่งงานว่าง", "JOLTS"),
+    "Employment Cost Index": ("ดัชนีต้นทุนการจ้างงาน", "ECI"),
+    "ISM Manufacturing PMI": ("ดัชนี PMI ภาคการผลิต", "ISM"),
+    "ISM Services PMI": ("ดัชนี PMI ภาคบริการ", "ISM"),
+    "ISM Manufacturing Prices": ("ดัชนีราคาภาคการผลิต", "ISM"),
+    "Manufacturing PMI": ("ดัชนี PMI ภาคการผลิต", ""),
+    "Services PMI": ("ดัชนี PMI ภาคบริการ", ""),
+    "Non-Manufacturing PMI": ("ดัชนี PMI นอกภาคการผลิต", ""),
+    "Caixin Manufacturing PMI": ("ดัชนี PMI ภาคการผลิต", "Caixin"),
+    "Caixin Services PMI": ("ดัชนี PMI ภาคบริการ", "Caixin"),
+    "CPI": ("เงินเฟ้อ", "CPI"),
+    "Core CPI": ("เงินเฟ้อพื้นฐาน", "Core CPI"),
+    "Tokyo Core CPI": ("เงินเฟ้อพื้นฐานโตเกียว", "Tokyo Core CPI"),
+    "PPI": ("ดัชนีราคาผู้ผลิต", "PPI"),
+    "Core PPI": ("ดัชนีราคาผู้ผลิตพื้นฐาน", "Core PPI"),
+    "PCE Price Index": ("ดัชนีราคา PCE", ""),
+    "Core PCE Price Index": ("ดัชนีราคา PCE พื้นฐาน", "Core PCE"),
+    "Retail Sales": ("ยอดค้าปลีก", ""),
+    "Core Retail Sales": ("ยอดค้าปลีกพื้นฐาน", ""),
+    "GDP": ("GDP", ""),
+    "GDP Price Index": ("ดัชนีราคา GDP", ""),
+    "Federal Funds Rate": ("Fed ตัดสินอัตราดอกเบี้ย", ""),
+    "FOMC Statement": ("แถลงการณ์ Fed", "FOMC"),
+    "FOMC Press Conference": ("แถลงข่าวประธาน Fed", ""),
+    "FOMC Meeting Minutes": ("บันทึกการประชุม Fed", "FOMC Minutes"),
+    "FOMC Economic Projections": ("ประมาณการเศรษฐกิจของ Fed", ""),
+    "UoM Consumer Sentiment": ("ความเชื่อมั่นผู้บริโภค", "UoM"),
+    "UoM Inflation Expectations": ("คาดการณ์เงินเฟ้อของผู้บริโภค", "UoM"),
+    "CB Consumer Confidence": ("ความเชื่อมั่นผู้บริโภค", "Conference Board"),
+    "Durable Goods Orders": ("ยอดสั่งซื้อสินค้าคงทน", ""),
+    "Core Durable Goods Orders": ("ยอดสั่งซื้อสินค้าคงทนพื้นฐาน", ""),
+    "Building Permits": ("ใบอนุญาตก่อสร้าง", ""),
+    "Housing Starts": ("การเริ่มสร้างบ้าน", ""),
+    "New Home Sales": ("ยอดขายบ้านใหม่", ""),
+    "Existing Home Sales": ("ยอดขายบ้านมือสอง", ""),
+    "Pending Home Sales": ("ยอดทำสัญญาซื้อบ้าน", ""),
+    "Empire State Manufacturing Index": ("ดัชนีภาคการผลิตนิวยอร์ก", "Empire State"),
+    "Philly Fed Manufacturing Index": ("ดัชนีภาคการผลิตฟิลาเดลเฟีย", "Philly Fed"),
+    "Crude Oil Inventories": ("สต็อกน้ำมันดิบ", "EIA"),
+    "Trade Balance": ("ดุลการค้า", ""),
+    "Industrial Production": ("ผลผลิตภาคอุตสาหกรรม", ""),
+    "BOJ Policy Rate": ("BOJ ตัดสินอัตราดอกเบี้ย", ""),
+    "BOJ Press Conference": ("แถลงข่าวผู้ว่าการ BOJ", ""),
+    "Monetary Policy Statement": ("แถลงการณ์นโยบายการเงิน", ""),
+    "Main Refinancing Rate": ("ECB ตัดสินอัตราดอกเบี้ย", ""),
+    "ECB Press Conference": ("แถลงข่าวประธาน ECB", ""),
+    "Official Bank Rate": ("BoE ตัดสินอัตราดอกเบี้ย", ""),
+}
+# "Fed Chair Powell Speaks" -> "ประธาน Fed Powell แถลง" (the name stays in English)
+_SPEAKS = re.compile(r"^(Fed Chair|BOJ Gov|ECB President|BOE Gov|PBOC Gov|FOMC Member)\s+(.+?)\s+Speaks$")
+_SPEAKER = {"Fed Chair": "ประธาน Fed", "BOJ Gov": "ผู้ว่าการ BOJ", "ECB President": "ประธาน ECB",
+            "BOE Gov": "ผู้ว่าการ BoE", "PBOC Gov": "ผู้ว่าการ PBOC", "FOMC Member": "กรรมการ Fed"}
+# the week's key US events, in order, and how their day is called
+_KEY_EVENTS = [(re.compile(r"^Non-Farm Employment Change"), "วันตัวเลขจ้างงานสหรัฐฯ"),
+               (re.compile(r"^Federal Funds Rate|^FOMC Statement"), "วันประชุม Fed"),
+               (re.compile(r"^(Core )?CPI"), "วันตัวเลขเงินเฟ้อสหรัฐฯ"),
+               (re.compile(r"PCE Price Index"), "วันตัวเลขเงินเฟ้อ PCE"),
+               (re.compile(r"GDP q/q$"), "วันตัวเลข GDP สหรัฐฯ"),
+               (re.compile(r"^(Core )?Retail Sales"), "วันตัวเลขค้าปลีกสหรัฐฯ"),
+               (re.compile(r"^Unemployment Rate"), "วันตัวเลขจ้างงานสหรัฐฯ"),
+               (re.compile(r"^ISM "), "")]
 _TH_HOLIDAY = "วันหยุดธนาคาร"                               # "bank holiday" (the feed doesn't say if stocks trade)
 _TH_FROM_HIGH = "ห่างจุดสูงสุด 52 สัปดาห์"                  # "from the 52-week high"
 _TH_AT_HIGH = "ใกล้จุดสูงสุด 52 สัปดาห์"                    # "near the 52-week high"
@@ -305,15 +383,83 @@ def _ask_ai(period: str, events: List[Dict], earn: List[Dict], now: List[str],
     return None
 
 
-def event_text(e: Dict, ai_name: str = "") -> str:
-    """An event's name for the post: the AI's Thai name with the feed's English
-    name in brackets (so readers can look it up), then the forecast / previous."""
+def known_name(title: str) -> Optional[str]:
+    """The built-in Thai name of a Forex Factory event ("ดัชนี PMI ภาคการผลิต (ISM)",
+    "เงินเฟ้อ (CPI) รายเดือน"), or None when it isn't in the list."""
+    m = _SPEAKS.match(title)
+    if m:
+        return "{} {} แถลง".format(_SPEAKER[m.group(1)], m.group(2))
+    words = title.split()
+    prefix = _NAME_PREFIX.get(words[0], "") if words else ""
+    if prefix:
+        words = words[1:]
+    period = _NAME_PERIOD.get(words[-1], "") if words else ""
+    if period:
+        words = words[:-1]
+    got = _NAMES.get(" ".join(words))
+    if not got:
+        return None
+    th, short = got
+    return " ".join(p for p in (th + (" ({})".format(short) if short else ""), prefix, period) if p)
+
+
+def event_name(e: Dict, ai_name: str = "") -> str:
+    """An event's name: the built-in Thai name, else the AI's Thai name with the
+    feed's English name in brackets (so readers can look it up), else the English name."""
+    if e.get("thai"):
+        return e["title"]
     title = e["title"]
-    name = "{} ({})".format(ai_name, title) if ai_name and ai_name.lower() != title.lower() else title
-    nums = " / ".join(p for p in (
+    return known_name(title) or (
+        "{} ({})".format(ai_name, title) if ai_name and ai_name.lower() != title.lower() else title)
+
+
+def short_name(e: Dict, ai_name: str = "") -> str:
+    """The Thai name alone (no brackets), for one-line lists."""
+    if e.get("thai"):
+        return e["title"]
+    known = known_name(e["title"])
+    return re.sub(r"\s*\([^)]*\)", "", known) if known else (ai_name or e["title"])
+
+
+def event_lines(e: Dict, name: str, why: str = "", when: Optional[str] = None) -> List[str]:
+    """An event as lines: "🇺🇸 20:30 น. <name>", then "คาด x | ครั้งก่อน y", then "↳ why"."""
+    flag = _FLAG.get(e["country"], "")
+    if e["holiday"]:
+        return [" ".join(p for p in (flag, e["title"] if e.get("thai") else _TH_HOLIDAY) if p)]
+    if when is None:
+        when = e["time"] + " น." if e["time"] else ""
+    out = [" ".join(p for p in (flag, when, name) if p)]
+    nums = " | ".join(p for p in (
         "{} {}".format(_TH_FORECAST, e["forecast"]) if e["forecast"] else "",
         "{} {}".format(_TH_PREVIOUS, e["previous"]) if e["previous"] else "") if p)
-    return name + (" · " + nums if nums else "")
+    if nums:
+        out.append(nums)
+    if why:
+        out.append("↳ " + why)
+    return out
+
+
+def _key(e: Dict) -> int:
+    """The event's place in _KEY_EVENTS (US only), or len(_KEY_EVENTS)."""
+    if e["country"] == "USD":
+        for n, (pattern, _) in enumerate(_KEY_EVENTS):
+            if pattern.search(e["title"]):
+                return n
+    return len(_KEY_EVENTS)
+
+
+def ranked(events: List[Dict]) -> List[int]:
+    """Ids (1-based) of the events that aren't holidays, most important first:
+    the key US events, then high impact, then US."""
+    return sorted((i for i, e in enumerate(events, 1) if not e["holiday"]),
+                  key=lambda i: (_key(events[i - 1]), events[i - 1]["impact"] != "High",
+                                 events[i - 1]["country"] != "USD", events[i - 1]["sort"]))
+
+
+def big_day_label(e: Dict) -> str:
+    """How the day of the week's most important event is called."""
+    n = _key(e)
+    return (_KEY_EVENTS[n][1] if n < len(_KEY_EVENTS) else "") or _TH_BIG_DAY
 
 
 def _tags(items, most: int, tags: List[str]) -> None:
@@ -338,19 +484,25 @@ def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str
         hook, subhook = "\U0001f440 " + _TH_HOOK, _TH_SUBHOOK
     question = got.get("question") or ""
 
+    # the calendar by day: a header per day, then its events (only the most important
+    # ones keep their ↳ reason); the day of the week's key event gets a 🔥
+    order = ranked(events)
+    explain = set(order[:_EXPLAIN])
+    days = sorted({e["day"] for e in events})
+    hot = events[order[0] - 1] if order and len({events[i - 1]["day"] for i in order}) > 1 else None
     ev_blocks = []
-    for i, e in enumerate(events, 1):
-        name = names.get(i) or e["title"]
-        when = _th_day(e["day"]) + (" " + e["time"] + " น." if e["time"] else "")
-        if e["holiday"]:
-            head = "{} | {}: {}".format(when, _COUNTRY.get(e["country"], e["country"]),
-                                        name if e.get("thai") else _TH_HOLIDAY)
-        elif e.get("thai"):  # Thai events: the title is Thai already
-            head = "{} | {}: {}".format(when, _COUNTRY.get(e["country"], e["country"]), name)
-        else:
-            head = "{} | {}: {}".format(when, _COUNTRY.get(e["country"], e["country"]),
-                                        event_text(e, names.get(i) or ""))
-        ev_blocks.append(head + ("\n↳ " + why[i] if why.get(i) else ""))
+    for d in days:
+        head = "{} {}".format(_TH_DAY_ICON, _th_day(d))
+        if hot and hot["day"] == d:
+            head += " \U0001f525 " + big_day_label(hot)
+        lines = [head]
+        # by time; at the same time the most important first
+        for i in sorted((i for i, e in enumerate(events, 1) if e["day"] == d),
+                        key=lambda i: (events[i - 1]["sort"], _key(events[i - 1]))):
+            e = events[i - 1]
+            lines += event_lines(e, event_name(e, names.get(i) or ""),
+                                 why.get(i, "") if i in explain else "")
+        ev_blocks.append("\n".join(lines))
 
     earn_lines, by_day = [], {}
     for x in earn:
@@ -373,7 +525,9 @@ def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str
 
     fb = [hook] + ([subhook] if subhook else []) + [ai._SEP, line]
     if ev_blocks:
-        fb += [ai._SEP, cal_title] + ev_blocks
+        fb += [ai._SEP, cal_title]
+        for b in ev_blocks:   # each day between "." lines
+            fb += [ai._SEP, b]
     if earn_lines:
         fb += [ai._SEP, _TH_EARN] + earn_lines
     if now:
@@ -388,10 +542,10 @@ def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str
     topic = ai.topic_tag(config.OUTLOOK_THREADS_TOPIC)
     tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
     head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
-    ranked = sorted((i for i, e in enumerate(events, 1) if not e["holiday"]),
-                    key=lambda i: (events[i - 1]["impact"] != "High", events[i - 1]["country"] != "USD", i))[:4]
-    top = ["{} · {}".format(_th_day(events[i - 1]["day"]), names.get(i) or events[i - 1]["title"])
-           for i in sorted(ranked)] or [_TH_EARN] + [x for x in earn_lines if not x.startswith("* ")]
+    top = ["{} {} · {}".format(_FLAG.get(events[i - 1]["country"], ""), _th_day(events[i - 1]["day"]),
+                               short_name(events[i - 1], names.get(i) or "")).strip()
+           for i in sorted(order[:4], key=lambda i: (events[i - 1]["sort"], _key(events[i - 1])))
+           ] or [_TH_EARN] + [x for x in earn_lines if not x.startswith("* ")]
     while top and ai._tlen("\n".join(head + top + tail)) > ai._THREADS_MAX:
         top.pop()
     main = "\n".join(head + top + tail)
