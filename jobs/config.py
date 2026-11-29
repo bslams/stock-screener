@@ -147,6 +147,16 @@ THREADS_USER_ID = _get("THREADS_USER_ID", "me")
 THREADS_ACCESS_TOKEN = _get("THREADS_ACCESS_TOKEN", "")
 # Topic tag of every Threads post (Threads turns one hashtag into a topic; Thai for "investment news")
 THREADS_TOPIC = _get("THREADS_TOPIC", "ข่าวการลงทุน")
+# TikTok posting of the market video (jobs/tiktok_post.py, used by jobs/video_post.py).
+# The app's key / secret, and the first token pair of the account (from its one-time
+# authorization); later tokens are refreshed and kept in Upstash Redis. Unset = skipped.
+TIKTOK_CLIENT_KEY = _get("TIKTOK_CLIENT_KEY", "")
+TIKTOK_CLIENT_SECRET = _get("TIKTOK_CLIENT_SECRET", "")
+TIKTOK_ACCESS_TOKEN = _get("TIKTOK_ACCESS_TOKEN", "")
+TIKTOK_REFRESH_TOKEN = _get("TIKTOK_REFRESH_TOKEN", "")
+# PUBLIC_TO_EVERYONE / MUTUAL_FOLLOW_FRIENDS / FOLLOWER_OF_CREATOR / SELF_ONLY (private);
+# empty = public when the account allows it. An app not yet audited by TikTok can only post SELF_ONLY.
+TIKTOK_PRIVACY_LEVEL = _get("TIKTOK_PRIVACY_LEVEL", "")
 # Daily movers post (jobs/movers_post.py; .github/workflows/movers_post.yml via QStash):
 # the top gainers / losers of data/movers.json, with a reason from each stock's headlines.
 MOVERS_POST_TOP = _get_int("MOVERS_POST_TOP", 5)  # gainers and losers each (max 10)

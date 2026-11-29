@@ -22,6 +22,7 @@ Usage:
     python -m jobs.market_post --dry-run          # only print it
     python -m jobs.market_post --force            # publish even if it is already up
     python -m jobs.market_post --mode weekly      # daily / weekly instead of by the day
+    python -m jobs.market_post --save-parts F     # also save the pieces for the video
 """
 import argparse
 import json
@@ -398,8 +399,14 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
     replies = [ai._cut("\n".join(b), ai._THREADS_MAX) for b in blocks]
     last = "\n".join(end + ["", ai._TH_OUTRO, "⚠️ " + _TH_DISCLAIMER, sources]).strip()
     replies.append(ai.tag_line(ai._cut(last, ai._THREADS_MAX), ([topic] if topic else []) + tags))
+    # the same pieces for the TikTok video (jobs/tiktok_video.py), without the emoji
+    parts = {"mode": mode, "as_of": as_of, "date_line": line, "rows": rows,
+             "hook": got.get("hook") or "", "subhook": got.get("subhook") or _TH_SUBHOOK[mode],
+             "takeaway": takeaway, "question": question, "tags": tags,
+             "regions": [{"key": k, "title": t, "rows": g, "why": why.get(k) or ""}
+                         for k, t, g in groups]}
     return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(replies),
-            "model": got.get("model"), "reasons": len(why)}
+            "model": got.get("model"), "reasons": len(why), "parts": parts}
 
 
 def _check(markets: Dict) -> Optional[str]:
@@ -427,6 +434,8 @@ def main(argv=None) -> int:
     ap.add_argument("--force", action="store_true", help="post even if this post is already up")
     ap.add_argument("--mode", choices=["auto", "daily", "weekly"], default="auto",
                     help="daily / weekly post (auto: weekly after the week's last session)")
+    ap.add_argument("--save-parts", metavar="FILE",
+                    help="also save the post's pieces (JSON) for the video (jobs/video_post.py)")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -458,6 +467,12 @@ def main(argv=None) -> int:
         return 1
     print("[market_post] {} region reasons from the news ({})".format(
         post["reasons"], post["model"] or "no AI: numbers only"))
+    if args.save_parts:
+        try:
+            with open(args.save_parts, "w", encoding="utf-8") as f:
+                json.dump(post["parts"], f, ensure_ascii=False, default=str)  # dates as YYYY-MM-DD
+        except OSError as exc:
+            print("[market_post] can't save the pieces for the video: {}".format(exc))
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")
         return 0

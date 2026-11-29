@@ -29,3 +29,5 @@ data/charts/
 .vscode/
 
 *.orig
+# TikTok videos made locally (python -m jobs.tiktok_video)
+out/

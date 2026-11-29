@@ -1,0 +1,251 @@
+"""Post the world market video (jobs/market_video.py) to the Facebook Page as a
+Reel and a Story, and to TikTok.
+
+Run by .github/workflows/market_post.yml right after the 08:00 post: it uses the
+pieces that post saved (--parts), so it makes no second AI request for the text.
+Without them (e.g. the post was already up) it builds them itself.
+
+Repeat check, before the video is made (each destination on its own):
+  - Reel: its description has the post's date line ("🌐 <series> | ปิดตลาด
+    <date>"), so the Page's recent reels show whether it is up.
+  - Story: goes up only together with its Reel (a Story has no text to check),
+    so the Sunday / Monday runs post neither. --only story posts it alone.
+  - TikTok: a mark in Upstash Redis, written once TikTok accepted the video
+    (jobs/tiktok_post.py).
+A destination whose settings are empty is skipped. Nothing is posted when there
+is no voice-over (the TTS quota is used up): the next run tries again.
+
+A Story may be at most 60 seconds: the full video when it fits, else its short
+version (title, US and closing slide).
+
+Usage:
+    python -m jobs.video_post                     # make the video, post it everywhere it isn't yet
+    python -m jobs.video_post --dry-run           # only make the video (out/video/)
+    python -m jobs.video_post --parts FILE        # the pieces market_post --save-parts wrote
+    python -m jobs.video_post --force             # post even where it is already up
+    python -m jobs.video_post --only tiktok       # reel / story / tiktok: just one of them
+    python -m jobs.video_post --mode weekly       # daily / weekly instead of by the day
+"""
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+from typing import List, Optional, Tuple
+
+import requests
+
+from . import config, market_post as mp, market_video as mv, redis_store, tiktok_post as tt
+from .fb_post import GRAPH_URL, _error
+
+RUPLOAD_URL = "https://rupload.facebook.com/video-upload/" + GRAPH_URL.rsplit("/", 1)[-1]
+_NAMES = {"reel": "Reel", "story": "Story", "tiktok": "TikTok"}
+
+
+def _token() -> str:
+    return config.FACEBOOK_PAGE_ACCESS_TOKEN
+
+
+# --- Facebook ----------------------------------------------------------------
+def reel_up(date_line: str) -> Optional[str]:
+    """Id of a recent Reel of the Page whose description has date_line, else None.
+    Raises on an API error (then nothing is posted)."""
+    r = requests.get("{}/{}/video_reels".format(GRAPH_URL, config.FACEBOOK_PAGE_ID),
+                     params={"fields": "description,created_time", "limit": 10,
+                             "access_token": _token()}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError("reading the Page's reels failed: " + _error(r))
+    for v in r.json().get("data") or []:
+        if date_line in (v.get("description") or ""):
+            return v.get("id")
+    return None
+
+
+def _upload(edge: str, path: Path, **finish) -> dict:
+    """Start an upload on the Page's `edge` (video_reels / video_stories), send the
+    file, finish it with `finish`; the finish answer plus "video_id". Raises when it fails."""
+    r = requests.post("{}/{}/{}".format(GRAPH_URL, config.FACEBOOK_PAGE_ID, edge),
+                      data={"upload_phase": "start", "access_token": _token()}, timeout=60)
+    video_id = (r.json() if r.status_code == 200 else {}).get("video_id")
+    if not video_id:
+        raise RuntimeError("Facebook refused to start the upload: " + _error(r))
+    data = path.read_bytes()
+    url = r.json().get("upload_url") or "{}/{}".format(RUPLOAD_URL, video_id)
+    up = requests.post(url, data=data, timeout=600, headers={
+        "Authorization": "OAuth " + _token(), "offset": "0", "file_size": str(len(data))})
+    if up.status_code != 200 or not (up.json() or {}).get("success"):
+        raise RuntimeError("the video upload failed: " + _error(up))
+    r = requests.post("{}/{}/{}".format(GRAPH_URL, config.FACEBOOK_PAGE_ID, edge),
+                      data=dict(finish, upload_phase="finish", video_id=video_id,
+                                access_token=_token()), timeout=120)
+    got = r.json() if r.status_code == 200 else {}
+    if not got.get("success"):
+        raise RuntimeError("Facebook refused to publish it: " + _error(r))
+    got["video_id"] = video_id
+    return got
+
+
+def _wait(video_id: str, what: str, most: int = 300) -> None:
+    """Wait (up to `most` seconds) until Facebook has processed the video; raises on
+    an error status. Still processing after that is only logged (it may yet go up)."""
+    end = time.time() + most
+    status = {}
+    while time.time() < end:
+        time.sleep(10)
+        try:
+            r = requests.get("{}/{}".format(GRAPH_URL, video_id),
+                             params={"fields": "status", "access_token": _token()}, timeout=30)
+            status = (r.json() if r.status_code == 200 else {}).get("status") or {}
+        except (requests.RequestException, ValueError):
+            continue
+        if status.get("video_status") == "error":
+            raise RuntimeError("{} processing failed: {}".format(what, json.dumps(status)[:300]))
+        publishing = (status.get("publishing_phase") or {}).get("status")
+        if status.get("video_status") == "ready" and publishing in (None, "complete"):
+            return
+    print("[video_post] {}: still processing after {}s ({}); check the Page".format(
+        what, most, status.get("video_status")))
+
+
+def post_reel(path: Path, description: str) -> str:
+    """Publish the Reel; its link. Raises when it fails."""
+    got = _upload("video_reels", path, video_state="PUBLISHED", description=description)
+    _wait(got["video_id"], "Reel")
+    return "https://www.facebook.com/reel/{}".format(got["video_id"])
+
+
+def post_story(path: Path) -> str:
+    """Publish the Story; its post id. Raises when it fails."""
+    got = _upload("video_stories", path)
+    _wait(got["video_id"], "Story")
+    return got.get("post_id") or got["video_id"]
+
+
+# --- Job -----------------------------------------------------------------------
+def destinations(want: List[str], line: str, force: bool) -> Tuple[List[str], bool]:
+    """(where the video still has to go, whether a check failed)."""
+    todo, failed = [], False
+    fb = [w for w in want if w in ("reel", "story")]
+    if fb and not (config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN):
+        print("[video_post] Facebook: FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN empty; skipped")
+    elif fb == ["story"] or (fb and force):
+        todo += fb
+    elif fb:
+        try:
+            dup = reel_up(line)
+        except (RuntimeError, requests.RequestException) as exc:
+            print("[video_post] Facebook: {}; skipped".format(exc))
+            dup, failed = None, True
+            fb = []
+        if dup:
+            print("[video_post] Facebook: this video is already up (Reel {}); Reel and Story "
+                  "skipped. Use --force to post again.".format(dup))
+        else:
+            todo += fb
+    if "tiktok" in want:
+        why = tt.ready()
+        if why:
+            print("[video_post] TikTok: {}; skipped".format(why))
+        elif force:
+            todo.append("tiktok")
+        else:
+            try:
+                mark = tt.posted(line)
+            except (redis_store.RedisError, requests.RequestException) as exc:
+                print("[video_post] TikTok: can't read the repeat mark ({}); skipped".format(exc))
+                mark, failed = False, True
+            if mark:
+                print("[video_post] TikTok: this video is already up (publish id {}); skipped. "
+                      "Use --force to post again.".format(mark.get("publish_id")))
+            elif mark is None:
+                todo.append("tiktok")
+    return todo, failed
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--dry-run", action="store_true", help="only make the video")
+    ap.add_argument("--force", action="store_true", help="post even where it is already up")
+    ap.add_argument("--only", choices=["reel", "story", "tiktok"], help="post to just one of them")
+    ap.add_argument("--mode", choices=["auto", "daily", "weekly"], default="auto")
+    ap.add_argument("--parts", metavar="FILE", help="the pieces market_post --save-parts wrote")
+    ap.add_argument("--out", default="out/video/market.mp4", help="where to write the video")
+    ap.add_argument("--no-voice", action="store_true", help="silent video (no text-to-speech request)")
+    args = ap.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    try:
+        markets = json.loads(config.MARKETS_JSON.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print("[video_post] can't read the data: {}".format(exc))
+        return 1
+    problem = mp._check(markets)
+    if problem:
+        print("[video_post] {}; nothing posted".format(problem))
+        return 1
+    as_of, mode, line = mv.session(markets, args.mode)
+    want = [args.only] if args.only else ["reel", "story", "tiktok"]
+    print("[video_post] {} video, US session {} (\"{}\")".format(mode, as_of, line))
+
+    todo, failed = (want, False) if args.dry_run else destinations(want, line, args.force)
+    if not todo:   # before the slow video and voice requests
+        print("[video_post] nothing to post")
+        return 1 if failed else 0
+    print("[video_post] to post: {}".format(", ".join(_NAMES[t] for t in todo)))
+
+    parts = mv.load_parts(Path(args.parts), line, mode) if args.parts else None
+    if parts:
+        print("[video_post] using the post's pieces from {}".format(args.parts))
+    else:
+        try:
+            post = mp.build_post(markets, mode)
+        except (RuntimeError, ValueError, KeyError) as exc:
+            print("[video_post] can't write the post: {}".format(exc))
+            return 1
+        parts = post["parts"]
+    try:
+        got = mv.make(parts, Path(args.out), with_voice=not args.no_voice)
+    except Exception as exc:  # noqa: BLE001 - Chrome / ffmpeg failures: logged, then exit 1
+        print("[video_post] can't make the video: {}: {}".format(type(exc).__name__, exc))
+        return 1
+    print("[video_post] video {:.0f}s ({}); Story file: {}".format(
+        got["seconds"], got["voice"] or "no voice", got["story"]))
+    if args.dry_run:
+        print("[video_post] dry run; nothing posted. Description:\n" + got["caption"])
+        return 0
+    if not got["voice"] and not args.no_voice:
+        # a silent slideshow isn't worth posting; the next run (nothing is up) tries again
+        print("[video_post] no voice-over (text-to-speech quota used up?); nothing posted")
+        return 1
+
+    steps = {"reel": lambda: post_reel(got["video"], got["caption"]),
+             "story": lambda: post_story(got["story"]),
+             "tiktok": lambda: tt.publish(got["video"], got["caption"], line)}
+    done = []
+    for name in todo:
+        if name == "story" and "reel" in todo and "reel" not in done:
+            # a Story without its Reel would go up again with the next run's Reel
+            print("[video_post] Story: skipped (the Reel didn't go up)")
+            continue
+        if name == "story" and not got["story"]:
+            print("[video_post] Story: no version short enough (max 60s); skipped")
+            failed = True
+            continue
+        try:
+            link = steps[name]()
+        except (requests.RequestException, redis_store.RedisError) as exc:
+            print("[video_post] {}: request failed ({}); check it before running again".format(
+                _NAMES[name], type(exc).__name__))
+            failed = True
+            continue
+        except RuntimeError as exc:
+            print("[video_post] {}: {}".format(_NAMES[name], exc))
+            failed = True
+            continue
+        done.append(name)
+        print("[video_post] {}: posted: {}".format(_NAMES[name], link))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
