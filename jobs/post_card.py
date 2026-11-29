@@ -8,6 +8,7 @@ cards use no emoji (Linux runners may have no emoji font): arrows are CSS.
     path = post_card.movers_card(...)   # None when Chrome is missing or fails
     path = post_card.topic_card(...)
     path = post_card.news_card(...)
+    path = post_card.market_card(...)
 """
 import html
 import os
@@ -70,6 +71,15 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
   font-style:normal;font-weight:700;font-size:VAR_NUMF;display:flex;align-items:center;justify-content:center}
 .pt span{font-size:VAR_PT;line-height:1.32;font-weight:500;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px;margin-top:32px;flex:1;min-height:0}
+.tile{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:22px;
+  padding:0 24px;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.tile:last-child:nth-child(odd){grid-column:span 2}
+.tile .n{font-size:26px;font-weight:500;color:#c6d3f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .v{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:2px}
+.tile .l{font-size:34px;font-weight:600;white-space:nowrap}
+.tile .l small{font-size:22px;font-weight:400;color:#9fb4e6;margin-left:8px}
+.tile .c{font-size:34px;font-weight:700;white-space:nowrap}
 .foot{position:absolute;left:64px;right:64px;bottom:44px;font-size:22px;color:#7f93c4;
   display:flex;justify-content:space-between;gap:24px}
 """
@@ -111,13 +121,16 @@ def render(page: str, name: str) -> Path:
     return png
 
 
+def _move(v, text: str) -> str:
+    """A change in colour with its arrow and sign; `text` is unsigned ("1.25%", "9 bp")."""
+    if not isinstance(v, (int, float)) or not v:
+        return '<span class="c flat">{}</span>'.format(html.escape(text or "-"))
+    cls, sign = ("up", "+") if v > 0 else ("down", "-")
+    return '<span class="c {0}"><span class="tri {0}"></span>{1}{2}</span>'.format(cls, sign, html.escape(text))
+
+
 def _change(v) -> str:
-    if not isinstance(v, (int, float)):
-        return '<span class="c flat">-</span>'
-    if not v:
-        return '<span class="c flat">0.00%</span>'
-    cls = "up" if v > 0 else "down"
-    return '<span class="c {0}"><span class="tri {0}"></span>{1:+.2f}%</span>'.format(cls, v)
+    return _move(v, "{:.2f}%".format(abs(v)) if isinstance(v, (int, float)) else "-")
 
 
 def _price(v) -> str:
@@ -183,6 +196,26 @@ def news_card(series: str, date_text: str, headline: str, points: Sequence[str],
     page = (_page(body, source_note).replace("VAR_NUMF", numf).replace("VAR_NUM", num)
             .replace("VAR_PT", pt))
     return _make(page, "news")
+
+
+def market_card(series: str, date_text: str, headline: str, tiles: Sequence[Dict],
+                prices_note: str) -> Optional[Path]:
+    """The market summary card: series pill, date, the hook, then a 2-column
+    grid of tiles {"name", "level", "note" (small, after the level), "value"
+    (for the arrow / colour), "change" (text without sign: "1.25%", "9 bp")}.
+    None (logged) when it can't be made."""
+    e = html.escape
+    if not tiles:
+        return None
+    cells = []
+    for t in tiles:
+        note = "<small>{}</small>".format(e(t["note"])) if t.get("note") else ""
+        cells.append('<div class="tile"><div class="n">{}</div><div class="v"><span class="l">{}{}</span>'
+                     '{}</div></div>'.format(e(t["name"]), e(t["level"]), note,
+                                             _move(t.get("value"), t.get("change") or "")))
+    body = ('<div class="pill">{}</div><div class="date">{}</div><div class="h">{}</div>'
+            '<div class="grid">{}</div>').format(e(series), e(date_text), e(headline), "".join(cells))
+    return _make(_page(body, prices_note), "market")
 
 
 def _make(page: str, name: str) -> Optional[Path]:

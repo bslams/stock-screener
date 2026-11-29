@@ -11,6 +11,9 @@ Gemini writes the hook, one line per region on why it moved (only from recent
 market headlines, Google News), a summary, a question and hashtags. All prices
 and % changes come from the data, never from the AI. Without Gemini (no key /
 no answer) the post goes up with the numbers only.
+The post carries a card image (jobs/post_card.py: the hook and a tile per main
+market; skipped when Chrome is missing): Facebook a photo post, Threads on the
+main post. The video (jobs/video_post.py) stays a post of its own.
 
 The post's date line is the US session's date, so each session (or week) is
 posted once: the Sunday / Monday runs and a run after a failed daily run find
@@ -32,7 +35,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List, Optional
 from urllib.parse import urlencode
 
-from . import ai_news as ai, config, fb_post
+from . import ai_news as ai, config, fb_post, post_card
 
 _UP, _DOWN, _FLAT = "\U0001f7e2", "\U0001f534", "⚪"  # green / red / white circle
 _ICON = "\U0001f310"                    # globe: only in the date line (how a repeat is spotted)
@@ -59,6 +62,8 @@ _LABEL = {
 }
 # the main Threads post: one line each
 _HEADLINE_KEYS = ["us", "ndx", "eu", "jp", "hk", "th", "gold", "btc"]
+# the card image: a tile each (2 columns)
+_CARD_KEYS = ["us", "ndx", "eu", "jp", "hk", "th", "usdthb", "us10y", "gold", "btc"]
 
 _TH_DAILY = "ปิดตลาด"                                           # "market close"
 _TH_SESSION = "ปิด"                                              # "closed" (a region's own date)
@@ -409,6 +414,23 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
             "model": got.get("model"), "reasons": len(why), "parts": parts}
 
 
+def card(parts: Dict):
+    """The post's card image (the hook and a tile per main market), or None."""
+    mode, rows = parts["mode"], parts["rows"]
+    tiles = []
+    for k in _CARD_KEYS:
+        r = rows.get(k)
+        if not r or not _line(r, mode):
+            continue
+        v, text = _change(r, mode)
+        note = (_TH_THB_UP if v > 0 else _TH_THB_DOWN) if k == "usdthb" and v else ""
+        tiles.append({"name": _LABEL[k], "level": _close(r["close"]) + ("%" if k == "us10y" else ""),
+                      "note": note, "value": v, "change": text})
+    series = config.MARKETS_WEEKLY_SERIES if mode == "weekly" else config.MARKETS_SERIES
+    return post_card.market_card(series, parts["date_line"].split("|", 1)[-1].strip(),
+                                 parts["hook"] or parts["subhook"], tiles, _TH_PRICES)
+
+
 def _check(markets: Dict) -> Optional[str]:
     """Why markets.json can't be posted, or None."""
     us = next((r for r in markets.get("markets") or [] if r.get("key") == "us"), None)
@@ -473,10 +495,13 @@ def main(argv=None) -> int:
                 json.dump(post["parts"], f, ensure_ascii=False, default=str)  # dates as YYYY-MM-DD
         except OSError as exc:
             print("[market_post] can't save the pieces for the video: {}".format(exc))
+    image = card(post["parts"])
+    print("[market_post] image: {}".format(image or "none (text only)"))
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")
         return 0
-    return 1 if fb_post.publish(todo, post["facebook"], post["threads"], post["model"]) or failed else 0
+    return 1 if fb_post.publish(todo, post["facebook"], post["threads"], post["model"],
+                                image=image) or failed else 0
 
 
 if __name__ == "__main__":
