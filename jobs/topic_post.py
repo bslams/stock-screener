@@ -394,6 +394,24 @@ def _numbers_ok(text: str, allowed: Set[str]) -> bool:
     return all(n in allowed for n in _numbers(text) if len(n) > 1)
 
 
+HEADLINE_PROMPT = """Translate this news headline into {lang}: its full meaning, nothing added
+or left out, in natural news style. Keep company names, people's names, tickers and numbers
+exactly as written. Return JSON: {{"headline": "..."}}
+
+HEADLINE: {title}
+"""
+
+
+def _translate_headline(key: str, model: str, title: str) -> str:
+    """The source headline translated by one small request, or ""."""
+    try:
+        out = ai._generate(key, model, HEADLINE_PROMPT.format(lang=config.AI_SOCIAL_LANG, title=title))
+        return str(out.get("headline") or "") if isinstance(out, dict) else ""
+    except Exception as exc:  # noqa: BLE001
+        print("[topic_post] headline translation failed: {}".format(" ".join(str(exc).split())[:160]))
+        return ""
+
+
 def _ask_ai(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
     """The AI's pieces, checked, or None."""
     key = config.GEMINI_API_KEY
@@ -435,6 +453,12 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
             what = ""
         got = {"hook": line(raw.get("hook"), "hook"), "headline": line(raw.get("headline"), "headline"),
                "what": what, "view": lines("view", 3)}
+        if not got["headline"]:
+            # lighter models often leave the headline in English or drop it:
+            # one small request translates just the headline
+            print("[topic_post] headline unusable ({!r}); asking {} to translate it alone".format(
+                str(raw.get("headline") or "")[:80], model))
+            got["headline"] = line(_translate_headline(key, model, source["title"]), "headline")
         missing = [k for k, v in got.items() if not v]
         if missing:
             print("[topic_post] AI attempt {}: no usable {}".format(attempt, ", ".join(missing)))
