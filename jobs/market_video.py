@@ -520,8 +520,8 @@ def _cut(slides: List[Dict], clips: Optional[List[np.ndarray]], parts: Dict, out
             w.setsampwidth(2)
             w.setframerate(_RATE)
             w.writeframes(np.concatenate(clips).tobytes())
-    else:   # about reading speed; the logo card its fixed length
-        times = [_OUTRO if not s["say"] else 3.0 + len(s["say"]) / 25.0 / TTS_SPEED for s in slides]
+    else:   # silent: long enough to read the slide; the logo card its fixed length
+        times = [_OUTRO if not s["say"] else 3.0 + len(s["say"]) / 25.0 for s in slides]
     times[-1] += _TAIL
     n = sum(1 for s in slides if s["kind"] != "outro")   # the progress bar leaves out the logo card
     pngs = render([_page(s, parts, i, n) for i, s in enumerate(slides)], folder)

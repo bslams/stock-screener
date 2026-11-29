@@ -34,6 +34,11 @@ on:
         type: boolean
         required: false
         default: true
+      allow_silent:
+        description: "Post the video even without a voice-over (voice quota used up)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -117,5 +122,6 @@ jobs:
             --mode ${{ inputs.mode || 'auto' }} \
             --parts "$RUNNER_TEMP/market_parts.json" \
             --out "$RUNNER_TEMP/video/market.mp4" \
+            ${{ (inputs.allow_silent || vars.VIDEO_ALLOW_SILENT == 'on') && '--allow-silent' || '' }} \
             ${{ inputs.dry_run && '--dry-run' || '' }} \
             ${{ inputs.force && '--force' || '' }}

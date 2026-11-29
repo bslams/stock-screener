@@ -13,7 +13,8 @@ Repeat check, before the video is made (each destination on its own):
   - TikTok: a mark in Upstash Redis, written once TikTok accepted the video
     (jobs/tiktok_post.py).
 A destination whose settings are empty is skipped. Nothing is posted when there
-is no voice-over (the TTS quota is used up): the next run tries again.
+is no voice-over (the TTS quota is used up), so the next run tries again, unless
+--allow-silent: then the video goes up without sound.
 
 A Story may be at most 60 seconds: the full video when it fits, else its short
 version (title, US and closing slide).
@@ -171,6 +172,8 @@ def main(argv=None) -> int:
     ap.add_argument("--parts", metavar="FILE", help="the pieces market_post --save-parts wrote")
     ap.add_argument("--out", default="out/video/market.mp4", help="where to write the video")
     ap.add_argument("--no-voice", action="store_true", help="silent video (no text-to-speech request)")
+    ap.add_argument("--allow-silent", action="store_true",
+                    help="post the video even when it got no voice-over (TTS quota used up)")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -214,9 +217,12 @@ def main(argv=None) -> int:
         print("[video_post] dry run; nothing posted. Description:\n" + got["caption"])
         return 0
     if not got["voice"] and not args.no_voice:
-        # a silent slideshow isn't worth posting; the next run (nothing is up) tries again
-        print("[video_post] no voice-over (text-to-speech quota used up?); nothing posted")
-        return 1
+        if not args.allow_silent:
+            # by default a silent slideshow isn't posted; the next run (nothing is up) tries again
+            print("[video_post] no voice-over (text-to-speech quota used up?); nothing posted. "
+                  "--allow-silent posts it anyway.")
+            return 1
+        print("[video_post] no voice-over (text-to-speech quota used up?); posting it silent")
 
     steps = {"reel": lambda: post_reel(got["video"], got["caption"]),
              "story": lambda: post_story(got["story"]),
