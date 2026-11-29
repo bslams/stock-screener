@@ -41,15 +41,14 @@ from . import ai_news as ai, config, fb_post, news
 from .movers_post import _tags
 
 _TH_WHAT = "เกิดอะไรขึ้น"                                  # "what happened"
-_TH_VIEW = "มุมมอง AI"                                     # "the AI's view"
+_TH_VIEW = "วิเคราะห์จากข่าว"                              # "analysis from the news"
 _TH_UPSIDE = "มุมบวก"                                      # "the upside"
 _TH_RISK = "ต้องระวัง"                                     # "the risk"
 _TH_WATCH = "จับตาต่อ"                                     # "watch next"
-_TH_MORE = "มุมมอง AI ต่อข่าวนี้ในเธรดด้านล่าง"           # "the AI's view of this news in the thread below"
+_TH_MORE = "วิเคราะห์จากข่าวในเธรดด้านล่าง"                # "the analysis of this news in the thread below"
 _TH_FOLLOW = "กดติดตามเพจไว้ เจาะประเด็นข่าวร้อนให้ทุกวัน"  # "follow the Page: a hot topic explained every day"
 _TH_OUTRO = "กดติดตามไว้ เจาะประเด็นข่าวร้อนให้ทุกวัน"    # "follow: a hot topic explained every day"
-_TH_DISCLAIMER = "สรุปและวิเคราะห์โดย AI จากข่าว เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"
-#                 "summary and analysis by AI from the news, for education, not investment advice"
+_TH_DISCLAIMER = "เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"     # "for education, not investment advice"
 _TH_MORE_PUBS = "และอีก {} แห่ง"                           # "and {n} more"
 _TH_ORIGINAL = "ข่าวต้นฉบับ"                               # "original news": also how a posted topic is spotted
 _ICON = "\U0001f50e"                                        # magnifying glass
@@ -413,7 +412,11 @@ def build_post(topic: Dict, got: Dict) -> Dict:
     tail = ["", "\U0001f447 " + _TH_MORE] + ([topic_tag] if topic_tag else tags[:1])
     head = [hook, "", line, "", headline, ""]
     room = ai._THREADS_MAX - ai._tlen("\n".join(head + tail)) - 1
-    main = "\n".join(head + [ai._cut(what, room)] + tail) if room > 40 else ai._cut("\n".join(head[:3] + tail), ai._THREADS_MAX)
+    said = list(got["what"])  # whole sentences while they fit; cut only a too long first one
+    while len(said) > 1 and ai._tlen("\U0001f4dd {}\n{}".format(_TH_WHAT, " ".join(said))) > room:
+        said.pop()
+    short = ai._cut("\U0001f4dd {}\n{}".format(_TH_WHAT, " ".join(said)), room)
+    main = "\n".join(head + [short] + tail) if room > 40 else ai._cut("\n".join(head[:3] + tail), ai._THREADS_MAX)
     replies = [ai._cut(view, ai._THREADS_MAX)]
     if sides:
         replies.append(ai._cut("\n".join(sides), ai._THREADS_MAX))
