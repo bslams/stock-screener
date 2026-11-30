@@ -46,14 +46,14 @@ _ICON = "\U0001f319"  # crescent moon: only in the date line (how a repeat is sp
 _START, _END = 19, 6  # tonight: 19:00 Thai time to 06:00 the next morning
 
 _TH_CAL = "\U0001f4cc ตัวเลขเศรษฐกิจคืนนี้ (เวลาไทย)"          # "tonight's economic data (Thai time)"
-_TH_EARN = "\U0001f4ca หุ้นใหญ่สหรัฐฯ ประกาศงบวันนี้"            # "big US companies reporting today"
+_TH_EARN = "\U0001f4ca บริษัทใหญ่ในสหรัฐฯ ที่ประกาศงบวันนี้"            # "big US companies reporting today"
 _TH_EARN_NOTE = "ประกาศก่อนตลาดเปิดหรือหลังตลาดปิด ตามเวลาสหรัฐฯ"  # "before the open or after the close, US time"
-_TH_US = "\U0001f4cd ตลาดสหรัฐฯ ปิดล่าสุด"                      # "where US markets last closed"
+_TH_US = "\U0001f4cd ตลาดสหรัฐฯ ณ ราคาปิดล่าสุด"                      # "where US markets last closed"
 _TH_MORNING = "เช้า"                                             # "the morning of"
 _TH_MORE = "รายละเอียดในเธรดด้านล่าง"                            # "details in the thread below"
 _TH_EARN_SHORT = "งบ"                                            # "earnings"
-_TH_HOOK = "คืนนี้ตลาดสหรัฐฯ จับตาอะไรบ้าง"                      # "what US markets watch tonight"
-_TH_SUBHOOK = "ตัวเลขเศรษฐกิจและงบบริษัทที่อาจขยับตลาดคืนนี้"
+_TH_HOOK = "คืนนี้ตลาดสหรัฐฯ มีตัวเลขเศรษฐกิจและงบบริษัทใดประกาศบ้าง"  # "what data and earnings come out tonight"
+_TH_SUBHOOK = "สรุปเวลาประกาศ ค่าคาดการณ์ และผลที่อาจมีต่อตลาด (เวลาไทย)"  # "release times, forecasts, possible effects"
 _US_KEYS = ["us", "ndx", "dji", "us10y", "vix", "gold", "btc"]
 
 TONIGHT_PROMPT = """You write a social media post for Thai retail investors about what to watch

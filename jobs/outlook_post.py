@@ -52,8 +52,8 @@ _COUNTRY_TAIL = re.compile(r"\s*(?:ของ)?(?:สหรัฐฯ?|อเม�
                            r"ออสเตรเลีย|แคนาดา|นิวซีแลนด์|สวิตเซอร์แลนด์|ไทย)\s*$")
 
 _TH_CAL = "\U0001f4cc ตัวเลขเศรษฐกิจและเหตุการณ์สำคัญ"   # "key economic data and events"
-_TH_EARN = "\U0001f4ca หุ้นใหญ่สหรัฐฯ ประกาศงบ"            # "big US companies reporting"
-_TH_NOW = "\U0001f4cd ตลาดตอนนี้อยู่ตรงไหน"                # "where markets stand now"
+_TH_EARN = "\U0001f4ca บริษัทใหญ่ในสหรัฐฯ ที่ประกาศงบ"            # "big US companies reporting"
+_TH_NOW = "\U0001f4cd สถานะตลาดล่าสุด"                # "where markets stand now"
 _TH_FORECAST, _TH_PREVIOUS = "คาด", "ครั้งก่อน"             # "forecast", "previous"
 _FLAG = {"USD": "\U0001f1fa\U0001f1f8", "EUR": "\U0001f1ea\U0001f1fa", "JPY": "\U0001f1ef\U0001f1f5",
          "CNY": "\U0001f1e8\U0001f1f3", "GBP": "\U0001f1ec\U0001f1e7", "AUD": "\U0001f1e6\U0001f1fa",
@@ -141,8 +141,8 @@ _KEY_EVENTS = [(re.compile(r"^Non-Farm Employment Change"), "วันตัว�
                (re.compile(r"^Unemployment Rate"), "วันตัวเลขจ้างงานสหรัฐฯ"),
                (re.compile(r"^ISM "), "")]
 _TH_HOLIDAY = "วันหยุดธนาคาร"                               # "bank holiday" (the feed doesn't say if stocks trade)
-_TH_FROM_HIGH = "ห่างจุดสูงสุด 52 สัปดาห์"                  # "from the 52-week high"
-_TH_AT_HIGH = "ใกล้จุดสูงสุด 52 สัปดาห์"                    # "near the 52-week high"
+_TH_FROM_HIGH = "ห่างจากจุดสูงสุดในรอบ 52 สัปดาห์"                  # "from the 52-week high"
+_TH_AT_HIGH = "ใกล้จุดสูงสุดในรอบ 52 สัปดาห์"                    # "near the 52-week high"
 _TH_EST = "วันที่ยังไม่ยืนยัน"                               # "date not confirmed"
 _TH_TIME = "เวลาไทย"                                         # "Thai time"
 _TH_MORE = "ปฏิทินครบทั้งสัปดาห์ในเธรดด้านล่าง"              # "the full week's calendar in the thread below"
@@ -150,8 +150,8 @@ _TH_DISCLAIMER = "ข้อมูลเพื่อการศึกษา ไ�
 _TH_SRC_CAL = "ปฏิทินเศรษฐกิจ Forex Factory"     # "economic calendar"
 _TH_SRC_EARN = "วันประกาศงบ Yahoo Finance"        # "earnings dates"
 _TH_SRC_PRICES = "ราคา Yahoo Finance"             # "prices"
-_TH_SUBHOOK = "สรุปตัวเลขเศรษฐกิจ งบบริษัท และสถานะตลาด ก่อนเริ่มสัปดาห์ใหม่"
-_TH_HOOK = "สัปดาห์หน้าจับตาอะไรบ้าง"                       # "what to watch next week"
+_TH_SUBHOOK = "สรุปตัวเลขเศรษฐกิจ ผลประกอบการ และสถานะตลาด ก่อนเริ่มสัปดาห์ใหม่"
+_TH_HOOK = "ปัจจัยสำคัญที่ต้องติดตามในสัปดาห์หน้า"                       # "what to watch next week"
 _NOW_KEYS = [("us", "S&P 500"), ("ndx", "Nasdaq 100"), ("th", "SET"), ("gold", "ทองคำ"), ("btc", "Bitcoin")]
 
 OUTLOOK_PROMPT = """You write a social media post for Thai retail investors about what to watch

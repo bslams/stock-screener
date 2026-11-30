@@ -68,13 +68,13 @@ from .movers_post import _tags
 _TH_WHAT = "เกิดอะไรขึ้น"                                  # "what happened"
 _TH_VIEW = "วิเคราะห์จากข่าว"                              # "analysis from the news"
 _TH_UPSIDE = "มุมมองเชิงบวก"                               # "the positive view"
-_TH_RISK = "สิ่งที่ต้องระวัง"                              # "what to be careful of"
-_TH_WATCH = "สิ่งที่ต้องจับตาต่อ"                          # "what to watch next"
-_TH_MORE = "วิเคราะห์จากข่าวในเธรดด้านล่าง"                # "the analysis of this news in the thread below"
-_TH_MORE_NEWS = "อ่านข่าวและวิเคราะห์จากข่าวในเธรดด้านล่าง"  # "the news and its analysis in the thread below"
-_TH_FOLLOW = "กดติดตามเพจไว้ เจาะประเด็นข่าวร้อนให้ทุกวัน"  # "follow the Page: a hot topic explained every day"
-_TH_OUTRO = "กดติดตามไว้ เจาะประเด็นข่าวร้อนให้ทุกวัน"    # "follow: a hot topic explained every day"
-_TH_DISCLAIMER = "เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"     # "for education, not investment advice"
+_TH_RISK = "ความเสี่ยงที่ควรระวัง"                              # "what to be careful of"
+_TH_WATCH = "ประเด็นที่ควรติดตามต่อ"                          # "what to watch next"
+_TH_MORE = "บทวิเคราะห์ของข่าวนี้ อยู่ในเธรดด้านล่าง"                # "the analysis of this news in the thread below"
+_TH_MORE_NEWS = "เนื้อหาข่าวและบทวิเคราะห์ อยู่ในเธรดด้านล่าง"  # "the news and its analysis in the thread below"
+_TH_FOLLOW = "ติดตามเพจไว้ ทุกวันเราวิเคราะห์ประเด็นข่าวสำคัญให้อย่างเจาะลึก"  # "follow the Page: a hot topic explained every day"
+_TH_OUTRO = "ติดตามไว้ ทุกวันเราวิเคราะห์ประเด็นข่าวสำคัญให้อย่างเจาะลึก"    # "follow: a hot topic explained every day"
+_TH_DISCLAIMER = "ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"     # "for education, not investment advice"
 _TH_READ_ON = "อ่านต่อในโพสต์"                            # "read on in the post"
 _TH_ORIGINAL = "ข่าวต้นฉบับ"                               # "original news": also how a posted topic is spotted
 _TH_LINK = "อ่านข่าวเต็ม"                                  # "read the full article"
@@ -85,7 +85,7 @@ _TH_IMPACT = "ผลต่อนักลงทุน"                          
 # _TH_VIEW, so it isn't taken for the day's 16:00 post.
 _TH_DEEP = "เจาะข่าว"                                      # "the news, in depth"
 _TH_DEEP_VIEW = "บทวิเคราะห์"                              # "analysis"
-_TH_DEEP_MORE = "อ่านเจาะลึกต่อในเธรดด้านล่าง"             # "read the deep dive in the thread below"
+_TH_DEEP_MORE = "บทวิเคราะห์เชิงลึก อยู่ในเธรดด้านล่าง"             # "read the deep dive in the thread below"
 _UP, _DOWN = "\U0001f7e2", "\U0001f534"                     # green / red circle
 
 # One outlet with several feeds counts once.

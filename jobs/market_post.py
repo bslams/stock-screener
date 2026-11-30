@@ -45,8 +45,8 @@ REGIONS = [
     ("us", "\U0001f1fa\U0001f1f8 ตลาดหุ้นสหรัฐฯ", ["us", "ndx", "dji"]),
     ("europe", "\U0001f1ea\U0001f1fa ตลาดหุ้นยุโรป", ["eu"]),
     ("asia", "\U0001f30f ตลาดหุ้นเอเชีย", ["jp", "kr", "tw", "cn", "hk", "in"]),
-    ("asean", "\U0001f1f9\U0001f1ed ตลาดหุ้นไทย & อาเซียน", ["th", "sg", "my", "id", "vn"]),
-    ("macro", "\U0001f4b5 ค่าเงิน ดอกเบี้ย & สินค้าโภคภัณฑ์",
+    ("asean", "\U0001f1f9\U0001f1ed ตลาดหุ้นไทยและอาเซียน", ["th", "sg", "my", "id", "vn"]),
+    ("macro", "\U0001f4b5 ค่าเงิน อัตราดอกเบี้ย และสินค้าโภคภัณฑ์",
      ["usdthb", "us10y", "dxy", "vix", "gold", "brent", "copper", "btc"]),
 ]
 # row key: name in the post (with the country in Thai where the index name doesn't say it)
@@ -68,12 +68,12 @@ _CARD_KEYS = ["us", "ndx", "eu", "jp", "hk", "th", "usdthb", "us10y", "gold", "b
 _TH_DAILY = "ปิดตลาด"                                           # "market close"
 _TH_SESSION = "ปิด"                                              # "closed" (a region's own date)
 _TH_THB_UP, _TH_THB_DOWN = "บาทอ่อนค่า", "บาทแข็งค่า"          # "baht weaker / stronger"
-_TH_MORE = "แต่ละภูมิภาคและเหตุผลในเธรดด้านล่าง"                # "each region and why, in the thread below"
+_TH_MORE = "รายละเอียดแต่ละภูมิภาคและปัจจัยที่เกี่ยวข้อง อยู่ในเธรดด้านล่าง"                # "each region and why, in the thread below"
 _TH_DISCLAIMER = "ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"    # "for education, not investment advice"
 _TH_PRICES = "ราคาปิด Yahoo Finance"                            # "closing prices: Yahoo Finance"
 _TH_NEWS = "ข่าว"                                                # "news"
-_TH_SUBHOOK = {"daily": "สรุปตลาดหุ้นและสินทรัพย์ทั่วโลกเมื่อคืน",      # "world markets last night"
-               "weekly": "สรุปตลาดหุ้นและสินทรัพย์ทั่วโลกตลอดสัปดาห์"}  # "world markets this week"
+_TH_SUBHOOK = {"daily": "สรุปความเคลื่อนไหวของตลาดหุ้นและสินทรัพย์ทั่วโลกเมื่อคืนนี้",      # "world markets last night"
+               "weekly": "สรุปความเคลื่อนไหวของตลาดหุ้นและสินทรัพย์ทั่วโลกตลอดสัปดาห์ที่ผ่านมา"}  # "world markets this week"
 
 MARKET_PROMPT = """You write a social media post summarising world markets {period}
 for Thai retail investors. The changes below are {change}.

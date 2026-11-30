@@ -1,0 +1,2157 @@
+"""Post the weekly "proof by numbers" study (one market belief tested with real
+history) to the Facebook Page and to Threads.
+
+Run by .github/workflows/proof_post.yml (started by an Upstash QStash schedule,
+Monday 08:30 Thai time: the Monday slot the market and movers posts leave empty,
+as there is no new US session).
+
+Every number is computed here from Yahoo Finance daily closes: the S&P 500
+(^GSPC, price only, from 1950), the S&P 500 Total Return index (^SP500TR,
+dividends reinvested, from 1988), the VIX (from 1990) and the Nikkei 225. Only
+sessions before the post's (Thai) date count. Gemini writes the hook, the
+insights, the takeaway and the question from those numbers; a line of its text
+with a number that isn't in the study's own text is dropped. Without Gemini the
+post goes up with the study's fixed text only.
+
+Which study (`pick`), by the week (Monday to Sunday) of the post's date:
+  1. something happened in the market in the last 5 sessions: the S&P 500 first
+     fell 20% (or 10%) below its high, the VIX first closed above 30 in 60
+     sessions, a 3% down day, or a new high after a 10% fall -> that study;
+  2. the week has the 1st of a month -> that month's seasonality; Santa Claus
+     rally (Monday 15-21 Dec), January barometer (8-14 Feb), Sell in May (8-14 May);
+  3. otherwise the next of the 18 evergreen studies, in turn (only these weeks
+     count, so each comes 2 or 3 times a year).
+A study posted in the last 8 weeks is skipped and the next one of its kind
+taken (in a crash a 3% down day comes most weeks, the big-down post at most
+every 8 weeks). What was posted is not stored: `plan` replays every week from
+the rotation's start (30 Nov 2026) with that week's market data.
+
+The post carries a card image (jobs/post_card.study_card: the question, the
+headline number, three key numbers and a bar chart; skipped when Chrome is
+missing): Facebook a photo post, Threads on the main post. Under the hook is
+the series line ("📜 <series>", no date); a post with it made on the same Thai
+day is a repeat, so a day is posted once.
+
+Usage:
+    python -m jobs.proof_post                       # pick the study, write the post, publish it
+    python -m jobs.proof_post --dry-run             # only print it (and make the card)
+    python -m jobs.proof_post --study vix --dry-run # a given study (see --list)
+    python -m jobs.proof_post --list                # the studies and the one this week would pick
+    python -m jobs.proof_post --date 2026-12-14     # another day (Thai date), for tests
+"""
+import argparse
+import re
+import sys
+import time
+from datetime import date, datetime, timedelta
+from typing import Callable, Dict, List, Optional, Tuple
+
+import numpy as np
+import pandas as pd
+import requests
+
+from . import ai_news as ai, config, fb_post, fetch_data, post_card
+from . import outlook_post as op
+
+WHO = "proof_post"
+_ICON = "\U0001f4dc"  # scroll: the series line ("lessons from market history")
+_YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{}"
+_FROM_1928 = -1325376000  # 1928-01-01 (Yahoo's daily S&P 500 starts then)
+_NUM = re.compile(r"\d+(?:\.\d+)?")
+_TH_NUM_WORD = re.compile(r"(?:หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า|สิบ|ยี่สิบ|ร้อย)\s*"
+                          r"(?:ปี|เดือน|สัปดาห์|วัน|เท่า|ครั้ง|เปอร์เซ็นต์|จุด)")
+
+_TH_MONTH = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+             "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"]
+_EN_MONTH = ["January", "February", "March", "April", "May", "June", "July", "August",
+             "September", "October", "November", "December"]
+_TH_WEEKDAY = ["จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์"]
+
+_TH_Q = "❓ คำถาม"                                   # "the question"
+_TH_METHOD = "\U0001f9ea วิธีทดสอบ"                  # "how it was tested"
+_TH_RESULTS = "\U0001f4ca ผลการทดสอบ"                 # "results"
+_TH_ANSWER = "✅ กล่าวโดยสรุป"                     # "in summary" (the answer)
+_TH_DEEP = "\U0001f50d วิเคราะห์เชิงลึก"               # "a closer look"
+_TH_EXAMPLE = "🗂️ ดังจะเห็นได้จากกรณีต่อไปนี้"  # "as these cases show"
+_TH_LIMITS = "⚠️ ข้อจำกัดของการทดสอบ"               # "limits of the test"
+_TH_TAKE = "\U0001f4a1 ข้อคิดสำหรับนักลงทุนระยะยาว"     # "for the long-term investor"
+_TH_FOLLOW = "ติดตามเพจไว้ ทุกเช้าวันจันทร์เราพิสูจน์ความเชื่อเรื่องตลาดหุ้นด้วยข้อมูลจริง"
+_TH_MORE = "วิธีทดสอบ ผลการทดสอบฉบับเต็ม และบทวิเคราะห์ อยู่ในเธรดด้านล่าง"
+_TH_SRC = "Yahoo Finance · คำนวณโดยเพจ"              # "Yahoo Finance · computed by the Page"
+_TH_PAST = "ผลในอดีตไม่ได้รับประกันผลในอนาคต และรูปแบบที่เป็นที่รู้จักแพร่หลายอาจอ่อนกำลังลง"
+_TH_PRICE_ONLY = "ใช้ราคาดัชนีซึ่งไม่รวมเงินปันผล ผลตอบแทนจริงของผู้ถือจึงสูงกว่าตัวเลขในโพสต์นี้"
+_TH_FEW = "จำนวนเหตุการณ์มีไม่มาก ค่าเฉลี่ยจึงอาจเปลี่ยนไปมากเมื่อมีเหตุการณ์ใหม่"
+_TH_COSTS = "ยังไม่หักค่าธรรมเนียม ภาษี และส่วนต่างราคาเสนอซื้อขาย (spread)"
+_TH_MEDIAN = "ค่ามัธยฐาน"                            # "median"
+
+PROOF_PROMPT = """You write a social media post for Thai investors who like to learn in depth and
+understand WHY: one "proof by numbers" study that tests a common market belief with real history.
+The method, results and short answer below were computed by code from market data and are correct.
+Tone for this post: calm, precise and analytical, like a good research note explained in plain Thai.
+Return JSON with only the "social" key, written in {lang} in the "social" style:
+{{"social": {{
+  "hook": "first line, max ~14 words: the most surprising true finding below; no clickbait",
+  "hook_icon": "one of: {icons}",
+  "subhook": "second line, max ~16 words: why this matters to a long-term investor",
+  "insights": [{{"title": "max ~8 words",
+                 "text": "2-3 sentences, max ~60 words: one insight from the results - what the numbers
+                          show, a well-known explanation of why (say it is one explanation), and what the
+                          numbers do NOT show"}}],
+  "takeaway": "2-3 sentences: what a disciplined long-term investor can learn from this; no buy / sell
+               or market-timing advice",
+  "question": "one specific question that is easy to answer in a few words, about this finding or the
+               reader's own experience; not about buying or selling",
+  "hashtags": ["#1 or #2 hashtags in {lang}, no spaces"],
+  "hashtags_en": ["#1 or #2 English hashtags, no spaces"]
+}}}}
+"insights": 4 or 5, each about something different, the deepest first: e.g. average vs median, how
+many cases the result rests on, how it changed over time, the risk side, what would change the result.
+Each insight must connect at least two of the results and explain what they mean TOGETHER (e.g. why
+one number is higher or lower than another, what the gap between them tells), not restate a result
+line. Readers see the method, results and limits in the post already: don't repeat them, interpret
+them. The hook names one specific finding with its number.
+Numbers: use only numbers that appear below, copied exactly as written (same rounding, same sign);
+the years shown may be used too. No other numbers or dates, no forecasts of what happens next, no
+"buy" / "sell", no targets. Keep index names in English (S&P 500, VIX, Nikkei 225); no emoji in the texts.
+Thai style: write like a professional research note in plain, standard Thai - short sentences, one idea
+per sentence, no slang, no filler ("นั่นเอง", "ก็คือ", "อย่างไรก็ตาม" at every turn), no rhetorical
+exaggeration. Past results in the past ("ในอดีต", "ตั้งแต่ปี 1950 ... เคย"), the present state as "ปัจจุบัน".
+Use the same terms as the study: ปรับฐาน (a 10% fall), ตลาดหมี (a 20% fall), จุดสูงสุดเดิม, ฟื้นตัว,
+ค่ามัธยฐาน (median), ค่าเฉลี่ย, ผลตอบแทน, ความผันผวน. An explanation of WHY must be a well-known one from
+finance (e.g. volatility clustering, earnings recovery, mean reversion, survivorship) introduced as
+"คำอธิบายหนึ่งคือ ..." - don't make up psychology (panic, fear, confidence). No insight about the sample
+size, dividends or other limits: the post lists them already. No numbers written as words ("หนึ่งปี",
+"สองเท่า", "ครึ่งหนึ่ง"). Check the spelling of every Thai word before answering.
+
+STUDY: {question}
+
+METHOD:
+{method}
+
+RESULTS:
+{results}
+
+SHORT ANSWER: {answer}
+
+REAL CASES (the post shows them already; an insight may cite one in a sentence as evidence for a point
+about the results, but no insight may be about a case or retell it):
+{examples}
+
+LIMITS:
+{limits}
+"""
+
+
+# --- data ------------------------------------------------------------------
+class Market:
+    """Daily closes by Yahoo symbol, fetched on first use; sessions before `before` only."""
+
+    def __init__(self, before: date):
+        self.before = before
+        self._got: Dict[str, pd.Series] = {}
+        self.memo: Dict[str, object] = {}  # results computed once per run
+
+    def __call__(self, symbol: str) -> pd.Series:
+        if symbol not in self._got:
+            self._got[symbol] = closes(symbol, self.before)
+        return self._got[symbol]
+
+
+def closes(symbol: str, before: date) -> pd.Series:
+    """Daily closes indexed by session date (exchange time), the session still
+    trading left out. Raises when Yahoo fails."""
+    r = fetch_data._get(_YAHOO.format(requests.utils.quote(symbol)), headers=fetch_data.HEADERS, timeout=60,
+                        params={"period1": _FROM_1928, "period2": int(time.time()) + 86400, "interval": "1d"})
+    r.raise_for_status()
+    res = (r.json().get("chart") or {}).get("result") or []
+    if not res:
+        raise RuntimeError("Yahoo has no data for " + symbol)
+    res, meta = res[0], res[0].get("meta") or {}
+    tz = meta.get("exchangeTimezoneName") or "America/New_York"
+    days = pd.to_datetime(res["timestamp"], unit="s", utc=True).tz_convert(tz).tz_localize(None).normalize()
+    s = pd.Series(res["indicators"]["quote"][0]["close"], index=days, dtype=float).dropna()
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    reg = (meta.get("currentTradingPeriod") or {}).get("regular") or {}
+    if reg.get("start") and reg["start"] <= time.time() < reg.get("end", 0):
+        live = pd.Timestamp(reg["start"], unit="s", tz="UTC").tz_convert(tz).tz_localize(None).normalize()
+        s = s[s.index != live]  # no final close yet
+    s = s[s.index < pd.Timestamp(before)]
+    if len(s) < 500:
+        raise RuntimeError("Yahoo returned only {} sessions for {}".format(len(s), symbol))
+    print("[{}] {}: {} sessions {} .. {}".format(WHO, symbol, len(s), s.index[0].date(), s.index[-1].date()))
+    return s
+
+
+def monthly(s: pd.Series, before: date) -> pd.Series:
+    """Month-end closes (PeriodIndex) of the months that ended before `before`."""
+    m = s.groupby(s.index.to_period("M")).last()
+    return m[[p.end_time.date() < before for p in m.index]]
+
+
+def since(s: pd.Series, start: str) -> pd.Series:
+    return s[s.index >= pd.Timestamp(start)]
+
+
+def fwd(s: pd.Series, n: int) -> pd.Series:
+    """% return over the next n sessions (NaN at the end)."""
+    return (s.shift(-n) / s - 1) * 100
+
+
+def first_hits(cond: pd.Series, gap: int) -> pd.Series:
+    """cond, only where it wasn't true in the `gap` sessions before."""
+    before = cond.shift(1, fill_value=False).astype(float).rolling(gap, min_periods=1).max().astype(bool)
+    return cond & ~before
+
+
+def episodes(px: pd.Series, th: float) -> List[Dict]:
+    """Falls of at least th% below the last high, until a new high: peak, first
+    close at -th% ("hit"), trough, depth %, recovery (None while still below)."""
+    out, ep = [], None
+    peak_v, peak_d = px.iloc[0], px.index[0]
+    for d, v in px.items():
+        if v >= peak_v:
+            if ep:
+                ep["recovery"] = d
+                out.append(ep)
+                ep = None
+            peak_v, peak_d = v, d
+            continue
+        if ep is None and v / peak_v - 1 <= -th / 100:
+            ep = {"peak": peak_d, "peak_v": peak_v, "hit": d, "trough": d, "trough_v": v, "recovery": None}
+        if ep and v < ep["trough_v"]:
+            ep["trough"], ep["trough_v"] = d, v
+    if ep:
+        out.append(ep)
+    for e in out:
+        e["depth"] = (e["trough_v"] / e["peak_v"] - 1) * 100
+    return out
+
+
+# --- formatting --------------------------------------------------------------
+def pc(v: float, nd: int = 2) -> str:
+    """A signed percent: "+1.39%", "-0.89%"."""
+    return "{:+.{}f}%".format(v, nd)
+
+
+def share(frac: float) -> str:
+    """A fraction as a whole percent: "73%"."""
+    return "{:.0f}%".format(frac * 100)
+
+
+def money(v: float) -> str:
+    return "${:,.0f}".format(v)
+
+
+def th_day(d) -> str:
+    """A date in Thai with the Western year (the studies use it): "19 ต.ค. 1987"."""
+    return "{} {} {}".format(d.day, ai._TH_MONTHS[d.month - 1], d.year)
+
+
+def avg_up(x: pd.Series) -> Tuple[str, str]:
+    x = x.dropna()
+    return pc(x.mean()), share((x > 0).mean())
+
+
+# well-known market events, for the names in the example section: (first day,
+# last day, Thai name); the first range a date falls in names it
+_EVENTS = [
+    ("1950-06-12", "1950-07-31", "สงครามเกาหลี"),
+    ("1953-01-05", "1953-09-30", "ภาวะเศรษฐกิจถดถอยปี 1953"),
+    ("1955-09-26", "1955-10-14", "ข่าวประธานาธิบดี Eisenhower ป่วยด้วยโรคหัวใจ"),
+    ("1957-07-15", "1957-10-31", "ภาวะเศรษฐกิจถดถอยปี 1957"),
+    ("1961-12-12", "1962-06-30", "Kennedy Slide ปี 1962"),
+    ("1966-02-09", "1966-10-31", "ภาวะสินเชื่อตึงตัวปี 1966"),
+    ("1968-11-29", "1970-05-31", "เงินเฟ้อและเศรษฐกิจถดถอยปี 1969–1970"),
+    ("1973-01-11", "1974-12-31", "วิกฤตน้ำมันและเงินเฟ้อปี 1973–1974"),
+    ("1980-11-28", "1982-08-31", "ดอกเบี้ยสูงยุค Paul Volcker"),
+    ("1987-08-25", "1987-12-31", "Black Monday ปี 1987"),
+    ("1989-10-13", "1989-10-31", "Mini-crash ปี 1989"),
+    ("1990-07-16", "1991-01-31", "สงครามอ่าวเปอร์เซียปี 1990–1991"),
+    ("1997-10-01", "1997-11-30", "วิกฤตการเงินเอเชีย (ต้มยำกุ้ง)"),
+    ("1998-07-17", "1998-10-31", "วิกฤตรัสเซียและกองทุน LTCM ปี 1998"),
+    ("2001-09-11", "2001-09-30", "เหตุการณ์ 9/11"),
+    ("2000-03-24", "2002-10-31", "ฟองสบู่ดอทคอมแตก"),
+    ("2007-10-09", "2009-03-31", "วิกฤตการเงินโลก (ซับไพรม์)"),
+    ("2010-04-23", "2010-07-31", "Flash Crash และวิกฤตหนี้ยุโรปปี 2010"),
+    ("2011-04-29", "2011-10-31", "วิกฤตหนี้ยุโรปและสหรัฐฯ ถูกลดอันดับเครดิตปี 2011"),
+    ("2015-05-21", "2016-02-29", "จีนลดค่าเงินหยวนและราคาน้ำมันดิ่งปี 2015–2016"),
+    ("2018-01-26", "2018-04-30", "ความผันผวนพุ่งต้นปี 2018"),
+    ("2018-09-20", "2018-12-31", "Fed ขึ้นดอกเบี้ยและสงครามการค้าปลายปี 2018"),
+    ("2020-02-19", "2020-04-30", "การระบาดของโควิด-19"),
+    ("2022-01-03", "2022-10-31", "เงินเฟ้อสูงและ Fed ขึ้นดอกเบี้ยเร็วปี 2022"),
+    ("2023-07-31", "2023-10-31", "บอนด์ยีลด์สหรัฐฯ พุ่งปี 2023"),
+    ("2024-07-16", "2024-08-09", "การปิดสถานะ Yen Carry Trade ปี 2024"),
+    ("2025-02-19", "2025-04-30", "มาตรการภาษีนำเข้าของสหรัฐฯ ปี 2025"),
+]
+
+
+def event_name(d) -> str:
+    d = pd.Timestamp(d)
+    for a, b, name in _EVENTS:
+        if pd.Timestamp(a) <= d <= pd.Timestamp(b):
+            return name
+    return ""
+
+
+def titled(base: str, d) -> str:
+    """An example's title, with the market event of day `d` when it is a known one."""
+    name = event_name(d)
+    return "{} · {}".format(base, name) if name else base
+
+
+def span_txt(sessions: int) -> str:
+    """A length in sessions as Thai text: "12 วันทำการ", "5 เดือน"."""
+    return "{} วันทำการ".format(sessions) if sessions < 21 else "{:.0f} เดือน".format(sessions / 21)
+
+
+def example_lines(ex) -> List[str]:
+    """[(title, [detail lines])] as post lines."""
+    out = []
+    for title, details in ex:
+        out.append("\U0001f4cc " + title)
+        out += ["• " + d for d in details]
+    return out
+
+
+def _bars(rows) -> List[Dict]:
+    return [{"label": r[0], "value": r[1], "text": r[2], "hot": bool(r[3]) if len(r) > 3 else False}
+            for r in rows]
+
+
+# --- the studies -------------------------------------------------------------
+# Each returns {"key", "question" (Thai), "question_en", "method", "results",
+# "limits" (Thai lines), "answer" (Thai), "card": {"big", "big_label", "tiles":
+# [(label, value)], "bars_title", "bars"}, "source" (the card's footer)}.
+def s_month(mk: Market, month: int) -> Dict:
+    px = mk("^GSPC")
+    mm = monthly(px, mk.before)
+    r = (mm.pct_change() * 100).dropna()
+    r = r[r.index.year >= 1950]
+    x = r[r.index.month == month]
+    name = _TH_MONTH[month - 1]
+    n, up = len(x), int((x > 0).sum())
+    by_avg = r.groupby(r.index.month).mean()
+    by_up = r.groupby(r.index.month).apply(lambda v: (v > 0).mean())
+    rank_avg = int((by_avg > by_avg[month]).sum()) + 1
+    rank_up = int((by_up > by_up[month]).sum()) + 1
+    best, worst = x.idxmax(), x.idxmin()
+    last10 = x.iloc[-10:]
+    # the year so far before the month (January: the year before)
+    prior = {}
+    for p in x.index:
+        if month == 1:
+            a, b = mm.get(pd.Period(year=p.year - 2, month=12, freq="M")), mm.get(p - 1)
+        else:
+            a, b = mm.get(pd.Period(year=p.year - 1, month=12, freq="M")), mm.get(p - 1)
+        if a is not None and b is not None:
+            prior[p] = bool(b > a)
+    pos = x[[prior.get(p) is True for p in x.index]]
+    neg = x[[prior.get(p) is False for p in x.index]]
+    before_txt = "ในปีก่อนหน้า" if month == 1 else "ตั้งแต่ต้นปีถึงสิ้น{}".format(_TH_MONTH[month - 2])
+    y0, y1 = x.index[0].year, x.index[-1].year
+    if rank_avg <= 3:
+        judge = "ติด 3 อันดับแรกของปี"
+    elif rank_avg >= 10:
+        judge = "อยู่ในกลุ่ม 3 เดือนที่อ่อนแอที่สุดของปี"
+    else:
+        judge = "อยู่ระดับกลางเมื่อเทียบกับเดือนอื่น"
+    results = [
+        "เดือน{}ปิดบวก {} จาก {} ปี ({})".format(name, up, n, share(up / n)),
+        "ผลตอบแทนเฉลี่ย {} · {} {}".format(pc(x.mean()), _TH_MEDIAN, pc(x.median())),
+        "เทียบกับทุกเดือนรวมกัน: เฉลี่ย {} · ปิดบวก {}".format(pc(r.mean()), share((r > 0).mean())),
+        "อันดับ {} จาก 12 เดือนเมื่อวัดจากผลตอบแทนเฉลี่ย · อันดับ {} เมื่อวัดจากโอกาสปิดบวก".format(rank_avg, rank_up),
+        "ปีที่ดีที่สุด {} ({}) · ปีที่แย่ที่สุด {} ({})".format(pc(x.max()), best.year, pc(x.min()), worst.year),
+        "10 ปีล่าสุด ({}–{}): ปิดบวก {} จาก 10 ปี · เฉลี่ย {}".format(
+            last10.index[0].year, last10.index[-1].year, int((last10 > 0).sum()), pc(last10.mean())),
+    ]
+    for label, part in (("เป็นบวก", pos), ("ติดลบ", neg)):
+        if len(part):
+            results.append("ตลาด{}{} ({} ปี): เดือน{}ปิดบวก {} · เฉลี่ย {}".format(
+                label, before_txt, len(part), name, share((part > 0).mean()), pc(part.mean())))
+    def month_ex(p):
+        a, q = mm[p - 1], p - 1
+        return ["S&P 500 จาก {:,.0f} (สิ้น{} {}) ปิดที่ {:,.0f} ({})".format(
+            a, _TH_MONTH[q.month - 1], q.year, mm[p], pc(x[p]))]
+    ex = [("เดือน{} {}".format(name, p.year), month_ex(p)) for p in reversed(x.index[-2:])]
+    if worst not in x.index[-2:]:
+        ex.append((titled("เดือน{} {} (ปีที่แย่ที่สุด)".format(name, worst.year),
+                          worst.to_timestamp() + pd.Timedelta(days=14)), month_ex(worst)))
+    return {
+        "key": "month-{}".format(month),
+        "example": ex,
+        "question": "เดือน{} หุ้นมักปรับตัวขึ้นจริงหรือไม่".format(name),
+        "question_en": "Does the S&P 500 usually rise in {}? How does it compare with the other months?".format(
+            _EN_MONTH[month - 1]),
+        "method": ["ข้อมูล: ราคาปิดสิ้นเดือนของดัชนี S&P 500 ค.ศ. {}–{} ({} ปี)".format(y0, y1, n),
+                   "วัดผลตอบแทนของเดือน{}ในทุกปี แล้วเทียบกับอีก 11 เดือน".format(name),
+                   "แยกปีที่ตลาดเป็นบวกกับติดลบ{} เพื่อดูว่าเดือน{}ให้ผลต่างกันหรือไม่".format(before_txt, name)],
+        "results": results,
+        "answer": "ในอดีต เดือน{}ปิดบวก {} ของปี ผลตอบแทนเฉลี่ย {} และ{}".format(name, share(up / n), pc(x.mean()), judge),
+        "limits": [_TH_PRICE_ONLY,
+                   "ค่าเฉลี่ยรายเดือนอาจถูกดึงขึ้นหรือลงได้ง่ายจากปีที่ผิดปกติเพียงปีเดียว จึงควรดูค่ามัธยฐานและโอกาสปิดบวกประกอบ",
+                   _TH_PAST],
+        "card": {"big": share(up / n), "big_label": "ของปีที่เดือน{}ปิดบวก ({} จาก {} ปี)".format(name, up, n),
+                 "tiles": [("ผลตอบแทนเฉลี่ย", pc(x.mean())), (_TH_MEDIAN, pc(x.median())),
+                           ("10 ปีล่าสุด", "บวก {}/10".format(int((last10 > 0).sum())))],
+                 "bars_title": "ผลตอบแทนเฉลี่ยแต่ละเดือน S&P 500 ค.ศ. {}–{}".format(y0, y1),
+                 "bars": _bars((ai._TH_MONTHS[m - 1], by_avg[m], pc(by_avg[m]), m == month) for m in range(1, 13))},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_santa(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1949-12-01")
+    mm = monthly(px, mk.before)
+    rows = []
+    for y in range(1950, mk.before.year + 1):
+        dec = px[(px.index.year == y) & (px.index.month == 12)]
+        jan = px[(px.index.year == y + 1) & (px.index.month == 1)]
+        if len(dec) < 6 or len(jan) < 2:
+            continue
+        ret = (jan.iloc[1] / dec.iloc[-6] - 1) * 100
+        a, b = mm.get(pd.Period(year=y, month=12, freq="M")), mm.get(pd.Period(year=y + 1, month=12, freq="M"))
+        nxt = (b / a - 1) * 100 if a is not None and b is not None else None
+        rows.append((y, ret, nxt, dec.index[-5], jan.index[1], dec.iloc[-6], jan.iloc[1]))
+    x = pd.Series([r[1] for r in rows], index=[r[0] for r in rows])
+    n, up = len(x), int((x > 0).sum())
+    base = fwd(since(px, "1950-01-01"), 7).dropna()
+    nxt_up = pd.Series([r[2] for r in rows if r[2] is not None and r[1] > 0])
+    nxt_dn = pd.Series([r[2] for r in rows if r[2] is not None and r[1] <= 0])
+    b_avg, b_up = avg_up(base)
+    last = rows[-1]
+    better = up / n - (base > 0).mean()
+    if better >= 0.05:
+        answer = "มีจริงในเชิงสถิติ: ช่วง 7 วันนี้ปิดบวก {} ของปี สูงกว่าช่วง 7 วันทำการทั่วไปที่ปิดบวก {}".format(
+            share(up / n), b_up)
+    else:
+        answer = "แทบไม่ต่างจากช่วงปกติ: ช่วง 7 วันนี้ปิดบวก {} ของปี ใกล้เคียงกับช่วง 7 วันทำการทั่วไปที่ปิดบวก {}".format(
+            share(up / n), b_up)
+    results = [
+        "ช่วง Santa Claus Rally ปิดบวก {} จาก {} ปี ({})".format(up, n, share(up / n)),
+        "ผลตอบแทนเฉลี่ย {} · {} {}".format(pc(x.mean()), _TH_MEDIAN, pc(x.median())),
+        "เทียบกับทุกช่วง 7 วันทำการตลอดปี: เฉลี่ย {} · ปิดบวก {}".format(b_avg, b_up),
+        "ครั้งที่ดีที่สุด {} (ปลายปี {}) · แย่ที่สุด {} (ปลายปี {})".format(
+            pc(x.max()), x.idxmax(), pc(x.min()), x.idxmin()),
+        "ครั้งล่าสุด (ปลายปี {}): {}".format(last[0], pc(last[1])),
+    ]
+    if len(nxt_dn):
+        results.append("ปีที่ Santa Claus Rally ไม่เกิดขึ้น ({} ครั้ง): ปีถัดไปทั้งปีเฉลี่ย {} · ปิดบวก {}".format(
+            len(nxt_dn), *avg_up(nxt_dn)))
+    if len(nxt_up):
+        results.append("ปีที่ Santa Claus Rally เกิดขึ้น ({} ครั้ง): ปีถัดไปทั้งปีเฉลี่ย {} · ปิดบวก {}".format(
+            len(nxt_up), *avg_up(nxt_up)))
+    tail = x.iloc[-12:]
+
+    def santa_ex(row):
+        y, ret, nxt, d0, d1, v0, v1 = row
+        det = ["{} ถึง {}: S&P 500 จาก {:,.0f} เป็น {:,.0f} ({})".format(th_day(d0), th_day(d1), v0, v1, pc(ret))]
+        if nxt is not None:
+            det.append("ผลตอบแทนทั้งปี {}: {}".format(y + 1, pc(nxt)))
+        return det
+    ex = [("ปลายปี {}".format(row[0]), santa_ex(row)) for row in reversed(rows[-2:])]
+    low = min(rows, key=lambda row: row[1])
+    if low not in rows[-2:]:
+        ex.append((titled("ปลายปี {} (ครั้งที่แย่ที่สุด)".format(low[0]), low[3]), santa_ex(low)))
+    return {
+        "key": "santa",
+        "example": ex,
+        "question": "Santa Claus Rally หุ้นขึ้นช่วงปลายปี มีจริงหรือไม่",
+        "question_en": "Is the 'Santa Claus rally' (the last 5 sessions of December and the first 2 of "
+                       "January) real for the S&P 500? Does a missing rally say anything about the next year?",
+        "method": ["นิยามตาม Stock Trader's Almanac: 5 วันทำการสุดท้ายของเดือนธันวาคม รวมกับ 2 วันทำการแรกของเดือนมกราคม",
+                   "ข้อมูล: ราคาปิดรายวันของดัชนี S&P 500 ปลายปี {}–{} ({} ครั้ง)".format(x.index[0], x.index[-1], n),
+                   "เทียบกับผลตอบแทนของทุกช่วง 7 วันทำการตลอดปี และดูผลตอบแทนทั้งปีถัดไป"],
+        "results": results,
+        "answer": answer,
+        "limits": ["เป็นช่วงเวลาสั้นเพียง 7 วัน ผลตอบแทนแต่ละครั้งจึงมีขนาดเล็กและผันผวนตามข่าวได้ง่าย",
+                   "รูปแบบนี้ถูกตั้งชื่อหลังจากที่มีผู้สังเกตเห็นแล้ว และปัจจุบันเป็นที่รู้จักอย่างกว้างขวาง", _TH_PAST],
+        "card": {"big": share(up / n), "big_label": "ของปีที่ช่วง Santa Claus Rally ปิดบวก ({} จาก {} ปี)".format(up, n),
+                 "tiles": [("เฉลี่ยช่วงนี้", pc(x.mean())), ("ช่วง 7 วันทั่วไป", b_avg), ("บวกช่วงทั่วไป", b_up)],
+                 "bars_title": "Santa Claus Rally {} ปีล่าสุด".format(len(tail)),
+                 "bars": _bars((str(y), v, pc(v), y == tail.index[-1]) for y, v in tail.items())},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def _year_parts(mm: pd.Series, first: int):
+    """(year, Jan %, Feb-Dec %, full-year %) for each year with a complete December."""
+    out = []
+    for y in range(first, 2200):
+        d0, j, d1 = (mm.get(pd.Period(year=y - 1, month=12, freq="M")), mm.get(pd.Period(year=y, month=1, freq="M")),
+                     mm.get(pd.Period(year=y, month=12, freq="M")))
+        if d1 is None:
+            if j is None:
+                break
+            continue
+        if d0 is not None and j is not None:
+            out.append((y, (j / d0 - 1) * 100, (d1 / j - 1) * 100, (d1 / d0 - 1) * 100))
+    return out
+
+
+def s_january(mk: Market) -> Dict:
+    mm = monthly(since(mk("^GSPC"), "1949-12-01"), mk.before)
+    rows = _year_parts(mm, 1950)
+    up = [r for r in rows if r[1] > 0]
+    dn = [r for r in rows if r[1] <= 0]
+    rest = pd.Series([r[2] for r in rows])
+    ru, rd = pd.Series([r[2] for r in up]), pd.Series([r[2] for r in dn])
+    full_dn = sum(1 for r in dn if r[3] < 0)
+    y0, y1 = rows[0][0], rows[-1][0]
+    results = [
+        "ปีที่มกราคมเป็นบวก ({} ปี): ช่วง ก.พ.–ธ.ค. ปิดบวกต่อ {} · เฉลี่ย {}".format(
+            len(up), share((ru > 0).mean()), pc(ru.mean())),
+        "ปีที่มกราคมติดลบ ({} ปี): ช่วง ก.พ.–ธ.ค. ยังปิดบวก {} · เฉลี่ย {}".format(
+            len(dn), share((rd > 0).mean()), pc(rd.mean())),
+        "ทุกปีรวมกัน: ช่วง ก.พ.–ธ.ค. ปิดบวก {} · เฉลี่ย {}".format(share((rest > 0).mean()), pc(rest.mean())),
+        "ปีที่มกราคมติดลบ และทั้งปี (รวมมกราคม) ปิดลบด้วย: {} จาก {} ปี".format(full_dn, len(dn)),
+    ]
+    jan_now = mm.get(pd.Period(year=mk.before.year, month=1, freq="M"))
+    dec_prev = mm.get(pd.Period(year=mk.before.year - 1, month=12, freq="M"))
+    if jan_now is not None and dec_prev is not None:
+        results.append("มกราคมปีนี้ ({}): {}".format(mk.before.year, pc((jan_now / dec_prev - 1) * 100)))
+
+    def jan_ex(row):
+        return ["มกราคม {} → ก.พ.–ธ.ค. {} · ทั้งปี {}".format(pc(row[1]), pc(row[2]), pc(row[3]))]
+    ex = [("ปี {}".format(row[0]), jan_ex(row)) for row in reversed(rows[-2:])]
+    miss = [row for row in dn if row[2] > 0 and row not in rows[-2:]]
+    if miss:
+        ex.append(("ปี {} (มกราคมติดลบ แต่ช่วงที่เหลือของปีเป็นบวก)".format(miss[-1][0]), jan_ex(miss[-1])))
+    return {
+        "key": "january",
+        "example": ex,
+        "question": "เดือนมกราคมบอกทิศทางของทั้งปีได้จริงหรือไม่ (January Barometer)",
+        "question_en": "The 'January barometer': does the S&P 500's January tell where the rest of the year goes?",
+        "method": ["ข้อมูล: ราคาปิดสิ้นเดือนของดัชนี S&P 500 ค.ศ. {}–{} ({} ปี)".format(y0, y1, len(rows)),
+                   "แบ่งปีที่มกราคมเป็นบวกกับติดลบ แล้ววัดผลตอบแทนของช่วงที่เหลือ (สิ้นมกราคมถึงสิ้นธันวาคม)",
+                   "ไม่นับผลของเดือนมกราคมรวมในช่วงที่เหลือ เพื่อไม่ให้ผลดูดีเกินจริง"],
+        "results": results,
+        "answer": "พอเป็นสัญญาณได้บ้าง แต่ไม่ใช่คำทำนาย: ในปีที่มกราคมติดลบ ช่วง ก.พ.–ธ.ค. ยังปิดบวก {} ของปี".format(
+            share((rd > 0).mean())),
+        "limits": [_TH_PRICE_ONLY, "ปีที่มกราคมติดลบมีจำนวนน้อยกว่าปีที่เป็นบวกมาก ผลของกลุ่มนี้จึงเปลี่ยนแปลงได้ง่าย",
+                   _TH_PAST],
+        "card": {"big": share((rd > 0).mean()), "big_label": "ของปีที่มกราคมติดลบ แต่ ก.พ.–ธ.ค. ยังปิดบวก",
+                 "tiles": [("ม.ค. บวก แล้วบวกต่อ", share((ru > 0).mean())), ("ม.ค. ลบ แล้วยังบวก", share((rd > 0).mean())),
+                           ("จำนวนปี", "{} ปี".format(len(rows)))],
+                 "bars_title": "ผลตอบแทนเฉลี่ยช่วง ก.พ.–ธ.ค.",
+                 "bars": _bars([("หลัง ม.ค. บวก", ru.mean(), pc(ru.mean())),
+                                ("หลัง ม.ค. ลบ", rd.mean(), pc(rd.mean()), True),
+                                ("ทุกปี", rest.mean(), pc(rest.mean()))])},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_sell_in_may(mk: Market) -> Dict:
+    mm = monthly(since(mk("^GSPC"), "1950-01-01"), mk.before)
+    rows = []
+    for y in range(1951, mk.before.year + 1):
+        o0, a, o1 = (mm.get(pd.Period(year=y - 1, month=10, freq="M")), mm.get(pd.Period(year=y, month=4, freq="M")),
+                     mm.get(pd.Period(year=y, month=10, freq="M")))
+        if o0 is not None and a is not None and o1 is not None:
+            rows.append((y, (a / o0 - 1) * 100, (o1 / a - 1) * 100))
+    w = pd.Series([r[1] for r in rows], index=[r[0] for r in rows])
+    s = pd.Series([r[2] for r in rows], index=[r[0] for r in rows])
+    n = len(rows)
+    grow_w, grow_s = 10000 * (1 + w / 100).prod(), 10000 * (1 + s / 100).prod()
+    grow_all = 10000 * ((1 + w / 100) * (1 + s / 100)).prod()
+    w20, s20 = w.iloc[-20:], s.iloc[-20:]
+    if s.mean() < w.mean() and (s > 0).mean() >= 0.5:
+        answer = ("จริงเพียงบางส่วน: ช่วง พ.ค.–ต.ค. ให้ผลตอบแทนเฉลี่ยต่ำกว่า แต่ยังปิดบวก {} ของปี "
+                  "การขายออกทั้งช่วงจึงทำให้พลาดผลตอบแทนส่วนนี้ไปด้วย").format(share((s > 0).mean()))
+    elif s.mean() < w.mean():
+        answer = "เป็นจริงในข้อมูลชุดนี้: ช่วง พ.ค.–ต.ค. เฉลี่ย {} ต่ำกว่าช่วง พ.ย.–เม.ย. ที่ {}".format(
+            pc(s.mean()), pc(w.mean()))
+    else:
+        answer = "ไม่เป็นจริงในข้อมูลชุดนี้: ช่วง พ.ค.–ต.ค. เฉลี่ย {} ไม่ได้ต่ำกว่าช่วง พ.ย.–เม.ย. ที่ {}".format(
+            pc(s.mean()), pc(w.mean()))
+
+    def may_ex(row):
+        y = row[0]
+        return ["พ.ย. {}–เม.ย. {}: {} · พ.ค.–ต.ค. {}: {}".format(y - 1, y, pc(row[1]), y, pc(row[2]))]
+    ex = [("ปี {}".format(row[0]), may_ex(row)) for row in reversed(rows[-2:])]
+    low = min(rows, key=lambda row: row[2])
+    if low not in rows[-2:]:
+        ex.append((titled("ปี {} (ช่วง พ.ค.–ต.ค. ที่แย่ที่สุด)".format(low[0]), pd.Timestamp(low[0], 8, 15)),
+                   may_ex(low)))
+    return {
+        "key": "sell-in-may",
+        "example": ex,
+        "question": "Sell in May and Go Away ขายหุ้นในเดือนพฤษภาคมแล้วพักไว้ก่อน ได้ผลจริงหรือไม่",
+        "question_en": "'Sell in May and go away': is May-October really worse than November-April for "
+                       "the S&P 500, and would sitting out May-October have paid?",
+        "method": ["ข้อมูล: ราคาปิดสิ้นเดือนของดัชนี S&P 500 ค.ศ. {}–{} ({} ปี)".format(w.index[0], w.index[-1], n),
+                   "แบ่งแต่ละปีเป็น พ.ย.–เม.ย. (สิ้นตุลาคมถึงสิ้นเมษายน) และ พ.ค.–ต.ค. (สิ้นเมษายนถึงสิ้นตุลาคม)",
+                   "เทียบเงิน $10,000 ที่ลงทุนเฉพาะครึ่งปีใดครึ่งปีหนึ่งในทุกปี กับการถือตลอดทั้งปี"],
+        "results": [
+            "ช่วง พ.ย.–เม.ย.: เฉลี่ย {} · ปิดบวก {}".format(*avg_up(w)),
+            "ช่วง พ.ค.–ต.ค.: เฉลี่ย {} · ปิดบวก {}".format(*avg_up(s)),
+            "ช่วง พ.ย.–เม.ย. ให้ผลดีกว่าช่วง พ.ค.–ต.ค. {} จาก {} ปี".format(int((w > s).sum()), n),
+            "เงิน $10,000 ถือตลอดทั้งปี: {} · ถือเฉพาะ พ.ย.–เม.ย.: {} · ถือเฉพาะ พ.ค.–ต.ค.: {}".format(
+                money(grow_all), money(grow_w), money(grow_s)),
+            "20 ปีล่าสุด ({}–{}): พ.ย.–เม.ย. เฉลี่ย {} · พ.ค.–ต.ค. เฉลี่ย {} (ปิดบวก {})".format(
+                w20.index[0], w20.index[-1], pc(w20.mean()), pc(s20.mean()), share((s20 > 0).mean())),
+            "ช่วง พ.ค.–ต.ค. ที่แย่ที่สุด {} ({}) · ดีที่สุด {} ({})".format(
+                pc(s.min()), s.idxmin(), pc(s.max()), s.idxmax()),
+        ],
+        "answer": answer,
+        "limits": ["ช่วงที่ขายออกไม่ได้นับดอกเบี้ยเงินฝาก และการทดสอบใช้ราคาซึ่งไม่รวมเงินปันผล",
+                   "การขายและซื้อคืนทุกปีมีค่าธรรมเนียมและภาษี ซึ่งยังไม่ได้หักในตัวเลขนี้", _TH_PAST],
+        "card": {"big": share((s > 0).mean()), "big_label": "ของปีที่ช่วง พ.ค.–ต.ค. ยังปิดบวก",
+                 "tiles": [("ถือทั้งปี", money(grow_all)), ("เฉพาะ พ.ย.–เม.ย.", money(grow_w)),
+                           ("เฉพาะ พ.ค.–ต.ค.", money(grow_s))],
+                 "bars_title": "ผลตอบแทนเฉลี่ยแต่ละครึ่งปี (เงินตั้งต้น $10,000 ด้านบน)",
+                 "bars": _bars([("พ.ย.–เม.ย. ทุกปี", w.mean(), pc(w.mean())),
+                                ("พ.ค.–ต.ค. ทุกปี", s.mean(), pc(s.mean()), True),
+                                ("พ.ย.–เม.ย. 20 ปีหลัง", w20.mean(), pc(w20.mean())),
+                                ("พ.ค.–ต.ค. 20 ปีหลัง", s20.mean(), pc(s20.mean()), True)])},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_weekday(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1952-12-31")
+    r = (px.pct_change() * 100).dropna()
+    old, new = r[r.index.year < 2000], r[r.index.year >= 2000]
+
+    def by_day(x):
+        g = x.groupby(x.index.weekday)
+        return g.mean(), g.apply(lambda v: (v > 0).mean()), g.size()
+    oa, ou, _ = by_day(old)
+    na, nu, nn = by_day(new)
+    mon = r[r.index.weekday == 0]
+    y1 = r.index[-1].year
+    best, worst = int(na.idxmax()), int(na.idxmin())
+    if oa[0] < 0 <= na[0]:
+        answer = "เคยเป็นจริงในอดีต: ก่อนปี 2000 วันจันทร์ให้ผลตอบแทนเฉลี่ยติดลบ แต่ตั้งแต่ปี 2000 รูปแบบนี้หายไป"
+    elif na[0] < 0:
+        answer = "ยังเป็นจริงอยู่: ตั้งแต่ปี 2000 วันจันทร์ยังให้ผลตอบแทนเฉลี่ยติดลบ ({})".format(pc(na[0], 3))
+    else:
+        answer = "ยังไม่ชัดเจน: วันจันทร์ให้ผลตอบแทนเฉลี่ย {} ก่อนปี 2000 และ {} ตั้งแต่ปี 2000".format(
+            pc(oa[0], 3), pc(na[0], 3))
+    ex = [("5 วันจันทร์ล่าสุด", ["{}: {}".format(th_day(d), pc(v)) for d, v in mon.iloc[-5:][::-1].items()])]
+    yr = r[r.index.year == y1]
+    ym = yr[yr.index.weekday == 0]
+    if len(ym):
+        ex.append(("ปี {} จนถึงปัจจุบัน".format(y1), ["วันจันทร์ปิดบวก {} จาก {} วัน · เฉลี่ย {} · ทุกวันเฉลี่ย {}".format(
+            int((ym > 0).sum()), len(ym), pc(ym.mean(), 3), pc(yr.mean(), 3))]))
+    d = mon.idxmin()
+    ex.append((titled("วันจันทร์ที่ลงแรงที่สุด", d), ["{}: {} · วันทำการถัดไป {}".format(
+        th_day(d), pc(mon[d]), pc(r.shift(-1)[d]))]))
+    return {
+        "key": "weekday",
+        "example": ex,
+        "question": "วันจันทร์ หุ้นมักปรับตัวลงจริงหรือไม่ (Monday Effect)",
+        "question_en": "The 'Monday effect': does the S&P 500 tend to fall on Mondays? Did it change over time?",
+        "method": ["ข้อมูล: ผลตอบแทนรายวันของดัชนี S&P 500 ค.ศ. 1953–{} ({:,} วันทำการ)".format(y1, len(r)),
+                   "แยกตามวันในสัปดาห์ และแบ่งเป็น 2 ช่วง ได้แก่ 1953–1999 และ 2000–{}".format(y1),
+                   "ผลตอบแทนวันจันทร์วัดจากราคาปิดวันศุกร์ จึงรวมผลของข่าวช่วงสุดสัปดาห์ไว้ด้วย"],
+        "results": [
+            "ค.ศ. 1953–1999: วันจันทร์เฉลี่ย {} · ปิดบวก {} (ทุกวันเฉลี่ย {})".format(pc(oa[0], 3), share(ou[0]),
+                                                                                 pc(old.mean(), 3)),
+            "ค.ศ. 2000–{}: วันจันทร์เฉลี่ย {} · ปิดบวก {} (ทุกวันเฉลี่ย {})".format(y1, pc(na[0], 3), share(nu[0]),
+                                                                                 pc(new.mean(), 3)),
+            "ตั้งแต่ปี 2000 วันที่ให้ผลเฉลี่ยดีที่สุดคือวัน{} ({}) · แย่ที่สุดคือวัน{} ({})".format(
+                _TH_WEEKDAY[best], pc(na[best], 3), _TH_WEEKDAY[worst], pc(na[worst], 3)),
+            "วันจันทร์ที่ลงแรงที่สุด: {} ({}) · ขึ้นแรงที่สุด: {} ({})".format(
+                th_day(mon.idxmin()), pc(mon.min()), th_day(mon.idxmax()), pc(mon.max())),
+        ],
+        "answer": answer,
+        "limits": ["ผลตอบแทนเฉลี่ยรายวันมีขนาดเล็กมากเมื่อเทียบกับความผันผวนในแต่ละวัน ความต่างระหว่างวันจึงอาจเป็นเพียงความบังเอิญ",
+                   _TH_COSTS, _TH_PAST],
+        "card": {"big": share(nu[0]), "big_label": "ของวันจันทร์ที่ S&P 500 ปิดบวก ตั้งแต่ปี 2000",
+                 "tiles": [("จันทร์ ก่อนปี 2000", pc(oa[0], 3)), ("จันทร์ ตั้งแต่ 2000", pc(na[0], 3)),
+                           ("ทุกวัน ตั้งแต่ 2000", pc(new.mean(), 3))],
+                 "bars_title": "ผลตอบแทนเฉลี่ยรายวัน ค.ศ. 2000–{}".format(y1),
+                 "bars": _bars((_TH_WEEKDAY[d], na[d], pc(na[d], 3), d == 0) for d in range(5) if nn.get(d))},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_best_days(mk: Market) -> Dict:
+    tr = mk("^SP500TR")
+    r = tr.pct_change().dropna()
+    years = (r.index[-1] - tr.index[0]).days / 365.25
+
+    def grow(x):
+        v = 10000 * (1 + x).prod()
+        return v, ((v / 10000) ** (1 / years) - 1) * 100
+    full, cagr = grow(r)
+    miss = {}
+    for k in (10, 20, 30, 50):
+        x = r.copy()
+        x[r.nlargest(k).index] = 0
+        miss[k] = grow(x)
+    best10, worst10 = r.nlargest(10).index, r.nsmallest(10).index
+    xw = r.copy()
+    xw[worst10] = 0
+    no_worst = grow(xw)[0]
+    xb = xw.copy()
+    xb[best10] = 0
+    no_both = grow(xb)[0]
+    pos = {d: i for i, d in enumerate(r.index)}
+    near = sum(1 for d in best10 if min(abs(pos[d] - pos[w]) for w in worst10) <= 20)
+    ma = tr.rolling(200).mean()
+    below = sum(1 for d in best10 if tr.shift(1)[d] < ma.shift(1)[d])
+    by_year = pd.Series([d.year for d in best10]).value_counts()
+    loss = 1 - miss[10][0] / full
+    yrs = " · ".join("{} ({} วัน)".format(y, c) for y, c in by_year.sort_index().items())
+    ex = []
+    for d in r.nlargest(3).index:
+        i = pos[d]
+        near_r = r.iloc[max(i - 10, 0):i + 11].drop(d)
+        w = near_r.idxmin()
+        ex.append((titled("{} ({})".format(th_day(d), pc(r[d] * 100)), d), [
+            "วันที่ลงแรงที่สุดในช่วง 10 วันทำการก่อนและหลัง: {} ({})".format(th_day(w), pc(r[w] * 100)),
+            "หากพลาดวันนี้เพียงวันเดียว เงินปลายทาง {} จะเหลือ {}".format(money(full), money(full / (1 + r[d])))]))
+    return {
+        "key": "best-days",
+        "example": ex,
+        "question": "พลาดเพียงไม่กี่วันที่ดีที่สุด ผลตอบแทนหายไปเท่าใด",
+        "question_en": "How much of the S&P 500's long-run return comes from a handful of best days, and "
+                       "when do those best days happen?",
+        "method": ["ข้อมูล: ดัชนี S&P 500 Total Return (นำเงินปันผลกลับไปลงทุนต่อ) {} ถึง {} ({:,} วันทำการ)".format(
+                       th_day(tr.index[0]), th_day(tr.index[-1]), len(r)),
+                   "เริ่มต้นด้วยเงิน $10,000 แล้วเทียบการถือตลอดช่วง กับการพลาดวันที่ขึ้นแรงที่สุด 10, 20, 30 และ 50 วัน",
+                   "วันที่พลาดถือว่าอยู่ในเงินสด ได้ผลตอบแทน 0% ในวันนั้น"],
+        "results": [
+            "ถือตลอดช่วง: {} (เฉลี่ย {}/ปี)".format(money(full), pc(cagr)),
+        ] + ["พลาด {} วันที่ดีที่สุด: {} ({}/ปี)".format(k, money(v), pc(c)) for k, (v, c) in miss.items()] + [
+            "พลาด 10 วันที่แย่ที่สุด: {} · พลาดทั้ง 10 วันที่ดีที่สุดและ 10 วันที่แย่ที่สุด: {}".format(
+                money(no_worst), money(no_both)),
+            "{} ใน 10 วันที่ดีที่สุด เกิดห่างจากหนึ่งใน 10 วันที่แย่ที่สุดไม่เกิน 20 วันทำการ".format(near),
+            "{} ใน 10 วันที่ดีที่สุด เกิดขณะดัชนีอยู่ใต้เส้นค่าเฉลี่ย 200 วัน (ช่วงตลาดขาลง)".format(below),
+            "ปีที่เกิด 10 วันที่ดีที่สุด: " + yrs,
+        ],
+        "answer": "พลาดเพียง 10 จาก {:,} วัน เงินปลายทางลดลง {} และวันที่ดีที่สุดมักเกิดใกล้กับวันที่แย่ที่สุด".format(
+            len(r), share(loss)),
+        "limits": ["ไม่มีใครรู้ล่วงหน้าว่าวันใดจะดีที่สุดหรือแย่ที่สุด ทั้งสองกรณีจึงเป็นการทดลองเชิงสมมติฐาน",
+                   "วันที่ถือเงินสดไม่ได้นับดอกเบี้ย และยังไม่หักค่าธรรมเนียมหรือภาษี", _TH_PAST],
+        "card": {"big": "-" + share(loss), "big_label": "เงินปลายทางที่หายไป เมื่อพลาดแค่ 10 วันที่ดีที่สุด",
+                 "tiles": [("วันทำการทั้งหมด", "{:,}".format(len(r))), ("ถือตลอด ต่อปี", pc(cagr)),
+                           ("วันดีสุดใกล้วันแย่สุด", "{}/10".format(near))],
+                 "bars_title": "เงิน $10,000 ตั้งแต่ปี {} (รวมเงินปันผล)".format(tr.index[0].year),
+                 "bars": _bars([("ถือตลอด", full, money(full), True)]
+                               + [("พลาด {} วัน".format(k), v, money(v)) for k, (v, _) in miss.items()])},
+        "source": "S&P 500 TR · " + _TH_SRC,
+    }
+
+
+_HORIZONS = [("1 วัน", 1), ("1 เดือน", 21), ("1 ปี", 252), ("3 ปี", 756), ("5 ปี", 1260),
+             ("10 ปี", 2520), ("15 ปี", 3780), ("20 ปี", 5040)]
+
+
+def s_holding(mk: Market) -> Dict:
+    tr = mk("^SP500TR")
+    rows = []
+    for label, h in _HORIZONS:
+        x = fwd(tr, h).dropna()
+        if len(x) < 100:
+            continue
+        ann = ((1 + x / 100) ** (252 / h) - 1) * 100
+        rows.append((label, h, (x < 0).mean(), ann.min(), ann.median(), len(x)))
+    zero = next((r for r in rows if r[2] == 0), None)
+    results = []
+    for label, h, lossp, worst, med, _ in rows:
+        line = "ถือ {}: ขาดทุน {} ของช่วงเวลาทั้งหมด".format(label, share(lossp))
+        if h >= 252:
+            line += " · แย่ที่สุด {}/ปี · {} {}/ปี".format(pc(worst), _TH_MEDIAN, pc(med))
+        results.append(line)
+    last = rows[-1]
+    results.append("การถือ {} เริ่มต้นได้ไม่เกินปี {} ช่วงเวลาที่ทดสอบจึงซ้อนทับกันมาก".format(
+        last[0], (tr.index[-1] - pd.Timedelta(days=int(last[1] / 252 * 365.25))).year))
+    limits = ["เป็นข้อมูลของตลาดสหรัฐฯ ซึ่งเป็นหนึ่งในตลาดที่ให้ผลดีที่สุดในช่วงเวลานี้ ผลของตลาดอื่นอาจแตกต่างออกไปมาก"]
+    nk_line = ""
+    try:
+        nk = mk("^N225")
+        old = nk[nk.index < pd.Timestamp("1991-01-01")]
+        peak_d, peak_v = old.idxmax(), old.max()
+        back = nk[(nk.index > peak_d) & (nk >= peak_v)]
+        if len(back):
+            yrs = (back.index[0] - peak_d).days / 365.25
+            nk_line = ("ตัวอย่างจากตลาดญี่ปุ่น: Nikkei 225 ทำจุดสูงสุดเมื่อ {} และใช้เวลา {:.0f} ปีจึงกลับมาที่เดิม "
+                       "({}, ไม่รวมเงินปันผล)").format(th_day(peak_d), yrs, th_day(back.index[0]))
+        else:
+            nk_line = "ตัวอย่างจากตลาดญี่ปุ่น: Nikkei 225 ยังไม่กลับไปถึงจุดสูงสุดเมื่อ {} (ไม่รวมเงินปันผล)".format(
+                th_day(peak_d))
+    except (RuntimeError, requests.RequestException, ValueError) as exc:
+        print("[{}] Nikkei left out: {}".format(WHO, exc))
+    if nk_line:
+        limits.append(nk_line)
+    limits += ["ใช้ดัชนีที่รวมเงินปันผลแล้ว แต่ยังไม่หักค่าธรรมเนียมและภาษี", _TH_PAST]
+    if zero:
+        answer = ("ยิ่งถือนาน โอกาสขาดทุนยิ่งลดลง: ถือ 1 วันขาดทุน {} ของครั้ง "
+                  "แต่การถือ {}ขึ้นไปไม่เคยขาดทุนเลยในข้อมูลชุดนี้").format(share(rows[0][2]), zero[0])
+        big, big_label = zero[0], "ถือครบ {}ขึ้นไป ไม่เคยขาดทุนในข้อมูลชุดนี้".format(zero[0])
+    else:
+        answer = "ยิ่งถือนาน โอกาสขาดทุนยิ่งลดลง: จาก {} เมื่อถือ 1 วัน เหลือ {} เมื่อถือ {}".format(
+            share(rows[0][2]), share(last[2]), last[0])
+        big, big_label = share(last[2]), "โอกาสขาดทุนเมื่อถือ {}".format(last[0])
+    one = next(r for r in rows if r[1] == 252)
+    ten = next((r for r in rows if r[1] == 2520), last)
+    names = {h: label for label, h in _HORIZONS}
+    ex, seen = [], set()
+    for h_pick, look in ((2520, (252, 1260, 2520, 3780)), (252, (252, 756, 1260, 2520))):
+        x = fwd(tr, h_pick).dropna()
+        if not len(x):
+            continue
+        d = x.idxmin()
+        if d in seen:
+            continue
+        seen.add(d)
+        parts = ["{} {}".format(names[h], pc(fwd(tr, h)[d])) for h in look if pd.notna(fwd(tr, h)[d])]
+        ex.append((titled("ซื้อวันที่ {} (จุดเริ่มต้นที่แย่ที่สุดสำหรับการถือ {})".format(th_day(d), names[h_pick]), d), [
+            "ผลตอบแทนรวม (รวมเงินปันผล): " + " · ".join(parts),
+            "ถึงปัจจุบัน ({}): {}".format(th_day(tr.index[-1]), pc((tr.iloc[-1] / tr[d] - 1) * 100))]))
+    return {
+        "key": "holding",
+        "example": ex,
+        "question": "ถือหุ้นนานแค่ไหน จึงจะไม่ขาดทุน",
+        "question_en": "How does the chance of losing money in the S&P 500 change with how long you hold?",
+        "method": ["ข้อมูล: ดัชนี S&P 500 Total Return (นำเงินปันผลกลับไปลงทุนต่อ) {} ถึง {}".format(
+                       th_day(tr.index[0]), th_day(tr.index[-1])),
+                   "จำลองการซื้อในทุกวันทำการ แล้วถือตั้งแต่ 1 วันถึง 20 ปี จากนั้นนับว่าขาดทุนกี่ครั้ง",
+                   "ผลตอบแทนของการถือตั้งแต่ 1 ปีขึ้นไปแสดงเป็นอัตราต่อปี"],
+        "results": results,
+        "answer": answer,
+        "limits": limits,
+        "card": {"big": big, "big_label": big_label,
+                 "tiles": [("ถือ 1 ปี แย่ที่สุด", pc(one[3])),
+                           ("ถือ {} มัธยฐาน".format(ten[0]), pc(ten[4]) + "/ปี"),
+                           ("ถือ 1 วัน ขาดทุน", share(rows[0][2]))],
+                 "bars_title": "โอกาสขาดทุน ตามระยะเวลาที่ถือ (รวมเงินปันผล)",
+                 "bars": _bars((r[0], r[2] * 100, share(r[2]), r is zero) for r in rows)},
+        "source": "S&P 500 TR · " + _TH_SRC,
+    }
+
+
+_BUCKETS = [(-999, -20, "ต่ำกว่า -20%"), (-20, -10, "-20% ถึง -10%"), (-10, 0, "-10% ถึง 0%"),
+            (0, 10, "0% ถึง 10%"), (10, 20, "10% ถึง 20%"), (20, 30, "20% ถึง 30%"), (30, 999, "30% ขึ้นไป")]
+
+
+def s_annual(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1949-12-01")
+    rows = _year_parts(monthly(px, mk.before), 1950)
+    ret = pd.Series([r[3] for r in rows], index=[r[0] for r in rows])
+    dd, dd_at = {}, {}
+    for y in ret.index:
+        part = px[(px.index.year == y) | ((px.index.year == y - 1) & (px.index.month == 12))]
+        part = part[part.index >= part[part.index.year == y - 1].index[-1]]
+        draw = part / part.cummax() - 1
+        dd[y], dd_at[y] = draw.min() * 100, draw.idxmin()
+    dd = pd.Series(dd)
+    n, avg = len(ret), ret.mean()
+    lo, hi = round(avg) - 2, round(avg) + 2
+    near = int(((ret >= lo) & (ret <= hi)).sum())
+    dip_up = int(((dd <= -10) & (ret > 0)).sum())
+    counts = [(label, int(((ret >= a) & (ret < b)).sum())) for a, b, label in _BUCKETS]
+    top = max(counts, key=lambda c: c[1])[0]
+    y0, y1 = ret.index[0], ret.index[-1]
+    ex = [("ปี {}".format(y1), ["ทั้งปี {} · ระหว่างปีลงลึกที่สุด {} ({})".format(
+        pc(ret[y1]), pc(dd[y1]), th_day(dd_at[y1]))])]
+    dips = [y for y in ret.index if dd[y] <= -10 and ret[y] > 0 and y != y1]
+    if dips:
+        y = dips[-1]
+        ex.append((titled("ปี {}".format(y), dd_at[y]), ["ระหว่างปีเคยลง {} ({}) แต่ปิดปีเป็นบวก {}".format(
+            pc(dd[y]), th_day(dd_at[y]), pc(ret[y]))]))
+    yw = ret.idxmin()
+    if yw != y1:
+        ex.append((titled("ปี {} (ปีที่แย่ที่สุด)".format(yw), dd_at[yw]), ["ทั้งปี {} · ระหว่างปีลงลึกที่สุด {}".format(
+            pc(ret[yw]), pc(dd[yw]))]))
+    return {
+        "key": "annual",
+        "example": ex,
+        "question": "หุ้นให้ผลตอบแทน 'ใกล้ค่าเฉลี่ยทุกปี' จริงหรือไม่",
+        "question_en": "The S&P 500 has a long-run average yearly return, but how often is a year actually "
+                       "close to that average? How deep do falls during a year usually go?",
+        "method": ["ข้อมูล: ราคาปิดของดัชนี S&P 500 รายปีปฏิทิน ค.ศ. {}–{} ({} ปี)".format(y0, y1, n),
+                   "วัดผลตอบแทนของแต่ละปี และการลดลงลึกที่สุดระหว่างปีจากจุดสูงสุดก่อนหน้าในปีนั้น",
+                   "นับจำนวนปีที่ผลตอบแทนอยู่ใกล้ค่าเฉลี่ย ({}% ถึง {}%)".format(lo, hi)],
+        "results": [
+            "ผลตอบแทนเฉลี่ย {}/ปี · {} {}".format(pc(avg), _TH_MEDIAN, pc(ret.median())),
+            "ปีที่ผลตอบแทนอยู่ใกล้ค่าเฉลี่ย ({}% ถึง {}%): {} จาก {} ปี".format(lo, hi, near, n),
+            "ปีที่ติดลบ: {} จาก {} ปี · ลบเกิน 20%: {} ปี · บวกเกิน 20%: {} ปี".format(
+                int((ret < 0).sum()), n, int((ret < -20).sum()), int((ret > 20).sum())),
+            "ปีที่ดีที่สุด {} ({}) · ปีที่แย่ที่สุด {} ({})".format(pc(ret.max()), ret.idxmax(), pc(ret.min()), ret.idxmin()),
+            "การลดลงลึกที่สุดระหว่างปี: {} {}".format(_TH_MEDIAN, pc(dd.median())),
+            "ปีที่ระหว่างปีเคยลง 10% ขึ้นไป แต่ยังปิดปีเป็นบวก: {} ปี".format(dip_up),
+            "ปีล่าสุด ({}): {} · ระหว่างปีลงลึกที่สุด {}".format(y1, pc(ret.iloc[-1]), pc(dd.iloc[-1])),
+        ],
+        "answer": "ค่าเฉลี่ยอยู่ที่ {}/ปี แต่มีเพียง {} จาก {} ปีที่ผลตอบแทนอยู่ใกล้ค่าเฉลี่ย ปีส่วนใหญ่ห่างจากค่าเฉลี่ยมาก".format(
+            pc(avg), near, n),
+        "limits": [_TH_PRICE_ONLY, "ปีปฏิทินเป็นเพียงการแบ่งช่วงเวลาแบบหนึ่ง ผลตอบแทนของช่วง 12 เดือนอื่นอาจแตกต่างออกไป",
+                   _TH_PAST],
+        "card": {"big": "{}/{}".format(near, n),
+                 "big_label": "ปีที่ผลตอบแทนอยู่ใกล้ค่าเฉลี่ย ({}% ถึง {}%)".format(lo, hi),
+                 "tiles": [("เฉลี่ยต่อปี", pc(avg)), ("ปีที่ติดลบ", "{}/{}".format(int((ret < 0).sum()), n)),
+                           ("ลงระหว่างปี มัธยฐาน", pc(dd.median()))],
+                 "bars_title": "จำนวนปีตามช่วงผลตอบแทน S&P 500 ค.ศ. {}–{}".format(y0, y1),
+                 "bars": _bars((label, c, "{} ปี".format(c), label == top) for label, c in counts)},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_drawdown(mk: Market, th: int) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    eps = episodes(px, th)
+    done = [e for e in eps if e["recovery"] is not None]
+    pos = {d: i for i, d in enumerate(px.index)}
+    span = (px.index[-1] - px.index[0]).days / 365.25
+    depth = pd.Series([e["depth"] for e in eps])
+    down_m = pd.Series([(pos[e["trough"]] - pos[e["peak"]]) / 21 for e in eps])
+    back_m = pd.Series([(pos[e["recovery"]] - pos[e["trough"]]) / 21 for e in done])
+    f1, f3 = fwd(px, 252), fwd(px, 756)
+    h1 = pd.Series([f1[e["hit"]] for e in eps]).dropna()
+    h3 = pd.Series([f3[e["hit"]] for e in eps]).dropna()
+    deepest = min(eps, key=lambda e: e["depth"])
+    cur = (px.iloc[-1] / px.max() - 1) * 100
+    name = "ปรับฐาน" if th < 20 else "ตลาดหมี"
+    results = [
+        "ตั้งแต่ปี 1950 S&P 500 ลงจากจุดสูงสุด {}% ขึ้นไปรวม {} ครั้ง หรือเฉลี่ยราวทุก {:.1f} ปี".format(
+            th, len(eps), span / len(eps)),
+        "ความลึก: {} {} · ลึกที่สุด {} (รอบที่เริ่มจากจุดสูงสุดเมื่อ {})".format(
+            _TH_MEDIAN, pc(depth.median(), 1), pc(deepest["depth"], 1), th_day(deepest["peak"])),
+        "ระยะเวลา ({}): ขาลงถึงจุดต่ำสุด {:.0f} เดือน · ฟื้นตัวกลับถึงจุดสูงสุดเดิม {:.0f} เดือน".format(
+            _TH_MEDIAN, down_m.median(), back_m.median()),
+    ]
+    if th < 20:
+        bear = sum(1 for e in eps if e["depth"] <= -20)
+        results.append("ใน {} ครั้งนี้ มี {} ครั้งที่ลงต่อจนถึง 20% ขึ้นไป (กลายเป็นตลาดหมี)".format(len(eps), bear))
+        answer = "การ{} {}% เกิดขึ้นราวทุก {:.1f} ปี และส่วนใหญ่ ({} จาก {} ครั้ง) ไม่ได้ลุกลามเป็นตลาดหมี".format(
+            name, th, span / len(eps), len(eps) - bear, len(eps))
+    else:
+        answer = ("ตลาดหมีเกิดขึ้น {} ครั้งในราว {:.0f} ปี และหลังถึงจุดต่ำสุด "
+                  "ใช้เวลาฟื้นตัวกลับถึงจุดสูงสุดเดิม ({}) {:.0f} เดือน").format(
+            len(eps), span, _TH_MEDIAN, back_m.median())
+    if cur > -0.05:
+        now = "ปัจจุบัน S&P 500 อยู่ที่จุดสูงสุดเดิม ({})".format(th_day(px.idxmax()))
+    else:
+        now = "ปัจจุบัน S&P 500 อยู่ต่ำกว่าจุดสูงสุด {:.1f}% (จุดสูงสุดเมื่อ {})".format(-cur, th_day(px.idxmax()))
+    results += [
+        "ซื้อในวันที่ลงถึง {}% เป็นวันแรก: 1 ปีต่อมาเฉลี่ย {} (เป็นบวก {} ของครั้ง) · 3 ปีต่อมาเฉลี่ย {}".format(
+            th, *avg_up(h1), pc(h3.mean())),
+        "เทียบกับซื้อวันใดก็ได้: 1 ปีต่อมาเฉลี่ย {} (เป็นบวก {} ของครั้ง) · 3 ปีต่อมาเฉลี่ย {}".format(
+            *avg_up(f1), pc(f3.dropna().mean())),
+        now,
+    ]
+    if eps[-1]["recovery"] is None:
+        results.append("รอบล่าสุด ซึ่งเริ่มจากจุดสูงสุดเมื่อ {} ยังไม่ฟื้นตัวกลับถึงจุดเดิม".format(th_day(eps[-1]["peak"])))
+    tail = eps[-8:]
+
+    def ep_ex(e):
+        base = "ในตอน {} {}".format(ai._TH_MONTHS[e["peak"].month - 1], e["peak"].year)
+        if th < 20:
+            base += " (ลุกลามเป็นตลาดหมี)" if e["depth"] <= -20 else " (ไม่ลุกลามเป็นตลาดหมี)"
+        det = ["S&P 500 จาก {:,.0f} ({}) ลงถึง {:,.0f} ({}) รวม {} ใช้เวลา {}".format(
+            e["peak_v"], th_day(e["peak"]), e["trough_v"], th_day(e["trough"]), pc(e["depth"], 1),
+            span_txt(pos[e["trough"]] - pos[e["peak"]]))]
+        if e["recovery"] is not None:
+            det.append("กลับถึงจุดสูงสุดเดิมเมื่อ {} หรือ {} หลังจุดต่ำสุด".format(
+                th_day(e["recovery"]), span_txt(pos[e["recovery"]] - pos[e["trough"]])))
+        if pd.notna(f1[e["hit"]]):
+            det.append("ผู้ที่ซื้อในวันแรกที่ลงถึง {}% ({}) มีผลตอบแทน 1 ปีต่อมา {}".format(
+                th, th_day(e["hit"]), pc(f1[e["hit"]])))
+        return titled(base, e["trough"]), det
+    picked = done[-1:]
+    if th < 20 and picked:
+        other = [e for e in done[:-1] if (e["depth"] <= -20) == (picked[0]["depth"] > -20)]
+        picked += other[-1:]
+    else:
+        picked = done[-2:][::-1]
+    return {
+        "key": "drawdown-{}".format(th),
+        "example": [ep_ex(e) for e in picked],
+        "question": "S&P 500 ลง {}% จากจุดสูงสุด เกิดบ่อยแค่ไหน และใช้เวลาฟื้นตัวนานเท่าใด".format(th),
+        "question_en": "How often has the S&P 500 fallen {}% or more from its high, how long did those falls "
+                       "last, and what came after?".format(th),
+        "method": ["ข้อมูล: ราคาปิดรายวันของดัชนี S&P 500 {} ถึง {}".format(th_day(px.index[0]), th_day(px.index[-1])),
+                   "นิยาม: นับเป็น 1 ครั้ง เมื่อราคาปิดต่ำกว่าจุดสูงสุดเดิมตั้งแต่ {}% ขึ้นไป "
+                   "และสิ้นสุดเมื่อดัชนีทำจุดสูงสุดใหม่".format(th),
+                   "วัดความลึก ระยะเวลาขาลง ระยะเวลาฟื้นตัว และผลตอบแทนหลังวันที่ดัชนีลงถึง {}% เป็นวันแรก".format(th)],
+        "results": results,
+        "answer": answer,
+        "limits": [_TH_PRICE_ONLY, _TH_FEW,
+                   "ผลนี้มาจากตลาดหุ้นสหรัฐฯ ซึ่งฟื้นตัวได้ทุกครั้งในอดีต ตลาดอื่นบางแห่งเคยใช้เวลาฟื้นตัวนานกว่านี้มาก",
+                   _TH_PAST],
+        "card": {"big": "{} ครั้ง".format(len(eps)),
+                 "big_label": "ที่ S&P 500 ลง {}% ขึ้นไปจากจุดสูงสุด ตั้งแต่ปี 1950".format(th),
+                 "tiles": [("ความลึก มัธยฐาน", pc(depth.median(), 1)),
+                           ("ฟื้นตัว มัธยฐาน", "{:.0f} เดือน".format(back_m.median())),
+                           ("1 ปีหลังลงถึง {}%".format(th), pc(h1.mean()))],
+                 "bars_title": "ความลึก {} ครั้งล่าสุด (เดือนที่เริ่มลง)".format(len(tail)),
+                 "bars": _bars(("{} {}".format(ai._TH_MONTHS[e["peak"].month - 1], e["peak"].year), e["depth"], pc(e["depth"], 1), e is deepest or e["recovery"] is None)
+                               for e in tail)},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+_FWD = [("1 เดือน", 21), ("3 เดือน", 63), ("6 เดือน", 126), ("1 ปี", 252)]
+
+
+def s_vix(mk: Market) -> Dict:
+    vix, px = mk("^VIX"), mk("^GSPC")
+    idx = vix.index.intersection(px.index)
+    vix, px = vix[idx], px[idx]
+    ev = first_hits(vix > 30, 60)
+    days = list(vix.index[ev])
+    results = ["ตั้งแต่ปี {} VIX ปิดเกิน 30 เป็นครั้งแรกในรอบ 60 วันทำการ รวม {} ครั้ง".format(idx[0].year, len(days))]
+    bars = []
+    stats = {}
+    for label, h in _FWD:
+        f = fwd(px, h)
+        e = f[days].dropna()
+        a, u = avg_up(e)
+        ba, bu = avg_up(f)
+        stats[h] = (a, u, ba, bu)
+        results.append("{}ต่อมา: เฉลี่ย {} · ปิดบวก {} (ทุกวัน: เฉลี่ย {} · ปิดบวก {})".format(label, a, u, ba, bu))
+        bars += [("{} · หลัง VIX>30".format(label), e.mean(), a, True), ("{} · ทุกวัน".format(label), f.dropna().mean(), ba)]
+    fut_min = px[::-1].rolling(63, min_periods=1).min()[::-1].shift(-1)
+    further = pd.Series([(fut_min[d] / px[d] - 1) * 100 for d in days]).dropna()
+    results += [
+        "ภายใน 3 เดือนหลังสัญญาณ S&P 500 ลงต่ออีก {} {} · มี {} จาก {} ครั้งที่ลงต่อเกิน 10%".format(
+            _TH_MEDIAN, pc(further.median(), 1), int((further <= -10).sum()), len(further)),
+        "สัญญาณครั้งล่าสุด: {} · ปัจจุบัน VIX ปิดที่ {:.2f} ({})".format(
+            th_day(days[-1]), vix.iloc[-1], th_day(vix.index[-1])),
+    ]
+    a1, u1, ba1, bu1 = stats[252]
+    e1 = fwd(px, 252)[days].dropna().mean()
+    b1 = fwd(px, 252).dropna().mean()
+    if e1 > b1:
+        answer = ("ในอดีต ช่วงที่ตลาดกลัวสุดขีดมักตามมาด้วยผลตอบแทนที่ดีกว่าปกติ: 1 ปีหลัง VIX เกิน 30 "
+                  "S&P 500 เฉลี่ย {} เทียบกับ {} ของทุกวัน แต่ระหว่างทางมักปรับตัวลงต่อก่อน").format(a1, ba1)
+    else:
+        answer = "ไม่ได้ดีกว่าปกติ: 1 ปีหลัง VIX เกิน 30 S&P 500 เฉลี่ย {} เทียบกับ {} ของทุกวัน".format(a1, ba1)
+    f1 = fwd(px, 252)
+
+    def vix_ex(d, tag):
+        parts = ["VIX ปิด {:.2f}".format(vix[d])]
+        if vix.index.get_loc(d) + 63 >= len(vix):
+            parts.append("ยังไม่ครบ 3 เดือน")
+        elif pd.notna(fut_min[d]):
+            low = (fut_min[d] / px[d] - 1) * 100
+            parts.append("S&P 500 ลงต่ออีก {} ภายใน 3 เดือน".format(pc(low, 1)) if low < 0
+                         else "S&P 500 ไม่ลงต่ำกว่าวันสัญญาณอีกภายใน 3 เดือน")
+        parts.append("1 ปีต่อมา {}".format(pc(f1[d])) if pd.notna(f1[d])
+                     else "ถึงปัจจุบัน {}".format(pc((px.iloc[-1] / px[d] - 1) * 100)))
+        return titled("{} ({})".format(th_day(d), tag), d), [" · ".join(parts)]
+    full = f1[days].dropna()
+    ex = [vix_ex(days[-1], "สัญญาณล่าสุด")]
+    if len(full):
+        for d, tag in ((full.idxmin(), "1 ปีต่อมาแย่ที่สุด"), (full.idxmax(), "1 ปีต่อมาดีที่สุด")):
+            if d != days[-1]:
+                ex.append(vix_ex(d, tag))
+    return {
+        "key": "vix",
+        "example": ex,
+        "question": "เมื่อตลาดกลัวสุดขีด (VIX เกิน 30) หุ้นเคลื่อนไหวอย่างไรต่อจากนั้น",
+        "question_en": "When fear spikes (the VIX first closes above 30), what has the S&P 500 done in the "
+                       "following months, and how much further did it fall first?",
+        "method": ["ข้อมูล: ราคาปิดรายวันของ VIX (ดัชนีความกลัว) และ S&P 500 {} ถึง {}".format(
+                       th_day(idx[0]), th_day(idx[-1])),
+                   "สัญญาณ: วันแรกที่ VIX ปิดเกิน 30 หลังจากไม่เกิน 30 มาอย่างน้อย 60 วันทำการ",
+                   "วัดผลตอบแทนของ S&P 500 หลังวันสัญญาณ เทียบกับการซื้อวันใดก็ได้"],
+        "results": results,
+        "answer": answer,
+        "limits": [_TH_PRICE_ONLY, _TH_FEW,
+                   "ช่วงที่ VIX สูงมักมีความผันผวนมาก ผลตอบแทนเฉลี่ยจึงไม่ได้สะท้อนความเสี่ยงระหว่างทาง", _TH_PAST],
+        "card": {"big": u1, "big_label": "ของครั้งที่ S&P 500 บวกใน 1 ปี หลัง VIX ทะลุ 30",
+                 "tiles": [("จำนวนสัญญาณ", "{} ครั้ง".format(len(days))), ("ลงต่อภายใน 3 เดือน", pc(further.median(), 1)),
+                           ("VIX ล่าสุด", "{:.2f}".format(vix.iloc[-1]))],
+                 "bars_title": "ผลตอบแทนเฉลี่ย S&P 500 หลังสัญญาณ เทียบทุกวัน",
+                 "bars": _bars(bars)},
+        "source": "VIX · S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_ath(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    ath = px >= px.cummax()
+    k = int(ath.sum())
+    rows, bars = [], []
+    for label, h in (("1 เดือน", 21), ("1 ปี", 252), ("3 ปี", 756)):
+        f = fwd(px, h)
+        a, u = avg_up(f[ath])
+        ba, bu = avg_up(f)
+        rows.append((label, a, u, ba, bu))
+        bars += [("{} · หลังจุดสูงสุดใหม่".format(label), f[ath].mean(), a, True), ("{} · ทุกวัน".format(label), f.mean(), ba)]
+    fut_min = px[::-1].rolling(252, min_periods=252).min()[::-1].shift(-1)
+    drop = (fut_min / px - 1) * 100
+    p_ath = (drop[ath].dropna() <= -10).mean()
+    p_all = (drop.dropna() <= -10).mean()
+    by_year = ath.groupby(ath.index.year).sum()
+    this_year = int(by_year.get(px.index[-1].year, 0))
+    one = rows[1]
+    gap = float(one[2].rstrip("%")) - float(one[4].rstrip("%"))
+    word = "ใกล้เคียงกับ" if abs(gap) <= 5 else ("สูงกว่า" if gap > 0 else "ต่ำกว่า")
+    results = ["ตั้งแต่ปี 1950 มีวันที่ดัชนีปิดที่จุดสูงสุดใหม่ {:,} วัน ({} ของวันทำการ)".format(k, share(ath.mean()))]
+    for label, a, u, ba, bu in rows:
+        results.append("ซื้อในวันที่ทำจุดสูงสุดใหม่ {}ต่อมา: เฉลี่ย {} · ปิดบวก {} (ทุกวัน: {} · {})".format(
+            label, a, u, ba, bu))
+    results += [
+        "โอกาสเจอการลง 10% ภายใน 1 ปี: หลังวันที่ทำจุดสูงสุดใหม่ {} · ทุกวัน {}".format(share(p_ath), share(p_all)),
+        "ปีที่ทำจุดสูงสุดใหม่มากที่สุด: {} ({} วัน) · ปี {} จนถึงปัจจุบัน: {} วัน".format(
+            int(by_year.idxmax()), int(by_year.max()), px.index[-1].year, this_year),
+        "จุดสูงสุดล่าสุด: {}".format(th_day(px.idxmax())),
+    ]
+    f1, f3 = fwd(px, 252), fwd(px, 756)
+    got1 = f1[ath].dropna()
+    ex, seen = [], set()
+    for d, tag in ((got1.index[-1], "จุดสูงสุดใหม่ล่าสุดที่ครบ 1 ปีแล้ว"),
+                   (drop[ath].dropna().idxmin(), "ก่อนการลดลงลึกที่สุดภายใน 1 ปี"),
+                   (got1.idxmin(), "1 ปีต่อมาแย่ที่สุด")):
+        if d in seen:
+            continue
+        seen.add(d)
+        det = ["1 ปีต่อมา {}".format(pc(f1[d]))]
+        if pd.notna(f3[d]):
+            det.append("3 ปีต่อมา {}".format(pc(f3[d])))
+        det.append("ถึงปัจจุบัน {}".format(pc((px.iloc[-1] / px[d] - 1) * 100)))
+        ex.append((titled("ซื้อวันที่ {} ({})".format(th_day(d), tag), d), [" · ".join(det)]))
+    return {
+        "key": "ath",
+        "example": ex,
+        "question": "ซื้อหุ้นตอนทำจุดสูงสุดตลอดกาล น่ากลัวจริงหรือไม่",
+        "question_en": "Is buying the S&P 500 on an all-time-high day worse than buying on any other day?",
+        "method": ["ข้อมูล: ราคาปิดรายวันของดัชนี S&P 500 {} ถึง {}".format(th_day(px.index[0]), th_day(px.index[-1])),
+                   "วันที่ทำจุดสูงสุดใหม่: วันที่ราคาปิดสูงที่สุดนับตั้งแต่ปี 1950 จนถึงวันนั้น",
+                   "เทียบผลตอบแทนหลังซื้อในวันที่ทำจุดสูงสุดใหม่ กับการซื้อวันใดก็ได้ และโอกาสเจอการลง 10% ภายใน 1 ปี"],
+        "results": results,
+        "answer": "ไม่น่ากลัวอย่างที่คิด: 1 ปีหลังวันที่ทำจุดสูงสุดใหม่ ตลาดปิดบวก {} ของครั้ง {}วันทั่วไปที่ปิดบวก {}".format(
+            one[2], word, one[4]),
+        "limits": [_TH_PRICE_ONLY, "วันที่ทำจุดสูงสุดใหม่มักเกิดติดกันเป็นกลุ่ม ผลจึงมาจากตลาดขาขึ้นใหญ่เพียงไม่กี่รอบ",
+                   _TH_PAST],
+        "card": {"big": one[2], "big_label": "ของครั้งที่ 1 ปีต่อมาตลาดสูงกว่า หลังซื้อวันจุดสูงสุดใหม่",
+                 "tiles": [("วันจุดสูงสุดใหม่", "{:,} วัน".format(k)), ("ลง 10% ใน 1 ปี (หลัง ATH)", share(p_ath)),
+                           ("ลง 10% ใน 1 ปี (ทุกวัน)", share(p_all))],
+                 "bars_title": "ผลตอบแทนเฉลี่ยหลังซื้อ: วันจุดสูงสุดใหม่ เทียบทุกวัน",
+                 "bars": _bars(bars)},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_big_down(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    r = (px.pct_change() * 100).dropna()
+    ev = r <= -3
+    days = list(r.index[ev])
+    k = len(days)
+    cluster = first_hits(ev, 20)
+    clustered = k - int(cluster.sum())
+    near_any = ev[::-1].rolling(21, min_periods=1).max()[::-1].astype(bool) | ev.rolling(21, min_periods=1).max().astype(bool)
+    upbig = r >= 3
+    up_near = int((upbig & near_any).sum())
+    results = ["ตั้งแต่ปี 1950 S&P 500 ลง 3% ขึ้นไปในวันเดียวรวม {} วัน ({:.1f}% ของวันทำการ)".format(
+        k, ev.mean() * 100)]
+    bars = []
+    for label, when, h in (("วันถัดไป", "วันทำการถัดไป", 1), ("1 เดือน", "1 เดือนต่อมา", 21), ("1 ปี", "1 ปีต่อมา", 252)):
+        f = fwd(px, h)
+        a, u = avg_up(f[days])
+        ba, bu = avg_up(f)
+        results.append("{}: เฉลี่ย {} · ปิดบวก {} (ทุกวัน: {} · {})".format(when, a, u, ba, bu))
+        bars += [("{} · หลังลง 3%".format(label), f[days].mean(), a, True), ("{} · ทุกวัน".format(label), f.mean(), ba)]
+    by_year = ev.groupby(ev.index.year).sum()
+    results += [
+        "{} จาก {} วัน เกิดภายใน 20 วันทำการหลังวันที่ลง 3% ครั้งก่อน (เกิดเป็นกลุ่ม)".format(clustered, k),
+        "วันที่บวก 3% ขึ้นไปมี {} วัน ในจำนวนนี้ {} วันอยู่ห่างจากวันที่ลง 3% ไม่เกิน 20 วันทำการ".format(
+            int(upbig.sum()), up_near),
+        "ปีที่เกิดมากที่สุด: {} ({} วัน) · ครั้งล่าสุด: {} ({})".format(
+            int(by_year.idxmax()), int(by_year.max()), th_day(days[-1]), pc(r[days[-1]])),
+    ]
+    f1 = fwd(px, 252)
+
+    def bd_ex(d, tag):
+        parts = ["วันนั้น {}".format(pc(r[d]))]
+        for lab, h in (("วันทำการถัดไป", 1), ("1 เดือนต่อมา", 21), ("1 ปีต่อมา", 252)):
+            v = fwd(px, h)[d]
+            if pd.notna(v):
+                parts.append("{} {}".format(lab, pc(v)))
+        return titled("{} ({})".format(th_day(d), tag), d), [" · ".join(parts)]
+    ex = [bd_ex(days[-1], "ครั้งล่าสุด")]
+    if r.idxmin() != days[-1]:
+        ex.append(bd_ex(r.idxmin(), "วันที่ลงแรงที่สุด"))
+    return {
+        "key": "big-down",
+        "example": ex,
+        "question": "หลังวันที่หุ้นลงแรง 3% ขึ้นไป ตลาดเคลื่อนไหวอย่างไรต่อ",
+        "question_en": "After the S&P 500 falls 3% or more in a day, what happened next? Do such days come "
+                       "in clusters, and where do the biggest up days happen?",
+        "method": ["ข้อมูล: ผลตอบแทนรายวันของดัชนี S&P 500 {} ถึง {}".format(th_day(px.index[0]), th_day(px.index[-1])),
+                   "สัญญาณ: ทุกวันที่ดัชนีปิดลง 3% ขึ้นไป",
+                   "วัดผลตอบแทนหลังจากนั้นเทียบกับการซื้อวันใดก็ได้ และดูว่าวันที่ลงแรงกับวันที่ขึ้นแรงเกิดใกล้กันเพียงใด"],
+        "results": results,
+        "answer": "วันที่ลงแรงมักเกิดเป็นกลุ่ม และวันที่ขึ้นแรงที่สุดก็มักเกิดในช่วงเดียวกัน ส่วน 1 ปีต่อมาตลาดเฉลี่ย {}".format(
+            pc(f1[days].mean())),
+        "limits": [_TH_PRICE_ONLY, "วันที่ลงแรงกระจุกตัวอยู่ในวิกฤตเพียงไม่กี่ครั้ง ผลเฉลี่ยจึงขึ้นกับวิกฤตเหล่านั้นมาก",
+                   _TH_PAST],
+        "card": {"big": "{} วัน".format(k), "big_label": "ที่ S&P 500 ลง 3% ขึ้นไปในวันเดียว ตั้งแต่ปี 1950",
+                 "tiles": [("มาเป็นกลุ่ม", "{}/{}".format(clustered, k)),
+                           ("วันบวก 3% ใกล้วันลงแรง", "{}/{}".format(up_near, int(upbig.sum()))),
+                           ("ปีที่เกิดมากสุด", "{} ({})".format(int(by_year.idxmax()), int(by_year.max())))],
+                 "bars_title": "ผลตอบแทนเฉลี่ยหลังวันลง 3% เทียบทุกวัน",
+                 "bars": _bars(bars)},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_ma200(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    ma = px.rolling(200).mean()
+    r = (px.pct_change() * 100)
+    above = (px.shift(1) > ma.shift(1))[ma.shift(1).notna()]
+    r = r[above.index].dropna()
+    above = above[r.index]
+    up, dn = r[above], r[~above]
+
+    def ann(x):
+        return x.mean() * 252, x.std() * np.sqrt(252)
+    ua, uv = ann(up)
+    da, dv = ann(dn)
+    best20, worst20 = r.nlargest(20).index, r.nsmallest(20).index
+    b_below, w_below = int((~above[best20]).sum()), int((~above[worst20]).sum())
+    ratio = dv / uv
+    big_up, big_dn = (up.abs() >= 2).mean(), (dn.abs() >= 2).mean()
+    now = "เหนือ" if px.iloc[-1] > ma.iloc[-1] else "ใต้"
+    # spells below the line (by the close), 20 sessions or longer
+    state = (px > ma)[ma.notna()]
+    runs = [(g.index[0], g.index[-1], len(g)) for _, g in state.groupby((state != state.shift()).cumsum())
+            if not g.iloc[0] and len(g) >= 20]
+    daily = px.pct_change() * 100
+    loc = {d: i for i, d in enumerate(px.index)}
+
+    def run_ex(run, tag):
+        a, b, n = run
+        x = daily[a:b]
+        chg = (px[b] / px.iloc[loc[a] - 1] - 1) * 100
+        ongoing = b == px.index[-1]
+        return titled("{} ({})".format("ช่วงที่เริ่ม " + th_day(a), tag), a), [
+            "อยู่ใต้เส้น {} วันทำการ ({} ถึง {}) · S&P 500 ระหว่างช่วง {}".format(
+                n, th_day(a), "ปัจจุบัน" if ongoing else th_day(b), pc(chg, 1)),
+            "ความผันผวน {:.1f}%/ปี · วันที่ขึ้นหรือลงเกิน 2%: {} วัน".format(
+                x.std() * np.sqrt(252), int((x.abs() >= 2).sum()))]
+    ex = []
+    if runs:
+        last_done = [x for x in runs if x[1] != px.index[-1]]
+        if last_done:
+            ex.append(run_ex(last_done[-1], "ครั้งล่าสุดที่จบแล้ว"))
+        longest = max(runs, key=lambda x: x[2])
+        if not last_done or longest != last_done[-1]:
+            ex.append(run_ex(longest, "ช่วงที่ยาวที่สุด"))
+    return {
+        "key": "ma200",
+        "example": ex,
+        "question": "ตลาดที่อยู่เหนือและใต้เส้นค่าเฉลี่ย 200 วัน ต่างกันเพียงใด",
+        "question_en": "How different is the S&P 500 when it trades above vs below its 200-day moving average "
+                       "(return, volatility, where the best and worst days happen)?",
+        "method": ["ข้อมูล: ผลตอบแทนรายวันของดัชนี S&P 500 {} ถึง {}".format(th_day(r.index[0]), th_day(r.index[-1])),
+                   "แบ่งทุกวันตามราคาปิดของวันก่อนหน้า ว่าอยู่เหนือหรือใต้เส้นค่าเฉลี่ย 200 วัน (ทราบได้ก่อนวันนั้น)",
+                   "เทียบผลตอบแทน (ค่าเฉลี่ยรายวัน × 252) ความผันผวนต่อปี และจำนวนวันที่ขึ้นหรือลงแรง"],
+        "results": [
+            "ช่วงเวลาที่อยู่เหนือเส้น: {} ของวันทำการ".format(share(above.mean())),
+            "เหนือเส้น: ผลตอบแทน {}/ปี · ความผันผวน {:.1f}%/ปี".format(pc(ua, 1), uv),
+            "ใต้เส้น: ผลตอบแทน {}/ปี · ความผันผวน {:.1f}%/ปี".format(pc(da, 1), dv),
+            "ความผันผวนช่วงใต้เส้นสูงกว่าช่วงเหนือเส้น {:.1f} เท่า".format(ratio),
+            "วันที่ขึ้นหรือลงเกิน 2%: {:.1f}% ของวันช่วงเหนือเส้น · {:.1f}% ของวันช่วงใต้เส้น".format(
+                big_up * 100, big_dn * 100),
+            "20 วันที่ดีที่สุด เกิดใต้เส้น {} วัน · 20 วันที่แย่ที่สุด เกิดใต้เส้น {} วัน".format(b_below, w_below),
+            "ปัจจุบัน S&P 500 อยู่{}เส้น 200 วัน ({:+.1f}%)".format(now, (px.iloc[-1] / ma.iloc[-1] - 1) * 100),
+        ],
+        "answer": ("ช่วงใต้เส้น 200 วันมีความผันผวนสูงกว่า {:.1f} เท่า "
+                   "และทั้งวันที่ดีที่สุดกับวันที่แย่ที่สุดส่วนใหญ่เกิดในช่วงนี้").format(ratio)
+        if b_below > 10 and w_below > 10 else
+        "ช่วงใต้เส้น 200 วันมีความผันผวนสูงกว่า {:.1f} เท่า และให้ผลตอบแทนเฉลี่ย {}/ปี เทียบกับ {}/ปี เมื่ออยู่เหนือเส้น".format(
+            ratio, pc(da, 1), pc(ua, 1)),
+        "limits": [_TH_PRICE_ONLY, "เส้นค่าเฉลี่ยเป็นเครื่องมือที่ตามหลังราคา จึงสะท้อนสภาพตลาดที่ผ่านมา ไม่ได้บอกทิศทางล่วงหน้า",
+                   _TH_COSTS, _TH_PAST],
+        "card": {"big": "{:.1f} เท่า".format(ratio), "big_label": "ความผันผวนช่วงใต้เส้น 200 วัน เทียบช่วงเหนือเส้น",
+                 "tiles": [("เวลาอยู่เหนือเส้น", share(above.mean())), ("20 วันดีสุด ใต้เส้น", "{}/20".format(b_below)),
+                           ("20 วันแย่สุด ใต้เส้น", "{}/20".format(w_below))],
+                 "bars_title": "ต่อปี: ผลตอบแทน (เฉลี่ยรายวัน × 252) และความผันผวน",
+                 "bars": _bars([("ผลตอบแทน · เหนือเส้น", ua, pc(ua, 1)), ("ผลตอบแทน · ใต้เส้น", da, pc(da, 1), True),
+                                ("ผันผวน · เหนือเส้น", uv, "{:.1f}%".format(uv)),
+                                ("ผันผวน · ใต้เส้น", dv, "{:.1f}%".format(dv), True)])},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_dca(mk: Market) -> Dict:
+    mm = monthly(mk("^SP500TR"), mk.before)
+    p = mm.values
+    rows = []
+    for t in range(len(p) - 12):
+        lump = (p[t + 12] / p[t] - 1) * 100
+        dca = (sum(p[t + 12] / p[t + k] for k in range(12)) / 12 - 1) * 100
+        rows.append((mm.index[t], lump, dca))
+    lump = pd.Series([r[1] for r in rows], index=[r[0] for r in rows])
+    dca = pd.Series([r[2] for r in rows], index=[r[0] for r in rows])
+    gap = lump - dca
+    n = len(rows)
+    lw = (gap > 0).mean()
+
+    def mon(per):
+        return "{} {}".format(ai._TH_MONTHS[per.month - 1], per.year)
+
+    def dca_ex(per, tag):
+        lv, dv = 12000 * (1 + lump[per] / 100), 12000 * (1 + dca[per] / 100)
+        return titled("เริ่ม {} ({})".format(mon(per), tag), per.to_timestamp() + pd.Timedelta(days=14)), [
+            "เงิน $12,000 เมื่อครบ 12 เดือน: ลงทุนก้อนเดียวมีมูลค่า {} ({}) · DCA เดือนละ $1,000 มีมูลค่า {} ({})".format(
+                money(lv), pc(lump[per]), money(dv), pc(dca[per]))]
+    ex, seen = [], set()
+    for per, tag in ((lump.index[-1], "ช่วงล่าสุด"), (gap.idxmin(), "DCA ชนะมากที่สุด"),
+                     (gap.idxmax(), "ลงทุนก้อนเดียวชนะมากที่สุด")):
+        if per not in seen:
+            seen.add(per)
+            ex.append(dca_ex(per, tag))
+    return {
+        "key": "dca",
+        "example": ex,
+        "question": "ลงทุนก้อนเดียว หรือทยอยลงทุน (DCA) แบบใดให้ผลดีกว่า",
+        "question_en": "Lump sum vs dollar-cost averaging over 12 months into the S&P 500 (dividends "
+                       "reinvested): which won more often, by how much, and which hurt less in bad years?",
+        "method": ["ข้อมูล: ดัชนี S&P 500 Total Return (นำเงินปันผลกลับไปลงทุนต่อ) รายเดือน {} ถึง {}".format(
+                       mon(mm.index[0]), mon(mm.index[-1])),
+                   "ลงทุนก้อนเดียว: ลงเงินทั้งหมดในเดือนแรก · DCA: แบ่งลงทุนเท่า ๆ กันเป็นเวลา 12 เดือน",
+                   "วัดผลเมื่อครบ 12 เดือน โดยเริ่มทุกเดือนที่เป็นไปได้ ({} ช่วงที่ซ้อนทับกัน)".format(n)],
+        "results": [
+            "ลงทุนก้อนเดียวชนะ {} ของช่วงเวลา · DCA ชนะ {}".format(share(lw), share(1 - lw)),
+            "ผลตอบแทนเฉลี่ยเมื่อครบ 12 เดือน: ลงทุนก้อนเดียว {} · DCA {}".format(pc(lump.mean()), pc(dca.mean())),
+            "ส่วนต่างที่ลงทุนก้อนเดียวชนะ: เฉลี่ย {:.2f} จุดเปอร์เซ็นต์ · {} {:.2f} จุดเปอร์เซ็นต์".format(
+                gap.mean(), _TH_MEDIAN, gap.median()),
+            "กรณีแย่ที่สุด: ลงทุนก้อนเดียว {} (เริ่ม {}) · DCA {} (เริ่ม {})".format(
+                pc(lump.min()), mon(lump.idxmin()), pc(dca.min()), mon(dca.idxmin())),
+            "โอกาสขาดทุนเมื่อครบ 12 เดือน: ลงทุนก้อนเดียว {} · DCA {}".format(
+                share((lump < 0).mean()), share((dca < 0).mean())),
+            "ช่วงที่ DCA ชนะมากที่สุด: เริ่ม {} ชนะ {:.2f} จุดเปอร์เซ็นต์".format(mon(gap.idxmin()), -gap.min()),
+        ],
+        "answer": ("ลงทุนก้อนเดียวชนะบ่อยกว่า ({}) เพราะตลาดขึ้นบ่อยกว่าลง "
+                   "แต่ DCA ช่วยลดผลขาดทุนในช่วงที่แย่ที่สุด ({} เทียบกับ {})").format(
+            share(lw), pc(dca.min()), pc(lump.min())),
+        "limits": ["เงินที่รอทยอยลงทุนไม่ได้นับดอกเบี้ย หากนับรวม ผลของ DCA จะดีขึ้นเล็กน้อย",
+                   "ทดสอบเฉพาะการทยอยลงทุน 12 เดือน และไม่ได้วัดความสบายใจของผู้ลงทุน ซึ่งมีผลต่อการถือลงทุนระยะยาว",
+                   _TH_COSTS, _TH_PAST],
+        "card": {"big": share(lw), "big_label": "ของช่วงเวลาที่ลงเงินก้อนเดียวชนะ DCA 12 เดือน",
+                 "tiles": [("ช่วงที่ทดสอบ", "{} ช่วง".format(n)), ("ขาดทุน · ก้อนเดียว", share((lump < 0).mean())),
+                           ("ขาดทุน · DCA", share((dca < 0).mean()))],
+                 "bars_title": "ผลตอบแทนเมื่อครบ 12 เดือน (รวมเงินปันผล)",
+                 "bars": _bars([("ก้อนเดียว · เฉลี่ย", lump.mean(), pc(lump.mean())),
+                                ("DCA · เฉลี่ย", dca.mean(), pc(dca.mean()), True),
+                                ("ก้อนเดียว · แย่สุด", lump.min(), pc(lump.min())),
+                                ("DCA · แย่สุด", dca.min(), pc(dca.min()), True)])},
+        "source": "S&P 500 TR · " + _TH_SRC,
+    }
+
+
+# years of the US presidential cycle: (year % 4, full name, short name)
+_PHASES = [(1, "ปีแรกหลังเลือกตั้ง", "ปีที่ 1"), (2, "ปีเลือกตั้งกลางเทอม", "ปีที่ 2 (กลางเทอม)"),
+           (3, "ปีก่อนเลือกตั้ง", "ปีที่ 3"), (0, "ปีเลือกตั้งประธานาธิบดี", "ปีที่ 4 (เลือกตั้ง)")]
+_PHASE_NAME = {ph: name for ph, name, _ in _PHASES}
+
+
+def _annual(mk: Market) -> Tuple[pd.Series, pd.Series]:
+    """Calendar-year % returns of the S&P 500 from 1950, and the month-end closes."""
+    mm = monthly(since(mk("^GSPC"), "1949-12-01"), mk.before)
+    rows = _year_parts(mm, 1950)
+    return pd.Series([r[3] for r in rows], index=[r[0] for r in rows]), mm
+
+
+def s_election(mk: Market) -> Dict:
+    ret, mm = _annual(mk)
+    y0, y1 = ret.index[0], ret.index[-1]
+    stats = [(ph, name, short, ret[ret.index % 4 == ph]) for ph, name, short in _PHASES]
+    best = max(stats, key=lambda s: s[3].mean())
+    worst = min(stats, key=lambda s: s[3].mean())
+    results = ["{} ({} ปี): เฉลี่ย {} · {} {} · ปิดบวก {}".format(
+        name, len(x), pc(x.mean()), _TH_MEDIAN, pc(x.median()), share((x > 0).mean())) for _, name, _, x in stats]
+    results.append("ทุกปีรวมกัน: เฉลี่ย {} · ปิดบวก {}".format(pc(ret.mean()), share((ret > 0).mean())))
+    bx = best[3]
+    results.append("{}ที่ปิดลบ: {} จาก {} ปี".format(best[1], int((bx < 0).sum()), len(bx)))
+    now_y = mk.before.year
+    dec = mm.get(pd.Period(year=now_y - 1, month=12, freq="M"))
+    px = mk("^GSPC")
+    if dec is not None and px.index[-1].year == now_y:
+        results.append("ปี {} เป็น{}: ตั้งแต่ต้นปีจนถึงปัจจุบัน {}".format(
+            now_y, _PHASE_NAME[now_y % 4], pc((px.iloc[-1] / dec - 1) * 100)))
+    last4 = max(y for y in ret.index if y % 4 == 0)
+    ex = [("วัฏจักรล่าสุด ({}–{})".format(last4 - 3, last4),
+           ["ปี {} ({}): {}".format(y, _PHASE_NAME[y % 4], pc(ret[y])) for y in range(last4 - 3, last4 + 1)])]
+    neg = bx[bx < 0]
+    if len(neg):
+        y = int(neg.index[-1])
+        ex.append((titled("ปี {} ({}ที่ปิดลบ)".format(y, best[1]), pd.Timestamp(y, 6, 30)),
+                   ["ผลตอบแทนทั้งปี {}".format(pc(ret[y]))]))
+    return {
+        "key": "election",
+        "example": ex,
+        "question": "ปีเลือกตั้งสหรัฐฯ มีผลต่อหุ้นจริงหรือไม่ (Presidential Cycle)",
+        "question_en": "The US presidential cycle: does the S&P 500 do better or worse in some years of the "
+                       "4-year presidential term (post-election, midterm, pre-election, election year)?",
+        "method": ["ข้อมูล: ผลตอบแทนรายปีปฏิทินของดัชนี S&P 500 ค.ศ. {}–{} ({} ปี)".format(y0, y1, len(ret)),
+                   "แบ่งแต่ละปีตามวาระประธานาธิบดีสหรัฐฯ 4 ปี โดยปีเลือกตั้งคือ 1952, 1956, ... , 2024",
+                   "เทียบผลตอบแทนเฉลี่ย ค่ามัธยฐาน และโอกาสปิดบวกของแต่ละปีในวัฏจักร"],
+        "results": results,
+        "answer": "{}ให้ผลดีที่สุดในวัฏจักร เฉลี่ย {} และปิดบวก {} ของปี ส่วน{}อ่อนแอที่สุด เฉลี่ย {}".format(
+            best[1], pc(bx.mean()), share((bx > 0).mean()), worst[1], pc(worst[3].mean())),
+        "limits": [_TH_PRICE_ONLY, "แต่ละกลุ่มมีเพียงราว 19 ปี ผลจึงอาจขึ้นกับเหตุการณ์ใหญ่เพียงไม่กี่ปี",
+                   "เป็นความสัมพันธ์ทางสถิติ ไม่ได้พิสูจน์ว่าการเมืองเป็นสาเหตุ", _TH_PAST],
+        "card": {"big": share((bx > 0).mean()),
+                 "big_label": "ของ{}ที่ S&P 500 ปิดบวก ({} จาก {} ปี)".format(best[1], int((bx > 0).sum()), len(bx)),
+                 "tiles": [(best[2], pc(bx.mean())), (worst[2], pc(worst[3].mean())), ("ทุกปี", pc(ret.mean()))],
+                 "bars_title": "ผลตอบแทนเฉลี่ยตามปีในวาระประธานาธิบดี ค.ศ. {}–{}".format(y0, y1),
+                 "bars": _bars((short, x.mean(), pc(x.mean()), ph == best[0]) for ph, _, short, x in stats)},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_bull(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    eps = episodes(px, 20)
+    pos = {d: i for i, d in enumerate(px.index)}
+    bulls = []
+    for i, e in enumerate(eps):
+        if i + 1 < len(eps):
+            end, end_v, done = eps[i + 1]["peak"], eps[i + 1]["peak_v"], True
+        elif e["recovery"] is not None:
+            seg = px[px.index > e["trough"]]
+            end, end_v, done = seg.idxmax(), seg.max(), False
+        else:
+            break
+        bulls.append({"start": e["trough"], "start_v": e["trough_v"], "end": end, "end_v": end_v, "done": done,
+                      "gain": (end_v / e["trough_v"] - 1) * 100, "yrs": (pos[end] - pos[e["trough"]]) / 252})
+    done = [b for b in bulls if b["done"]]
+    gain = pd.Series([b["gain"] for b in done])
+    yrs = pd.Series([b["yrs"] for b in done])
+    depth = pd.Series([e["depth"] for e in eps])
+    down = pd.Series([pos[e["trough"]] - pos[e["peak"]] for e in eps])
+    bear_share = down.sum() / len(px)
+    longest = max(done, key=lambda b: b["yrs"])
+    results = [
+        "ตั้งแต่ปี 1950 มีตลาดกระทิงที่จบรอบแล้ว {} รอบ".format(len(done)),
+        "ระยะเวลา: {} {:.1f} ปี · ยาวที่สุด {:.1f} ปี ({} ถึง {})".format(
+            _TH_MEDIAN, yrs.median(), longest["yrs"], th_day(longest["start"]), th_day(longest["end"])),
+        "ผลตอบแทน: {} {} · สูงที่สุด {}".format(_TH_MEDIAN, pc(gain.median(), 0), pc(gain.max(), 0)),
+        "เทียบกับตลาดหมี {} ครั้ง: {} ลง {} ใช้เวลาขาลง {}".format(
+            len(eps), _TH_MEDIAN, pc(depth.median(), 1), span_txt(int(down.median()))),
+        "สัดส่วนเวลาที่ตลาดอยู่ในช่วงขาลงของตลาดหมี (จากจุดสูงสุดถึงจุดต่ำสุด): {} ของวันทำการ".format(
+            share(bear_share)),
+    ]
+    cur = bulls[-1] if bulls else None
+    if cur and not cur["done"]:
+        results.append("ตลาดกระทิงปัจจุบันเริ่มเมื่อ {} ผ่านมาแล้ว {:.1f} ปี และขึ้นมาแล้ว {} ถึงจุดสูงสุดล่าสุด ({})".format(
+            th_day(cur["start"]), (pos[px.index[-1]] - pos[cur["start"]]) / 252, pc(cur["gain"], 0), th_day(cur["end"])))
+    else:
+        results.append("ปัจจุบันอยู่ในตลาดหมีที่เริ่มจากจุดสูงสุดเมื่อ {}".format(th_day(eps[-1]["peak"])))
+
+    def bull_ex(b, tag):
+        det = ["S&P 500 จาก {:,.0f} ({}) ขึ้นไปถึง {:,.0f} ({}) รวม {} ใช้เวลา {:.1f} ปี".format(
+            b["start_v"], th_day(b["start"]), b["end_v"], th_day(b["end"]), pc(b["gain"], 0), b["yrs"])]
+        det.append("จบรอบเมื่อเริ่มตลาดหมีครั้งถัดไป" if b["done"] else "ยังไม่จบรอบ (ยังไม่เกิดตลาดหมีครั้งใหม่)")
+        return titled("ตลาดกระทิงที่เริ่มจาก{} ({})".format(
+            "จุดต่ำสุดเมื่อ " + th_day(b["start"]), tag), b["start"]), det
+    ex = [bull_ex(longest, "ยาวที่สุด")]
+    if bulls[-1] is not longest:
+        ex.append(bull_ex(bulls[-1], "รอบล่าสุด"))
+    tail = bulls[-8:]
+    return {
+        "key": "bull",
+        "example": ex,
+        "question": "ตลาดกระทิงอยู่ได้นานแค่ไหน และขึ้นไปได้มากเท่าใด",
+        "question_en": "How long have S&P 500 bull markets lasted and how far did they go, compared with "
+                       "bear markets?",
+        "method": ["ข้อมูล: ราคาปิดรายวันของดัชนี S&P 500 {} ถึง {}".format(th_day(px.index[0]), th_day(px.index[-1])),
+                   "ตลาดหมี: ราคาปิดต่ำกว่าจุดสูงสุดเดิมตั้งแต่ 20% ขึ้นไป",
+                   "ตลาดกระทิง: จากจุดต่ำสุดของตลาดหมี ถึงจุดสูงสุดก่อนเกิดตลาดหมีครั้งถัดไป"],
+        "results": results,
+        "answer": ("ตลาดกระทิงอยู่นานกว่าตลาดหมีมาก: {} {:.1f} ปี และขึ้นไป {} "
+                   "ขณะที่ตลาดหมีลง {} ในเวลา {}").format(
+            _TH_MEDIAN, yrs.median(), pc(gain.median(), 0), pc(depth.median(), 1), span_txt(int(down.median()))),
+        "limits": [_TH_PRICE_ONLY, _TH_FEW,
+                   "เกณฑ์ 20% เป็นนิยามที่นิยมใช้ หากใช้เกณฑ์อื่น จำนวนรอบและระยะเวลาจะเปลี่ยนไป", _TH_PAST],
+        "card": {"big": "{:.1f} ปี".format(yrs.median()),
+                 "big_label": "ระยะเวลาค่ามัธยฐานของตลาดกระทิง S&P 500 ตั้งแต่ปี 1950",
+                 "tiles": [("กระทิง ขึ้น มัธยฐาน", pc(gain.median(), 0)), ("หมี ลง มัธยฐาน", pc(depth.median(), 1)),
+                           ("หมี ใช้เวลาขาลง", span_txt(int(down.median())))],
+                 "bars_title": "ผลตอบแทนของตลาดกระทิง {} รอบล่าสุด (เดือนที่เริ่ม)".format(len(tail)),
+                 "bars": _bars(("{} {}".format(ai._TH_MONTHS[b["start"].month - 1], b["start"].year), b["gain"],
+                                pc(b["gain"], 0), not b["done"]) for b in tail)},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+_YEAR_GROUPS = [("หลังปีที่ติดลบ", -999, 0), ("หลังปีที่ขึ้น 0–10%", 0, 10), ("หลังปีที่ขึ้น 10–20%", 10, 20),
+                ("หลังปีที่ขึ้นเกิน 20%", 20, 999)]
+
+
+def s_after_big_year(mk: Market) -> Dict:
+    ret, _ = _annual(mk)
+    nxt = pd.Series(ret.reindex(ret.index + 1).values, index=ret.index)
+    has = nxt.notna()
+    y0, y1 = ret.index[0], ret.index[-1]
+    rows = []
+    for label, a, b in _YEAR_GROUPS:
+        x = nxt[has & (ret >= a) & (ret < b)]
+        rows.append((label, x))
+    big = rows[-1][1]
+    allx = nxt[has]
+    results = ["{} ({} ครั้ง): ปีถัดไปเฉลี่ย {} · ปิดบวก {}".format(label, len(x), pc(x.mean()), share((x > 0).mean()))
+               for label, x in rows]
+    results.append("ทุกปีรวมกัน: ปีถัดไปเฉลี่ย {} · ปิดบวก {}".format(pc(allx.mean()), share((allx > 0).mean())))
+    two = [y for y in ret.index if ret.get(y - 1, 0) >= 20 and ret[y] >= 20 and pd.notna(nxt[y])]
+    if two:
+        t = nxt[two]
+        results.append("หลังขึ้นเกิน 20% สองปีติดกัน ({} ครั้ง): ปีที่สามเฉลี่ย {} · ปิดบวก {}".format(
+            len(t), pc(t.mean()), share((t > 0).mean())))
+    results.append("ปีล่าสุด ({}): {}".format(y1, pc(ret[y1])))
+    gap = (big > 0).mean() - (allx > 0).mean()
+    if gap >= -0.05:
+        answer = "ไม่จริงในข้อมูลชุดนี้: หลังปีที่ขึ้นเกิน 20% ปีถัดไปยังปิดบวก {} เฉลี่ย {} เทียบกับทุกปีที่ปิดบวก {}".format(
+            share((big > 0).mean()), pc(big.mean()), share((allx > 0).mean()))
+    else:
+        answer = "จริงบางส่วน: หลังปีที่ขึ้นเกิน 20% ปีถัดไปปิดบวก {} ต่ำกว่าทุกปีที่ปิดบวก {}".format(
+            share((big > 0).mean()), share((allx > 0).mean()))
+
+    def yr_ex(y, tag):
+        return titled("ปี {} ({})".format(y, tag), pd.Timestamp(y + 1, 6, 30)), [
+            "ปี {}: {} → ปี {}: {}".format(y, pc(ret[y]), y + 1, pc(nxt[y]))]
+    ex = [yr_ex(int(y), "ปีที่ขึ้นเกิน 20% ล่าสุด") for y in big.index[-1:]]
+    if len(big) > 1:
+        w = int(big.idxmin())
+        if w != big.index[-1]:
+            ex.append(yr_ex(w, "ปีถัดไปแย่ที่สุด"))
+    neg = rows[0][1]
+    if len(neg):
+        ex.append(yr_ex(int(neg.index[-1]), "ปีที่ติดลบล่าสุด"))
+    return {
+        "key": "after-big-year",
+        "example": ex,
+        "question": "หลังปีที่หุ้นขึ้นแรงเกิน 20% ปีถัดไปมักแย่จริงหรือไม่",
+        "question_en": "After a year when the S&P 500 rose more than 20%, is the next year usually weak? How "
+                       "does it compare with the years after a negative or an average year?",
+        "method": ["ข้อมูล: ผลตอบแทนรายปีปฏิทินของดัชนี S&P 500 ค.ศ. {}–{} ({} ปี)".format(y0, y1, len(ret)),
+                   "จัดกลุ่มปีตามผลตอบแทน แล้ววัดผลตอบแทนของปีถัดไป",
+                   "ดูเพิ่มเติมกรณีที่ขึ้นเกิน 20% สองปีติดกัน"],
+        "results": results,
+        "answer": answer,
+        "limits": [_TH_PRICE_ONLY, _TH_FEW, "ปีปฏิทินเป็นเพียงการแบ่งช่วงเวลาแบบหนึ่ง", _TH_PAST],
+        "card": {"big": share((big > 0).mean()),
+                 "big_label": "ของครั้งที่ปีถัดไปยังปิดบวก หลังปีที่ S&P 500 ขึ้นเกิน 20% ({} ครั้ง)".format(len(big)),
+                 "tiles": [("ปีถัดไป เฉลี่ย", pc(big.mean())), ("ทุกปี เฉลี่ย", pc(allx.mean())),
+                           ("ทุกปี ปิดบวก", share((allx > 0).mean()))],
+                 "bars_title": "ผลตอบแทนเฉลี่ยของปีถัดไป แยกตามผลของปีก่อนหน้า",
+                 "bars": _bars([(label.replace("หลังปีที่", "หลัง"), x.mean(), pc(x.mean()), label == rows[-1][0])
+                                for label, x in rows] + [("ทุกปี", allx.mean(), pc(allx.mean()))])},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+_VIX_BUCKETS = [("VIX ต่ำกว่า 12", 0, 12), ("VIX 12–20", 12, 20), ("VIX 20–30", 20, 30), ("VIX 30 ขึ้นไป", 30, 999)]
+
+
+def s_low_vix(mk: Market) -> Dict:
+    vix, px = mk("^VIX"), mk("^GSPC")
+    idx = vix.index.intersection(px.index)
+    vix, px = vix[idx], px[idx]
+    f3, f1 = fwd(px, 63), fwd(px, 252)
+    low1 = px[::-1].rolling(252, min_periods=252).min()[::-1].shift(-1)
+    drop = ((low1 / px - 1) * 100 <= -10).where(low1.notna())
+    results, rows = [], []
+    for label, a, b in _VIX_BUCKETS:
+        m = (vix >= a) & (vix < b)
+        e1 = f1[m].dropna()
+        p = drop[m].dropna().mean()
+        rows.append((label, m.mean(), e1.mean(), p))
+        results.append("{} ({} ของวันทำการ): 3 เดือนต่อมาเฉลี่ย {} · 1 ปีต่อมาเฉลี่ย {} (ปิดบวก {}) · เจอการลง 10% ภายใน 1 ปี {}".format(
+            label, share(m.mean()), pc(f3[m].dropna().mean()), pc(e1.mean()), share((e1 > 0).mean()), share(p)))
+    a1, p_all = f1.dropna().mean(), drop.dropna().mean()
+    results.append("ทุกวัน: 1 ปีต่อมาเฉลี่ย {} · เจอการลง 10% ภายใน 1 ปี {}".format(pc(a1), share(p_all)))
+    results.append("ปัจจุบัน VIX ปิดที่ {:.2f} ({})".format(vix.iloc[-1], th_day(vix.index[-1])))
+    _, low_share, low_avg, low_p = rows[0]
+    word = "ใกล้เคียงกับ" if abs(low_avg - a1) <= 1 else ("สูงกว่า" if low_avg > a1 else "ต่ำกว่า")
+    verdict = "ไม่จริงในข้อมูลชุดนี้" if low_p <= p_all else "จริงบางส่วน"
+    answer = "{}: 1 ปีหลังวันที่ VIX ต่ำกว่า 12 S&P 500 เฉลี่ย {} {}ทุกวันที่ {} และเจอการลง 10% ภายใน 1 ปี {} เทียบกับ {}".format(
+        verdict, pc(low_avg), word, pc(a1), share(low_p), share(p_all))
+
+    def vx_ex(d, tag):
+        parts = ["VIX ปิด {:.2f}".format(vix[d])]
+        pos = vix.index.get_loc(d)
+        if pos + 63 < len(vix):
+            m3 = (px.iloc[pos + 1:pos + 64].min() / px[d] - 1) * 100
+            parts.append("จุดต่ำสุดใน 3 เดือนต่อมา {}".format(pc(min(m3, 0.0), 1)))
+        parts.append("1 ปีต่อมา {}".format(pc(f1[d])) if pd.notna(f1[d])
+                     else "ถึงปัจจุบัน {}".format(pc((px.iloc[-1] / px[d] - 1) * 100)))
+        return titled("{} ({})".format(th_day(d), tag), d), [" · ".join(parts)]
+    ex = [vx_ex(vix.idxmin(), "VIX ต่ำที่สุดในข้อมูล")]
+    lows = vix[vix < 12]
+    if len(lows) and lows.index[-1] != vix.idxmin():
+        ex.append(vx_ex(lows.index[-1], "ครั้งล่าสุดที่ VIX ต่ำกว่า 12"))
+    return {
+        "key": "low-vix",
+        "example": ex,
+        "question": "VIX ต่ำมาก ตลาดประมาทเกินไปจริงหรือไม่",
+        "question_en": "When the VIX is very low (below 12), is the market 'too complacent'? What did the S&P 500 "
+                       "do next, compared with times of normal or high fear?",
+        "method": ["ข้อมูล: ราคาปิดรายวันของ VIX (ดัชนีความกลัว) และ S&P 500 {} ถึง {}".format(
+                       th_day(idx[0]), th_day(idx[-1])),
+                   "แบ่งทุกวันตามระดับ VIX: ต่ำกว่า 12, 12–20, 20–30 และ 30 ขึ้นไป",
+                   "วัดผลตอบแทน S&P 500 หลังจากนั้น และโอกาสเจอการลง 10% ภายใน 1 ปี"],
+        "results": results,
+        "answer": answer,
+        "limits": [_TH_PRICE_ONLY, "วันที่ VIX ต่ำมักเกิดติดกันเป็นช่วงยาว ผลจึงมาจากไม่กี่ช่วงเวลา", _TH_PAST],
+        "card": {"big": share(low_share), "big_label": "ของวันทำการที่ VIX ปิดต่ำกว่า 12",
+                 "tiles": [("1 ปีหลัง VIX<12", pc(low_avg)), ("1 ปี ทุกวัน", pc(a1)),
+                           ("ลง 10% ใน 1 ปี (VIX<12)", share(low_p))],
+                 "bars_title": "ผลตอบแทนเฉลี่ย 1 ปีต่อมา แยกตามระดับ VIX",
+                 "bars": _bars((label, avg, pc(avg), i == 0) for i, (label, _, avg, _) in enumerate(rows))},
+        "source": "VIX · S&P 500 · " + _TH_SRC,
+    }
+
+
+def _cagr(a: float, b: float, sessions: int) -> float:
+    return ((b / a) ** (252 / sessions) - 1) * 100
+
+
+def s_dividends(mk: Market) -> Dict:
+    tr, gs = mk("^SP500TR"), mk("^GSPC")
+    idx = tr.index.intersection(gs.index)
+    tr, gs = tr[idx], gs[idx]
+    n = len(idx) - 1
+    cp, ct = _cagr(gs.iloc[0], gs.iloc[-1], n), _cagr(tr.iloc[0], tr.iloc[-1], n)
+    vp, vt = 10000 * gs.iloc[-1] / gs.iloc[0], 10000 * tr.iloc[-1] / tr.iloc[0]
+    from_div = (vt - vp) / (vt - 10000)
+    decades = []
+    for y in range(1990, idx[-1].year + 1, 10):
+        seg = idx[(idx >= pd.Timestamp(y - 1, 12, 31)) & (idx < pd.Timestamp(y + 10, 1, 1))]
+        if len(seg) < 252:
+            continue
+        a, b = seg[0], seg[-1]
+        label = "ค.ศ. {}–{}".format(y, min(y + 9, b.year)) if y + 9 <= b.year else "ค.ศ. {}–ปัจจุบัน".format(y)
+        decades.append((label, a, b, _cagr(gs[a], gs[b], len(seg) - 1), _cagr(tr[a], tr[b], len(seg) - 1)))
+    ye_p = gs.groupby(gs.index.year).last()
+    ye_t = tr.groupby(tr.index.year).last()
+    yp, yt = (ye_p.pct_change() * 100).dropna(), (ye_t.pct_change() * 100).dropna()
+    yp, yt = yp[yp.index < mk.before.year], yt[yt.index < mk.before.year]
+    saved = int(((yp < 0) & (yt >= 0)).sum())
+    results = [
+        "เงิน $10,000 ตั้งแต่ {} ถึง {}: ไม่รวมเงินปันผล {} · รวมเงินปันผล {}".format(
+            th_day(idx[0]), th_day(idx[-1]), money(vp), money(vt)),
+        "ผลตอบแทนเฉลี่ยต่อปี: ราคาอย่างเดียว {} · รวมเงินปันผล {} (ต่างกัน {:.2f} จุดเปอร์เซ็นต์ต่อปี)".format(
+            pc(cp), pc(ct), ct - cp),
+        "สัดส่วนของกำไรรวมที่มาจากเงินปันผลและการนำไปลงทุนต่อ: {}".format(share(from_div)),
+    ] + ["{}: ราคา {}/ปี · รวมเงินปันผล {}/ปี".format(label, pc(p), pc(t)) for label, _, _, p, t in decades] + [
+        "ปีที่ราคาติดลบแต่ผลตอบแทนรวมเงินปันผลไม่ติดลบ: {} ปี".format(saved)]
+    worst = min(decades, key=lambda d: d[3])
+    ex = [(titled("{} (ทศวรรษที่ราคาแย่ที่สุด)".format(worst[0]), worst[1] + pd.Timedelta(days=400)), [
+        "เงิน $10,000: ไม่รวมเงินปันผลมีมูลค่า {} · รวมเงินปันผลมีมูลค่า {}".format(
+            money(10000 * gs[worst[2]] / gs[worst[1]]), money(10000 * tr[worst[2]] / tr[worst[1]]))])]
+    a10 = idx[max(0, len(idx) - 1 - 2520)]
+    ex.append(("10 ปีล่าสุด ({} ถึง {})".format(th_day(a10), th_day(idx[-1])), [
+        "เงิน $10,000: ไม่รวมเงินปันผลมีมูลค่า {} · รวมเงินปันผลมีมูลค่า {}".format(
+            money(10000 * gs.iloc[-1] / gs[a10]), money(10000 * tr.iloc[-1] / tr[a10]))]))
+    return {
+        "key": "dividends",
+        "example": ex,
+        "question": "เงินปันผลสำคัญแค่ไหนต่อผลตอบแทนระยะยาว",
+        "question_en": "How much of the S&P 500's long-run return comes from reinvested dividends?",
+        "method": ["ข้อมูล: ดัชนี S&P 500 (ราคาอย่างเดียว) และ S&P 500 Total Return (นำเงินปันผลกลับไปลงทุนต่อ) "
+                   "{} ถึง {}".format(th_day(idx[0]), th_day(idx[-1])),
+                   "เทียบเงิน $10,000 และผลตอบแทนเฉลี่ยต่อปีของทั้งสองดัชนี",
+                   "แยกดูรายทศวรรษ และนับปีที่เงินปันผลช่วยให้ไม่ขาดทุน"],
+        "results": results,
+        "answer": "เงินปันผลที่นำกลับไปลงทุนต่อเพิ่มผลตอบแทนราว {:.2f} จุดเปอร์เซ็นต์ต่อปี ทำให้เงินปลายทางมากกว่า {:.1f} เท่า".format(
+            ct - cp, vt / vp),
+        "limits": ["ข้อมูลรวมเงินปันผลเริ่มปี 1988 ในอดีตก่อนหน้านั้นอัตราเงินปันผลสูงกว่านี้ บทบาทของเงินปันผลจึงเคยมากกว่านี้",
+                   "โดยทั่วไปนักลงทุนไทยที่ถือหุ้นสหรัฐฯ ถูกหักภาษีเงินปันผล ณ ที่จ่าย 15% ผลจริงจึงต่ำกว่าตัวเลขนี้",
+                   _TH_COSTS, _TH_PAST],
+        "card": {"big": "+{:.2f}%".format(ct - cp), "big_label": "ผลตอบแทนต่อปีที่เพิ่มขึ้นจากเงินปันผล (จุดเปอร์เซ็นต์)",
+                 "tiles": [("$10,000 ราคาอย่างเดียว", money(vp)), ("$10,000 รวมปันผล", money(vt)),
+                           ("กำไรที่มาจากปันผล", share(from_div))],
+                 "bars_title": "ผลตอบแทนต่อปีรายทศวรรษ: ราคาอย่างเดียว เทียบรวมเงินปันผล",
+                 "bars": _bars([row for label, _, _, p, t in decades
+                                for row in (("{} · ราคา".format(label.replace("ค.ศ. ", "")), p, pc(p)),
+                                            ("{} · รวมปันผล".format(label.replace("ค.ศ. ", "")), t, pc(t), True))])},
+        "source": "S&P 500 · S&P 500 TR · " + _TH_SRC,
+    }
+
+
+def s_death_cross(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    m50, m200 = px.rolling(50).mean(), px.rolling(200).mean()
+    ok = m200.notna()
+    above = (m50 > m200) & ok
+    prev = above.shift(1, fill_value=False)
+    ok_prev = ok.shift(1, fill_value=False)
+    death = prev & ~above & ok & ok_prev
+    golden = ~prev & above & ok & ok_prev
+    days, gdays = list(px.index[death]), list(px.index[golden])
+    low6 = px[::-1].rolling(126, min_periods=126).min()[::-1].shift(-1)
+    further = ((low6 / px - 1) * 100)[days].dropna()
+    hi1 = px.rolling(252, min_periods=1).max()
+    already = ((px / hi1 - 1) * 100)[days]
+    pos = {d: i for i, d in enumerate(px.index)}
+    gpos = [pos[g] for g in gdays]
+    whip = sum(1 for d in days if any(0 < g - pos[d] <= 63 for g in gpos))
+    results = ["ตั้งแต่ปี 1950 เกิด Death Cross {} ครั้ง และ Golden Cross {} ครั้ง".format(len(days), len(gdays)),
+               "ณ วันที่เกิด Death Cross ดัชนีลงจากจุดสูงสุดในรอบ 1 ปีมาแล้ว {} {}".format(_TH_MEDIAN, pc(already.median(), 1))]
+    bars = []
+    stats = {}
+    for label, h in (("1 เดือน", 21), ("6 เดือน", 126), ("1 ปี", 252)):
+        f = fwd(px, h)
+        a, u = avg_up(f[days])
+        ga, gu = avg_up(f[gdays])
+        ba, bu = avg_up(f)
+        stats[h] = (f[days].dropna().mean(), f.dropna().mean(), a, u, ba)
+        results.append("{}ต่อมา: หลัง Death Cross เฉลี่ย {} (ปิดบวก {}) · หลัง Golden Cross {} · ทุกวัน {}".format(
+            label, a, u, ga, ba))
+        bars += [("{} · หลัง Death Cross".format(label), f[days].mean(), a, True),
+                 ("{} · ทุกวัน".format(label), f.mean(), ba)]
+    k10 = int((further <= -10).sum())
+    results += ["ภายใน 6 เดือนหลัง Death Cross ลงต่อเกิน 10%: {} จาก {} ครั้ง".format(k10, len(further)),
+                "Death Cross ที่กลับเป็น Golden Cross ภายใน 3 เดือน (สัญญาณหลอก): {} จาก {} ครั้ง".format(whip, len(days)),
+                "ปัจจุบันเส้น 50 วันอยู่{}เส้น 200 วัน".format("เหนือ" if above.iloc[-1] else "ใต้")]
+    e1, b1, a1, u1, ba1 = stats[252]
+    if e1 >= b1 - 2:
+        answer = ("ไม่ใช่สัญญาณขายที่เชื่อถือได้: 1 ปีหลัง Death Cross S&P 500 เฉลี่ย {} (ปิดบวก {}) เทียบกับทุกวัน {} "
+                  "และลงต่อเกิน 10% เพียง {} จาก {} ครั้ง").format(a1, u1, ba1, k10, len(further))
+    else:
+        answer = ("เป็นสัญญาณเตือนได้บ้าง: 1 ปีหลัง Death Cross S&P 500 เฉลี่ย {} ต่ำกว่าทุกวันที่ {} "
+                  "และลงต่อเกิน 10% {} จาก {} ครั้ง").format(a1, ba1, k10, len(further))
+    f6, f1 = fwd(px, 126), fwd(px, 252)
+
+    def dc_ex(d, tag):
+        parts = ["ณ วันนั้นลงจากจุดสูงสุดในรอบ 1 ปีแล้ว {}".format(pc(already[d], 1))]
+        if pd.notna(f6[d]):
+            parts.append("6 เดือนต่อมา {}".format(pc(f6[d])))
+        parts.append("1 ปีต่อมา {}".format(pc(f1[d])) if pd.notna(f1[d])
+                     else "ถึงปัจจุบัน {}".format(pc((px.iloc[-1] / px[d] - 1) * 100)))
+        return titled("{} ({})".format(th_day(d), tag), d), [" · ".join(parts)]
+    ex, seen = [], set()
+    picks = [(days[-1], "ครั้งล่าสุด")]
+    if len(further):
+        picks += [(further.idxmin(), "ลงต่อมากที่สุด"), (f6[days].dropna().idxmax(), "สัญญาณหลอกที่ชัดที่สุด")]
+    for d, tag in picks:
+        if d not in seen:
+            seen.add(d)
+            ex.append(dc_ex(d, tag))
+    return {
+        "key": "death-cross",
+        "example": ex,
+        "question": "Death Cross (เส้น 50 วันตัดลงใต้เส้น 200 วัน) เป็นสัญญาณขายจริงหรือไม่",
+        "question_en": "Is the 'death cross' (the 50-day average crossing below the 200-day average) a reliable "
+                       "sell signal for the S&P 500? How did it compare with the golden cross and with any day?",
+        "method": ["ข้อมูล: ราคาปิดรายวันของดัชนี S&P 500 {} ถึง {}".format(th_day(px.index[0]), th_day(px.index[-1])),
+                   "Death Cross: วันที่เส้นค่าเฉลี่ย 50 วันตัดลงใต้เส้นค่าเฉลี่ย 200 วัน · Golden Cross: ตัดขึ้น",
+                   "วัดผลตอบแทนหลังสัญญาณ เทียบกับการซื้อวันใดก็ได้ และนับสัญญาณหลอก"],
+        "results": results,
+        "answer": answer,
+        "limits": [_TH_PRICE_ONLY, "สัญญาณจากเส้นค่าเฉลี่ยมาช้ากว่าราคาเสมอ เพราะคำนวณจากราคาในอดีต",
+                   _TH_COSTS, _TH_PAST],
+        "card": {"big": "{}/{}".format(k10, len(further)),
+                 "big_label": "ครั้งที่ S&P 500 ลงต่อเกิน 10% ภายใน 6 เดือนหลัง Death Cross",
+                 "tiles": [("จำนวน Death Cross", "{} ครั้ง".format(len(days))),
+                           ("ลงมาแล้วก่อนสัญญาณ", pc(already.median(), 1)),
+                           ("สัญญาณหลอก (3 เดือน)", "{}/{}".format(whip, len(days)))],
+                 "bars_title": "ผลตอบแทนเฉลี่ยหลัง Death Cross เทียบทุกวัน",
+                 "bars": _bars(bars)},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def _worst_fall(px: pd.Series) -> Dict:
+    """The deepest fall below a past high: peak, trough, depth %, recovery (None while below)."""
+    dd = px / px.cummax() - 1
+    trough = dd.idxmin()
+    peak = px[:trough].idxmax()
+    back = px[(px.index > trough) & (px >= px[peak])]
+    return {"peak": peak, "trough": trough, "depth": dd.min() * 100, "recovery": back.index[0] if len(back) else None}
+
+
+def s_nasdaq(mk: Market) -> Dict:
+    nq, gs = mk("^IXIC"), mk("^GSPC")
+    idx = nq.index.intersection(gs.index)
+    nq, gs = nq[idx], gs[idx]
+    n = len(idx) - 1
+    cn, cs = _cagr(nq.iloc[0], nq.iloc[-1], n), _cagr(gs.iloc[0], gs.iloc[-1], n)
+    vn = nq.pct_change().std() * np.sqrt(252) * 100
+    vs = gs.pct_change().std() * np.sqrt(252) * 100
+    wn, ws = _worst_fall(nq), _worst_fall(gs)
+    bn, bs = len(episodes(nq, 20)), len(episodes(gs, 20))
+    yn = (nq.groupby(nq.index.year).last().pct_change() * 100).dropna()
+    ys = (gs.groupby(gs.index.year).last().pct_change() * 100).dropna()
+    yn, ys = yn[yn.index < mk.before.year], ys[ys.index < mk.before.year]
+    r10 = (fwd(nq, 2520) - fwd(gs, 2520)).dropna()
+
+    def back_txt(w):
+        if w["recovery"] is None:
+            return "ยังไม่กลับถึงจุดเดิม"
+        return "ใช้เวลา {:.0f} ปีกว่าจะกลับถึงจุดเดิม ({})".format(
+            (w["recovery"] - w["peak"]).days / 365.25, th_day(w["recovery"]))
+    results = [
+        "ผลตอบแทนเฉลี่ยต่อปี: Nasdaq {} · S&P 500 {}".format(pc(cn), pc(cs)),
+        "ความผันผวนต่อปี: Nasdaq {:.1f}% · S&P 500 {:.1f}% (สูงกว่า {:.1f} เท่า)".format(vn, vs, vn / vs),
+        "ลงลึกที่สุด: Nasdaq {} ({} ถึง {}) {}".format(pc(wn["depth"], 1), th_day(wn["peak"]), th_day(wn["trough"]),
+                                                      back_txt(wn)),
+        "ลงลึกที่สุด: S&P 500 {} ({} ถึง {}) {}".format(pc(ws["depth"], 1), th_day(ws["peak"]), th_day(ws["trough"]),
+                                                       back_txt(ws)),
+        "จำนวนครั้งที่ลง 20% ขึ้นไป: Nasdaq {} ครั้ง · S&P 500 {} ครั้ง".format(bn, bs),
+        "ปีที่แย่ที่สุด: Nasdaq {} ({}) · S&P 500 {} ({})".format(pc(yn.min()), yn.idxmin(), pc(ys.min()), ys.idxmin()),
+        "ถือครบ 10 ปี Nasdaq ชนะ S&P 500: {} ของช่วงเวลา".format(share((r10 > 0).mean())),
+    ]
+
+    def fall_ex(w, tag):
+        p, t = w["peak"], w["trough"]
+        det = ["Nasdaq จาก {:,.0f} ({}) ลงถึง {:,.0f} ({}) รวม {} · S&P 500 ช่วงเดียวกัน {}".format(
+            nq[p], th_day(p), nq[t], th_day(t), pc((nq[t] / nq[p] - 1) * 100, 1), pc((gs[t] / gs[p] - 1) * 100, 1))]
+        if w["recovery"] is not None:
+            yrs = (w["recovery"] - p).days / 365.25
+            det.append("Nasdaq กลับถึงจุดเดิมเมื่อ {} รวม {} จากจุดสูงสุด".format(
+                th_day(w["recovery"]), "{:.1f} ปี".format(yrs) if yrs >= 1 else "{:.0f} เดือน".format(yrs * 12)))
+        return titled("ช่วงที่เริ่ม {} ({})".format(th_day(p), tag), t), det
+    ex = [fall_ex(wn, "ลงลึกที่สุด")]
+    eps = [e for e in episodes(nq, 20) if e["recovery"] is not None and e["peak"] != wn["peak"]]
+    if eps:
+        e = eps[-1]
+        ex.append(fall_ex({"peak": e["peak"], "trough": e["trough"], "recovery": e["recovery"]}, "รอบล่าสุดที่จบแล้ว"))
+    return {
+        "key": "nasdaq",
+        "example": ex,
+        "question": "หุ้นเทค (Nasdaq) เสี่ยงกว่า S&P 500 แค่ไหน",
+        "question_en": "How much riskier has the tech-heavy Nasdaq Composite been than the S&P 500, and did the "
+                       "extra return make up for it?",
+        "method": ["ข้อมูล: ราคาปิดรายวันของดัชนี Nasdaq Composite และ S&P 500 {} ถึง {}".format(
+                       th_day(idx[0]), th_day(idx[-1])),
+                   "เทียบผลตอบแทนต่อปี ความผันผวน การลดลงลึกที่สุด และเวลาที่ใช้ฟื้นตัว",
+                   "ดูว่าเมื่อถือครบ 10 ปี ดัชนีใดให้ผลดีกว่าบ่อยกว่า"],
+        "results": results,
+        "answer": "Nasdaq ให้ผลตอบแทนสูงกว่า ({}/ปี เทียบกับ {}/ปี) แต่ผันผวนกว่า {:.1f} เท่า และเคยลงลึกถึง {}".format(
+            pc(cn), pc(cs), vn / vs, pc(wn["depth"], 1)),
+        "limits": ["ใช้ราคาดัชนีซึ่งไม่รวมเงินปันผลทั้งคู่", "ดัชนีเปลี่ยนสมาชิกตลอดเวลา บริษัทที่ล้มหายไปถูกแทนที่ด้วยบริษัทที่เติบโต",
+                   "ผลของ Nasdaq ในอดีตมาจากบริษัทเทคโนโลยีเพียงกลุ่มหนึ่ง", _TH_PAST],
+        "card": {"big": pc(wn["depth"], 1),
+                 "big_label": "การลดลงลึกที่สุดของ Nasdaq ({}–{})".format(wn["peak"].year, wn["trough"].year),
+                 "tiles": [("Nasdaq ต่อปี", pc(cn)), ("S&P 500 ต่อปี", pc(cs)), ("ผันผวนกว่า", "{:.1f} เท่า".format(vn / vs))],
+                 "bars_title": "Nasdaq เทียบ S&P 500 ตั้งแต่ปี {}".format(idx[0].year),
+                 "bars": _bars([("ผลตอบแทน/ปี · Nasdaq", cn, pc(cn), True), ("ผลตอบแทน/ปี · S&P 500", cs, pc(cs)),
+                                ("ผันผวน/ปี · Nasdaq", vn, "{:.1f}%".format(vn), True),
+                                ("ผันผวน/ปี · S&P 500", vs, "{:.1f}%".format(vs)),
+                                ("ลงลึกสุด · Nasdaq", wn["depth"], pc(wn["depth"], 1), True),
+                                ("ลงลึกสุด · S&P 500", ws["depth"], pc(ws["depth"], 1))])},
+        "source": "Nasdaq Composite · S&P 500 · " + _TH_SRC,
+    }
+
+
+STUDIES: Dict[str, Callable[[Market], Dict]] = {
+    **{"month-{}".format(m): (lambda mk, m=m: s_month(mk, m)) for m in range(1, 13)},
+    "santa": s_santa, "january": s_january, "sell-in-may": s_sell_in_may,
+    "weekday": s_weekday, "best-days": s_best_days, "holding": s_holding, "annual": s_annual,
+    "drawdown-10": lambda mk: s_drawdown(mk, 10), "drawdown-20": lambda mk: s_drawdown(mk, 20),
+    "vix": s_vix, "ath": s_ath, "big-down": s_big_down, "ma200": s_ma200, "dca": s_dca,
+    "election": s_election, "bull": s_bull, "after-big-year": s_after_big_year, "low-vix": s_low_vix,
+    "dividends": s_dividends, "death-cross": s_death_cross, "nasdaq": s_nasdaq,
+}
+# in turn on the weeks without a market event or a seasonal study (about 37
+# a year: with 18 studies each comes 2 or 3 times a year)
+EVERGREEN = ["holding", "election", "best-days", "death-cross", "annual", "dividends", "drawdown-10", "low-vix",
+             "dca", "bull", "weekday", "nasdaq", "ath", "after-big-year", "big-down", "ma200", "drawdown-20", "vix"]
+_ROTATION_START = date(2026, 11, 30)  # a Monday: week 0 of the rotation
+
+
+# --- which study -------------------------------------------------------------
+RECENT_WEEKS = 8  # a study posted in the last 8 weeks is skipped
+_EVENT_ORDER = ["drawdown-20", "drawdown-10", "vix", "big-down", "ath"]
+
+
+def _event_days(mk: Market) -> Dict[str, Dict]:
+    """For each market-event study, {session: why} of the days it fires on.
+    Each day only depends on the sessions up to it, so the same table serves
+    every past week. Cached on the Market."""
+    got = mk.memo.get("events")
+    if got is not None:
+        return got
+    px = since(mk("^GSPC"), "1950-01-01")
+    got = {}
+    for th in (20, 10):
+        got["drawdown-{}".format(th)] = {
+            e["hit"]: "S&P 500 first closed {}% below its high on {}".format(th, e["hit"].date())
+            for e in episodes(px, th)}
+    try:
+        vix = mk("^VIX")
+        got["vix"] = {d: "VIX first closed above 30 on {}".format(d.date()) for d in vix.index[first_hits(vix > 30, 60)]}
+    except (RuntimeError, requests.RequestException, ValueError) as exc:
+        print("[{}] VIX check skipped: {}".format(WHO, exc))
+        got["vix"] = {}
+    r = px.pct_change() * 100
+    got["big-down"] = {d: "S&P 500 fell {:.2f}% on {}".format(r[d], d.date()) for d in r.index[r <= -3]}
+    got["ath"] = {e["recovery"]: "S&P 500 made a new high on {} after a {:.1f}% fall".format(
+        e["recovery"].date(), e["depth"]) for e in episodes(px, 10) if e["recovery"] is not None}
+    mk.memo["events"] = got
+    return got
+
+
+def events(mk: Market, mon: date) -> List[Tuple[str, str]]:
+    """(study, why) of the market events before the week of Monday `mon` (its
+    last 5 sessions, within 10 days), most important first."""
+    idx = mk("^GSPC").index
+    recent = [d for d in idx[idx < pd.Timestamp(mon)][-5:] if d >= pd.Timestamp(mon - timedelta(days=10))]
+    table = _event_days(mk)
+    out = []
+    for key in _EVENT_ORDER:
+        hit = [d for d in recent if d in table[key]]
+        if hit:
+            out.append((key, table[key][hit[0]]))
+    return out
+
+
+def seasonal(day: date) -> Optional[str]:
+    """The seasonal study of the week (Monday to Sunday) of `day`, or None."""
+    mon = day - timedelta(days=day.weekday())
+    for i in range(7):
+        d = mon + timedelta(days=i)
+        if d.day == 1:
+            return "month-{}".format(d.month)
+    for month, first, key in ((12, 15, "santa"), (2, 8, "january"), (5, 8, "sell-in-may")):
+        if mon.month == month and first <= mon.day <= first + 6:
+            return key
+    return None
+
+
+def plan(day: date, mk: Market) -> List[Tuple[date, str, str]]:
+    """(Monday, study, why) of every week from the rotation's start to the week
+    of `day`, replayed with the market data of each week. Each week: a market
+    event, else the seasonal study, else the next study of the rotation; a study
+    posted in the last RECENT_WEEKS weeks is skipped (the next one of its kind
+    is taken). Only rotation weeks move the rotation on."""
+    target = day - timedelta(days=day.weekday())
+    week, hist, ptr = min(_ROTATION_START, target), [], 0
+    try:
+        _event_days(mk)
+        check = True
+    except (RuntimeError, requests.RequestException, ValueError) as exc:
+        print("[{}] market-event check skipped: {}".format(WHO, exc))
+        check = False
+    while week <= target:
+        recent = {k for m, k, _ in hist if (week - m).days <= 7 * RECENT_WEEKS}
+        cands = events(mk, week) if check else []
+        got = next(((k, why) for k, why in cands if k not in recent), None)
+        skipped = [k for k, _ in cands if k in recent]
+        if got is None:
+            s = seasonal(week)
+            if s and s not in recent:
+                got = (s, "seasonal study of the week")
+            elif s:
+                skipped.append(s)
+        if got is None:
+            n = len(EVERGREEN)
+            i = next((i for i in range(n) if EVERGREEN[(ptr + i) % n] not in recent), 0)
+            skipped += [EVERGREEN[(ptr + j) % n] for j in range(i)]
+            got = (EVERGREEN[(ptr + i) % n], "evergreen rotation")
+            ptr = (ptr + i + 1) % n
+        why = got[1]
+        if skipped:
+            why += "; skipped (posted in the last {} weeks): {}".format(RECENT_WEEKS, ", ".join(dict.fromkeys(skipped)))
+        hist.append((week, got[0], why))
+        week += timedelta(weeks=1)
+    return hist
+
+
+def pick(day: date, mk: Market) -> Tuple[str, str]:
+    """(study, why) for the post of `day`."""
+    return plan(day, mk)[-1][1:]
+
+
+# --- AI ------------------------------------------------------------------------
+def _numbers_ok(text: str, allowed: set) -> bool:
+    """Every number in `text` is in the study's own text; small whole numbers
+    (1-12, not a percent) are fine too ("3 เดือน", "2 ช่วง"). A number in Thai
+    words with a unit ("หนึ่งปี", "สองเท่า") can't be checked, so it fails."""
+    if _TH_NUM_WORD.search(text):
+        return False
+    for m in _NUM.finditer(text):
+        n = m.group()
+        if n in allowed:
+            continue
+        pct = text[m.end():m.end() + 1] == "%"
+        if not pct and "." not in n and int(n) <= 12:
+            continue
+        return False
+    return True
+
+
+def ask_ai(st: Dict) -> Optional[Dict]:
+    """The AI's hook, insights, takeaway and question, or None."""
+    key = config.GEMINI_API_KEY
+    if not key:
+        print("[{}] GEMINI_API_KEY not set; the post has the study's own text only".format(WHO))
+        return None
+    examples = example_lines(st.get("example") or [])
+    own = "\n".join([st["question"], st["answer"]] + st["method"] + st["results"] + examples + st["limits"])
+    allowed = set(_NUM.findall(own))
+    prompt = PROOF_PROMPT.format(
+        lang=config.AI_SOCIAL_LANG, icons=", ".join(ai._ICONS), question=st["question_en"],
+        method="\n".join("- " + x for x in st["method"]), results="\n".join("- " + x for x in st["results"]),
+        answer=st["answer"], limits="\n".join("- " + x for x in st["limits"]),
+        examples="\n".join(examples) or "-")
+
+    def line(s, what):
+        s = ai._social_line(s)
+        if s and not _numbers_ok(s, allowed):
+            print("[{}] {} dropped (a number not in the study): {}".format(WHO, what, s[:90]))
+            return ""
+        return s if s and ai._lang_ok(s) else ""
+    best = None
+    for attempt in (1, 2):
+        out, model = ai._ask(key, prompt)
+        raw = out.get("social", out) if isinstance(out, dict) else None
+        if not isinstance(raw, dict):
+            print("[{}] AI attempt {}: no answer".format(WHO, attempt))
+            continue
+        hook = line(raw.get("hook"), "hook")
+        if not hook:
+            print("[{}] AI attempt {}: no usable hook".format(WHO, attempt))
+            continue
+        insights = []
+        for i, x in enumerate(raw.get("insights") or [], 1):
+            if isinstance(x, dict):
+                t, b = line(x.get("title"), "insight {} title".format(i)), line(x.get("text"), "insight {}".format(i))
+                if t and b:
+                    insights.append((t, b))
+        got = {"hook": hook,
+               "hook_icon": ai._ICONS.get(str(raw.get("hook_icon") or "").strip().lower(), "\U0001f9ea"),
+               "subhook": line(raw.get("subhook"), "subhook"), "insights": insights[:5],
+               "takeaway": line(raw.get("takeaway"), "takeaway"),
+               "question": line(raw.get("question"), "question"),
+               "hashtags": raw.get("hashtags") or [], "hashtags_en": raw.get("hashtags_en") or [], "model": model}
+        if best is None or len(got["insights"]) > len(best["insights"]):
+            best = got
+        if len(insights) >= 3:
+            break
+        print("[{}] AI attempt {}: only {} usable insights".format(WHO, attempt, len(insights)))
+    return best
+
+
+# --- post ----------------------------------------------------------------------
+def date_line(day: date) -> str:
+    """The series line under the hook; no date in it, so a repeat is a post
+    with it made on the same Thai day."""
+    return "{} {}".format(_ICON, config.PROOF_SERIES)
+
+
+def _chunks(lines: List[str]) -> List[str]:
+    """Lines joined into Threads posts of at most 500 characters (a long line is cut)."""
+    out = []
+    for s in lines:
+        s = ai._cut(s, ai._THREADS_MAX)
+        if out and ai._tlen(out[-1] + "\n" + s) <= ai._THREADS_MAX:
+            out[-1] += "\n" + s
+        else:
+            out.append(s)
+    return out
+
+
+def build_post(day: date, st: Dict) -> Dict:
+    got = ask_ai(st) or {}
+    if got.get("hook"):
+        hook, subhook = "{} {}".format(got["hook_icon"], got["hook"]), got.get("subhook") or ""
+    else:
+        hook, subhook = "\U0001f9ea " + st["question"], ""
+    insights, takeaway, question = got.get("insights") or [], got.get("takeaway") or "", got.get("question") or ""
+    line = date_line(day)
+    bullets = lambda xs: ["• " + x for x in xs]  # noqa: E731
+    src = "{}: {}".format(ai._TH_SOURCES, st["source"])
+    tags = []
+    op._tags(str(config.PROOF_TAGS).split(), 6, tags)
+    op._tags(got.get("hashtags"), 1, tags)
+    op._tags(got.get("hashtags_en"), 1, tags)
+
+    deep = []
+    for i, (t, b) in enumerate(insights):
+        deep += ["{} {}".format(ai._NUM_EMOJI[i], t), b]
+    fb = [hook] + ([subhook] if subhook else []) + [ai._SEP, line]
+    if got.get("hook"):
+        fb += [ai._SEP, _TH_Q, st["question"]]
+    fb += [ai._SEP, _TH_METHOD] + bullets(st["method"])
+    fb += [ai._SEP, _TH_RESULTS] + bullets(st["results"])
+    example = example_lines(st.get("example") or [])
+    if example:
+        fb += [ai._SEP, _TH_EXAMPLE] + example
+    fb += [ai._SEP, _TH_ANSWER, st["answer"]]
+    if deep:
+        fb += [ai._SEP, _TH_DEEP] + deep
+    fb += [ai._SEP, _TH_LIMITS] + bullets(st["limits"])
+    if takeaway:
+        fb += [ai._SEP, _TH_TAKE, takeaway]
+    if question:
+        fb += [ai._SEP, "\U0001f4ac " + question]
+    fb += [ai._SEP, _TH_FOLLOW, "⚠️ " + op._TH_DISCLAIMER, src]
+    if tags:
+        fb += [ai._SEP, " ".join(tags)]
+
+    # Threads: the hook and the short answer in the main post, the rest in the replies
+    topic = ai.topic_tag(config.PROOF_THREADS_TOPIC)
+    tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
+    head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
+    main = "\n".join(head + ["✅ " + st["answer"]] + tail)
+    if ai._tlen(main) > ai._THREADS_MAX:
+        main = ai._cut("\n".join(head + tail), ai._THREADS_MAX)
+    blocks = _chunks([_TH_Q, st["question"], "", _TH_METHOD] + bullets(st["method"]))
+    blocks += _chunks([_TH_RESULTS] + bullets(st["results"]))
+    if example:
+        blocks += _chunks([_TH_EXAMPLE] + example)
+    if deep:
+        blocks += [ai._cut("{} {}\n{}".format(ai._NUM_EMOJI[i], t, b), ai._THREADS_MAX)
+                   for i, (t, b) in enumerate(insights)]
+    blocks += _chunks([_TH_LIMITS] + bullets(st["limits"]))
+    last = "\n".join(([_TH_TAKE, takeaway, ""] if takeaway else []) + (["\U0001f4ac " + question, ""] if question else [])
+                     + [_TH_FOLLOW, "⚠️ " + op._TH_DISCLAIMER, src])
+    blocks.append(ai.tag_line(ai._cut(last, ai._THREADS_MAX), ([topic] if topic else []) + tags))
+    return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks), "model": got.get("model")}
+
+
+def show_card(day: date, st: Dict):
+    c = st["card"]
+    image = post_card.study_card(config.PROOF_SERIES, ai.th_date(day), st["question"], c["big"], c["big_label"],
+                                 c["tiles"], c["bars_title"], c["bars"], "{}: {}".format(ai._TH_SOURCES, st["source"]))
+    print("[{}] image: {}".format(WHO, image or "none (text only)"))
+    return image
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--dry-run", action="store_true", help="only print the post")
+    ap.add_argument("--force", action="store_true", help="post even if today's post is already up")
+    ap.add_argument("--date", help="the day (Thai date, YYYY-MM-DD); default: today")
+    ap.add_argument("--study", choices=sorted(STUDIES), help="this study instead of the week's pick")
+    ap.add_argument("--list", action="store_true", help="list the studies and this week's pick")
+    args = ap.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    day = date.fromisoformat(args.date) if args.date else datetime.now(op.TH_TZ).date()
+    mk = Market(day)
+    if args.list:
+        print("studies: " + ", ".join(sorted(STUDIES)))
+        print("evergreen rotation: " + ", ".join(EVERGREEN))
+        for week, key, why in plan(day, mk)[-(RECENT_WEEKS + 1):]:
+            print("{}: {} ({})".format(week, key, why))
+        return 0
+    line = date_line(day)
+    todo, failed = [], False
+    if not args.dry_run:
+        todo, failed = fb_post.platforms(args.force, line, day)
+        if not todo:
+            print("[{}] nothing to post".format(WHO))
+            return 1 if failed else 0
+
+    key, why = (args.study, "--study") if args.study else pick(day, mk)
+    print("[{}] {}: {} ({})".format(WHO, day, key, why))
+    try:
+        st = STUDIES[key](mk)
+    except (RuntimeError, requests.RequestException, ValueError, KeyError) as exc:
+        print("[{}] study {} failed: {}; nothing posted".format(WHO, key, exc))
+        return 1
+    post = build_post(day, st)
+    print("[{}] written by {}".format(WHO, post["model"] or "no AI"))
+    image = show_card(day, st)
+    if args.dry_run:
+        fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")
+        return 0
+    bad = fb_post.publish(todo, post["facebook"], post["threads"], post["model"], image=image)
+    return 1 if bad or failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

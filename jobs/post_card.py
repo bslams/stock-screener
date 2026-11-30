@@ -10,6 +10,7 @@ cards use no emoji (Linux runners may have no emoji font): arrows are CSS.
     path = post_card.news_card(...)
     path = post_card.market_card(...)
     path = post_card.agenda_card(...)   # tonight's / the week's events and earnings
+    path = post_card.study_card(...)    # the weekly "proof by numbers" study
 """
 import html
 import os
@@ -95,6 +96,25 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
 .chips{display:flex;flex-wrap:wrap;gap:12px}
 .chips span{font-size:30px;font-weight:600;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
   border-radius:16px;padding:6px 18px}
+.big{display:flex;align-items:center;gap:30px;margin-top:26px}
+.big b{font-size:VAR_BIG;font-weight:700;color:#ffd43b;line-height:1;white-space:nowrap}
+.big span{font-size:32px;line-height:1.3;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(VAR_TILES,1fr);gap:16px;margin-top:26px}
+.tiles div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;
+  padding:12px 20px;min-width:0}
+.tiles small{display:block;font-size:22px;color:#9fb4e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tiles b{display:block;font-size:34px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chart{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:28px}
+.chart .k{font-size:26px;font-weight:600;color:#c6d3f5;margin-bottom:8px}
+.bars{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+.br{display:grid;grid-template-columns:VAR_LBLW 1fr VAR_VALW;align-items:center;gap:18px;font-size:VAR_BF}
+.br .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c6d3f5}
+.br .vl{text-align:right;font-weight:600;white-space:nowrap}
+.trk{position:relative;height:VAR_BH}
+.trk.two::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:rgba(255,255,255,.3)}
+.bar{position:absolute;top:0;bottom:0;border-radius:8px;background:#5b8def}
+.bar.neg{background:#fb7185}
+.br.hot .bar{background:#ffd43b}.br.hot .lb,.br.hot .vl{color:#ffd43b}
 .foot{position:absolute;left:64px;right:64px;bottom:44px;font-size:22px;color:#7f93c4;
   display:flex;justify-content:space-between;gap:24px}
 """
@@ -270,6 +290,53 @@ def agenda_card(series: str, date_text: str, headline: str, sections: Sequence[D
     page = (_page(body, source_note).replace("VAR_EVS", evs).replace("VAR_EV", ev)
             .replace("VAR_ROWGAP", gap).replace("VAR_SECGAP", secgap))
     return _make(page, name)
+
+
+def _bar_rows(bars: Sequence[Dict]) -> str:
+    """Horizontal bars: from the left edge, or from a middle line when a value is negative."""
+    e = html.escape
+    most = max((abs(b["value"]) for b in bars), default=0) or 1
+    # a middle line only when there are both signs; all negative: from the left, red
+    two = any(b["value"] < 0 for b in bars) and any(b["value"] > 0 for b in bars)
+    rows = []
+    for b in bars:
+        v = b["value"]
+        w = max(abs(v) / most * (50 if two else 100), 0.6)
+        left = (50 if v >= 0 else 50 - w) if two else 0
+        rows.append('<div class="br{}"><span class="lb">{}</span><div class="trk{}"><div class="bar{}" '
+                    'style="left:{:.2f}%;width:{:.2f}%"></div></div><span class="vl">{}</span></div>'.format(
+                        " hot" if b.get("hot") else "", e(b["label"]), " two" if two else "",
+                        " neg" if v < 0 else "", left, w, e(b["text"])))
+    return "".join(rows)
+
+
+def study_card(series: str, date_text: str, headline: str, big: str, big_label: str,
+               tiles: Sequence[Tuple[str, str]], bars_title: str, bars: Sequence[Dict],
+               source_note: str) -> Optional[Path]:
+    """The "proof by numbers" card: series pill, date, the question, the headline
+    number (yellow) with its label, up to 3 tiles (label, value), then a bar
+    chart {"label", "value" (bar length; negative: to the left of a middle line),
+    "text" (shown at the end), "hot" (yellow)}. None (logged) when it can't be made."""
+    e = html.escape
+    if not headline or not bars:
+        return None
+    cells = "".join("<div><small>{}</small><b>{}</b></div>".format(e(a), e(b)) for a, b in tiles[:3])
+    body = ('<div class="pill">{}</div><div class="date">{}</div><div class="h">{}</div>'
+            '<div class="big"><b>{}</b><span>{}</span></div>{}'
+            '<div class="chart"><div class="k">{}</div><div class="bars">{}</div></div>').format(
+        e(series), e(date_text), e(headline), e(big), e(big_label),
+        '<div class="tiles">{}</div>'.format(cells) if cells else "", e(bars_title), _bar_rows(bars))
+    n = len(bars)
+    font, bar_h = next(v for most, v in ((5, ("32px", "34px")), (8, ("27px", "26px")), (99, ("24px", "20px")))
+                       if n <= most)
+    lbl = max(len(b["label"]) for b in bars)
+    lbl_w = next(v for most, v in ((6, "120px"), (12, "230px"), (18, "330px"), (99, "380px")) if lbl <= most)
+    val = max(len(b["text"]) for b in bars)
+    val_w = next(v for most, v in ((7, "140px"), (10, "180px"), (99, "220px")) if val <= most)
+    big_size = next(v for most, v in ((4, "150px"), (7, "120px"), (99, "92px")) if len(big) <= most)
+    page = (_page(body, source_note).replace("VAR_BIG", big_size).replace("VAR_TILES", str(max(1, len(tiles[:3]))))
+            .replace("VAR_LBLW", lbl_w).replace("VAR_VALW", val_w).replace("VAR_BF", font).replace("VAR_BH", bar_h))
+    return _make(page, "study")
 
 
 def _make(page: str, name: str) -> Optional[Path]:

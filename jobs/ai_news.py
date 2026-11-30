@@ -270,9 +270,9 @@ economic data, trade and policy with a market link). Leave out general news (con
 scams, crime, celebrities, local or political news without a market link) unless there aren't
 enough other stories.
 Include at least one "category: world" or "category: crypto" story when there is one.
-Write like a friend explaining the news: short, punchy, conversational lines, no jargon
-(or explain it in a few words).
-Social rules: exciting wording is fine but the facts must not change (no "crash" for a small fall;
+Write like a professional analyst briefing investors: short, clear sentences in standard
+written Thai, no jargon (or explain it in a few words).
+Social rules: calm, precise wording; the facts must not change (no "crash" for a small fall;
 nothing scarier or more certain than the story: "could hurt" stays "could", not "will smash");
 no time spans, numbers or causes the story text doesn't give;
 a point about a "basis: headline" story says no more than its headline; no emoji in the text
@@ -301,14 +301,12 @@ _TH_DISCLAIMER = ("สรุปข่าวเพื่อ"
                   "่คำแนะนำการลง"
                   "ทุน")  # "news summary for education, not investment advice"
 _TH_SOURCES = "ที่มา"                                   # "sources"
-_TH_OUTRO = ("กดติดตามไว้ "
-             "สรุปข่าวหุ้นใ"
-             "ห้ทุกวัน")  # "follow for a daily summary"
+_TH_OUTRO = "ติดตามไว้ เราสรุปข่าวและภาวะตลาดการลงทุนให้ทุกวัน"  # "follow: the news and markets summed up daily"
 _SEP = "."  # line between blocks of the Facebook post
 _NUM_EMOJI = ["1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣",
               "6️⃣", "7️⃣", "8️⃣", "9️⃣", "\U0001f51f"]
-_TH_FOLLOW ="กดติดตามเพจไว้ สรุปข่าวหุ้นสั้น ๆ ให้ทุกวัน"  # "follow the page: a short daily summary"
-_TH_MORE = "ครบ {} ข่าว พร้อมคำอธิบายในเธรดด้านล่าง"  # "all {n} stories, with explanations, in the thread below"
+_TH_FOLLOW = "ติดตามเพจไว้ เราสรุปข่าวและภาวะตลาดการลงทุนให้ทุกวัน"  # "follow the page: the news and markets summed up daily"
+_TH_MORE = "ข่าวทั้ง {} เรื่องพร้อมคำอธิบาย อยู่ในเธรดด้านล่าง"  # "all {n} stories, with explanations, in the thread below"
 _THREADS_MAX = 500  # characters per Threads post
 
 

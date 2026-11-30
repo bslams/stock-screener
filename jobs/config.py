@@ -126,12 +126,16 @@ AI_NEWS_DETAILED = _get_int("AI_NEWS_DETAILED", 10)  # top stories summarised on
 # Facebook Page and Threads get their own post from jobs/fb_post.py, written from the news at 07:30).
 AI_SOCIAL = str(_get("AI_SOCIAL", "1")).strip().lower() not in ("0", "false", "no", "off")
 AI_SOCIAL_STYLE = _get("AI_SOCIAL_STYLE",
-                       "Thai finance content creator for Thai retail investors. Friendly, "
-                       "energetic, conversational Thai, like explaining the news to a friend "
-                       "(casual but polite, not a word-for-word translation); short punchy "
-                       "lines; say in plain words what the news means for ordinary investors. "
-                       "Keep company names, people's names and tickers in English. Catchy "
-                       "but never exaggerated or clickbait.")
+                       "Professional Thai financial writer for Thai retail investors, like a "
+                       "research note from a reputable securities firm explained in plain language. "
+                       "Standard, polite written Thai (not chat language or slang, not a word-for-word "
+                       "translation): short, clear sentences, one idea per sentence, no filler words "
+                       "such as 'นั่นเอง', 'บอกเลย' or 'ต้องบอกว่า', no exclamation marks. Say in "
+                       "plain words what the news means for investors and explain any jargon in a few "
+                       "words. Calm and balanced: no hype, no fear, no clickbait. Keep company names, "
+                       "people's names, tickers and index names in English, but their titles and "
+                       "roles in Thai (e.g. 'นายกรัฐมนตรี Narendra Modi'). Check the spelling of "
+                       "every Thai word.")
 # English hashtags on every post (after the AI's Thai ones; the AI adds English topic tags too)
 AI_SOCIAL_TAGS = _get("AI_SOCIAL_TAGS", "#Investment #Invest #News #Economy")
 AI_SOCIAL_POINTS = _get_int("AI_SOCIAL_POINTS", 8)  # news in the Facebook post (1️⃣..; max 10)
@@ -179,7 +183,7 @@ OUTLOOK_EVENTS = _get_int("OUTLOOK_EVENTS", 8)      # economic events at most (h
 OUTLOOK_EARNINGS = _get_int("OUTLOOK_EARNINGS", 8)  # companies at most (largest revenue first)
 FOREX_FACTORY_URL = _get("FOREX_FACTORY_URL", "https://nfs.faireconomy.media/ff_calendar_thisweek.json")
 TH_CALENDAR_JSON = REPO_ROOT / "jobs" / "th_calendar.json"
-TONIGHT_SERIES = _get("TONIGHT_SERIES", "คืนนี้ต้องดูอะไร")  # Thai for "what to watch tonight"
+TONIGHT_SERIES = _get("TONIGHT_SERIES", "ปัจจัยที่ต้องติดตามคืนนี้")  # Thai for "what to watch tonight"
 TONIGHT_TAGS = _get("TONIGHT_TAGS", "#ข่าวการลงทุน #ปฏิทินเศรษฐกิจ #หุ้นอเมริกา #หุ้น #EconomicCalendar #USStocks")
 TONIGHT_THREADS_TOPIC = _get("TONIGHT_THREADS_TOPIC", "หุ้นอเมริกา")  # Thai for "US stocks"
 TONIGHT_EVENTS = _get_int("TONIGHT_EVENTS", 6)      # economic events at most (a US holiday not counted)
@@ -191,6 +195,11 @@ TOPIC_TAGS = _get("TOPIC_TAGS", "#ข่าวการลงทุน #ข่�
 TOPIC_THREADS_TOPIC = _get("TOPIC_THREADS_TOPIC", "ข่าวการลงทุน")  # Thai for "investment news"
 TOPIC_LOOKBACK_HOURS = _get_int("TOPIC_LOOKBACK_HOURS", 24)  # headlines from this many hours
 TOPIC_MIN_SOURCES = _get_int("TOPIC_MIN_SOURCES", 2)  # no post when no topic has this many publishers
+# Weekly "proof by numbers" post (jobs/proof_post.py; .github/workflows/proof_post.yml, Monday
+# 08:30 Thai time via QStash): one market belief tested with Yahoo Finance history.
+PROOF_SERIES = _get("PROOF_SERIES", "บทเรียนจากสถิติในตลาดหุ้นที่ผ่านมา")  # Thai for "lessons from past market statistics"
+PROOF_TAGS = _get("PROOF_TAGS", "#บทเรียนจากสถิติ #ความรู้การลงทุน #หุ้นอเมริกา #SP500 #Investing #MarketHistory")
+PROOF_THREADS_TOPIC = _get("PROOF_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.

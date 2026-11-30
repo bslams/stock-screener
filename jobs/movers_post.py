@@ -50,15 +50,15 @@ _SECTOR_TH = {  # GICS sectors in Thai
     "Communication Services": "สื่อสาร",
 }
 _TH_CLOSE = "ปิดตลาด"                                    # "market close"
-_TH_UP = "ขึ้นแรงสุด {} อันดับ"                         # "top {n} gainers"
-_TH_DOWN = "ลงแรงสุด {} อันดับ"                         # "top {n} losers"
+_TH_UP = "ขึ้นแรงที่สุด {} อันดับ"                         # "top {n} gainers"
+_TH_DOWN = "ลงแรงที่สุด {} อันดับ"                         # "top {n} losers"
 _TH_WEEK, _TH_YTD = "1 สัปดาห์", "ตั้งแต่ต้นปี"         # "1 week", "year to date"
-_TH_MORE = "เหตุผลของแต่ละตัวในเธรดด้านล่าง"            # "the reason for each one in the thread below"
+_TH_MORE = "สาเหตุการเคลื่อนไหวของแต่ละหุ้น อยู่ในเธรดด้านล่าง"            # "the reason for each one in the thread below"
 _TH_DISCLAIMER = "ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"  # "information for education, not investment advice"
 _TH_PRICES = "ราคาปิด Yahoo Finance"                    # "closing prices: Yahoo Finance"
 _TH_NEWS = "ข่าว"                                        # "news"
-_TH_HOOK = "{} {} นำหุ้นขึ้นแรง ส่วน {} {} ลงหนักสุด"   # "<A> <+x%> leads the gainers, <B> <-y%> falls the most"
-_TH_SUBHOOK = "หุ้น S&P 500 ที่ขึ้นและลงแรงที่สุดเมื่อคืน"  # "the S&P 500 stocks that rose and fell the most last night"
+_TH_HOOK = "{} {} นำกลุ่มหุ้นที่ขึ้นแรง ขณะที่ {} {} ลงมากที่สุด"   # "<A> <+x%> leads the gainers, <B> <-y%> falls the most"
+_TH_SUBHOOK = "หุ้นใน S&P 500 ที่ปรับตัวขึ้นและลงมากที่สุดเมื่อคืนนี้"  # "the S&P 500 stocks that rose and fell the most last night"
 _UP, _DOWN = "\U0001f7e2", "\U0001f534"                  # green / red circle
 _ICON = "\U0001f4ca"                                     # bar chart
 
