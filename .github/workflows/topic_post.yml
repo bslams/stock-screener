@@ -10,6 +10,9 @@ on:
   # Posts the news topic most publishers covered in the last 24 hours, in Thai,
   # with the AI's view. Each day is posted once (its date line), and a topic of
   # a recent topic post is not posted again.
+  # On demand: Actions -> Topic Post -> Run workflow with an article link (url)
+  # or search words (topic) posts that story now. It doesn't count as the day's
+  # post: the 16:00 post still goes up (about another topic).
   workflow_dispatch:
     inputs:
       dry_run:
@@ -18,10 +21,20 @@ on:
         required: false
         default: false
       force:
-        description: "Post even if today's post is already up"
+        description: "Post even if today's post (with a url / topic: this article) is already up"
         type: boolean
         required: false
         default: false
+      url:
+        description: "On demand: the article's link to post now (empty: the day's top topic)"
+        type: string
+        required: false
+        default: ""
+      topic:
+        description: "On demand: search words for the story to post now, e.g. Nvidia earnings (used when url is empty)"
+        type: string
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -64,7 +77,10 @@ jobs:
           TOPIC_THREADS_TOPIC: ${{ vars.TOPIC_THREADS_TOPIC }}
           TOPIC_LOOKBACK_HOURS: ${{ vars.TOPIC_LOOKBACK_HOURS }}
           TOPIC_MIN_SOURCES: ${{ vars.TOPIC_MIN_SOURCES }}
-        run: >-
-          python -m jobs.topic_post
-          ${{ inputs.dry_run && '--dry-run' || '' }}
-          ${{ inputs.force && '--force' || '' }}
+          # the inputs as env values, not in the script (a link can't inject commands)
+          INPUT_URL: ${{ inputs.url }}
+          INPUT_TOPIC: ${{ inputs.topic }}
+        run: |
+          python -m jobs.topic_post --url "$INPUT_URL" --topic "$INPUT_TOPIC" \
+            ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ inputs.force && '--force' || '' }}

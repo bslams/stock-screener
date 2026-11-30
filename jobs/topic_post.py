@@ -17,12 +17,14 @@ every day 16:00 Thai time). It needs no data of the daily run:
   - the translated part: that article's headline and its first 2-3 sentences
     (about 50-80 words; a short excerpt with the source named, never the whole
     article). Its headline is the post's "original news" line.
-  - asks Gemini for the post: the faithful translation of that headline (the
-    post's first line) and opening, its analysis (the upside, the risk), what to watch next,
-    the question and hashtags (from all the topic's headlines and up to 2
-    articles). A line with a number that isn't in the news is dropped, and a
-    translation that leaves out one of the opening's numbers is refused (the AI
-    is asked again). Without Gemini (no key / no answer) nothing is posted (exit 1).
+  - asks Gemini for the post, for investors who want the details: the faithful
+    translation of that headline (the post's first line) and opening, the story's
+    key points (in the AI's own words, from all the topic's headlines and up to 2
+    articles), its background, the analysis (the upside, the risk, what it may mean
+    for investors), what to watch next, the question and hashtags. A line with a
+    number that isn't in the news is dropped, and a translation that leaves out
+    one of the opening's numbers is refused (the AI is asked again). Without
+    Gemini (no key / no answer) nothing is posted (exit 1).
   - draws a card image (jobs/post_card.py: the translated headline, what the
     analysis covers, the publisher; skipped when Chrome is missing) and posts
     it with the text (Facebook: a photo post; Threads: on the main post).
@@ -30,11 +32,24 @@ every day 16:00 Thai time). It needs no data of the daily run:
 A day is posted once: the job skips a platform where a post of today (Thai date)
 has the "วิเคราะห์จากข่าว" heading.
 
+On demand (--url / --topic, the workflow's inputs): a story you pick, posted at
+once in the same format, labelled "เจาะข่าว" instead. It doesn't count as the
+day's post (the 16:00 post still goes up, about another topic, since this one is
+then a recent topic) and is posted unless the same article is in a recent post.
+  - --url: that article (robots.txt respected; a site that refuses bots or a
+    paywall can't be read: then the words of the link's path are searched in
+    the feeds' headlines, as --topic). The feeds' headlines about it add context.
+  - --topic: words (English, or Thai: then translated for the search) searched
+    in the feeds' headlines of the last 48 hours or more; the best-covered
+    matching story with a readable text is posted.
+
 Usage:
     python -m jobs.topic_post            # write the post and publish it
     python -m jobs.topic_post --dry-run  # only print it
     python -m jobs.topic_post --topics   # only print the ranked topics (no AI)
     python -m jobs.topic_post --force    # publish even if today's post is up
+    python -m jobs.topic_post --url URL  # post this article now
+    python -m jobs.topic_post --topic "Nvidia earnings"   # post the story about it now
 """
 import argparse
 import re
@@ -42,6 +57,7 @@ import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Set
+from urllib.parse import urlparse
 
 import requests
 
@@ -60,6 +76,15 @@ _TH_OUTRO = "กดติดตามไว้ เจาะประเด็น
 _TH_DISCLAIMER = "เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"     # "for education, not investment advice"
 _TH_READ_ON = "อ่านต่อในโพสต์"                            # "read on in the post"
 _TH_ORIGINAL = "ข่าวต้นฉบับ"                               # "original news": also how a posted topic is spotted
+_TH_LINK = "อ่านข่าวเต็ม"                                  # "read the full article"
+_TH_POINTS = "ประเด็นสำคัญ"                                # "key points"
+_TH_BACKGROUND = "เบื้องหลัง"                              # "background"
+_TH_IMPACT = "ผลต่อนักลงทุน"                               # "what it means for investors"
+# The on-demand post (--url / --topic): its own label and headings, without
+# _TH_VIEW, so it isn't taken for the day's 16:00 post.
+_TH_DEEP = "เจาะข่าว"                                      # "the news, in depth"
+_TH_DEEP_VIEW = "บทวิเคราะห์"                              # "analysis"
+_TH_DEEP_MORE = "อ่านเจาะลึกต่อในเธรดด้านล่าง"             # "read the deep dive in the thread below"
 _UP, _DOWN = "\U0001f7e2", "\U0001f534"                     # green / red circle
 
 # One outlet with several feeds counts once.
@@ -90,9 +115,13 @@ _MIN_OVERLAP = 0.34  # ... and at least this share of the shorter headline's key
 _MAX_HEADLINES = 25  # given to the AI
 _MAX_ARTICLES = 2
 
-TOPIC_PROMPT = """You write a social media post for Thai retail investors that explains today's
-most-covered financial news topic and gives your analysis of it. The topic is the one covered by
-the most publishers in the last {hours} hours; everything you know about it is below.
+_ABOUT_TOP = ("today's most-covered financial news topic and gives your analysis of it. The topic is "
+              "the one covered by the most publishers in the last {hours} hours")
+_ABOUT_PICKED = ("a financial news story the Page's editor picked to post now (it may be breaking "
+                 "news) and gives your analysis of it")
+
+TOPIC_PROMPT = """You write a social media post for Thai investors who want to read the news in
+depth: it explains {about}; everything you know about it is below.
 Return JSON with only the "social" key, written in {lang} in the "social" style:
 {{"social": {{
   "headline": "a faithful translation of TO TRANSLATE / HEADLINE below: its full meaning, nothing
@@ -100,19 +129,30 @@ Return JSON with only the "social" key, written in {lang} in the "social" style:
   "what": "a faithful, complete translation of TO TRANSLATE / TEXT below, sentence by sentence:
            every fact, name and number in it, nothing added, left out or summarised, in natural
            news style",
-  "upside": "max ~30 words: your analysis - the positive reading, why it matters and who may
+  "points": ["4 to 6 key facts of the story for investors who want the details, from all the
+              ARTICLES and HEADLINES below (not only TO TRANSLATE): one sentence each, max ~35
+              words, in your own words (never copied sentences), with the names, numbers and
+              dates that matter; facts only, no opinion; not a repeat of the 'what' text"],
+  "background": "max ~50 words: the context - what led to this or why it is happening, from the
+                 text; general well-known context (e.g. what the Fed does) is fine, but no facts,
+                 numbers or dates that aren't below; empty string when there is none",
+  "upside": "max ~45 words: your analysis - the positive reading, why it matters and who may
              benefit (markets, sectors, currencies or the companies in the text), with the
              reason; empty string only when the text gives no basis for one",
-  "risk": "max ~30 words: your analysis - the risk or negative reading and what it may mean,
+  "risk": "max ~45 words: your analysis - the risk or negative reading and what it may mean,
            with the reason; empty string only when the text gives no basis for one",
-  "watch": "max ~20 words: the next event, data, date or decision to watch, ONLY when the text
-            names one; else empty string",
+  "impact": "max ~50 words: your analysis - what it may mean for investors: the markets, sectors,
+             asset classes or currencies it touches, and for Thai investors (Thai stocks of that
+             sector, the baht, gold, exporters...) only where the link is clear; empty string
+             when the text gives no basis for one",
+  "watch": "max ~30 words: the next events, data, dates or decisions to watch, ONLY when the
+            text names them; else empty string",
   "question": "one specific question that is easy to answer in a few words, asking readers'
                opinion about this news; not about buying or selling",
   "hashtags": ["#2 to #4 hashtags in {lang}, no spaces, for this topic"],
   "hashtags_en": ["#1 to #3 English hashtags for this topic, no spaces, e.g. #Fed #Nvidia"]
 }}}}
-"upside" and "risk" are your opinion (say different things in each, no repeats), so write them as one ("may", "could", "likely"
+"upside", "risk" and "impact" are your opinion (say different things in each, no repeats), so write them as one ("may", "could", "likely"
 in {lang}), never as a certainty, and never forecast prices or index levels. Base them on the
 facts below; you may name sectors, asset classes, currencies and well-known market relationships
 (e.g. higher rates weigh on growth stocks), but companies, people, numbers and events only when
@@ -188,6 +228,26 @@ def _profile(g: List[Dict]) -> Set[str]:
     return {k for k, n in common.items() if n >= max(2, len(g) / 3)}
 
 
+def _topic(g: List[Dict], lead: Optional[Dict] = None) -> Dict:
+    """A group of headlines as a topic: {"items" (newest first), "publishers" (major
+    outlets first), "lead", "score", "keywords"}. The lead, when not given: the
+    headline most like the others (a major outlet, a readable article, newest first)."""
+    g.sort(key=lambda h: h["time"], reverse=True)
+    pubs = {}
+    for h in g:
+        pubs.setdefault(_outlet_key(h["publisher"]), h["publisher"])
+
+    def major(h):
+        return _outlet_key(h["publisher"]) in _MAJOR
+    lead = lead or max(g, key=lambda h: (sum(_same(h["kws"], m["kws"]) for m in g if m is not h),
+                                         major(h), not h["google"], h["time"]))
+    common = Counter(k for h in g for k in h["kws"])
+    names = sorted(pubs.items(), key=lambda kv: kv[0] not in _MAJOR)
+    return {"items": g, "publishers": [v for _, v in names], "lead": lead,
+            "score": sum(2 if k in _MAJOR else 1 for k in pubs),
+            "keywords": [k for k, n in common.most_common(6) if n > 1 or len(g) == 1]}
+
+
 def topics(heads: List[Dict]) -> List[Dict]:
     """Headlines grouped into topics, the most (major) publishers first:
     [{"items": [...], "publishers": [...], "score", "lead": headline, "keywords": [...]}]."""
@@ -213,23 +273,7 @@ def topics(heads: List[Dict]) -> List[Dict]:
                     break
             if merged:
                 break
-    out = []
-    for g in groups:
-        g.sort(key=lambda h: h["time"], reverse=True)
-        pubs = {}
-        for h in g:
-            pubs.setdefault(_outlet_key(h["publisher"]), h["publisher"])
-
-        def major(h):
-            return _outlet_key(h["publisher"]) in _MAJOR
-        # the lead: the headline most like the others (a major outlet, a readable article, newest first)
-        lead = max(g, key=lambda h: (sum(_same(h["kws"], m["kws"]) for m in g if m is not h),
-                                     major(h), not h["google"], h["time"]))
-        common = Counter(k for h in g for k in h["kws"])
-        names = sorted(pubs.items(), key=lambda kv: kv[0] not in _MAJOR)  # major outlets first
-        out.append({"items": g, "publishers": [v for _, v in names], "lead": lead,
-                    "score": sum(2 if k in _MAJOR else 1 for k in pubs),
-                    "keywords": [k for k, n in common.most_common(6) if n > 1 or len(g) == 1]})
+    out = [_topic(g) for g in groups]
     out.sort(key=lambda t: (t["score"], len(t["publishers"]), len(t["items"]), t["items"][0]["time"]),
              reverse=True)
     return out
@@ -297,21 +341,145 @@ def pick(ranked: List[Dict], done_titles: List[str], most: int = 6):
     return fallback
 
 
+# --- On demand: a story you pick (--url / --topic) -----------------------------
+PICK_HOURS = 48  # headlines searched (at least): a story you heard of may be a day old
+_QUERY_STOP = set("the a an and or of in on to for with from by at is are was were be its it as "
+                  "new news latest breaking says said why how what today".split())
+_WORD = re.compile(r"[a-z0-9][a-z0-9&.'-]*")
+
+QUERY_PROMPT = """Translate these news search words into short English search keywords: names,
+companies, tickers and subjects as English financial news headlines write them (e.g. "Fed rate
+cut", "Nvidia earnings"). Return JSON: {{"query": "..."}}
+
+WORDS: {words}
+"""
+
+
+def _norm(w: str) -> str:
+    """A word for matching: no "'s", no plural s, no edge punctuation."""
+    w = re.sub(r"['’]s$", "", w.strip(".'-"))
+    return w[:-1] if len(w) > 4 and w.endswith("s") else w
+
+
+def _terms(query: str) -> List[str]:
+    out = []
+    for w in _WORD.findall(query.lower()):
+        w = _norm(w)
+        if len(w) > 1 and w not in _QUERY_STOP and w not in out:
+            out.append(w)
+    return out
+
+
+def _english(query: str) -> str:
+    """The search words in English: Thai words are translated by the AI (Latin
+    words in them, e.g. names, are kept as they are)."""
+    if not re.search("[฀-๿]", query) or not config.GEMINI_API_KEY:
+        return query
+    out, model = ai._ask(config.GEMINI_API_KEY, QUERY_PROMPT.format(words=query))
+    q = str(out.get("query") or "") if isinstance(out, dict) else ""
+    print("[topic_post] search words in English ({}): {}".format(model, q or "none"))
+    return " ".join([q] + re.findall(r"[A-Za-z0-9][A-Za-z0-9&.'-]*", query))
+
+
+def _matches(title: str, terms: List[str], need: int) -> bool:
+    words = [_norm(w) for w in _WORD.findall(title.lower())]
+    hits = sum(any(w == t or (len(t) > 3 and w.startswith(t)) for w in words) for t in terms)
+    return hits >= need
+
+
+def from_topic(query: str, heads: List[Dict]):
+    """(topic, articles, source) of the best-covered story whose headlines have the
+    search words (all of 1-2 words, else half and at least 2) and a text to
+    translate, or None."""
+    terms = _terms(_english(query))
+    if not terms:
+        print("[topic_post] no search words in {!r}".format(query))
+        return None
+    need = len(terms) if len(terms) <= 2 else max(2, (len(terms) + 1) // 2)
+    found = [h for h in heads if _matches(h["title"], terms, need)]
+    print("[topic_post] search \"{}\": {} matching headlines".format(" ".join(terms), len(found)))
+    for t in topics(found)[:3]:
+        articles = _articles(t)
+        # a text whose headline has the search words, rather than a wider story's
+        source = _source(t, articles, about=lambda title: _matches(title, terms, len(terms)))
+        if source:
+            return t, articles, source
+        print("[topic_post] nothing to translate (no readable article or description): {}".format(
+            t["lead"]["title"][:90]))
+    return None
+
+
+def _page_title(title: str, site: str) -> str:
+    """The page's headline without its site name ("... | Reuters", "... - CNBC")."""
+    title = re.sub(r"\s+\|\s+[^|]{2,40}$", "", title).strip()
+    if site and title.lower().endswith(site.lower()):
+        title = re.sub(r"[\s\-–—|:]+$", "", title[:-len(site)]).strip() or title
+    return title
+
+
+def _slug_words(url: str) -> str:
+    """The words of an article link's path ("/markets/fed-holds-rates-2026-11-30/" ->
+    "fed holds rates"): its longest part, without numbers and ids."""
+    parts = [p for p in urlparse(url).path.split("/") if p]
+    best = max(parts, key=lambda p: len(re.findall(r"[A-Za-z]{2,}", p)), default="")
+    words = [w for w in re.split(r"[-_+.]", re.sub(r"\.\w+$", "", best))
+             if re.fullmatch(r"[A-Za-z]{2,}", w)]
+    return " ".join(words[:10])
+
+
+def from_url(url: str, heads: List[Dict]):
+    """(topic, articles, source) of the article at url (the feeds' headlines
+    about it add context), or, when it can't be read, of a search for its
+    link's words (from_topic); None when neither works."""
+    got = ai.fetch_article(url)
+    print("[topic_post] article {}: {}".format(url, got["status"]))
+    title = _page_title(got.get("title") or "", got.get("site") or "")
+    if got["status"] == "ok" and title:
+        publisher = got.get("site") or re.sub(r"^www\.", "", urlparse(url).netloc)
+        lead = {"title": title, "publisher": publisher, "link": url, "time": datetime.now(timezone.utc),
+                "kws": _keywords(title), "desc": "", "google": False}
+        related = [h for h in heads if h["link"] != url and h["title"].lower() != title.lower()
+                   and _same(h["kws"], lead["kws"])]
+        topic = _topic([lead] + related, lead)
+        articles = _articles(topic, [{"publisher": publisher, "title": title, "text": got["text"],
+                                      "link": url}])
+        print("[topic_post] {} related headlines in the feeds".format(len(related)))
+        excerpt = _excerpt(_body({"text": got["text"], "title": title}))
+        if excerpt:
+            return topic, articles, {"title": title, "publisher": publisher, "excerpt": excerpt,
+                                     "rank": 0, "plain": True, "link": url}
+        print("[topic_post] the article's opening has no whole sentences to translate")
+        source = _source(topic, articles)
+        if source:
+            return topic, articles, source
+    elif got["status"] == "ok":
+        print("[topic_post] the page has no headline")
+    words = _slug_words(url)
+    if not words:
+        print("[topic_post] can't read the article, and its link has no words to search; "
+              "try --topic instead")
+        return None
+    print("[topic_post] can't use the article; searching the feeds for its link's words: " + words)
+    return from_topic(words, heads)
+
+
 # --- The post ------------------------------------------------------------------
-def _articles(topic: Dict) -> List[Dict]:
-    """Up to _MAX_ARTICLES readable articles of the topic (the lead first)."""
+def _articles(topic: Dict, have: Optional[List[Dict]] = None) -> List[Dict]:
+    """Up to _MAX_ARTICLES readable articles of the topic (the lead first), after
+    the ones already read (`have`)."""
     order = [topic["lead"]] + [h for h in topic["items"] if h is not topic["lead"]]
-    out, tried = [], 0
+    out, tried = list(have or []), 0
     for h in order:
         if len(out) >= _MAX_ARTICLES or tried >= 5:
             break
-        if h["google"] or not h["link"]:
+        if h["google"] or not h["link"] or any(a["link"] == h["link"] for a in out):
             continue  # Google News links are redirects, not articles
         tried += 1
         got = ai.fetch_article(h["link"])
         print("[topic_post] article {}: {}".format(h["publisher"], got["status"]))
         if got["status"] == "ok":
-            out.append({"publisher": h["publisher"], "title": h["title"], "text": got["text"]})
+            out.append({"publisher": h["publisher"], "title": h["title"], "text": got["text"],
+                        "link": h["link"]})
     return out
 
 
@@ -352,20 +520,40 @@ _NOT_NEWS = re.compile(
     r"\bopinion\b|\bcolumn\b|\byou\b|\byour\b", re.I)
 
 
-def _source(topic: Dict, articles: List[Dict]) -> Optional[Dict]:
+def _body(article: Dict) -> str:
+    """The article's text without its headline in front (some pages' text starts with it)."""
+    text, title = article["text"].lstrip(), article["title"].strip()
+    return text[len(title):].lstrip() if title and text.lower().startswith(title.lower()) else text
+
+
+_TRACKING = re.compile(r"^(?:utm_\w+|\.?tsrc|ncid|guccounter|cmpid|mod|taid|yptr|soc_src|soc_trk)$", re.I)
+
+
+def _clean_link(url: str) -> str:
+    """The link without tracking parameters (utm_..., .tsrc=rss...)."""
+    p = urlparse(url)
+    if not p.query:
+        return url
+    keep = [q for q in p.query.split("&") if q and not _TRACKING.match(q.split("=", 1)[0])]
+    return p._replace(query="&".join(keep)).geturl()
+
+
+def _source(topic: Dict, articles: List[Dict], about=None) -> Optional[Dict]:
     """What the post translates: the headline and opening of a readable article,
-    or else of a feed description; a plain news headline first (then an article
-    before a description). None when the topic has neither."""
-    found = [{"title": a["title"], "publisher": a["publisher"], "excerpt": _excerpt(a["text"]), "rank": 0}
-             for a in articles]
-    found += [{"title": h["title"], "publisher": h["publisher"], "excerpt": _excerpt(h["desc"]), "rank": 1}
+    or else of a feed description; a plain news headline first (then one that
+    `about(headline)` accepts, then an article before a description). None when
+    the topic has neither."""
+    found = [{"title": a["title"], "publisher": a["publisher"], "excerpt": _excerpt(_body(a)), "rank": 0,
+              "link": a["link"]} for a in articles]
+    found += [{"title": h["title"], "publisher": h["publisher"], "excerpt": _excerpt(h["desc"]), "rank": 1,
+               "link": "" if h["google"] else h["link"]}
               for h in [topic["lead"]] + [h for h in topic["items"] if h is not topic["lead"]]]
     found = [f for f in found if f["excerpt"]]
     if not found:
         return None
     for f in found:  # a plain news headline, and an opening that isn't a question
         f["plain"] = not _NOT_NEWS.search(f["title"]) and not re.search(r"\?[\"”’]?$", f["excerpt"])
-    return min(found, key=lambda f: (not f["plain"], f["rank"]))
+    return min(found, key=lambda f: (not f["plain"], not (about is None or about(f["title"])), f["rank"]))
 
 
 def _context(topic: Dict, articles: List[Dict], source: Dict) -> str:
@@ -412,8 +600,8 @@ def _translate_headline(key: str, model: str, title: str) -> str:
         return ""
 
 
-def _ask_ai(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
-    """The AI's pieces, checked, or None."""
+def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = False) -> Optional[Dict]:
+    """The AI's pieces, checked, or None. `picked`: a story picked on demand."""
     key = config.GEMINI_API_KEY
     if not key:
         print("[topic_post] GEMINI_API_KEY not set")
@@ -425,8 +613,9 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
                                 + [source["title"], source["excerpt"]]))
     # the translation keeps every number of the opening (nothing left out)
     must = {n for n in _numbers(source["excerpt"]) if len(n) > 1}
-    prompt = TOPIC_PROMPT.format(hours=config.TOPIC_LOOKBACK_HOURS, lang=config.AI_SOCIAL_LANG,
-                                 topic=context)
+    about = (_ABOUT_PICKED if picked else _ABOUT_TOP).format(hours=config.TOPIC_LOOKBACK_HOURS)
+    prompt = TOPIC_PROMPT.format(about=about, lang=config.AI_SOCIAL_LANG, topic=context)
+    short = None  # an answer with few key points, used when the second one has none either
     for attempt in (1, 2):
         out, model = ai._ask(key, prompt)
         raw = ai._social_in_lang(key, model, out.get("social", out)) if isinstance(out, dict) else None
@@ -460,7 +649,8 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
                 str(raw.get("headline") or "")[:80], model))
             got["headline"] = line(_translate_headline(key, model, source["title"]), "headline")
         missing = [k for k, v in got.items() if not v]
-        got.update({k: line(raw.get(k), k) for k in ("upside", "risk", "watch")})
+        got.update({k: line(raw.get(k), k) for k in ("background", "upside", "risk", "impact", "watch")})
+        got["points"] = lines("points", 6)
         if not (got["upside"] or got["risk"]):
             missing.append("upside / risk")
         if missing:
@@ -469,63 +659,106 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
         got.update(question=ai._social_line(raw.get("question")),
                    hashtags=raw.get("hashtags") or [], hashtags_en=raw.get("hashtags_en") or [],
                    model=model)
+        if len(got["points"]) < 3 and attempt == 1:
+            # the details are what this post is for: ask once more
+            print("[topic_post] AI attempt 1: only {} usable key points; asking again".format(
+                len(got["points"])))
+            short = got
+            continue
         return got
-    return None
+    if short:
+        print("[topic_post] posting with {} key points".format(len(short["points"])))
+    return short
 
 
-def card(got: Dict, source: Dict):
-    """The post's card image (headline, what the analysis covers), or None."""
-    covers = [t for k, t in (("upside", _TH_UPSIDE), ("risk", _TH_RISK), ("watch", _TH_WATCH)) if got.get(k)]
+def card(got: Dict, source: Dict, picked: bool = False):
+    """The post's card image (headline, what the post covers), or None."""
+    covers = [t for k, t in (("points", _TH_POINTS), ("upside", _TH_UPSIDE), ("risk", _TH_RISK),
+                             ("impact", _TH_IMPACT)) if got.get(k)]
     return post_card.topic_card(
-        _TH_VIEW, ai.th_date(datetime.now(timezone(timedelta(hours=7))).date()), got["headline"],
-        " · ".join(covers), _TH_READ_ON, "{}: {}".format(_TH_ORIGINAL, source["publisher"]))
+        _TH_DEEP if picked else _TH_VIEW, ai.th_date(datetime.now(timezone(timedelta(hours=7))).date()),
+        got["headline"], " · ".join(covers), _TH_READ_ON,
+        "{}: {}".format(_TH_ORIGINAL, source["publisher"]))
 
 
-def build_post(got: Dict, source: Dict) -> Dict:
-    """{"facebook": text, "threads": [parts]} from the AI's pieces and
-    the translated source."""
+def _split(text: str, most: int) -> List[str]:
+    """text in parts of at most `most` characters, broken at spaces (Thai text has
+    spaces between phrases), so nothing is cut off."""
+    out = []
+    while ai._tlen(text) > most:
+        head = text
+        while ai._tlen(head) > most:
+            head = head[:len(head) * most // ai._tlen(head)]
+        cut = head.rfind(" ")
+        cut = cut if cut > len(head) // 2 else len(head)
+        out.append(text[:cut].rstrip())
+        text = text[cut:].lstrip()
+    return out + ([text] if text else [])
+
+
+def _pieces(lines: List[str]) -> List[str]:
+    """Lines joined into Threads posts of at most 500 characters (a longer line is split)."""
+    out = []
+    for long_line in lines:
+        for ln in _split(long_line, ai._THREADS_MAX):
+            if out and ai._tlen(out[-1] + "\n" + ln) <= ai._THREADS_MAX:
+                out[-1] += "\n" + ln
+            else:
+                out.append(ln)
+    return out
+
+
+def build_post(got: Dict, source: Dict, picked: bool = False) -> Dict:
+    """{"facebook": text, "threads": [parts]} from the AI's pieces and the
+    translated source. `picked`: a story picked on demand (its own headings)."""
     original = "\U0001f4c4 {}: \"{}\" ({})".format(_TH_ORIGINAL, source["title"].replace('"', "'"),
                                                    source["publisher"])
+    link = "\U0001f517 {}: {}".format(_TH_LINK, _clean_link(source["link"])) if source.get("link") else ""
     headline = "\U0001f4cc " + got["headline"]
     what = "\U0001f4dd {}\n{}".format(_TH_WHAT, got["what"])
+    points = (["\U0001f50e " + _TH_POINTS] + ["• " + p for p in got["points"]]) if got.get("points") else []
+    background = ["\U0001f4da " + _TH_BACKGROUND, got["background"]] if got.get("background") else []
     sides = [s for s in (
         "{} {}: {}".format(_UP, _TH_UPSIDE, got["upside"]) if got.get("upside") else "",
         "{} {}: {}".format(_DOWN, _TH_RISK, got["risk"]) if got.get("risk") else "",
+        "\U0001f3af {}: {}".format(_TH_IMPACT, got["impact"]) if got.get("impact") else "",
         "\U0001f440 {}: {}".format(_TH_WATCH, got["watch"]) if got.get("watch") else "") if s]
-    # the analysis: its heading over the upside / risk / watch lines
-    view = "\n".join(["\U0001f9e0 " + _TH_VIEW] + sides)
+    # the analysis: its heading over the upside / risk / impact / watch lines
+    view = ["\U0001f9e0 " + (_TH_DEEP_VIEW if picked else _TH_VIEW)] + sides
     question = "\U0001f4ac " + got["question"] if got.get("question") else ""
     tags = []
     _tags(got.get("hashtags"), 4, tags)
     _tags(str(config.TOPIC_TAGS).split(), 8, tags)
     _tags(got.get("hashtags_en"), 3, tags)
+    sources = [original] + ([link] if link else [])
 
     # Facebook: blocks split by "." lines (Facebook drops plain empty lines)
-    blocks = [[headline], what.split("\n"), view.split("\n")]
+    blocks = [b for b in ([headline], what.split("\n"), points, background, view) if b]
     if question:
         blocks.append([question])
-    blocks.append(["\U0001f514 " + _TH_FOLLOW, "⚠️ " + _TH_DISCLAIMER, original])
+    blocks.append(["\U0001f514 " + _TH_FOLLOW, "⚠️ " + _TH_DISCLAIMER] + sources)
     if tags:
         blocks.append([" ".join(tags)])
     fb = []
     for b in blocks:
         fb += ([ai._SEP] if fb else []) + b
 
-    # Threads: the news in the main post, the AI's view in the replies
+    # Threads: the news in the main post, the details and the AI's view in the replies
     topic_tag = ai.topic_tag(config.TOPIC_THREADS_TOPIC)
-    tail = ["", "\U0001f447 " + _TH_MORE] + ([topic_tag] if topic_tag else tags[:1])
+    tail = ["", "\U0001f447 " + (_TH_DEEP_MORE if picked else _TH_MORE)] + ([topic_tag] if topic_tag else tags[:1])
     head = [headline, ""]
     # the translation whole: in the main post when it fits, else in the first reply
     replies = []
     if ai._tlen("\n".join(head + [what] + tail)) <= ai._THREADS_MAX:
         main = "\n".join(head + [what] + tail)
     else:
-        tail[1] = "\U0001f447 " + _TH_MORE_NEWS
+        if not picked:
+            tail[1] = "\U0001f447 " + _TH_MORE_NEWS
         main = ai._cut("\n".join(head[:-1] + tail), ai._THREADS_MAX)
-        replies.append(ai._cut(what, ai._THREADS_MAX))
-    replies.append(ai._cut(view, ai._THREADS_MAX))
-    end = ([question, ""] if question else []) + ["\U0001f514 " + _TH_OUTRO, "⚠️ " + _TH_DISCLAIMER,
-                                                  original]
+        replies += _pieces(what.split("\n"))
+    for part in (points, background, view):
+        replies += _pieces(part) if part else []
+    end = ([question, ""] if question else []) + ["\U0001f514 " + _TH_OUTRO, "⚠️ " + _TH_DISCLAIMER] + sources
     replies.append(ai.tag_line(ai._cut("\n".join(end), ai._THREADS_MAX),
                                ([topic_tag] if topic_tag else []) + tags))
     return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(replies)}
@@ -542,45 +775,66 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true", help="only print the post")
     ap.add_argument("--topics", action="store_true", help="only print the ranked topics (no AI)")
-    ap.add_argument("--force", action="store_true", help="post even if today's post is already up")
+    ap.add_argument("--force", action="store_true",
+                    help="post even if today's post (with --url / --topic: this article) is already up")
+    ap.add_argument("--url", default="", help="post this article now (on demand)")
+    ap.add_argument("--topic", default="", help="post the story about these words now (on demand)")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
+    url, query = args.url.strip(), args.topic.strip()
+    if url and not re.match(r"https?://", url):
+        print("[topic_post] --url must start with http:// or https://: {!r}".format(url[:100]))
+        return 1
+    on_demand = bool(url or query)
 
     todo, failed = [], False
     if not (args.dry_run or args.topics):
         # today's topic post: one from today (Thai date) with the analysis heading
-        # (Facebook) or the "analysis in the thread below" line (Threads)
-        todo, failed = fb_post.platforms(args.force, _TH_VIEW,
+        # (Facebook) or the "analysis in the thread below" line (Threads). An
+        # on-demand post isn't the day's post: only the settings are checked.
+        todo, failed = fb_post.platforms(args.force or on_demand, _TH_VIEW,
                                          day=datetime.now(timezone(timedelta(hours=7))).date())
         if not todo:
             print("[topic_post] nothing to post")
             return 1 if failed else 0
 
-    heads = headlines(config.TOPIC_LOOKBACK_HOURS)
-    ranked = topics(heads)
-    print("[topic_post] {} headlines of the last {}h in {} topics".format(
-        len(heads), config.TOPIC_LOOKBACK_HOURS, len(ranked)))
+    hours = max(config.TOPIC_LOOKBACK_HOURS, PICK_HOURS) if on_demand else config.TOPIC_LOOKBACK_HOURS
+    heads = headlines(hours)
+    print("[topic_post] {} headlines of the last {}h".format(len(heads), hours))
     if args.topics:
-        _show_topics(ranked)
+        _show_topics(topics(heads))
         return 0
-    picked = pick(ranked, posted_titles())
-    if not picked:
-        print("[topic_post] no new topic with {}+ publishers and a text to translate; nothing posted".format(
-            config.TOPIC_MIN_SOURCES))
-        _show_topics(ranked, 3)
-        return 0
+    if on_demand:
+        picked = from_url(url, heads) if url else from_topic(query, heads)
+        if not picked:
+            print("[topic_post] no readable story found for {!r}; nothing posted".format(url or query))
+            return 1
+    else:
+        ranked = topics(heads)
+        print("[topic_post] {} topics".format(len(ranked)))
+        picked = pick(ranked, posted_titles())
+        if not picked:
+            print("[topic_post] no new topic with {}+ publishers and a text to translate; nothing posted".format(
+                config.TOPIC_MIN_SOURCES))
+            _show_topics(ranked, 3)
+            return 0
     topic, articles, source = picked
     print("[topic_post] topic: {} ({} publishers, {} headlines)\n[topic_post] translating {}: {}".format(
         topic["lead"]["title"], len(topic["publishers"]), len(topic["items"]),
         source["publisher"], source["title"]))
     print("[topic_post] text: " + source["excerpt"])
+    if on_demand and not (args.dry_run or args.force) and \
+            source["title"].replace('"', "'").lower() in [t.lower() for t in posted_titles()]:
+        print("[topic_post] this article is already in a recent post; nothing posted. "
+              "Use --force to post it again.")
+        return 0
 
-    got = _ask_ai(topic, articles, source)
+    got = _ask_ai(topic, articles, source, picked=on_demand)
     if not got:
         print("[topic_post] the AI gave no usable post; nothing posted")
         return 1
-    post = build_post(got, source)
-    image = card(got, source)
+    post = build_post(got, source, picked=on_demand)
+    image = card(got, source, picked=on_demand)
     print("[topic_post] image: {}".format(image or "none (text only)"))
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run ({}); this would be posted".format(got["model"]))

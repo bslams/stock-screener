@@ -99,8 +99,20 @@ def _extract_text(html_text: str, url: str) -> str:
         return ""
 
 
+def _meta(html_text: str, *names: str) -> str:
+    """The first of these <meta property/name="..." content="..."> values, or ""."""
+    for name in names:
+        for pat in (r'<meta[^>]+(?:property|name)=["\']{}["\'][^>]*content=["\']([^"\']+)',
+                    r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\']{}["\']'):
+            m = re.search(pat.format(re.escape(name)), html_text, re.I)
+            if m:
+                return html.unescape(m.group(1)).strip()
+    return ""
+
+
 def fetch_article(url: str) -> Dict:
-    """{"text": str, "status": "ok" | why it was skipped}. Never raises."""
+    """{"text": str, "status": "ok" | why it was skipped, "title": the page's
+    headline, "site": its publisher name} ("" when unknown). Never raises."""
     if not url or not url.startswith("http"):
         return {"text": "", "status": "no link"}
     host = urlparse(url).netloc.lower()
@@ -125,7 +137,12 @@ def fetch_article(url: str) -> Dict:
     words = text.split()
     if len(words) < MIN_ARTICLE_WORDS:
         return {"text": "", "status": "too short (blocked or paywalled?)"}
-    return {"text": " ".join(words[:MAX_ARTICLE_WORDS]), "status": "ok"}
+    title = _meta(r.text, "og:title", "twitter:title")
+    if not title:
+        m = re.search(r"<title[^>]*>(.*?)</title>", r.text, re.I | re.S)
+        title = html.unescape(re.sub(r"\s+", " ", m.group(1))).strip() if m else ""
+    return {"text": " ".join(words[:MAX_ARTICLE_WORDS]), "status": "ok",
+            "title": title, "site": _meta(r.text, "og:site_name", "application-name")}
 
 
 # ---- Gemini ------------------------------------------------------------------
