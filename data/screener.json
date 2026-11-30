@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28 22:07 UTC",
+  "generated_at": "2026-11-29 22:09 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -12063,43 +12063,43 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 38.2885,
-          "avg5": 33.957
+          "current": 28.7657,
+          "avg5": null
         },
         "pbv": {
-          "current": 7.224,
-          "avg5": 5.5496
+          "current": 6.8122,
+          "avg5": null
         },
         "de": {
-          "current": 0.4179,
-          "avg5": 0.4476
+          "current": 0.3926,
+          "avg5": null
         },
         "roe": {
-          "current": 19.1752,
-          "avg5": 19.0513
+          "current": 23.595,
+          "avg5": null
         },
         "roa": {
-          "current": 10.5696,
-          "avg5": 10.0497
+          "current": 8.912,
+          "avg5": null
         },
         "revenue": {
-          "current": 6582000000.0,
-          "avg5": 5309500000.0
+          "current": 7157000192.0,
+          "avg5": null
         },
         "net_profit": {
-          "current": 1260000000.0,
-          "avg5": 911250000.0
+          "current": null,
+          "avg5": null
         },
         "fcf_yield": {
-          "current": 3.0947,
-          "avg5": 4.0789
+          "current": null,
+          "avg5": null
         },
         "next_earnings": "2027-02-23",
         "earnings_estimate": false,
-        "years": 4,
+        "years": 0,
         "negative_equity": false,
-        "statement_date": "2026-07-31",
-        "avg_period": "2022-10-31..2025-10-31",
+        "statement_date": "2026-10-31",
+        "avg_period": null,
         "split": null
       }
     },
@@ -25632,7 +25632,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 39.9265,
+          "current": 39.6177,
           "avg5": 34.2447
         },
         "pbv": {
@@ -27161,7 +27161,7 @@
       }
     }
   ],
-  "previous_generated_at": "2026-11-27 22:05 UTC",
+  "previous_generated_at": "2026-11-28 22:07 UTC",
   "previous_matches": [
     "AIG",
     "SKYD",
