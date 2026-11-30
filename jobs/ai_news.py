@@ -242,10 +242,15 @@ they must make a scrolling investor stop and want to read on.
   "subhook": "second line, max ~14 words: why an ordinary investor should care today",
   "points": [{{"id": 1,
               "title": "the fact, max ~14 words, with its key number if the story has one",
-              "why": "always filled, max ~16 words: what it means / why it matters, in plain
-                      words, only from the story text; for a 'basis: headline' story, explain
-                      the headline itself in plain words (no new facts or causes)"}}],
-  "takeaway": "one short sentence tying the points together",
+              "detail": "max ~18 words: the key details of the story (numbers, names, dates)
+                         that the title leaves out, only from the story text; not a repeat of
+                         the title; empty string for a 'basis: headline' story",
+              "why": "always filled, max ~18 words: why it matters to investors - what it may
+                      mean for markets, sectors, rates, currencies, commodities, crypto or the
+                      companies, in plain words, as a possibility ('may', 'could'), not a repeat
+                      of the title or detail; only from the story text and well-known market
+                      relationships; for a 'basis: headline' story, explain the headline in
+                      plain words (no new facts or causes)"}}],
   "question": "one specific question that is easy to answer in a few words, asking readers'
                opinion or experience about the news (two clear sides to pick from is fine);
                not about buying or selling",
@@ -257,7 +262,13 @@ they must make a scrolling investor stop and want to read on.
                   #China; only topics that are in the points"]
 }}
 "points": exactly {n_points} stories (fewer only if the STORIES list is shorter), most
-important first, each about a different story; ids from the STORIES list.
+important first, each about a different story; ids from the STORIES list. No two points about
+the same thing (e.g. two market wraps that both say futures / indexes rose: keep one).
+Investment news only: stories that can move stock markets, sectors, interest rates, currencies,
+commodities, crypto or large listed companies (company results and deals, central banks,
+economic data, trade and policy with a market link). Leave out general news (consumer tips,
+scams, crime, celebrities, local or political news without a market link) unless there aren't
+enough other stories.
 Include at least one "category: world" or "category: crypto" story when there is one.
 Write like a friend explaining the news: short, punchy, conversational lines, no jargon
 (or explain it in a few words).
@@ -372,6 +383,13 @@ def _social_line(s) -> str:
     return s
 
 
+def _point_lines(n: int, point) -> List[str]:
+    """A news point's lines: "1️⃣ fact", "↳ details", "💡 why it matters" (each when given)."""
+    _, text, detail, why = point
+    return (["{} {}".format(_NUM_EMOJI[n], text)] + (["↳ " + detail] if detail else [])
+            + (["\U0001f4a1 " + why] if why else []))
+
+
 def _social(raw, stories: List[Dict]) -> Optional[Dict]:
     """Assemble the Facebook caption and TikTok script / caption from the AI's
     pieces, or None when the AI didn't return usable ones."""
@@ -386,7 +404,8 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
             continue
         text = _social_line(p.get("title") or p.get("text"))
         if 1 <= i <= len(stories) and text and i not in [q[0] for q in points]:
-            points.append((i, text, _social_line(p.get("why"))))
+            detail, why = _social_line(p.get("detail")), _social_line(p.get("why"))
+            points.append((i, text, detail if detail != why else "", why))
     points = points[:_points_wanted()]
     if len(points) < _points_wanted():
         print("[ai_news] social draft has {} of {} news points".format(len(points), _points_wanted()))
@@ -398,7 +417,7 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
     if not _lang_ok(hook + " ".join(p[1] for p in points)):
         print("[ai_news] social draft not in {}; skipped".format(config.AI_SOCIAL_LANG))
         return None
-    takeaway, question = _social_line(raw.get("takeaway")), _social_line(raw.get("question"))
+    question = _social_line(raw.get("question"))
     # Thai tags from the AI, then the fixed English ones, then the AI's English topic tags
     tags = []
 
@@ -427,12 +446,9 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
         fb.append(subhook)
     # blocks are split by a "." line: Facebook drops plain empty lines
     fb += [_SEP, post_date_line()]
-    for n, (_, text, why) in enumerate(points):
-        fb += [_SEP, "{} {}".format(_NUM_EMOJI[n], text)]
-        if why:
-            fb.append("↳ " + why)
-    if takeaway:
-        fb += [_SEP, "\U0001f4a1 {}: {}".format(_TH_SUMMARY, takeaway)]
+    # each story: its fact, ↳ the details, 💡 why it matters to investors
+    for n, point in enumerate(points):
+        fb += [_SEP] + _point_lines(n, point)
     if question:
         fb += [_SEP, "\U0001f4ac " + question]
     fb += [_SEP, "\U0001f514 " + _TH_FOLLOW,
@@ -444,7 +460,7 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
     tiktok_caption = _clean_line(raw.get("tiktok_caption")) or question or hook
     return {
         "facebook": "\n".join(fb),
-        "threads": _threads(fb[0], subhook, points, takeaway, question, tags, sources),
+        "threads": _threads(fb[0], subhook, points, question, tags, sources),
         "tiktok_script": {
             "hook": _clean_line(raw.get("tiktok_hook")) or hook,
             "points": [p[1] for p in points[:3]],
@@ -498,16 +514,16 @@ def pack_replies(blocks: List[str]) -> List[str]:
     return replies
 
 
-def _threads(hook_line: str, subhook: str, points, takeaway: str, question: str,
+def _threads(hook_line: str, subhook: str, points, question: str,
              tags: List[str], sources: List[str]) -> List[str]:
     """The Facebook post as a Threads thread (500 characters a post): the main
     post (hook, date, the headlines that fit, the THREADS_TOPIC tag; Threads turns
-    only one hashtag into a topic), then replies with each story's ↳ line, then the
-    summary / question / disclaimer / sources / hashtags."""
+    only one hashtag into a topic), then replies with each story's ↳ details and
+    💡 line, then the question / disclaimer / sources / hashtags."""
     head = [hook_line] + ([subhook] if subhook else []) + ["", post_date_line()]
     topic = topic_tag(config.THREADS_TOPIC)
     tail = ["", "\U0001f447 " + _TH_MORE.format(len(points))] + ([topic] if topic else tags[:1])
-    titles = ["{} {}".format(_NUM_EMOJI[n], text) for n, (_, text, _) in enumerate(points)]
+    titles = ["{} {}".format(_NUM_EMOJI[n], p[1]) for n, p in enumerate(points)]
     while titles and _tlen("\n".join(head + titles + tail)) > _THREADS_MAX:
         titles.pop()
     main = "\n".join(head + titles + tail)
@@ -515,12 +531,9 @@ def _threads(hook_line: str, subhook: str, points, takeaway: str, question: str,
         main = _cut("\n".join([hook_line, "", post_date_line()] + tail), _THREADS_MAX)
 
     blocks = []
-    for n, (_, text, why) in enumerate(points):
-        blocks.append(_cut("{} {}".format(_NUM_EMOJI[n], text)
-                           + ("\n↳ " + why if why else ""), _THREADS_MAX))
+    for n, point in enumerate(points):
+        blocks.append(_cut("\n".join(_point_lines(n, point)), _THREADS_MAX))
     end = []
-    if takeaway:
-        end.append("\U0001f4a1 {}: {}".format(_TH_SUMMARY, takeaway))
     if question:
         end.append("\U0001f4ac " + question)
     end += ["", "\U0001f514 " + _TH_OUTRO, "⚠️ " + _TH_DISCLAIMER,
