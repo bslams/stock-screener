@@ -61,7 +61,8 @@ STORY_MAX = 59.5                   # a Facebook video story: 3 to 60 seconds
 _SPENT = set()                     # TTS models whose daily quota ran out in this run
 TTS_MODELS = [m for m in (os.environ.get("VIDEO_TTS_MODEL", "").strip(),
                           "gemini-2.5-flash-preview-tts", "gemini-3.8-flash-tts",
-                          "gemini-3.8-flash-lite-tts") if m]
+                          "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-lite-tts") if m]
+# all on the free tier, each with its own daily quota; gemini-2.5-pro-preview-tts is paid only
 TTS_VOICE = os.environ.get("VIDEO_TTS_VOICE", "").strip() or "Charon"   # male: the script says ครับ
 TTS_SPEED = float(os.environ.get("VIDEO_TTS_SPEED", "").strip() or 1.5)  # played this much faster (0.5-2.0)
 # The request holds the script only: a style instruction ("say it quickly...") is
