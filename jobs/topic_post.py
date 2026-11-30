@@ -67,9 +67,9 @@ from .movers_post import _tags
 
 _TH_WHAT = "เกิดอะไรขึ้น"                                  # "what happened"
 _TH_VIEW = "วิเคราะห์จากข่าว"                              # "analysis from the news"
-_TH_UPSIDE = "มุมบวก"                                      # "the upside"
-_TH_RISK = "ต้องระวัง"                                     # "the risk"
-_TH_WATCH = "จับตาต่อ"                                     # "watch next"
+_TH_UPSIDE = "มุมมองเชิงบวก"                               # "the positive view"
+_TH_RISK = "สิ่งที่ต้องระวัง"                              # "what to be careful of"
+_TH_WATCH = "สิ่งที่ต้องจับตาต่อ"                          # "what to watch next"
 _TH_MORE = "วิเคราะห์จากข่าวในเธรดด้านล่าง"                # "the analysis of this news in the thread below"
 _TH_MORE_NEWS = "อ่านข่าวและวิเคราะห์จากข่าวในเธรดด้านล่าง"  # "the news and its analysis in the thread below"
 _TH_FOLLOW = "กดติดตามเพจไว้ เจาะประเด็นข่าวร้อนให้ทุกวัน"  # "follow the Page: a hot topic explained every day"
@@ -789,10 +789,11 @@ def build_post(got: Dict, source: Dict, picked: bool = False) -> Dict:
     sides = [s for s in (
         "{} {}: {}".format(_UP, _TH_UPSIDE, got["upside"]) if got.get("upside") else "",
         "{} {}: {}".format(_DOWN, _TH_RISK, got["risk"]) if got.get("risk") else "",
-        "\U0001f3af {}: {}".format(_TH_IMPACT, got["impact"]) if got.get("impact") else "",
-        "\U0001f440 {}: {}".format(_TH_WATCH, got["watch"]) if got.get("watch") else "") if s]
-    # the analysis: its heading over the upside / risk / impact / watch lines
+        "\U0001f3af {}: {}".format(_TH_IMPACT, got["impact"]) if got.get("impact") else "") if s]
+    # the analysis: its heading over the upside / risk / impact lines; what to watch
+    # next in its own block below (a "." line / an empty line above it)
     view = ["\U0001f9e0 " + (_TH_DEEP_VIEW if picked else _TH_VIEW)] + sides
+    watch = ["\U0001f440 {}: {}".format(_TH_WATCH, got["watch"])] if got.get("watch") else []
     question = "\U0001f4ac " + got["question"] if got.get("question") else ""
     tags = []
     _tags(got.get("hashtags"), 4, tags)
@@ -801,7 +802,7 @@ def build_post(got: Dict, source: Dict, picked: bool = False) -> Dict:
     sources = [original] + ([link] if link else [])
 
     # Facebook: blocks split by "." lines (Facebook drops plain empty lines)
-    blocks = [b for b in ([headline], what.split("\n"), points, background, view) if b]
+    blocks = [b for b in ([headline], what.split("\n"), points, background, view, watch) if b]
     if question:
         blocks.append([question])
     blocks.append(["\U0001f514 " + _TH_FOLLOW, "⚠️ " + _TH_DISCLAIMER] + sources)
@@ -824,7 +825,7 @@ def build_post(got: Dict, source: Dict, picked: bool = False) -> Dict:
             tail[1] = "\U0001f447 " + _TH_MORE_NEWS
         main = ai._cut("\n".join(head[:-1] + tail), ai._THREADS_MAX)
         replies += _pieces(what.split("\n"))
-    for part in (points, background, view):
+    for part in (points, background, view, watch):
         replies += _pieces(part) if part else []
     end = ([question, ""] if question else []) + ["\U0001f514 " + _TH_OUTRO, "⚠️ " + _TH_DISCLAIMER] + sources
     replies.append(ai.tag_line(ai._cut("\n".join(end), ai._THREADS_MAX),
