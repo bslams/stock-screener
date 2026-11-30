@@ -227,6 +227,13 @@ EUROPE_GOOGLE_RSS = _get(
     "+OR+%22Stoxx+600%22+OR+%22FTSE+100%22+OR+%22DAX+index%22+OR+ECB+OR+%22Bank+of+England%22"
     "+OR+%22euro+zone%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
 )
+
+# On-demand stock post (jobs/stock_post.py --ticker X): one stock's price chart,
+# valuation and fundamentals, facts only.
+STOCK_SERIES = _get("STOCK_SERIES", "เจาะหุ้น")  # Thai for "stock deep dive"
+STOCK_TAGS = _get("STOCK_TAGS", "#ข่าวการลงทุน #เจาะหุ้น #หุ้นรายตัว")  # "investment news", "stock deep dive", "single stocks"
+STOCK_THREADS_TOPIC = _get("STOCK_THREADS_TOPIC", "เจาะหุ้น")
+
 # Weekly "proof by numbers" post (jobs/proof_post.py; .github/workflows/proof_post.yml, Monday
 # 08:30 Thai time via QStash): one market belief tested with Yahoo Finance history.
 PROOF_SERIES = _get("PROOF_SERIES", "บทเรียนจากสถิติในตลาดหุ้นที่ผ่านมา")  # Thai for "lessons from past market statistics"

@@ -11,8 +11,10 @@ cards use no emoji (Linux runners may have no emoji font): arrows are CSS.
     path = post_card.market_card(...)
     path = post_card.agenda_card(...)   # tonight's / the week's events and earnings
     path = post_card.study_card(...)    # the weekly "proof by numbers" study
+    path = post_card.stock_card(...)    # one stock: price chart, 52-week range, valuation
 """
 import html
+import math
 import os
 import shutil
 import subprocess
@@ -117,6 +119,33 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
 .br.hot .bar{background:#ffd43b}.br.hot .lb,.br.hot .vl{color:#ffd43b}
 .foot{position:absolute;left:64px;right:64px;bottom:44px;font-size:22px;color:#7f93c4;
   display:flex;justify-content:space-between;gap:24px}
+.top{display:flex;align-items:center;gap:22px}.top .date{margin-top:0}
+.sk{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:22px}
+.sk .tk{font-size:68px;font-weight:700;line-height:1}
+.sk .nm{display:block;font-size:26px;color:#9fb4e6;margin-top:6px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:560px}
+.sk .px{text-align:right;white-space:nowrap}
+.sk .px b{display:block;font-size:52px;font-weight:700;line-height:1.05}
+.sk .px .c{font-size:32px}
+.cht{margin-top:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:22px;
+  padding:16px 20px 6px}
+.lg{display:flex;gap:26px;font-size:22px;color:#c6d3f5}
+.lg span{display:flex;align-items:center;gap:8px}
+.lg i{display:inline-block;width:30px;height:5px;border-radius:3px}
+.cht svg{display:block;margin-top:6px}
+.rg{margin-top:18px}
+.rg .k{display:flex;justify-content:space-between;font-size:22px;color:#9fb4e6}
+.rg .tr{position:relative;height:12px;border-radius:6px;margin:10px 0 8px;
+  background:rgba(255,255,255,.18)}
+.rg .dot{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;
+  background:#ffd43b;border:5px solid #081633}
+.rg .v{display:flex;justify-content:space-between;font-size:26px;font-weight:600}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:14px;margin-top:18px;flex:1;min-height:0}
+.kp div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:20px;
+  padding:10px 20px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.kp small{font-size:22px;color:#9fb4e6;white-space:nowrap}
+.kp b{font-size:36px;font-weight:700;line-height:1.15;white-space:nowrap}
+.kp em{font-style:normal;font-size:21px;color:#c6d3f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 """
 
 
@@ -337,6 +366,106 @@ def study_card(series: str, date_text: str, headline: str, big: str, big_label: 
     page = (_page(body, source_note).replace("VAR_BIG", big_size).replace("VAR_TILES", str(max(1, len(tiles[:3]))))
             .replace("VAR_LBLW", lbl_w).replace("VAR_VALW", val_w).replace("VAR_BF", font).replace("VAR_BH", bar_h))
     return _make(page, "study")
+
+
+def _nice_step(span: float, most: int = 5) -> float:
+    """A round grid step (1, 2, 2.5, 5 x 10^n) giving at most `most` lines over span."""
+    raw = span / max(most, 1)
+    mag = 10 ** math.floor(math.log10(raw)) if raw > 0 else 1
+    return next((m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw), 10 * mag)
+
+
+def _line_svg(series: Sequence[Dict], ticks: Sequence[Tuple[int, str]], fmt, w: int = 1000,
+              h: int = 400) -> str:
+    """A price chart as inline SVG: series [{"values" (None = gap), "color", "width",
+    "area" (fill under it)}] on one y-scale, round grid lines labelled on the right
+    with fmt(v), x labels at ticks [(index, text)], a dot at the first series' last value."""
+    n = max(len(s["values"]) for s in series)
+    vals = [v for s in series for v in s["values"] if isinstance(v, (int, float))]
+    if n < 2 or not vals:
+        return ""
+    lo, hi = min(vals), max(vals)
+    pad = (hi - lo) * 0.06 or abs(hi) * 0.05 or 1
+    lo, hi = lo - pad, hi + pad
+    right, bottom, top = 118, 40, 12
+    pw, ph = w - right, h - bottom - top
+
+    def x(i):
+        return i / (n - 1) * pw
+
+    def y(v):
+        return top + (hi - v) / (hi - lo) * ph
+    out = ['<svg width="{}" height="{}" viewBox="0 0 {} {}" xmlns="http://www.w3.org/2000/svg">'
+           '<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1">'
+           '<stop offset="0" stop-color="{}" stop-opacity=".32"/>'
+           '<stop offset="1" stop-color="{}" stop-opacity="0"/></linearGradient></defs>'.format(
+               w, h, w, h, series[0]["color"], series[0]["color"])]
+    step = _nice_step(hi - lo, 6)
+    g = step * math.ceil(lo / step)
+    while g <= hi:
+        out.append('<line x1="0" x2="{:.1f}" y1="{:.1f}" y2="{:.1f}" stroke="rgba(255,255,255,.1)" '
+                   'stroke-width="1.5"/><text x="{:.1f}" y="{:.1f}" fill="#9fb4e6" font-size="22" '
+                   'font-family="K">{}</text>'.format(pw, y(g), y(g), pw + 14, y(g) + 8, html.escape(fmt(g))))
+        g += step
+    for i, label in ticks:
+        out.append('<text x="{:.1f}" y="{}" fill="#9fb4e6" font-size="22" font-family="K" '
+                   'text-anchor="middle">{}</text>'.format(min(max(x(i), 24), pw - 24), h - 8,
+                                                          html.escape(label)))
+    for s in reversed(series):   # the first series (the price) on top
+        runs, cur = [], []
+        for i, v in enumerate(s["values"]):
+            if isinstance(v, (int, float)):
+                cur.append((x(i), y(v)))
+            elif cur:
+                runs.append(cur)
+                cur = []
+        if cur:
+            runs.append(cur)
+        for r in runs:
+            pts = " ".join("{:.1f},{:.1f}".format(a, b) for a, b in r)
+            if s.get("area"):
+                out.append('<polygon points="{:.1f},{:.1f} {} {:.1f},{:.1f}" fill="url(#ga)"/>'.format(
+                    r[0][0], top + ph, pts, r[-1][0], top + ph))
+            out.append('<polyline points="{}" fill="none" stroke="{}" stroke-width="{}" '
+                       'stroke-linejoin="round" stroke-linecap="round"/>'.format(pts, s["color"], s.get("width", 3)))
+    last = next((v for v in reversed(series[0]["values"]) if isinstance(v, (int, float))), None)
+    if last is not None:
+        out.append('<circle cx="{:.1f}" cy="{:.1f}" r="9" fill="{}" stroke="#081633" stroke-width="4"/>'.format(
+            x(n - 1), y(last), series[0]["color"]))
+    return "".join(out) + "</svg>"
+
+
+def stock_card(label: str, date_text: str, symbol: str, name_line: str, price_text: str,
+               change_value, change_text: str, chart: Dict, range52: Optional[Dict],
+               tiles: Sequence[Tuple[str, str, str]], source_note: str) -> Optional[Path]:
+    """The stock card: label pill, date, the ticker (name / sector under it) with
+    its price and change, a 1-year price chart with its moving averages
+    (chart: {"series": [{"name", "values", "color", "width", "area"}], "ticks",
+    "fmt"}), the 52-week range with today's place in it (range52: {"pos" 0..1,
+    "low", "high", "lo_label", "hi_label"}) and up to 6 tiles (name, value,
+    note: the stock's own average). None (logged) when it can't be made."""
+    e = html.escape
+    svg = _line_svg(chart["series"], chart.get("ticks") or [], chart["fmt"], 950, 330)
+    if not svg:
+        return None
+    legend = "".join('<span><i style="background:{}"></i>{}</span>'.format(s["color"], e(s["name"]))
+                     for s in chart["series"])
+    rng = ""
+    if range52:
+        rng = ('<div class="rg"><div class="k"><span>{}</span><span>{}</span></div>'
+               '<div class="tr"><div class="dot" style="left:{:.1f}%"></div></div>'
+               '<div class="v"><span>{}</span><span>{}</span></div></div>').format(
+            e(range52["lo_label"]), e(range52["hi_label"]), max(0.0, min(1.0, range52["pos"])) * 100,
+            e(range52["low"]), e(range52["high"]))
+    cells = "".join("<div><small>{}</small><b>{}</b><em>{}</em></div>".format(e(a), e(b), e(c))
+                    for a, b, c in tiles[:6])
+    body = ('<div class="top"><div class="pill">{}</div><div class="date">{}</div></div>'
+            '<div class="sk"><div><b class="tk">{}</b><span class="nm">{}</span></div>'
+            '<div class="px"><b>{}</b>{}</div></div>'
+            '<div class="cht"><div class="lg">{}</div>{}</div>{}<div class="kp">{}</div>').format(
+        e(label), e(date_text), e(symbol), e(name_line), e(price_text), _move(change_value, change_text),
+        legend, svg, rng, cells)
+    return _make(_page(body, source_note), "stock")
 
 
 def _make(page: str, name: str) -> Optional[Path]:
