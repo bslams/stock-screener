@@ -31,7 +31,7 @@ on:
         required: false
         default: ""
       topic:
-        description: "On demand: search words for the story to post now, e.g. Nvidia earnings (used when url is empty)"
+        description: "On demand: search words for the story to post now, e.g. Nvidia earnings (with a url: used only when that link can't be read)"
         type: string
         required: false
         default: ""

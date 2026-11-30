@@ -37,8 +37,9 @@ once in the same format, labelled "เจาะข่าว" instead. It doesn't
 day's post (the 16:00 post still goes up, about another topic, since this one is
 then a recent topic) and is posted unless the same article is in a recent post.
   - --url: that article (robots.txt respected; a site that refuses bots or a
-    paywall can't be read: then the words of the link's path are searched in
-    the feeds' headlines, as --topic). The feeds' headlines about it add context.
+    paywall can't be read: then --topic, when given, else the words of the
+    link's path are searched in the feeds' headlines). The feeds' headlines
+    about it add context.
   - --topic: words (English, or Thai: then translated for the search) searched
     in the feeds' headlines of the last 48 hours or more; the best-covered
     matching story with a readable text is posted.
@@ -124,8 +125,7 @@ TOPIC_PROMPT = """You write a social media post for Thai investors who want to r
 depth: it explains {about}; everything you know about it is below.
 Return JSON with only the "social" key, written in {lang} in the "social" style:
 {{"social": {{
-  "headline": "a faithful translation of TO TRANSLATE / HEADLINE below: its full meaning, nothing
-               added or left out (not a teaser, not a summary)",
+  "headline": {headline_rule},
   "what": "a faithful, complete translation of TO TRANSLATE / TEXT below, sentence by sentence:
            every fact, name and number in it, nothing added, left out or summarised, in natural
            news style",
@@ -164,8 +164,17 @@ say no more than they support.
 Write fully in {lang}; English only for names, tickers and well-known terms such as AI, Fed or
 CPI. No emoji in the texts (they are added); no engagement bait ("like / share / type 1 if...");
 no "buy" / "sell", price targets or nudges to trade.
-
+{focus}
 {topic}
+"""
+_HEADLINE_TRANSLATE = ('"a faithful translation of TO TRANSLATE / HEADLINE below: its full meaning, '
+                       'nothing added or left out (not a teaser, not a summary)"')
+# a --topic story whose only text is in an article about several stories (a market wrap)
+_HEADLINE_OWN = ('"a short, factual news headline about ONLY the FOCUS story, from its facts below '
+                 '(TO TRANSLATE / HEADLINE also covers other stories: do not translate it); not a teaser"')
+_FOCUS = """FOCUS: this post is only about "{query}". Every part (headline, what, points,
+background, analysis, watch, question, hashtags) is about this one story: leave out the other
+news in the articles and headlines below (a market wrap or roundup covers several stories).
 """
 
 
@@ -381,31 +390,72 @@ def _english(query: str) -> str:
     return " ".join([q] + re.findall(r"[A-Za-z0-9][A-Za-z0-9&.'-]*", query))
 
 
+def _hits(text: str, terms: List[str]) -> int:
+    """How many of the search terms the text has ("SpaceX-Tesla" has both)."""
+    words = [_norm(w) for x in _WORD.findall(text.lower()) for w in x.split("-") if w]
+    return sum(any(w == t or (len(t) > 3 and w.startswith(t)) for w in words) for t in terms)
+
+
 def _matches(title: str, terms: List[str], need: int) -> bool:
-    words = [_norm(w) for w in _WORD.findall(title.lower())]
-    hits = sum(any(w == t or (len(t) > 3 and w.startswith(t)) for w in words) for t in terms)
-    return hits >= need
+    return _hits(title, terms) >= need
+
+
+# A headline is about the searched story alone when the search terms are at least
+# this share of its words: "SpaceX and Tesla near all-stock merger deal, WSJ reports"
+# (3 of 9) is; a market wrap's "After a big rebound, tech stocks face ... as Jensen
+# Huang heads to Capitol Hill while SpaceX and Tesla reportedly near merger" (3 of 20) isn't.
+_FOCUSED = 0.3
+
+
+def _focus(title: str, terms: List[str]) -> float:
+    words = [w for x in _terms(title) for w in x.split("-") if w]
+    return _hits(title, terms) / max(1, len(words))
 
 
 def from_topic(query: str, heads: List[Dict]):
     """(topic, articles, source) of the best-covered story whose headlines have the
-    search words (all of 1-2 words, else half and at least 2) and a text to
-    translate, or None."""
-    terms = _terms(_english(query))
+    search words (all of 1-2 words, else half and at least 2) and a text about it
+    to translate, or None. The text: the sentences about the story (the start of
+    a report on it, or its part of a market wrap), from the source whose headline
+    is most about it alone; when that headline also covers other stories, the AI
+    writes the post's headline (about the story alone) instead of translating it."""
+    english = _english(query)
+    terms = _terms(english)
     if not terms:
         print("[topic_post] no search words in {!r}".format(query))
         return None
     need = len(terms) if len(terms) <= 2 else max(2, (len(terms) + 1) // 2)
     found = [h for h in heads if _matches(h["title"], terms, need)]
     print("[topic_post] search \"{}\": {} matching headlines".format(" ".join(terms), len(found)))
+
+    def about(s):
+        return _matches(s, terms, need)
+
+    def goes_on(s):
+        return _hits(s, terms) > 0
     for t in topics(found)[:3]:
         articles = _articles(t)
-        # a text whose headline has the search words, rather than a wider story's
-        source = _source(t, articles, about=lambda title: _matches(title, terms, len(terms)))
-        if source:
-            return t, articles, source
-        print("[topic_post] nothing to translate (no readable article or description): {}".format(
-            t["lead"]["title"][:90]))
+        found_texts = [dict(a, rank=0, excerpt=_excerpt(_body(a), about, goes_on)) for a in articles]
+        found_texts += [{"title": h["title"], "publisher": h["publisher"], "rank": 1,
+                         "excerpt": _excerpt(h["desc"], about, goes_on),
+                         "link": "" if h["google"] else h["link"]} for h in t["items"]]
+        found_texts = [f for f in found_texts if f["excerpt"]]
+        if not found_texts:
+            print("[topic_post] no text about it to translate (no readable article or description): {}".format(
+                t["lead"]["title"][:90]))
+            continue
+        for f in found_texts:
+            f["plain"] = not _NOT_NEWS.search(f["title"]) and not re.search(r"\?[\"”’]?$", f["excerpt"])
+            f["focus"] = _focus(f["title"], terms)
+        # a plain news headline, about the story alone, an article before a description
+        best = max(found_texts, key=lambda f: (f["plain"], f["focus"] >= _FOCUSED, -f["rank"], f["focus"]))
+        source = {"title": best["title"], "publisher": best["publisher"], "excerpt": best["excerpt"],
+                  "link": best["link"], "plain": best["plain"], "rank": best["rank"],
+                  "focus": english, "own_headline": best["focus"] < _FOCUSED}
+        if source["own_headline"]:
+            print("[topic_post] the source covers more stories; translating only its part about "
+                  "\"{}\", with a headline about it alone".format(english))
+        return t, articles, source
     return None
 
 
@@ -427,10 +477,10 @@ def _slug_words(url: str) -> str:
     return " ".join(words[:10])
 
 
-def from_url(url: str, heads: List[Dict]):
+def from_url(url: str, heads: List[Dict], query: str = ""):
     """(topic, articles, source) of the article at url (the feeds' headlines
-    about it add context), or, when it can't be read, of a search for its
-    link's words (from_topic); None when neither works."""
+    about it add context), or, when it can't be read, of a search (from_topic)
+    for `query` or else the link's words; None when neither works."""
     got = ai.fetch_article(url)
     print("[topic_post] article {}: {}".format(url, got["status"]))
     title = _page_title(got.get("title") or "", got.get("site") or "")
@@ -454,6 +504,9 @@ def from_url(url: str, heads: List[Dict]):
             return topic, articles, source
     elif got["status"] == "ok":
         print("[topic_post] the page has no headline")
+    if query:
+        print("[topic_post] can't use the article; searching the feeds for the topic: " + query)
+        return from_topic(query, heads)
     words = _slug_words(url)
     if not words:
         print("[topic_post] can't read the article, and its link has no words to search; "
@@ -490,9 +543,11 @@ _ABBREV = re.compile(r"(?:\b(?:[A-Z]\.){1,3}|\b(?:Mr|Mrs|Ms|Dr|Inc|Corp|Co|Ltd|J
 _MIN_EXCERPT, _MAX_EXCERPT = 50, 80  # words of the translated opening (at least 12)
 
 
-def _excerpt(text: str) -> str:
+def _excerpt(text: str, starts=None, goes_on=None) -> str:
     """The text's first 2-3 whole sentences (about 50-80 words), without a dateline
-    ("NEW YORK, Nov 28 (Reuters) -"); "" when it has no usable sentence."""
+    ("NEW YORK, Nov 28 (Reuters) -"); "" when it has no usable sentence. With
+    `starts`: from the first sentence it accepts ("" when none), then only the
+    next sentences `goes_on` accepts (one story's part of a market wrap)."""
     text = _DATELINE.sub("", re.sub(r"\s+", " ", text or "").strip())
     parts = []
     for p in _SENTENCE_END.split(text):
@@ -500,10 +555,17 @@ def _excerpt(text: str) -> str:
             parts[-1] += " " + p
         else:
             parts.append(p)
+    if starts:
+        first = next((i for i, p in enumerate(parts) if starts(p)), None)
+        if first is None:
+            return ""
+        parts = parts[first:]
     out, words = [], 0
     for p in parts:
         if not re.search(r"[.!?][\"\u201d\u2019]?$", p):
             break  # a cut sentence (feed descriptions are cut)
+        if out and goes_on and not goes_on(p):
+            break  # the next story
         n = len(p.split())
         if out and (words + n > _MAX_EXCERPT or words >= _MIN_EXCERPT or len(out) == 3):
             break
@@ -538,11 +600,10 @@ def _clean_link(url: str) -> str:
     return p._replace(query="&".join(keep)).geturl()
 
 
-def _source(topic: Dict, articles: List[Dict], about=None) -> Optional[Dict]:
+def _source(topic: Dict, articles: List[Dict]) -> Optional[Dict]:
     """What the post translates: the headline and opening of a readable article,
-    or else of a feed description; a plain news headline first (then one that
-    `about(headline)` accepts, then an article before a description). None when
-    the topic has neither."""
+    or else of a feed description; a plain news headline first (then an article
+    before a description). None when the topic has neither."""
     found = [{"title": a["title"], "publisher": a["publisher"], "excerpt": _excerpt(_body(a)), "rank": 0,
               "link": a["link"]} for a in articles]
     found += [{"title": h["title"], "publisher": h["publisher"], "excerpt": _excerpt(h["desc"]), "rank": 1,
@@ -553,7 +614,7 @@ def _source(topic: Dict, articles: List[Dict], about=None) -> Optional[Dict]:
         return None
     for f in found:  # a plain news headline, and an opening that isn't a question
         f["plain"] = not _NOT_NEWS.search(f["title"]) and not re.search(r"\?[\"”’]?$", f["excerpt"])
-    return min(found, key=lambda f: (not f["plain"], not (about is None or about(f["title"])), f["rank"]))
+    return min(found, key=lambda f: (not f["plain"], f["rank"]))
 
 
 def _context(topic: Dict, articles: List[Dict], source: Dict) -> str:
@@ -614,7 +675,11 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = Fals
     # the translation keeps every number of the opening (nothing left out)
     must = {n for n in _numbers(source["excerpt"]) if len(n) > 1}
     about = (_ABOUT_PICKED if picked else _ABOUT_TOP).format(hours=config.TOPIC_LOOKBACK_HOURS)
-    prompt = TOPIC_PROMPT.format(about=about, lang=config.AI_SOCIAL_LANG, topic=context)
+    focus = source.get("focus") or ""
+    own_headline = bool(source.get("own_headline"))
+    prompt = TOPIC_PROMPT.format(about=about, lang=config.AI_SOCIAL_LANG, topic=context,
+                                 headline_rule=_HEADLINE_OWN if own_headline else _HEADLINE_TRANSLATE,
+                                 focus=_FOCUS.format(query=focus) if focus else "")
     short = None  # an answer with few key points, used when the second one has none either
     for attempt in (1, 2):
         out, model = ai._ask(key, prompt)
@@ -642,7 +707,7 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = Fals
             what = ""
         got = {"headline": line(raw.get("headline"), "headline"),
                "what": what}
-        if not got["headline"]:
+        if not got["headline"] and not own_headline:
             # lighter models often leave the headline in English or drop it:
             # one small request translates just the headline
             print("[topic_post] headline unusable ({!r}); asking {} to translate it alone".format(
@@ -716,7 +781,10 @@ def build_post(got: Dict, source: Dict, picked: bool = False) -> Dict:
     link = "\U0001f517 {}: {}".format(_TH_LINK, _clean_link(source["link"])) if source.get("link") else ""
     headline = "\U0001f4cc " + got["headline"]
     what = "\U0001f4dd {}\n{}".format(_TH_WHAT, got["what"])
-    points = (["\U0001f50e " + _TH_POINTS] + ["• " + p for p in got["points"]]) if got.get("points") else []
+    # numbered (1️⃣ 2️⃣ 3️⃣...): easy to scan, and readers can refer to "ข้อ 3"
+    points = ((["\U0001f50e " + _TH_POINTS] + ["{} {}".format(ai._NUM_EMOJI[n], p)
+                                                for n, p in enumerate(got["points"][:len(ai._NUM_EMOJI)])])
+              if got.get("points") else [])
     background = ["\U0001f4da " + _TH_BACKGROUND, got["background"]] if got.get("background") else []
     sides = [s for s in (
         "{} {}: {}".format(_UP, _TH_UPSIDE, got["upside"]) if got.get("upside") else "",
@@ -805,7 +873,7 @@ def main(argv=None) -> int:
         _show_topics(topics(heads))
         return 0
     if on_demand:
-        picked = from_url(url, heads) if url else from_topic(query, heads)
+        picked = from_url(url, heads, query) if url else from_topic(query, heads)
         if not picked:
             print("[topic_post] no readable story found for {!r}; nothing posted".format(url or query))
             return 1
