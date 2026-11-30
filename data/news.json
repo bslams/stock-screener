@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29 22:13 UTC",
+  "generated_at": "2026-11-30 22:12 UTC",
   "ranking": "most-popular (cross-source coverage, last 30h)",
   "sections": [
     {
@@ -9,92 +9,92 @@
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Russia stocks lower at close of trade; MOEX Russia Index unchanged",
-          "link": "https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-5054715",
-          "published": "2026-11-29 21:20:03",
+          "title": "Wall Street rises as renewed AI optimism lifts Nasdaq, tech stocks",
+          "link": "https://www.investing.com/news/stock-market-news/us-stock-index-futures-rise-as-markets-look-to-bigger-rebound-in-tech-5054779",
+          "published": "2026-11-30 21:35:55",
+          "popularity": 22.3,
+          "summary": "Wall Street rises as renewed AI optimism lifts Nasdaq, tech stocks"
+        },
+        {
+          "source": "Investing.com",
+          "category": "stocks",
+          "title": "Wall Street ends up, led by rebounding Alphabet, other AI stocks",
+          "link": "https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288",
+          "published": "2026-11-30 21:30:36",
+          "popularity": 20.3,
+          "summary": "Wall Street ends up, led by rebounding Alphabet, other AI stocks"
+        },
+        {
+          "source": "Investing.com",
+          "category": "stocks",
+          "title": "TSX closes higher as AI optimism offsets rate concerns after strong GDP data",
+          "link": "https://www.investing.com/news/stock-market-news/tsx-closes-higher-as-ai-optimism-offsets-rate-concerns-after-strong-gdp-data-5056924",
+          "published": "2026-11-30 21:44:09",
+          "popularity": 16.0,
+          "summary": "TSX closes higher as AI optimism offsets rate concerns after strong GDP data"
+        },
+        {
+          "source": "Investing.com",
+          "category": "stocks",
+          "title": "U.S. stocks higher at close of trade; Dow Jones Industrial Average up 0.09%",
+          "link": "https://www.investing.com/news/stock-market-news/us-stocks-higher-at-close-of-trade-dow-jones-industrial-average-up-009-5056882",
+          "published": "2026-11-30 21:30:56",
           "popularity": 8.0,
-          "summary": "Russia stocks lower at close of trade; MOEX Russia Index unchanged"
+          "summary": "U.S. stocks higher at close of trade; Dow Jones Industrial Average up 0.09%"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Saudi Arabia stocks higher at close of trade; Tadawul All Share up 0.86%",
-          "link": "https://www.investing.com/news/stock-market-news/saudi-arabia-stocks-higher-at-close-of-trade-tadawul-all-share-up-086-5054504",
-          "published": "2026-11-29 12:45:03",
+          "title": "Mexico stocks higher at close of trade; S&P/BMV IPC up 0.39%",
+          "link": "https://www.investing.com/news/stock-market-news/mexico-stocks-higher-at-close-of-trade-spbmv-ipc-up-039-5056875",
+          "published": "2026-11-30 21:30:30",
           "popularity": 8.0,
-          "summary": "Saudi Arabia stocks higher at close of trade; Tadawul All Share up 0.86%"
+          "summary": "Mexico stocks higher at close of trade; S&P/BMV IPC up 0.39%"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "SpaceX says Washington Post reporting Iran used Starlink to attacks US forces is \u2019patently false\u2019",
-          "link": "https://www.investing.com/news/stock-market-news/iran-used-starlink-in-attacks-on-us-forces-washington-post-reports-5054432",
-          "published": "2026-11-29 19:00:20",
-          "popularity": 7.7,
-          "summary": "SpaceX says Washington Post reporting Iran used Starlink to attacks US forces is \u2019patently false\u2019"
+          "title": "Canada stocks higher at close of trade; S&P/TSX Composite up 0.32%",
+          "link": "https://www.investing.com/news/stock-market-news/canada-stocks-higher-at-close-of-trade-sptsx-composite-up-032-5056869",
+          "published": "2026-11-30 21:30:04",
+          "popularity": 8.0,
+          "summary": "Canada stocks higher at close of trade; S&P/TSX Composite up 0.32%"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "What\u2019s the GDP impact of the UK-EU reset deal?",
-          "link": "https://www.investing.com/news/stock-market-news/whats-the-gdp-impact-of-the-ukeu-reset-deal-5054494",
-          "published": "2026-11-29 08:30:09",
-          "popularity": 4.0,
-          "summary": "What\u2019s the GDP impact of the UK-EU reset deal?"
-        },
-        {
-          "source": "Investing.com",
-          "category": "stocks",
-          "title": "South Korea may double stock rescue fund to $15 billion amid market rout",
-          "link": "https://www.investing.com/news/stock-market-news/south-korea-may-double-stock-rescue-fund-to-15-billion-amid-market-rout-5054492",
-          "published": "2026-11-29 07:31:36",
-          "popularity": 4.0,
-          "summary": "South Korea may double stock rescue fund to $15 billion amid market rout"
-        },
-        {
-          "source": "Investing.com",
-          "category": "stocks",
-          "title": "Iran\u2019s supreme leader orders intelligence ministry overhaul",
-          "link": "https://www.investing.com/news/stock-market-news/irans-supreme-leader-orders-intelligence-ministry-overhaul-5054503",
-          "published": "2026-11-29 12:24:36",
-          "popularity": 3.7,
-          "summary": "Iran\u2019s supreme leader orders intelligence ministry overhaul"
-        },
-        {
-          "source": "Investing.com",
-          "category": "stocks",
-          "title": "UK Netflix, Amazon viewers could face BBC license fee under reforms - Times",
-          "link": "https://www.investing.com/news/stock-market-news/uk-netflix-amazon-viewers-could-face-bbc-license-fee-under-reforms--times-5054497",
-          "published": "2026-11-29 10:27:13",
+          "title": "Medical Properties Trust stock rises after $235M Phoenix hospital sale",
+          "link": "https://www.investing.com/news/stock-market-news/medical-properties-trust-stock-rises-after-235m-phoenix-hospital-sale-5056896",
+          "published": "2026-11-30 21:32:21",
           "popularity": 3.0,
-          "summary": "UK Netflix, Amazon viewers could face BBC license fee under reforms - Times"
+          "summary": "Medical Properties Trust stock rises after $235M Phoenix hospital sale"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Which strategies performed best and worst in Q3 2026?",
-          "link": "https://www.investing.com/news/stock-market-news/which-strategies-performed-best-and-worst-in-q3-2026-5054618",
-          "published": "2026-11-29 20:50:33",
+          "title": "Reformation stock drops as shareholder plans secondary share sale",
+          "link": "https://www.investing.com/news/stock-market-news/reformation-stock-drops-as-shareholder-plans-secondary-share-sale-5056936",
+          "published": "2026-11-30 21:46:53",
           "popularity": 2.3,
-          "summary": "Which strategies performed best and worst in Q3 2026?"
+          "summary": "Reformation stock drops as shareholder plans secondary share sale"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Swiss vote on easing weapons exports in test of neutrality",
-          "link": "https://www.investing.com/news/stock-market-news/swiss-vote-on-easing-weapons-exports-in-test-of-neutrality-5054490",
-          "published": "2026-11-29 06:06:20",
-          "popularity": 2.3,
-          "summary": "Swiss vote on easing weapons exports in test of neutrality"
+          "title": "Progress Software names insider Loren Jarrett as CEO; shares slip",
+          "link": "https://www.investing.com/news/stock-market-news/progress-software-names-insider-loren-jarrett-as-ceo-shares-slip-5056867",
+          "published": "2026-11-30 21:29:29",
+          "popularity": 1.7,
+          "summary": "Progress Software names insider Loren Jarrett as CEO; shares slip"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Street Calls of the Week",
-          "link": "https://www.investing.com/news/stock-market-news/street-calls-of-the-week-93CH-5053603",
-          "published": "2026-11-29 10:00:03",
-          "popularity": 2.0,
-          "summary": "Street Calls of the Week"
+          "title": "After-Hours Movers: BE, RBRK, PCVX",
+          "link": "https://www.investing.com/news/stock-market-news/afterhours-movers-be-rbrk-pcvx-432SI-5056928",
+          "published": "2026-11-30 21:46:02",
+          "popularity": 1.0,
+          "summary": "After-Hours Movers: BE, RBRK, PCVX"
         }
       ]
     },
@@ -105,92 +105,92 @@
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "Palantir Went From Defense Contractor to AI Powerhouse. Here\u2019s What Early Investors Made",
-          "link": "https://247wallst.com/investing/2026/11/29/palantir-went-from-defense-contractor-to-ai-powerhouse-heres-what-early-investors-made/?.tsrc=rss",
-          "published": "Sun, 29 Nov 2026 18:32:52 +0000",
+          "title": "Wall Street is bouncing back from its worst November since 2008, but AI bubble and Fed fears aren't going anywhere",
+          "link": "https://finance.yahoo.com/markets/article/wall-street-is-bouncing-back-from-its-worst-november-since-2008-but-ai-bubble-and-fed-fears-arent-going-anywhere-194220630.html?.tsrc=rss",
+          "published": "Mon, 30 Nov 2026 19:39:58 +0000",
+          "popularity": 23.7,
+          "summary": "November has been a brutal month for investors. Don't lose sight of that in December."
+        },
+        {
+          "source": "Yahoo Finance",
+          "category": "stocks",
+          "title": "Wall Street tech stocks suffer worst November in 18 years",
+          "link": "https://uk.finance.yahoo.com/news/wall-street-tech-stocks-suffer-204247617.html?.tsrc=rss",
+          "published": "Mon, 30 Nov 2026 20:42:47 +0000",
+          "popularity": 19.0,
+          "summary": "Wall Street tech stocks suffered their worst November since the 2008 financial crisis as fears over the sustainability of the AI boom unsettled investors."
+        },
+        {
+          "source": "Yahoo Finance",
+          "category": "stocks",
+          "title": "November Is On Pace for Wall Street's Most Volatile Month Since April 2025",
+          "link": "https://finance.yahoo.com/m/af541f94-8b00-3e2c-99e3-11deca1fa7d3/november-is-on-pace-for-wall.html?.tsrc=rss",
+          "published": "Mon, 30 Nov 2026 19:25:14 +0000",
+          "popularity": 16.3,
+          "summary": "November is coming to a close after what's been a wild month for investors."
+        },
+        {
+          "source": "Yahoo Finance",
+          "category": "stocks",
+          "title": "US stocks climb as tech firms extend recovery",
+          "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-extend-gains-tech-024123882.html?.tsrc=rss",
+          "published": "Mon, 30 Nov 2026 21:16:49 +0000",
+          "popularity": 13.3,
+          "summary": "US stock markets rose Monday as investors piled into technology companies, extending a rebound in artificial intelligence equities ahead of Nvidia chief Jensen Huang's testimony to US lawmakers this week.Markets concluded November on a positive note after a rollercoaster four weeks that saw Donald Trump's Republicans lose control of the US Congress, Huang ousted and then re-instated as head of the chip-design giant, and more questions raised over the artificial intelligence buildout."
+        },
+        {
+          "source": "Yahoo Finance",
+          "category": "stocks",
+          "title": "What a Nightmare November Means for December",
+          "link": "https://finance.yahoo.com/m/943b7b15-aae3-3767-8652-5b6e3fb251ef/what-a-nightmare-november.html?.tsrc=rss",
+          "published": "Mon, 30 Nov 2026 21:02:45 +0000",
+          "popularity": 10.3,
+          "summary": "Stocks closed out November in the red after Monday's AI-led bounce paled in comparison to losses earlier in the month."
+        },
+        {
+          "source": "Yahoo Finance",
+          "category": "stocks",
+          "title": "U.S. Stock Futures Build on Last Week\u2019s Tech Recovery; All Eyes on Huang\u2019s Congressional Hearings",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-build-last-214001540.html?.tsrc=rss",
+          "published": "Mon, 30 Nov 2026 21:40:01 +0000",
           "popularity": 10.0,
-          "summary": "Palantir's revenue nearly doubled and its AI platform won over corporate America, yet some buyers from a year ago are trailing the market. Find out what five years of patience paid, and why the next five may look nothing like them."
+          "summary": "U.S. stock futures rose Monday morning, building on last week\u2019s recovery in technology stocks. Investors await Nvidia (NVDA) CEO Jensen Huang\u2019s congressional hearings and Friday\u2019s November jobs report, two crucial aspects expected to shape sentiment this week. Huang will face multiple congressional hearings on whether his alleged relationship with a woman U.S. intelligence officials suspect to be a Chinese spy posed a risk to the nation\u2019s security."
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "Shockingly few Americans have claimed $250 in Trump accounts for their kids, Michael Dell says \u2014 how to do it explained",
-          "link": "https://nypost.com/2026/11/29/us-news/shockingly-few-americans-have-claimed-250-in-trump-accounts-for-their-kids-michael-dell-says/?.tsrc=rss",
-          "published": "Sun, 29 Nov 2026 20:08:38 +0000",
-          "popularity": 8.7,
-          "summary": "Michael Dell paid for Trump Accounts for 25 million American kids \u2014 and now he's chasing their parents to come get the money, as the billionaire warned that more than 90% of the accounts remain unclaimed."
+          "title": "Update: US Equity Indexes Advance Following Standout Gains in Communication Services",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-advance-following-205445813.html?.tsrc=rss",
+          "published": "Mon, 30 Nov 2026 20:54:45 +0000",
+          "popularity": 9.0,
+          "summary": "(Updates with index/price moves, macroeconomic data, and company news from the first paragraph.)"
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "The Stock Market Just Did Something For Only the Second Time This Century, and History Is Clear on What Happens Next",
-          "link": "https://www.fool.com/investing/2026/11/29/stock-market-did-something-second-time-century-history-what-happens-next/?.tsrc=rss",
-          "published": "Sun, 29 Nov 2026 19:35:02 +0000",
-          "popularity": 8.3,
-          "summary": "There's a clear split in the current sell-off, and it may have put some stocks on sale."
+          "title": "This Is the Simplest ETF Strategy for Building a $1 Million Portfolio Without Picking a Single Individual Stock",
+          "link": "https://www.fool.com/investing/2026/11/30/this-is-the-simplest-etf-strategy-for-building-a-1-million-portfolio-without-picking-a-single-individual-stock/?.tsrc=rss",
+          "published": "Mon, 30 Nov 2026 20:35:02 +0000",
+          "popularity": 5.7,
+          "summary": "Vanguard\u2019s S&amp;P 500 ETF (VOO) is still a simple way to build long-term wealth."
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "Dow Jones Futures: Does Market Rally Have Legs? Nvidia CEO Jensen Huang Heads To Congress.",
-          "link": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures%3A-does.html?.tsrc=rss",
-          "published": "Sun, 29 Nov 2026 20:28:16 +0000",
-          "popularity": 6.3,
-          "summary": "In a wild, powerful market week, Tesla stock leads new buys. Nvidia's Jensen Huang is heading to Capitol Hill."
+          "title": "Stock Market Today: Dow Rallies As Alphabet Surges; Bill Ackman Makes This Bullish Call (Live Coverage)",
+          "link": "https://finance.yahoo.com/m/76e6c9b2-21da-3a1b-933c-baa2fbf981f5/stock-market-today%3A-dow.html?.tsrc=rss",
+          "published": "Mon, 30 Nov 2026 21:52:38 +0000",
+          "popularity": 5.0,
+          "summary": "Stock Market Today: The Dow Jones index gains Monday while Anthropic and Alphabet surge. Investor Bill Ackman makes a bullish call."
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "The S&P 500 Just Had Its First Correction Since 2025. History Says Don't Panic.",
-          "link": "https://www.fool.com/investing/2026/11/29/the-s-and-p-500-just-had-its-first-correction-since-2025-history-says-don-t-panic/?.tsrc=rss",
-          "published": "Sun, 29 Nov 2026 16:09:01 +0000",
-          "popularity": 6.3,
-          "summary": "Corrections feel alarming in the moment. The long-run record of the S&amp;P 500 and of the funds that track it tells a calmer story."
-        },
-        {
-          "source": "Yahoo Finance",
-          "category": "stocks",
-          "title": "Starbucks (SBUX) Reported Earnings on Oct. 29. Here's What a $10,000 Investment Could Be Worth by the End of 2027.",
-          "link": "https://www.fool.com/investing/2026/11/29/starbucks-sbux-reported-earnings-on-oct-29-heres-w/?.tsrc=rss",
-          "published": "Sun, 29 Nov 2026 20:50:00 +0000",
-          "popularity": 6.0,
-          "summary": "Starbucks' stock has been quite volatile, making future price estimates tricky."
-        },
-        {
-          "source": "Yahoo Finance",
-          "category": "stocks",
-          "title": "Stock Prices and Earnings Estimates Are Moving in Opposite Directions. Here\u2019s What That Means for Investors.",
-          "link": "https://www.fool.com/investing/2026/11/29/stock-prices-earnings-estimates-moving-opposite-directions-what-means-investors/?.tsrc=rss",
-          "published": "Sun, 29 Nov 2026 15:15:02 +0000",
-          "popularity": 5.3,
-          "summary": "The S&amp;P 500 P/E ratio is starting to look attractive."
-        },
-        {
-          "source": "Yahoo Finance",
-          "category": "stocks",
-          "title": "Meet the 2 Consumer Stocks I'd Keep Buying Even if the Nasdaq Fell Another 10%",
-          "link": "https://www.fool.com/investing/2026/11/29/meet-the-2-consumer-stocks-id-keep-buying-even-if-the-nasdaq-fell-another-10/?.tsrc=rss",
-          "published": "Sun, 29 Nov 2026 15:50:02 +0000",
-          "popularity": 4.3,
-          "summary": "When the tech-heavy Nasdaq is lurching from one headline to the next, I think energy drinks and car parts make a calmer place to keep putting money to work."
-        },
-        {
-          "source": "Yahoo Finance",
-          "category": "stocks",
-          "title": "What a $500,000 Roth IRA Could Be Worth by the Time You Retire in 2035",
-          "link": "https://www.fool.com/retirement/2026/11/29/what-500k-roth-ira-worth-by-time-you-retire-2035/?.tsrc=rss",
-          "published": "Sun, 29 Nov 2026 18:35:02 +0000",
-          "popularity": 3.7,
-          "summary": "Following annualized 10-year returns from the S&amp;P 500 and Nasdaq-100 can imply that your Roth IRA can triple or quadruple in eight years, but there's a catch."
-        },
-        {
-          "source": "Yahoo Finance",
-          "category": "stocks",
-          "title": "RBC Capital Markets Targets S&P 500 at 8,050 Over the Next 12 Months",
-          "link": "https://investorshub.advfn.com/market-news/article/40820/rbc-capital-markets-targets-sp-500-at-8050-over-the-next-12-months?.tsrc=rss",
-          "published": "Sun, 29 Nov 2026 15:52:00 +0000",
-          "popularity": 3.7,
-          "summary": "RBC Capital Markets expects the S&amp;P 500 to reach 8,050 over the next 12 months, representing a potential gain of 16. 5% from Friday\u2019s closing level, supported by corporate earnings, economic resilience and bearish investor sentiment."
+          "title": "CoreWeave Magnifies Nvidia's Losses, Not Its Gains",
+          "link": "https://www.trefis.com/stock/crwv/articles/629618/coreweave-magnifies-nvidia-s-losses-not-its-gains/2026-11-30?.tsrc=rss",
+          "published": "Mon, 30 Nov 2026 20:01:47 +0000",
+          "popularity": 5.0,
+          "summary": "Today's big story: Will The Nasdaq Jump Before Dec 31."
         }
       ]
     },
@@ -201,92 +201,92 @@
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "Salesforce earnings will give a status check on how software stocks are coping with AI turmoil",
-          "link": "https://www.marketwatch.com/story/salesforce-earnings-will-give-a-status-check-on-how-software-stocks-are-coping-with-ai-turmoil-fcd62871?mod=mw_rss_topstories",
-          "published": "Sun, 29 Nov 2026 12:26:00 GMT",
-          "popularity": 10.0,
-          "summary": "A good quarter from Adobe and Salesforce could show investors that the tech sector is about more than just artificial intelligence, analyst says."
+          "title": "Has AI cracked digital encryption? Cybersecurity stocks are soaring, but the situation isn\u2019t so clear.",
+          "link": "https://www.marketwatch.com/story/has-ai-cracked-digital-encryption-cybersecurity-stocks-are-soaring-but-the-situation-isnt-so-clear-c38c4743?mod=mw_rss_topstories",
+          "published": "Mon, 30 Nov 2026 21:50:00 GMT",
+          "popularity": 13.7,
+          "summary": "Rumors of a massive AI encryption breakthrough may be premature, analysts say, but there are other big drivers of Monday\u2019s cybersecurity rally."
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "How to spot online shopping scams like \u2018bogus boutiques\u2019 and AI-generated product images",
-          "link": "https://www.marketwatch.com/story/how-to-spot-bogus-boutiques-and-other-black-friday-shopping-scams-86cc182d?mod=mw_rss_topstories",
-          "published": "Sun, 29 Nov 2026 12:36:00 GMT",
-          "popularity": 8.0,
-          "summary": "AI tools have made it even easier for scammers to create fake storefronts and misleading product listings this holiday shopping season."
+          "title": "Micron\u2019s stock took a beating in November. Here\u2019s how December could change its fortunes.",
+          "link": "https://www.marketwatch.com/story/microns-stock-took-a-beating-in-november-heres-how-december-could-change-its-fortunes-5404da8e?mod=mw_rss_topstories",
+          "published": "Mon, 30 Nov 2026 21:36:00 GMT",
+          "popularity": 11.3,
+          "summary": "Micron is gearing up for earnings and the launch of a sizable buyback program."
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "I hate that Jensen Huang is back at Nvidia, but I love what it\u2019s done for my 401(k). Am I a hypocrite?",
-          "link": "https://www.marketwatch.com/story/i-hate-that-jensen-huang-is-back-at-nvidia-but-i-love-what-its-done-for-my-401-k-am-i-a-hypocrite-f63c0303?mod=mw_rss_topstories",
-          "published": "Sun, 29 Nov 2026 19:00:00 GMT",
-          "popularity": 6.0,
-          "summary": "Doing nothing and maintaining an even temperament is often the work of gods."
+          "title": "Bloom Energy\u2019s stock could more than double from here, this analyst says",
+          "link": "https://www.marketwatch.com/story/bloom-energys-stock-could-more-than-double-from-here-this-analyst-says-ee63879f?mod=mw_rss_topstories",
+          "published": "Mon, 30 Nov 2026 21:17:00 GMT",
+          "popularity": 9.0,
+          "summary": "More regulation is not necessarily a negative for Bloom, according to UBS."
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "A 66-year-old nurse is facing down retirement with just $500 saved. Who\u2019s to blame?",
-          "link": "https://www.marketwatch.com/story/a-66-year-old-nurse-faces-retirement-with-just-500-saved-whos-to-blame-4249a0fd?mod=mw_rss_topstories",
-          "published": "Sun, 29 Nov 2026 15:45:00 GMT",
-          "popularity": 5.0,
-          "summary": "A 66-year-old nurse is facing down retirement with just $500 saved. Who\u2019s to blame?"
-        },
-        {
-          "source": "MarketWatch",
-          "category": "stocks",
-          "title": "My friends play \u2018credit-card roulette\u2019 to see who pays for dinner \u2014 but one \u2018winner\u2019 still Venmoed me afterward. Should I say something?",
-          "link": "https://www.marketwatch.com/story/my-friends-play-credit-card-roulette-to-see-who-pays-for-dinner-but-one-winner-still-venmoed-me-afterward-should-i-say-something-0a657eee?mod=mw_rss_topstories",
-          "published": "Sun, 29 Nov 2026 13:34:00 GMT",
-          "popularity": 4.7,
-          "summary": "\u2018I was stunned! I\u2019ve lost my fair share, and won my fair share, and truly believe it all evens out over time.\u2019"
+          "title": "These were the worst-performing stocks during a November marked by market mood swings",
+          "link": "https://www.marketwatch.com/story/these-were-the-worst-performing-stocks-during-a-november-marked-by-market-mood-swings-31df505f?mod=mw_rss_topstories",
+          "published": "Mon, 30 Nov 2026 21:56:00 GMT",
+          "popularity": 8.3,
+          "summary": "The month also had its share of winners among the S&amp;P 500, led by AppLovin\u2019s 79% gain."
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
           "title": "My husband secretly sends his ex-wife $1,500 a month after she lost her job. We have $2.4 million saved. Has he lied by omission?",
           "link": "https://www.marketwatch.com/story/my-husband-secretly-sends-his-ex-wife-1-500-a-month-after-she-lost-her-job-we-have-2-4-million-saved-has-he-lied-by-omission-ede1972a?mod=mw_rss_topstories",
-          "published": "Sun, 29 Nov 2026 15:15:00 GMT",
-          "popularity": 4.3,
+          "published": "Mon, 30 Nov 2026 22:00:00 GMT",
+          "popularity": 7.7,
           "summary": "\u201cHe explained that he wasn\u2019t trying to hide the payment, but his former wife lost her job in a medical billing company.\u201d"
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "I\u2019ve been married for 58 years. It\u2019s \u2018our\u2019 money, not \u2018his\u2019 and \u2018hers.\u2019 Why do so many couples keep their finances separate?",
-          "link": "https://www.marketwatch.com/story/ive-been-married-for-58-years-its-our-money-not-his-and-hers-why-dont-others-feel-the-same-c5745889?mod=mw_rss_topstories",
-          "published": "Sun, 29 Nov 2026 19:15:00 GMT",
-          "popularity": 3.3,
-          "summary": "\u201cMy wife stopped working outside the home in 1970.\u201d"
-        },
-        {
-          "source": "MarketWatch",
-          "category": "stocks",
-          "title": "I\u2019m in my 70s and buying a new BMW X1. Should I put my only son on the title?",
-          "link": "https://www.marketwatch.com/story/im-in-my-70s-and-buying-a-new-bmw-x1-should-i-put-my-only-son-on-the-title-25731040?mod=mw_rss_topstories",
-          "published": "Sun, 29 Nov 2026 16:01:00 GMT",
-          "popularity": 3.3,
-          "summary": "\u201cGiven my age, I never make a major new purchase without thinking about the future.\u201d"
+          "title": "The S&P 500\u2019s 200-day moving average used to predict bear markets. Not anymore \u2014 here\u2019s what broke it.",
+          "link": "https://www.marketwatch.com/story/the-s-p-500s-200-day-moving-average-used-to-predict-bear-markets-not-anymore-heres-what-broke-it-6a89be34?mod=mw_rss_topstories",
+          "published": "Mon, 30 Nov 2026 21:48:00 GMT",
+          "popularity": 5.0,
+          "summary": "There are many good reasons to worry that the bull market has come to an end. But the S&amp;P 500 trading below its 200-day moving average is not one of them."
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
           "title": "Clearing out my parents\u2019 house was a legal nightmare. How can I downsize without putting my kids through the same ordeal?",
           "link": "https://www.marketwatch.com/story/clearing-out-my-parents-house-was-a-legal-nightmare-how-can-i-downsize-without-putting-my-children-through-the-same-ordeal-6537d804?mod=mw_rss_topstories",
-          "published": "Sun, 29 Nov 2026 14:37:00 GMT",
+          "published": "Mon, 30 Nov 2026 21:30:00 GMT",
           "popularity": 3.0,
           "summary": "Some countercultural advice this Black Friday: stop buying stuff, plus other rules for downsizing."
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "A stock-market bottom could be forming \u2014 but the Fed remains a wild card",
-          "link": "https://www.marketwatch.com/story/a-stock-market-bottom-could-be-forming-but-the-fed-remains-a-wild-card-d777b6b8?mod=mw_rss_topstories",
-          "published": "Sun, 29 Nov 2026 14:00:00 GMT",
-          "popularity": 2.7,
-          "summary": "Stock-market rebounds tend to give way to lower lows if they happen while the Fed is raising interest rates."
+          "title": "This new $1,000 tax break is another great reason to donate on Giving Tuesday \u2014 and beyond",
+          "link": "https://www.marketwatch.com/story/this-new-1-000-tax-break-is-another-great-reason-to-donate-on-giving-tuesday-and-beyond-b5491de2?mod=mw_rss_topstories",
+          "published": "Mon, 30 Nov 2026 21:27:00 GMT",
+          "popularity": 2.3,
+          "summary": "The new deduction could help millions of people reap some tax savings when they donate money to charity. Here\u2019s the simple way to use it."
+        },
+        {
+          "source": "MarketWatch",
+          "category": "stocks",
+          "title": "A SpaceX-Tesla merger would finally give Elon Musk the control he seeks",
+          "link": "https://www.marketwatch.com/story/a-spacex-tesla-merger-would-finally-give-musk-the-control-he-seeks-596cffa6?mod=mw_rss_topstories",
+          "published": "Mon, 30 Nov 2026 21:19:00 GMT",
+          "popularity": 1.7,
+          "summary": "Elon Musk doesn\u2019t have majority voting control of Tesla, but he likely would gain control over a combined entity, analysts say."
+        },
+        {
+          "source": "MarketWatch",
+          "category": "stocks",
+          "title": "This biotech\u2019s stock rocketed 92% after lung-cancer drug outperforms Merck\u2019s Keytruda",
+          "link": "https://www.marketwatch.com/story/this-biotechs-stock-rocketed-68-after-lung-cancer-drug-outperforms-mercks-keytruda-3e0823c6?mod=mw_rss_topstories",
+          "published": "Mon, 30 Nov 2026 22:08:00 GMT",
+          "popularity": 1.3,
+          "summary": "Summit Therapeutics said its experimental drug did better than Keytruda at helping patients live longer without their cancer advancing."
         }
       ]
     },
@@ -297,92 +297,92 @@
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Polls close in Spain\u2019s election that could pull Madrid closer to Trump\u2019s Washington",
-          "link": "https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html",
-          "published": "Sun, 29 Nov 2026 20:05:52 GMT",
-          "popularity": 8.7,
-          "summary": "Polls closed on Sunday for a snap election in Spain that could bring socialist Prime Minister Pedro S\u00e1nchez's eight years in power to an end."
+          "title": "India\u2019s economy expands 7.9%, making room for a central bank rate hike",
+          "link": "https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html",
+          "published": "Mon, 30 Nov 2026 11:06:32 GMT",
+          "popularity": 24.7,
+          "summary": "A strong economic growth print would give India's central bank more room to tighten the monetary policy to curb rising inflation."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "AI is tackling one of healthcare\u2019s least glamorous problems: The staff rota",
-          "link": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
-          "published": "Sun, 29 Nov 2026 06:00:02 GMT",
-          "popularity": 8.3,
-          "summary": "Health-tech companies and hospitals are using AI to build staff schedules and cut the time clinicians spend on paperwork."
+          "title": "'Big Modi fan': Trump praises Indian prime minister for economy after calling it \u2018dead\u2019 last year",
+          "link": "https://www.cnbc.com/2026/11/30/trump-modi-india-growth-trade-deal.html",
+          "published": "Mon, 30 Nov 2026 05:11:28 GMT",
+          "popularity": 24.0,
+          "summary": "In July last year, Trump had called the Indian economy 'dead' in a post on Truth Social and lifted tariffs on Indian goods to 50%."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Why Friday's market rally, which even lifted Nvidia, looks like a turning point",
-          "link": "https://www.cnbc.com/investingclub/2026/11/29/jim-cramer-why-fridays-market-rally-which-even-lifted-nvidia-looks-like-a-turning-point.html",
-          "published": "Sun, 29 Nov 2026 21:37:56 GMT",
-          "popularity": 7.0,
-          "summary": "A couple of things happened that should make you think twice about the doom and gloom that brought us to this place."
+          "title": "Anthropic climbs above $100 for first time since debut as Amodei calls for AI curbs",
+          "link": "https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html",
+          "published": "Mon, 30 Nov 2026 21:16:20 GMT",
+          "popularity": 17.0,
+          "summary": "Anthropic CEO Dario Amodei published an essay outlining five principles that could serve as a basis for potential AI legislation."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Trump-backed World Liberty Financial blames Binance after crypto token falls more than 50%",
-          "link": "https://www.cnbc.com/2026/11/28/trump-world-liberty-wlfi-token-binance.html",
-          "published": "Sat, 28 Nov 2026 21:25:53 GMT",
-          "popularity": 5.7,
-          "summary": "A cryptocurrency tied to the Trump family-backed World Liberty Financial has lost more than half of its value over the past day."
+          "title": "Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties",
+          "link": "https://www.cnbc.com/2026/11/30/trump-tariffs-lawsuit-section-301.html",
+          "published": "Mon, 30 Nov 2026 22:00:35 GMT",
+          "popularity": 15.0,
+          "summary": "\"We're looking seriously at a challenge\" of Trump's new tariff plans, Liberty Justice Center Chairman and CEO Sara Albrecht told CNBC."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "K-beauty\u2019s global boom draws investors \u2014 but can the growth last?",
-          "link": "https://www.cnbc.com/2026/11/29/k-beauty-south-korea-us-investors.html",
-          "published": "Sun, 29 Nov 2026 06:00:02 GMT",
-          "popularity": 5.3,
-          "summary": "From snail mucin to salmon DNA, K-beauty has become a global superstar, and U.S. investors are testing whether the viral boom is worth cashing in on."
+          "title": "The U.S. shut a chip loophole. Could China\u2019s AI momentum stall?",
+          "link": "https://www.cnbc.com/2026/11/30/us-chip-curbs-china-ai-models.html",
+          "published": "Mon, 30 Nov 2026 15:09:23 GMT",
+          "popularity": 13.7,
+          "summary": "The restrictions, alongside efforts to curb model distillation, could widen the gap between leading U.S. and Chinese AI models through 2027."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
-          "link": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
-          "published": "Sun, 29 Nov 2026 20:10:34 GMT",
-          "popularity": 5.0,
-          "summary": "Elon Musk's SpaceX is demanding a Washington Post retraction over Iran's alleged use of Starlink against U.S. forces as scrutiny of its contracts mounts."
+          "title": "Amazon unveils AI-powered word processor, spreadsheet apps to challenge Microsoft",
+          "link": "https://www.cnbc.com/2026/11/30/aws-quick-docs-sheets-slides-microsoft.html",
+          "published": "Mon, 30 Nov 2026 17:16:12 GMT",
+          "popularity": 13.0,
+          "summary": "Amazon announces alternatives to Microsoft's Word, Excel and PowerPoint as Microsoft's Azure has gained ground on Amazon Web Services."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "How to limit kids\u2019 smartphone use at home\u2014and raise happier, more successful children, from a psychiatrist",
-          "link": "https://www.cnbc.com/make-it/2026/11/29/limit-kids-smartphone-use-home.html",
-          "published": "Sun, 29 Nov 2026 13:00:01 GMT",
-          "popularity": 5.0,
-          "summary": "Parents may stress over what age to give their kids a smartphone. How much screen time they get should be just as concerning, says an Ivy League psychiatrist."
+          "title": "Nvidia-backed Sakana AI CEO says foundation models are among history\u2019s fastest-depreciating assets",
+          "link": "https://www.cnbc.com/2026/11/30/nvidia-sakana-ai-foundation-models-depreciate.html",
+          "published": "Mon, 30 Nov 2026 07:20:26 GMT",
+          "popularity": 13.0,
+          "summary": "Sakana AI CEO David Ha said foundation models depreciate rapidly and that AI advances could sharply reduce the cost of training large models."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "'Hunger Games' feasts at lackluster Thanksgiving box office",
-          "link": "https://www.cnbc.com/2026/11/29/hunger-games-thanksgiving-box-office-2026.html",
-          "published": "Sun, 29 Nov 2026 19:55:37 GMT",
-          "popularity": 2.0,
-          "summary": "The Thanksgiving holiday generated an estimated $217 million in ticket sales, one of the lowest hauls in modern cinematic history, according to Rentrak."
+          "title": "Mike Khouw: Costco has returned more than 700% in the past 10 years. I\u2019m buying it into next week\u2019s earnings",
+          "link": "https://www.cnbc.com/2026/11/30/costco-has-returned-more-than-700percent-in-the-past-10-years-mike-khouw-is-buying-it.html",
+          "published": "Mon, 30 Nov 2026 17:37:30 GMT",
+          "popularity": 8.0,
+          "summary": "Costco shares are historically expensive as they head into earnings. But options are comparatively cheap."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "I\u2019m a psychologist who studies couples: Stop saying \u2018I\u2019m sorry if that upset you\u2019\u2014how to apologize to your partner",
-          "link": "https://www.cnbc.com/make-it/2026/11/29/relationship-apology-mistakes.html",
-          "published": "Sun, 29 Nov 2026 17:54:57 GMT",
-          "popularity": 1.3,
-          "summary": "Psychologist Mark Travers says a good apology is unconditional, comes without justification, centers your partner and is followed by real behavior change."
+          "title": "Trump allies are battling over an \u2018extinction-level event\u2019 for U.S. hemp industry",
+          "link": "https://www.cnbc.com/2026/11/30/trump-hemp-ban-lobbying.html",
+          "published": "Mon, 30 Nov 2026 11:00:01 GMT",
+          "popularity": 8.0,
+          "summary": "A $38.7 billion hemp industry faces extinction as marijuana and alcohol giants battle hemp businesses for influence in Trump's Washington."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Netflix's gaming strategy is maturing. Will it pay off?",
-          "link": "https://www.cnbc.com/2026/11/29/netflix-gaming-strategy.html",
-          "published": "Sun, 29 Nov 2026 13:00:01 GMT",
-          "popularity": 1.3,
-          "summary": "Netflix has narrowed its gaming push to four areas as it seeks stronger engagement, retention and a clearer payoff from games."
+          "title": "Trump-backed World Liberty had a $105 million crypto pool that now leaves lenders with almost nothing",
+          "link": "https://www.cnbc.com/2026/11/30/world-liberty-crypto-pool-lender-withdrawal-crunch.html",
+          "published": "Mon, 30 Nov 2026 15:26:52 GMT",
+          "popularity": 7.7,
+          "summary": "Lenders had less than $10 available to withdraw from a $105 million USD1 pool after World Liberty Financial\u2019s WLFI token tumbled more than 50%."
         }
       ]
     },
@@ -393,92 +393,92 @@
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "How New Tariffs Could Hit Arista, HPE, And Super Micro Stock - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcmRadkp2d05WVkZyQU5ncmwzRnJ0WDRMTGV2YXd5bmxjeTg0bW5qR2hjQjI2T2luek9xTWFOOGhyLW5YZjZLSm5tcnhaR1ZPX09YT3RvWDR4bVFTTENMV214ZVlFNTJmTnQtanNZX2VhM3UybU5YM0cyaHFybVVOcmdjT3VIdnpmZ0RuMDU0VmMxYlJNMk9jLQ?oc=5",
-          "published": "Sun, 29 Nov 2026 18:07:22 GMT",
-          "popularity": 13.7,
-          "summary": "How New Tariffs Could Hit Arista, HPE, And Super Micro Stock &nbsp;&nbsp; Yahoo Finance"
+          "title": "Stock Market Today, Nov. 30: AI Stocks Rebound, but S&P 500 and Nasdaq Post Worst November Since 2008 - The Motley Fool",
+          "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNS1ZEN3VTRUduZVNtd0M3V0U5QXVFMnczUmtOc2dXdWw5VGFrRGFHcFBUQUFxdGpCY1lSNzh0cTNBQ2J5UVJLY25rTXo5R1JkTlpqSDRYY1lmZ3M5Zlo4RUxMOFpwNnNNUXEzcFozN2hPd002bWR5M1NWV0RKdGZZdldzVldNeExhZG5IVG0tbzlQQ2ZxQlpnekVIanZuRXF4M3R2aWd0T1g3dFkwODJpbTJrQUZubnZBcjNfWU9uZ1JBUHdUOU1HVHJwWDcyZm1KVlF6RmxkU0tJSWY2b3JfQVR5eWl5ZDZ3WjRoWGwwb0pzdld6?oc=5",
+          "published": "Mon, 30 Nov 2026 21:38:05 GMT",
+          "popularity": 22.3,
+          "summary": "Stock Market Today, Nov. 30: AI Stocks Rebound, but S&amp;P 500 and Nasdaq Post Worst November Since 2008 &nbsp;&nbsp; The Motley Fool"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "A Billionaire Tech Investor Just Made a Big Bet on These 5 AI Stocks - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdmZGV19oa0xyVjRNX0JhYXF2ZHU3c0xEdHBZblhKeVBNejNRVGpqcGFxdGtTNm1VTkVCOWlTNWFHeTIwdlo5Wkp0aXR2OE1PNTR6clNmQTgyUFA3dmsydkttSkE2QXR5LXRvUXdyTmsxMFd5YlpmdDVCMWZBRDdRQUNVNmtuQ05URkVDbVNzdDVadjV3RWNfTFhHNjV0cS1D?oc=5",
-          "published": "Sun, 29 Nov 2026 16:33:02 GMT",
-          "popularity": 12.3,
-          "summary": "A Billionaire Tech Investor Just Made a Big Bet on These 5 AI Stocks &nbsp;&nbsp; Yahoo Finance"
+          "title": "Watch Anthropic Surges 16% as AI Stocks Rebound From November Selloff | Closing Bell - Bloomberg.com",
+          "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWlkzSFFQaXZFd0NsVDR3aUpZcUo2ZjF4SF8zcGF2UTNJejhqckxDOGFoa3ZGdHRJaGhLVlhuRnQ3VlBhRXZsLTB1d3RWblJCVEhGQkFZRWk0bHUyb1NaRE14YUxNRGtoa0lkMm9CUkp4VGw1NzU1WThMTmRzcnN5M3ZOdjZJR0FtSmpyeC1mVG4?oc=5",
+          "published": "Mon, 30 Nov 2026 21:28:24 GMT",
+          "popularity": 22.0,
+          "summary": "Watch Anthropic Surges 16% as AI Stocks Rebound From November Selloff | Closing Bell &nbsp;&nbsp; Bloomberg.com"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "A Billionaire Tech Investor Just Made a Big Bet on These 5 AI Stocks - The Motley Fool",
-          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPR3B1SVJhZzRMdjY4U3FUVkVfb2U3ZmlrRWZfVWhkSkhWQ0ozdlRHTzdFWWk1VWgtYnVYamhCU3R1TEloc0VXWllBSXNZaGJSSFRTeXB4UnJiWUlnS1ljcVlrc3NISDdpOUx4U1ZMNnFSbUN3MGlsamo1M2tBZHBpeV9XQkIxeEVkaHFGR2pWa2wtZURKcTI5T3ZYb09nY0hubnA0aDdISWNLX1otZ3E3SA?oc=5",
-          "published": "Sun, 29 Nov 2026 16:13:02 GMT",
-          "popularity": 12.3,
-          "summary": "A Billionaire Tech Investor Just Made a Big Bet on These 5 AI Stocks &nbsp;&nbsp; The Motley Fool"
+          "title": "Wall Street ends up, led by rebounding Alphabet, other AI stocks - The Detroit News",
+          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNOXgzR1B3dGpnY09VaFpvYklkVjczZ2l3SUwtSEtHeWdFNkhHdkhkWlJMaWFUSGhIRXZzWU5fUVJldXFTeXJ6Wnl5QjhLOHZob21qOEJCMVZsSEttdnN1eUJyMFZlbFNaNVBwUEtQaFJwOE1JamR0MG42T2o1MzRocVZnRWpLdEliZXptdGU4MjQtdFhTTkdzMjlmd3lOelNSNHhVM2R5c3RONnZLUmgybkdhbTQ5VW9tem82UVViMnRpNGhT?oc=5",
+          "published": "Mon, 30 Nov 2026 21:43:00 GMT",
+          "popularity": 20.3,
+          "summary": "Wall Street ends up, led by rebounding Alphabet, other AI stocks &nbsp;&nbsp; The Detroit News"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "Billionaire Investor Bill Ackman Has Invested 32% of Pershing Square's $20.5 Billion Stock Portfolio in Just 3 Artificial Intelligence (AI) Stocks - The Motley Fool",
-          "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQbTIxX0V5OVloUXliRmhMSUVWTExMQ2ozb012cnByX0kwX2c5MWpNMi1FaWRYZFNjV05HVEVKU1FNdk9pb0ZHcEdDbDhZNzhWdFUtTHRXYU9qUllzY1hUUFlVdkFvUlN4UVdUN2NBZW53dXJGQzd3LUxGVzBMLVZsQlZObFdrclBYZkptRzV1Vm41Y3cyX0hHLVhSaHVuWlNFeDNVU2VKZ0lYbHdkeEhZeWtLNU04a0F6ajMwVHNKcHB2cXdNZlM3NnRJYmxXT2dLTUhDeHJrcVJPUmpPa2t0YlpqX1lfM0dCTU1fR2VURFlzMVdaMGdvcXlHZVdUMHY4Y2lCWi1qY0xYbUpxQjZJOEtRZFdFNmM?oc=5",
-          "published": "Sun, 29 Nov 2026 22:00:02 GMT",
-          "popularity": 12.0,
-          "summary": "Billionaire Investor Bill Ackman Has Invested 32% of Pershing Square's $20.5 Billion Stock Portfolio in Just 3 Artificial Intelligence (AI) Stocks &nbsp;&nbsp; The Motley Fool"
+          "title": "Wall Street climbs as AI stocks rebound from huge losses - Ticker News",
+          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZnNqN3BxYm40ZjJPd2xyZEdJcW84NHNYaXVtRW15UlIweVB4cmcyUThaVU85WkxRM2o0MEFkSWpTTzB4VHg0dXllSWZyNFU3U0NqcWFmeC1FLTZIVGJuWnFGRDd5UUFNSVZhUWNlRTlwVHpJNWlIZmNiUFR4aHpfdDFuby1wQQ?oc=5",
+          "published": "Mon, 30 Nov 2026 21:35:53 GMT",
+          "popularity": 20.3,
+          "summary": "Wall Street climbs as AI stocks rebound from huge losses &nbsp;&nbsp; Ticker News"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "A Bear Market in AI Stocks Could Be Good News for International ETFs -- For This 1 Big Reason - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVXpqVUY3WXU5M1hHa1VOaEdxQUVQdHdUNmdlSXFkYTFfNDNickNKbHN4aTlVY0t4UERfSFFGdGRLb21EV2xpZjJCeEZkRXY4ZWZHemJCb25rWEJXamptbkkyOG9YaHBPbUtpNE05OEdSNkFsWEVGQXZ1NnYyRkFDQkV2ZnVTLWFJekZsRTN5eC16UW9QU0tXN3U1S28?oc=5",
-          "published": "Sun, 29 Nov 2026 16:50:02 GMT",
-          "popularity": 11.3,
-          "summary": "A Bear Market in AI Stocks Could Be Good News for International ETFs -- For This 1 Big Reason &nbsp;&nbsp; Yahoo Finance"
+          "title": "Wall Street ends up, led by rebounding Alphabet, other AI stocks - Reuters",
+          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRlJmVlBoSVZOT3o1cWxPemdBdWhRWktXZWJLWDFXbTNTSXJvZUpteU93N0RSNmI4MURtUlBPVk1DX3p5dnRaV3oxM3ZrN25KRUpPMnhGWkFMbzVoQWVhTVliZTVmSEZtMGtlc3I2NEUxVTZXOUVNNWhOVXdocFdYVWxwM2NicU41LS1mM01OMTF3SzItYTJWWkFBRFFLclZOSXIyNGM0YngyTlloNlNR?oc=5",
+          "published": "Mon, 30 Nov 2026 21:01:02 GMT",
+          "popularity": 20.3,
+          "summary": "Wall Street ends up, led by rebounding Alphabet, other AI stocks &nbsp;&nbsp; Reuters"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "A Bear Market in AI Stocks Could Be Good News for International ETFs -- For This 1 Big Reason - The Motley Fool",
-          "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPcUdEbVFFME9GNjFpVHVneEtrSUtwcEpIbjJ6ZVc2bm1Kb0pVSHJPRm5ZdGN6cklYZkYtQTVrZFI0SWhQNDJIN0w0ZlFERGMzZ2pMX0lZM1NKcHhkM3B3cmdQamdETzNHWEgxdzVtVGRoVnJGTTlWdWQxRnlUM3BpLTJQVXhnMVUzWG9QaVJmclROWGt2d3RIV2djc2lxT0VVVnI5d1Y1LVQ5ZzZidTdXTXpJMXFVT3N0VFZGdTJNZUxhQnY3UUhKYTRlN0hrUQ?oc=5",
-          "published": "Sun, 29 Nov 2026 16:30:02 GMT",
-          "popularity": 11.3,
-          "summary": "A Bear Market in AI Stocks Could Be Good News for International ETFs -- For This 1 Big Reason &nbsp;&nbsp; The Motley Fool"
+          "title": "November ends: US stocks gain again as tech rebound gains steam - investingLive",
+          "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOX2ZBa2ptVElFaElQVnczcG9DcGt3d1ZZWVFxZFlwNkp5blFLZ3ZPdDVQSzZYeGtaa1JsUDNtUWM4TkZvMzVPSmFhZUpDckY0djRONmV0cUVBUHI4d2JXWThkenBMcVhoVjN3Mkc0MHJVOURUTC04a2J4YzZYSnppaUZCbU9PM0tqOFpUYUR5NGRJYmVGTHlvWEtDMnBGTXBwTHJlR0FJTXdoWnhvUUE?oc=5",
+          "published": "Mon, 30 Nov 2026 21:09:40 GMT",
+          "popularity": 19.7,
+          "summary": "November ends: US stocks gain again as tech rebound gains steam &nbsp;&nbsp; investingLive"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "CDW Just Raised Its Dividend 8%. This Overlooked Tech Stock Deserves a Closer Look - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNY2tyZUhyZ2JkWlRpT3daVGlYdUt5eG53MDV4Z1pKSU5JcTJpMTdmN1l0SGhKNmVNZVNtUlJYM0NGRTFtR2RxU2pmV1NqZEhLRElqYVBVNUlycUFOV256MnVOZXNLdG5CLURoNFhmNnJmb2cwMFlramdyRTVqR2hRSzdQM2w2bExHYWppaVNFSW8wWUswNlE?oc=5",
-          "published": "Sun, 29 Nov 2026 21:17:51 GMT",
-          "popularity": 10.7,
-          "summary": "CDW Just Raised Its Dividend 8%. This Overlooked Tech Stock Deserves a Closer Look &nbsp;&nbsp; Yahoo Finance"
+          "title": "Wall Street tech stocks suffer worst November in 18 years - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQRjVEeHEyM0FHdllGLTdkRjJ3SE9FbXhxcW9Da2FmclN3MXpPVmpLcmV3MTRIVHpMdUtCWlVKOTlRTzVJRnl3ZjJDZFRfOUtKRXBiYVE4YXNOaE1OYzRFLUV6a1FyZ1N3T3BoLWh5anpLX0djZWszazF5WDdwZlNDN3lDT1RhRDU4M1RKU3FKcmlqSjUtRU85MWpDaw?oc=5",
+          "published": "Mon, 30 Nov 2026 20:42:47 GMT",
+          "popularity": 19.0,
+          "summary": "Wall Street tech stocks suffer worst November in 18 years &nbsp;&nbsp; Yahoo Finance"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "CDW Just Raised Its Dividend 8%. This Overlooked Tech Stock Deserves a Closer Look - 24/7 Wall St.",
-          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOVjB1X1VHU25MZzdPMkpvemRjWkdad1NBRmZzN0V1UHU1X2licHl1aGFHNHZzckdMM0lkSUlRWUVRT1haLTVkZ0Uwei1UMDNMM0g2MEZxZ09Mb3BtWFJROURnSmJ1bmk3Q0ZJNW91Rm9YX2ZVSHB3NDVYT3JmM0FjZktqRGg4UjJNMWlzNHlBOGRBYTc3MlBZNnltV1FMVFlwSURXemQ2eEpCSnVJYmdyQXZ4NkQzVF9WVXZkMGUzaEU1UQ?oc=5",
-          "published": "Sun, 29 Nov 2026 21:17:00 GMT",
-          "popularity": 10.7,
-          "summary": "CDW Just Raised Its Dividend 8%. This Overlooked Tech Stock Deserves a Closer Look &nbsp;&nbsp; 24/7 Wall St."
+          "title": "Rising tech stocks help Wall Street trim its big November loss - The Herald Journal",
+          "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQeEc4Qkd0SWtKRDJwYi1GWW15UkRKQUV4dHJzeVhUZ01fSTd0bVZhYmt0Y2oxQnFCS05pTzVqLThMLWtqSEhJSWd3SG00QUxjLVE4VmFWMFJRUWxxT2JneW93VmNGRXlmcFIwVjFFRzgyR2IzZ25tbWJ5OGRUamtLd25BVEZDNUtFaGkzWG5qN3QxT3lqSDkxNEZDbktVbUliV3VVWUhseWVyS09URXJGdjZPWEtjUUxzSnlyVlN2cGR2M3M1RHl6WVNuZEdUMGFqUE1lZWlKYUlRaVJDWVhhQ0tpUQ?oc=5",
+          "published": "Mon, 30 Nov 2026 19:15:27 GMT",
+          "popularity": 19.0,
+          "summary": "Rising tech stocks help Wall Street trim its big November loss &nbsp;&nbsp; The Herald Journal"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "S&P 500 Growth Stocks Trade Below Value for the First Time Since 2008 - BigGo Finance",
-          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBlMzdLRXE1bGVodXBLRWJmNVIxTVkwYjZGbTBlUWtkS1h3OGtQc1JqTnl6aEdkNVBHeHJ6SkV4blhIZHpwQ1ZtbmpENlV3VHQ4a0Y0WTNnME5rV3ZRdXNTOWx1RVJPa2o3Z2ZlYV90Wl9zNGl3d0E?oc=5",
-          "published": "Sun, 29 Nov 2026 20:05:00 GMT",
-          "popularity": 10.3,
-          "summary": "S&amp;P 500 Growth Stocks Trade Below Value for the First Time Since 2008 &nbsp;&nbsp; BigGo Finance"
+          "title": "Rising tech stocks help Wall Street trim its big November loss - Durango Herald",
+          "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQajA3ajcwSk5SMGY1QllsNVR6czV3YmVPRnhYd0M5c0RJQlVWRXByamdMM1NRS0k0aFpWUWRwOS1pOTlESUZVczZrM1Q1RURPVWpZWDl4Q2psREpOZHFnbTU4QVBBamxIc2J3NlB4cHRyZHhNbzV1bm92dmRXZmJSQnRDam1KS1FhSElCel9wZmd1ODBrek4yc1ZCUDJrVnZiNFpxYW1vQnRCckxfdkpMWGFubEI?oc=5",
+          "published": "Mon, 30 Nov 2026 19:15:00 GMT",
+          "popularity": 19.0,
+          "summary": "Rising tech stocks help Wall Street trim its big November loss &nbsp;&nbsp; Durango Herald"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "Lagercrantz Group (OM:LAGR B) Stock May Trade Near Fair Value On Cash Flow - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPQlhMTmhhenRCRzA2WmNRX0ctVmtfYllBdElxemdIbVJIaGdGbXJFTjBXOXplbk5NU1JYc0ZfZ1lWd1g1QldTSVNweG8xck5ZaFNzRlFkUmp0Rl9WaF9aa0lLZHhDRkpTYVVKN3Vua0RLMHJoR0pLcGtxc2NMZmhCUzN1ZmJ5a0oyZ01zVDhHMUQ1b2VaSWo0?oc=5",
-          "published": "Sun, 29 Nov 2026 16:08:25 GMT",
-          "popularity": 10.0,
-          "summary": "Lagercrantz Group (OM:LAGR B) Stock May Trade Near Fair Value On Cash Flow &nbsp;&nbsp; Yahoo Finance"
+          "title": "Giant AI stock listings undercut key source of support for US stocks - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVnZJT0NveUc3T3Q3X3RicTBmR2I4dHJYbVpoeHN5U2w4UUhlN0t6Q3hDX3ZkU3lNMDlVVEdmVE5TSndWWHdidmZCV0ZrU21wNnBsR055SHowU2ZNeUJsYXRucVlrN0ZGUnFFcXYwby1ZZzhvalRFWHd5NnFBOVg5eU5CTmFUMHpUWDhuRWlZVm1WeFdkVXJob1JCUy1CUQ?oc=5",
+          "published": "Mon, 30 Nov 2026 16:47:57 GMT",
+          "popularity": 17.7,
+          "summary": "Giant AI stock listings undercut key source of support for US stocks &nbsp;&nbsp; Yahoo Finance"
         }
       ]
     },
@@ -489,56 +489,92 @@
         {
           "source": "CNBC World",
           "category": "world",
-          "title": "Polls close in Spain\u2019s election that could pull Madrid closer to Trump\u2019s Washington",
-          "link": "https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html",
-          "published": "Sun, 29 Nov 2026 20:05:52 GMT",
+          "title": "China's factory activity contracts for a second month in November as economy falters",
+          "link": "https://www.cnbc.com/2026/11/30/china-economy-pmi-october-.html",
+          "published": "Mon, 30 Nov 2026 02:47:28 GMT",
+          "popularity": 27.0,
+          "summary": "China's factory activity contracted for a second straight month in November, as weak domestic demand and elevated production costs weighed on manufacturers."
+        },
+        {
+          "source": "CNBC World",
+          "category": "world",
+          "title": "India\u2019s economy expands 7.9%, making room for a central bank rate hike",
+          "link": "https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html",
+          "published": "Mon, 30 Nov 2026 11:06:32 GMT",
+          "popularity": 24.7,
+          "summary": "A strong economic growth print would give India's central bank more room to tighten the monetary policy to curb rising inflation."
+        },
+        {
+          "source": "CNBC World",
+          "category": "world",
+          "title": "'Big Modi fan': Trump praises Indian prime minister for economy after calling it \u2018dead\u2019 last year",
+          "link": "https://www.cnbc.com/2026/11/30/trump-modi-india-growth-trade-deal.html",
+          "published": "Mon, 30 Nov 2026 05:11:28 GMT",
+          "popularity": 24.0,
+          "summary": "In July last year, Trump had called the Indian economy 'dead' in a post on Truth Social and lifted tariffs on Indian goods to 50%."
+        },
+        {
+          "source": "CNBC World",
+          "category": "world",
+          "title": "Anthropic climbs above $100 for first time since debut as Amodei calls for AI curbs",
+          "link": "https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html",
+          "published": "Mon, 30 Nov 2026 21:16:20 GMT",
+          "popularity": 17.0,
+          "summary": "Anthropic CEO Dario Amodei published an essay outlining five principles that could serve as a basis for potential AI legislation."
+        },
+        {
+          "source": "CNBC World",
+          "category": "world",
+          "title": "Amazon unveils AI-powered word processor, spreadsheet apps to challenge Microsoft",
+          "link": "https://www.cnbc.com/2026/11/30/aws-quick-docs-sheets-slides-microsoft.html",
+          "published": "Mon, 30 Nov 2026 17:16:12 GMT",
+          "popularity": 13.0,
+          "summary": "Amazon announces alternatives to Microsoft's Word, Excel and PowerPoint as Microsoft's Azure has gained ground on Amazon Web Services."
+        },
+        {
+          "source": "CNBC World",
+          "category": "world",
+          "title": "Nvidia-backed Sakana AI CEO says foundation models are among history\u2019s fastest-depreciating assets",
+          "link": "https://www.cnbc.com/2026/11/30/nvidia-sakana-ai-foundation-models-depreciate.html",
+          "published": "Mon, 30 Nov 2026 07:20:26 GMT",
+          "popularity": 13.0,
+          "summary": "Sakana AI CEO David Ha said foundation models depreciate rapidly and that AI advances could sharply reduce the cost of training large models."
+        },
+        {
+          "source": "CNBC World",
+          "category": "world",
+          "title": "10-year Treasury yield steady on final November trading day as markets await jobs data",
+          "link": "https://www.cnbc.com/2026/11/30/us-treasurys-bonds-yields.html",
+          "published": "Mon, 30 Nov 2026 21:05:59 GMT",
+          "popularity": 11.3,
+          "summary": "The 10-year Treasury note yield was relatively unchanged on the final trading day of November as investors returned from Friday's holiday-shortened session."
+        },
+        {
+          "source": "CNBC World",
+          "category": "world",
+          "title": "Bank of Japan flags monthly core inflation could exceed 3% in 2027, raising rate hike expectations",
+          "link": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+          "published": "Mon, 30 Nov 2026 06:43:14 GMT",
           "popularity": 8.7,
-          "summary": "Polls closed on Sunday for a snap election in Spain that could bring socialist Prime Minister Pedro S\u00e1nchez's eight years in power to an end."
+          "summary": "Ueda pointed out that the producer price index in Japan has remained high at about 7%, due to AI-related demand, high oil prices, and yen depreciation."
         },
         {
           "source": "CNBC World",
           "category": "world",
-          "title": "AI is tackling one of healthcare\u2019s least glamorous problems: The staff rota",
-          "link": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html",
-          "published": "Sun, 29 Nov 2026 06:00:02 GMT",
-          "popularity": 8.3,
-          "summary": "Health-tech companies and hospitals are using AI to build staff schedules and cut the time clinicians spend on paperwork."
+          "title": "Mike Khouw: Costco has returned more than 700% in the past 10 years. I\u2019m buying it into next week\u2019s earnings",
+          "link": "https://www.cnbc.com/2026/11/30/costco-has-returned-more-than-700percent-in-the-past-10-years-mike-khouw-is-buying-it.html",
+          "published": "Mon, 30 Nov 2026 17:37:30 GMT",
+          "popularity": 8.0,
+          "summary": "Costco shares are historically expensive as they head into earnings. But options are comparatively cheap."
         },
         {
           "source": "CNBC World",
           "category": "world",
-          "title": "Trump-backed World Liberty Financial blames Binance after crypto token falls more than 50%",
-          "link": "https://www.cnbc.com/2026/11/28/trump-world-liberty-wlfi-token-binance.html",
-          "published": "Sat, 28 Nov 2026 21:25:53 GMT",
-          "popularity": 5.7,
-          "summary": "A cryptocurrency tied to the Trump family-backed World Liberty Financial has lost more than half of its value over the past day."
-        },
-        {
-          "source": "CNBC World",
-          "category": "world",
-          "title": "K-beauty\u2019s global boom draws investors \u2014 but can the growth last?",
-          "link": "https://www.cnbc.com/2026/11/29/k-beauty-south-korea-us-investors.html",
-          "published": "Sun, 29 Nov 2026 06:00:02 GMT",
-          "popularity": 5.3,
-          "summary": "From snail mucin to salmon DNA, K-beauty has become a global superstar, and U.S. investors are testing whether the viral boom is worth cashing in on."
-        },
-        {
-          "source": "CNBC World",
-          "category": "world",
-          "title": "Musk's SpaceX denies Post report Iran used Starlink against U.S. forces, demands retraction",
-          "link": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
-          "published": "Sun, 29 Nov 2026 20:10:34 GMT",
-          "popularity": 5.0,
-          "summary": "Elon Musk's SpaceX is demanding a Washington Post retraction over Iran's alleged use of Starlink against U.S. forces as scrutiny of its contracts mounts."
-        },
-        {
-          "source": "CNBC World",
-          "category": "world",
-          "title": "'Hunger Games' feasts at lackluster Thanksgiving box office",
-          "link": "https://www.cnbc.com/2026/11/29/hunger-games-thanksgiving-box-office-2026.html",
-          "published": "Sun, 29 Nov 2026 19:55:37 GMT",
-          "popularity": 2.0,
-          "summary": "The Thanksgiving holiday generated an estimated $217 million in ticket sales, one of the lowest hauls in modern cinematic history, according to Rentrak."
+          "title": "Trump allies are battling over an \u2018extinction-level event\u2019 for U.S. hemp industry",
+          "link": "https://www.cnbc.com/2026/11/30/trump-hemp-ban-lobbying.html",
+          "published": "Mon, 30 Nov 2026 11:00:01 GMT",
+          "popularity": 8.0,
+          "summary": "A $38.7 billion hemp industry faces extinction as marijuana and alcohol giants battle hemp businesses for influence in Trump's Washington."
         }
       ]
     },
@@ -549,92 +585,92 @@
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Tariffs, economy take a bite out of Small Business Saturday - Virginia Business",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQckMzX3JRalh5MkJXRUtjS0w5amZyQVZVcHp4Nm1rT2tMMmNYT2ttN1E1ekdNNmFjTXdkVzV0X3pGdzdKOUZjcHRiVVA5TnpCRDlRcHZWT3RBRWVPZTNmNVozeXRFbzhUR2kta1ZJOUloNFJzMGNuUVN0dkcwbTdJQWZDY2I2a2VrSExSdU93?oc=5",
-          "published": "Sun, 29 Nov 2026 19:30:00 GMT",
-          "popularity": 28.0,
-          "summary": "Tariffs, economy take a bite out of Small Business Saturday &nbsp;&nbsp; Virginia Business"
+          "title": "US economy heats up on AI investment, consumer spending - Perryville Republic Monitor",
+          "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUEJCZUowb1B3VzJyRVZBNUZYNFZ1Wk5rVXgxSlVaZEM3cm52S2tyLS1Va0JmSHpyU0cwNkJOSncydnRmRWRPMnVhSmhUVDl3M01fNE9mMlRJeTl2Ynpmd0lkTlh1d011WjRVRmtLY2VNTEdvT1RDaDJnbHp2NEY4amJpb25uYmd1ajB5SDRYRzFQUl80UjVEaGhTdzBidw?oc=5",
+          "published": "Mon, 30 Nov 2026 21:56:04 GMT",
+          "popularity": 33.3,
+          "summary": "US economy heats up on AI investment, consumer spending &nbsp;&nbsp; Perryville Republic Monitor"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Several U.S. trade partners promise retaliatory tariffs amid Trump accusations of unfair practices - FOX 13 Seattle",
-          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5Rb0doWUJHaG93Y2Z2d051cnpLR28zcFdYb1QzczdRdXlCMThIUE05dU1WV1hCWnpNY0V1czV0U0NobFh1dUF0MDJmdF84YXlDajdfVUMyWVZxY2ItQmNvbVJ1OWpOQdIBa0FVX3lxTE1Eb1U4TjFwUFoyaGFaQ21Zdlc5TlpfX3loV3dSUU1TUUZCYlZFMUo5OHVGQVF4b2VZVXVGR1ozN0lodlVWOFNhcW9JV29HRkR5N2N2N3BrcjMzaFZ0RGlaNkRmSWxVMUs1X2ow?oc=5",
-          "published": "Sun, 29 Nov 2026 19:37:32 GMT",
-          "popularity": 22.7,
-          "summary": "Several U.S. trade partners promise retaliatory tariffs amid Trump accusations of unfair practices &nbsp;&nbsp; FOX 13 Seattle"
+          "title": "First Know Your Agent report maps a trust gap as AI agents enter the economy - Phys.org",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5wcnN2Q3d4Skk3NlNldEFFZ21udVdKRGFLSnc4VHQxYXRGc25zbWhVUWRHTGE2N3R6M1p0SlBhb19ncWRYdDVJOXRWRGdfSGlLelRUQUc3TUczOXFCNlNUSDZTRVVtejJXUFNFMEhFWQ?oc=5",
+          "published": "Mon, 30 Nov 2026 15:20:08 GMT",
+          "popularity": 29.7,
+          "summary": "First Know Your Agent report maps a trust gap as AI agents enter the economy &nbsp;&nbsp; Phys.org"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Trump set to impose sweeping tariffs on 60 trade partners - ABC News - Breaking News, Latest News and Videos",
-          "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNa1BDcjdFRHFWaGlkYlMzZi1ZY2hCaVR5dGRpalctVTI1Q2poOGxFcXZqdmZfX2lqaVZxRmo3MWZIZ2ZUU0xCMm44OFdibDRCNF9BOVNmT1VHNURxR0tabkNtaVdoNTRaTW81cVIyVUdvanhBUS1rX3pEZFdyQmNSbDVDa0VMM2tPVGhYbDkwR1VhcUJJTDJXVmhNZVVVNi1L0gGmAUFVX3lxTE5UdFo2TDl4c1R2ZWRuX1ZxbTA3UmdwQnlrbVh1OXUyd1pucVlQS2dqY2VsbnRNSGt3WWljNkZ3V2kySmZNUzJ4WVBaT2NXSGRuUFlqRmx1UXNzSlEwZkV1MGRWVWxNbHdBcnY3Vm9CMVFqSWZxdnI3TkZqbWxValByNzBMRWxBR3BraFBtbEVuUFBvNDNpUVNBdWVkN3V6enc1YjlIWXc?oc=5",
-          "published": "Sun, 29 Nov 2026 16:36:35 GMT",
-          "popularity": 22.7,
-          "summary": "Trump set to impose sweeping tariffs on 60 trade partners &nbsp;&nbsp; ABC News - Breaking News, Latest News and Videos"
+          "title": "Jobs, Politics, AI on Tap for the Economy This Week | National News | U.S. News - U.S. News & World Report",
+          "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUXlrcWhpUDk4b084bzNrbnZLVFZ1Z0xBWlgzTTRhdUFIMEI1NlQ5UGEySF8ya3lyVWJqMXhFMFJWRTRqREl2bnJNNWFWZjVXdDduMEtVS0wyUHFnUkRySk1FUFkyWXBDYm1ZY3B6Wm90M1BrN3ZaV2ZlQ25oaDJDZlZuZHRGWXVXTW8zTmJzOHhvR1pkNHVLakFWRUVhdUx3UE52RURid01KcXVBdkFydQ?oc=5",
+          "published": "Mon, 30 Nov 2026 14:24:00 GMT",
+          "popularity": 29.3,
+          "summary": "Jobs, Politics, AI on Tap for the Economy This Week | National News | U.S. News &nbsp;&nbsp; U.S. News & World Report"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Saudi Arabia\u2019s AI business registrations surge 31% as digital economy expands - Arab News",
-          "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPT2VMNGU0eVpCWDFOWXdLSHZMNDI5SFRETXFVZ1hQWGhROENkYWhtU19uQWVyeUM2ZG13M1FtQ25zTHlFZEM4QWgwTUlwcmVYdXNWYkhFMFFuQlJoM2lONWJvTUlLYlFYUXRtekZQZ05yeEtNeUJ3MzFKemJnNldMQ0VzSHdqY0ZkSXVvYzRPeVBLZ3QycXB6WW1YdlBnYzdnWF9iZ3I2WXd6NFk3U1g1VDVVakkwTkU5eFE?oc=5",
-          "published": "Sun, 29 Nov 2026 09:57:44 GMT",
-          "popularity": 22.3,
-          "summary": "Saudi Arabia\u2019s AI business registrations surge 31% as digital economy expands &nbsp;&nbsp; Arab News"
+          "title": "President von der Leyen receives Blueprint to power Europe\u2019s economy with industrial AI - PubAffairs Bruxelles",
+          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNc3RSZ0NwMXhJcFBQTVlsYzhUcTNvVE9WbHlMczJrdUJtRjlEdnBCTGVwazU1NkhiQjNWb1VhenlVZF9XUEltUTc4VXU1OGR0Z2JCNk1Hb3RQcnNpclpZSElpbjdWdWpFOWcyUkc0TmphY0VxcWh3VGg1ejgzT0Q1X2haNnpWMS1rWDBMWWFKNlhucE9VQ0syOGZpTDdmWkFiRkdtOWJ3Qm9sT1JYcnpOSXhVYXpaMzJrNkczTFBHRGtjcTA2dEQ3ZUZRbG9ON0NLUzY5Q1U3MVVndw?oc=5",
+          "published": "Mon, 30 Nov 2026 16:04:58 GMT",
+          "popularity": 28.7,
+          "summary": "President von der Leyen receives Blueprint to power Europe\u2019s economy with industrial AI &nbsp;&nbsp; PubAffairs Bruxelles"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "China, other US trade partners hit back at new Tariffs - LiveNOW from FOX",
-          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE43ZlFzcnB5ckplZ2VBOWtBS3M5c0UwelFCMUprZm1POHpIZllyVVpDenBTdW81RzZPMkRoVVluUmI5TkpSaTZSb20wQXFFNGU1SE1xdDhjR3dpSmlJVHNMQlU4c9IBaEFVX3lxTE1lTldkR0d5RF9pVVh5WUtqcmhCVllER0x4RWxvVS1JRmxZaUpQZmpQNkM4MTJfcmhSTWFPTkNqZ19QQTB6aHp0RjBqOEJLNE5Kc3lMdFl2TjlvOU5MQ0lDWWtqd1RUZ1J6?oc=5",
-          "published": "Sun, 29 Nov 2026 14:29:08 GMT",
-          "popularity": 22.0,
-          "summary": "China, other US trade partners hit back at new Tariffs &nbsp;&nbsp; LiveNOW from FOX"
+          "title": "What Happens to U.S. Economy if AI Boom Goes Bust? - WSJ",
+          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdVdsSWlKYmJZX2lTQTFMNTd6MjY0bnJFdENFdVY3eC1WbnFQQzhVNGcwbEdJeGZSTC1xdXg4NkVrdG5KM2daTGdKclFLNjZOaTJuZ0tJa1dnR2RycDFjSXFibWxNUTNnMVJBSXFPX3hUUTdRY2lEYWJTcGd0d1Y2ZVpnNVZNUVc4aGcyUXNsUC16SklwckswVERMQQ?oc=5",
+          "published": "Mon, 30 Nov 2026 11:28:00 GMT",
+          "popularity": 28.7,
+          "summary": "What Happens to U.S. Economy if AI Boom Goes Bust? &nbsp;&nbsp; WSJ"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Could potential US tariffs put the US-China trade truce at risk? - The Star",
-          "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbkswZ0JEQUR3RG93WTVvWTlQZ0RLejN1UktVNF8xcEJ6c2ZDLXdUQnktVUxtYzluR2lrenFSd2h4N0diTFVYWTJ0ZUVYTkg2bVpUQy1WYkQ5bXhVak00NFJGUURXVE1QdWt3a3FjNEFXY2tUVUxwZ2Z2X3FtakNqaUtlWWRvempsbWJpVUVBN0QzQ1JHNUlNSl91X3VIaWt6cnItMXhVZnYtbHk3dmZ3bzhsc1N3NzZ1NVFKcllzd3RwZzRY?oc=5",
-          "published": "Sun, 29 Nov 2026 12:52:00 GMT",
-          "popularity": 22.0,
-          "summary": "Could potential US tariffs put the US-China trade truce at risk? &nbsp;&nbsp; The Star"
+          "title": "Bronx Times Opinion | Governor Hochul \u2013 don\u2019t let AI rig our economy, ban surveillance pricing statewide - Bronx Times",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5kajhDamJtLUN0WVF4VWc4emgxS2RpellLR09sQkhkMVg3WC1JN0ZURVdrdUNNelhnY1JCZGRiSUNjNDN4ZWlUVFlmM0NGVnAxYVBiN3FqUFBmbFBPVW5oQWlmdGdQZGR1c2lDMmk1c25mekJKNDVEM1BzaTVFRDg?oc=5",
+          "published": "Mon, 30 Nov 2026 21:25:35 GMT",
+          "popularity": 28.3,
+          "summary": "Bronx Times Opinion | Governor Hochul \u2013 don\u2019t let AI rig our economy, ban surveillance pricing statewide &nbsp;&nbsp; Bronx Times"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Vietnam's US trade gap outgrows China's as Washington readies overcapacity tariffs - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNd1NLUmVvendhd0JGWFN0N3pqVGQ1STY4SHlFdVFNWmFIbEoyVjlPaU9RazloSlY2LXJDSDlFNWJoaXU2UXhHM09QSDdHS29LNGhYLTc2OFBRQnc3U3dIT0lLcEZ3Q0NRWmpHanFudzZGazN5RkVMQkJPaHpfWHRzTGRpOHFkVmVlUjF1c2RaRmxrazdKMmxoRG9naw?oc=5",
-          "published": "Sun, 29 Nov 2026 08:36:15 GMT",
-          "popularity": 22.0,
-          "summary": "Vietnam's US trade gap outgrows China's as Washington readies overcapacity tariffs &nbsp;&nbsp; Yahoo Finance"
+          "title": "China's factory activity contracts for a second month in November as economy falters - CNBC",
+          "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBITG5HSzZWQ3JoQWRJZGVRRHVBRE5XNTRJbk5YZW1qR0lGZU91UVlORTlBYjYtb2FSUFZ1OHYyM2FBRHNXOVN1R09NN1N3OFBLR3RjblJCWHdweFVJYkJVbndpdHlWdWF6U0h0NmV2bmnSAXZBVV95cUxON0g2NkVDUERYWWh4a1ZtQjRUYjF5OGlfMHlmdGVHVmtLMDhyekJVT2JmbnNObUF2ZVJVMFNOamF6SGlWQjNJNjdkcEtXQm54NVdnV0d0TEVVd3RrVlpHY2lYVi1oMnA1WE5uNHQyYWtRcmdGVkNR?oc=5",
+          "published": "Mon, 30 Nov 2026 01:39:00 GMT",
+          "popularity": 27.0,
+          "summary": "China's factory activity contracts for a second month in November as economy falters &nbsp;&nbsp; CNBC"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "US-Vietnam Trade Tensions Persist Despite Midterm Shifts: Tariffs and Transshipment Probes Loom Over Record Surplus - Vocal",
-          "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPREFnWFRFU1NFYlJfeXlsa2Y0RWVxRUpHMTY3UWc1V3BLYWUtM0Vwa2pUT1hmbEhwYk9RODlORVQ3WlhMSjROOVc5MU5UOU5YNEplQmFQZmtYTzR5UkFxWndfNWw5SmxkUnlLaUJnRkpsc3ZfNnpzYkJLNHZkTTFQVlNENk1wck1FUGJ6QjJKQy1iMzd1MXhPV2lkZzFXMmk1SU9lSmNWNDktTVZ0TEZYNEhlWXZLUVJ2ZklSYWNHa1Y1ZTJaajBaTGJzN2R5NjVPb2JEdlBubkJfUQ?oc=5",
-          "published": "Sun, 29 Nov 2026 08:16:11 GMT",
-          "popularity": 22.0,
-          "summary": "US-Vietnam Trade Tensions Persist Despite Midterm Shifts: Tariffs and Transshipment Probes Loom Over Record Surplus &nbsp;&nbsp; Vocal"
+          "title": "Architects of the New Economy - Yahoo",
+          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMjk5dk53dUNHT3Y0b1NSemZ1T09RNzlDZm56VDdpcFQwdXh0TGJBQUs4MW9KQ19ITkxoNGtPMWxoX1dVbjVmeEhvN2ZpdEl0ejRsT3Q5WGNVMjg1eFJVNzVZVEVVaXJjTUVhbXNWRzNnWVFZZ3lYWlVOMm13bnpuSlZrTHM?oc=5",
+          "published": "Mon, 30 Nov 2026 20:17:50 GMT",
+          "popularity": 25.5,
+          "summary": "Architects of the New Economy - Yahoo"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "US trading partners\u2019 patience wears thin as Trump slaps on new tariffs - The Star",
-          "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQTWI4WXNhaGtjTHhlbkFiTnhCc29uaC1zNTBvdk9OY1B6b29kNHNXM3F5UHY4b2RwWnUzbXRVQlU2RWhaUHF0azJTZmFvNjRRcWxUQVJ3aElwRE9UWjBDU2RlVFdWdmxfc1FiUi1hWk16M3BJbUQzY0hDMldISVpCal9McjJXSkZ1MENEV29oNmxRZFJQZ0dMMkQ4cGdpQWlPdlpNZ29qX3RGSXJjcXhBY09sT3NxVzRWSGZVeWl3elJCRnppOGQyQ0dtOFA?oc=5",
-          "published": "Sun, 29 Nov 2026 14:35:00 GMT",
-          "popularity": 21.7,
-          "summary": "US trading partners\u2019 patience wears thin as Trump slaps on new tariffs &nbsp;&nbsp; The Star"
+          "title": "India\u2019s economy expands 7.9%, making room for a central bank rate hike - CNBC",
+          "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5EMElOMUoteTJaNnppWEpsN3lEdEpjNXVfczQySWFvM0FxNDJINFliNVYtVDM1blM3djh5VzJIaTNFX3pjSUJyeExJbVZRZFVGMV83LXRvY1JYdFpfM0U5bnZiNDl6bmtwVWFGWGxrNVFxQdIBd0FVX3lxTE5YN2dvODdUdndYZm5hVVpERXdJajBUdkF1WldqZmNNMFlXdnNXVk1QVkdzZ25JaENEcE5VU1BOTG5VdWctYktsczBmRmg1UzhqRjVNazUtajhTbTVseWVaMW16X1JPLUR6bFV3QWMtOHBFUmZabWg0?oc=5",
+          "published": "Mon, 30 Nov 2026 10:37:34 GMT",
+          "popularity": 24.7,
+          "summary": "India\u2019s economy expands 7.9%, making room for a central bank rate hike &nbsp;&nbsp; CNBC"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Trump Tariffs: Breaking News on Reciprocal Tariffs, Economic Impact, Policies & More - NBC News",
-          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBDUWNXLWZ4WllPV1ptVGh2YUs5M1laTUNsVjRVMWo5Zmp0aWI2UnBBcEIyZDVDdG9IWk9wTmJXZFhNc3lzSWNyOTJWQnNxZWNIQ3UtMmtOdWFwUQ?oc=5",
-          "published": "Sun, 29 Nov 2026 17:35:34 GMT",
-          "popularity": 21.0,
-          "summary": "Trump Tariffs: Breaking News on Reciprocal Tariffs, Economic Impact, Policies & More &nbsp;&nbsp; NBC News"
+          "title": "World Bank Group Approves $45.4 Million to Support Liberia\u2019s Forest Economy - NextBillion",
+          "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPOTAzb2tfd05JbFFpdUNXRjBJVFNwclhuUnZ0ZWVycjVjdTRhWnY1YWNBc01GQWllc0FsUFhORFllS3A5TGkxQWFrZVFlZlFRanhzanRhTWdiRUpYd2ZRM1ZKZV9wQ2lDbFY0WmJRaDJuOGhkNHRQeDlKTEdkQ053NzBUeWhvWUp4OGs1b0V6R3lzYXpoNnpwNm1JZ0F1UmlRbG9SeW13?oc=5",
+          "published": "Mon, 30 Nov 2026 20:49:40 GMT",
+          "popularity": 24.3,
+          "summary": "World Bank Group Approves $45.4 Million to Support Liberia\u2019s Forest Economy &nbsp;&nbsp; NextBillion"
         }
       ]
     },
@@ -645,29 +681,38 @@
         {
           "source": "Investing.com Crypto",
           "category": "crypto",
+          "title": "Bitcoin below $60k, set for deep November losses",
+          "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-steadies-above-60k-but-set-for-deep-november-losses-5054993",
+          "published": "2026-11-30 15:00:55",
+          "popularity": 13.3,
+          "summary": "Bitcoin below $60k, set for deep November losses"
+        },
+        {
+          "source": "Investing.com Crypto",
+          "category": "crypto",
           "title": "Bitcoin price hovers near $59k as investor losses fuel bottom debate",
           "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-hovers-near-59k-as-investor-losses-fuel-bottom-debate-5054491",
           "published": "2026-11-29 21:12:09",
-          "popularity": 5.7,
+          "popularity": 6.7,
           "summary": "Bitcoin price hovers near $59k as investor losses fuel bottom debate"
         },
         {
           "source": "Investing.com Crypto",
           "category": "crypto",
-          "title": "Bitcoin pares losses near $59,500 after volatile week as ETF outflows persist",
-          "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-today-falls-below-60k-as-whales-buy-dip-etf-outflows-mount-5054180",
-          "published": "2026-11-28 17:52:22",
-          "popularity": 4.7,
-          "summary": "Bitcoin pares losses near $59,500 after volatile week as ETF outflows persist"
+          "title": "Strategy sells common stock and buys bitcoin in weekly update",
+          "link": "https://www.investing.com/news/cryptocurrency-news/strategy-sells-common-stock-and-buys-bitcoin-in-weekly-update-432SI-5055658",
+          "published": "2026-11-30 13:03:04",
+          "popularity": 6.0,
+          "summary": "Strategy sells common stock and buys bitcoin in weekly update"
         },
         {
           "source": "Investing.com Crypto",
           "category": "crypto",
-          "title": "Trump-backed World Liberty crypto token plunges 50% amid Binance scrutiny",
-          "link": "https://www.investing.com/news/cryptocurrency-news/trumpbacked-world-liberty-crypto-token-plunges-50-amid-binance-scrutiny-5054372",
-          "published": "2026-11-28 18:25:35",
-          "popularity": 4.3,
-          "summary": "Trump-backed World Liberty crypto token plunges 50% amid Binance scrutiny"
+          "title": "Cardinal Turns Real-world Assets Into Yield Markets As Season 2 Kicks Off",
+          "link": "https://www.investing.com/news/cryptocurrency-news/cardinal-turns-realworld-assets-into-yield-markets-as-season-2-kicks-off-5056613",
+          "published": "2026-11-30 19:20:18",
+          "popularity": 2.7,
+          "summary": "Cardinal Turns Real-world Assets Into Yield Markets As Season 2 Kicks Off"
         }
       ]
     },
@@ -678,29 +723,92 @@
         {
           "source": "CoinDesk",
           "category": "crypto",
+          "title": "Bitcoin drops to $59,000 as AI rebound lifts Asian stocks",
+          "link": "https://www.coindesk.com/markets/2026/11/30/bitcoin-climbs-back-above-usd60-000-as-ai-rebound-lifts-asian-stocks",
+          "published": "Mon, 30 Nov 2026 04:15:23 +0000",
+          "popularity": 18.3,
+          "summary": "Bitcoin drops to $59,000 as AI rebound lifts Asian stocks"
+        },
+        {
+          "source": "CoinDesk",
+          "category": "crypto",
+          "title": "AI shopping agents reached half of Black Friday merchants but handled under 1% of orders",
+          "link": "https://www.coindesk.com/business/2026/11/30/ai-shopping-agents-reached-half-of-black-friday-merchants-but-handled-under-1-of-orders",
+          "published": "Mon, 30 Nov 2026 19:09:31 +0000",
+          "popularity": 15.3,
+          "summary": "AI shopping agents reached half of Black Friday merchants but handled under 1% of orders"
+        },
+        {
+          "source": "CoinDesk",
+          "category": "crypto",
           "title": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption",
           "link": "https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption",
           "published": "Sun, 29 Nov 2026 18:27:05 +0000",
-          "popularity": 8.3,
+          "popularity": 13.0,
           "summary": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption"
         },
         {
           "source": "CoinDesk",
           "category": "crypto",
-          "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
-          "link": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
-          "published": "Sat, 28 Nov 2026 19:06:11 +0000",
-          "popularity": 7.3,
-          "summary": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization"
+          "title": "Live updates: Bitcoin closes out November near the lows, losing nearly 25%",
+          "link": "https://www.coindesk.com/tech/2026/11/30/live-news-tech-futures-rise-premarket-as-bitcoin-holds-near-usd59-000",
+          "published": "Mon, 30 Nov 2026 12:10:44 +0000",
+          "popularity": 12.7,
+          "summary": "Live updates: Bitcoin closes out November near the lows, losing nearly 25%"
         },
         {
           "source": "CoinDesk",
           "category": "crypto",
-          "title": "Binance founder CZ blasts \u2018outrageously false\u2019 Netflix FTX show \u2018The Altruists\u2019",
-          "link": "https://www.coindesk.com/business/2026/11/29/former-binance-boss-cz-blasts-outrageously-false-netflix-ftx-show-the-altruists",
-          "published": "Sun, 29 Nov 2026 12:43:57 +0000",
-          "popularity": 3.3,
-          "summary": "Binance founder CZ blasts \u2018outrageously false\u2019 Netflix FTX show \u2018The Altruists\u2019"
+          "title": "Bitcoin on course to close worst month since June 2022",
+          "link": "https://www.coindesk.com/markets/2026/11/30/bitcoin-set-for-november-drop-as-stocks-rebound-options-traders-turn-to-puts",
+          "published": "Mon, 30 Nov 2026 11:30:00 +0000",
+          "popularity": 10.3,
+          "summary": "Bitcoin on course to close worst month since June 2022"
+        },
+        {
+          "source": "CoinDesk",
+          "category": "crypto",
+          "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
+          "link": "https://www.coindesk.com/markets/2026/11/30/trump-backed-world-liberty-owed-usd100-million-to-a-pool-where-it-held-54-of-deposits",
+          "published": "Mon, 30 Nov 2026 16:50:00 +0000",
+          "popularity": 8.3,
+          "summary": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash"
+        },
+        {
+          "source": "CoinDesk",
+          "category": "crypto",
+          "title": "Malaysia\u2019s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in",
+          "link": "https://www.coindesk.com/business/2026/11/30/malaysia-s-first-spot-bitcoin-etf-gives-retail-investors-a-shariah-compliant-way-to-buy-in",
+          "published": "Mon, 30 Nov 2026 15:25:16 +0000",
+          "popularity": 8.3,
+          "summary": "Malaysia\u2019s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in"
+        },
+        {
+          "source": "CoinDesk",
+          "category": "crypto",
+          "title": "U.S. jobs, Strategy exits MSCI, Nasdaq extends hours: Crypto Week Ahead",
+          "link": "https://www.coindesk.com/markets/2026/11/30/u-s-jobs-strategy-exits-msci-nasdaq-extends-hours-crypto-week-ahead",
+          "published": "Mon, 30 Nov 2026 09:59:46 +0000",
+          "popularity": 7.0,
+          "summary": "U.S. jobs, Strategy exits MSCI, Nasdaq extends hours: Crypto Week Ahead"
+        },
+        {
+          "source": "CoinDesk",
+          "category": "crypto",
+          "title": "Quantum-resistant signatures for bitcoin wallets proposed by Localhost",
+          "link": "https://www.coindesk.com/markets/2026/11/30/do-not-publish-quantum-resistant-signatures-for-bitcoin-wallets-proposed-by-localhost",
+          "published": "Mon, 30 Nov 2026 17:02:15 +0000",
+          "popularity": 6.3,
+          "summary": "Quantum-resistant signatures for bitcoin wallets proposed by Localhost"
+        },
+        {
+          "source": "CoinDesk",
+          "category": "crypto",
+          "title": "Strategy\u2019s MSCI index exit may weigh on bitcoin\u2019s price",
+          "link": "https://www.coindesk.com/daybook-us/2026/11/30/strategy-s-msci-index-exit-may-weigh-on-bitcoin-s-price",
+          "published": "Mon, 30 Nov 2026 12:37:47 +0000",
+          "popularity": 6.3,
+          "summary": "Strategy\u2019s MSCI index exit may weigh on bitcoin\u2019s price"
         }
       ]
     }
@@ -709,233 +817,228 @@
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Russia stocks lower at close of trade; MOEX Russia Index unchanged",
-      "link": "https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-5054715",
-      "published": "2026-11-29 21:20:03",
+      "title": "Wall Street rises as renewed AI optimism lifts Nasdaq, tech stocks",
+      "link": "https://www.investing.com/news/stock-market-news/us-stock-index-futures-rise-as-markets-look-to-bigger-rebound-in-tech-5054779",
+      "published": "2026-11-30 21:35:55",
+      "popularity": 22.3,
+      "summary": "Wall Street rises as renewed AI optimism lifts Nasdaq, tech stocks"
+    },
+    {
+      "source": "Investing.com",
+      "category": "stocks",
+      "title": "Wall Street ends up, led by rebounding Alphabet, other AI stocks",
+      "link": "https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288",
+      "published": "2026-11-30 21:30:36",
+      "popularity": 20.3,
+      "summary": "Wall Street ends up, led by rebounding Alphabet, other AI stocks"
+    },
+    {
+      "source": "Investing.com",
+      "category": "stocks",
+      "title": "TSX closes higher as AI optimism offsets rate concerns after strong GDP data",
+      "link": "https://www.investing.com/news/stock-market-news/tsx-closes-higher-as-ai-optimism-offsets-rate-concerns-after-strong-gdp-data-5056924",
+      "published": "2026-11-30 21:44:09",
+      "popularity": 16.0,
+      "summary": "TSX closes higher as AI optimism offsets rate concerns after strong GDP data"
+    },
+    {
+      "source": "Investing.com",
+      "category": "stocks",
+      "title": "U.S. stocks higher at close of trade; Dow Jones Industrial Average up 0.09%",
+      "link": "https://www.investing.com/news/stock-market-news/us-stocks-higher-at-close-of-trade-dow-jones-industrial-average-up-009-5056882",
+      "published": "2026-11-30 21:30:56",
       "popularity": 8.0,
-      "summary": "Russia stocks lower at close of trade; MOEX Russia Index unchanged"
+      "summary": "U.S. stocks higher at close of trade; Dow Jones Industrial Average up 0.09%"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Saudi Arabia stocks higher at close of trade; Tadawul All Share up 0.86%",
-      "link": "https://www.investing.com/news/stock-market-news/saudi-arabia-stocks-higher-at-close-of-trade-tadawul-all-share-up-086-5054504",
-      "published": "2026-11-29 12:45:03",
+      "title": "Mexico stocks higher at close of trade; S&P/BMV IPC up 0.39%",
+      "link": "https://www.investing.com/news/stock-market-news/mexico-stocks-higher-at-close-of-trade-spbmv-ipc-up-039-5056875",
+      "published": "2026-11-30 21:30:30",
       "popularity": 8.0,
-      "summary": "Saudi Arabia stocks higher at close of trade; Tadawul All Share up 0.86%"
+      "summary": "Mexico stocks higher at close of trade; S&P/BMV IPC up 0.39%"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "SpaceX says Washington Post reporting Iran used Starlink to attacks US forces is \u2019patently false\u2019",
-      "link": "https://www.investing.com/news/stock-market-news/iran-used-starlink-in-attacks-on-us-forces-washington-post-reports-5054432",
-      "published": "2026-11-29 19:00:20",
-      "popularity": 7.7,
-      "summary": "SpaceX says Washington Post reporting Iran used Starlink to attacks US forces is \u2019patently false\u2019"
+      "title": "Canada stocks higher at close of trade; S&P/TSX Composite up 0.32%",
+      "link": "https://www.investing.com/news/stock-market-news/canada-stocks-higher-at-close-of-trade-sptsx-composite-up-032-5056869",
+      "published": "2026-11-30 21:30:04",
+      "popularity": 8.0,
+      "summary": "Canada stocks higher at close of trade; S&P/TSX Composite up 0.32%"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "What\u2019s the GDP impact of the UK-EU reset deal?",
-      "link": "https://www.investing.com/news/stock-market-news/whats-the-gdp-impact-of-the-ukeu-reset-deal-5054494",
-      "published": "2026-11-29 08:30:09",
-      "popularity": 4.0,
-      "summary": "What\u2019s the GDP impact of the UK-EU reset deal?"
-    },
-    {
-      "source": "Investing.com",
-      "category": "stocks",
-      "title": "South Korea may double stock rescue fund to $15 billion amid market rout",
-      "link": "https://www.investing.com/news/stock-market-news/south-korea-may-double-stock-rescue-fund-to-15-billion-amid-market-rout-5054492",
-      "published": "2026-11-29 07:31:36",
-      "popularity": 4.0,
-      "summary": "South Korea may double stock rescue fund to $15 billion amid market rout"
-    },
-    {
-      "source": "Investing.com",
-      "category": "stocks",
-      "title": "Iran\u2019s supreme leader orders intelligence ministry overhaul",
-      "link": "https://www.investing.com/news/stock-market-news/irans-supreme-leader-orders-intelligence-ministry-overhaul-5054503",
-      "published": "2026-11-29 12:24:36",
-      "popularity": 3.7,
-      "summary": "Iran\u2019s supreme leader orders intelligence ministry overhaul"
-    },
-    {
-      "source": "Investing.com",
-      "category": "stocks",
-      "title": "UK Netflix, Amazon viewers could face BBC license fee under reforms - Times",
-      "link": "https://www.investing.com/news/stock-market-news/uk-netflix-amazon-viewers-could-face-bbc-license-fee-under-reforms--times-5054497",
-      "published": "2026-11-29 10:27:13",
+      "title": "Medical Properties Trust stock rises after $235M Phoenix hospital sale",
+      "link": "https://www.investing.com/news/stock-market-news/medical-properties-trust-stock-rises-after-235m-phoenix-hospital-sale-5056896",
+      "published": "2026-11-30 21:32:21",
       "popularity": 3.0,
-      "summary": "UK Netflix, Amazon viewers could face BBC license fee under reforms - Times"
+      "summary": "Medical Properties Trust stock rises after $235M Phoenix hospital sale"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Which strategies performed best and worst in Q3 2026?",
-      "link": "https://www.investing.com/news/stock-market-news/which-strategies-performed-best-and-worst-in-q3-2026-5054618",
-      "published": "2026-11-29 20:50:33",
+      "title": "Reformation stock drops as shareholder plans secondary share sale",
+      "link": "https://www.investing.com/news/stock-market-news/reformation-stock-drops-as-shareholder-plans-secondary-share-sale-5056936",
+      "published": "2026-11-30 21:46:53",
       "popularity": 2.3,
-      "summary": "Which strategies performed best and worst in Q3 2026?"
+      "summary": "Reformation stock drops as shareholder plans secondary share sale"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Swiss vote on easing weapons exports in test of neutrality",
-      "link": "https://www.investing.com/news/stock-market-news/swiss-vote-on-easing-weapons-exports-in-test-of-neutrality-5054490",
-      "published": "2026-11-29 06:06:20",
-      "popularity": 2.3,
-      "summary": "Swiss vote on easing weapons exports in test of neutrality"
+      "title": "Progress Software names insider Loren Jarrett as CEO; shares slip",
+      "link": "https://www.investing.com/news/stock-market-news/progress-software-names-insider-loren-jarrett-as-ceo-shares-slip-5056867",
+      "published": "2026-11-30 21:29:29",
+      "popularity": 1.7,
+      "summary": "Progress Software names insider Loren Jarrett as CEO; shares slip"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Street Calls of the Week",
-      "link": "https://www.investing.com/news/stock-market-news/street-calls-of-the-week-93CH-5053603",
-      "published": "2026-11-29 10:00:03",
-      "popularity": 2.0,
-      "summary": "Street Calls of the Week"
+      "title": "After-Hours Movers: BE, RBRK, PCVX",
+      "link": "https://www.investing.com/news/stock-market-news/afterhours-movers-be-rbrk-pcvx-432SI-5056928",
+      "published": "2026-11-30 21:46:02",
+      "popularity": 1.0,
+      "summary": "After-Hours Movers: BE, RBRK, PCVX"
     }
   ],
   "yahoo": [
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "Palantir Went From Defense Contractor to AI Powerhouse. Here\u2019s What Early Investors Made",
-      "link": "https://247wallst.com/investing/2026/11/29/palantir-went-from-defense-contractor-to-ai-powerhouse-heres-what-early-investors-made/?.tsrc=rss",
-      "published": "Sun, 29 Nov 2026 18:32:52 +0000",
+      "title": "Wall Street is bouncing back from its worst November since 2008, but AI bubble and Fed fears aren't going anywhere",
+      "link": "https://finance.yahoo.com/markets/article/wall-street-is-bouncing-back-from-its-worst-november-since-2008-but-ai-bubble-and-fed-fears-arent-going-anywhere-194220630.html?.tsrc=rss",
+      "published": "Mon, 30 Nov 2026 19:39:58 +0000",
+      "popularity": 23.7,
+      "summary": "November has been a brutal month for investors. Don't lose sight of that in December."
+    },
+    {
+      "source": "Yahoo Finance",
+      "category": "stocks",
+      "title": "Wall Street tech stocks suffer worst November in 18 years",
+      "link": "https://uk.finance.yahoo.com/news/wall-street-tech-stocks-suffer-204247617.html?.tsrc=rss",
+      "published": "Mon, 30 Nov 2026 20:42:47 +0000",
+      "popularity": 19.0,
+      "summary": "Wall Street tech stocks suffered their worst November since the 2008 financial crisis as fears over the sustainability of the AI boom unsettled investors."
+    },
+    {
+      "source": "Yahoo Finance",
+      "category": "stocks",
+      "title": "November Is On Pace for Wall Street's Most Volatile Month Since April 2025",
+      "link": "https://finance.yahoo.com/m/af541f94-8b00-3e2c-99e3-11deca1fa7d3/november-is-on-pace-for-wall.html?.tsrc=rss",
+      "published": "Mon, 30 Nov 2026 19:25:14 +0000",
+      "popularity": 16.3,
+      "summary": "November is coming to a close after what's been a wild month for investors."
+    },
+    {
+      "source": "Yahoo Finance",
+      "category": "stocks",
+      "title": "US stocks climb as tech firms extend recovery",
+      "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-extend-gains-tech-024123882.html?.tsrc=rss",
+      "published": "Mon, 30 Nov 2026 21:16:49 +0000",
+      "popularity": 13.3,
+      "summary": "US stock markets rose Monday as investors piled into technology companies, extending a rebound in artificial intelligence equities ahead of Nvidia chief Jensen Huang's testimony to US lawmakers this week.Markets concluded November on a positive note after a rollercoaster four weeks that saw Donald Trump's Republicans lose control of the US Congress, Huang ousted and then re-instated as head of the chip-design giant, and more questions raised over the artificial intelligence buildout."
+    },
+    {
+      "source": "Yahoo Finance",
+      "category": "stocks",
+      "title": "What a Nightmare November Means for December",
+      "link": "https://finance.yahoo.com/m/943b7b15-aae3-3767-8652-5b6e3fb251ef/what-a-nightmare-november.html?.tsrc=rss",
+      "published": "Mon, 30 Nov 2026 21:02:45 +0000",
+      "popularity": 10.3,
+      "summary": "Stocks closed out November in the red after Monday's AI-led bounce paled in comparison to losses earlier in the month."
+    },
+    {
+      "source": "Yahoo Finance",
+      "category": "stocks",
+      "title": "U.S. Stock Futures Build on Last Week\u2019s Tech Recovery; All Eyes on Huang\u2019s Congressional Hearings",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-build-last-214001540.html?.tsrc=rss",
+      "published": "Mon, 30 Nov 2026 21:40:01 +0000",
       "popularity": 10.0,
-      "summary": "Palantir's revenue nearly doubled and its AI platform won over corporate America, yet some buyers from a year ago are trailing the market. Find out what five years of patience paid, and why the next five may look nothing like them."
+      "summary": "U.S. stock futures rose Monday morning, building on last week\u2019s recovery in technology stocks. Investors await Nvidia (NVDA) CEO Jensen Huang\u2019s congressional hearings and Friday\u2019s November jobs report, two crucial aspects expected to shape sentiment this week. Huang will face multiple congressional hearings on whether his alleged relationship with a woman U.S. intelligence officials suspect to be a Chinese spy posed a risk to the nation\u2019s security."
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "Shockingly few Americans have claimed $250 in Trump accounts for their kids, Michael Dell says \u2014 how to do it explained",
-      "link": "https://nypost.com/2026/11/29/us-news/shockingly-few-americans-have-claimed-250-in-trump-accounts-for-their-kids-michael-dell-says/?.tsrc=rss",
-      "published": "Sun, 29 Nov 2026 20:08:38 +0000",
-      "popularity": 8.7,
-      "summary": "Michael Dell paid for Trump Accounts for 25 million American kids \u2014 and now he's chasing their parents to come get the money, as the billionaire warned that more than 90% of the accounts remain unclaimed."
+      "title": "Update: US Equity Indexes Advance Following Standout Gains in Communication Services",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-advance-following-205445813.html?.tsrc=rss",
+      "published": "Mon, 30 Nov 2026 20:54:45 +0000",
+      "popularity": 9.0,
+      "summary": "(Updates with index/price moves, macroeconomic data, and company news from the first paragraph.)"
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "The Stock Market Just Did Something For Only the Second Time This Century, and History Is Clear on What Happens Next",
-      "link": "https://www.fool.com/investing/2026/11/29/stock-market-did-something-second-time-century-history-what-happens-next/?.tsrc=rss",
-      "published": "Sun, 29 Nov 2026 19:35:02 +0000",
-      "popularity": 8.3,
-      "summary": "There's a clear split in the current sell-off, and it may have put some stocks on sale."
+      "title": "This Is the Simplest ETF Strategy for Building a $1 Million Portfolio Without Picking a Single Individual Stock",
+      "link": "https://www.fool.com/investing/2026/11/30/this-is-the-simplest-etf-strategy-for-building-a-1-million-portfolio-without-picking-a-single-individual-stock/?.tsrc=rss",
+      "published": "Mon, 30 Nov 2026 20:35:02 +0000",
+      "popularity": 5.7,
+      "summary": "Vanguard\u2019s S&amp;P 500 ETF (VOO) is still a simple way to build long-term wealth."
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "Dow Jones Futures: Does Market Rally Have Legs? Nvidia CEO Jensen Huang Heads To Congress.",
-      "link": "https://finance.yahoo.com/m/5b917298-e5b5-3d87-b1fa-f7cad345af64/dow-jones-futures%3A-does.html?.tsrc=rss",
-      "published": "Sun, 29 Nov 2026 20:28:16 +0000",
-      "popularity": 6.3,
-      "summary": "In a wild, powerful market week, Tesla stock leads new buys. Nvidia's Jensen Huang is heading to Capitol Hill."
+      "title": "Stock Market Today: Dow Rallies As Alphabet Surges; Bill Ackman Makes This Bullish Call (Live Coverage)",
+      "link": "https://finance.yahoo.com/m/76e6c9b2-21da-3a1b-933c-baa2fbf981f5/stock-market-today%3A-dow.html?.tsrc=rss",
+      "published": "Mon, 30 Nov 2026 21:52:38 +0000",
+      "popularity": 5.0,
+      "summary": "Stock Market Today: The Dow Jones index gains Monday while Anthropic and Alphabet surge. Investor Bill Ackman makes a bullish call."
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "The S&P 500 Just Had Its First Correction Since 2025. History Says Don't Panic.",
-      "link": "https://www.fool.com/investing/2026/11/29/the-s-and-p-500-just-had-its-first-correction-since-2025-history-says-don-t-panic/?.tsrc=rss",
-      "published": "Sun, 29 Nov 2026 16:09:01 +0000",
-      "popularity": 6.3,
-      "summary": "Corrections feel alarming in the moment. The long-run record of the S&amp;P 500 and of the funds that track it tells a calmer story."
-    },
-    {
-      "source": "Yahoo Finance",
-      "category": "stocks",
-      "title": "Starbucks (SBUX) Reported Earnings on Oct. 29. Here's What a $10,000 Investment Could Be Worth by the End of 2027.",
-      "link": "https://www.fool.com/investing/2026/11/29/starbucks-sbux-reported-earnings-on-oct-29-heres-w/?.tsrc=rss",
-      "published": "Sun, 29 Nov 2026 20:50:00 +0000",
-      "popularity": 6.0,
-      "summary": "Starbucks' stock has been quite volatile, making future price estimates tricky."
-    },
-    {
-      "source": "Yahoo Finance",
-      "category": "stocks",
-      "title": "Stock Prices and Earnings Estimates Are Moving in Opposite Directions. Here\u2019s What That Means for Investors.",
-      "link": "https://www.fool.com/investing/2026/11/29/stock-prices-earnings-estimates-moving-opposite-directions-what-means-investors/?.tsrc=rss",
-      "published": "Sun, 29 Nov 2026 15:15:02 +0000",
-      "popularity": 5.3,
-      "summary": "The S&amp;P 500 P/E ratio is starting to look attractive."
-    },
-    {
-      "source": "Yahoo Finance",
-      "category": "stocks",
-      "title": "Meet the 2 Consumer Stocks I'd Keep Buying Even if the Nasdaq Fell Another 10%",
-      "link": "https://www.fool.com/investing/2026/11/29/meet-the-2-consumer-stocks-id-keep-buying-even-if-the-nasdaq-fell-another-10/?.tsrc=rss",
-      "published": "Sun, 29 Nov 2026 15:50:02 +0000",
-      "popularity": 4.3,
-      "summary": "When the tech-heavy Nasdaq is lurching from one headline to the next, I think energy drinks and car parts make a calmer place to keep putting money to work."
-    },
-    {
-      "source": "Yahoo Finance",
-      "category": "stocks",
-      "title": "What a $500,000 Roth IRA Could Be Worth by the Time You Retire in 2035",
-      "link": "https://www.fool.com/retirement/2026/11/29/what-500k-roth-ira-worth-by-time-you-retire-2035/?.tsrc=rss",
-      "published": "Sun, 29 Nov 2026 18:35:02 +0000",
-      "popularity": 3.7,
-      "summary": "Following annualized 10-year returns from the S&amp;P 500 and Nasdaq-100 can imply that your Roth IRA can triple or quadruple in eight years, but there's a catch."
-    },
-    {
-      "source": "Yahoo Finance",
-      "category": "stocks",
-      "title": "RBC Capital Markets Targets S&P 500 at 8,050 Over the Next 12 Months",
-      "link": "https://investorshub.advfn.com/market-news/article/40820/rbc-capital-markets-targets-sp-500-at-8050-over-the-next-12-months?.tsrc=rss",
-      "published": "Sun, 29 Nov 2026 15:52:00 +0000",
-      "popularity": 3.7,
-      "summary": "RBC Capital Markets expects the S&amp;P 500 to reach 8,050 over the next 12 months, representing a potential gain of 16. 5% from Friday\u2019s closing level, supported by corporate earnings, economic resilience and bearish investor sentiment."
+      "title": "CoreWeave Magnifies Nvidia's Losses, Not Its Gains",
+      "link": "https://www.trefis.com/stock/crwv/articles/629618/coreweave-magnifies-nvidia-s-losses-not-its-gains/2026-11-30?.tsrc=rss",
+      "published": "Mon, 30 Nov 2026 20:01:47 +0000",
+      "popularity": 5.0,
+      "summary": "Today's big story: Will The Nasdaq Jump Before Dec 31."
     }
   ],
   "ai": {
-    "generated_at": "2026-11-29 22:15 UTC",
-    "model": "gemini-flash-latest",
+    "generated_at": "2026-11-30 22:14 UTC",
+    "model": "gemini-flash-lite-latest",
     "story_count": 15,
     "brief": [
-      "Trade tensions are escalating as multiple U.S. trading partners threaten retaliatory tariffs over unfair trade accusations, impacting small businesses while Spain holds high-stakes snap elections that could reshape foreign ties (1, 7, 11).",
-      "U.S. equity markets face sharp valuation shifts as S&P 500 growth multiples drop below value for only the second time this century, even as major tech names and AI plays experience rebound attempts and leadership scrutiny (2, 3, 4, 12, 14, 15).",
-      "Elon Musk's SpaceX strongly rejected allegations that Iranian forces used Starlink to target U.S. troops, even as lawmakers scrutinize billions in federal contracts (5).",
-      "Digital asset markets saw steep volatility and regulatory pushback, with the Trump-backed World Liberty Financial token losing over half its value and Latvia's central bank rejecting plans for a national bitcoin reserve (6, 10).",
-      "Global economic shifts continue with Saudi Arabia posting a 31% rise in AI business registrations, while Dell notes millions of child investment accounts remain unclaimed and Russian equities finish mixed (8, 9, 13)."
+      "Wall Street indexes closed higher as technology shares extended their recent recovery (12, 14).",
+      "November ended as a difficult month for major U.S. stock averages and bitcoin alike (2, 9).",
+      "India's economy expanded at a faster-than-expected 7.9% rate in the second quarter (6).",
+      "U.S. stock futures rose as markets awaited congressional hearings for Nvidia CEO Jensen Huang and upcoming economic data (14)."
     ],
-    "takeaway": "Investors face a shifting market regime marked by rising trade tensions, political scrutiny on key tech contractors, and a rare valuation inversion between growth and value stocks.",
+    "takeaway": "Broader market sentiment remains tied to the ongoing recovery in technology stocks and upcoming regulatory and economic catalysts.",
     "stories": [
       {
         "rank": 1,
-        "title": "Several U.S. trade partners promise retaliatory tariffs amid Trump accusations of unfair practices",
-        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5Rb0doWUJHaG93Y2Z2d051cnpLR28zcFdYb1QzczdRdXlCMThIUE05dU1WV1hCWnpNY0V1czV0U0NobFh1dUF0MDJmdF84YXlDajdfVUMyWVZxY2ItQmNvbVJ1OWpOQdIBa0FVX3lxTE1Eb1U4TjFwUFoyaGFaQ21Zdlc5TlpfX3loV3dSUU1TUUZCYlZFMUo5OHVGQVF4b2VZVXVGR1ozN0lodlVWOFNhcW9JV29HRkR5N2N2N3BrcjMzaFZ0RGlaNkRmSWxVMUs1X2ow?oc=5",
+        "title": "Wall Street ends up, led by rebounding Alphabet, other AI stocks",
+        "link": "https://www.investing.com/news/stock-market-news/wall-st-futures-rise-as-ai-trade-steadies-after-volatile-run-5055288",
         "sources": [
-          "FOX 13 Seattle",
-          "Breaking News, Latest News and Videos"
-        ],
-        "category": "world",
-        "related": [],
-        "basis": "headline",
-        "summary": "Multiple U.S. trade partners have promised to impose retaliatory tariffs in response to accusations of unfair trade practices made by Donald Trump. The threatened measures highlight mounting trade friction between the United States and international commerce partners."
-      },
-      {
-        "rank": 2,
-        "title": "A Billionaire Tech Investor Just Made a Big Bet on These 5 AI Stocks",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdmZGV19oa0xyVjRNX0JhYXF2ZHU3c0xEdHBZblhKeVBNejNRVGpqcGFxdGtTNm1VTkVCOWlTNWFHeTIwdlo5Wkp0aXR2OE1PNTR6clNmQTgyUFA3dmsydkttSkE2QXR5LXRvUXdyTmsxMFd5YlpmdDVCMWZBRDdRQUNVNmtuQ05URkVDbVNzdDVadjV3RWNfTFhHNjV0cS1D?oc=5",
-        "sources": [
-          "Yahoo Finance",
-          "The Motley Fool"
+          "Investing.com",
+          "The Detroit News",
+          "Reuters"
         ],
         "category": "stocks",
         "related": [
           {
-            "title": "Palantir Went From Defense Contractor to AI Powerhouse. Here\u2019s What Early Investors Made",
-            "link": "https://247wallst.com/investing/2026/11/29/palantir-went-from-defense-contractor-to-ai-powerhouse-heres-what-early-investors-made/?.tsrc=rss"
+            "title": "Wall Street rises as renewed AI optimism lifts Nasdaq, tech stocks",
+            "link": "https://www.investing.com/news/stock-market-news/us-stock-index-futures-rise-as-markets-look-to-bigger-rebound-in-tech-5054779"
           },
           {
-            "title": "Salesforce earnings will give a status check on how software stocks are coping with AI turmoil",
-            "link": "https://www.marketwatch.com/story/salesforce-earnings-will-give-a-status-check-on-how-software-stocks-are-coping-with-ai-turmoil-fcd62871?mod=mw_rss_topstories"
+            "title": "Wall Street climbs as AI stocks rebound from huge losses",
+            "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZnNqN3BxYm40ZjJPd2xyZEdJcW84NHNYaXVtRW15UlIweVB4cmcyUThaVU85WkxRM2o0MEFkSWpTTzB4VHg0dXllSWZyNFU3U0NqcWFmeC1FLTZIVGJuWnFGRDd5UUFNSVZhUWNlRTlwVHpJNWlIZmNiUFR4aHpfdDFuby1wQQ?oc=5"
           },
           {
-            "title": "AI is tackling one of healthcare\u2019s least glamorous problems: The staff rota",
-            "link": "https://www.cnbc.com/2026/11/29/ai-hospital-staff-scheduling-paperwork.html"
+            "title": "Bitcoin drops to $59,000 as AI rebound lifts Asian stocks",
+            "link": "https://www.coindesk.com/markets/2026/11/30/bitcoin-climbs-back-above-usd60-000-as-ai-rebound-lifts-asian-stocks"
+          },
+          {
+            "title": "Giant AI stock listings undercut key source of support for US stocks",
+            "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPVnZJT0NveUc3T3Q3X3RicTBmR2I4dHJYbVpoeHN5U2w4UUhlN0t6Q3hDX3ZkU3lNMDlVVEdmVE5TSndWWHdidmZCV0ZrU21wNnBsR055SHowU2ZNeUJsYXRucVlrN0ZGUnFFcXYwby1ZZzhvalRFWHd5NnFBOVg5eU5CTmFUMHpUWDhuRWlZVm1WeFdkVXJob1JCUy1CUQ?oc=5"
+          },
+          {
+            "title": "TSX closes higher as AI optimism offsets rate concerns after strong GDP data",
+            "link": "https://www.investing.com/news/stock-market-news/tsx-closes-higher-as-ai-optimism-offsets-rate-concerns-after-strong-gdp-data-5056924"
           },
           {
             "title": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption",
@@ -943,124 +1046,214 @@
           }
         ],
         "basis": "headline",
-        "summary": "A billionaire technology investor has initiated substantial positions across five artificial intelligence stocks. The moves highlight ongoing institutional capital deployment into selected enterprise AI companies."
+        "summary": "Wall Street ended the session higher, driven by a rebound in Alphabet and other artificial intelligence stocks."
       },
       {
-        "rank": 3,
-        "title": "A Bear Market in AI Stocks Could Be Good News for International ETFs -- For This 1 Big Reason",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVXpqVUY3WXU5M1hHa1VOaEdxQUVQdHdUNmdlSXFkYTFfNDNickNKbHN4aTlVY0t4UERfSFFGdGRLb21EV2xpZjJCeEZkRXY4ZWZHemJCb25rWEJXamptbkkyOG9YaHBPbUtpNE05OEdSNkFsWEVGQXZ1NnYyRkFDQkV2ZnVTLWFJekZsRTN5eC16UW9QU0tXN3U1S28?oc=5",
+        "rank": 2,
+        "title": "Wall Street is bouncing back from its worst November since 2008, but AI bubble and Fed fears aren't going anywhere",
+        "link": "https://finance.yahoo.com/markets/article/wall-street-is-bouncing-back-from-its-worst-november-since-2008-but-ai-bubble-and-fed-fears-arent-going-anywhere-194220630.html?.tsrc=rss",
         "sources": [
           "Yahoo Finance",
           "The Motley Fool"
         ],
         "category": "stocks",
-        "related": [],
+        "related": [
+          {
+            "title": "China's factory activity contracts for a second month in November as economy falters",
+            "link": "https://www.cnbc.com/2026/11/30/china-economy-pmi-october-.html"
+          },
+          {
+            "title": "Watch Anthropic Surges 16% as AI Stocks Rebound From November Selloff | Closing Bell",
+            "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOWlkzSFFQaXZFd0NsVDR3aUpZcUo2ZjF4SF8zcGF2UTNJejhqckxDOGFoa3ZGdHRJaGhLVlhuRnQ3VlBhRXZsLTB1d3RWblJCVEhGQkFZRWk0bHUyb1NaRE14YUxNRGtoa0lkMm9CUkp4VGw1NzU1WThMTmRzcnN5M3ZOdjZJR0FtSmpyeC1mVG4?oc=5"
+          },
+          {
+            "title": "Wall Street tech stocks suffer worst November in 18 years",
+            "link": "https://uk.finance.yahoo.com/news/wall-street-tech-stocks-suffer-204247617.html?.tsrc=rss"
+          },
+          {
+            "title": "Anthropic climbs above $100 for first time since debut as Amodei calls for AI curbs",
+            "link": "https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html"
+          },
+          {
+            "title": "November Is On Pace for Wall Street's Most Volatile Month Since April 2025",
+            "link": "https://finance.yahoo.com/m/af541f94-8b00-3e2c-99e3-11deca1fa7d3/november-is-on-pace-for-wall.html?.tsrc=rss"
+          },
+          {
+            "title": "AI shopping agents reached half of Black Friday merchants but handled under 1% of orders",
+            "link": "https://www.coindesk.com/business/2026/11/30/ai-shopping-agents-reached-half-of-black-friday-merchants-but-handled-under-1-of-orders"
+          },
+          {
+            "title": "Has AI cracked digital encryption? Cybersecurity stocks are soaring, but the situation isn\u2019t so clear.",
+            "link": "https://www.marketwatch.com/story/has-ai-cracked-digital-encryption-cybersecurity-stocks-are-soaring-but-the-situation-isnt-so-clear-c38c4743?mod=mw_rss_topstories"
+          },
+          {
+            "title": "Bitcoin below $60k, set for deep November losses",
+            "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-steadies-above-60k-but-set-for-deep-november-losses-5054993"
+          },
+          {
+            "title": "Live updates: Bitcoin closes out November near the lows, losing nearly 25%",
+            "link": "https://www.coindesk.com/tech/2026/11/30/live-news-tech-futures-rise-premarket-as-bitcoin-holds-near-usd59-000"
+          },
+          {
+            "title": "10-year Treasury yield steady on final November trading day as markets await jobs data",
+            "link": "https://www.cnbc.com/2026/11/30/us-treasurys-bonds-yields.html"
+          },
+          {
+            "title": "What a Nightmare November Means for December",
+            "link": "https://finance.yahoo.com/m/943b7b15-aae3-3767-8652-5b6e3fb251ef/what-a-nightmare-november.html?.tsrc=rss"
+          },
+          {
+            "title": "These were the worst-performing stocks during a November marked by market mood swings",
+            "link": "https://www.marketwatch.com/story/these-were-the-worst-performing-stocks-during-a-november-marked-by-market-mood-swings-31df505f?mod=mw_rss_topstories"
+          }
+        ],
+        "basis": "article",
+        "summary": "Wall Street is working to recover from its worst November since 2008, though ongoing concerns over the valuation of the artificial intelligence boom and potential Federal Reserve interest rate hikes remain. Despite recent bounces in stocks like Anthropic, Micron, and Nvidia, the Nasdaq finished the month down 5.1%. Market participants continue to debate whether the massive capital expenditures in artificial intelligence will yield expected returns."
+      },
+      {
+        "rank": 3,
+        "title": "Rising tech stocks help Wall Street trim its big November loss",
+        "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQeEc4Qkd0SWtKRDJwYi1GWW15UkRKQUV4dHJzeVhUZ01fSTd0bVZhYmt0Y2oxQnFCS05pTzVqLThMLWtqSEhJSWd3SG00QUxjLVE4VmFWMFJRUWxxT2JneW93VmNGRXlmcFIwVjFFRzgyR2IzZ25tbWJ5OGRUamtLd25BVEZDNUtFaGkzWG5qN3QxT3lqSDkxNEZDbktVbUliV3VVWUhseWVyS09URXJGdjZPWEtjUUxzSnlyVlN2cGR2M3M1RHl6WVNuZEdUMGFqUE1lZWlKYUlRaVJDWVhhQ0tpUQ?oc=5",
+        "sources": [
+          "The Herald Journal",
+          "Durango Herald"
+        ],
+        "category": "stocks",
+        "related": [
+          {
+            "title": "November ends: US stocks gain again as tech rebound gains steam",
+            "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOX2ZBa2ptVElFaElQVnczcG9DcGt3d1ZZWVFxZFlwNkp5blFLZ3ZPdDVQSzZYeGtaa1JsUDNtUWM4TkZvMzVPSmFhZUpDckY0djRONmV0cUVBUHI4d2JXWThkenBMcVhoVjN3Mkc0MHJVOURUTC04a2J4YzZYSnppaUZCbU9PM0tqOFpUYUR5NGRJYmVGTHlvWEtDMnBGTXBwTHJlR0FJTXdoWnhvUUE?oc=5"
+          }
+        ],
         "basis": "headline",
-        "summary": "A potential bear market in artificial intelligence equities could provide an advantage for international exchange-traded funds. Analysts point to a core structural catalyst that may favor non-U.S. equities if domestic tech leaders falter."
+        "summary": "Rising technology stocks helped Wall Street trim its substantial losses accumulated over the course of November."
       },
       {
         "rank": 4,
-        "title": "CDW Just Raised Its Dividend 8%. This Overlooked Tech Stock Deserves a Closer Look",
-        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNY2tyZUhyZ2JkWlRpT3daVGlYdUt5eG53MDV4Z1pKSU5JcTJpMTdmN1l0SGhKNmVNZVNtUlJYM0NGRTFtR2RxU2pmV1NqZEhLRElqYVBVNUlycUFOV256MnVOZXNLdG5CLURoNFhmNnJmb2cwMFlramdyRTVqR2hRSzdQM2w2bExHYWppaVNFSW8wWUswNlE?oc=5",
+        "title": "US economy heats up on AI investment, consumer spending",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUEJCZUowb1B3VzJyRVZBNUZYNFZ1Wk5rVXgxSlVaZEM3cm52S2tyLS1Va0JmSHpyU0cwNkJOSncydnRmRWRPMnVhSmhUVDl3M01fNE9mMlRJeTl2Ynpmd0lkTlh1d011WjRVRmtLY2VNTEdvT1RDaDJnbHp2NEY4amJpb25uYmd1ajB5SDRYRzFQUl80UjVEaGhTdzBidw?oc=5",
         "sources": [
-          "Yahoo Finance",
-          "24/7 Wall St."
+          "Perryville Republic Monitor"
         ],
-        "category": "stocks",
-        "related": [],
+        "category": "world",
+        "related": [
+          {
+            "title": "First Know Your Agent report maps a trust gap as AI agents enter the economy",
+            "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5wcnN2Q3d4Skk3NlNldEFFZ21udVdKRGFLSnc4VHQxYXRGc25zbWhVUWRHTGE2N3R6M1p0SlBhb19ncWRYdDVJOXRWRGdfSGlLelRUQUc3TUczOXFCNlNUSDZTRVVtejJXUFNFMEhFWQ?oc=5"
+          },
+          {
+            "title": "Jobs, Politics, AI on Tap for the Economy This Week | National News | U.S. News",
+            "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUXlrcWhpUDk4b084bzNrbnZLVFZ1Z0xBWlgzTTRhdUFIMEI1NlQ5UGEySF8ya3lyVWJqMXhFMFJWRTRqREl2bnJNNWFWZjVXdDduMEtVS0wyUHFnUkRySk1FUFkyWXBDYm1ZY3B6Wm90M1BrN3ZaV2ZlQ25oaDJDZlZuZHRGWXVXTW8zTmJzOHhvR1pkNHVLakFWRUVhdUx3UE52RURid01KcXVBdkFydQ?oc=5"
+          },
+          {
+            "title": "President von der Leyen receives Blueprint to power Europe\u2019s economy with industrial AI",
+            "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNc3RSZ0NwMXhJcFBQTVlsYzhUcTNvVE9WbHlMczJrdUJtRjlEdnBCTGVwazU1NkhiQjNWb1VhenlVZF9XUEltUTc4VXU1OGR0Z2JCNk1Hb3RQcnNpclpZSElpbjdWdWpFOWcyUkc0TmphY0VxcWh3VGg1ejgzT0Q1X2haNnpWMS1rWDBMWWFKNlhucE9VQ0syOGZpTDdmWkFiRkdtOWJ3Qm9sT1JYcnpOSXhVYXpaMzJrNkczTFBHRGtjcTA2dEQ3ZUZRbG9ON0NLUzY5Q1U3MVVndw?oc=5"
+          },
+          {
+            "title": "What Happens to U.S. Economy if AI Boom Goes Bust?",
+            "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPdVdsSWlKYmJZX2lTQTFMNTd6MjY0bnJFdENFdVY3eC1WbnFQQzhVNGcwbEdJeGZSTC1xdXg4NkVrdG5KM2daTGdKclFLNjZOaTJuZ0tJa1dnR2RycDFjSXFibWxNUTNnMVJBSXFPX3hUUTdRY2lEYWJTcGd0d1Y2ZVpnNVZNUVc4aGcyUXNsUC16SklwckswVERMQQ?oc=5"
+          },
+          {
+            "title": "Bronx Times Opinion | Governor Hochul \u2013 don\u2019t let AI rig our economy, ban surveillance pricing statewide",
+            "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5kajhDamJtLUN0WVF4VWc4emgxS2RpellLR09sQkhkMVg3WC1JN0ZURVdrdUNNelhnY1JCZGRiSUNjNDN4ZWlUVFlmM0NGVnAxYVBiN3FqUFBmbFBPVW5oQWlmdGdQZGR1c2lDMmk1c25mekJKNDVEM1BzaTVFRDg?oc=5"
+          }
+        ],
         "basis": "headline",
-        "summary": "Technology solutions provider CDW raised its dividend payout by 8%, drawing focus to the stock as an overlooked technology holding. The increase highlights sustained cash-return policies within the corporate tech sector."
+        "summary": "The U.S. economy showed signs of heating up, supported by investments in artificial intelligence and steady consumer spending."
       },
       {
         "rank": 5,
-        "title": "SpaceX says Washington Post reporting Iran used Starlink to attacks US forces is \u2019patently false\u2019",
-        "link": "https://www.cnbc.com/2026/11/29/elon-musk-spacex-starlink-iran-us-military.html",
+        "title": "Architects of the New Economy",
+        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMjk5dk53dUNHT3Y0b1NSemZ1T09RNzlDZm56VDdpcFQwdXh0TGJBQUs4MW9KQ19ITkxoNGtPMWxoX1dVbjVmeEhvN2ZpdEl0ejRsT3Q5WGNVMjg1eFJVNzVZVEVVaXJjTUVhbXNWRzNnWVFZZ3lYWlVOMm13bnpuSlZrTHM?oc=5",
         "sources": [
-          "Investing.com",
+          "Yahoo"
+        ],
+        "category": "world",
+        "related": [],
+        "basis": "headline",
+        "summary": "An overview report focused on the architects shaping the new global economic landscape."
+      },
+      {
+        "rank": 6,
+        "title": "India\u2019s economy expands 7.9%, making room for a central bank rate hike",
+        "link": "https://www.cnbc.com/2026/11/30/india-gdp-q2-growth-economy.html",
+        "sources": [
           "CNBC"
         ],
         "category": "world",
         "related": [],
         "basis": "article",
-        "summary": "SpaceX denied a Washington Post report alleging Iranian forces used Starlink satellite internet to attack U.S. troops, calling the claim patently false and demanding a retraction. The Pentagon also disputed elements of the story, though incoming House Intelligence Committee Chairman Jim Himes said the allegations warrant scrutiny of SpaceX's federal work. SpaceX has secured at least $6.78 billion in federal contracts this year."
-      },
-      {
-        "rank": 6,
-        "title": "Trump-backed World Liberty Financial blames Binance after crypto token falls more than 50%",
-        "link": "https://www.cnbc.com/2026/11/28/trump-world-liberty-wlfi-token-binance.html",
-        "sources": [
-          "CNBC",
-          "Investing.com"
-        ],
-        "category": "crypto",
-        "related": [],
-        "basis": "article",
-        "summary": "World Liberty Financial, a crypto venture backed by Donald Trump and his family, saw its WLFI governance token plunge more than 50% to roughly $0.016. The project blamed Binance for automatically settling and closing perpetual futures contracts, while Binance stated it is reviewing trading activity and noted it sometimes closes positions during high volatility. The drop follows ongoing legal disputes involving former adviser Justin Sun and a separate lawsuit alleging improper foreign revenue."
+        "summary": "India's economy grew by 7.9% in the second quarter, exceeding Reuters poll expectations of 7.6% and outpacing the previous quarter's 7.8% expansion. Growth was led by the financial, real estate, IT, and professional services sectors alongside steady private consumption. The strong economic reading provides the Reserve Bank of India with room to potentially hike interest rates further as it contends with inflation running above its 6% threshold."
       },
       {
         "rank": 7,
-        "title": "Tariffs, economy take a bite out of Small Business Saturday",
-        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQckMzX3JRalh5MkJXRUtjS0w5amZyQVZVcHp4Nm1rT2tMMmNYT2ttN1E1ekdNNmFjTXdkVzV0X3pGdzdKOUZjcHRiVVA5TnpCRDlRcHZWT3RBRWVPZTNmNVozeXRFbzhUR2kta1ZJOUloNFJzMGNuUVN0dkcwbTdJQWZDY2I2a2VrSExSdU93?oc=5",
+        "title": "World Bank Group Approves $45.4 Million to Support Liberia\u2019s Forest Economy",
+        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPOTAzb2tfd05JbFFpdUNXRjBJVFNwclhuUnZ0ZWVycjVjdTRhWnY1YWNBc01GQWllc0FsUFhORFllS3A5TGkxQWFrZVFlZlFRanhzanRhTWdiRUpYd2ZRM1ZKZV9wQ2lDbFY0WmJRaDJuOGhkNHRQeDlKTEdkQ053NzBUeWhvWUp4OGs1b0V6R3lzYXpoNnpwNm1JZ0F1UmlRbG9SeW13?oc=5",
         "sources": [
-          "Virginia Business"
+          "NextBillion"
         ],
         "category": "world",
         "related": [],
         "basis": "headline",
-        "summary": "Consumer and merchant participation during Small Business Saturday faced headwinds from tariff concerns and broader economic challenges. The event showed that small retailers are feeling the pressure of elevated costs and uncertain macro conditions."
+        "summary": "The World Bank Group approved $45.4 million in financing to support Liberia's forest economy."
       },
       {
         "rank": 8,
-        "title": "Saudi Arabia\u2019s AI business registrations surge 31% as digital economy expands",
-        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPT2VMNGU0eVpCWDFOWXdLSHZMNDI5SFRETXFVZ1hQWGhROENkYWhtU19uQWVyeUM2ZG13M1FtQ25zTHlFZEM4QWgwTUlwcmVYdXNWYkhFMFFuQlJoM2lONWJvTUlLYlFYUXRtekZQZ05yeEtNeUJ3MzFKemJnNldMQ0VzSHdqY0ZkSXVvYzRPeVBLZ3QycXB6WW1YdlBnYzdnWF9iZ3I2WXd6NFk3U1g1VDVVakkwTkU5eFE?oc=5",
+        "title": "'Big Modi fan': Trump praises Indian prime minister for economy after calling it \u2018dead\u2019 last year",
+        "link": "https://www.cnbc.com/2026/11/30/trump-modi-india-growth-trade-deal.html",
         "sources": [
-          "Arab News"
+          "CNBC"
         ],
         "category": "world",
         "related": [],
-        "basis": "headline",
-        "summary": "Commercial registrations for artificial intelligence enterprises in Saudi Arabia surged by 31% as the kingdom expands its digital economy. The increase underscores rising business formation tied to regional technology adoption."
+        "basis": "article",
+        "summary": "U.S. President Donald Trump praised Indian Prime Minister Narendra Modi and the country's economic performance, reversing previous criticisms. India's economy has maintained robust growth with strong domestic demand, drawing record foreign portfolio inflows of $16 million this month. Meanwhile, bilateral trade discussions continue with potential new tariff proposals under consideration by Washington."
       },
       {
         "rank": 9,
-        "title": "Shockingly few Americans have claimed $250 in Trump accounts for their kids, Michael Dell says \u2014 how to do it explained",
-        "link": "https://nypost.com/2026/11/29/us-news/shockingly-few-americans-have-claimed-250-in-trump-accounts-for-their-kids-michael-dell-says/?.tsrc=rss",
+        "title": "Bitcoin on course to close worst month since June 2022",
+        "link": "https://www.coindesk.com/markets/2026/11/30/bitcoin-set-for-november-drop-as-stocks-rebound-options-traders-turn-to-puts",
         "sources": [
-          "Yahoo Finance"
+          "CoinDesk"
         ],
-        "category": "stocks",
-        "related": [],
-        "basis": "article",
-        "summary": "Michael Dell stated that roughly 90% of government-sponsored Trump accounts opened for children remain unclaimed despite containing seeded investment capital. Dell pledged $6.25 billion to fund $250 contributions for eligible children, with funds invested in the S&P 500, while Elon Musk pledged matching SpaceX shares for active accounts. Created under the 2025 One Big Beautiful Bill Act, the tax-advantaged accounts allow parents to contribute up to $5,000 annually once activated."
+        "category": "crypto",
+        "related": [
+          {
+            "title": "Strategy sells common stock and buys bitcoin in weekly update",
+            "link": "https://www.investing.com/news/cryptocurrency-news/strategy-sells-common-stock-and-buys-bitcoin-in-weekly-update-432SI-5055658"
+          }
+        ],
+        "basis": "headline",
+        "summary": "Bitcoin is currently on track to record its worst monthly performance since June 2022."
       },
       {
         "rank": 10,
-        "title": "Latvia's central bank pushes back on bitcoin reserve plans, takes cautious line on tokenization",
-        "link": "https://www.coindesk.com/business/2026/11/28/latvia-s-central-bank-pushes-back-on-bitcoin-reserve-plans-takes-cautious-line-on-tokenization",
+        "title": "Trump-backed World Liberty cut $112 million in debt while other crypto lenders struggled to withdraw cash",
+        "link": "https://www.coindesk.com/markets/2026/11/30/trump-backed-world-liberty-owed-usd100-million-to-a-pool-where-it-held-54-of-deposits",
         "sources": [
           "CoinDesk"
         ],
         "category": "crypto",
         "related": [],
         "basis": "headline",
-        "summary": "Latvia's central bank rejected proposals to establish a national bitcoin reserve and expressed caution regarding asset tokenization. The decision reflects ongoing central bank reluctance toward integrating volatile digital tokens into sovereign reserves."
+        "summary": "Trump-backed crypto project World Liberty reduced its debt by $112 million while various other cryptocurrency lenders faced difficulties allowing withdrawals."
       },
       {
         "rank": 11,
-        "title": "Polls close in Spain\u2019s election that could pull Madrid closer to Trump\u2019s Washington",
-        "link": "https://www.cnbc.com/2026/11/27/spain-election-trump-sanchez.html",
+        "title": "Law firm that beat Trump's 'liberation day' tariffs weighs suit against new proposed duties",
+        "link": "https://www.cnbc.com/2026/11/30/trump-tariffs-lawsuit-section-301.html",
         "sources": [
           "CNBC"
         ],
-        "category": "world",
+        "category": "stocks",
         "related": [],
         "basis": "article",
         "summary": ""
       },
       {
         "rank": 12,
-        "title": "The Stock Market Just Did Something For Only the Second Time This Century, and History Is Clear on What Happens Next",
-        "link": "https://www.fool.com/investing/2026/11/29/stock-market-did-something-second-time-century-history-what-happens-next/?.tsrc=rss",
+        "title": "US stocks climb as tech firms extend recovery",
+        "link": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-extend-gains-tech-024123882.html?.tsrc=rss",
         "sources": [
           "Yahoo Finance"
         ],
@@ -1071,25 +1264,8 @@
       },
       {
         "rank": 13,
-        "title": "Russia stocks lower at close of trade; MOEX Russia Index unchanged",
-        "link": "https://www.investing.com/news/stock-market-news/russia-stocks-lower-at-close-of-trade-moex-russia-index-unchanged-5054715",
-        "sources": [
-          "Investing.com"
-        ],
-        "category": "stocks",
-        "related": [
-          {
-            "title": "Saudi Arabia stocks higher at close of trade; Tadawul All Share up 0.86%",
-            "link": "https://www.investing.com/news/stock-market-news/saudi-arabia-stocks-higher-at-close-of-trade-tadawul-all-share-up-086-5054504"
-          }
-        ],
-        "basis": "headline",
-        "summary": ""
-      },
-      {
-        "rank": 14,
-        "title": "How to spot online shopping scams like \u2018bogus boutiques\u2019 and AI-generated product images",
-        "link": "https://www.marketwatch.com/story/how-to-spot-bogus-boutiques-and-other-black-friday-shopping-scams-86cc182d?mod=mw_rss_topstories",
+        "title": "Micron\u2019s stock took a beating in November. Here\u2019s how December could change its fortunes.",
+        "link": "https://www.marketwatch.com/story/microns-stock-took-a-beating-in-november-heres-how-december-could-change-its-fortunes-5404da8e?mod=mw_rss_topstories",
         "sources": [
           "MarketWatch"
         ],
@@ -1099,60 +1275,75 @@
         "summary": ""
       },
       {
-        "rank": 15,
-        "title": "Why Friday's market rally, which even lifted Nvidia, looks like a turning point",
-        "link": "https://www.cnbc.com/investingclub/2026/11/29/jim-cramer-why-fridays-market-rally-which-even-lifted-nvidia-looks-like-a-turning-point.html",
+        "rank": 14,
+        "title": "U.S. Stock Futures Build on Last Week\u2019s Tech Recovery; All Eyes on Huang\u2019s Congressional Hearings",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/u-stock-futures-build-last-214001540.html?.tsrc=rss",
         "sources": [
-          "CNBC"
+          "Yahoo Finance"
         ],
         "category": "stocks",
         "related": [],
         "basis": "article",
         "summary": ""
+      },
+      {
+        "rank": 15,
+        "title": "Bloom Energy\u2019s stock could more than double from here, this analyst says",
+        "link": "https://www.marketwatch.com/story/bloom-energys-stock-could-more-than-double-from-here-this-analyst-says-ee63879f?mod=mw_rss_topstories",
+        "sources": [
+          "MarketWatch"
+        ],
+        "category": "stocks",
+        "related": [],
+        "basis": "headline",
+        "summary": ""
       }
     ],
     "social": {
-      "facebook": "\ud83d\udcbb \u0e2b\u0e38\u0e49\u0e19 Growth \u0e16\u0e39\u0e01\u0e01\u0e27\u0e48\u0e32 Value \u0e04\u0e23\u0e31\u0e49\u0e07\u0e41\u0e23\u0e01\u0e43\u0e19\u0e23\u0e2d\u0e1a\u0e40\u0e01\u0e37\u0e2d\u0e1a 20 \u0e1b\u0e35\n\u0e40\u0e01\u0e34\u0e14\u0e2d\u0e30\u0e44\u0e23\u0e02\u0e36\u0e49\u0e19\u0e01\u0e31\u0e1a\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e41\u0e25\u0e30\u0e04\u0e23\u0e34\u0e1b\u0e42\u0e15\u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 \u0e2a\u0e23\u0e38\u0e1b\u0e1b\u0e23\u0e30\u0e40\u0e14\u0e47\u0e19\u0e2a\u0e33\u0e04\u0e31\u0e0d\u0e43\u0e2b\u0e49\u0e2d\u0e48\u0e32\u0e19\u0e01\u0e31\u0e19\u0e04\u0e23\u0e31\u0e1a\n.\n\ud83d\uddde\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 | \u0e08\u0e31\u0e19\u0e17\u0e23\u0e4c 30 \u0e1e.\u0e22. 2569\n.\n1\ufe0f\u20e3 \u0e04\u0e48\u0e32 P/E \u0e2b\u0e38\u0e49\u0e19 Growth \u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e23\u0e48\u0e27\u0e07\u0e25\u0e07\u0e21\u0e32\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32\u0e2b\u0e38\u0e49\u0e19 Value\n\u21b3 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e2b\u0e15\u0e38\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e2b\u0e32\u0e22\u0e32\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07\u0e17\u0e35\u0e48\u0e2a\u0e2d\u0e07\u0e43\u0e19\u0e28\u0e15\u0e27\u0e23\u0e23\u0e29\u0e19\u0e35\u0e49\u0e2b\u0e25\u0e31\u0e07\u0e40\u0e01\u0e34\u0e14\u0e41\u0e23\u0e07\u0e02\u0e32\u0e22\u0e43\u0e19\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e41\u0e25\u0e30 AI\n.\n2\ufe0f\u20e3 \u0e42\u0e17\u0e40\u0e04\u0e19 WLFI \u0e02\u0e2d\u0e07 Trump \u0e23\u0e48\u0e27\u0e07\u0e01\u0e27\u0e48\u0e32 50% \u0e17\u0e32\u0e07\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e42\u0e17\u0e29 Binance\n\u21b3 \u0e40\u0e2b\u0e23\u0e35\u0e22\u0e0d\u0e14\u0e34\u0e48\u0e07\u0e41\u0e23\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e01\u0e32\u0e23\u0e1b\u0e34\u0e14\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e1f\u0e34\u0e27\u0e40\u0e08\u0e2d\u0e23\u0e4c\u0e2a \u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e04\u0e14\u0e35\u0e1f\u0e49\u0e2d\u0e07\u0e23\u0e49\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e01\u0e33\u0e25\u0e31\u0e07\u0e14\u0e33\u0e40\u0e19\u0e34\u0e19\u0e2d\u0e22\u0e39\u0e48\n.\n3\ufe0f\u20e3 SpaceX \u0e1b\u0e0f\u0e34\u0e40\u0e2a\u0e18\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e27\u0e48\u0e32\u0e2d\u0e34\u0e2b\u0e23\u0e48\u0e32\u0e19\u0e43\u0e0a\u0e49 Starlink \u0e42\u0e08\u0e21\u0e15\u0e35\u0e01\u0e2d\u0e07\u0e17\u0e31\u0e1e\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f\n\u21b3 \u0e2a\u0e20\u0e32\u0e04\u0e2d\u0e07\u0e40\u0e01\u0e23\u0e2a\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e20\u0e32\u0e04\u0e23\u0e31\u0e10\u0e02\u0e2d\u0e07\u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17\u0e17\u0e35\u0e48\u0e21\u0e35\u0e21\u0e39\u0e25\u0e04\u0e48\u0e32\u0e01\u0e27\u0e48\u0e32 6.78 \u0e1e\u0e31\u0e19\u0e25\u0e49\u0e32\u0e19\u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\n.\n4\ufe0f\u20e3 \u0e04\u0e39\u0e48\u0e04\u0e49\u0e32\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e2b\u0e25\u0e32\u0e22\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e15\u0e31\u0e49\u0e07\u0e01\u0e33\u0e41\u0e1e\u0e07\u0e20\u0e32\u0e29\u0e35\u0e15\u0e2d\u0e1a\u0e42\u0e15\u0e49 Donald Trump\n\u21b3 \u0e2a\u0e48\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e04\u0e27\u0e32\u0e21\u0e15\u0e36\u0e07\u0e40\u0e04\u0e23\u0e35\u0e22\u0e14\u0e17\u0e32\u0e07\u0e01\u0e32\u0e23\u0e04\u0e49\u0e32\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e17\u0e35\u0e48\u0e2d\u0e32\u0e08\u0e01\u0e25\u0e31\u0e1a\u0e21\u0e32\u0e23\u0e38\u0e19\u0e41\u0e23\u0e07\u0e02\u0e36\u0e49\u0e19\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07\n.\n5\ufe0f\u20e3 Michael Dell \u0e40\u0e1c\u0e22\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e25\u0e07\u0e17\u0e38\u0e19\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e14\u0e47\u0e01\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e01\u0e14\u0e23\u0e31\u0e1a\u0e2a\u0e34\u0e17\u0e18\u0e34\u0e4c\u0e16\u0e36\u0e07 90%\n\u21b3 \u0e21\u0e35\u0e40\u0e07\u0e34\u0e19\u0e43\u0e2b\u0e49\u0e40\u0e1b\u0e25\u0e48\u0e32\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e19 S&P 500 \u0e23\u0e2d\u0e2d\u0e22\u0e39\u0e48\u0e41\u0e15\u0e48\u0e1e\u0e48\u0e2d\u0e41\u0e21\u0e48\u0e2a\u0e48\u0e27\u0e19\u0e43\u0e2b\u0e0d\u0e48\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\n.\n6\ufe0f\u20e3 \u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e23\u0e35\u0e1a\u0e32\u0e27\u0e14\u0e4c\u0e27\u0e31\u0e19\u0e28\u0e38\u0e01\u0e23\u0e4c \u0e1e\u0e22\u0e38\u0e07\u0e2b\u0e38\u0e49\u0e19 Nvidia \u0e41\u0e25\u0e30 Anthropic \u0e1f\u0e37\u0e49\u0e19\n\u21b3 \u0e41\u0e23\u0e07\u0e0b\u0e37\u0e49\u0e2d\u0e01\u0e25\u0e31\u0e1a\u0e40\u0e02\u0e49\u0e32\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e1e\u0e22\u0e38\u0e07\u0e15\u0e25\u0e32\u0e14\u0e41\u0e21\u0e49\u0e1c\u0e39\u0e49\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e22\u0e31\u0e07\u0e40\u0e1c\u0e0a\u0e34\u0e0d\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e08\u0e32\u0e01\u0e2a\u0e20\u0e32\u0e04\u0e2d\u0e07\u0e40\u0e01\u0e23\u0e2a\n.\n7\ufe0f\u20e3 \u0e18\u0e19\u0e32\u0e04\u0e32\u0e23\u0e01\u0e25\u0e32\u0e07\u0e25\u0e31\u0e15\u0e40\u0e27\u0e35\u0e22\u0e04\u0e31\u0e14\u0e04\u0e49\u0e32\u0e19\u0e41\u0e19\u0e27\u0e04\u0e34\u0e14\u0e01\u0e32\u0e23\u0e16\u0e37\u0e2d Bitcoin \u0e40\u0e1b\u0e47\u0e19\u0e17\u0e38\u0e19\u0e2a\u0e33\u0e23\u0e2d\u0e07\n\u21b3 \u0e15\u0e2d\u0e01\u0e22\u0e49\u0e33\u0e21\u0e38\u0e21\u0e21\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e23\u0e30\u0e21\u0e31\u0e14\u0e23\u0e30\u0e27\u0e31\u0e07\u0e02\u0e2d\u0e07\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e07\u0e32\u0e19\u0e01\u0e33\u0e01\u0e31\u0e1a\u0e14\u0e39\u0e41\u0e25\u0e15\u0e48\u0e2d\u0e2a\u0e34\u0e19\u0e17\u0e23\u0e31\u0e1e\u0e22\u0e4c\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\n.\n8\ufe0f\u20e3 \u0e22\u0e2d\u0e14\u0e08\u0e14\u0e17\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e19\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08 AI \u0e43\u0e19\u0e0b\u0e32\u0e2d\u0e38\u0e14\u0e35\u0e2d\u0e32\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e1e\u0e38\u0e48\u0e07\u0e02\u0e36\u0e49\u0e19 31%\n\u21b3 \u0e2a\u0e30\u0e17\u0e49\u0e2d\u0e19\u0e01\u0e32\u0e23\u0e40\u0e15\u0e34\u0e1a\u0e42\u0e15\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e02\u0e22\u0e32\u0e22\u0e15\u0e31\u0e27\u0e02\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e14\u0e49\u0e32\u0e19\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\u0e43\u0e19\u0e20\u0e39\u0e21\u0e34\u0e20\u0e32\u0e04\n.\n\ud83d\udca1 \u0e01\u0e25\u0e48\u0e32\u0e27\u0e42\u0e14\u0e22\u0e2a\u0e23\u0e38\u0e1b: \u0e20\u0e32\u0e1e\u0e23\u0e27\u0e21\u0e15\u0e25\u0e32\u0e14\u0e01\u0e33\u0e25\u0e31\u0e07\u0e40\u0e08\u0e2d\u0e01\u0e32\u0e23\u0e2a\u0e25\u0e31\u0e1a\u0e01\u0e25\u0e38\u0e48\u0e21\u0e25\u0e07\u0e17\u0e38\u0e19\u0e04\u0e23\u0e31\u0e49\u0e07\u0e43\u0e2b\u0e0d\u0e48 \u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e41\u0e23\u0e07\u0e01\u0e14\u0e14\u0e31\u0e19\u0e20\u0e32\u0e29\u0e35\u0e01\u0e32\u0e23\u0e04\u0e49\u0e32\u0e41\u0e25\u0e30\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e02\u0e2d\u0e07\u0e2a\u0e34\u0e19\u0e17\u0e23\u0e31\u0e1e\u0e22\u0e4c\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\n.\n\ud83d\udcac \u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e2b\u0e38\u0e49\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e40\u0e15\u0e34\u0e1a\u0e42\u0e15\u0e2a\u0e39\u0e07\u0e17\u0e35\u0e48\u0e23\u0e32\u0e04\u0e32\u0e1b\u0e23\u0e31\u0e1a\u0e25\u0e07\u0e21\u0e32 \u0e01\u0e31\u0e1a\u0e2b\u0e38\u0e49\u0e19\u0e04\u0e38\u0e13\u0e04\u0e48\u0e32 \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e38\u0e13\u0e2a\u0e19\u0e43\u0e08\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e44\u0e15\u0e25\u0e4c\u0e44\u0e2b\u0e19\u0e21\u0e32\u0e01\u0e01\u0e27\u0e48\u0e32\u0e01\u0e31\u0e19?\n.\n\ud83d\udd14 \u0e01\u0e14\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e40\u0e1e\u0e08\u0e44\u0e27\u0e49 \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e31\u0e49\u0e19 \u0e46 \u0e43\u0e2b\u0e49\u0e17\u0e38\u0e01\u0e27\u0e31\u0e19\n\u26a0\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e28\u0e36\u0e01\u0e29\u0e32 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e33\u0e41\u0e19\u0e30\u0e19\u0e33\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\n\ud83d\udcf0 \u0e17\u0e35\u0e48\u0e21\u0e32: Yahoo Finance, CNBC, Investing.com, FOX 13 Seattle, Breaking News, Latest News and Videos\n.\n#\u0e25\u0e07\u0e17\u0e38\u0e19 #\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10 #\u0e04\u0e23\u0e34\u0e1b\u0e42\u0e15 #\u0e02\u0e48\u0e32\u0e27\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08 #Investment #Invest #News #Economy #Stocks #Crypto #AI #Tech",
+      "facebook": "\ud83d\udcbb \u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e41\u0e25\u0e30\u0e14\u0e31\u0e0a\u0e19\u0e35 Wall Street \u0e1f\u0e37\u0e49\u0e19\u0e15\u0e31\u0e27 \u0e41\u0e15\u0e48\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e1f\u0e2d\u0e07\u0e2a\u0e1a\u0e39\u0e48 AI \u0e22\u0e31\u0e07\u0e2d\u0e22\u0e39\u0e48\n\u0e2a\u0e23\u0e38\u0e1b\u0e1b\u0e23\u0e30\u0e40\u0e14\u0e47\u0e19\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e2a\u0e33\u0e04\u0e31\u0e0d\u0e23\u0e2d\u0e1a\u0e42\u0e25\u0e01\u0e17\u0e35\u0e48\u0e19\u0e31\u0e01\u0e25\u0e07\u0e17\u0e38\u0e19\u0e04\u0e27\u0e23\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e27\u0e31\u0e19\u0e19\u0e35\u0e49\n.\n\ud83d\uddde\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 | \u0e2d\u0e31\u0e07\u0e04\u0e32\u0e23 1 \u0e18.\u0e04. 2569\n.\n1\ufe0f\u20e3 \u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e1b\u0e34\u0e14\u0e1a\u0e27\u0e01 \u0e19\u0e33\u0e42\u0e14\u0e22\u0e2b\u0e38\u0e49\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e17\u0e35\u0e48\u0e23\u0e35\u0e1a\u0e32\u0e27\u0e14\u0e4c\n\u21b3 \u0e14\u0e31\u0e0a\u0e19\u0e35 Nasdaq \u0e1b\u0e23\u0e31\u0e1a\u0e02\u0e36\u0e49\u0e19 1.5% \u0e02\u0e13\u0e30\u0e17\u0e35\u0e48\u0e2b\u0e38\u0e49\u0e19 Alphabet \u0e1a\u0e27\u0e01 7.1% \u0e41\u0e25\u0e30 Anthropic \u0e1a\u0e27\u0e01 15.9% \u0e01\u0e48\u0e2d\u0e19\u0e01\u0e32\u0e23\u0e40\u0e02\u0e49\u0e32\u0e43\u0e2b\u0e49\u0e01\u0e32\u0e23\u0e15\u0e48\u0e2d\u0e2a\u0e20\u0e32\u0e02\u0e2d\u0e07 Jensen Huang\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e43\u0e2b\u0e49\u0e04\u0e27\u0e32\u0e21\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e31\u0e48\u0e19\u0e43\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e1b\u0e31\u0e0d\u0e0d\u0e32\u0e1b\u0e23\u0e30\u0e14\u0e34\u0e29\u0e10\u0e4c\u0e1f\u0e37\u0e49\u0e19\u0e15\u0e31\u0e27\u0e23\u0e30\u0e22\u0e30\u0e2a\u0e31\u0e49\u0e19 \u0e41\u0e15\u0e48\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e14\u0e49\u0e32\u0e19\u0e01\u0e0e\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e1a\u0e22\u0e31\u0e07\u0e2d\u0e32\u0e08\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e44\u0e14\u0e49\n.\n2\ufe0f\u20e3 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e22\u0e32\u0e01\u0e25\u0e33\u0e1a\u0e32\u0e01\u0e02\u0e2d\u0e07\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f\n\u21b3 \u0e14\u0e31\u0e0a\u0e19\u0e35 Nasdaq \u0e25\u0e14\u0e25\u0e07 5.1% \u0e17\u0e33\u0e2a\u0e16\u0e34\u0e15\u0e34\u0e41\u0e22\u0e48\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e19\u0e31\u0e1a\u0e15\u0e31\u0e49\u0e07\u0e41\u0e15\u0e48\u0e1b\u0e35 2008\u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2b\u0e19\u0e35\u0e49\u0e41\u0e25\u0e30\u0e1c\u0e25\u0e15\u0e2d\u0e1a\u0e41\u0e17\u0e19\u0e08\u0e32\u0e01\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e19 AI\n\ud83d\udca1 \u0e2a\u0e30\u0e17\u0e49\u0e2d\u0e19\u0e04\u0e27\u0e32\u0e21\u0e25\u0e31\u0e07\u0e40\u0e25\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e25\u0e07\u0e17\u0e38\u0e19\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e04\u0e38\u0e49\u0e21\u0e04\u0e48\u0e32\u0e02\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e17\u0e38\u0e48\u0e21\u0e07\u0e1a\u0e25\u0e07\u0e17\u0e38\u0e19\u0e21\u0e2b\u0e32\u0e28\u0e32\u0e25\u0e43\u0e19\u0e42\u0e04\u0e23\u0e07\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e1e\u0e37\u0e49\u0e19\u0e10\u0e32\u0e19\u0e1b\u0e31\u0e0d\u0e0d\u0e32\u0e1b\u0e23\u0e30\u0e14\u0e34\u0e29\u0e10\u0e4c\n.\n3\ufe0f\u20e3 \u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e40\u0e15\u0e34\u0e1a\u0e42\u0e15 7.9% \u0e43\u0e19\u0e44\u0e15\u0e23\u0e21\u0e32\u0e2a\u0e2a\u0e2d\u0e07\n\u21b3 \u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32\u0e17\u0e35\u0e48\u0e15\u0e25\u0e32\u0e14\u0e04\u0e32\u0e14\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e44\u0e27\u0e49\u0e17\u0e35\u0e48 7.6% \u0e2b\u0e19\u0e38\u0e19\u0e42\u0e14\u0e22\u0e20\u0e32\u0e04\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 \u0e2d\u0e2a\u0e31\u0e07\u0e2b\u0e32\u0e23\u0e34\u0e21\u0e17\u0e23\u0e31\u0e1e\u0e22\u0e4c \u0e41\u0e25\u0e30\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35 \u0e02\u0e13\u0e30\u0e17\u0e35\u0e48\u0e40\u0e07\u0e34\u0e19\u0e40\u0e1f\u0e49\u0e2d\u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32\u0e01\u0e23\u0e2d\u0e1a\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e42\u0e2d\u0e01\u0e32\u0e2a\u0e43\u0e2b\u0e49\u0e18\u0e19\u0e32\u0e04\u0e32\u0e23\u0e01\u0e25\u0e32\u0e07\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e1b\u0e23\u0e31\u0e1a\u0e02\u0e36\u0e49\u0e19\u0e2d\u0e31\u0e15\u0e23\u0e32\u0e14\u0e2d\u0e01\u0e40\u0e1a\u0e35\u0e49\u0e22\u0e19\u0e42\u0e22\u0e1a\u0e32\u0e22\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e40\u0e15\u0e34\u0e21\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e04\u0e27\u0e1a\u0e04\u0e38\u0e21\u0e41\u0e23\u0e07\u0e01\u0e14\u0e14\u0e31\u0e19\u0e14\u0e49\u0e32\u0e19\u0e23\u0e32\u0e04\u0e32\n.\n4\ufe0f\u20e3 \u0e1c\u0e39\u0e49\u0e19\u0e33\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e0a\u0e37\u0e48\u0e19\u0e0a\u0e21\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e41\u0e25\u0e30\u0e17\u0e48\u0e32\u0e17\u0e35\u0e02\u0e2d\u0e07 Narendra Modi\n\u21b3 \u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e23\u0e31\u0e1a\u0e01\u0e23\u0e30\u0e41\u0e2a\u0e40\u0e07\u0e34\u0e19\u0e25\u0e07\u0e17\u0e38\u0e19\u0e15\u0e48\u0e32\u0e07\u0e0a\u0e32\u0e15\u0e34\u0e44\u0e2b\u0e25\u0e40\u0e02\u0e49\u0e32\u0e2a\u0e39\u0e07 \u0e02\u0e13\u0e30\u0e17\u0e35\u0e48\u0e1b\u0e23\u0e30\u0e40\u0e14\u0e47\u0e19\u0e02\u0e49\u0e2d\u0e15\u0e01\u0e25\u0e07\u0e17\u0e32\u0e07\u0e01\u0e32\u0e23\u0e04\u0e49\u0e32\u0e41\u0e25\u0e30\u0e2d\u0e31\u0e15\u0e23\u0e32\u0e20\u0e32\u0e29\u0e35\u0e22\u0e31\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e01\u0e32\u0e23\u0e40\u0e08\u0e23\u0e08\u0e32\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e15\u0e48\u0e2d\u0e04\u0e27\u0e32\u0e21\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e31\u0e48\u0e19\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e25\u0e07\u0e17\u0e38\u0e19\u0e15\u0e48\u0e32\u0e07\u0e0a\u0e32\u0e15\u0e34\u0e41\u0e25\u0e30\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07\u0e02\u0e2d\u0e07\u0e15\u0e25\u0e32\u0e14\u0e17\u0e38\u0e19\u0e43\u0e19\u0e20\u0e39\u0e21\u0e34\u0e20\u0e32\u0e04\u0e40\u0e2d\u0e40\u0e0a\u0e35\u0e22\u0e43\u0e15\u0e49\n.\n5\ufe0f\u20e3 \u0e1f\u0e34\u0e27\u0e40\u0e08\u0e2d\u0e23\u0e4c\u0e2a\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e1b\u0e23\u0e31\u0e1a\u0e15\u0e31\u0e27\u0e02\u0e36\u0e49\u0e19\u0e15\u0e48\u0e2d\u0e23\u0e2d\u0e1c\u0e25\u0e1b\u0e23\u0e30\u0e0a\u0e38\u0e21\u0e2a\u0e20\u0e32\u0e41\u0e25\u0e30\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e08\u0e49\u0e32\u0e07\u0e07\u0e32\u0e19\n\u21b3 \u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e1b\u0e23\u0e31\u0e1a\u0e1a\u0e27\u0e01\u0e40\u0e25\u0e47\u0e01\u0e19\u0e49\u0e2d\u0e22 \u0e02\u0e13\u0e30\u0e17\u0e35\u0e48\u0e23\u0e32\u0e04\u0e32\u0e19\u0e49\u0e33\u0e21\u0e31\u0e19\u0e14\u0e34\u0e1a\u0e1b\u0e23\u0e31\u0e1a\u0e2a\u0e39\u0e07\u0e02\u0e36\u0e49\u0e19\u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e44\u0e21\u0e48\u0e41\u0e19\u0e48\u0e19\u0e2d\u0e19\u0e02\u0e2d\u0e07\u0e01\u0e25\u0e38\u0e48\u0e21 OPEC\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e17\u0e33\u0e43\u0e2b\u0e49\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07\u0e15\u0e25\u0e32\u0e14\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e15\u0e32\u0e21\u0e1c\u0e25\u0e01\u0e32\u0e23\u0e1e\u0e34\u0e08\u0e32\u0e23\u0e13\u0e32\u0e02\u0e2d\u0e07\u0e2a\u0e20\u0e32\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e41\u0e25\u0e30\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e01\u0e32\u0e23\u0e08\u0e49\u0e32\u0e07\u0e07\u0e32\u0e19\u0e17\u0e35\u0e48\u0e08\u0e30\u0e1b\u0e23\u0e30\u0e01\u0e32\u0e28\u0e43\u0e19\u0e27\u0e31\u0e19\u0e28\u0e38\u0e01\u0e23\u0e4c\n.\n6\ufe0f\u20e3 Bitcoin \u0e08\u0e48\u0e2d\u0e1b\u0e34\u0e14\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e14\u0e49\u0e27\u0e22\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e17\u0e35\u0e48\u0e2d\u0e48\u0e2d\u0e19\u0e41\u0e2d\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e43\u0e19\u0e23\u0e2d\u0e1a\u0e01\u0e27\u0e48\u0e32\u0e2a\u0e2d\u0e07\u0e1b\u0e35\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e30\u0e17\u0e49\u0e2d\u0e19\u0e16\u0e36\u0e07\u0e20\u0e32\u0e27\u0e30\u0e04\u0e27\u0e32\u0e21\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e17\u0e35\u0e48\u0e25\u0e14\u0e25\u0e07\u0e43\u0e19\u0e15\u0e25\u0e32\u0e14\u0e04\u0e23\u0e34\u0e1b\u0e42\u0e15\u0e40\u0e04\u0e2d\u0e23\u0e4c\u0e40\u0e23\u0e19\u0e0b\u0e35\u0e20\u0e32\u0e1e\u0e23\u0e27\u0e21\n.\n7\ufe0f\u20e3 World Liberty \u0e25\u0e14\u0e2b\u0e19\u0e35\u0e49\u0e44\u0e14\u0e49 112 \u0e25\u0e49\u0e32\u0e19\u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e2a\u0e20\u0e32\u0e1e\u0e04\u0e25\u0e48\u0e2d\u0e07\u0e15\u0e36\u0e07\u0e15\u0e31\u0e27\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e1a\u0e48\u0e07\u0e1a\u0e2d\u0e01\u0e16\u0e36\u0e07\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e14\u0e49\u0e32\u0e19\u0e2a\u0e20\u0e32\u0e1e\u0e04\u0e25\u0e48\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e22\u0e31\u0e07\u0e04\u0e07\u0e21\u0e35\u0e2d\u0e22\u0e39\u0e48\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e41\u0e1e\u0e25\u0e15\u0e1f\u0e2d\u0e23\u0e4c\u0e21\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\u0e1a\u0e32\u0e07\u0e41\u0e2b\u0e48\u0e07\n.\n8\ufe0f\u20e3 \u0e2a\u0e33\u0e19\u0e31\u0e01\u0e07\u0e32\u0e19\u0e01\u0e0e\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e1e\u0e34\u0e08\u0e32\u0e23\u0e13\u0e32\u0e1f\u0e49\u0e2d\u0e07\u0e23\u0e49\u0e2d\u0e07\u0e21\u0e32\u0e15\u0e23\u0e01\u0e32\u0e23\u0e20\u0e32\u0e29\u0e35\u0e43\u0e2b\u0e21\u0e48\u0e02\u0e2d\u0e07\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f\n\u21b3 Liberty Justice Center \u0e01\u0e33\u0e25\u0e31\u0e07\u0e28\u0e36\u0e01\u0e29\u0e32\u0e04\u0e27\u0e32\u0e21\u0e40\u0e1b\u0e47\u0e19\u0e44\u0e1b\u0e44\u0e14\u0e49\u0e43\u0e19\u0e01\u0e32\u0e23\u0e04\u0e31\u0e14\u0e04\u0e49\u0e32\u0e19\u0e20\u0e32\u0e29\u0e35\u0e19\u0e33\u0e40\u0e02\u0e49\u0e32\u0e0a\u0e38\u0e14\u0e43\u0e2b\u0e21\u0e48\u0e17\u0e35\u0e48\u0e2d\u0e49\u0e32\u0e07\u0e2d\u0e34\u0e07\u0e01\u0e33\u0e25\u0e31\u0e07\u0e01\u0e32\u0e23\u0e1c\u0e25\u0e34\u0e15\u0e2a\u0e48\u0e27\u0e19\u0e40\u0e01\u0e34\u0e19\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e01\u0e23\u0e30\u0e17\u0e1a\u0e15\u0e48\u0e2d\u0e15\u0e49\u0e19\u0e17\u0e38\u0e19\u0e02\u0e2d\u0e07\u0e20\u0e32\u0e04\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08\u0e41\u0e25\u0e30\u0e2b\u0e48\u0e27\u0e07\u0e42\u0e0b\u0e48\u0e2d\u0e38\u0e1b\u0e17\u0e32\u0e19\u0e2a\u0e34\u0e19\u0e04\u0e49\u0e32\u0e19\u0e33\u0e40\u0e02\u0e49\u0e32\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e2b\u0e32\u0e01\u0e01\u0e32\u0e23\u0e1f\u0e49\u0e2d\u0e07\u0e23\u0e49\u0e2d\u0e07\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e19\u0e49\u0e32\n.\n\ud83d\udcac \u0e17\u0e48\u0e32\u0e19\u0e04\u0e34\u0e14\u0e27\u0e48\u0e32\u0e1b\u0e23\u0e30\u0e40\u0e14\u0e47\u0e19\u0e43\u0e14\u0e21\u0e35\u0e1c\u0e25\u0e15\u0e48\u0e2d\u0e1e\u0e2d\u0e23\u0e4c\u0e15\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e02\u0e2d\u0e07\u0e17\u0e48\u0e32\u0e19\u0e21\u0e32\u0e01\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c\u0e19\u0e35\u0e49\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e2b\u0e23\u0e37\u0e2d\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\n.\n\ud83d\udd14 \u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e40\u0e1e\u0e08\u0e44\u0e27\u0e49 \u0e40\u0e23\u0e32\u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e41\u0e25\u0e30\u0e20\u0e32\u0e27\u0e30\u0e15\u0e25\u0e32\u0e14\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e2b\u0e49\u0e17\u0e38\u0e01\u0e27\u0e31\u0e19\n\u26a0\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e28\u0e36\u0e01\u0e29\u0e32 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e33\u0e41\u0e19\u0e30\u0e19\u0e33\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\n\ud83d\udcf0 \u0e17\u0e35\u0e48\u0e21\u0e32: Yahoo Finance, The Motley Fool, CNBC, CoinDesk\n.\n#\u0e02\u0e48\u0e32\u0e27\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08 #\u0e25\u0e07\u0e17\u0e38\u0e19\u0e2b\u0e38\u0e49\u0e19 #\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10 #\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35 #Investment #Invest #News #Economy #Stocks #Tech #Fed #Crypto",
       "threads": [
-        "\ud83d\udcbb \u0e2b\u0e38\u0e49\u0e19 Growth \u0e16\u0e39\u0e01\u0e01\u0e27\u0e48\u0e32 Value \u0e04\u0e23\u0e31\u0e49\u0e07\u0e41\u0e23\u0e01\u0e43\u0e19\u0e23\u0e2d\u0e1a\u0e40\u0e01\u0e37\u0e2d\u0e1a 20 \u0e1b\u0e35\n\u0e40\u0e01\u0e34\u0e14\u0e2d\u0e30\u0e44\u0e23\u0e02\u0e36\u0e49\u0e19\u0e01\u0e31\u0e1a\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e41\u0e25\u0e30\u0e04\u0e23\u0e34\u0e1b\u0e42\u0e15\u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 \u0e2a\u0e23\u0e38\u0e1b\u0e1b\u0e23\u0e30\u0e40\u0e14\u0e47\u0e19\u0e2a\u0e33\u0e04\u0e31\u0e0d\u0e43\u0e2b\u0e49\u0e2d\u0e48\u0e32\u0e19\u0e01\u0e31\u0e19\u0e04\u0e23\u0e31\u0e1a\n\n\ud83d\uddde\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 | \u0e08\u0e31\u0e19\u0e17\u0e23\u0e4c 30 \u0e1e.\u0e22. 2569\n1\ufe0f\u20e3 \u0e04\u0e48\u0e32 P/E \u0e2b\u0e38\u0e49\u0e19 Growth \u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e23\u0e48\u0e27\u0e07\u0e25\u0e07\u0e21\u0e32\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32\u0e2b\u0e38\u0e49\u0e19 Value\n2\ufe0f\u20e3 \u0e42\u0e17\u0e40\u0e04\u0e19 WLFI \u0e02\u0e2d\u0e07 Trump \u0e23\u0e48\u0e27\u0e07\u0e01\u0e27\u0e48\u0e32 50% \u0e17\u0e32\u0e07\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e42\u0e17\u0e29 Binance\n3\ufe0f\u20e3 SpaceX \u0e1b\u0e0f\u0e34\u0e40\u0e2a\u0e18\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e27\u0e48\u0e32\u0e2d\u0e34\u0e2b\u0e23\u0e48\u0e32\u0e19\u0e43\u0e0a\u0e49 Starlink \u0e42\u0e08\u0e21\u0e15\u0e35\u0e01\u0e2d\u0e07\u0e17\u0e31\u0e1e\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f\n4\ufe0f\u20e3 \u0e04\u0e39\u0e48\u0e04\u0e49\u0e32\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e2b\u0e25\u0e32\u0e22\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e15\u0e31\u0e49\u0e07\u0e01\u0e33\u0e41\u0e1e\u0e07\u0e20\u0e32\u0e29\u0e35\u0e15\u0e2d\u0e1a\u0e42\u0e15\u0e49 Donald Trump\n\n\ud83d\udc47 \u0e04\u0e23\u0e1a 8 \u0e02\u0e48\u0e32\u0e27 \u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e04\u0e33\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22\u0e43\u0e19\u0e40\u0e18\u0e23\u0e14\u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07\n#\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19",
-        "1\ufe0f\u20e3 \u0e04\u0e48\u0e32 P/E \u0e2b\u0e38\u0e49\u0e19 Growth \u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e23\u0e48\u0e27\u0e07\u0e25\u0e07\u0e21\u0e32\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32\u0e2b\u0e38\u0e49\u0e19 Value\n\u21b3 \u0e40\u0e1b\u0e47\u0e19\u0e40\u0e2b\u0e15\u0e38\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e2b\u0e32\u0e22\u0e32\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07\u0e17\u0e35\u0e48\u0e2a\u0e2d\u0e07\u0e43\u0e19\u0e28\u0e15\u0e27\u0e23\u0e23\u0e29\u0e19\u0e35\u0e49\u0e2b\u0e25\u0e31\u0e07\u0e40\u0e01\u0e34\u0e14\u0e41\u0e23\u0e07\u0e02\u0e32\u0e22\u0e43\u0e19\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e41\u0e25\u0e30 AI\n\n2\ufe0f\u20e3 \u0e42\u0e17\u0e40\u0e04\u0e19 WLFI \u0e02\u0e2d\u0e07 Trump \u0e23\u0e48\u0e27\u0e07\u0e01\u0e27\u0e48\u0e32 50% \u0e17\u0e32\u0e07\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e42\u0e17\u0e29 Binance\n\u21b3 \u0e40\u0e2b\u0e23\u0e35\u0e22\u0e0d\u0e14\u0e34\u0e48\u0e07\u0e41\u0e23\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e01\u0e32\u0e23\u0e1b\u0e34\u0e14\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e1f\u0e34\u0e27\u0e40\u0e08\u0e2d\u0e23\u0e4c\u0e2a \u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e04\u0e14\u0e35\u0e1f\u0e49\u0e2d\u0e07\u0e23\u0e49\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e01\u0e33\u0e25\u0e31\u0e07\u0e14\u0e33\u0e40\u0e19\u0e34\u0e19\u0e2d\u0e22\u0e39\u0e48\n\n3\ufe0f\u20e3 SpaceX \u0e1b\u0e0f\u0e34\u0e40\u0e2a\u0e18\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e27\u0e48\u0e32\u0e2d\u0e34\u0e2b\u0e23\u0e48\u0e32\u0e19\u0e43\u0e0a\u0e49 Starlink \u0e42\u0e08\u0e21\u0e15\u0e35\u0e01\u0e2d\u0e07\u0e17\u0e31\u0e1e\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f\n\u21b3 \u0e2a\u0e20\u0e32\u0e04\u0e2d\u0e07\u0e40\u0e01\u0e23\u0e2a\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e20\u0e32\u0e04\u0e23\u0e31\u0e10\u0e02\u0e2d\u0e07\u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17\u0e17\u0e35\u0e48\u0e21\u0e35\u0e21\u0e39\u0e25\u0e04\u0e48\u0e32\u0e01\u0e27\u0e48\u0e32 6.78 \u0e1e\u0e31\u0e19\u0e25\u0e49\u0e32\u0e19\u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c",
-        "4\ufe0f\u20e3 \u0e04\u0e39\u0e48\u0e04\u0e49\u0e32\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e2b\u0e25\u0e32\u0e22\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e15\u0e31\u0e49\u0e07\u0e01\u0e33\u0e41\u0e1e\u0e07\u0e20\u0e32\u0e29\u0e35\u0e15\u0e2d\u0e1a\u0e42\u0e15\u0e49 Donald Trump\n\u21b3 \u0e2a\u0e48\u0e07\u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e13\u0e04\u0e27\u0e32\u0e21\u0e15\u0e36\u0e07\u0e40\u0e04\u0e23\u0e35\u0e22\u0e14\u0e17\u0e32\u0e07\u0e01\u0e32\u0e23\u0e04\u0e49\u0e32\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e17\u0e35\u0e48\u0e2d\u0e32\u0e08\u0e01\u0e25\u0e31\u0e1a\u0e21\u0e32\u0e23\u0e38\u0e19\u0e41\u0e23\u0e07\u0e02\u0e36\u0e49\u0e19\u0e2d\u0e35\u0e01\u0e04\u0e23\u0e31\u0e49\u0e07\n\n5\ufe0f\u20e3 Michael Dell \u0e40\u0e1c\u0e22\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e25\u0e07\u0e17\u0e38\u0e19\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e14\u0e47\u0e01\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e01\u0e14\u0e23\u0e31\u0e1a\u0e2a\u0e34\u0e17\u0e18\u0e34\u0e4c\u0e16\u0e36\u0e07 90%\n\u21b3 \u0e21\u0e35\u0e40\u0e07\u0e34\u0e19\u0e43\u0e2b\u0e49\u0e40\u0e1b\u0e25\u0e48\u0e32\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e19 S&P 500 \u0e23\u0e2d\u0e2d\u0e22\u0e39\u0e48\u0e41\u0e15\u0e48\u0e1e\u0e48\u0e2d\u0e41\u0e21\u0e48\u0e2a\u0e48\u0e27\u0e19\u0e43\u0e2b\u0e0d\u0e48\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e40\u0e1b\u0e34\u0e14\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\n\n6\ufe0f\u20e3 \u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e23\u0e35\u0e1a\u0e32\u0e27\u0e14\u0e4c\u0e27\u0e31\u0e19\u0e28\u0e38\u0e01\u0e23\u0e4c \u0e1e\u0e22\u0e38\u0e07\u0e2b\u0e38\u0e49\u0e19 Nvidia \u0e41\u0e25\u0e30 Anthropic \u0e1f\u0e37\u0e49\u0e19\n\u21b3 \u0e41\u0e23\u0e07\u0e0b\u0e37\u0e49\u0e2d\u0e01\u0e25\u0e31\u0e1a\u0e40\u0e02\u0e49\u0e32\u0e21\u0e32\u0e0a\u0e48\u0e27\u0e22\u0e1e\u0e22\u0e38\u0e07\u0e15\u0e25\u0e32\u0e14\u0e41\u0e21\u0e49\u0e1c\u0e39\u0e49\u0e1a\u0e23\u0e34\u0e2b\u0e32\u0e23\u0e22\u0e31\u0e07\u0e40\u0e1c\u0e0a\u0e34\u0e0d\u0e01\u0e32\u0e23\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a\u0e08\u0e32\u0e01\u0e2a\u0e20\u0e32\u0e04\u0e2d\u0e07\u0e40\u0e01\u0e23\u0e2a",
-        "7\ufe0f\u20e3 \u0e18\u0e19\u0e32\u0e04\u0e32\u0e23\u0e01\u0e25\u0e32\u0e07\u0e25\u0e31\u0e15\u0e40\u0e27\u0e35\u0e22\u0e04\u0e31\u0e14\u0e04\u0e49\u0e32\u0e19\u0e41\u0e19\u0e27\u0e04\u0e34\u0e14\u0e01\u0e32\u0e23\u0e16\u0e37\u0e2d Bitcoin \u0e40\u0e1b\u0e47\u0e19\u0e17\u0e38\u0e19\u0e2a\u0e33\u0e23\u0e2d\u0e07\n\u21b3 \u0e15\u0e2d\u0e01\u0e22\u0e49\u0e33\u0e21\u0e38\u0e21\u0e21\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e23\u0e30\u0e21\u0e31\u0e14\u0e23\u0e30\u0e27\u0e31\u0e07\u0e02\u0e2d\u0e07\u0e2b\u0e19\u0e48\u0e27\u0e22\u0e07\u0e32\u0e19\u0e01\u0e33\u0e01\u0e31\u0e1a\u0e14\u0e39\u0e41\u0e25\u0e15\u0e48\u0e2d\u0e2a\u0e34\u0e19\u0e17\u0e23\u0e31\u0e1e\u0e22\u0e4c\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\n\n8\ufe0f\u20e3 \u0e22\u0e2d\u0e14\u0e08\u0e14\u0e17\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e19\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08 AI \u0e43\u0e19\u0e0b\u0e32\u0e2d\u0e38\u0e14\u0e35\u0e2d\u0e32\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e1e\u0e38\u0e48\u0e07\u0e02\u0e36\u0e49\u0e19 31%\n\u21b3 \u0e2a\u0e30\u0e17\u0e49\u0e2d\u0e19\u0e01\u0e32\u0e23\u0e40\u0e15\u0e34\u0e1a\u0e42\u0e15\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e02\u0e22\u0e32\u0e22\u0e15\u0e31\u0e27\u0e02\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e14\u0e49\u0e32\u0e19\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\u0e43\u0e19\u0e20\u0e39\u0e21\u0e34\u0e20\u0e32\u0e04",
-        "\ud83d\udca1 \u0e01\u0e25\u0e48\u0e32\u0e27\u0e42\u0e14\u0e22\u0e2a\u0e23\u0e38\u0e1b: \u0e20\u0e32\u0e1e\u0e23\u0e27\u0e21\u0e15\u0e25\u0e32\u0e14\u0e01\u0e33\u0e25\u0e31\u0e07\u0e40\u0e08\u0e2d\u0e01\u0e32\u0e23\u0e2a\u0e25\u0e31\u0e1a\u0e01\u0e25\u0e38\u0e48\u0e21\u0e25\u0e07\u0e17\u0e38\u0e19\u0e04\u0e23\u0e31\u0e49\u0e07\u0e43\u0e2b\u0e0d\u0e48 \u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e41\u0e23\u0e07\u0e01\u0e14\u0e14\u0e31\u0e19\u0e20\u0e32\u0e29\u0e35\u0e01\u0e32\u0e23\u0e04\u0e49\u0e32\u0e41\u0e25\u0e30\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e02\u0e2d\u0e07\u0e2a\u0e34\u0e19\u0e17\u0e23\u0e31\u0e1e\u0e22\u0e4c\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\n\ud83d\udcac \u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e2b\u0e38\u0e49\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e40\u0e15\u0e34\u0e1a\u0e42\u0e15\u0e2a\u0e39\u0e07\u0e17\u0e35\u0e48\u0e23\u0e32\u0e04\u0e32\u0e1b\u0e23\u0e31\u0e1a\u0e25\u0e07\u0e21\u0e32 \u0e01\u0e31\u0e1a\u0e2b\u0e38\u0e49\u0e19\u0e04\u0e38\u0e13\u0e04\u0e48\u0e32 \u0e15\u0e2d\u0e19\u0e19\u0e35\u0e49\u0e04\u0e38\u0e13\u0e2a\u0e19\u0e43\u0e08\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e44\u0e15\u0e25\u0e4c\u0e44\u0e2b\u0e19\u0e21\u0e32\u0e01\u0e01\u0e27\u0e48\u0e32\u0e01\u0e31\u0e19?\n\n\ud83d\udd14 \u0e01\u0e14\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e44\u0e27\u0e49 \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e2b\u0e38\u0e49\u0e19\u0e43\u0e2b\u0e49\u0e17\u0e38\u0e01\u0e27\u0e31\u0e19\n\u26a0\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e28\u0e36\u0e01\u0e29\u0e32 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e33\u0e41\u0e19\u0e30\u0e19\u0e33\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\n\ud83d\udcf0 \u0e17\u0e35\u0e48\u0e21\u0e32: Yahoo Finance, CNBC, Investing.com, FOX 13 Seattle, Breaking News, Latest News and Videos\n\n#\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19 #\u0e25\u0e07\u0e17\u0e38\u0e19 #\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10 #\u0e04\u0e23\u0e34\u0e1b\u0e42\u0e15 #\u0e02\u0e48\u0e32\u0e27\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08 #Investment #Invest #News #Economy #Stocks"
+        "\ud83d\udcbb \u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e41\u0e25\u0e30\u0e14\u0e31\u0e0a\u0e19\u0e35 Wall Street \u0e1f\u0e37\u0e49\u0e19\u0e15\u0e31\u0e27 \u0e41\u0e15\u0e48\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e1f\u0e2d\u0e07\u0e2a\u0e1a\u0e39\u0e48 AI \u0e22\u0e31\u0e07\u0e2d\u0e22\u0e39\u0e48\n\u0e2a\u0e23\u0e38\u0e1b\u0e1b\u0e23\u0e30\u0e40\u0e14\u0e47\u0e19\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e2a\u0e33\u0e04\u0e31\u0e0d\u0e23\u0e2d\u0e1a\u0e42\u0e25\u0e01\u0e17\u0e35\u0e48\u0e19\u0e31\u0e01\u0e25\u0e07\u0e17\u0e38\u0e19\u0e04\u0e27\u0e23\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e27\u0e31\u0e19\u0e19\u0e35\u0e49\n\n\ud83d\uddde\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 | \u0e2d\u0e31\u0e07\u0e04\u0e32\u0e23 1 \u0e18.\u0e04. 2569\n1\ufe0f\u20e3 \u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e1b\u0e34\u0e14\u0e1a\u0e27\u0e01 \u0e19\u0e33\u0e42\u0e14\u0e22\u0e2b\u0e38\u0e49\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e17\u0e35\u0e48\u0e23\u0e35\u0e1a\u0e32\u0e27\u0e14\u0e4c\n2\ufe0f\u20e3 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e22\u0e32\u0e01\u0e25\u0e33\u0e1a\u0e32\u0e01\u0e02\u0e2d\u0e07\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f\n3\ufe0f\u20e3 \u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e40\u0e15\u0e34\u0e1a\u0e42\u0e15 7.9% \u0e43\u0e19\u0e44\u0e15\u0e23\u0e21\u0e32\u0e2a\u0e2a\u0e2d\u0e07\n4\ufe0f\u20e3 \u0e1c\u0e39\u0e49\u0e19\u0e33\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e0a\u0e37\u0e48\u0e19\u0e0a\u0e21\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e41\u0e25\u0e30\u0e17\u0e48\u0e32\u0e17\u0e35\u0e02\u0e2d\u0e07 Narendra Modi\n\n\ud83d\udc47 \u0e02\u0e48\u0e32\u0e27\u0e17\u0e31\u0e49\u0e07 8 \u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e04\u0e33\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22 \u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e40\u0e18\u0e23\u0e14\u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07\n#\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19",
+        "1\ufe0f\u20e3 \u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e1b\u0e34\u0e14\u0e1a\u0e27\u0e01 \u0e19\u0e33\u0e42\u0e14\u0e22\u0e2b\u0e38\u0e49\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e17\u0e35\u0e48\u0e23\u0e35\u0e1a\u0e32\u0e27\u0e14\u0e4c\n\u21b3 \u0e14\u0e31\u0e0a\u0e19\u0e35 Nasdaq \u0e1b\u0e23\u0e31\u0e1a\u0e02\u0e36\u0e49\u0e19 1.5% \u0e02\u0e13\u0e30\u0e17\u0e35\u0e48\u0e2b\u0e38\u0e49\u0e19 Alphabet \u0e1a\u0e27\u0e01 7.1% \u0e41\u0e25\u0e30 Anthropic \u0e1a\u0e27\u0e01 15.9% \u0e01\u0e48\u0e2d\u0e19\u0e01\u0e32\u0e23\u0e40\u0e02\u0e49\u0e32\u0e43\u0e2b\u0e49\u0e01\u0e32\u0e23\u0e15\u0e48\u0e2d\u0e2a\u0e20\u0e32\u0e02\u0e2d\u0e07 Jensen Huang\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e43\u0e2b\u0e49\u0e04\u0e27\u0e32\u0e21\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e31\u0e48\u0e19\u0e43\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e1b\u0e31\u0e0d\u0e0d\u0e32\u0e1b\u0e23\u0e30\u0e14\u0e34\u0e29\u0e10\u0e4c\u0e1f\u0e37\u0e49\u0e19\u0e15\u0e31\u0e27\u0e23\u0e30\u0e22\u0e30\u0e2a\u0e31\u0e49\u0e19 \u0e41\u0e15\u0e48\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e14\u0e49\u0e32\u0e19\u0e01\u0e0e\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e1a\u0e22\u0e31\u0e07\u0e2d\u0e32\u0e08\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e44\u0e14\u0e49",
+        "2\ufe0f\u20e3 \u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e22\u0e32\u0e01\u0e25\u0e33\u0e1a\u0e32\u0e01\u0e02\u0e2d\u0e07\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f\n\u21b3 \u0e14\u0e31\u0e0a\u0e19\u0e35 Nasdaq \u0e25\u0e14\u0e25\u0e07 5.1% \u0e17\u0e33\u0e2a\u0e16\u0e34\u0e15\u0e34\u0e41\u0e22\u0e48\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e19\u0e31\u0e1a\u0e15\u0e31\u0e49\u0e07\u0e41\u0e15\u0e48\u0e1b\u0e35 2008\u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2b\u0e19\u0e35\u0e49\u0e41\u0e25\u0e30\u0e1c\u0e25\u0e15\u0e2d\u0e1a\u0e41\u0e17\u0e19\u0e08\u0e32\u0e01\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e19 AI\n\ud83d\udca1 \u0e2a\u0e30\u0e17\u0e49\u0e2d\u0e19\u0e04\u0e27\u0e32\u0e21\u0e25\u0e31\u0e07\u0e40\u0e25\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e25\u0e07\u0e17\u0e38\u0e19\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e04\u0e38\u0e49\u0e21\u0e04\u0e48\u0e32\u0e02\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e17\u0e38\u0e48\u0e21\u0e07\u0e1a\u0e25\u0e07\u0e17\u0e38\u0e19\u0e21\u0e2b\u0e32\u0e28\u0e32\u0e25\u0e43\u0e19\u0e42\u0e04\u0e23\u0e07\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e1e\u0e37\u0e49\u0e19\u0e10\u0e32\u0e19\u0e1b\u0e31\u0e0d\u0e0d\u0e32\u0e1b\u0e23\u0e30\u0e14\u0e34\u0e29\u0e10\u0e4c",
+        "3\ufe0f\u20e3 \u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e40\u0e15\u0e34\u0e1a\u0e42\u0e15 7.9% \u0e43\u0e19\u0e44\u0e15\u0e23\u0e21\u0e32\u0e2a\u0e2a\u0e2d\u0e07\n\u21b3 \u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32\u0e17\u0e35\u0e48\u0e15\u0e25\u0e32\u0e14\u0e04\u0e32\u0e14\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e44\u0e27\u0e49\u0e17\u0e35\u0e48 7.6% \u0e2b\u0e19\u0e38\u0e19\u0e42\u0e14\u0e22\u0e20\u0e32\u0e04\u0e1a\u0e23\u0e34\u0e01\u0e32\u0e23 \u0e2d\u0e2a\u0e31\u0e07\u0e2b\u0e32\u0e23\u0e34\u0e21\u0e17\u0e23\u0e31\u0e1e\u0e22\u0e4c \u0e41\u0e25\u0e30\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35 \u0e02\u0e13\u0e30\u0e17\u0e35\u0e48\u0e40\u0e07\u0e34\u0e19\u0e40\u0e1f\u0e49\u0e2d\u0e2a\u0e39\u0e07\u0e01\u0e27\u0e48\u0e32\u0e01\u0e23\u0e2d\u0e1a\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e42\u0e2d\u0e01\u0e32\u0e2a\u0e43\u0e2b\u0e49\u0e18\u0e19\u0e32\u0e04\u0e32\u0e23\u0e01\u0e25\u0e32\u0e07\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e1b\u0e23\u0e31\u0e1a\u0e02\u0e36\u0e49\u0e19\u0e2d\u0e31\u0e15\u0e23\u0e32\u0e14\u0e2d\u0e01\u0e40\u0e1a\u0e35\u0e49\u0e22\u0e19\u0e42\u0e22\u0e1a\u0e32\u0e22\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e40\u0e15\u0e34\u0e21\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e04\u0e27\u0e1a\u0e04\u0e38\u0e21\u0e41\u0e23\u0e07\u0e01\u0e14\u0e14\u0e31\u0e19\u0e14\u0e49\u0e32\u0e19\u0e23\u0e32\u0e04\u0e32",
+        "4\ufe0f\u20e3 \u0e1c\u0e39\u0e49\u0e19\u0e33\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e0a\u0e37\u0e48\u0e19\u0e0a\u0e21\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e41\u0e25\u0e30\u0e17\u0e48\u0e32\u0e17\u0e35\u0e02\u0e2d\u0e07 Narendra Modi\n\u21b3 \u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e23\u0e31\u0e1a\u0e01\u0e23\u0e30\u0e41\u0e2a\u0e40\u0e07\u0e34\u0e19\u0e25\u0e07\u0e17\u0e38\u0e19\u0e15\u0e48\u0e32\u0e07\u0e0a\u0e32\u0e15\u0e34\u0e44\u0e2b\u0e25\u0e40\u0e02\u0e49\u0e32\u0e2a\u0e39\u0e07 \u0e02\u0e13\u0e30\u0e17\u0e35\u0e48\u0e1b\u0e23\u0e30\u0e40\u0e14\u0e47\u0e19\u0e02\u0e49\u0e2d\u0e15\u0e01\u0e25\u0e07\u0e17\u0e32\u0e07\u0e01\u0e32\u0e23\u0e04\u0e49\u0e32\u0e41\u0e25\u0e30\u0e2d\u0e31\u0e15\u0e23\u0e32\u0e20\u0e32\u0e29\u0e35\u0e22\u0e31\u0e07\u0e2d\u0e22\u0e39\u0e48\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e01\u0e32\u0e23\u0e40\u0e08\u0e23\u0e08\u0e32\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e15\u0e48\u0e2d\u0e04\u0e27\u0e32\u0e21\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e31\u0e48\u0e19\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e25\u0e07\u0e17\u0e38\u0e19\u0e15\u0e48\u0e32\u0e07\u0e0a\u0e32\u0e15\u0e34\u0e41\u0e25\u0e30\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07\u0e02\u0e2d\u0e07\u0e15\u0e25\u0e32\u0e14\u0e17\u0e38\u0e19\u0e43\u0e19\u0e20\u0e39\u0e21\u0e34\u0e20\u0e32\u0e04\u0e40\u0e2d\u0e40\u0e0a\u0e35\u0e22\u0e43\u0e15\u0e49",
+        "5\ufe0f\u20e3 \u0e1f\u0e34\u0e27\u0e40\u0e08\u0e2d\u0e23\u0e4c\u0e2a\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e1b\u0e23\u0e31\u0e1a\u0e15\u0e31\u0e27\u0e02\u0e36\u0e49\u0e19\u0e15\u0e48\u0e2d\u0e23\u0e2d\u0e1c\u0e25\u0e1b\u0e23\u0e30\u0e0a\u0e38\u0e21\u0e2a\u0e20\u0e32\u0e41\u0e25\u0e30\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e08\u0e49\u0e32\u0e07\u0e07\u0e32\u0e19\n\u21b3 \u0e2a\u0e31\u0e0d\u0e0d\u0e32\u0e25\u0e48\u0e27\u0e07\u0e2b\u0e19\u0e49\u0e32\u0e1b\u0e23\u0e31\u0e1a\u0e1a\u0e27\u0e01\u0e40\u0e25\u0e47\u0e01\u0e19\u0e49\u0e2d\u0e22 \u0e02\u0e13\u0e30\u0e17\u0e35\u0e48\u0e23\u0e32\u0e04\u0e32\u0e19\u0e49\u0e33\u0e21\u0e31\u0e19\u0e14\u0e34\u0e1a\u0e1b\u0e23\u0e31\u0e1a\u0e2a\u0e39\u0e07\u0e02\u0e36\u0e49\u0e19\u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e44\u0e21\u0e48\u0e41\u0e19\u0e48\u0e19\u0e2d\u0e19\u0e02\u0e2d\u0e07\u0e01\u0e25\u0e38\u0e48\u0e21 OPEC\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e17\u0e33\u0e43\u0e2b\u0e49\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07\u0e15\u0e25\u0e32\u0e14\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e15\u0e32\u0e21\u0e1c\u0e25\u0e01\u0e32\u0e23\u0e1e\u0e34\u0e08\u0e32\u0e23\u0e13\u0e32\u0e02\u0e2d\u0e07\u0e2a\u0e20\u0e32\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e41\u0e25\u0e30\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e01\u0e32\u0e23\u0e08\u0e49\u0e32\u0e07\u0e07\u0e32\u0e19\u0e17\u0e35\u0e48\u0e08\u0e30\u0e1b\u0e23\u0e30\u0e01\u0e32\u0e28\u0e43\u0e19\u0e27\u0e31\u0e19\u0e28\u0e38\u0e01\u0e23\u0e4c\n\n6\ufe0f\u20e3 Bitcoin \u0e08\u0e48\u0e2d\u0e1b\u0e34\u0e14\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e14\u0e49\u0e27\u0e22\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e17\u0e35\u0e48\u0e2d\u0e48\u0e2d\u0e19\u0e41\u0e2d\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e43\u0e19\u0e23\u0e2d\u0e1a\u0e01\u0e27\u0e48\u0e32\u0e2a\u0e2d\u0e07\u0e1b\u0e35\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e30\u0e17\u0e49\u0e2d\u0e19\u0e16\u0e36\u0e07\u0e20\u0e32\u0e27\u0e30\u0e04\u0e27\u0e32\u0e21\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e17\u0e35\u0e48\u0e25\u0e14\u0e25\u0e07\u0e43\u0e19\u0e15\u0e25\u0e32\u0e14\u0e04\u0e23\u0e34\u0e1b\u0e42\u0e15\u0e40\u0e04\u0e2d\u0e23\u0e4c\u0e40\u0e23\u0e19\u0e0b\u0e35\u0e20\u0e32\u0e1e\u0e23\u0e27\u0e21",
+        "7\ufe0f\u20e3 World Liberty \u0e25\u0e14\u0e2b\u0e19\u0e35\u0e49\u0e44\u0e14\u0e49 112 \u0e25\u0e49\u0e32\u0e19\u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e2a\u0e20\u0e32\u0e1e\u0e04\u0e25\u0e48\u0e2d\u0e07\u0e15\u0e36\u0e07\u0e15\u0e31\u0e27\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e1a\u0e48\u0e07\u0e1a\u0e2d\u0e01\u0e16\u0e36\u0e07\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e14\u0e49\u0e32\u0e19\u0e2a\u0e20\u0e32\u0e1e\u0e04\u0e25\u0e48\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e22\u0e31\u0e07\u0e04\u0e07\u0e21\u0e35\u0e2d\u0e22\u0e39\u0e48\u0e2a\u0e33\u0e2b\u0e23\u0e31\u0e1a\u0e41\u0e1e\u0e25\u0e15\u0e1f\u0e2d\u0e23\u0e4c\u0e21\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\u0e1a\u0e32\u0e07\u0e41\u0e2b\u0e48\u0e07\n\n8\ufe0f\u20e3 \u0e2a\u0e33\u0e19\u0e31\u0e01\u0e07\u0e32\u0e19\u0e01\u0e0e\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e1e\u0e34\u0e08\u0e32\u0e23\u0e13\u0e32\u0e1f\u0e49\u0e2d\u0e07\u0e23\u0e49\u0e2d\u0e07\u0e21\u0e32\u0e15\u0e23\u0e01\u0e32\u0e23\u0e20\u0e32\u0e29\u0e35\u0e43\u0e2b\u0e21\u0e48\u0e02\u0e2d\u0e07\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f\n\u21b3 Liberty Justice Center \u0e01\u0e33\u0e25\u0e31\u0e07\u0e28\u0e36\u0e01\u0e29\u0e32\u0e04\u0e27\u0e32\u0e21\u0e40\u0e1b\u0e47\u0e19\u0e44\u0e1b\u0e44\u0e14\u0e49\u0e43\u0e19\u0e01\u0e32\u0e23\u0e04\u0e31\u0e14\u0e04\u0e49\u0e32\u0e19\u0e20\u0e32\u0e29\u0e35\u0e19\u0e33\u0e40\u0e02\u0e49\u0e32\u0e0a\u0e38\u0e14\u0e43\u0e2b\u0e21\u0e48\u0e17\u0e35\u0e48\u0e2d\u0e49\u0e32\u0e07\u0e2d\u0e34\u0e07\u0e01\u0e33\u0e25\u0e31\u0e07\u0e01\u0e32\u0e23\u0e1c\u0e25\u0e34\u0e15\u0e2a\u0e48\u0e27\u0e19\u0e40\u0e01\u0e34\u0e19\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e01\u0e23\u0e30\u0e17\u0e1a\u0e15\u0e48\u0e2d\u0e15\u0e49\u0e19\u0e17\u0e38\u0e19\u0e02\u0e2d\u0e07\u0e20\u0e32\u0e04\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08\u0e41\u0e25\u0e30\u0e2b\u0e48\u0e27\u0e07\u0e42\u0e0b\u0e48\u0e2d\u0e38\u0e1b\u0e17\u0e32\u0e19\u0e2a\u0e34\u0e19\u0e04\u0e49\u0e32\u0e19\u0e33\u0e40\u0e02\u0e49\u0e32\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e2b\u0e32\u0e01\u0e01\u0e32\u0e23\u0e1f\u0e49\u0e2d\u0e07\u0e23\u0e49\u0e2d\u0e07\u0e40\u0e14\u0e34\u0e19\u0e2b\u0e19\u0e49\u0e32",
+        "\ud83d\udcac \u0e17\u0e48\u0e32\u0e19\u0e04\u0e34\u0e14\u0e27\u0e48\u0e32\u0e1b\u0e23\u0e30\u0e40\u0e14\u0e47\u0e19\u0e43\u0e14\u0e21\u0e35\u0e1c\u0e25\u0e15\u0e48\u0e2d\u0e1e\u0e2d\u0e23\u0e4c\u0e15\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e02\u0e2d\u0e07\u0e17\u0e48\u0e32\u0e19\u0e21\u0e32\u0e01\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e43\u0e19\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c\u0e19\u0e35\u0e49\u0e23\u0e30\u0e2b\u0e27\u0e48\u0e32\u0e07\u0e17\u0e34\u0e28\u0e17\u0e32\u0e07\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e2b\u0e23\u0e37\u0e2d\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\n\n\ud83d\udd14 \u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e44\u0e27\u0e49 \u0e40\u0e23\u0e32\u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e41\u0e25\u0e30\u0e20\u0e32\u0e27\u0e30\u0e15\u0e25\u0e32\u0e14\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e2b\u0e49\u0e17\u0e38\u0e01\u0e27\u0e31\u0e19\n\u26a0\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e28\u0e36\u0e01\u0e29\u0e32 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e33\u0e41\u0e19\u0e30\u0e19\u0e33\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\n\ud83d\udcf0 \u0e17\u0e35\u0e48\u0e21\u0e32: Yahoo Finance, The Motley Fool, CNBC, CoinDesk\n\n#\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19 #\u0e02\u0e48\u0e32\u0e27\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08 #\u0e25\u0e07\u0e17\u0e38\u0e19\u0e2b\u0e38\u0e49\u0e19 #\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10 #\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35 #Investment #Invest #News #Economy #Stocks #Tech #Fed #Crypto"
       ],
       "tiktok_script": {
-        "hook": "\u0e2b\u0e38\u0e49\u0e19 Growth \u0e16\u0e39\u0e01\u0e01\u0e27\u0e48\u0e32 Value \u0e40\u0e01\u0e34\u0e14\u0e2d\u0e30\u0e44\u0e23\u0e02\u0e36\u0e49\u0e19?",
+        "hook": "\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e1f\u0e37\u0e49\u0e19 \u0e41\u0e15\u0e48\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25 AI \u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e08\u0e1a",
         "points": [
-          "\u0e04\u0e48\u0e32 P/E \u0e2b\u0e38\u0e49\u0e19 Growth \u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e23\u0e48\u0e27\u0e07\u0e25\u0e07\u0e21\u0e32\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32\u0e2b\u0e38\u0e49\u0e19 Value",
-          "\u0e42\u0e17\u0e40\u0e04\u0e19 WLFI \u0e02\u0e2d\u0e07 Trump \u0e23\u0e48\u0e27\u0e07\u0e01\u0e27\u0e48\u0e32 50% \u0e17\u0e32\u0e07\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e42\u0e17\u0e29 Binance",
-          "SpaceX \u0e1b\u0e0f\u0e34\u0e40\u0e2a\u0e18\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e27\u0e48\u0e32\u0e2d\u0e34\u0e2b\u0e23\u0e48\u0e32\u0e19\u0e43\u0e0a\u0e49 Starlink \u0e42\u0e08\u0e21\u0e15\u0e35\u0e01\u0e2d\u0e07\u0e17\u0e31\u0e1e\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f"
+          "\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e1b\u0e34\u0e14\u0e1a\u0e27\u0e01 \u0e19\u0e33\u0e42\u0e14\u0e22\u0e2b\u0e38\u0e49\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e17\u0e35\u0e48\u0e23\u0e35\u0e1a\u0e32\u0e27\u0e14\u0e4c",
+          "\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e22\u0e32\u0e01\u0e25\u0e33\u0e1a\u0e32\u0e01\u0e02\u0e2d\u0e07\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f",
+          "\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e40\u0e15\u0e34\u0e1a\u0e42\u0e15 7.9% \u0e43\u0e19\u0e44\u0e15\u0e23\u0e21\u0e32\u0e2a\u0e2a\u0e2d\u0e07"
         ],
-        "outro": "\u0e01\u0e14\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e44\u0e27\u0e49 \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e2b\u0e38\u0e49\u0e19\u0e43\u0e2b\u0e49\u0e17\u0e38\u0e01\u0e27\u0e31\u0e19 \ud83d\udd14"
+        "outro": "\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e44\u0e27\u0e49 \u0e40\u0e23\u0e32\u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e41\u0e25\u0e30\u0e20\u0e32\u0e27\u0e30\u0e15\u0e25\u0e32\u0e14\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e2b\u0e49\u0e17\u0e38\u0e01\u0e27\u0e31\u0e19 \ud83d\udd14"
       },
-      "tiktok_caption": "\u0e2a\u0e23\u0e38\u0e1b\u0e1b\u0e23\u0e30\u0e40\u0e14\u0e47\u0e19\u0e40\u0e14\u0e48\u0e19\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e41\u0e25\u0e30\u0e04\u0e23\u0e34\u0e1b\u0e42\u0e15\u0e27\u0e31\u0e19\u0e40\u0e14\u0e35\u0e22\u0e27\u0e08\u0e1a \u0e04\u0e34\u0e14\u0e40\u0e2b\u0e47\u0e19\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e44\u0e23\u0e01\u0e31\u0e1a\u0e15\u0e25\u0e32\u0e14\u0e23\u0e2d\u0e1a\u0e19\u0e35\u0e49?\n#\u0e25\u0e07\u0e17\u0e38\u0e19 #\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10 #\u0e04\u0e23\u0e34\u0e1b\u0e42\u0e15 #\u0e02\u0e48\u0e32\u0e27\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08 #Investment #Invest",
+      "tiktok_caption": "\u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e2a\u0e32\u0e23\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e23\u0e2d\u0e1a\u0e42\u0e25\u0e01\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19 \u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e2a\u0e16\u0e32\u0e19\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e41\u0e25\u0e30\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e44\u0e14\u0e49\u0e17\u0e35\u0e48\u0e19\u0e35\u0e48\n#\u0e02\u0e48\u0e32\u0e27\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08 #\u0e25\u0e07\u0e17\u0e38\u0e19\u0e2b\u0e38\u0e49\u0e19 #\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10 #\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35 #Investment #Invest",
       "story_ranks": [
         12,
+        2,
         6,
-        5,
-        1,
+        8,
+        14,
         9,
-        15,
         10,
-        8
+        11
       ],
       "card": {
-        "hook": "\u0e2b\u0e38\u0e49\u0e19 Growth \u0e16\u0e39\u0e01\u0e01\u0e27\u0e48\u0e32 Value \u0e04\u0e23\u0e31\u0e49\u0e07\u0e41\u0e23\u0e01\u0e43\u0e19\u0e23\u0e2d\u0e1a\u0e40\u0e01\u0e37\u0e2d\u0e1a 20 \u0e1b\u0e35",
+        "hook": "\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e41\u0e25\u0e30\u0e14\u0e31\u0e0a\u0e19\u0e35 Wall Street \u0e1f\u0e37\u0e49\u0e19\u0e15\u0e31\u0e27 \u0e41\u0e15\u0e48\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e1f\u0e2d\u0e07\u0e2a\u0e1a\u0e39\u0e48 AI \u0e22\u0e31\u0e07\u0e2d\u0e22\u0e39\u0e48",
         "points": [
-          "\u0e04\u0e48\u0e32 P/E \u0e2b\u0e38\u0e49\u0e19 Growth \u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e23\u0e48\u0e27\u0e07\u0e25\u0e07\u0e21\u0e32\u0e15\u0e48\u0e33\u0e01\u0e27\u0e48\u0e32\u0e2b\u0e38\u0e49\u0e19 Value",
-          "\u0e42\u0e17\u0e40\u0e04\u0e19 WLFI \u0e02\u0e2d\u0e07 Trump \u0e23\u0e48\u0e27\u0e07\u0e01\u0e27\u0e48\u0e32 50% \u0e17\u0e32\u0e07\u0e42\u0e04\u0e23\u0e07\u0e01\u0e32\u0e23\u0e42\u0e17\u0e29 Binance",
-          "SpaceX \u0e1b\u0e0f\u0e34\u0e40\u0e2a\u0e18\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e27\u0e48\u0e32\u0e2d\u0e34\u0e2b\u0e23\u0e48\u0e32\u0e19\u0e43\u0e0a\u0e49 Starlink \u0e42\u0e08\u0e21\u0e15\u0e35\u0e01\u0e2d\u0e07\u0e17\u0e31\u0e1e\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f",
-          "\u0e04\u0e39\u0e48\u0e04\u0e49\u0e32\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e2b\u0e25\u0e32\u0e22\u0e1b\u0e23\u0e30\u0e40\u0e17\u0e28\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e15\u0e31\u0e49\u0e07\u0e01\u0e33\u0e41\u0e1e\u0e07\u0e20\u0e32\u0e29\u0e35\u0e15\u0e2d\u0e1a\u0e42\u0e15\u0e49 Donald Trump",
-          "Michael Dell \u0e40\u0e1c\u0e22\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e25\u0e07\u0e17\u0e38\u0e19\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e40\u0e14\u0e47\u0e01\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e16\u0e39\u0e01\u0e01\u0e14\u0e23\u0e31\u0e1a\u0e2a\u0e34\u0e17\u0e18\u0e34\u0e4c\u0e16\u0e36\u0e07 90%",
-          "\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e23\u0e35\u0e1a\u0e32\u0e27\u0e14\u0e4c\u0e27\u0e31\u0e19\u0e28\u0e38\u0e01\u0e23\u0e4c \u0e1e\u0e22\u0e38\u0e07\u0e2b\u0e38\u0e49\u0e19 Nvidia \u0e41\u0e25\u0e30 Anthropic \u0e1f\u0e37\u0e49\u0e19",
-          "\u0e18\u0e19\u0e32\u0e04\u0e32\u0e23\u0e01\u0e25\u0e32\u0e07\u0e25\u0e31\u0e15\u0e40\u0e27\u0e35\u0e22\u0e04\u0e31\u0e14\u0e04\u0e49\u0e32\u0e19\u0e41\u0e19\u0e27\u0e04\u0e34\u0e14\u0e01\u0e32\u0e23\u0e16\u0e37\u0e2d Bitcoin \u0e40\u0e1b\u0e47\u0e19\u0e17\u0e38\u0e19\u0e2a\u0e33\u0e23\u0e2d\u0e07",
-          "\u0e22\u0e2d\u0e14\u0e08\u0e14\u0e17\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e19\u0e18\u0e38\u0e23\u0e01\u0e34\u0e08 AI \u0e43\u0e19\u0e0b\u0e32\u0e2d\u0e38\u0e14\u0e35\u0e2d\u0e32\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e1e\u0e38\u0e48\u0e07\u0e02\u0e36\u0e49\u0e19 31%"
+          "\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e1b\u0e34\u0e14\u0e1a\u0e27\u0e01 \u0e19\u0e33\u0e42\u0e14\u0e22\u0e2b\u0e38\u0e49\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e17\u0e35\u0e48\u0e23\u0e35\u0e1a\u0e32\u0e27\u0e14\u0e4c",
+          "\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\u0e40\u0e1b\u0e47\u0e19\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e17\u0e35\u0e48\u0e22\u0e32\u0e01\u0e25\u0e33\u0e1a\u0e32\u0e01\u0e02\u0e2d\u0e07\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f",
+          "\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e40\u0e15\u0e34\u0e1a\u0e42\u0e15 7.9% \u0e43\u0e19\u0e44\u0e15\u0e23\u0e21\u0e32\u0e2a\u0e2a\u0e2d\u0e07",
+          "\u0e1c\u0e39\u0e49\u0e19\u0e33\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e0a\u0e37\u0e48\u0e19\u0e0a\u0e21\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2d\u0e34\u0e19\u0e40\u0e14\u0e35\u0e22\u0e41\u0e25\u0e30\u0e17\u0e48\u0e32\u0e17\u0e35\u0e02\u0e2d\u0e07 Narendra Modi",
+          "\u0e1f\u0e34\u0e27\u0e40\u0e08\u0e2d\u0e23\u0e4c\u0e2a\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e1b\u0e23\u0e31\u0e1a\u0e15\u0e31\u0e27\u0e02\u0e36\u0e49\u0e19\u0e15\u0e48\u0e2d\u0e23\u0e2d\u0e1c\u0e25\u0e1b\u0e23\u0e30\u0e0a\u0e38\u0e21\u0e2a\u0e20\u0e32\u0e41\u0e25\u0e30\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e08\u0e49\u0e32\u0e07\u0e07\u0e32\u0e19",
+          "Bitcoin \u0e08\u0e48\u0e2d\u0e1b\u0e34\u0e14\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e14\u0e49\u0e27\u0e22\u0e1c\u0e25\u0e07\u0e32\u0e19\u0e17\u0e35\u0e48\u0e2d\u0e48\u0e2d\u0e19\u0e41\u0e2d\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e43\u0e19\u0e23\u0e2d\u0e1a\u0e01\u0e27\u0e48\u0e32\u0e2a\u0e2d\u0e07\u0e1b\u0e35",
+          "World Liberty \u0e25\u0e14\u0e2b\u0e19\u0e35\u0e49\u0e44\u0e14\u0e49 112 \u0e25\u0e49\u0e32\u0e19\u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e2a\u0e20\u0e32\u0e1e\u0e04\u0e25\u0e48\u0e2d\u0e07\u0e15\u0e36\u0e07\u0e15\u0e31\u0e27",
+          "\u0e2a\u0e33\u0e19\u0e31\u0e01\u0e07\u0e32\u0e19\u0e01\u0e0e\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e15\u0e23\u0e35\u0e22\u0e21\u0e1e\u0e34\u0e08\u0e32\u0e23\u0e13\u0e32\u0e1f\u0e49\u0e2d\u0e07\u0e23\u0e49\u0e2d\u0e07\u0e21\u0e32\u0e15\u0e23\u0e01\u0e32\u0e23\u0e20\u0e32\u0e29\u0e35\u0e43\u0e2b\u0e21\u0e48\u0e02\u0e2d\u0e07\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f"
         ],
-        "sources": "\u0e17\u0e35\u0e48\u0e21\u0e32: Yahoo Finance, CNBC, Investing.com"
+        "sources": "\u0e17\u0e35\u0e48\u0e21\u0e32: Yahoo Finance, The Motley Fool, CNBC"
       }
     }
   }
