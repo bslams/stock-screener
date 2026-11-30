@@ -25,10 +25,16 @@ Fails (exit 1, red in GitHub Actions) when the AI gives no usable post or a
 platform refuses it; the other platform is still posted. Nothing is retried:
 a timed-out request may still have posted.
 
+With --region asia it makes the Asia + Europe post instead (17:30 Thai time,
+.github/workflows/asia_post.yml): news.ASIA_FEEDS from the last
+ASIA_LOOKBACK_HOURS, the same layout under its own series line (ASIA_SERIES),
+so the two posts don't block each other.
+
 Usage:
     python -m jobs.fb_post            # fetch news, write the post, publish it
     python -m jobs.fb_post --dry-run  # fetch news, write the post, only print it
     python -m jobs.fb_post --force    # publish even if today's post is already up
+    python -m jobs.fb_post --region asia [--dry-run]  # the Asia + Europe post
 """
 import argparse
 import sys
@@ -234,6 +240,8 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="only print the post")
     ap.add_argument("--force", action="store_true",
                     help="post even if today's post is already up")
+    ap.add_argument("--region", choices=["asia"],
+                    help="the regional post instead of the 07:30 one: asia = Asia + Europe (17:30)")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -241,22 +249,26 @@ def main(argv=None) -> int:
     todo, failed = [], False
     if not args.dry_run:
         # before the slow news fetch + AI call
-        todo, failed = platforms(args.force, ai_news.post_date_line())
+        todo, failed = platforms(args.force, ai_news.post_date_line(args.region))
         if not todo:
             print("[fb_post] nothing to post")
             return 1 if failed else 0
 
-    print("[fb_post] fetching the news...")
-    news = news_job.gather_news()
+    print("[fb_post] fetching the {}news...".format("Asia + Europe " if args.region else ""))
+    if args.region == "asia":
+        news = news_job.gather_news(news_job.ASIA_FEEDS, config.ASIA_LOOKBACK_HOURS,
+                                    config.ASIA_PER_SOURCE)
+    else:
+        news = news_job.gather_news()
     print("[fb_post] news: " + ", ".join(
         "{} {}".format(s["source"], len(s["items"])) for s in news["sections"]))
-    social = ai_news.build_social(news)
+    social = ai_news.build_social(news, args.region)
     if not social or not social.get("facebook"):
         print("[fb_post] the AI gave no usable post; nothing posted")
         return 1
     message = social["facebook"].strip()
     thread = [t.strip() for t in social.get("threads") or [] if t.strip()]
-    image = news_card(social.get("card") or {})
+    image = news_card(social.get("card") or {}, args.region)
     print("[fb_post] image: {}".format(image or "none (text only)"))
 
     if args.dry_run:
@@ -265,11 +277,12 @@ def main(argv=None) -> int:
     return 1 if publish(todo, message, thread, social.get("model"), image=image) or failed else 0
 
 
-def news_card(card: dict) -> Optional[Path]:
+def news_card(card: dict, region: Optional[str] = None) -> Optional[Path]:
     """The news post's card image (the hook and the news points), or None."""
     from . import ai_news, post_card
     return post_card.news_card(
-        config.AI_SOCIAL_SERIES, ai_news.th_date(datetime.now(timezone(timedelta(hours=7))).date()),
+        ai_news._profile(region)["series"],
+        ai_news.th_date(datetime.now(timezone(timedelta(hours=7))).date()),
         card.get("hook") or "", card.get("points") or [], card.get("sources") or "")
 
 

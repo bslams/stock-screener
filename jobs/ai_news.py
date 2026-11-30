@@ -269,7 +269,7 @@ commodities, crypto or large listed companies (company results and deals, centra
 economic data, trade and policy with a market link). Leave out general news (consumer tips,
 scams, crime, celebrities, local or political news without a market link) unless there aren't
 enough other stories.
-Include at least one "category: world" or "category: crypto" story when there is one.
+{pick_rules}
 Write like a professional analyst briefing investors: short, clear sentences in standard
 written Thai, no jargon (or explain it in a few words).
 Social rules: calm, precise wording; the facts must not change (no "crash" for a small fall;
@@ -354,11 +354,56 @@ def th_date(d) -> str:
     return "{} {} {} {}".format(_TH_DAYS[d.weekday()], d.day, _TH_MONTHS[d.month - 1], d.year + 543)
 
 
-def post_date_line() -> str:
+# Which stories the 07:30 post picks (its feeds are mostly US).
+_PICK_GLOBAL = 'Include at least one "category: world" or "category: crypto" story when there is one.'
+# Which stories the Asia + Europe post picks (jobs/fb_post.py --region asia, 17:30).
+_PICK_ASIA = """This is the Asia + Europe post at 17:30 Thai time: Asian markets have closed and
+Europe is trading. Points only about Asia-Pacific (China, Japan, Hong Kong, South Korea, Taiwan,
+India, Southeast Asia; Thailand's stocks, baht and central bank matter most to these readers) or
+Europe (euro zone, UK, Switzerland, Nordics): their stock markets, companies, central banks,
+economies, currencies and policy. No US stories (Wall Street, US companies such as an American
+IPO, US data: the morning post covers them) unless the story is mainly about the effect on Asia
+or Europe; a global story (e.g. oil) only when it moves these markets today. About two thirds
+Asia, the rest Europe: at least 2 Europe points when the list has Europe stories.
+Pick by impact, the biggest first: what moves these markets or changes the outlook for
+investors (central bank decisions and signals, key economic data, big index / currency /
+commodity moves, results and deals of large listed companies, government policy and trade). A
+story more sources carried is usually bigger. A "basis: headline" story counts as much as one
+with article text: pick by impact, not by how much text there is (its point then says only what
+the headline says). Leave out small companies, single-stock tips ("can X build on...", "why X is
+drawing attention"), features and explainers ("why investors...", "how investors are..."),
+opinion, personal finance and anything without a clear market effect.
+No repeats: at most one market wrap for Asia and one for Europe, and no point that only repeats
+what another point (or a wrap) already says, e.g. "China stocks rally" next to an Asia wrap led
+by the China rally."""
+
+# Regional posts of jobs/fb_post.py (--region).
+REGIONS = ("asia",)
+
+
+def _profile(region: Optional[str] = None) -> Dict:
+    """What differs between the 07:30 post (region None) and a regional post:
+    the date line's icon and series, the Threads topic, the tags that lead the
+    hashtags, the AI's rules for picking stories, how many top stories it
+    picks from and how many of those one feed may give (None: notify's default;
+    a regional Google News search spans many publishers, so it gets more)."""
+    if region == "asia":
+        return {"icon": "\U0001f30f", "series": config.ASIA_SERIES,
+                "topic": config.ASIA_THREADS_TOPIC, "tags": str(config.ASIA_TAGS).split(),
+                "pick": _PICK_ASIA, "stories": config.ASIA_STORIES, "per_feed": 6}
+    if region:
+        raise ValueError("unknown region: {}".format(region))
+    return {"icon": "\U0001f5de️", "series": config.AI_SOCIAL_SERIES,
+            "topic": config.THREADS_TOPIC, "tags": [], "pick": _PICK_GLOBAL,
+            "stories": config.AI_NEWS_STORIES, "per_feed": None}
+
+
+def post_date_line(region: Optional[str] = None) -> str:
     """The post's series + Thai date line, e.g. "🗞️ <series> | ศุกร์ 27 พ.ย. 2569"
     (also how jobs/fb_post.py spots that today's post is already on the Page)."""
     now = datetime.now(timezone(timedelta(hours=7)))  # Thai date
-    return "\U0001f5de️ {} | {}".format(config.AI_SOCIAL_SERIES, th_date(now))
+    p = _profile(region)
+    return "{} {} | {}".format(p["icon"], p["series"], th_date(now))
 
 
 def _points_wanted() -> int:
@@ -388,9 +433,10 @@ def _point_lines(n: int, point) -> List[str]:
             + (["\U0001f4a1 " + why] if why else []))
 
 
-def _social(raw, stories: List[Dict]) -> Optional[Dict]:
+def _social(raw, stories: List[Dict], region: Optional[str] = None) -> Optional[Dict]:
     """Assemble the Facebook caption and TikTok script / caption from the AI's
     pieces, or None when the AI didn't return usable ones."""
+    profile = _profile(region)
     if not isinstance(raw, dict):
         print("[ai_news] social draft missing from the AI's answer")
         return None
@@ -403,7 +449,10 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
         text = _social_line(p.get("title") or p.get("text"))
         if 1 <= i <= len(stories) and text and i not in [q[0] for q in points]:
             detail, why = _social_line(p.get("detail")), _social_line(p.get("why"))
-            points.append((i, text, detail if detail != why else "", why))
+            # only the headline was read: details would be the AI's guesses
+            if stories[i - 1].get("basis") == "headline" or detail == why:
+                detail = ""
+            points.append((i, text, detail, why))
     points = points[:_points_wanted()]
     if len(points) < _points_wanted():
         print("[ai_news] social draft has {} of {} news points".format(len(points), _points_wanted()))
@@ -427,9 +476,12 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
                 tags.append(t)
                 n += 1
 
-    _add_tags(raw.get("hashtags"), 5)
-    _add_tags(str(config.AI_SOCIAL_TAGS).split(), 6)
-    _add_tags(raw.get("hashtags_en"), 4)
+    lead = profile["tags"]  # a regional post: its series tags first (#ข่าวการลงทุน leads)
+    _add_tags(lead, 6)
+    _add_tags(raw.get("hashtags"), 3 if lead else 5)
+    if not lead:
+        _add_tags(str(config.AI_SOCIAL_TAGS).split(), 6)
+    _add_tags(raw.get("hashtags_en"), 3 if lead else 4)
     sources = []
     for i, *_ in points:
         for s in stories[i - 1]["sources"]:
@@ -443,7 +495,7 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
     if subhook:
         fb.append(subhook)
     # blocks are split by a "." line: Facebook drops plain empty lines
-    fb += [_SEP, post_date_line()]
+    fb += [_SEP, post_date_line(region)]
     # each story: its fact, ↳ the details, 💡 why it matters to investors
     for n, point in enumerate(points):
         fb += [_SEP] + _point_lines(n, point)
@@ -458,7 +510,7 @@ def _social(raw, stories: List[Dict]) -> Optional[Dict]:
     tiktok_caption = _clean_line(raw.get("tiktok_caption")) or question or hook
     return {
         "facebook": "\n".join(fb),
-        "threads": _threads(fb[0], subhook, points, question, tags, sources),
+        "threads": _threads(fb[0], subhook, points, question, tags, sources, region),
         "tiktok_script": {
             "hook": _clean_line(raw.get("tiktok_hook")) or hook,
             "points": [p[1] for p in points[:3]],
@@ -513,20 +565,21 @@ def pack_replies(blocks: List[str]) -> List[str]:
 
 
 def _threads(hook_line: str, subhook: str, points, question: str,
-             tags: List[str], sources: List[str]) -> List[str]:
+             tags: List[str], sources: List[str], region: Optional[str] = None) -> List[str]:
     """The Facebook post as a Threads thread (500 characters a post): the main
-    post (hook, date, the headlines that fit, the THREADS_TOPIC tag; Threads turns
-    only one hashtag into a topic), then replies with each story's ↳ details and
-    💡 line, then the question / disclaimer / sources / hashtags."""
-    head = [hook_line] + ([subhook] if subhook else []) + ["", post_date_line()]
-    topic = topic_tag(config.THREADS_TOPIC)
+    post (hook, date, the headlines that fit, the THREADS_TOPIC tag (the region's);
+    Threads turns only one hashtag into a topic), then replies with each story's
+    ↳ details and 💡 line, then the question / disclaimer / sources / hashtags."""
+    date_line = post_date_line(region)
+    head = [hook_line] + ([subhook] if subhook else []) + ["", date_line]
+    topic = topic_tag(_profile(region)["topic"])
     tail = ["", "\U0001f447 " + _TH_MORE.format(len(points))] + ([topic] if topic else tags[:1])
     titles = ["{} {}".format(_NUM_EMOJI[n], p[1]) for n, p in enumerate(points)]
     while titles and _tlen("\n".join(head + titles + tail)) > _THREADS_MAX:
         titles.pop()
     main = "\n".join(head + titles + tail)
     if _tlen(main) > _THREADS_MAX:  # very long hook: drop the subhook, then cut
-        main = _cut("\n".join([hook_line, "", post_date_line()] + tail), _THREADS_MAX)
+        main = _cut("\n".join([hook_line, "", date_line] + tail), _THREADS_MAX)
 
     blocks = []
     for n, point in enumerate(points):
@@ -555,32 +608,34 @@ def _story_block(i: int, st: Dict) -> str:
     return head + ("RSS description: " + snippet + "\n" if snippet else "")
 
 
-def _social_prompt() -> str:
+def _social_prompt(region: Optional[str] = None) -> str:
     return SOCIAL_PROMPT.format(
         lang=config.AI_SOCIAL_LANG, n_points=_points_wanted(),
-        icons=", ".join(_ICONS))
+        icons=", ".join(_ICONS), pick_rules=_profile(region)["pick"])
 
 
-def build_social(news: Dict) -> Optional[Dict]:
+def build_social(news: Dict, region: Optional[str] = None) -> Optional[Dict]:
     """Only the social post (Facebook text + TikTok parts) from the given news,
-    for jobs/fb_post.py: one small Gemini request (no brief / summaries), and a
-    second one when that answer is missing or unusable. None without a key or
-    when both fail. The result also has "model"."""
+    for jobs/fb_post.py (the 07:30 post, or with `region` a regional one): one
+    small Gemini request (no brief / summaries), and a second one when that
+    answer is missing or unusable. None without a key or when both fail. The
+    result also has "model"."""
     key = config.GEMINI_API_KEY
     if not key:
         print("[ai_news] GEMINI_API_KEY not set; no social post.")
         return None
-    stories = _prepare_stories(news)
+    profile = _profile(region)
+    stories = _prepare_stories(news, profile["stories"], profile["per_feed"])
     if not stories:
         print("[ai_news] no news stories; no social post.")
         return None
     prompt = SOCIAL_ONLY_PROMPT.format(
-        social=_social_prompt(),
+        social=_social_prompt(region),
         stories="\n".join(_story_block(i + 1, st) for i, st in enumerate(stories)))
     for attempt in (1, 2):
         out, model = _ask(key, prompt)
         if isinstance(out, dict):
-            got = _social(_social_in_lang(key, model, out.get("social", out)), stories)
+            got = _social(_social_in_lang(key, model, out.get("social", out)), stories, region)
             if got:
                 got["model"] = model
                 return got
@@ -588,12 +643,15 @@ def build_social(news: Dict) -> Optional[Dict]:
     return None
 
 
-def _prepare_stories(news: Dict) -> List[Dict]:
-    """Today's top stories (the email's Top News ranking), each with its
-    article text when it can be read (basis "article") or else "headline"."""
+def _prepare_stories(news: Dict, n: Optional[int] = None,
+                     per_feed: Optional[int] = None) -> List[Dict]:
+    """Today's top `n` stories (default AI_NEWS_STORIES; the email's Top News
+    ranking, at most `per_feed` from one feed when given), each with its article
+    text when it can be read (basis "article") or else "headline"."""
     from .notify import top_news  # same ranking as the email's Top News
     # reserved world / crypto stories land inside the detailed top 10
-    stories = top_news(news, config.AI_NEWS_STORIES, reserve_within=config.AI_NEWS_DETAILED)
+    stories = top_news(news, n or config.AI_NEWS_STORIES, reserve_within=config.AI_NEWS_DETAILED,
+                       **({"per_feed_max": per_feed} if per_feed else {}))
     if not stories:
         return []
 

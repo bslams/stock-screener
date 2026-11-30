@@ -195,6 +195,38 @@ TOPIC_TAGS = _get("TOPIC_TAGS", "#ข่าวการลงทุน #ข่�
 TOPIC_THREADS_TOPIC = _get("TOPIC_THREADS_TOPIC", "ข่าวการลงทุน")  # Thai for "investment news"
 TOPIC_LOOKBACK_HOURS = _get_int("TOPIC_LOOKBACK_HOURS", 24)  # headlines from this many hours
 TOPIC_MIN_SOURCES = _get_int("TOPIC_MIN_SOURCES", 2)  # no post when no topic has this many publishers
+# Asia + Europe news post (jobs/fb_post.py --region asia; .github/workflows/asia_post.yml, every
+# day 17:30 Thai time via QStash): the top news of Asia (closed) and Europe (trading), same layout
+# as the 07:30 post, from the ASIA_*_RSS / EUROPE_*_RSS feeds below.
+ASIA_SERIES = _get("ASIA_SERIES", "สรุปข่าวการลงทุนเอเชีย-ยุโรป")  # Thai for "Asia-Europe investment news summary"
+ASIA_TAGS = _get("ASIA_TAGS", "#ข่าวการลงทุน #หุ้นเอเชีย #หุ้นยุโรป #ตลาดหุ้นโลก #AsiaMarkets #EuropeMarkets")
+ASIA_THREADS_TOPIC = _get("ASIA_THREADS_TOPIC", "ตลาดหุ้นโลก")  # Thai for "world stock markets"
+ASIA_LOOKBACK_HOURS = _get_int("ASIA_LOOKBACK_HOURS", 18)  # 17:30 back to the evening before
+ASIA_STORIES = _get_int("ASIA_STORIES", 30)  # top stories the AI picks the post's points from
+ASIA_PER_SOURCE = _get_int("ASIA_PER_SOURCE", 15)  # most popular stories taken from each feed
+ASIA_CNBC_RSS = _get("ASIA_CNBC_RSS", "https://www.cnbc.com/id/19832390/device/rss/rss.html")
+ASIA_SCMP_RSS = _get("ASIA_SCMP_RSS", "https://www.scmp.com/rss/92/feed")  # SCMP Business
+ASIA_GOOGLE_RSS = _get(
+    "ASIA_GOOGLE_RSS",
+    "https://news.google.com/rss/search?q=(%22Asian+markets%22+OR+%22Asian+shares%22+OR+Nikkei"
+    "+OR+%22Hang+Seng%22+OR+%22China+stocks%22+OR+Kospi+OR+%22Bank+of+Japan%22+OR+PBOC+OR+yuan"
+    "+OR+%22Bank+of+Thailand%22+OR+%22Thai+baht%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+)
+EUROPE_CNBC_RSS = _get("EUROPE_CNBC_RSS", "https://www.cnbc.com/id/19794221/device/rss/rss.html")
+# Reuters market news (mostly Europe, some Asia / global; the AI drops the US ones)
+EUROPE_REUTERS_RSS = _get(
+    "EUROPE_REUTERS_RSS",
+    "https://news.google.com/rss/search?q=site:reuters.com+(Europe+OR+euro+OR+ECB+OR+Britain"
+    "+OR+Germany+OR+France)+(stocks+OR+shares+OR+economy+OR+bonds+OR+inflation)+when:1d"
+    "&hl=en-US&gl=US&ceid=US:en",
+)
+EUROPE_DW_RSS = _get("EUROPE_DW_RSS", "https://rss.dw.com/rdf/rss-en-bus")  # DW Business
+EUROPE_GOOGLE_RSS = _get(
+    "EUROPE_GOOGLE_RSS",
+    "https://news.google.com/rss/search?q=(%22European+stocks%22+OR+%22European+shares%22"
+    "+OR+%22Stoxx+600%22+OR+%22FTSE+100%22+OR+%22DAX+index%22+OR+ECB+OR+%22Bank+of+England%22"
+    "+OR+%22euro+zone%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+)
 # Weekly "proof by numbers" post (jobs/proof_post.py; .github/workflows/proof_post.yml, Monday
 # 08:30 Thai time via QStash): one market belief tested with Yahoo Finance history.
 PROOF_SERIES = _get("PROOF_SERIES", "บทเรียนจากสถิติในตลาดหุ้นที่ผ่านมา")  # Thai for "lessons from past market statistics"

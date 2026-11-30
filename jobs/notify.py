@@ -896,16 +896,17 @@ def story_category(title: str, feed_category: str) -> str:
 
 
 def _outlet(feed: str) -> str:
-    """'CNBC World' / 'Investing.com Crypto' -> the outlet, so one newsroom's
-    two feeds count as one source when ranking by coverage."""
-    return re.sub(r"\s+(World|Crypto)$", "", feed or "")
+    """'CNBC World' / 'Investing.com Crypto' / 'CNBC Asia' -> the outlet, so one
+    newsroom's feeds count as one source when ranking by coverage."""
+    return re.sub(r"\s+(World|Crypto|Asia|Europe)$", "", feed or "")
 
 
-def top_news(news: Dict, n: int, reserve_within: Optional[int] = None) -> list:
+def top_news(news: Dict, n: int, reserve_within: Optional[int] = None,
+             per_feed_max: int = NEWS_PER_FEED) -> list:
     """The `n` biggest stories across every source. Near-duplicate headlines
     are merged into one story; stories are ranked by how many different outlets
     carried them, then by keyword popularity (news.json). At most
-    NEWS_PER_FEED stories from the same feed and NEWS_PER_THEME per theme
+    per_feed_max stories from the same feed and NEWS_PER_THEME per theme
     (a word in NEWS_THEME_MIN+ headlines today, e.g. "tariff", or for broad
     words like "trump" a pair of such words); a story left out for its theme
     is listed under the kept story's "related" instead.
@@ -949,7 +950,7 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None) -> list:
     picked, per_feed, per_theme = [], {}, {}
     for st in stories:
         st["hot"] = {w for w in st["words"] if freq[w] >= NEWS_THEME_MIN and w not in _THEME_SKIP}
-        if per_feed.get(st["feed"], 0) >= NEWS_PER_FEED:
+        if per_feed.get(st["feed"], 0) >= per_feed_max:
             continue
         # its theme already has its places: fold it into the closest kept story
         full = {w for w in st["hot"]

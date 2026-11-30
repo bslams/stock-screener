@@ -118,6 +118,19 @@ FEED_CATEGORY = {
     "CoinDesk": "crypto",
 }
 
+# Feeds of the Asia + Europe post (jobs/fb_post.py --region asia, 17:30 Thai time).
+# Google News headlines carry their publisher (Reuters, Nikkei...), so they rank
+# by how many outlets covered a story like the other feeds.
+ASIA_FEEDS = [
+    ("CNBC Asia", config.ASIA_CNBC_RSS),
+    ("SCMP", config.ASIA_SCMP_RSS),
+    ("Google News Asia", config.ASIA_GOOGLE_RSS),
+    ("CNBC Europe", config.EUROPE_CNBC_RSS),
+    ("Google News Reuters", config.EUROPE_REUTERS_RSS),
+    ("DW", config.EUROPE_DW_RSS),
+    ("Google News Europe", config.EUROPE_GOOGLE_RSS),
+]
+
 # Alternate feed per source, used when the primary returns no items.
 FEED_FALLBACKS = {
     "Yahoo Finance": config.YAHOO_FALLBACK_RSS,
@@ -211,10 +224,11 @@ def _scoring_title(title: str, source: str) -> str:
     return title
 
 
-def _build_popularity_index(lookback_hours: int) -> Dict[str, int]:
-    """Document-frequency of keywords across many feeds = 'trending' strength."""
+def _build_popularity_index(lookback_hours: int, feeds=None) -> Dict[str, int]:
+    """Document-frequency of keywords across many feeds (default POPULARITY_FEEDS)
+    = 'trending' strength."""
     df: Dict[str, int] = {}
-    for name, url in POPULARITY_FEEDS:
+    for name, url in feeds or POPULARITY_FEEDS:
         try:
             feed = _parse_feed(url)
         except Exception:  # noqa: BLE001
@@ -310,18 +324,22 @@ def fetch_feed(url: str, source: str, limit: int,
     return items
 
 
-def gather_news() -> Dict:
+def gather_news(feeds=None, lookback=None, per_source=None) -> Dict:
+    """News of the feeds (default NAMED_FEEDS) from the last `lookback` hours
+    (default NEWS_LOOKBACK_HOURS), each feed's `per_source` (default
+    NEWS_PER_SOURCE) most popular stories."""
     _ensure_nltk()
-    lookback = config.NEWS_LOOKBACK_HOURS
-    df = _build_popularity_index(lookback)
+    lookback = lookback or config.NEWS_LOOKBACK_HOURS
+    per_source = per_source or config.NEWS_PER_SOURCE
+    df = _build_popularity_index(lookback, feeds)
 
     sections = []
-    for name, url in NAMED_FEEDS:
-        items = fetch_feed(url, name, config.NEWS_PER_SOURCE, df, lookback)
+    for name, url in feeds or NAMED_FEEDS:
+        items = fetch_feed(url, name, per_source, df, lookback)
         fallback = FEED_FALLBACKS.get(name)
         if not items and fallback:
             print("[news] {} feed empty; using fallback feed.".format(name))
-            items = fetch_feed(fallback, name, config.NEWS_PER_SOURCE, df, lookback,
+            items = fetch_feed(fallback, name, per_source, df, lookback,
                                strip_suffix=" - " + name)
         sections.append({"source": name, "category": FEED_CATEGORY.get(name, "stocks"),
                          "items": items})
