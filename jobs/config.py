@@ -195,6 +195,13 @@ TOPIC_TAGS = _get("TOPIC_TAGS", "#ข่าวการลงทุน #ข่�
 TOPIC_THREADS_TOPIC = _get("TOPIC_THREADS_TOPIC", "ข่าวการลงทุน")  # Thai for "investment news"
 TOPIC_LOOKBACK_HOURS = _get_int("TOPIC_LOOKBACK_HOURS", 24)  # headlines from this many hours
 TOPIC_MIN_SOURCES = _get_int("TOPIC_MIN_SOURCES", 2)  # no post when no topic has this many publishers
+# The 16:00 topic told as a ~60 s story video (jobs/topic_video.py): facts only, without
+# the post's view. Its own label (the Reel's date line); the voice speed (empty: VIDEO_TTS_SPEED).
+TOPIC_VIDEO_SERIES = _get("TOPIC_VIDEO_SERIES", "เล่าข่าว")  # Thai for "the news, told"
+TOPIC_VIDEO_SPEED = _get("TOPIC_VIDEO_SPEED", "")
+# What the day's 16:00 post is on Facebook: all (the post + Reel + Story), post,
+# reel, story or reel_story (the video only). Threads always gets the text post.
+TOPIC_OUTPUT = _get("TOPIC_OUTPUT", "all")
 # Asia + Europe news post (jobs/fb_post.py --region asia; .github/workflows/asia_post.yml, every
 # day 17:30 Thai time via QStash): the top news of Asia (closed) and Europe (trading), same layout
 # as the 07:30 post, from the ASIA_*_RSS / EUROPE_*_RSS feeds below.

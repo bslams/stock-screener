@@ -204,10 +204,12 @@ def _tts_one(key: str, text: str, models: List[str]) -> Tuple[Optional[np.ndarra
             except (KeyError, IndexError, ValueError) as exc:
                 print("[market_video] TTS answer unusable ({}): {}".format(model, exc))
                 break
-            # Thai is read at about 15 letters a second: a clip far longer than that
-            # has extra speech in it (a repeat, words that aren't in the text)
+            # Thai is read at about 14 letters a second: a clip far longer than that
+            # has extra speech in it (a repeat, words that aren't in the text), one
+            # far shorter was cut off (it happens: 6 s for 700 letters)
             letters = len(re.sub(r"\s", "", text))
-            if len(pcm) < _RATE // 2 or len(_trim(pcm)) / _RATE > max(4.0, letters / 7.0):
+            spoken = len(_trim(pcm)) / _RATE
+            if len(pcm) < _RATE // 2 or spoken > max(4.0, letters / 7.0) or spoken < letters / 30.0:
                 print("[market_video] TTS clip of {:.1f}s for {} letters looks wrong ({}); next model".format(
                     len(pcm) / _RATE, letters, model))
                 break

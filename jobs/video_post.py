@@ -223,11 +223,18 @@ def main(argv=None) -> int:
                   "--allow-silent posts it anyway.")
             return 1
         print("[video_post] no voice-over (text-to-speech quota used up?); posting it silent")
+    return 1 if publish(todo, got, line) or failed else 0
 
+
+def publish(todo: List[str], got: dict, line: str, done: Optional[List[str]] = None) -> bool:
+    """Post the video (got: "video", "story", "caption") to each of `todo`; True when
+    one of them failed. A Story goes up only after its Reel (when both are to do).
+    `done` (when given) gets the names of the ones posted."""
+    failed = False
+    done = [] if done is None else done
     steps = {"reel": lambda: post_reel(got["video"], got["caption"]),
              "story": lambda: post_story(got["story"]),
              "tiktok": lambda: tt.publish(got["video"], got["caption"], line)}
-    done = []
     for name in todo:
         if name == "story" and "reel" in todo and "reel" not in done:
             # a Story without its Reel would go up again with the next run's Reel
@@ -250,7 +257,7 @@ def main(argv=None) -> int:
             continue
         done.append(name)
         print("[video_post] {}: posted: {}".format(_NAMES[name], link))
-    return 1 if failed else 0
+    return failed
 
 
 if __name__ == "__main__":

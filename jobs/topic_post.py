@@ -51,8 +51,19 @@ Usage:
     python -m jobs.topic_post --force    # publish even if today's post is up
     python -m jobs.topic_post --url URL  # post this article now
     python -m jobs.topic_post --topic "Nvidia earnings"   # post the story about it now
+    python -m jobs.topic_post --save-parts F  # also save the post's facts for the video
+                                              # (jobs/topic_video.py; the AI's view left out)
+    python -m jobs.topic_post --output reel   # what the day's post is on Facebook (TOPIC_OUTPUT):
+                                              # all / post / reel / story / reel_story
+
+What goes on Facebook (--output, else TOPIC_OUTPUT; the day's post only, an on-demand
+post is always the text post): "all" (default) the text post and the video (Reel +
+Story), "post" the post only (card image + text), "reel" / "story" / "reel_story" the video only
+(jobs/topic_video.py posts it, and then keeps the topic in Upstash Redis, RECENT_KEY,
+since no text post on the Page tells it was posted). Threads always gets the text post.
 """
 import argparse
+import json
 import re
 import sys
 from collections import Counter
@@ -62,7 +73,7 @@ from urllib.parse import urlparse
 
 import requests
 
-from . import ai_news as ai, config, fb_post, news, post_card
+from . import ai_news as ai, config, fb_post, news, post_card, redis_store
 from .movers_post import _tags
 
 _TH_WHAT = "เกิดอะไรขึ้น"                                  # "what happened"
@@ -288,22 +299,63 @@ def topics(heads: List[Dict]) -> List[Dict]:
     return out
 
 
-def posted_titles() -> List[str]:
-    """The original headlines of the Page's recent topic posts (Facebook), so a
-    topic isn't posted again on the next days. [] when it can't be read."""
-    if not (config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN):
-        print("[topic_post] Facebook not set; recent topics not checked")
+OUTPUTS = ("all", "post", "reel", "story", "reel_story")   # what the day's post is on Facebook
+VIDEO_ONLY = ("reel", "story", "reel_story")                 # ... without the text post
+RECENT_KEY = "stock-screener:topic-recent"   # the original headlines of recent video-only topics
+
+
+def output_mode(given: Optional[str] = None) -> str:
+    """--output, else TOPIC_OUTPUT, else "all"; raises ValueError when unknown."""
+    out = (given or str(config.TOPIC_OUTPUT or "") or "all").strip().lower()
+    if out not in OUTPUTS:
+        raise ValueError("TOPIC_OUTPUT must be one of {}: {!r}".format(" / ".join(OUTPUTS), out))
+    return out
+
+
+def recent_titles() -> List[str]:
+    """The original headlines kept in Redis (the days without a text post on
+    Facebook), newest first; [] when Redis isn't set or can't be read."""
+    if not redis_store.is_configured():
         return []
+    try:
+        got = redis_store.get_json(RECENT_KEY)
+    except (redis_store.RedisError, requests.RequestException, ValueError) as exc:
+        print("[topic_post] reading the recent topics from Redis failed ({})".format(type(exc).__name__))
+        return []
+    return [str(t) for t in got] if isinstance(got, list) else []
+
+
+def remember_title(title: str) -> None:
+    """Keep a posted topic's original headline in Redis (the last 30, for 30 days)."""
+    if not redis_store.is_configured():
+        print("[topic_post] Upstash Redis not set; this topic may be posted again on the next days")
+        return
+    title = title.replace('"', "'")
+    try:
+        redis_store.set_json(RECENT_KEY, ([title] + [t for t in recent_titles() if t != title])[:30],
+                             ex=30 * 86400)
+    except (redis_store.RedisError, requests.RequestException) as exc:
+        print("[topic_post] saving the topic in Redis failed ({})".format(type(exc).__name__))
+
+
+def posted_titles() -> List[str]:
+    """The original headlines of the Page's recent topic posts (Facebook) and of the
+    recent topics kept in Redis, so a topic isn't posted again on the next days.
+    [] when they can't be read."""
+    kept = recent_titles()
+    if not (config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN):
+        print("[topic_post] Facebook not set; recent topics on the Page not checked")
+        return kept
     try:
         r = requests.get("{}/{}/posts".format(fb_post.GRAPH_URL, config.FACEBOOK_PAGE_ID),
                          params={"fields": "message", "limit": 25,
                                  "access_token": config.FACEBOOK_PAGE_ACCESS_TOKEN}, timeout=30)
         r.raise_for_status()
     except requests.RequestException as exc:
-        print("[topic_post] reading the Page's posts failed ({}); recent topics not checked".format(
+        print("[topic_post] reading the Page's posts failed ({}); recent topics on the Page not checked".format(
             type(exc).__name__))
-        return []
-    out = []
+        return kept
+    out = list(kept)
     for post in r.json().get("data") or []:
         m = re.search(r"{}: \"(.+?)\"".format(_TH_ORIGINAL), post.get("message") or "")
         if m:
@@ -541,11 +593,22 @@ _SENTENCE_END = re.compile(r"(?:(?<=[.!?])|(?<=[.!?][\"\u201d\u2019]))\s+(?=[\"\
 _ABBREV = re.compile(r"(?:\b(?:[A-Z]\.){1,3}|\b(?:Mr|Mrs|Ms|Dr|Inc|Corp|Co|Ltd|Jr|Sr|St|vs|No|Gov|Sen|Rep|Gen|"
                      r"Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec)\.)$")
 _MIN_EXCERPT, _MAX_EXCERPT = 50, 80  # words of the translated opening (at least 12)
+# A newsletter's or show's opening line, not news: "Hello, this is Leonie Kidd with
+# today's edition of Morning Squawk.", "Good morning.", "Welcome to ...", "You're reading
+# ...", "Sign up here ...". Left out at the start of an excerpt.
+_OPENER = re.compile(
+    r"^(?i:(?:hello|hi|hey)[,!.]|good (?:morning|afternoon|evening|day)\b|welcome (?:to|back)\b|"
+    r"greetings\b|(?:you're|you are) (?:reading|watching|listening)\b)|"
+    # "this is Leonie Kidd with": a name (capitalised words), then with / from / for / and
+    r"\b(?i:this is|i'm|i am) [A-Z][a-z'-]+(?: [A-Z][a-z'-]+){1,3},? (?i:with|from|for|and)\b|"
+    r"(?i:\b(?:today's|this week's|this morning's|tonight's) (?:edition|issue|newsletter|briefing|episode)\b|"
+    r"\b(?:newsletter|sign up|subscribe)\b)")
 
 
 def _excerpt(text: str, starts=None, goes_on=None) -> str:
     """The text's first 2-3 whole sentences (about 50-80 words), without a dateline
-    ("NEW YORK, Nov 28 (Reuters) -"); "" when it has no usable sentence. With
+    ("NEW YORK, Nov 28 (Reuters) -") or a newsletter's greeting ("Hello, this is ...
+    with today's edition of ..."); "" when it has no usable sentence. With
     `starts`: from the first sentence it accepts ("" when none), then only the
     next sentences `goes_on` accepts (one story's part of a market wrap)."""
     text = _DATELINE.sub("", re.sub(r"\s+", " ", text or "").strip())
@@ -555,6 +618,8 @@ def _excerpt(text: str, starts=None, goes_on=None) -> str:
             parts[-1] += " " + p
         else:
             parts.append(p)
+    while parts and _OPENER.search(parts[0]):
+        parts.pop(0)   # the greeting, not the news
     if starts:
         first = next((i for i, p in enumerate(parts) if starts(p)), None)
         if first is None:
@@ -833,6 +898,23 @@ def build_post(got: Dict, source: Dict, picked: bool = False) -> Dict:
     return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(replies)}
 
 
+def save_parts(path: str, got: Dict, source: Dict, picked: bool) -> None:
+    """The post's facts for the video (jobs/topic_video.py): the headline, the
+    translation, the key points, background and what to watch, and the source.
+    The AI's view (upside / risk / impact) and the question are left out: the
+    video tells the facts only."""
+    parts = {"day": datetime.now(timezone(timedelta(hours=7))).date().isoformat(), "picked": picked,
+             "model": got.get("model"),
+             "source": {k: source.get(k) or "" for k in ("title", "publisher", "link", "excerpt")}}
+    parts.update({k: got.get(k) or ([] if k in ("points", "hashtags", "hashtags_en") else "")
+                  for k in ("headline", "what", "points", "background", "watch", "hashtags", "hashtags_en")})
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(parts, f, ensure_ascii=False)
+    except OSError as exc:
+        print("[topic_post] can't save the pieces for the video: {}".format(exc))
+
+
 def _show_topics(ranked: List[Dict], most: int = 8) -> None:
     for n, t in enumerate(ranked[:most], 1):
         print("{:>2}. score {}: {} publishers, {} headlines [{}]\n    {} ({})\n    {}".format(
@@ -848,6 +930,11 @@ def main(argv=None) -> int:
                     help="post even if today's post (with --url / --topic: this article) is already up")
     ap.add_argument("--url", default="", help="post this article now (on demand)")
     ap.add_argument("--topic", default="", help="post the story about these words now (on demand)")
+    ap.add_argument("--save-parts", metavar="FILE",
+                    help="also save the post's facts (JSON) for the video (jobs/topic_video.py)")
+    ap.add_argument("--output", choices=OUTPUTS, default=None,
+                    help="the day's post on Facebook: all / post (with the post) or reel / story / "
+                         "reel_story (the video only); default TOPIC_OUTPUT, else all")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     url, query = args.url.strip(), args.topic.strip()
@@ -855,6 +942,16 @@ def main(argv=None) -> int:
         print("[topic_post] --url must start with http:// or https://: {!r}".format(url[:100]))
         return 1
     on_demand = bool(url or query)
+    try:
+        output = output_mode(args.output)
+    except ValueError as exc:
+        print("[topic_post] {}".format(exc))
+        return 1
+    # the day's post as a video only: no text post on Facebook (Threads still gets it)
+    video_only = not on_demand and output in VIDEO_ONLY
+    if video_only:
+        print("[topic_post] output {}: no text post on Facebook (jobs/topic_video.py posts "
+              "the video)".format(output))
 
     todo, failed = [], False
     if not (args.dry_run or args.topics):
@@ -863,7 +960,11 @@ def main(argv=None) -> int:
         # on-demand post isn't the day's post: only the settings are checked.
         todo, failed = fb_post.platforms(args.force or on_demand, _TH_VIEW,
                                          day=datetime.now(timezone(timedelta(hours=7))).date())
-        if not todo:
+        if video_only:
+            todo = [t for t in todo if t != "Facebook"]
+        # video only: on even with no text post to publish, for the video's facts
+        # (the video has its own repeat check)
+        if not todo and not video_only:
             print("[topic_post] nothing to post")
             return 1 if failed else 0
 
@@ -903,11 +1004,17 @@ def main(argv=None) -> int:
         print("[topic_post] the AI gave no usable post; nothing posted")
         return 1
     post = build_post(got, source, picked=on_demand)
+    if args.save_parts:
+        save_parts(args.save_parts, got, source, on_demand)
     image = card(got, source, picked=on_demand)
     print("[topic_post] image: {}".format(image or "none (text only)"))
     if args.dry_run:
-        fb_post.show(post["facebook"], post["threads"], "dry run ({}); this would be posted".format(got["model"]))
+        fb_post.show("" if video_only else post["facebook"], post["threads"],
+                     "dry run ({}); this would be posted".format(got["model"]))
         return 0
+    if not todo:   # video only, Threads already up or not set
+        print("[topic_post] no text post to publish; the video's facts are saved")
+        return 1 if failed else 0
     return 1 if fb_post.publish(todo, post["facebook"], post["threads"], got["model"],
                                 image=image) or failed else 0
 
