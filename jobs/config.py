@@ -200,6 +200,11 @@ TOPIC_MIN_SOURCES = _get_int("TOPIC_MIN_SOURCES", 2)  # no post when no topic ha
 PROOF_SERIES = _get("PROOF_SERIES", "บทเรียนจากสถิติในตลาดหุ้นที่ผ่านมา")  # Thai for "lessons from past market statistics"
 PROOF_TAGS = _get("PROOF_TAGS", "#บทเรียนจากสถิติ #ความรู้การลงทุน #หุ้นอเมริกา #SP500 #Investing #MarketHistory")
 PROOF_THREADS_TOPIC = _get("PROOF_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
+# On-demand question post (jobs/ask_post.py; .github/workflows/ask_post.yml, run by hand with the
+# question): an investor question answered with Yahoo Finance history.
+ASK_SERIES = _get("ASK_SERIES", "ไขข้อสงสัยการลงทุนด้วยข้อมูลจริง")  # Thai for "investing questions answered with real data"
+ASK_TAGS = _get("ASK_TAGS", "#ไขข้อสงสัยการลงทุน #ความรู้การลงทุน #วิเคราะห์ด้วยข้อมูล #Investing #MarketData")
+ASK_THREADS_TOPIC = _get("ASK_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.

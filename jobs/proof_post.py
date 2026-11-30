@@ -1972,8 +1972,9 @@ def _numbers_ok(text: str, allowed: set) -> bool:
     return True
 
 
-def ask_ai(st: Dict) -> Optional[Dict]:
-    """The AI's hook, insights, takeaway and question, or None."""
+def ask_ai(st: Dict, prompt_text: str = "") -> Optional[Dict]:
+    """The AI's hook, insights, takeaway and question, or None. `prompt_text`:
+    another post's prompt with the same fields (default PROOF_PROMPT)."""
     key = config.GEMINI_API_KEY
     if not key:
         print("[{}] GEMINI_API_KEY not set; the post has the study's own text only".format(WHO))
@@ -1981,7 +1982,7 @@ def ask_ai(st: Dict) -> Optional[Dict]:
     examples = example_lines(st.get("example") or [])
     own = "\n".join([st["question"], st["answer"]] + st["method"] + st["results"] + examples + st["limits"])
     allowed = set(_NUM.findall(own))
-    prompt = PROOF_PROMPT.format(
+    prompt = (prompt_text or PROOF_PROMPT).format(
         lang=config.AI_SOCIAL_LANG, icons=", ".join(ai._ICONS), question=st["question_en"],
         method="\n".join("- " + x for x in st["method"]), results="\n".join("- " + x for x in st["results"]),
         answer=st["answer"], limits="\n".join("- " + x for x in st["limits"]),
@@ -2031,6 +2032,13 @@ def date_line(day: date) -> str:
     return "{} {}".format(_ICON, config.PROOF_SERIES)
 
 
+def proof_look() -> Dict:
+    """The fixed parts of a proof post; jobs/ask_post.py passes its own."""
+    return {"prompt": PROOF_PROMPT, "line": "{} {}".format(_ICON, config.PROOF_SERIES), "series": config.PROOF_SERIES,
+            "tags": config.PROOF_TAGS, "topic": config.PROOF_THREADS_TOPIC, "method": _TH_METHOD,
+            "results": _TH_RESULTS, "limits": _TH_LIMITS, "take": _TH_TAKE, "follow": _TH_FOLLOW, "more": _TH_MORE}
+
+
 def _chunks(lines: List[str]) -> List[str]:
     """Lines joined into Threads posts of at most 500 characters (a long line is cut)."""
     out = []
@@ -2043,18 +2051,19 @@ def _chunks(lines: List[str]) -> List[str]:
     return out
 
 
-def build_post(day: date, st: Dict) -> Dict:
-    got = ask_ai(st) or {}
+def build_post(day: date, st: Dict, look: Optional[Dict] = None) -> Dict:
+    look = look or proof_look()
+    got = ask_ai(st, look["prompt"]) or {}
     if got.get("hook"):
         hook, subhook = "{} {}".format(got["hook_icon"], got["hook"]), got.get("subhook") or ""
     else:
         hook, subhook = "\U0001f9ea " + st["question"], ""
     insights, takeaway, question = got.get("insights") or [], got.get("takeaway") or "", got.get("question") or ""
-    line = date_line(day)
+    line = look["line"]
     bullets = lambda xs: ["• " + x for x in xs]  # noqa: E731
     src = "{}: {}".format(ai._TH_SOURCES, st["source"])
     tags = []
-    op._tags(str(config.PROOF_TAGS).split(), 6, tags)
+    op._tags(str(look["tags"]).split(), 6, tags)
     op._tags(got.get("hashtags"), 1, tags)
     op._tags(got.get("hashtags_en"), 1, tags)
 
@@ -2064,47 +2073,47 @@ def build_post(day: date, st: Dict) -> Dict:
     fb = [hook] + ([subhook] if subhook else []) + [ai._SEP, line]
     if got.get("hook"):
         fb += [ai._SEP, _TH_Q, st["question"]]
-    fb += [ai._SEP, _TH_METHOD] + bullets(st["method"])
-    fb += [ai._SEP, _TH_RESULTS] + bullets(st["results"])
+    fb += [ai._SEP, look["method"]] + bullets(st["method"])
+    fb += [ai._SEP, look["results"]] + bullets(st["results"])
     example = example_lines(st.get("example") or [])
     if example:
         fb += [ai._SEP, _TH_EXAMPLE] + example
     fb += [ai._SEP, _TH_ANSWER, st["answer"]]
     if deep:
         fb += [ai._SEP, _TH_DEEP] + deep
-    fb += [ai._SEP, _TH_LIMITS] + bullets(st["limits"])
+    fb += [ai._SEP, look["limits"]] + bullets(st["limits"])
     if takeaway:
-        fb += [ai._SEP, _TH_TAKE, takeaway]
+        fb += [ai._SEP, look["take"], takeaway]
     if question:
         fb += [ai._SEP, "\U0001f4ac " + question]
-    fb += [ai._SEP, _TH_FOLLOW, "⚠️ " + op._TH_DISCLAIMER, src]
+    fb += [ai._SEP, look["follow"], "⚠️ " + op._TH_DISCLAIMER, src]
     if tags:
         fb += [ai._SEP, " ".join(tags)]
 
     # Threads: the hook and the short answer in the main post, the rest in the replies
-    topic = ai.topic_tag(config.PROOF_THREADS_TOPIC)
-    tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
+    topic = ai.topic_tag(look["topic"])
+    tail = ["", "\U0001f447 " + look["more"]] + ([topic] if topic else tags[:1])
     head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
     main = "\n".join(head + ["✅ " + st["answer"]] + tail)
     if ai._tlen(main) > ai._THREADS_MAX:
         main = ai._cut("\n".join(head + tail), ai._THREADS_MAX)
-    blocks = _chunks([_TH_Q, st["question"], "", _TH_METHOD] + bullets(st["method"]))
-    blocks += _chunks([_TH_RESULTS] + bullets(st["results"]))
+    blocks = _chunks([_TH_Q, st["question"], "", look["method"]] + bullets(st["method"]))
+    blocks += _chunks([look["results"]] + bullets(st["results"]))
     if example:
         blocks += _chunks([_TH_EXAMPLE] + example)
     if deep:
         blocks += [ai._cut("{} {}\n{}".format(ai._NUM_EMOJI[i], t, b), ai._THREADS_MAX)
                    for i, (t, b) in enumerate(insights)]
-    blocks += _chunks([_TH_LIMITS] + bullets(st["limits"]))
-    last = "\n".join(([_TH_TAKE, takeaway, ""] if takeaway else []) + (["\U0001f4ac " + question, ""] if question else [])
-                     + [_TH_FOLLOW, "⚠️ " + op._TH_DISCLAIMER, src])
+    blocks += _chunks([look["limits"]] + bullets(st["limits"]))
+    last = "\n".join(([look["take"], takeaway, ""] if takeaway else []) + (["\U0001f4ac " + question, ""] if question else [])
+                     + [look["follow"], "⚠️ " + op._TH_DISCLAIMER, src])
     blocks.append(ai.tag_line(ai._cut(last, ai._THREADS_MAX), ([topic] if topic else []) + tags))
     return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks), "model": got.get("model")}
 
 
-def show_card(day: date, st: Dict):
+def show_card(day: date, st: Dict, series: str = ""):
     c = st["card"]
-    image = post_card.study_card(config.PROOF_SERIES, ai.th_date(day), st["question"], c["big"], c["big_label"],
+    image = post_card.study_card(series or config.PROOF_SERIES, ai.th_date(day), st["question"], c["big"], c["big_label"],
                                  c["tiles"], c["bars_title"], c["bars"], "{}: {}".format(ai._TH_SOURCES, st["source"]))
     print("[{}] image: {}".format(WHO, image or "none (text only)"))
     return image
