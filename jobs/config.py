@@ -245,8 +245,9 @@ STOCK_SERIES = _get("STOCK_SERIES", "เจาะหุ้น")  # Thai for "sto
 STOCK_TAGS = _get("STOCK_TAGS", "#ข่าวการลงทุน #เจาะหุ้น #หุ้นรายตัว")  # "investment news", "stock deep dive", "single stocks"
 STOCK_THREADS_TOPIC = _get("STOCK_THREADS_TOPIC", "เจาะหุ้น")
 
-# Weekly "proof by numbers" post (jobs/proof_post.py; .github/workflows/proof_post.yml, Monday
-# 08:30 Thai time via QStash): one market belief tested with Yahoo Finance history.
+# Weekly "proof by numbers" post (jobs/proof_post.py; .github/workflows/proof_post.yml, Sunday
+# 08:30 Thai time via QStash): one market belief tested with Yahoo Finance history. Right
+# after the post, the same run tells that study as a short video (jobs/proof_video.py).
 PROOF_SERIES = _get("PROOF_SERIES", "บทเรียนจากสถิติในตลาดหุ้นที่ผ่านมา")  # Thai for "lessons from past market statistics"
 PROOF_TAGS = _get("PROOF_TAGS", "#บทเรียนจากสถิติ #ความรู้การลงทุน #หุ้นอเมริกา #SP500 #Investing #MarketHistory")
 PROOF_THREADS_TOPIC = _get("PROOF_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"

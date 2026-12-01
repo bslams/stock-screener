@@ -1,25 +1,33 @@
-name: Proof Post (Facebook + Threads)
+name: Proof Post (Facebook + Threads, Reel)
 
 on:
   # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
   # starts late by minutes to hours). QStash calls the workflow_dispatch API
-  # every Monday at 08:30 Thailand time:
-  #   cron: CRON_TZ=Asia/Bangkok 30 8 * * 1
+  # every Sunday at 08:30 Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 30 8 * * 0
   # To change the time, update the schedule in the Upstash console
   # (QStash -> Schedules), not here.
   # Posts the week's "proof by numbers" study: one market belief tested with
   # Yahoo Finance history (a market event of the past week first, then the
   # seasonal study, else the next evergreen one). Each day is posted once (a post
-  # with the series line made that Thai day is a repeat).
+  # with the series line made that Thai day is a repeat). Then tells the study as
+  # a short video (jobs/proof_video.py): a Facebook Reel and Story, and TikTok.
+  # Each study's video goes up once.
   workflow_dispatch:
     inputs:
+      output:
+        description: "all = the post (Facebook + Threads) and the video (Reel + Story + TikTok), post = the post only, reel = the video only (of the latest Sunday's study)"
+        type: choice
+        options: [all, post, reel]
+        required: false
+        default: all
       dry_run:
-        description: "Only print the post, don't publish it"
+        description: "Only print the post / make the video, don't publish it"
         type: boolean
         required: false
         default: false
       force:
-        description: "Post even if today's post is already up"
+        description: "Post even if today's post (or this study's video) is already up"
         type: boolean
         required: false
         default: false
@@ -28,6 +36,11 @@ on:
         type: string
         required: false
         default: ""
+      allow_silent:
+        description: "Post the video even without a voice-over (voice quota used up)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -40,7 +53,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -55,6 +68,7 @@ jobs:
           pip install -r jobs/requirements.txt
 
       - name: Write the proof post and publish it
+        if: ${{ inputs.output != 'reel' }}
         env:
           # repository secret or variable (Settings -> Secrets and variables -> Actions)
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
@@ -72,5 +86,40 @@ jobs:
           INPUT_STUDY: ${{ inputs.study }}
         run: |
           python -m jobs.proof_post ${INPUT_STUDY:+--study "$INPUT_STUDY"} \
+            ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ inputs.force && '--force' || '' }}
+
+      # The study as a short video (jobs/proof_video.py): a Facebook Reel and Story,
+      # and TikTok. Runs even when the post above failed; skips where the video is up.
+      - name: Make the proof video and post it (Reel, Story, TikTok)
+        if: ${{ !cancelled() && inputs.output != 'post' }}
+        env:
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          PROOF_SERIES: ${{ vars.PROOF_SERIES }}
+          PROOF_TAGS: ${{ vars.PROOF_TAGS }}
+          # optional: voice (default Charon), speed (default 1.5), TTS model
+          VIDEO_TTS_VOICE: ${{ vars.VIDEO_TTS_VOICE }}
+          VIDEO_TTS_SPEED: ${{ vars.VIDEO_TTS_SPEED }}
+          VIDEO_TTS_MODEL: ${{ vars.VIDEO_TTS_MODEL }}
+          # TikTok (skipped while empty); refreshed tokens and the repeat marks in Upstash Redis
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+          INPUT_STUDY: ${{ inputs.study }}
+        run: |
+          # the runner has Google Chrome; ffmpeg from pip when the image has none
+          command -v ffmpeg >/dev/null || pip install imageio-ffmpeg
+          python -m jobs.proof_video ${INPUT_STUDY:+--study "$INPUT_STUDY"} \
+            --out "$RUNNER_TEMP/video/proof.mp4" \
+            ${{ (inputs.allow_silent || vars.VIDEO_ALLOW_SILENT == 'on') && '--allow-silent' || '' }} \
             ${{ inputs.dry_run && '--dry-run' || '' }} \
             ${{ inputs.force && '--force' || '' }}

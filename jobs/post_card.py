@@ -166,6 +166,7 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
 .pr .r i{position:absolute;left:0;top:0;bottom:0;background:#5b8def;border-radius:0 8px 8px 0}
 .pr em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-weight:600;white-space:nowrap}
 .pr em.no{color:#ffd43b}
+.chart.up .pr .l i{background:#34d399}.chart.up .prh .a{color:#34d399}
 .take{margin-top:22px;font-size:30px;line-height:1.4;border-left:8px solid #ffd43b;padding:4px 0 4px 24px}
 .take b{color:#ffd43b;font-weight:600}
 """
@@ -363,10 +364,11 @@ def _bar_rows(bars: Sequence[Dict]) -> str:
 
 def _pair_rows(pairs: Sequence[Dict]) -> str:
     """Rows of two bars from a middle line: "left" (red, to the left) and "right"
-    (blue, to the right; None: "right_text" alone, yellow), each with its text."""
+    (blue, to the right; None: "right_text" alone, yellow), each with its text.
+    A negative value gets a stub bar (its text says the sign)."""
     e = html.escape
-    most_l = max((p["left"] for p in pairs), default=0) or 1
-    most_r = max((p["right"] or 0 for p in pairs), default=0) or 1
+    most_l = max((max(p["left"], 0) for p in pairs), default=0) or 1
+    most_r = max((max(p["right"] or 0, 0) for p in pairs), default=0) or 1
     rows = []
     for p in pairs:
         wl = max(p["left"] / most_l * 70, 0.6)
@@ -388,16 +390,46 @@ def _marked(text: str) -> str:
                    for i, t in enumerate(text.split("*")))
 
 
+# Fits the study card to whatever its numbers turn out to be: one-line texts
+# shrink until they fit their box, pair texts until they stay in their half,
+# then the headline, the closing line and the answers shrink until the chart
+# rows fit. body data-fit lists what was shrunk, data-left what still doesn't fit.
+_FIT_JS = """<script>(async()=>{try{await document.fonts.ready}catch(e){}
+const q=s=>[...document.querySelectorAll(s)],px=el=>parseFloat(getComputedStyle(el).fontSize),did=new Set();
+const shrink=(el,min,bad)=>{let s=px(el);while(bad(el)&&s>min){s-=1;el.style.fontSize=s+'px';did.add(el.className||el.tagName)}};
+const wide=el=>el.scrollWidth>el.clientWidth,rc=el=>el.getBoundingClientRect();
+const emOut=em=>em.parentElement.classList.contains('l')?rc(em).left<rc(em.parentElement).left-1:rc(em).right>rc(em.closest('.pr')).right+1;
+q('.qa small,.qa b,.br .lb,.br .vl,.pr .lb,.prh span').forEach(el=>shrink(el,14,wide));
+q('.pr em').forEach(el=>shrink(el,14,emOut));
+// lines, not scrollHeight: Thai marks above the line make every line "overflow"
+const lines=el=>{el.style.webkitLineClamp='none';el.style.display='block';const n=rc(el).height/parseFloat(getComputedStyle(el).lineHeight);
+ el.style.webkitLineClamp='';el.style.display='';return Math.round(n)};
+const h=document.querySelector('.h'),hLong=el=>lines(el)>3;if(h)shrink(h,30,hLong);
+// the rows' own heights (their line height already spaces them), not scrollHeight: a bar's
+// middle line pokes out past the last row
+const rows=document.querySelector('.bars,.pairs'),tall=()=>!!rows&&
+ [...rows.children].reduce((t,c)=>t+rc(c).height,0)>rc(rows).height+2;
+// too tall: everything a step smaller per round, down to its floor, so no one part gets tiny
+const parts=[['.take',22],['.qa span',18],['.h',32],['.qa b',56],['.qa small',22],['.chart .k',20],['.br,.pr',18]];
+let r=0;for(;r<60&&tall();r++){let any=false;for(const[s,m]of parts)q(s).forEach(el=>{const v=px(el);
+ if(v>m){el.style.fontSize=(v-1)+'px';any=true}});if(!any)break}if(r)did.add('-'+r+'px');
+q('.qa small,.qa b,.br .lb,.br .vl,.pr .lb,.prh span').forEach(el=>shrink(el,14,wide));
+const left=[...q('.qa small,.qa b,.br .lb,.br .vl,.pr .lb,.prh span').filter(wide),...q('.pr em').filter(emOut)]
+ .map(el=>el.className||el.tagName);if(tall())left.push('rows');if(h&&hLong(h))left.push('h');
+document.body.dataset.fit=[...did].join(',');document.body.dataset.left=left.join(',');})()</script>"""
+
+
 def study_card(series: str, date_text: str, headline: str, big: str, big_label: str,
                tiles: Sequence[Tuple[str, str]], bars_title: str, bars: Sequence[Dict],
                source_note: str, qa: Sequence[Tuple[str, str, str]] = (), pairs: Sequence[Dict] = (),
-               pair_heads: Tuple[str, str] = ("", ""), take: str = "") -> Optional[Path]:
+               pair_heads: Tuple[str, str] = ("", ""), pairs_up: bool = False, take: str = "") -> Optional[Path]:
     """The "proof by numbers" card: series pill, date, the question, then either
     the headline number (yellow) with its label and up to 3 tiles (label, value),
     or 2 answer boxes `qa` (question, answer, note). Then a chart titled
     `bars_title`: bars {"label", "value" (bar length; negative: to the left of a
     middle line), "text" (shown at the end), "hot" (yellow)}, or, when `pairs`
-    is given, two bars per row (see _pair_rows) under `pair_heads`. `take`: a
+    is given, two bars per row (see _pair_rows) under `pair_heads`, the left bar
+    green instead of red when `pairs_up` (a gain, not a fall). `take`: a
     closing line, *parts* in bold. None (logged) when it can't be made."""
     e = html.escape
     if not headline or not (bars or pairs):
@@ -410,9 +442,9 @@ def study_card(series: str, date_text: str, headline: str, big: str, big_label: 
         top = '<div class="big"><b>{}</b><span>{}</span></div>{}'.format(
             e(big), e(big_label), '<div class="tiles">{}</div>'.format(cells) if cells else "")
     if pairs:
-        chart = ('<div class="chart"><div class="k">{}</div><div class="prh"><span></span><span class="a">{}</span>'
+        chart = ('<div class="chart{}"><div class="k">{}</div><div class="prh"><span></span><span class="a">{}</span>'
                  '<span class="b">{}</span></div><div class="pairs">{}</div></div>').format(
-            e(bars_title), e(pair_heads[0]), e(pair_heads[1]), _pair_rows(pairs))
+            " up" if pairs_up else "", e(bars_title), e(pair_heads[0]), e(pair_heads[1]), _pair_rows(pairs))
     else:
         chart = '<div class="chart"><div class="k">{}</div><div class="bars">{}</div></div>'.format(
             e(bars_title), _bar_rows(bars))
@@ -426,10 +458,11 @@ def study_card(series: str, date_text: str, headline: str, big: str, big_label: 
     lbl = max(len(b["label"]) for b in rows)
     lbl_w = next(v for most, v in ((6, "120px"), (12, "230px"), (18, "330px"), (99, "380px")) if lbl <= most)
     val = max((len(b["text"]) for b in bars), default=0)
-    val_w = next(v for most, v in ((7, "140px"), (10, "180px"), (99, "220px")) if val <= most)
+    val_w = next(v for most, v in ((7, "140px"), (10, "180px"), (12, "220px"), (99, "290px")) if val <= most)
     big_size = next(v for most, v in ((4, "150px"), (7, "120px"), (99, "92px")) if len(big) <= most)
     page = (_page(body, source_note).replace("VAR_BIG", big_size).replace("VAR_TILES", str(max(1, len(tiles[:3]))))
-            .replace("VAR_LBLW", lbl_w).replace("VAR_VALW", val_w).replace("VAR_BF", font).replace("VAR_BH", bar_h))
+            .replace("VAR_LBLW", lbl_w).replace("VAR_VALW", val_w).replace("VAR_BF", font).replace("VAR_BH", bar_h)
+            .replace("</body>", _FIT_JS + "</body>"))
     return _make(page, "study")
 
 
