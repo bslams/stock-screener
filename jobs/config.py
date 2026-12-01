@@ -245,6 +245,20 @@ STOCK_SERIES = _get("STOCK_SERIES", "เจาะหุ้น")  # Thai for "sto
 STOCK_TAGS = _get("STOCK_TAGS", "#ข่าวการลงทุน #เจาะหุ้น #หุ้นรายตัว")  # "investment news", "stock deep dive", "single stocks"
 STOCK_THREADS_TOPIC = _get("STOCK_THREADS_TOPIC", "เจาะหุ้น")
 
+# Earnings previews (jobs/earnings_post.py; .github/workflows/earnings_post.yml, Monday to
+# Friday, hourly 09:00-15:00 Thai time via QStash): each S&P 500 company worth at least
+# EARNINGS_MIN_CAP billion dollars reporting tonight, the largest first, one an hour, at most
+# EARNINGS_MAX a day; the day's first also as a video (jobs/earnings_video.py).
+# The weekly market health check (jobs/health_post.py + jobs/health_video.py;
+# .github/workflows/health_post.yml, Monday 08:00).
+EARNINGS_SERIES = _get("EARNINGS_SERIES", "เจาะหุ้นก่อนงบ")  # Thai for "stock deep dive before its results"
+EARNINGS_MAX = _get_int("EARNINGS_MAX", 7)          # previews a day at most (09:00 to 15:00)
+EARNINGS_MIN_CAP = _get_int("EARNINGS_MIN_CAP", 50)  # market value, billion USD
+# "earnings report", "stock deep dive", "financial statements", "investment news"
+EARNINGS_TAGS = _get("EARNINGS_TAGS", "#ประกาศงบ #เจาะหุ้น #งบการเงิน #ข่าวการลงทุน")
+HEALTH_SERIES = _get("HEALTH_SERIES", "เช็กสุขภาพตลาดหุ้นสหรัฐฯ")  # Thai for "US stock market health check"
+HEALTH_TAGS = _get("HEALTH_TAGS", "#เช็กสุขภาพตลาด #หุ้นอเมริกา #SP500 #ความรู้การลงทุน #StockMarket")
+
 # Weekly "proof by numbers" post (jobs/proof_post.py; .github/workflows/proof_post.yml, Sunday
 # 08:30 Thai time via QStash): one market belief tested with Yahoo Finance history. Right
 # after the post, the same run tells that study as a short video (jobs/proof_video.py).

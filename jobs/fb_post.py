@@ -78,12 +78,12 @@ def _on_day(stamp, day) -> bool:
     return t.astimezone(timezone(timedelta(hours=7))).date() == day
 
 
-def _fb_todays_post(date_line: str, day=None) -> Optional[str]:
-    """Id of a recent Page post that has date_line (and, with `day`, was posted
-    on that Thai date), else None. Raises on an API error (then nothing is
-    posted there)."""
+def _fb_todays_post(date_line: str, day=None, limit: int = 10) -> Optional[str]:
+    """Id of one of the Page's last `limit` posts that has date_line (and, with
+    `day`, was posted on that Thai date), else None. Raises on an API error (then
+    nothing is posted there)."""
     r = requests.get("{}/{}/posts".format(GRAPH_URL, config.FACEBOOK_PAGE_ID),
-                     params={"fields": "message,created_time", "limit": 10,
+                     params={"fields": "message,created_time", "limit": limit,
                              "access_token": config.FACEBOOK_PAGE_ACCESS_TOKEN}, timeout=30)
     if r.status_code != 200:
         raise RuntimeError("reading the Page's posts failed: " + _error(r))
@@ -174,10 +174,10 @@ def _th_get(path: str, **params) -> dict:
     return r.json()
 
 
-def _th_todays_post(date_line: str, day=None) -> Optional[str]:
-    """Id of a recent Threads post that has date_line (and, with `day`, was
-    posted on that Thai date), else None."""
-    data = _th_get("{}/threads".format(config.THREADS_USER_ID), fields="text,timestamp", limit=10)
+def _th_todays_post(date_line: str, day=None, limit: int = 10) -> Optional[str]:
+    """Id of one of the last `limit` Threads posts that has date_line (and, with
+    `day`, was posted on that Thai date), else None."""
+    data = _th_get("{}/threads".format(config.THREADS_USER_ID), fields="text,timestamp", limit=limit)
     for post in data.get("data") or []:
         if date_line in (post.get("text") or "") and _on_day(post.get("timestamp"), day):
             return post.get("id")
@@ -243,10 +243,10 @@ def _th_post(texts: List[str], image_url: Optional[str] = None) -> str:
 
 
 # --- Job -------------------------------------------------------------------
-def platforms(force: bool, date_line: str, day=None):
+def platforms(force: bool, date_line: str, day=None, limit: int = 10):
     """(platforms to post to, whether a check failed). A platform is left out
-    when its settings are missing or a recent post there has date_line (and,
-    with `day`, was posted on that Thai date)."""
+    when its settings are missing or one of its last `limit` posts has date_line
+    (and, with `day`, was posted on that Thai date)."""
     checks = {
         "Facebook": (bool(config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN),
                      [k for k in ("FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_ACCESS_TOKEN")
@@ -264,7 +264,7 @@ def platforms(force: bool, date_line: str, day=None):
             todo.append(name)
             continue
         try:
-            dup = todays(date_line, day)
+            dup = todays(date_line, day, limit)
         except (RuntimeError, requests.RequestException) as exc:
             print("[fb_post] {}: {}; skipped".format(name, exc))
             failed = True

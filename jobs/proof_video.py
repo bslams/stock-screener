@@ -45,7 +45,6 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import numpy as np
-import requests
 
 from . import ai_news as ai, config, market_video as mv
 from . import outlook_post as op, proof_post as pp, topic_video as tv, video_post as vp
@@ -254,14 +253,14 @@ def _drop(slides: List[Dict], clips: Optional[List[np.ndarray]]) -> bool:
     return False
 
 
-def voice(says: List[str]) -> Tuple[Optional[List[np.ndarray]], Optional[str]]:
+def voice(says: List[str], who: str = WHO) -> Tuple[Optional[List[np.ndarray]], Optional[str]]:
     """(each slide's voice clip, model), or (None, None): one request per paragraph, all
     by one model. When a model stops partway (its daily quota runs out: on Sunday morning
     the Saturday 16:00 topic video has used 6 of its 10), the whole script is read again by
     the next model, so the voice doesn't change in the middle of the video."""
     key = config.GEMINI_API_KEY
     if not key:
-        print("[{}] GEMINI_API_KEY not set; silent video".format(WHO))
+        print("[{}] GEMINI_API_KEY not set; silent video".format(who))
         return None, None
     gap = np.zeros(int(mv._RATE * mv._GAP), dtype="<i2")
     models = list(mv.TTS_MODELS)
@@ -278,9 +277,9 @@ def voice(says: List[str]) -> Tuple[Optional[List[np.ndarray]], Optional[str]]:
         if not used:   # no model gave a voice
             break
         print("[{}] {} stopped after {} of {} paragraphs; reading it all again with the next model".format(
-            WHO, used, len(clips), len(says)))
+            who, used, len(clips), len(says)))
         models = [m for m in models if m != used]
-    print("[{}] a paragraph got no voice (text-to-speech quota used up?)".format(WHO))
+    print("[{}] a paragraph got no voice (text-to-speech quota used up?)".format(who))
     return None, None
 
 
@@ -386,10 +385,9 @@ def main(argv=None) -> int:
     mk = pp.Market(day)
     key, why = (args.study, "--study") if args.study else pp.pick(day, mk)
     print("[{}] study {} ({})".format(WHO, key, why))
-    try:
-        st = pp.STUDIES[key](mk)
-    except (RuntimeError, requests.RequestException, ValueError, KeyError) as exc:
-        print("[{}] study {} failed: {}; no video".format(WHO, key, exc))
+    st = pp.make_study(key, mk, fallback=not args.study)   # the same study as the post
+    if st is None:
+        print("[{}] no study could be made; no video".format(WHO))
         return 1
     try:
         got = make(day, st, Path(args.out), with_voice=not args.no_voice, with_ai=not args.no_ai,

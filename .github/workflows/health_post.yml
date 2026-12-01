@@ -1,0 +1,114 @@
+name: Health Check Post (Facebook + Threads, Reel)
+
+on:
+  # Scheduled externally by an Upstash QStash schedule (GitHub's own cron starts
+  # late by minutes to hours). QStash calls the workflow_dispatch API every Monday
+  # at 08:00 Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 0 8 * * 1
+  # To change the time, update the schedule in the Upstash console
+  # (QStash -> Schedules), not here.
+  # The weekly US market health check (jobs/health_post.py): breadth, the S&P 500,
+  # how far single stocks are below their peaks. Reads data/breadth.json,
+  # screener.json and markets.json (the daily 05:00 run). Then tells it as a short
+  # video (jobs/health_video.py): a Facebook Reel and Story, and TikTok.
+  workflow_dispatch:
+    inputs:
+      output:
+        description: "all = the post (Facebook + Threads) and the video (Reel + Story + TikTok), post = the post only, reel = the video only"
+        type: choice
+        options: [all, post, reel]
+        required: false
+        default: all
+      dry_run:
+        description: "Only print the post / make the video, don't publish it"
+        type: boolean
+        required: false
+        default: false
+      force:
+        description: "Post even if it is already up"
+        type: boolean
+        required: false
+        default: false
+      allow_silent:
+        description: "Post the video even without a voice-over (voice quota used up)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+# a second trigger waits for the first, then sees the post is already up
+concurrency:
+  group: health-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r jobs/requirements.txt
+
+      - name: Write the health check post and publish it
+        if: ${{ inputs.output != 'reel' }}
+        env:
+          # repository secret or variable (Settings -> Secrets and variables -> Actions)
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID || vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          HEALTH_SERIES: ${{ vars.HEALTH_SERIES }}
+          HEALTH_TAGS: ${{ vars.HEALTH_TAGS }}
+          PROOF_THREADS_TOPIC: ${{ vars.PROOF_THREADS_TOPIC }}
+        run: |
+          python -m jobs.health_post \
+            ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ inputs.force && '--force' || '' }}
+
+      # The check as a short video (jobs/health_video.py): a Facebook Reel and Story,
+      # and TikTok. Runs even when the post above failed; skips where the video is up.
+      - name: Make the health check video and post it (Reel, Story, TikTok)
+        if: ${{ !cancelled() && inputs.output != 'post' }}
+        env:
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          HEALTH_SERIES: ${{ vars.HEALTH_SERIES }}
+          HEALTH_TAGS: ${{ vars.HEALTH_TAGS }}
+          # optional: voice (default Charon), speed (default 1.5), TTS model
+          VIDEO_TTS_VOICE: ${{ vars.VIDEO_TTS_VOICE }}
+          VIDEO_TTS_SPEED: ${{ vars.VIDEO_TTS_SPEED }}
+          VIDEO_TTS_MODEL: ${{ vars.VIDEO_TTS_MODEL }}
+          # TikTok (skipped while empty); refreshed tokens and the repeat marks in Upstash Redis
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+        run: |
+          # the runner has Google Chrome; ffmpeg from pip when the image has none
+          command -v ffmpeg >/dev/null || pip install imageio-ffmpeg
+          python -m jobs.health_video --out "$RUNNER_TEMP/video/health.mp4" \
+            ${{ (inputs.allow_silent || vars.VIDEO_ALLOW_SILENT == 'on') && '--allow-silent' || '' }} \
+            ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ inputs.force && '--force' || '' }}

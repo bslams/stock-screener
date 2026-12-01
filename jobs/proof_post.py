@@ -17,12 +17,14 @@ post goes up with the study's fixed text only.
 Which study (`pick`), by the week (Monday to Sunday) of the post's date; a
 Sunday post counts for the week that starts the next day (`week_of`):
   1. something happened in the market in the last 5 sessions: the S&P 500 first
-     fell 20% (or 10%) below its high, the VIX first closed above 30 in 60
-     sessions, a 3% down day, or a new high after a 10% fall -> that study;
+     fell 30% below its high (buying in a bear market), or 20%, rallied 10% off a
+     bear-market low, the Fed's first rate cut of a cycle, the yield curve first
+     inverted, a 10% fall, the VIX first closed above 30 in 60 sessions, a 3% down
+     day, or a new high after a 10% fall -> that study;
   2. the week has the 1st of a month -> that month's seasonality; Santa Claus
      rally (Monday 15-21 Dec), January barometer (8-14 Feb), Sell in May (8-14 May);
-  3. otherwise the next of the 18 evergreen studies, in turn (only these weeks
-     count, so each comes 2 or 3 times a year).
+  3. otherwise the next of the 26 evergreen studies, in turn (only these weeks
+     count, so each comes about 1.4 times a year).
 A study posted in the last 8 weeks is skipped and the next one of its kind
 taken (in a crash a 3% down day comes most weeks, the big-down post at most
 every 8 weeks). What was posted is not stored: `plan` replays every week from
@@ -157,6 +159,48 @@ class Market:
         if symbol not in self._got:
             self._got[symbol] = closes(symbol, self.before)
         return self._got[symbol]
+
+    def fred(self, series_id: str) -> pd.Series:
+        """A FRED series (see `fred`), fetched on first use."""
+        key = "fred:" + series_id
+        if key not in self._got:
+            self._got[key] = fred(series_id, self.before)
+        return self._got[key]
+
+
+_FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+
+
+def fred(series_id: str, before: date) -> pd.Series:
+    """A FRED series by observation date (USREC: 1 in the months of a US
+    recession, NBER dates; DFEDTAR / DFEDTARU: the Fed funds target, the upper
+    end from Dec 2008), observations before `before` only. Raises when FRED fails."""
+    r = fetch_data._get(_FRED, params={"id": series_id}, headers=fetch_data.HEADERS, timeout=60)
+    r.raise_for_status()
+    rows = [ln.split(",") for ln in r.text.strip().splitlines()[1:]]
+    s = pd.Series({pd.Timestamp(d): float(v) for d, v in rows if v not in ("", ".")}, dtype=float).sort_index()
+    s = s[s.index < pd.Timestamp(before)]
+    if s.empty:
+        raise RuntimeError("FRED has no data for " + series_id)
+    print("[{}] FRED {}: {} observations {} .. {}".format(WHO, series_id, len(s), s.index[0].date(), s.index[-1].date()))
+    return s
+
+
+def fed_target(mk: "Market") -> pd.Series:
+    """The Fed funds target by day it took effect (the upper end from Dec 2008), from Sep 1982."""
+    t = pd.concat([mk.fred("DFEDTAR"), mk.fred("DFEDTARU")]).sort_index()
+    return t[t.diff().fillna(1) != 0]
+
+
+def first_cuts(target: pd.Series) -> List[pd.Timestamp]:
+    """The first cut of each easing cycle: a cut with no cut in the year before."""
+    cuts = target.index[target.diff() < 0]
+    return [d for i, d in enumerate(cuts) if i == 0 or (d - cuts[i - 1]).days > 365]
+
+
+def recession_months(mk: "Market") -> pd.Series:
+    """USREC: 1 in each month of a US recession (NBER), by the month's first day."""
+    return mk.fred("USREC")
 
 
 def closes(symbol: str, before: date) -> pd.Series:
@@ -1045,6 +1089,615 @@ def s_drawdown(mk: Market, th: int) -> Dict:
                             "hot": e["recovery"] is None} for e in tail],
                  "take": _recovery_take(done, pos, th)},
         "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def _bear_buys(px: pd.Series, eps: List[Dict], level: int, ahead: Dict[str, pd.Series]) -> List[Dict]:
+    """The first close `level`% below the high in each bear market that fell that
+    far: day, how much further it fell to the trough (%), and the `ahead` returns."""
+    out = []
+    for e in eps:
+        if e["depth"] > -level:
+            continue
+        seg = px[e["peak"]:e["trough"]]
+        d = seg.index[(seg / e["peak_v"] - 1) <= -level / 100][0]
+        out.append({"day": d, "ep": e, "more": (e["trough_v"] / px[d] - 1) * 100,
+                    **{k: s[d] for k, s in ahead.items()}})
+    return out
+
+
+def _col(buys: List[Dict], k: str) -> pd.Series:
+    return pd.Series([x[k] for x in buys], dtype=float).dropna()
+
+
+def s_bear_buy(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    eps = episodes(px, 20)
+    ahead = {k: fwd(px, n) for k, n in (("y1", 252), ("y3", 756), ("y5", 1260))}
+    levels = [(lv, b) for lv, b in ((lv, _bear_buys(px, eps, lv, ahead)) for lv in (20, 30, 40))
+              if len(_col(b, "y1")) >= 2]
+    buys = levels[0][1]
+    any_ = {k: s.dropna() for k, s in ahead.items()}
+    more = _col(buys, "more")
+    worst = min(buys, key=lambda x: x["more"])
+    y5 = _col(buys, "y5")
+    cur = eps[-1] if eps and eps[-1]["recovery"] is None else None
+    now_dd = (px.iloc[-1] / px.max() - 1) * 100
+    reached = [lv for lv, _ in levels if cur is not None and cur["depth"] <= -lv]
+    results = ["ตั้งแต่ปี 1950 S&P 500 เข้าสู่ตลาดหมี (ลงจากจุดสูงสุด 20% ขึ้นไป) {} ครั้ง".format(len(eps))]
+    for lv, b in levels:
+        y1, y3, y5_ = _col(b, "y1"), _col(b, "y3"), _col(b, "y5")
+        results.append("ซื้อวันแรกที่ลงถึง {}% ({} ครั้ง): 1 ปีต่อมาเฉลี่ย {} (กำไร {} จาก {} ครั้ง) · 3 ปี {} · "
+                       "5 ปี {} (กำไร {} จาก {} ครั้ง)".format(
+                           lv, len(b), pc(y1.mean()), int((y1 > 0).sum()), len(y1), pc(y3.mean()),
+                           pc(y5_.mean()), int((y5_ > 0).sum()), len(y5_)))
+    results += [
+        "เทียบกับซื้อวันใดก็ได้: 1 ปีต่อมาเฉลี่ย {} · 3 ปี {} · 5 ปี {} (กำไร {} ของช่วงเวลา)".format(
+            pc(any_["y1"].mean()), pc(any_["y3"].mean()), pc(any_["y5"].mean()), share((any_["y5"] > 0).mean())),
+        "หลังซื้อตอนลง 20% ดัชนีลงต่ออีกจนถึงจุดต่ำสุด: {} {} · มากที่สุด {} (ซื้อเมื่อ {})".format(
+            _TH_MEDIAN, pc(more.median(), 1), pc(worst["more"], 1), th_day(worst["day"])),
+        "ปัจจุบัน S&P 500 อยู่ต่ำกว่าจุดสูงสุด {:.1f}% (จุดสูงสุดเมื่อ {})".format(-now_dd, th_day(px.idxmax()))
+        if now_dd < -0.05 else "ปัจจุบัน S&P 500 อยู่ที่จุดสูงสุดเดิม ({})".format(th_day(px.idxmax())),
+    ]
+    if cur is not None:
+        results.append("ขณะนี้อยู่ในตลาดหมีที่เริ่มจากจุดสูงสุดเมื่อ {} ลงไปแล้วลึกสุด {}".format(
+            th_day(cur["peak"]), pc(cur["depth"], 1)))
+
+    def ex(x):
+        e = x["ep"]
+        det = ["ซื้อวันแรกที่ลงถึง 20% คือ {} ที่ {:,.0f} จุด จากนั้นลงต่ออีก {} ถึงจุดต่ำสุด {}".format(
+            th_day(x["day"]), px[x["day"]], pc(x["more"], 1), th_day(e["trough"]))]
+        got = ["{} {}".format(n, pc(x[k])) for k, n in (("y1", "1 ปี"), ("y3", "3 ปี"), ("y5", "5 ปี"))
+               if pd.notna(x[k])]
+        if got:
+            det.append("ผลตอบแทนหลังซื้อ: " + " · ".join(got))
+        return titled("ตลาดหมีที่เริ่ม {} {}".format(ai._TH_MONTHS[e["peak"].month - 1], e["peak"].year), e["trough"]), det
+    y1 = _col(buys, "y1")
+    return {
+        "key": "bear-buy",
+        "example": [ex(x) for x in buys[-2:][::-1]],
+        "question": "ซื้อ S&P 500 ตอนเข้าตลาดหมี (ลง 20%) ถือต่อ 1–5 ปี ได้ผลตอบแทนเท่าไร",
+        "question_en": "If you bought the S&P 500 once it was 20%, 30% or 40% below its high (a bear market), "
+                       "what did you earn 1, 3 and 5 years later, and how much further did it fall first?",
+        "method": ["ข้อมูล: ราคาปิดรายวันของดัชนี S&P 500 {} ถึง {}".format(th_day(px.index[0]), th_day(px.index[-1])),
+                   "ตลาดหมี: ราคาปิดต่ำกว่าจุดสูงสุดเดิมตั้งแต่ 20% ขึ้นไป จนกว่าจะทำจุดสูงสุดใหม่",
+                   "ซื้อในวันแรกที่ดัชนีลงถึง 20%, 30% และ 40% ของแต่ละรอบ แล้ววัดผลตอบแทน 1, 3 และ 5 ปีต่อมา "
+                   "เทียบกับการซื้อวันใดก็ได้"],
+        "results": results,
+        "answer": ("ซื้อตอนลง 20% แล้วถือ 1 ปี เฉลี่ย {} เทียบกับวันทั่วไป {} และถือ 5 ปี กำไร {} จาก {} ครั้ง "
+                   "แต่หลังซื้อ ดัชนีมักลงต่ออีกราว {:.1f}% ({}) ก่อนถึงจุดต่ำสุด").format(
+            pc(y1.mean()), pc(any_["y1"].mean()), int((y5 > 0).sum()), len(y5), -more.median(), _TH_MEDIAN),
+        "limits": [_TH_PRICE_ONLY, _TH_FEW,
+                   "ผลนี้มาจากตลาดหุ้นสหรัฐฯ ซึ่งฟื้นตัวได้ทุกครั้งในอดีต ตลาดอื่นบางแห่งเคยใช้เวลาฟื้นตัวนานกว่านี้มาก",
+                   _TH_PAST],
+        "card": {"qa": [("ซื้อตอนลง 20% ถือ 1 ปี?", pc(y1.mean(), 1),
+                         "เฉลี่ย {} ครั้ง · ซื้อวันทั่วไป {}".format(len(y1), pc(any_["y1"].mean(), 1))),
+                        ("ซื้อแล้ว ลงต่ออีกเท่าไร?", pc(more.median(), 1),
+                         "ค่ากลาง ก่อนถึงจุดต่ำสุด · แย่สุด {} ({})".format(pc(worst["more"], 1), worst["day"].year))],
+                 "pairs_title": "ผลตอบแทนเฉลี่ย ตามจุดที่ซื้อ (ตั้งแต่ปี 1950)",
+                 "pair_heads": ("ถือ 1 ปี", "ถือ 5 ปี"),
+                 "pairs_up": True,
+                 "pairs": [{"label": "ซื้อตอนลง {}% ({} ครั้ง)".format(lv, len(b)),
+                            "left": _col(b, "y1").mean(), "left_text": pc(_col(b, "y1").mean(), 1),
+                            "right": _col(b, "y5").mean(), "right_text": pc(_col(b, "y5").mean(), 1),
+                            "hot": bool(reached) and lv == reached[-1]} for lv, b in levels]
+                 + [{"label": "ซื้อวันใดก็ได้", "left": any_["y1"].mean(), "left_text": pc(any_["y1"].mean(), 1),
+                     "right": any_["y5"].mean(), "right_text": pc(any_["y5"].mean(), 1)}],
+                 "take": "ซื้อตอนลง 20% แม้ไม่ตรงจุดต่ำสุด ถือ 5 ปี *กำไร {} จาก {} ครั้ง*".format(
+                     int((y5 > 0).sum()), len(y5))},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+_TH_SRC_FRED = "Yahoo Finance · FRED · คำนวณโดยเพจ"  # "... FRED (St. Louis Fed) · computed by the Page"
+_TH_NBER = "ช่วงเศรษฐกิจถดถอยตามการกำหนดของ NBER (ข้อมูล USREC จาก FRED) ซึ่งประกาศย้อนหลังหลายเดือน"
+
+
+def _mon_year(d) -> str:
+    """ "ก.ย. 2024" """
+    return "{} {}".format(ai._TH_MONTHS[d.month - 1], d.year)
+
+
+def _rec_set(mk: Market) -> set:
+    """The months (pd.Period) of US recessions."""
+    rec = recession_months(mk)
+    return {d.to_period("M") for d in rec.index[rec == 1]}
+
+
+def _rec_within(rec: set, d, months_before: int, months_after: int) -> bool:
+    p = pd.Period(d, "M")
+    return any((p + k) in rec for k in range(-months_before, months_after + 1))
+
+
+def _yearly(s: pd.Series) -> pd.Series:
+    """% change of each full calendar year (the year still running left out)."""
+    y = s.groupby(s.index.year).last().pct_change().dropna() * 100
+    last = s.index[-1]
+    return y if (last.month == 12 and last.day >= 24) else y[y.index < last.year]
+
+
+def s_thb(mk: Market) -> Dict:
+    tr, fx = mk("^SP500TR"), mk("THB=X")
+    fx_d = fx.reindex(tr.index).ffill().dropna()
+    usd = tr.reindex(fx_d.index)
+    thb = usd * fx_d
+    tab = pd.DataFrame({"usd": _yearly(usd), "thb": _yearly(thb)}).dropna()
+    tab["fx"] = tab["thb"] - tab["usd"]
+    if len(tab) < 5:
+        raise RuntimeError("too few years of USD/THB")
+    yrs = (usd.index[-1] - usd.index[0]).days / 365.25
+    cu = ((usd.iloc[-1] / usd.iloc[0]) ** (1 / yrs) - 1) * 100
+    ct = ((thb.iloc[-1] / thb.iloc[0]) ** (1 / yrs) - 1) * 100
+    hurt = int((tab["fx"] < 0).sum())
+    worst, best = tab["fx"].idxmin(), tab["fx"].idxmax()
+    down = tab[tab["usd"] < 0]
+    start = _mon_year(usd.index[0])
+    results = [
+        "ตั้งแต่ {} ถึง {}: S&P 500 (รวมปันผล) ในรูปดอลลาร์ {}/ปี · ในรูปเงินบาท {}/ปี".format(
+            start, th_day(usd.index[-1]), pc(cu), pc(ct)),
+        "ค่าเงินบาทจาก {:.2f} เป็น {:.2f} บาทต่อดอลลาร์ ({})".format(
+            fx_d.iloc[0], fx_d.iloc[-1], "บาทแข็งค่าขึ้น" if fx_d.iloc[-1] < fx_d.iloc[0] else "บาทอ่อนค่าลง"),
+        "รายปี: ค่าเงินทำให้ผลตอบแทนเงินบาทต่ำกว่าดอลลาร์ {} จาก {} ปี และสูงกว่า {} ปี".format(
+            hurt, len(tab), len(tab) - hurt),
+        "ปีที่ค่าเงินฉุดมากที่สุด: {} (ดอลลาร์ {} · เงินบาท {}) · ช่วยมากที่สุด: {} (ดอลลาร์ {} · เงินบาท {})".format(
+            worst, pc(tab.at[worst, "usd"], 1), pc(tab.at[worst, "thb"], 1),
+            best, pc(tab.at[best, "usd"], 1), pc(tab.at[best, "thb"], 1)),
+    ]
+    if len(down):
+        results.append("ปีที่ S&P 500 ติดลบ ({}): ค่าเงินทำให้ต่างจากดอลลาร์เฉลี่ย {}".format(
+            ", ".join(str(y) for y in down.index), pc(down["fx"].mean(), 1)))
+    tail = tab.tail(12)
+    return {
+        "key": "thb",
+        "example": [("ปี {}".format(y), ["S&P 500 ในรูปดอลลาร์ {} แต่ในรูปเงินบาท {} (ค่าเงินทำให้ต่างกัน {})".format(
+            pc(tab.at[y, "usd"], 1), pc(tab.at[y, "thb"], 1), pc(tab.at[y, "fx"], 1))]) for y in (worst, best)],
+        "question": "ลงทุน S&P 500 เป็นเงินบาท ได้ผลตอบแทนต่างจากดอลลาร์แค่ไหน",
+        "question_en": "For a Thai investor, how different is the S&P 500's return in baht from its return "
+                       "in US dollars, year by year and over the long run?",
+        "method": ["ข้อมูล: ดัชนี S&P 500 Total Return (รวมเงินปันผล) และอัตราแลกเปลี่ยน USD/THB รายวัน "
+                   "{} ถึง {}".format(th_day(usd.index[0]), th_day(usd.index[-1])),
+                   "ผลตอบแทนเงินบาท = มูลค่าดัชนีในรูปดอลลาร์ คูณอัตราแลกเปลี่ยนของวันเดียวกัน",
+                   "เทียบผลตอบแทนรายปี (ปีปฏิทินที่ครบปี) และผลตอบแทนเฉลี่ยต่อปีตลอดช่วง"],
+        "results": results,
+        "answer": "ระยะยาว เงินบาทได้ {}/ปี เทียบกับดอลลาร์ {}/ปี แต่รายปีค่าเงินทำให้ต่างกันได้ตั้งแต่ {} ถึง {}".format(
+            pc(ct, 1), pc(cu, 1), pc(tab["fx"].min(), 1), pc(tab["fx"].max(), 1)),
+        "limits": ["ยังไม่หักค่าธรรมเนียมกองทุน ภาษี และต้นทุนการแลกเงิน กองทุนที่ป้องกันความเสี่ยงค่าเงิน "
+                   "(hedged) จะได้ผลใกล้เคียงผลตอบแทนในรูปดอลลาร์มากกว่า",
+                   "ข้อมูลอัตราแลกเปลี่ยนเริ่มปลายปี 2003 จึงครอบคลุมเพียงราว {:.0f} ปี".format(yrs), _TH_PAST],
+        "card": {"qa": [("ถือยาว ค่าเงินทำให้ต่างเท่าไร?", "{}/ปี".format(pc(ct - cu, 1)),
+                         "บาท {}/ปี · ดอลลาร์ {}/ปี (ตั้งแต่ {})".format(pc(ct, 1), pc(cu, 1), start)),
+                        ("ค่าเงินฉุดบ่อยแค่ไหน?", "{} จาก {} ปี".format(hurt, len(tab)),
+                         "แย่สุด {} {} · ดีสุด {} {}".format(worst, pc(tab.at[worst, "fx"], 1),
+                                                           best, pc(tab.at[best, "fx"], 1)))],
+                 "bars_title": "ผลตอบแทนเงินบาท ต่างจากดอลลาร์กี่ % (รายปี)",
+                 "bars": _bars([(str(y), r["fx"], pc(r["fx"], 1), y == tail.index[-1]) for y, r in tail.iterrows()]),
+                 "take": "บาทอ่อน = ได้เพิ่ม · บาทแข็ง = ได้ลดลง · *ระยะยาวต่างกันแค่ {:.1f}% ต่อปี*".format(
+                     abs(ct - cu))},
+        "source": "S&P 500 TR · THB · " + _TH_SRC,
+    }
+
+
+def _wait_dip(px: pd.Series, dip: int, wait: int = 252) -> Tuple[float, np.ndarray]:
+    """Each day: wait for a close `dip`% below that day's, at most `wait` sessions,
+    then buy (at the dip, or at the last day of waiting). (share of days the dip
+    came, % paid against buying that day)."""
+    v = px.values
+    n = len(v) - wait
+    got, paid = 0, np.empty(n)
+    for i in range(n):
+        w = v[i + 1:i + 1 + wait]
+        hit = np.flatnonzero(w <= v[i] * (1 - dip / 100))
+        if hit.size:
+            got += 1
+            paid[i] = w[hit[0]] / v[i] - 1
+        else:
+            paid[i] = w[-1] / v[i] - 1
+    return got / n, paid * 100
+
+
+def s_wait_dip(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    rows = [(dip, *_wait_dip(px, dip)) for dip in (3, 5, 10, 20)]
+    five = next(r for r in rows if r[0] == 5)
+    cost = [r[2].mean() for r in rows]
+    rising = all(a < b for a, b in zip(cost, cost[1:]))
+    n = len(five[2])   # the days with a full year after them
+    results = ["วันเริ่มรอ: ทุกวันทำการ {} ถึง {} ({:,} วัน)".format(th_day(px.index[0]), th_day(px.index[n - 1]), n)]
+    for dip, came, paid in rows:
+        results.append("รอย่อ {}%: ได้ซื้อตอนย่อภายใน 1 ปี {} ของวัน · ราคาที่ได้ซื้อเทียบกับซื้อเลย เฉลี่ย {} · "
+                       "จ่ายแพงกว่าซื้อเลย {} ของวัน".format(dip, share(came), pc(paid.mean(), 1), share((paid > 0).mean())))
+    worse = five[2][five[2] > 0]
+    results.append("กรณีรอย่อ 5% แล้วไม่ได้ย่อ: ต้องซื้อแพงกว่าวันแรกเฉลี่ย {}".format(pc(worse.mean(), 1)))
+    paid5 = five[2].mean()
+    return {
+        "key": "wait-dip",
+        "example": [],
+        "question": "รอให้ S&P 500 ย่อก่อนค่อยซื้อ คุ้มกว่าซื้อเลยจริงไหม",
+        "question_en": "If you wait for the S&P 500 to dip 3%, 5%, 10% or 20% before buying (giving up after a "
+                       "year), how often does the dip come, and do you end up paying less or more?",
+        "method": ["ข้อมูล: ราคาปิดรายวันของดัชนี S&P 500 {} ถึง {}".format(th_day(px.index[0]), th_day(px.index[-1])),
+                   "ทุกวันทำการ: ผู้ที่รอจะซื้อเมื่อราคาลงจากวันนั้น 3%, 5%, 10% หรือ 20% ภายใน 1 ปี "
+                   "ถ้าไม่ลงถึง จะยอมซื้อในวันครบ 1 ปี",
+                   "เทียบราคาที่ได้ซื้อกับการซื้อในวันแรกเลย"],
+        "results": results,
+        "answer": "รอย่อ 5% ได้ซื้อตอนย่อจริงเพียง {} ของวัน และโดยเฉลี่ยจ่าย{}กว่าซื้อเลย {:.1f}%".format(
+            share(five[1]), "แพง" if paid5 > 0 else "ถูก", abs(paid5)),
+        "limits": [_TH_PRICE_ONLY + " (ผู้ที่รอยังไม่ได้รับเงินปันผลระหว่างรอ)",
+                   "ระหว่างรอ เงินสดอาจได้ดอกเบี้ย ซึ่งการทดสอบนี้ไม่ได้นับรวม", _TH_PAST],
+        "card": {"qa": [("รอย่อ 5% ได้ซื้อจริงบ่อยแค่ไหน?", share(five[1]),
+                         "ภายใน 1 ปี · ที่เหลือราคาไม่ลงถึง ต้องซื้อแพงขึ้น"),
+                        ("สุดท้ายจ่ายแพงหรือถูกกว่า?", "{}กว่า {:.1f}%".format("แพง" if paid5 > 0 else "ถูก", abs(paid5)),
+                         "ราคาที่ได้ซื้อเฉลี่ย เทียบกับซื้อวันนั้นเลย")],
+                 "pairs_title": "ทุกวันตั้งแต่ปี 1950 · รอได้นานสุด 1 ปี",
+                 "pair_heads": ("ได้ซื้อตอนย่อ", "จ่ายเพิ่มเฉลี่ย"),
+                 "pairs_up": True,
+                 "pairs": [{"label": "รอย่อ {}%".format(dip), "left": came * 100, "left_text": share(came),
+                            "right": paid.mean(), "right_text": pc(paid.mean(), 1), "hot": dip == 5}
+                           for dip, came, paid in rows],
+                 "take": ("ยิ่งรอย่อลึก *ยิ่งจ่ายแพงขึ้น* เพราะตลาดขึ้นมากกว่าลง" if rising else
+                          "รอย่อ 5% *จ่ายแพงกว่าซื้อเลย {} ของวัน*".format(share((five[2] > 0).mean())))},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_nikkei(mk: Market) -> Dict:
+    nk = mk("^N225")
+    big = min(episodes(nk, 20), key=lambda e: e["depth"])
+    years = ((big["recovery"] or nk.index[-1]) - big["peak"]).days / 365.25
+    part = nk[big["peak"]:]
+    mon = part.groupby(part.index.to_period("M")).last()
+    gain = (1 / mon).cumsum() * mon / pd.Series(range(1, len(mon) + 1), index=mon.index) - 1
+    first_up = gain.index[gain > 0][0] if (gain > 0).any() else None
+    stays = gain.index[(gain > 0) & (gain[::-1].cummin()[::-1] > 0)]
+    up_y = (first_up.to_timestamp() - big["peak"]).days / 365.25 if first_up is not None else None
+    stay_y = (stays[0].to_timestamp() - big["peak"]).days / 365.25 if len(stays) else None
+
+    def worst(sym, start, name):
+        s = since(mk(sym), start)
+        e = min(episodes(s, 20), key=lambda x: x["depth"])
+        return name, e
+    others = [worst("^GSPC", "1928-01-01", "S&P 500"), worst("^IXIC", "1971-01-01", "Nasdaq")]
+    sp50 = since(mk("^GSPC"), "1950-01-01")
+    others += [("S&P 500", e) for e in episodes(sp50, 40)]
+    seen, rows = set(), [("Nikkei", big)]
+    for name, e in others:
+        if (name, e["peak"]) not in seen:
+            seen.add((name, e["peak"]))
+            rows.append((name, e))
+    rows = rows[:1] + sorted(rows[1:], key=lambda r: r[1]["depth"])
+
+    def yrs(e):
+        return None if e["recovery"] is None else (e["recovery"] - e["peak"]).days / 365.25
+    results = [
+        "Nikkei 225 ทำจุดสูงสุด {:,.0f} จุด เมื่อ {} แล้วลงลึกที่สุด {} ถึง {} จุด ({})".format(
+            big["peak_v"], th_day(big["peak"]), pc(big["depth"], 1), "{:,.0f}".format(big["trough_v"]),
+            th_day(big["trough"])),
+        ("กลับถึงจุดสูงสุดเดิมเมื่อ {} รวม {:.1f} ปี".format(th_day(big["recovery"]), years)
+         if big["recovery"] is not None else "ยังไม่กลับถึงจุดสูงสุดเดิม ผ่านมาแล้ว {:.1f} ปี".format(years)),
+    ]
+    if up_y is not None:
+        results.append("ทยอยซื้อเท่ากันทุกเดือน (DCA) ตั้งแต่เดือนที่เป็นจุดสูงสุด: มีกำไรครั้งแรกหลัง {:.1f} ปี "
+                       "และกำไรต่อเนื่องตั้งแต่ {} ({:.1f} ปี) · ปัจจุบัน {}".format(
+                           up_y, _mon_year(stays[0].to_timestamp()) if len(stays) else "-", stay_y or 0,
+                           pc(gain.iloc[-1] * 100, 1)))
+    results += ["{} เมื่อ {}: ลงลึกสุด {} · {}".format(
+        n, _mon_year(e["peak"]), pc(e["depth"], 1),
+        "กลับถึงจุดสูงสุดเดิมใน {:.1f} ปี".format(yrs(e)) if yrs(e) is not None else "ยังไม่ฟื้น")
+        for n, e in rows[1:]]
+    return {
+        "key": "nikkei",
+        "example": [],
+        "question": ("Nikkei 225 ใช้เวลา {:.0f} ปีกว่าจะฟื้น ตลาดหุ้นฟื้นเร็วเสมอจริงหรือ" if big["recovery"] is not None
+                     else "Nikkei 225 ผ่านไป {:.0f} ปียังไม่ฟื้น ตลาดหุ้นฟื้นเร็วเสมอจริงหรือ").format(years),
+        "question_en": "Japan's Nikkei 225 took decades to regain its 1989 high: how does that compare with the "
+                       "worst US crashes, and how did monthly investing from the top work out?",
+        "method": ["ข้อมูล: ราคาปิดรายวันของ Nikkei 225 ({} ถึง {}), S&P 500 (ตั้งแต่ปี 1928) และ Nasdaq".format(
+                       th_day(nk.index[0]), th_day(nk.index[-1])),
+                   "วัดการลดลงจากจุดสูงสุด และเวลาจนกลับถึงจุดสูงสุดเดิม",
+                   "DCA: ซื้อด้วยเงินเท่ากันทุกสิ้นเดือน เริ่มจากเดือนที่เป็นจุดสูงสุด"],
+        "results": results,
+        "answer": ("Nikkei 225 ใช้เวลา {:.1f} ปีกว่าจะกลับถึงจุดสูงสุดปี {}{}" if big["recovery"] is not None
+                   else "ผ่านไป {:.1f} ปี Nikkei 225 ยังไม่กลับถึงจุดสูงสุดปี {}{}").format(
+            years, big["peak"].year,
+            " แต่การทยอยซื้อทุกเดือนตั้งแต่จุดสูงสุด มีกำไรครั้งแรกหลัง {:.1f} ปี".format(up_y) if up_y else ""),
+        "limits": ["ใช้ราคาดัชนีซึ่งไม่รวมเงินปันผล หากรวมเงินปันผล เวลาฟื้นตัวจะสั้นกว่านี้",
+                   "ผลตอบแทนในรูปเงินเยน ยังไม่รวมผลของค่าเงิน", _TH_PAST],
+        "card": {"qa": [("กว่าจะกลับถึงจุดสูงสุดเดิม?",
+                         "{:.0f} ปี".format(years) if big["recovery"] is not None else "{:.0f} ปี+".format(years),
+                         "{} → {} · ลงลึกสุด {}".format(_mon_year(big["peak"]),
+                                                        _mon_year(big["recovery"]) if big["recovery"] is not None
+                                                        else "ยังไม่ฟื้น", pc(big["depth"], 1))),
+                        ("ถ้าทยอยซื้อทุกเดือน (DCA)?", "กำไรใน {:.0f} ปี".format(up_y) if up_y else "ยังขาดทุน",
+                         "เริ่ม DCA ที่จุดสูงสุด · กำไรต่อเนื่องหลัง {:.0f} ปี".format(stay_y) if stay_y else
+                         "เริ่ม DCA ที่จุดสูงสุด")],
+                 "pairs_title": "ตลาดหุ้นที่ลงหนักที่สุด (ปีที่เป็นจุดสูงสุด)",
+                 "pair_heads": ("ลงลึกสุด", "กลับถึงจุดเดิม"),
+                 "pairs": [{"label": "{} {}".format(n, e["peak"].year), "left": -e["depth"],
+                            "left_text": pc(e["depth"], 1), "right": yrs(e),
+                            "right_text": "{:.1f} ปี".format(yrs(e)) if yrs(e) is not None else "ยังไม่ฟื้น",
+                            "hot": n == "Nikkei"} for n, e in rows[:6]],
+                 "take": "ตลาดเดียวอาจฟื้นช้าหลายสิบปี · *DCA จากจุดสูงสุด กำไรใน {:.0f} ปี*".format(up_y)
+                 if up_y else "ตลาดเดียวอาจใช้เวลาฟื้นหลายสิบปี"},
+        "source": "Nikkei · S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_fed_cut(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    tgt = fed_target(mk)
+    rec = _rec_set(mk)
+    y1, m6 = fwd(px, 252), fwd(px, 126)
+    cuts = []
+    for d in first_cuts(tgt):
+        if (d - tgt.index[0]).days <= 365:   # the series starts in a cycle: its first cut isn't one
+            continue
+        s = px.index[px.index.searchsorted(d)] if d <= px.index[-1] else None
+        if s is None:
+            continue
+        before = tgt[tgt.index < d].iloc[-1]
+        cuts.append({"day": s, "from": before, "to": tgt[d], "rec": _rec_within(rec, d, 0, 12),
+                     "y1": y1[s], "m6": m6[s]})
+    done = [c for c in cuts if pd.notna(c["y1"])]
+    if len(done) < 4:
+        raise RuntimeError("too few Fed cutting cycles")
+    r1 = pd.Series([c["y1"] for c in done])
+    with_r = pd.Series([c["y1"] for c in done if c["rec"]])
+    no_r = pd.Series([c["y1"] for c in done if not c["rec"]])
+    any1 = y1.dropna()
+    results = ["ตั้งแต่ปี {} Fed เริ่มรอบลดดอกเบี้ย {} ครั้ง (ครั้งแรกของแต่ละรอบ คือการลดที่ไม่มีการลดในปีก่อนหน้า)".format(
+        tgt.index[0].year, len(cuts))]
+    results += ["{}: {}% → {}% · S&P 500 6 เดือนต่อมา {} · 1 ปีต่อมา {}{}".format(
+        th_day(c["day"]), "{:g}".format(c["from"]), "{:g}".format(c["to"]),
+        pc(c["m6"], 1) if pd.notna(c["m6"]) else "-", pc(c["y1"], 1) if pd.notna(c["y1"]) else "ยังไม่ครบ 1 ปี",
+        " (เศรษฐกิจถดถอยตามมาภายใน 1 ปี)" if c["rec"] else "") for c in cuts]
+    results += ["1 ปีหลังลดครั้งแรก: S&P 500 ขึ้น {} จาก {} ครั้ง เฉลี่ย {} · ซื้อวันใดก็ได้เฉลี่ย {}".format(
+        int((r1 > 0).sum()), len(r1), pc(r1.mean(), 1), pc(any1.mean(), 1))]
+    if len(with_r) and len(no_r):
+        results.append("เมื่อเศรษฐกิจถดถอยตามมา ({} ครั้ง) 1 ปีต่อมาเฉลี่ย {} · ไม่ถดถอย ({} ครั้ง) เฉลี่ย {}".format(
+            len(with_r), pc(with_r.mean(), 1), len(no_r), pc(no_r.mean(), 1)))
+    qa2 = (("ถ้าเศรษฐกิจถดถอยตามมา?", pc(with_r.mean(), 1),
+            "เฉลี่ย 1 ปี ({} ครั้ง) · ไม่ถดถอย {}".format(len(with_r), pc(no_r.mean(), 1)))
+           if len(with_r) and len(no_r) else ("ซื้อวันใดก็ได้?", pc(any1.mean(), 1), "1 ปีต่อมา เฉลี่ย"))
+    return {
+        "key": "fed-cut",
+        "example": [],
+        "question": "Fed เริ่มลดดอกเบี้ย S&P 500 ขึ้นหรือลง",
+        "question_en": "What did the S&P 500 do in the 6 and 12 months after the Fed's first rate cut of a "
+                       "cycle, and did it matter whether a recession followed?",
+        "method": ["ข้อมูล: เป้าหมายอัตราดอกเบี้ยนโยบายของ Fed (Fed funds target จาก FRED ตั้งแต่ปี {}) "
+                   "และราคาปิดดัชนี S&P 500".format(tgt.index[0].year),
+                   "ครั้งแรกของรอบ: การลดดอกเบี้ยที่ไม่มีการลดในช่วง 1 ปีก่อนหน้า",
+                   "วัดผลตอบแทน S&P 500 6 เดือนและ 1 ปีหลังวันที่ลด และแยกตามว่ามีเศรษฐกิจถดถอยภายใน 1 ปีหรือไม่"],
+        "results": results,
+        "answer": "1 ปีหลัง Fed เริ่มลดดอกเบี้ย S&P 500 ขึ้น {} จาก {} ครั้ง ผลแย่เกิดในรอบที่เศรษฐกิจถดถอยตามมา".format(
+            int((r1 > 0).sum()), len(r1)) if len(with_r) else "1 ปีหลัง Fed เริ่มลดดอกเบี้ย S&P 500 ขึ้น {} จาก {} ครั้ง".format(
+            int((r1 > 0).sum()), len(r1)),
+        "limits": [_TH_PRICE_ONLY, _TH_FEW, _TH_NBER, _TH_PAST],
+        "card": {"qa": [("1 ปีหลังลดครั้งแรก หุ้นขึ้นบ่อยแค่ไหน?", "{} จาก {} ครั้ง".format(int((r1 > 0).sum()), len(r1)),
+                         "เฉลี่ย {} · ซื้อวันใดก็ได้ {}".format(pc(r1.mean(), 1), pc(any1.mean(), 1))), qa2],
+                 "bars_title": "S&P 500 1 ปีหลัง Fed เริ่มลดดอกเบี้ย",
+                 "bars": _bars([("{}{}".format(_mon_year(c["day"]), " · ถดถอย" if c["rec"] else ""),
+                                 c["y1"] if pd.notna(c["y1"]) else 0,
+                                 pc(c["y1"], 1) if pd.notna(c["y1"]) else "ยังไม่ครบปี", pd.isna(c["y1"]))
+                                for c in cuts]
+                               + [("ซื้อวันใดก็ได้", any1.mean(), pc(any1.mean(), 1))]),
+                 "take": "หุ้นขึ้นหรือลงหลังลดดอกเบี้ย ขึ้นกับว่า *เศรษฐกิจถดถอยตามมาหรือไม่*"},
+        "source": "S&P 500 · " + _TH_SRC_FRED,
+    }
+
+
+def s_yield_curve(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    spread = (mk("^TNX") - mk("^IRX")).dropna()
+    avg = spread.rolling(20).mean()
+    rec = _rec_set(mk)
+    rec_starts = sorted(p for p in rec if (p - 1) not in rec)
+    y1 = fwd(px, 252)
+    inv = []
+    for d in spread.index[first_hits(avg < 0, 252)]:
+        s = px.index[px.index.searchsorted(d)]
+        after = avg[d:]
+        end = after.index[after >= 0][0] if (after >= 0).any() else None
+        nxt = next((p for p in rec_starts if p >= pd.Period(d, "M")), None)
+        lag = (nxt - pd.Period(d, "M")).n if nxt is not None else None
+        settled = (px.index[-1] - d).days > 730
+        inv.append({"day": s, "end": end, "lag": lag if lag is not None and lag <= 24 else None,
+                    "settled": settled or (lag is not None and lag <= 24), "y1": y1[s]})
+    known = [x for x in inv if x["settled"]]
+    hit = [x for x in known if x["lag"] is not None]
+    done = pd.Series([x["y1"] for x in inv if pd.notna(x["y1"])])
+    if len(known) < 4 or len(done) < 4:
+        raise RuntimeError("too few yield curve inversions")
+    lag_med = float(np.median([x["lag"] for x in hit])) if hit else None
+    any1 = y1.dropna()
+    now = spread.iloc[-1]
+    results = ["ตั้งแต่ปี {} yield curve (ผลตอบแทนพันธบัตร 10 ปี ลบ ตั๋วเงินคลัง 3 เดือน) กลับหัว {} ครั้ง".format(
+        spread.index[0].year, len(inv))]
+    results += ["{}: กลับหัว{} · เศรษฐกิจถดถอย{} · S&P 500 1 ปีต่อมา {}".format(
+        th_day(x["day"]), " {:.0f} เดือน".format((x["end"] - x["day"]).days / 30.4) if x["end"] is not None else " (ยังไม่จบ)",
+        "ตามมาใน {} เดือน".format(x["lag"]) if x["lag"] is not None else
+        ("ไม่เกิดภายใน 2 ปี" if x["settled"] else "ยังไม่เกิด (ยังไม่ครบ 2 ปี)"),
+        pc(x["y1"], 1) if pd.notna(x["y1"]) else "ยังไม่ครบ 1 ปี") for x in inv]
+    results += ["1 ปีหลังกลับหัว S&P 500 ขึ้น {} จาก {} ครั้ง เฉลี่ย {} · ซื้อวันใดก็ได้เฉลี่ย {}".format(
+                    int((done > 0).sum()), len(done), pc(done.mean(), 1), pc(any1.mean(), 1)),
+                "ปัจจุบัน ส่วนต่าง 10 ปี ลบ 3 เดือน อยู่ที่ {:+.2f} จุดเปอร์เซ็นต์ ({})".format(
+                    now, "กลับหัว" if now < 0 else "ไม่กลับหัว")]
+    return {
+        "key": "yield-curve",
+        "example": [],
+        "question": "Yield curve กลับหัว แปลว่า S&P 500 จะลงจริงไหม",
+        "question_en": "When the US yield curve (10-year minus 3-month) inverted, how often did a recession "
+                       "follow, and what did the S&P 500 do over the next year?",
+        "method": ["ข้อมูล: ผลตอบแทนพันธบัตรรัฐบาลสหรัฐฯ 10 ปี (^TNX) และตั๋วเงินคลัง 13 สัปดาห์ (^IRX) "
+                   "ตั้งแต่ {} และราคาปิดดัชนี S&P 500".format(th_day(spread.index[0])),
+                   "กลับหัว: ค่าเฉลี่ย 20 วันของส่วนต่างติดลบเป็นครั้งแรก หลังไม่กลับหัวอย่างน้อย 1 ปี",
+                   "นับว่าเศรษฐกิจถดถอยตามมา เมื่อเริ่มถดถอย (NBER) ภายใน 2 ปีหลังกลับหัว"],
+        "results": results,
+        "answer": "เศรษฐกิจถดถอยตามมา {} จาก {} ครั้ง แต่ 1 ปีหลังกลับหัว S&P 500 ยังขึ้น {} จาก {} ครั้ง".format(
+            len(hit), len(known), int((done > 0).sum()), len(done)),
+        "limits": [_TH_PRICE_ONLY, _TH_FEW, _TH_NBER, _TH_PAST],
+        "card": {"qa": [("ตามมาด้วยเศรษฐกิจถดถอยบ่อยแค่ไหน?", "{} จาก {} ครั้ง".format(len(hit), len(known)),
+                         "ภายใน 2 ปี" + (" · ห่างกันราว {:.0f} เดือน".format(lag_med) if lag_med else "")),
+                        ("1 ปีต่อมา หุ้นเป็นอย่างไร?", "ขึ้น {} จาก {}".format(int((done > 0).sum()), len(done)),
+                         "เฉลี่ย {} · ซื้อวันใดก็ได้ {}".format(pc(done.mean(), 1), pc(any1.mean(), 1)))],
+                 "bars_title": "S&P 500 1 ปีหลัง yield curve กลับหัว",
+                 "bars": _bars([("{}{}".format(_mon_year(x["day"]), " · ถดถอย" if x["lag"] is not None else ""),
+                                 x["y1"] if pd.notna(x["y1"]) else 0,
+                                 pc(x["y1"], 1) if pd.notna(x["y1"]) else "ยังไม่ครบปี", pd.isna(x["y1"]))
+                                for x in inv] + [("ซื้อวันใดก็ได้", any1.mean(), pc(any1.mean(), 1))]),
+                 "take": "สัญญาณนี้ *บอกเศรษฐกิจได้บ่อยกว่าบอกจังหวะหุ้น* · ปัจจุบัน{}".format(
+                     "กลับหัว" if now < 0 else "ไม่กลับหัว")},
+        "source": "S&P 500 · " + _TH_SRC_FRED,
+    }
+
+
+def bear_rallies(px: pd.Series, e: Dict) -> List[Dict]:
+    """Rallies of 10% or more off a low in bear market `e` (after its first -20%
+    close) that later fell to a lower low: low, low_v, top, top_v, gain %."""
+    seg = px[e["hit"]:(e["recovery"] or px.index[-1])]
+    out, low_d, low_v, top_d, top_v = [], seg.index[0], seg.iloc[0], None, None
+    for d, v in seg.items():
+        if v < low_v:
+            if top_v is not None and top_v >= low_v * 1.1:
+                out.append({"low": low_d, "low_v": low_v, "top": top_d, "top_v": top_v,
+                            "gain": (top_v / low_v - 1) * 100})
+            low_d, low_v, top_d, top_v = d, v, None, None
+        elif top_v is None or v > top_v:
+            top_d, top_v = d, v
+    return out
+
+
+def bear_rally_days(px: pd.Series) -> Dict:
+    """{day: why}: in a bear market, the first close 10% above its lowest close so far."""
+    got = {}
+    for e in episodes(px, 20):
+        seg = px[e["hit"]:(e["recovery"] or px.index[-1])]
+        low, fired = seg.iloc[0], False
+        for d, v in seg.items():
+            if v < low:
+                low, fired = v, False
+            elif not fired and v >= low * 1.1:
+                got[d] = "S&P 500 closed 10% above its bear-market low on {}".format(d.date())
+                fired = True
+    return got
+
+
+def s_bear_rally(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    eps = episodes(px, 20)
+    per = [(e, bear_rallies(px, e)) for e in eps]
+    false = [r for _, rs in per for r in rs]
+    real = sum(1 for e in eps if e["recovery"] is not None)
+    with_f = [(e, rs) for e, rs in per if rs]
+    if not false:
+        raise RuntimeError("no bear-market rallies")
+    top = max(false, key=lambda r: r["gain"])
+    top_ep = next(e for e, rs in per if top in rs)
+    results = ["ตั้งแต่ปี 1950 S&P 500 เข้าสู่ตลาดหมี {} ครั้ง".format(len(eps)),
+               "หลังลงถึง 20% แล้ว ดัชนีเด้งขึ้น 10% ขึ้นไปจากจุดต่ำสุดระหว่างทาง แต่ลงต่อทำจุดต่ำสุดใหม่ (เด้งหลอก) "
+               "{} ครั้ง ใน {} จาก {} ตลาดหมี".format(len(false), len(with_f), len(eps)),
+               "เทียบกับการเด้งจากจุดต่ำสุดจริง {} ครั้ง: การเด้ง 10% ในตลาดหมีเป็นเด้งหลอก {} จาก {} ครั้ง".format(
+                   real, len(false), len(false) + real),
+               "เด้งหลอกแรงที่สุด {} (จาก {} ถึง {}) ก่อนลงต่อถึงจุดต่ำสุด {}".format(
+                   pc(top["gain"], 1), th_day(top["low"]), th_day(top["top"]), th_day(top_ep["trough"]))]
+    for e, rs in with_f:
+        results.append("ตลาดหมีที่เริ่ม {}: เด้งหลอก {} ครั้ง แรงสุด {}".format(
+            _mon_year(e["peak"]), len(rs), pc(max(r["gain"] for r in rs), 1)))
+    cur = eps[-1] if eps and eps[-1]["recovery"] is None else None
+    if cur is not None:
+        results.append("ขณะนี้อยู่ในตลาดหมีที่เริ่มจากจุดสูงสุดเมื่อ {}".format(th_day(cur["peak"])))
+
+    def row(e, rs):
+        b = max(rs, key=lambda r: r["gain"])
+        fall = (e["trough_v"] / b["top_v"] - 1) * 100
+        return {"label": "{} ({} ครั้ง)".format(_mon_year(e["peak"]), len(rs)), "left": b["gain"],
+                "left_text": pc(b["gain"], 1), "right": -fall, "right_text": pc(fall, 1), "hot": e is cur}
+    no_f = len(eps) - len(with_f)
+    return {
+        "key": "bear-rally",
+        "example": [],
+        "question": "S&P 500 เด้ง 10% ในตลาดหมี แปลว่าถึงจุดต่ำสุดแล้วหรือยัง",
+        "question_en": "In S&P 500 bear markets, how often did a 10% rally off a low turn out to be a "
+                       "bear-market rally that was followed by a lower low?",
+        "method": ["ข้อมูล: ราคาปิดรายวันของดัชนี S&P 500 {} ถึง {}".format(th_day(px.index[0]), th_day(px.index[-1])),
+                   "ตลาดหมี: ราคาปิดต่ำกว่าจุดสูงสุดเดิมตั้งแต่ 20% ขึ้นไป จนกว่าจะทำจุดสูงสุดใหม่",
+                   "เด้งหลอก: หลังลงถึง 20% ดัชนีขึ้น 10% ขึ้นไปจากจุดต่ำสุดระหว่างทาง แล้วกลับลงไปทำจุดต่ำสุดใหม่"],
+        "results": results,
+        "answer": "การเด้ง 10% ในตลาดหมีเป็นเด้งหลอก {} จาก {} ครั้ง และเกิดใน {} จาก {} ตลาดหมี".format(
+            len(false), len(false) + real, len(with_f), len(eps)),
+        "limits": [_TH_FEW, "จุดต่ำสุดจริงรู้ได้หลังเกิดขึ้นแล้วเท่านั้น", _TH_PAST],
+        "card": {"qa": [("เด้ง 10% แล้วลงต่อ บ่อยแค่ไหน?", "{} จาก {} ครั้ง".format(len(false), len(false) + real),
+                         "เด้งหลอก · เกิดใน {} จาก {} ตลาดหมี".format(len(with_f), len(eps))),
+                        ("เด้งหลอกแรงสุด?", pc(top["gain"], 1),
+                         "{} ก่อนลงต่อถึงจุดต่ำสุด {}".format(_mon_year(top["low"]), _mon_year(top_ep["trough"])))],
+                 "pairs_title": "ตลาดหมีที่มีเด้งหลอก (เดือนที่เริ่มลง)",
+                 "pair_heads": ("เด้งหลอกแรงสุด", "จากนั้นลงต่ออีก"),
+                 "pairs_up": True,
+                 "pairs": [row(e, rs) for e, rs in with_f][-8:],
+                 "take": "อีก {} จาก {} ตลาดหมีไม่มีเด้งหลอก · *เด้ง 10% อย่างเดียว ยังบอกไม่ได้ว่าถึงจุดต่ำสุด*".format(
+                     no_f, len(eps))},
+        "source": "S&P 500 · " + _TH_SRC,
+    }
+
+
+def s_bear_recession(mk: Market) -> Dict:
+    px = since(mk("^GSPC"), "1950-01-01")
+    eps = episodes(px, 20)
+    rec = _rec_set(mk)
+    pos = {d: i for i, d in enumerate(px.index)}
+    rows = []
+    for e in eps:
+        a, b = pd.Period(e["peak"], "M"), pd.Period(e["trough"], "M")
+        has = any(p in rec for p in pd.period_range(a - 6, b + 6, freq="M"))
+        rows.append({"e": e, "rec": has, "down": (pos[e["trough"]] - pos[e["peak"]]) / 21,
+                     "back": None if e["recovery"] is None else (pos[e["recovery"]] - pos[e["trough"]]) / 21})
+    yes = [r for r in rows if r["rec"]]
+    no = [r for r in rows if not r["rec"]]
+    if not yes or not no:
+        raise RuntimeError("bear markets all with or all without a recession")
+
+    def med(rs, k):
+        x = [r["e"]["depth"] if k == "depth" else r[k] for r in rs]
+        x = [v for v in x if v is not None]
+        return float(np.median(x)) if x else float("nan")
+    results = ["ตั้งแต่ปี 1950 S&P 500 เข้าสู่ตลาดหมี {} ครั้ง: มีเศรษฐกิจถดถอยร่วมด้วย {} ครั้ง · ไม่มี {} ครั้ง".format(
+                   len(rows), len(yes), len(no)),
+               "ความลึก ({}): มีถดถอย {} · ไม่มีถดถอย {}".format(_TH_MEDIAN, pc(med(yes, "depth"), 1), pc(med(no, "depth"), 1)),
+               "ระยะขาลงถึงจุดต่ำสุด ({}): มีถดถอย {:.0f} เดือน · ไม่มีถดถอย {:.0f} เดือน".format(
+                   _TH_MEDIAN, med(yes, "down"), med(no, "down")),
+               "ฟื้นตัวกลับถึงจุดสูงสุดเดิมหลังจุดต่ำสุด ({}): มีถดถอย {:.0f} เดือน · ไม่มีถดถอย {:.0f} เดือน".format(
+                   _TH_MEDIAN, med(yes, "back"), med(no, "back"))]
+    results += ["{} ({}): ลง {} ใน {:.0f} เดือน · {}".format(
+        _mon_year(r["e"]["peak"]), "มีถดถอย" if r["rec"] else "ไม่มีถดถอย", pc(r["e"]["depth"], 1), r["down"],
+        "ฟื้นใน {:.0f} เดือน".format(r["back"]) if r["back"] is not None else "ยังไม่ฟื้น") for r in rows]
+    return {
+        "key": "bear-recession",
+        "example": [],
+        "question": "S&P 500 ตลาดหมีที่มีเศรษฐกิจถดถอย ลงลึกและฟื้นช้ากว่าจริงไหม",
+        "question_en": "Were S&P 500 bear markets that came with a US recession deeper, longer and slower to "
+                       "recover than those without one?",
+        "method": ["ข้อมูล: ราคาปิดรายวันของดัชนี S&P 500 {} ถึง {} และช่วงเศรษฐกิจถดถอยของสหรัฐฯ".format(
+                       th_day(px.index[0]), th_day(px.index[-1])),
+                   "ตลาดหมี: ราคาปิดต่ำกว่าจุดสูงสุดเดิมตั้งแต่ 20% ขึ้นไป จนกว่าจะทำจุดสูงสุดใหม่",
+                   "มีเศรษฐกิจถดถอยร่วมด้วย: มีเดือนที่ถดถอยในช่วง 6 เดือนก่อนจุดสูงสุด ถึง 6 เดือนหลังจุดต่ำสุด"],
+        "results": results,
+        "answer": "ตลาดหมีที่มีเศรษฐกิจถดถอยลงลึกกว่า ({} เทียบกับ {}) และลงนานกว่า ({:.0f} เทียบกับ {:.0f} เดือน)".format(
+            pc(med(yes, "depth"), 1), pc(med(no, "depth"), 1), med(yes, "down"), med(no, "down")),
+        "limits": [_TH_PRICE_ONLY, _TH_FEW, _TH_NBER, _TH_PAST],
+        "card": {"qa": [("มีเศรษฐกิจถดถอย ลงลึกแค่ไหน?", pc(med(yes, "depth"), 1),
+                         "ค่ากลาง {} ครั้ง · ไม่มีถดถอย {}".format(len(yes), pc(med(no, "depth"), 1))),
+                        ("ลงนานแค่ไหนกว่าจะถึงจุดต่ำสุด?", "{:.0f} เดือน".format(med(yes, "down")),
+                         "ค่ากลาง · ไม่มีถดถอย {:.0f} เดือน".format(med(no, "down")))],
+                 "pairs_title": "ตลาดหมีตั้งแต่ปี 1950 (สีเหลือง = มีเศรษฐกิจถดถอย)",
+                 "pair_heads": ("ลงลึกแค่ไหน", "ใช้เวลาฟื้นกี่เดือน"),
+                 "pairs": [{"label": _mon_year(r["e"]["peak"]), "left": -r["e"]["depth"],
+                            "left_text": pc(r["e"]["depth"], 1),
+                            "right": None if r["back"] is None else max(1, round(r["back"])),
+                            "right_text": "ยังไม่ฟื้น" if r["back"] is None else "{} เดือน".format(max(1, round(r["back"]))),
+                            "hot": r["rec"]} for r in rows[-12:]],
+                 "take": "ฟื้นกลับจุดเดิม (ค่ากลาง): มีถดถอย *{:.0f} เดือน* · ไม่มีถดถอย {:.0f} เดือน".format(
+                     med(yes, "back"), med(no, "back"))},
+        "source": "S&P 500 · " + _TH_SRC_FRED,
     }
 
 
@@ -1969,18 +2622,23 @@ STUDIES: Dict[str, Callable[[Market], Dict]] = {
     "drawdown-10": lambda mk: s_drawdown(mk, 10), "drawdown-20": lambda mk: s_drawdown(mk, 20),
     "vix": s_vix, "ath": s_ath, "big-down": s_big_down, "ma200": s_ma200, "dca": s_dca,
     "election": s_election, "bull": s_bull, "after-big-year": s_after_big_year, "low-vix": s_low_vix,
-    "dividends": s_dividends, "death-cross": s_death_cross, "nasdaq": s_nasdaq,
+    "dividends": s_dividends, "death-cross": s_death_cross, "nasdaq": s_nasdaq, "bear-buy": s_bear_buy,
+    "thb": s_thb, "wait-dip": s_wait_dip, "nikkei": s_nikkei, "fed-cut": s_fed_cut, "yield-curve": s_yield_curve,
+    "bear-rally": s_bear_rally, "bear-recession": s_bear_recession,
 }
 # in turn on the weeks without a market event or a seasonal study (about 37
-# a year: with 18 studies each comes 2 or 3 times a year)
-EVERGREEN = ["holding", "election", "best-days", "death-cross", "annual", "dividends", "drawdown-10", "low-vix",
-             "dca", "bull", "weekday", "nasdaq", "ath", "after-big-year", "big-down", "ma200", "drawdown-20", "vix"]
+# a year: with 26 studies each comes about 1.4 times a year); similar studies
+# kept apart
+EVERGREEN = ["holding", "election", "thb", "best-days", "death-cross", "fed-cut", "annual", "dividends", "wait-dip",
+             "drawdown-10", "low-vix", "nikkei", "dca", "bull", "yield-curve", "weekday", "bear-buy", "nasdaq",
+             "bear-recession", "ath", "after-big-year", "big-down", "bear-rally", "ma200", "drawdown-20", "vix"]
 _ROTATION_START = date(2026, 11, 30)  # a Monday: week 0 of the rotation
 
 
 # --- which study -------------------------------------------------------------
 RECENT_WEEKS = 8  # a study posted in the last 8 weeks is skipped
-_EVENT_ORDER = ["drawdown-20", "drawdown-10", "vix", "big-down", "ath"]
+_EVENT_ORDER = ["bear-buy", "drawdown-20", "bear-rally", "fed-cut", "yield-curve", "drawdown-10", "vix", "big-down",
+                "ath"]
 
 
 def _event_days(mk: Market) -> Dict[str, Dict]:
@@ -1996,6 +2654,23 @@ def _event_days(mk: Market) -> Dict[str, Dict]:
         got["drawdown-{}".format(th)] = {
             e["hit"]: "S&P 500 first closed {}% below its high on {}".format(th, e["hit"].date())
             for e in episodes(px, th)}
+    # a bear market deepening to -30%: "should I buy now?"
+    got["bear-buy"] = {e["hit"]: "S&P 500 first closed 30% below its high on {}".format(e["hit"].date())
+                       for e in episodes(px, 30)}
+    got["bear-rally"] = bear_rally_days(px)
+    try:
+        got["fed-cut"] = {px.index[px.index.searchsorted(d)]: "the Fed's first rate cut of a cycle on {}".format(d.date())
+                          for d in first_cuts(fed_target(mk)) if d <= px.index[-1]}
+    except (RuntimeError, requests.RequestException, ValueError) as exc:
+        print("[{}] Fed rate check skipped: {}".format(WHO, exc))
+        got["fed-cut"] = {}
+    try:
+        avg = (mk("^TNX") - mk("^IRX")).dropna().rolling(20).mean()
+        got["yield-curve"] = {d: "the yield curve (10y - 3m, 20-day average) first inverted on {}".format(d.date())
+                              for d in avg.index[first_hits(avg < 0, 252)]}
+    except (RuntimeError, requests.RequestException, ValueError) as exc:
+        print("[{}] yield curve check skipped: {}".format(WHO, exc))
+        got["yield-curve"] = {}
     try:
         vix = mk("^VIX")
         got["vix"] = {d: "VIX first closed above 30 on {}".format(d.date()) for d in vix.index[first_hits(vix > 30, 60)]}
@@ -2082,6 +2757,24 @@ def plan(day: date, mk: Market) -> List[Tuple[date, str, str]]:
         hist.append((week, got[0], why))
         week += timedelta(weeks=1)
     return hist
+
+
+def _after(key: str) -> List[str]:
+    """The evergreen studies after `key` in the rotation (all of them when `key` isn't one)."""
+    i = EVERGREEN.index(key) + 1 if key in EVERGREEN else 0
+    return EVERGREEN[i:] + EVERGREEN[:i]
+
+
+def make_study(key: str, mk: Market, fallback: bool = True) -> Optional[Dict]:
+    """Study `key`, or None when it fails. `fallback`: a failed study (its data
+    source down) gives way to the next evergreen ones in turn, so the week still
+    gets a post (the post and its video run this the same way)."""
+    for k in [key] + ([k for k in _after(key) if k != key] if fallback else []):
+        try:
+            return STUDIES[k](mk)
+        except (RuntimeError, requests.RequestException, ValueError, KeyError) as exc:
+            print("[{}] study {} failed: {}".format(WHO, k, exc))
+    return None
 
 
 def pick(day: date, mk: Market) -> Tuple[str, str]:
@@ -2286,10 +2979,9 @@ def main(argv=None) -> int:
 
     key, why = (args.study, "--study") if args.study else pick(day, mk)
     print("[{}] {}: {} ({})".format(WHO, day, key, why))
-    try:
-        st = STUDIES[key](mk)
-    except (RuntimeError, requests.RequestException, ValueError, KeyError) as exc:
-        print("[{}] study {} failed: {}; nothing posted".format(WHO, key, exc))
+    st = make_study(key, mk, fallback=not args.study)
+    if st is None:
+        print("[{}] no study could be made; nothing posted".format(WHO))
         return 1
     post = build_post(day, st)
     print("[{}] written by {}".format(WHO, post["model"] or "no AI"))
