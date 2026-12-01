@@ -1,14 +1,16 @@
 <#
 .SYNOPSIS
-  Create (or update) the QStash schedule that starts the Earnings Preview workflow
-  (and, through it, the Monday Health Check).
+  Create (or update) the QStash schedules that start the Health Check and the
+  Earnings Preview workflows.
 
 .DESCRIPTION
-  One schedule (QStash's free plan allows 10) calls GitHub's workflow_dispatch API
-  for earnings_post.yml on main, Monday to Friday, every hour 08:00-15:00 Thai time.
-  Its Monday 08:00 run starts health_post.yml; 09:00-15:00 post the previews.
-  The schedule has a fixed id, so running this again updates it; it never adds a
-  duplicate. First it lists what is scheduled now (ids, cron, workflow; no tokens).
+  Each schedule calls GitHub's workflow_dispatch API for one workflow on main:
+    health_post.yml    Monday 08:00 Thai time
+    earnings_post.yml  Monday to Friday, every hour 09:00-15:00 Thai time
+  The schedules have fixed ids, so running this again updates them; it never adds
+  duplicates. First it lists what is scheduled now (ids, cron, workflow; no tokens),
+  and stops before creating anything when QStash's limit (10 on the free plan)
+  would be passed.
 
   Push the workflows to main first: GitHub only starts a workflow that is on the
   default branch.
@@ -77,20 +79,16 @@ if ($ListOnly) { return }
 
 $github = Get-Token "GITHUB_DISPATCH_TOKEN" "GitHub token that can start workflows (GITHUB_DISPATCH_TOKEN)"
 
-# One schedule for both (the free plan allows 10): earnings_post.yml's Monday 08:00 run
-# starts health_post.yml. An earlier separate health schedule is removed first.
-foreach ($old in @("stock-screener-health-post")) {
-    if ($existing | Where-Object { $_.scheduleId -eq $old }) {
-        Invoke-RestMethod -Method Delete -Uri "$QStashUrl/v2/schedules/$old" -Headers $auth | Out-Null
-        Write-Host "Removed $old (the earnings schedule starts the health check now)"
-    }
-}
 $schedules = @(
-    @{ Id = "stock-screener-earnings-post"; Workflow = "earnings_post.yml"; Cron = "CRON_TZ=Asia/Bangkok 0 8-15 * * 1-5" }
+    @{ Id = "stock-screener-health-post"; Workflow = "health_post.yml"; Cron = "CRON_TZ=Asia/Bangkok 0 8 * * 1" },
+    @{ Id = "stock-screener-earnings-post"; Workflow = "earnings_post.yml"; Cron = "CRON_TZ=Asia/Bangkok 0 9-15 * * 1-5" }
 )
-$free = 10 - @($existing | Where-Object { $_.scheduleId -notin @("stock-screener-health-post") + ($schedules | ForEach-Object { $_.Id }) }).Count
-if ($free -lt $schedules.Count) {
-    Write-Host "QStash's free plan allows 10 schedules and the others use them all: delete one you don't use" `
+# QStash's free plan allows 10 schedules; these two count once even when they exist already
+$ids = $schedules | ForEach-Object { $_.Id }
+$others = @($existing | Where-Object { $_.scheduleId -notin $ids }).Count
+if ($others + $schedules.Count -gt 10) {
+    Write-Host ("QStash's free plan allows 10 schedules: {0} others + these {1} is {2}. Delete {3} you don't use" -f `
+        $others, $schedules.Count, ($others + $schedules.Count), ($others + $schedules.Count - 10)) `
         "(Upstash console -> QStash -> Schedules), then run this again." -ForegroundColor Yellow
     return
 }

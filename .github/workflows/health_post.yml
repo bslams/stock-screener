@@ -1,9 +1,12 @@
 name: Health Check Post (Facebook + Threads, Reel)
 
 on:
-  # No schedule of its own (QStash's free plan allows 10 schedules): the earnings
-  # workflow's 08:00 run (earnings_post.yml, QStash "CRON_TZ=Asia/Bangkok 0 8-15 * * 1-5")
-  # starts it on Monday. It can also be run by hand (Actions -> Run workflow).
+  # Scheduled externally by an Upstash QStash schedule (GitHub's own cron starts
+  # late by minutes to hours). QStash calls the workflow_dispatch API every Monday
+  # at 08:00 Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 0 8 * * 1
+  # To change the time, update the schedule in the Upstash console
+  # (QStash -> Schedules), not here.
   # The weekly US market health check (jobs/health_post.py): breadth, the S&P 500,
   # how far single stocks are below their peaks. Reads data/breadth.json,
   # screener.json and markets.json (the daily 05:00 run). Then tells it as a short
