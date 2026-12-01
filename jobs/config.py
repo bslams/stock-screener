@@ -141,6 +141,10 @@ AI_SOCIAL_TAGS = _get("AI_SOCIAL_TAGS", "#Investment #Invest #News #Economy")
 AI_SOCIAL_POINTS = _get_int("AI_SOCIAL_POINTS", 8)  # news in the Facebook post (1️⃣..; max 10)
 AI_SOCIAL_LANG = _get("AI_SOCIAL_LANG", "Thai")  # the post's fixed lines (date, disclaimer) are Thai
 AI_SOCIAL_SERIES = _get("AI_SOCIAL_SERIES", "สรุปข่าวการลงทุนประจำวันนี้")  # series name on every post (Thai for "Today's investment news summary")
+# The 07:30 post (US news only): headlines of the last NEWS_POST_LOOKBACK_HOURS from the
+# US feeds (no world feeds); the NEWS_POST_STORIES biggest go to the AI, which picks the points.
+NEWS_POST_LOOKBACK_HOURS = _get_int("NEWS_POST_LOOKBACK_HOURS", 24)
+NEWS_POST_STORIES = _get_int("NEWS_POST_STORIES", 25)
 # Facebook Page + Threads posting (jobs/fb_post.py; .github/workflows/fb_post.yml, 07:30
 # Thai time via QStash): fetches the news, writes a post and publishes it. Unset = skipped.
 FACEBOOK_PAGE_ID = _get("FACEBOOK_PAGE_ID", "")

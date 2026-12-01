@@ -146,6 +146,28 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
 .kp small{font-size:22px;color:#9fb4e6;white-space:nowrap}
 .kp b{font-size:36px;font-weight:700;line-height:1.15;white-space:nowrap}
 .kp em{font-style:normal;font-size:21px;color:#c6d3f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h.sm{font-size:44px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.qa div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:24px;
+  padding:20px 26px;min-width:0}
+.qa small{display:block;font-size:28px;color:#9fb4e6;font-weight:500;white-space:nowrap}
+.qa b{display:block;font-size:76px;font-weight:700;color:#ffd43b;line-height:1.15;white-space:nowrap}
+.qa span{display:block;font-size:24px;color:#c6d3f5;line-height:1.35}
+.pairs{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+.prh,.pr{display:grid;grid-template-columns:VAR_LBLW 1fr 1fr;align-items:center}
+.prh{font-size:26px;font-weight:600;margin-bottom:4px}
+.prh .a{color:#fb7185;text-align:right;padding-right:18px}.prh .b{color:#5b8def;padding-left:18px}
+.pr{font-size:25px}
+.pr .lb{color:#c6d3f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr.hot .lb{color:#ffd43b}
+.pr .l,.pr .r{position:relative;height:30px}
+.pr .l{border-right:2px solid rgba(255,255,255,.35)}
+.pr .l i{position:absolute;right:0;top:0;bottom:0;background:#fb7185;border-radius:8px 0 0 8px}
+.pr .r i{position:absolute;left:0;top:0;bottom:0;background:#5b8def;border-radius:0 8px 8px 0}
+.pr em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-weight:600;white-space:nowrap}
+.pr em.no{color:#ffd43b}
+.take{margin-top:22px;font-size:30px;line-height:1.4;border-left:8px solid #ffd43b;padding:4px 0 4px 24px}
+.take b{color:#ffd43b;font-weight:600}
 """
 
 
@@ -339,28 +361,71 @@ def _bar_rows(bars: Sequence[Dict]) -> str:
     return "".join(rows)
 
 
+def _pair_rows(pairs: Sequence[Dict]) -> str:
+    """Rows of two bars from a middle line: "left" (red, to the left) and "right"
+    (blue, to the right; None: "right_text" alone, yellow), each with its text."""
+    e = html.escape
+    most_l = max((p["left"] for p in pairs), default=0) or 1
+    most_r = max((p["right"] or 0 for p in pairs), default=0) or 1
+    rows = []
+    for p in pairs:
+        wl = max(p["left"] / most_l * 70, 0.6)
+        if p["right"] is None:
+            right = '<em class="no" style="left:18px">{}</em>'.format(e(p["right_text"]))
+        else:
+            wr = max(p["right"] / most_r * 70, 0.6)
+            right = '<i style="width:{0:.2f}%"></i><em style="left:calc({0:.2f}% + 12px)">{1}</em>'.format(
+                wr, e(p["right_text"]))
+        rows.append('<div class="pr{}"><span class="lb">{}</span><div class="l"><i style="width:{:.2f}%"></i>'
+                    '<em style="right:calc({:.2f}% + 12px)">{}</em></div><div class="r">{}</div></div>'.format(
+                        " hot" if p.get("hot") else "", e(p["label"]), wl, wl, e(p["left_text"]), right))
+    return "".join(rows)
+
+
+def _marked(text: str) -> str:
+    """Escaped text with *these parts* in bold (yellow on the card)."""
+    return "".join("<b>{}</b>".format(html.escape(t)) if i % 2 else html.escape(t)
+                   for i, t in enumerate(text.split("*")))
+
+
 def study_card(series: str, date_text: str, headline: str, big: str, big_label: str,
                tiles: Sequence[Tuple[str, str]], bars_title: str, bars: Sequence[Dict],
-               source_note: str) -> Optional[Path]:
-    """The "proof by numbers" card: series pill, date, the question, the headline
-    number (yellow) with its label, up to 3 tiles (label, value), then a bar
-    chart {"label", "value" (bar length; negative: to the left of a middle line),
-    "text" (shown at the end), "hot" (yellow)}. None (logged) when it can't be made."""
+               source_note: str, qa: Sequence[Tuple[str, str, str]] = (), pairs: Sequence[Dict] = (),
+               pair_heads: Tuple[str, str] = ("", ""), take: str = "") -> Optional[Path]:
+    """The "proof by numbers" card: series pill, date, the question, then either
+    the headline number (yellow) with its label and up to 3 tiles (label, value),
+    or 2 answer boxes `qa` (question, answer, note). Then a chart titled
+    `bars_title`: bars {"label", "value" (bar length; negative: to the left of a
+    middle line), "text" (shown at the end), "hot" (yellow)}, or, when `pairs`
+    is given, two bars per row (see _pair_rows) under `pair_heads`. `take`: a
+    closing line, *parts* in bold. None (logged) when it can't be made."""
     e = html.escape
-    if not headline or not bars:
+    if not headline or not (bars or pairs):
         return None
-    cells = "".join("<div><small>{}</small><b>{}</b></div>".format(e(a), e(b)) for a, b in tiles[:3])
-    body = ('<div class="pill">{}</div><div class="date">{}</div><div class="h">{}</div>'
-            '<div class="big"><b>{}</b><span>{}</span></div>{}'
-            '<div class="chart"><div class="k">{}</div><div class="bars">{}</div></div>').format(
-        e(series), e(date_text), e(headline), e(big), e(big_label),
-        '<div class="tiles">{}</div>'.format(cells) if cells else "", e(bars_title), _bar_rows(bars))
-    n = len(bars)
+    if qa:
+        top = '<div class="qa">{}</div>'.format("".join(
+            "<div><small>{}</small><b>{}</b><span>{}</span></div>".format(e(q), e(a), e(n)) for q, a, n in qa[:2]))
+    else:
+        cells = "".join("<div><small>{}</small><b>{}</b></div>".format(e(a), e(b)) for a, b in tiles[:3])
+        top = '<div class="big"><b>{}</b><span>{}</span></div>{}'.format(
+            e(big), e(big_label), '<div class="tiles">{}</div>'.format(cells) if cells else "")
+    if pairs:
+        chart = ('<div class="chart"><div class="k">{}</div><div class="prh"><span></span><span class="a">{}</span>'
+                 '<span class="b">{}</span></div><div class="pairs">{}</div></div>').format(
+            e(bars_title), e(pair_heads[0]), e(pair_heads[1]), _pair_rows(pairs))
+    else:
+        chart = '<div class="chart"><div class="k">{}</div><div class="bars">{}</div></div>'.format(
+            e(bars_title), _bar_rows(bars))
+    body = '<div class="pill">{}</div><div class="date">{}</div><div class="h{}">{}</div>{}{}{}'.format(
+        e(series), e(date_text), " sm" if qa else "", e(headline), top, chart,
+        '<div class="take">{}</div>'.format(_marked(take)) if take else "")
+    rows = pairs or bars
+    n = len(rows)
     font, bar_h = next(v for most, v in ((5, ("32px", "34px")), (8, ("27px", "26px")), (99, ("24px", "20px")))
                        if n <= most)
-    lbl = max(len(b["label"]) for b in bars)
+    lbl = max(len(b["label"]) for b in rows)
     lbl_w = next(v for most, v in ((6, "120px"), (12, "230px"), (18, "330px"), (99, "380px")) if lbl <= most)
-    val = max(len(b["text"]) for b in bars)
+    val = max((len(b["text"]) for b in bars), default=0)
     val_w = next(v for most, v in ((7, "140px"), (10, "180px"), (99, "220px")) if val <= most)
     big_size = next(v for most, v in ((4, "150px"), (7, "120px"), (99, "92px")) if len(big) <= most)
     page = (_page(body, source_note).replace("VAR_BIG", big_size).replace("VAR_TILES", str(max(1, len(tiles[:3]))))

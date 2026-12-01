@@ -70,6 +70,11 @@ jobs:
           ASIA_LOOKBACK_HOURS: ${{ vars.ASIA_LOOKBACK_HOURS }}
           ASIA_STORIES: ${{ vars.ASIA_STORIES }}
           ASIA_PER_SOURCE: ${{ vars.ASIA_PER_SOURCE }}
+          # the 07:30 series name (its points on the Page count as already posted)
+          AI_SOCIAL_SERIES: ${{ vars.AI_SOCIAL_SERIES }}
+          # the stories of the last news posts (07:30 + 17:30), so none is posted twice
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
         run: >-
           python -m jobs.fb_post --region asia
           ${{ inputs.dry_run && '--dry-run' || '' }}

@@ -68,8 +68,15 @@ jobs:
           AI_SOCIAL_POINTS: ${{ vars.AI_SOCIAL_POINTS }}
           AI_SOCIAL_TAGS: ${{ vars.AI_SOCIAL_TAGS }}
           AI_SOCIAL_SERIES: ${{ vars.AI_SOCIAL_SERIES }}
+          # the 17:30 series name (its points on the Page count as already posted)
+          ASIA_SERIES: ${{ vars.ASIA_SERIES }}
           NEWS_MIN_WORLD: ${{ vars.NEWS_MIN_WORLD }}
           NEWS_MIN_CRYPTO: ${{ vars.NEWS_MIN_CRYPTO }}
+          NEWS_POST_LOOKBACK_HOURS: ${{ vars.NEWS_POST_LOOKBACK_HOURS }}
+          NEWS_POST_STORIES: ${{ vars.NEWS_POST_STORIES }}
+          # the stories of the last news posts (07:30 + 17:30), so none is posted twice
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
         run: >-
           python -m jobs.fb_post
           ${{ inputs.dry_run && '--dry-run' || '' }}

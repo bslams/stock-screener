@@ -321,7 +321,9 @@ def _bars(rows) -> List[Dict]:
 # --- the studies -------------------------------------------------------------
 # Each returns {"key", "question" (Thai), "question_en", "method", "results",
 # "limits" (Thai lines), "answer" (Thai), "card": {"big", "big_label", "tiles":
-# [(label, value)], "bars_title", "bars"}, "source" (the card's footer)}.
+# [(label, value)], "bars_title", "bars"; optional, used instead when given:
+# "qa" (2 answer boxes), "pairs_title", "pair_heads", "pairs" (two bars a row),
+# "take" (closing line); see post_card.study_card}, "source" (the card's footer)}.
 def s_month(mk: Market, month: int) -> Dict:
     px = mk("^GSPC")
     mm = monthly(px, mk.before)
@@ -889,6 +891,26 @@ def s_annual(mk: Market) -> Dict:
     }
 
 
+def _months(pos: Dict, e: Dict) -> int:
+    """Months (21 sessions) from a fall's trough back to its old high; at least 1."""
+    return max(1, round((pos[e["recovery"]] - pos[e["trough"]]) / 21))
+
+
+def _recovery_take(done: List[Dict], pos: Dict, th: int) -> str:
+    """The card's closing line on recovery times, from the finished falls."""
+    back = [((pos[e["recovery"]] - pos[e["trough"]]) / 21, e) for e in done]
+    small = [m for m, e in back if e["depth"] > -20]
+    bear = [m for m, e in back if e["depth"] <= -20]
+    if th < 20 and small and bear:
+        return "รอบที่ลงไม่ถึง 20% *ฟื้นภายใน {} เดือนทุกครั้ง* · ส่วนตลาดหมีใช้ราว {:.0f} เดือน".format(
+            int(np.ceil(max(small))), float(np.median(bear)))
+    if len(back) < 2:
+        return ""
+    fast, slow = min(back, key=lambda b: b[0]), max(back, key=lambda b: b[0])
+    return "ฟื้นเร็วที่สุด {} เดือน · *นานที่สุด {:.1f} ปี* (รอบที่เริ่ม {} {})".format(
+        _months(pos, fast[1]), slow[0] / 12, ai._TH_MONTHS[slow[1]["peak"].month - 1], slow[1]["peak"].year)
+
+
 def s_drawdown(mk: Market, th: int) -> Dict:
     px = since(mk("^GSPC"), "1950-01-01")
     eps = episodes(px, th)
@@ -959,7 +981,7 @@ def s_drawdown(mk: Market, th: int) -> Dict:
     return {
         "key": "drawdown-{}".format(th),
         "example": [ep_ex(e) for e in picked],
-        "question": "S&P 500 ลง {}% จากจุดสูงสุด เกิดบ่อยแค่ไหน และใช้เวลาฟื้นตัวนานเท่าใด".format(th),
+        "question": "S&P 500 ลง {}% จากจุดสูงสุด เกิดบ่อยแค่ไหน และใช้เวลาฟื้นตัวนานเท่าไร".format(th),
         "question_en": "How often has the S&P 500 fallen {}% or more from its high, how long did those falls "
                        "last, and what came after?".format(th),
         "method": ["ข้อมูล: ราคาปิดรายวันของดัชนี S&P 500 {} ถึง {}".format(th_day(px.index[0]), th_day(px.index[-1])),
@@ -978,7 +1000,20 @@ def s_drawdown(mk: Market, th: int) -> Dict:
                            ("1 ปีหลังลงถึง {}%".format(th), pc(h1.mean()))],
                  "bars_title": "ความลึก {} ครั้งล่าสุด (เดือนที่เริ่มลง)".format(len(tail)),
                  "bars": _bars(("{} {}".format(ai._TH_MONTHS[e["peak"].month - 1], e["peak"].year), e["depth"], pc(e["depth"], 1), e is deepest or e["recovery"] is None)
-                               for e in tail)},
+                               for e in tail),
+                 "qa": [("เกิดบ่อยแค่ไหน?", "ทุก ~{:.1f} ปี".format(span / len(eps)),
+                         "{} ครั้ง ตั้งแต่ปี 1950".format(len(eps))),
+                        ("ใช้เวลาฟื้นตัวนานเท่าไร?", "~{:.0f} เดือน".format(back_m.median()),
+                         "นับจากจุดต่ำสุด · ครึ่งหนึ่งของทุกครั้งฟื้นได้ภายในเวลานี้")],
+                 "pairs_title": "{} ครั้งล่าสุด (เดือนที่เริ่มลง)".format(len(tail)),
+                 "pair_heads": ("ลงลึกแค่ไหน", "ใช้เวลาฟื้นกี่เดือน"),
+                 "pairs": [{"label": "{} {}".format(ai._TH_MONTHS[e["peak"].month - 1], e["peak"].year),
+                            "left": -e["depth"], "left_text": pc(e["depth"], 1),
+                            "right": None if e["recovery"] is None else _months(pos, e),
+                            "right_text": "ยังไม่ฟื้น" if e["recovery"] is None
+                            else "{} เดือน".format(_months(pos, e)),
+                            "hot": e["recovery"] is None} for e in tail],
+                 "take": _recovery_take(done, pos, th)},
         "source": "S&P 500 · " + _TH_SRC,
     }
 
@@ -2114,7 +2149,10 @@ def build_post(day: date, st: Dict, look: Optional[Dict] = None) -> Dict:
 def show_card(day: date, st: Dict, series: str = ""):
     c = st["card"]
     image = post_card.study_card(series or config.PROOF_SERIES, ai.th_date(day), st["question"], c["big"], c["big_label"],
-                                 c["tiles"], c["bars_title"], c["bars"], "{}: {}".format(ai._TH_SOURCES, st["source"]))
+                                 c["tiles"], c.get("pairs_title") if c.get("pairs") else c["bars_title"], c["bars"],
+                                 "{}: {}".format(ai._TH_SOURCES, st["source"]), qa=c.get("qa", ()),
+                                 pairs=c.get("pairs", ()), pair_heads=c.get("pair_heads", ("", "")),
+                                 take=c.get("take", ""))
     print("[{}] image: {}".format(WHO, image or "none (text only)"))
     return image
 

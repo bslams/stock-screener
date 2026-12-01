@@ -5,7 +5,7 @@ Run at 07:30 Thai time by .github/workflows/fb_post.yml (started by an Upstash
 QStash schedule). Independent of the daily email run: it fetches all news
 feeds itself (jobs/news.gather_news), ranks them like the email's Top News,
 asks Gemini for the post only (jobs/ai_news.build_social) and posts it right
-away. Nothing is saved or committed.
+away. Nothing is committed (the posted stories are kept in Redis).
 
 Threads allows 500 characters a post, so there the post goes up as a thread:
 the main post (hook, date, headlines) and replies with the details.
@@ -25,10 +25,16 @@ Fails (exit 1, red in GitHub Actions) when the AI gives no usable post or a
 platform refuses it; the other platform is still posted. Nothing is retried:
 a timed-out request may still have posted.
 
-With --region asia it makes the Asia + Europe post instead (17:30 Thai time,
-.github/workflows/asia_post.yml): news.ASIA_FEEDS from the last
-ASIA_LOOKBACK_HOURS, the same layout under its own series line (ASIA_SERIES),
-so the two posts don't block each other.
+The 07:30 post is US news only (news.US_FEEDS from the last
+NEWS_POST_LOOKBACK_HOURS). With --region asia it makes the Asia + Europe post
+instead (17:30 Thai time, .github/workflows/asia_post.yml): news.ASIA_FEEDS from
+the last ASIA_LOOKBACK_HOURS, the same layout under its own series line
+(ASIA_SERIES), so the two posts don't block each other.
+No repeats: the stories of the news posts of the last 48 hours (kept in Upstash
+Redis, jobs/news_rank.py) are removed before ranking, and the AI is also given
+the points of those posts on the Page so it doesn't pick the same events in
+other words. Headlines of the other region are removed too, and stories are
+ranked by market impact + coverage (jobs/news_rank.impact).
 
 Usage:
     python -m jobs.fb_post            # fetch news, write the post, publish it
@@ -85,6 +91,42 @@ def _fb_todays_post(date_line: str, day=None) -> Optional[str]:
         if date_line in (post.get("message") or "") and _on_day(post.get("created_time"), day):
             return post.get("id")
     return None
+
+
+def recent_points(hours: int = 48) -> List[str]:
+    """The numbered points ("1️⃣ ...") of the 07:30 and 17:30 posts on the Page
+    in the last `hours` (empty when Facebook isn't set or on an error)."""
+    if not (config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN):
+        return []
+    from .ai_news import _NUM_EMOJI
+    series = [s for s in (config.AI_SOCIAL_SERIES, config.ASIA_SERIES) if s]
+    since = datetime.now(timezone.utc) - timedelta(hours=hours)
+    try:
+        r = requests.get("{}/{}/posts".format(GRAPH_URL, config.FACEBOOK_PAGE_ID),
+                         params={"fields": "message,created_time", "limit": 25,
+                                 "access_token": config.FACEBOOK_PAGE_ACCESS_TOKEN}, timeout=30)
+        r.raise_for_status()
+        posts = r.json().get("data") or []
+    except (requests.RequestException, ValueError) as exc:
+        print("[fb_post] reading the recent posts failed ({}); no repeat check by the Page".format(
+            type(exc).__name__))
+        return []
+    points = []
+    for post in posts:
+        msg = post.get("message") or ""
+        try:
+            t = datetime.strptime(str(post.get("created_time")), "%Y-%m-%dT%H:%M:%S%z")
+        except ValueError:
+            continue
+        if t < since or not any("{} |".format(s) in msg for s in series):
+            continue
+        for line in msg.splitlines():
+            line = line.strip()
+            for e in _NUM_EMOJI:
+                if line.startswith(e) and line[len(e):].strip():
+                    points.append(line[len(e):].strip())
+                    break
+    return points
 
 
 def _fb_post(message: str) -> str:
@@ -245,7 +287,7 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
-    from . import ai_news, news as news_job
+    from . import ai_news, news as news_job, news_rank
     todo, failed = [], False
     if not args.dry_run:
         # before the slow news fetch + AI call
@@ -254,15 +296,25 @@ def main(argv=None) -> int:
             print("[fb_post] nothing to post")
             return 1 if failed else 0
 
-    print("[fb_post] fetching the {}news...".format("Asia + Europe " if args.region else ""))
+    print("[fb_post] fetching the {} news...".format("Asia + Europe" if args.region else "US"))
     if args.region == "asia":
         news = news_job.gather_news(news_job.ASIA_FEEDS, config.ASIA_LOOKBACK_HOURS,
                                     config.ASIA_PER_SOURCE)
     else:
-        news = news_job.gather_news()
+        news = news_job.gather_news(news_job.US_FEEDS, config.NEWS_POST_LOOKBACK_HOURS)
     print("[fb_post] news: " + ", ".join(
         "{} {}".format(s["source"], len(s["items"])) for s in news["sections"]))
-    social = ai_news.build_social(news, args.region)
+    # no other region's news, nothing our last posts had
+    done = news_rank.posted()
+    dropped = news_rank.drop(news, args.region, done)
+    print("[fb_post] {} stories of the last posts remembered; dropped {} headlines:".format(
+        len(done), len(dropped)))
+    for line in dropped:
+        print("  " + line)
+    points = recent_points()
+    print("[fb_post] {} points of the recent posts on the Page go to the AI as already posted".format(
+        len(points)))
+    social = ai_news.build_social(news, args.region, points)
     if not social or not social.get("facebook"):
         print("[fb_post] the AI gave no usable post; nothing posted")
         return 1
@@ -273,8 +325,14 @@ def main(argv=None) -> int:
 
     if args.dry_run:
         show(message, thread, "dry run ({}); this would be posted".format(social.get("model")))
+        print("[fb_post] the stories it would remember: " + " | ".join(
+            s["title"][:60] for s in social.get("picked") or []))
         return 0
-    return 1 if publish(todo, message, thread, social.get("model"), image=image) or failed else 0
+    posted = []
+    failed = publish(todo, message, thread, social.get("model"), image=image, done=posted) or failed
+    if posted:
+        news_rank.remember(social.get("picked") or [], args.region)
+    return 1 if failed else 0
 
 
 def news_card(card: dict, region: Optional[str] = None) -> Optional[Path]:
@@ -325,10 +383,10 @@ def _image_link(image: Path, photo: dict) -> Optional[str]:
 
 
 def publish(todo: List[str], message: str, thread: List[str], model=None,
-            image: Optional[Path] = None) -> bool:
+            image: Optional[Path] = None, done: Optional[List[str]] = None) -> bool:
     """Post to each platform in todo (Facebook: message, Threads: the thread),
     with the image when given; True when one of them failed (the others are
-    still posted)."""
+    still posted). The platforms posted to are added to `done`."""
     failed, photo = False, {}
     posts = {"Facebook": lambda: _fb_with_image(message, image, photo) if image else _fb_post(message),
              "Threads": lambda: _th_post(thread, _image_link(image, photo) if image else None)}
@@ -349,6 +407,8 @@ def publish(todo: List[str], message: str, thread: List[str], model=None,
             failed = True
             continue
         print("[fb_post] {}: posted{}: {}".format(name, " ({})".format(model) if model else "", link))
+        if done is not None:
+            done.append(name)
     show(message if "Facebook" in todo else "",
          thread if "Threads" in todo else [], "posted to " + (", ".join(todo) or "nothing"))
     return failed

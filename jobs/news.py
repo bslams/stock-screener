@@ -118,6 +118,10 @@ FEED_CATEGORY = {
     "CoinDesk": "crypto",
 }
 
+# Feeds of the 07:30 post (jobs/fb_post.py): US news only, so no world feeds
+# (the 17:30 post has Asia + Europe).
+US_FEEDS = [f for f in NAMED_FEEDS if FEED_CATEGORY.get(f[0]) != "world"]
+
 # Feeds of the Asia + Europe post (jobs/fb_post.py --region asia, 17:30 Thai time).
 # Google News headlines carry their publisher (Reuters, Nikkei...), so they rank
 # by how many outlets covered a story like the other feeds.

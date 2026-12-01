@@ -902,7 +902,8 @@ def _outlet(feed: str) -> str:
 
 
 def top_news(news: Dict, n: int, reserve_within: Optional[int] = None,
-             per_feed_max: int = NEWS_PER_FEED) -> list:
+             per_feed_max: int = NEWS_PER_FEED, by_impact: bool = False,
+             mins: Optional[Dict[str, int]] = None) -> list:
     """The `n` biggest stories across every source. Near-duplicate headlines
     are merged into one story; stories are ranked by how many different outlets
     carried them, then by keyword popularity (news.json). At most
@@ -912,7 +913,10 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None,
     is listed under the kept story's "related" instead.
     Promotional press releases are skipped.
     At least NEWS_MIN_WORLD world and NEWS_MIN_CRYPTO crypto stories (when
-    there are any) are placed within the first `reserve_within` (default n).
+    there are any) are placed within the first `reserve_within` (default n);
+    `mins` ({"world": 0, "crypto": 1}) overrides those numbers.
+    With by_impact, stories rank by outlets + market impact of the headline
+    (jobs/news_rank.rank_key) instead of outlets, then keyword popularity.
     Each: {title, link, links (every outlet's link), sources, popularity, category,
     related [{title, link}]}."""
     sections = news.get("sections") or [
@@ -942,7 +946,12 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None,
                         "sources": [source] if source else [],
                         "category": cat, "related": [],
                         "popularity": it.get("popularity") or 0})
-    stories.sort(key=lambda st: (len(st["sources"]), st["popularity"]), reverse=True)
+    if by_impact:
+        from .news_rank import rank_key
+        stories.sort(key=lambda st: (rank_key(len(st["sources"]), st["title"]), st["popularity"]),
+                     reverse=True)
+    else:
+        stories.sort(key=lambda st: (len(st["sources"]), st["popularity"]), reverse=True)
     freq = {}
     for st in stories:
         for w in st["words"]:
@@ -966,13 +975,13 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None,
         for w in st["hot"]:
             per_theme[w] = per_theme.get(w, 0) + 1
         picked.append(st)
-    return _reserve(picked, n, n if reserve_within is None else min(reserve_within, n))
+    return _reserve(picked, n, n if reserve_within is None else min(reserve_within, n), mins)
 
 
-def _reserve(ranked: list, n: int, k: int) -> list:
+def _reserve(ranked: list, n: int, k: int, mins: Optional[Dict[str, int]] = None) -> list:
     """First n of `ranked`, but with the reserved world / crypto stories moved
     up into the first k places (bumping the lowest-ranked others down)."""
-    mins = {"world": config.NEWS_MIN_WORLD, "crypto": config.NEWS_MIN_CRYPTO}
+    mins = mins or {"world": config.NEWS_MIN_WORLD, "crypto": config.NEWS_MIN_CRYPTO}
     must = []
     for cat, m in mins.items():
         must += [st for st in ranked if st["category"] == cat][:max(m, 0)]

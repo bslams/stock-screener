@@ -250,7 +250,15 @@ they must make a scrolling investor stop and want to read on.
                       companies, in plain words, as a possibility ('may', 'could'), not a repeat
                       of the title or detail; only from the story text and well-known market
                       relationships; for a 'basis: headline' story, explain the headline in
-                      plain words (no new facts or causes)"}}],
+                      plain words (no new facts or causes)",
+              "impact": "1 to 5: how much the story can move markets or change the outlook
+                         (5 = a central bank decision, key data such as inflation / jobs / GDP,
+                         a big index, bond, oil or currency move, tariffs or policy with a big
+                         market effect, results or a big deal of a mega-cap; 1 = no clear
+                         market effect)",
+              "interest": "1 to 5: how much Thai retail investors care and would react (5 =
+                           the Fed, Nvidia / Apple / Tesla and other famous companies, gold,
+                           oil, bitcoin, a record or a big drop, Thailand; 1 = niche)"}}],
   "question": "one specific question that is easy to answer in a few words, asking readers'
                opinion or experience about the news (two clear sides to pick from is fine);
                not about buying or selling",
@@ -261,8 +269,12 @@ they must make a scrolling investor stop and want to read on.
                   e.g. #Stocks #Gold #Crypto #Bitcoin #Bonds #Oil #Fed #InterestRates #AI #Tech
                   #China; only topics that are in the points"]
 }}
-"points": exactly {n_points} stories (fewer only if the STORIES list is shorter), most
-important first, each about a different story; ids from the STORIES list. No two points about
+"points": exactly {n_points} stories (fewer only if the STORIES list is shorter), each about
+a different story; ids from the STORIES list. Pick the {n_points} most critical stories first
+(highest impact), then the ones readers care about most (interest), and list them in that
+order. A story carried by more sources is usually bigger. Never fill places with low-impact
+stories (features, surveys, tips, opinion, politics without a market effect) while a story
+with a clear market effect is left out. No two points about
 the same thing (e.g. two market wraps that both say futures / indexes rose: keep one).
 Investment news only: stories that can move stock markets, sectors, interest rates, currencies,
 commodities, crypto or large listed companies (company results and deals, central banks,
@@ -270,7 +282,7 @@ economic data, trade and policy with a market link). Leave out general news (con
 scams, crime, celebrities, local or political news without a market link) unless there aren't
 enough other stories.
 {pick_rules}
-Write like a professional analyst briefing investors: short, clear sentences in standard
+{posted}Write like a professional analyst briefing investors: short, clear sentences in standard
 written Thai, no jargon (or explain it in a few words).
 Social rules: calm, precise wording; the facts must not change (no "crash" for a small fall;
 nothing scarier or more certain than the story: "could hurt" stays "could", not "will smash");
@@ -354,8 +366,17 @@ def th_date(d) -> str:
     return "{} {} {} {}".format(_TH_DAYS[d.weekday()], d.day, _TH_MONTHS[d.month - 1], d.year + 543)
 
 
-# Which stories the 07:30 post picks (its feeds are mostly US).
-_PICK_GLOBAL = 'Include at least one "category: world" or "category: crypto" story when there is one.'
+# Which stories the 07:30 post picks: US news only (the 17:30 post has Asia + Europe).
+_PICK_US = """This is the US post at 07:30 Thai time, after Wall Street's session: points only
+about the US - Wall Street and US stock futures, US companies, the Fed and US rates, US
+economic data, US policy, tariffs and trade decided by the US, the dollar and Treasuries, and
+global markets (oil, gold) as they move US markets. No stories about Asia or Europe (China,
+India, Japan, Malaysia, euro zone, UK...: the 17:30 post covers them) unless the story is
+mainly about the US (e.g. US tariffs on China), and no politics or diplomacy without a clear
+market effect (e.g. a leader praising another country). At most one crypto point, only for a
+big move or a US decision (ETF, regulation, a listed crypto company).
+No repeats: at most one market wrap, and no point that only repeats what another point (or the
+wrap) already says."""
 # Which stories the Asia + Europe post picks (jobs/fb_post.py --region asia, 17:30).
 _PICK_ASIA = """This is the Asia + Europe post at 17:30 Thai time: Asian markets have closed and
 Europe is trading. Points only about Asia-Pacific (China, Japan, Hong Kong, South Korea, Taiwan,
@@ -386,16 +407,19 @@ def _profile(region: Optional[str] = None) -> Dict:
     the date line's icon and series, the Threads topic, the tags that lead the
     hashtags, the AI's rules for picking stories, how many top stories it
     picks from and how many of those one feed may give (None: notify's default;
-    a regional Google News search spans many publishers, so it gets more)."""
+    a regional Google News search spans many publishers, so it gets more) and the
+    reserved world / crypto places among them."""
     if region == "asia":
         return {"icon": "\U0001f30f", "series": config.ASIA_SERIES,
                 "topic": config.ASIA_THREADS_TOPIC, "tags": str(config.ASIA_TAGS).split(),
-                "pick": _PICK_ASIA, "stories": config.ASIA_STORIES, "per_feed": 6}
+                "pick": _PICK_ASIA, "stories": config.ASIA_STORIES, "per_feed": 6,
+                "mins": {"world": 0, "crypto": 0}}
     if region:
         raise ValueError("unknown region: {}".format(region))
     return {"icon": "\U0001f5de️", "series": config.AI_SOCIAL_SERIES,
-            "topic": config.THREADS_TOPIC, "tags": [], "pick": _PICK_GLOBAL,
-            "stories": config.AI_NEWS_STORIES, "per_feed": None}
+            "topic": config.THREADS_TOPIC, "tags": [], "pick": _PICK_US,
+            "stories": config.NEWS_POST_STORIES, "per_feed": 5,
+            "mins": {"world": 0, "crypto": min(1, config.NEWS_MIN_CRYPTO)}}
 
 
 def post_date_line(region: Optional[str] = None) -> str:
@@ -452,8 +476,10 @@ def _social(raw, stories: List[Dict], region: Optional[str] = None) -> Optional[
             # only the headline was read: details would be the AI's guesses
             if stories[i - 1].get("basis") == "headline" or detail == why:
                 detail = ""
-            points.append((i, text, detail, why))
-    points = points[:_points_wanted()]
+            points.append((i, text, detail, why, _score(p)))
+    # most critical first, then what readers care about (the AI's order breaks ties)
+    points = sorted(points, key=lambda q: -q[4])[:_points_wanted()]
+    points = [q[:4] for q in points]
     if len(points) < _points_wanted():
         print("[ai_news] social draft has {} of {} news points".format(len(points), _points_wanted()))
     hook = _social_line(raw.get("hook"))
@@ -518,10 +544,25 @@ def _social(raw, stories: List[Dict], region: Optional[str] = None) -> Optional[
         },
         "tiktok_caption": tiktok_caption + ("\n" + " ".join(tags[:6]) if tags else ""),
         "story_ranks": [p[0] for p in points],
+        # the posted stories, with the headlines folded into them (jobs/news_rank.remember)
+        "picked": [{"title": t["title"], "links": t.get("links") or [t.get("link")]}
+                   for st in (stories[p[0] - 1] for p in points)
+                   for t in [st] + list(st.get("related") or [])],
         # for the post's card image (jobs/post_card.news_card)
         "card": {"hook": hook, "points": [p[1] for p in points],
                  "sources": "{}: {}".format(_TH_SOURCES, ", ".join(sources[:3]))},
     }
+
+
+def _score(p: Dict) -> int:
+    """Order of a point: impact counts double, then interest (1 to 5 each;
+    3 when the AI gave none)."""
+    def _n(v):
+        try:
+            return max(1, min(5, int(v)))
+        except (TypeError, ValueError):
+            return 3
+    return 2 * _n(p.get("impact")) + _n(p.get("interest"))
 
 
 def _tlen(s: str) -> int:
@@ -608,29 +649,38 @@ def _story_block(i: int, st: Dict) -> str:
     return head + ("RSS description: " + snippet + "\n" if snippet else "")
 
 
-def _social_prompt(region: Optional[str] = None) -> str:
+def _social_prompt(region: Optional[str] = None, posted: Optional[List[str]] = None) -> str:
+    done = ""
+    if posted:
+        done = ("ALREADY POSTED in our last posts (don't pick these events again, in any words; "
+                "only a big new development of one may be a point, and then it says what is new):\n"
+                + "\n".join("- " + t for t in posted[:40]) + "\n")
     return SOCIAL_PROMPT.format(
         lang=config.AI_SOCIAL_LANG, n_points=_points_wanted(),
-        icons=", ".join(_ICONS), pick_rules=_profile(region)["pick"])
+        icons=", ".join(_ICONS), pick_rules=_profile(region)["pick"], posted=done)
 
 
-def build_social(news: Dict, region: Optional[str] = None) -> Optional[Dict]:
+def build_social(news: Dict, region: Optional[str] = None,
+                 posted: Optional[List[str]] = None) -> Optional[Dict]:
     """Only the social post (Facebook text + TikTok parts) from the given news,
     for jobs/fb_post.py (the 07:30 post, or with `region` a regional one): one
     small Gemini request (no brief / summaries), and a second one when that
     answer is missing or unusable. None without a key or when both fail. The
-    result also has "model"."""
+    result also has "model". `posted`: the points of our recent posts (any
+    language), which the AI is told not to pick again. Stories are ranked by
+    impact (jobs/news_rank)."""
     key = config.GEMINI_API_KEY
     if not key:
         print("[ai_news] GEMINI_API_KEY not set; no social post.")
         return None
     profile = _profile(region)
-    stories = _prepare_stories(news, profile["stories"], profile["per_feed"])
+    stories = _prepare_stories(news, profile["stories"], profile["per_feed"],
+                               by_impact=True, mins=profile["mins"])
     if not stories:
         print("[ai_news] no news stories; no social post.")
         return None
     prompt = SOCIAL_ONLY_PROMPT.format(
-        social=_social_prompt(region),
+        social=_social_prompt(region, posted),
         stories="\n".join(_story_block(i + 1, st) for i, st in enumerate(stories)))
     for attempt in (1, 2):
         out, model = _ask(key, prompt)
@@ -644,13 +694,15 @@ def build_social(news: Dict, region: Optional[str] = None) -> Optional[Dict]:
 
 
 def _prepare_stories(news: Dict, n: Optional[int] = None,
-                     per_feed: Optional[int] = None) -> List[Dict]:
+                     per_feed: Optional[int] = None, by_impact: bool = False,
+                     mins: Optional[Dict[str, int]] = None) -> List[Dict]:
     """Today's top `n` stories (default AI_NEWS_STORIES; the email's Top News
     ranking, at most `per_feed` from one feed when given), each with its article
     text when it can be read (basis "article") or else "headline"."""
     from .notify import top_news  # same ranking as the email's Top News
     # reserved world / crypto stories land inside the detailed top 10
     stories = top_news(news, n or config.AI_NEWS_STORIES, reserve_within=config.AI_NEWS_DETAILED,
+                       by_impact=by_impact, mins=mins,
                        **({"per_feed_max": per_feed} if per_feed else {}))
     if not stories:
         return []
