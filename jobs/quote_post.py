@@ -1,6 +1,6 @@
 """Explain one investor quote and post it to the Facebook Page and to Threads.
 
-Run by .github/workflows/quote_post.yml: every Saturday at 19:00 Thai time (an
+Run by .github/workflows/quote_post.yml: every Wednesday and Saturday at 11:45 Thai time (an
 Upstash QStash schedule) the week's quote, or on demand (Actions -> Quote Post
 -> Run workflow) the quote given. Locally:
     python -m jobs.quote_post --dry-run                                  # the week's quote
@@ -10,6 +10,7 @@ Upstash QStash schedule) the week's quote, or on demand (Actions -> Quote Post
     python -m jobs.quote_post --person marks --dry-run                   # ... from Howard Marks's memos
     python -m jobs.quote_post --person buffett --year 1986 --dry-run     # ... from Buffett's 1986 letter
     python -m jobs.quote_post --list                                     # the list and what was posted
+    python -m jobs.quote_post --dry-run --save-parts parts.json          # ... and the pieces for its video
 
 Where the quotes come from (an AI can't be trusted with quotes: it misquotes
 and misattributes, so every quote is checked against its original):
@@ -56,7 +57,7 @@ from . import quote_source as qs
 
 WHO = "quote_post"
 _ICON = "\U0001f5e3️"  # speaking head: the series line
-_ROTATION_START = date(2026, 12, 5)  # a Saturday: week 0 of the rotation
+_ROTATION_START = date(2026, 12, 5)  # a Saturday: turn 0 of the rotation (without Redis)
 _ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 _STOP = set("""a an and are as at be but by do does don't for from has have he her his i if in is it its
 me my not of on or our she so than that the their them then there they this to was we were what when which
@@ -95,15 +96,16 @@ def load(path: Optional[Path] = None) -> List[Dict]:
     return out
 
 
-def week_index(day: date) -> int:
-    """Weeks from the rotation's first Saturday to the Saturday on or before `day`."""
-    return (day - _ROTATION_START).days // 7
+def turn_index(day: date) -> int:
+    """Half weeks from the rotation's first Saturday: a turn for each of two posts
+    a week (Saturday 0, Wednesday 1, the next Saturday 2...)."""
+    return (day - _ROTATION_START).days * 2 // 7
 
 
 def weekly(quotes: List[Dict], day: date) -> Optional[Dict]:
-    """The week's quote: the checked ones in turn."""
+    """The day's quote without the memory of what was posted: the checked ones in turn."""
     ok = [q for q in quotes if q.get("checked")]
-    return ok[week_index(day) % len(ok)] if ok else None
+    return ok[turn_index(day) % len(ok)] if ok else None
 
 
 def _words(text: str) -> set:
@@ -364,12 +366,11 @@ def show_list(quotes: List[Dict], day: date) -> None:
         print("{} {:<34} {:<20} {}".format(mark, q["id"], q.get("study") or "-", q["en"][:70]))
     print("\n✓ = to be posted, x = posted already, · = not checked against its source (never posted)")
     if done is None:
-        sat = _ROTATION_START + timedelta(weeks=week_index(day))
-        sat += timedelta(weeks=1) if sat < day else timedelta(0)  # from the coming Saturday
-        print("No memory of what was posted: the checked quotes in turn. The coming Saturdays:")
-        for i in range(8):
-            pick = weekly(quotes, sat + timedelta(weeks=i))
-            print("  {}: {}".format(sat + timedelta(weeks=i), pick["id"] if pick else "-"))
+        print("No memory of what was posted: the checked quotes in turn. The coming Wednesdays and Saturdays:")
+        days = [day + timedelta(days=i) for i in range(28)]
+        for d in [d for d in days if d.weekday() in (2, 5)][:8]:  # the QStash schedule's days
+            pick = weekly(quotes, d)
+            print("  {} {}: {}".format(d, d.strftime("%a"), pick["id"] if pick else "-"))
         return
     left = sum(1 for q in quotes if q.get("checked") and not qs.is_posted(q["en"], done))
     print("{} quotes posted so far; {} of the list left (used when the role models' writing gives none); "
@@ -406,12 +407,30 @@ def pick_quote(args, quotes: List[Dict], day: date, done: Optional[List[Dict]]) 
     return q
 
 
+def save_parts(path: str, day: date, q: Dict, st: Optional[Dict], got: Dict) -> None:
+    """The post's pieces for its video (jobs/quote_video.py): the quote, who said it
+    and where, and the AI's checked lines (meaning, points, how to apply it), with
+    the study's question and answer when there is one."""
+    parts = {"day": day.isoformat(), "model": got.get("model"),
+             "quote": {k: q.get(k) or "" for k in ("id", "by", "by_th", "en", "th", "where_th", "url")},
+             "meaning": got.get("meaning") or "", "points": got.get("points") or [],
+             "apply": got.get("apply") or "", "hashtags": got.get("hashtags") or [],
+             "hashtags_en": got.get("hashtags_en") or [],
+             "study": {k: st.get(k) or "" for k in ("question", "answer", "source")} if st else None}
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(parts, f, ensure_ascii=False)
+    except OSError as exc:
+        print("[{}] can't save the pieces for the video: {}".format(WHO, exc))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--quote", default="", help="a checked quote of the list (its id or search words); "
                                                 "empty: the week's quote")
     ap.add_argument("--source", choices=["auto", "list", "people"], default="auto",
-                    help="the week's quote from: auto (the list and role models in turn), list, people")
+                    help="the week's quote from: auto (role models' writing, the list when none fits), "
+                         "list, people")
     ap.add_argument("--person", help="a new quote from this role model (an id of quote_people.json, e.g. marks)")
     ap.add_argument("--year", type=int, help="with --person: only that year's documents (alone: Buffett's letter)")
     ap.add_argument("--study", choices=sorted(pp.STUDIES), help="back the quote with this study's numbers")
@@ -421,6 +440,7 @@ def main(argv=None) -> int:
                                                          "quote was posted before)")
     ap.add_argument("--date", help="the day (Thai date, YYYY-MM-DD); default: today")
     ap.add_argument("--list", action="store_true", help="list the quotes and what was posted")
+    ap.add_argument("--save-parts", metavar="FILE", help="also save the post's pieces for its video")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -452,6 +472,8 @@ def main(argv=None) -> int:
         return 1
     post = build_post(q, st, got)
     print("[{}] written by {}".format(WHO, post["model"]))
+    if args.save_parts:
+        save_parts(args.save_parts, day, q, st, got)
     image = show_card(day, q, st)
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")

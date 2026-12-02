@@ -1,10 +1,10 @@
-name: Quote Post (Facebook + Threads)
+name: Quote Post (Facebook + Threads + video)
 
 on:
   # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
   # starts late by minutes to hours). QStash calls the workflow_dispatch API
-  # every Saturday at 19:00 Thailand time:
-  #   cron: CRON_TZ=Asia/Bangkok 0 19 * * 6
+  # every Wednesday and Saturday at 11:45 Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 45 11 * * 3,6
   # To change the time, update the schedule in the Upstash console
   # (QStash -> Schedules), not here.
   # Posts one investor quote, explained (jobs/quote_post.py): what it means,
@@ -21,7 +21,7 @@ on:
   # greedy). Only quotes checked against their original source are posted: to
   # post a new one, add it to jobs/quotes.json with its source first.
   # Each day is posted once (a post with the series line made that Thai day is
-  # a repeat): an on-demand post on a Saturday takes that day's turn.
+  # a repeat): an on-demand post on a Wednesday or Saturday takes that day's turn.
   workflow_dispatch:
     inputs:
       quote:
@@ -60,6 +60,16 @@ on:
         type: boolean
         required: false
         default: false
+      video:
+        description: "Also make the post's video and post it (Reel, Story, TikTok)"
+        type: boolean
+        required: false
+        default: true
+      allow_silent:
+        description: "Post the video even without its voice-over (text-to-speech quota used up)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -72,7 +82,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -113,5 +123,42 @@ jobs:
           python -m jobs.quote_post --quote "$INPUT_QUOTE" --source "${INPUT_SOURCE:-auto}" \
             ${INPUT_PERSON:+--person "$INPUT_PERSON"} ${INPUT_YEAR:+--year "$INPUT_YEAR"} \
             ${INPUT_STUDY:+--study "$INPUT_STUDY"} \
+            --save-parts "$RUNNER_TEMP/quote_parts.json" \
+            ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ inputs.force && '--force' || '' }}
+
+      # The post as a short video (jobs/quote_video.py), from the pieces the step above
+      # saved (none when its post was already up: then no video). Runs even when the post
+      # above failed; skips where the video is up. A scheduled run (no inputs) always
+      # makes it; on demand, the "video" input (default on).
+      - name: Make the quote video and post it (Reel, Story, TikTok)
+        if: ${{ !cancelled() && (github.event.inputs.video == '' || inputs.video) }}
+        env:
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          QUOTE_SERIES: ${{ vars.QUOTE_SERIES }}
+          QUOTE_TAGS: ${{ vars.QUOTE_TAGS }}
+          # optional: the voice speed (empty: VIDEO_TTS_SPEED, default 1.5), voice, TTS model
+          QUOTE_VIDEO_SPEED: ${{ vars.QUOTE_VIDEO_SPEED }}
+          VIDEO_TTS_VOICE: ${{ vars.VIDEO_TTS_VOICE }}
+          VIDEO_TTS_SPEED: ${{ vars.VIDEO_TTS_SPEED }}
+          VIDEO_TTS_MODEL: ${{ vars.VIDEO_TTS_MODEL }}
+          # TikTok (skipped while empty); refreshed tokens and the repeat marks in Upstash Redis
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+        run: |
+          # the runner has Google Chrome; ffmpeg from pip when the image has none
+          command -v ffmpeg >/dev/null || pip install imageio-ffmpeg
+          python -m jobs.quote_video \
+            --parts "$RUNNER_TEMP/quote_parts.json" \
+            --out "$RUNNER_TEMP/video/quote.mp4" \
+            ${{ (inputs.allow_silent || vars.VIDEO_ALLOW_SILENT == 'on') && '--allow-silent' || '' }} \
             ${{ inputs.dry_run && '--dry-run' || '' }} \
             ${{ inputs.force && '--force' || '' }}
