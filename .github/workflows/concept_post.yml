@@ -1,0 +1,131 @@
+name: Concept Post (investing concept of the week, Facebook + Threads + video)
+
+on:
+  # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
+  # starts late by minutes to hours). QStash calls the workflow_dispatch API
+  # every Thursday at 11:45 Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 45 11 * * 4
+  # To change the time, update the schedule in the Upstash console
+  # (QStash -> Schedules), not here.
+  # Explains one investing concept, how a market mechanism works (jobs/concept_post.py):
+  # what it is, how it works, a worked example with this week's real numbers, a common
+  # misreading, what it means for Thai investors. Never a single stock or fund. The concept
+  # (jobs/concepts.json) is the one that matches the week best: a market move (3 points),
+  # the economic calendar (2), earnings season or its months (2), the news (1); concepts
+  # posted in the last 12 weeks are skipped, and a quiet week takes the rotation. Then the
+  # post is told as a short voiced video (jobs/concept_video.py: Facebook Reel and Story,
+  # TikTok; up to 6 text-to-speech requests). Each concept posted is remembered in Upstash Redis.
+  # On demand: Actions -> Concept Post -> Run workflow, optionally with a concept id (e.g. fed).
+  workflow_dispatch:
+    inputs:
+      concept:
+        description: "Post this concept (an id of jobs/concepts.json, e.g. fed, bond-price-yield, fx-risk; empty: the week's pick)"
+        type: string
+        required: false
+        default: ""
+      dry_run:
+        description: "Only print the post, don't publish it"
+        type: boolean
+        required: false
+        default: false
+      force:
+        description: "Post even if a post of this series is already up today"
+        type: boolean
+        required: false
+        default: false
+      video:
+        description: "Also make the post's video and post it (Reel, Story, TikTok)"
+        type: boolean
+        required: false
+        default: true
+      allow_silent:
+        description: "Post the video even without its voice-over (text-to-speech quota used up)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+# a second trigger waits for the first, then sees the post is already up
+concurrency:
+  group: concept-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r jobs/requirements.txt
+
+      - name: Explain the concept and publish it
+        env:
+          # repository secret or variable (Settings -> Secrets and variables -> Actions)
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID || vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          CONCEPT_SERIES: ${{ vars.CONCEPT_SERIES }}
+          CONCEPT_TAGS: ${{ vars.CONCEPT_TAGS }}
+          CONCEPT_THREADS_TOPIC: ${{ vars.CONCEPT_THREADS_TOPIC }}
+          # the concepts posted before (12 weeks before one comes back)
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+          # the input as an env value, not in the script (an input can't inject commands)
+          INPUT_CONCEPT: ${{ inputs.concept }}
+        run: |
+          python -m jobs.concept_post ${INPUT_CONCEPT:+--concept "$INPUT_CONCEPT"} \
+            --save-parts "$RUNNER_TEMP/concept_parts.json" \
+            ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ inputs.force && '--force' || '' }}
+
+      # The post as a short video (jobs/concept_video.py), from the pieces the step above saved
+      # (none when the post was already up: then no video). Runs even when the post above failed;
+      # skips where the video is up. A scheduled run (no inputs) always makes it; on demand, the
+      # "video" input (default on).
+      - name: Make the concept video and post it (Reel, Story, TikTok)
+        if: ${{ !cancelled() && (github.event.inputs.video == '' || inputs.video) }}
+        env:
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          CONCEPT_SERIES: ${{ vars.CONCEPT_SERIES }}
+          CONCEPT_TAGS: ${{ vars.CONCEPT_TAGS }}
+          # optional: the voice speed (empty: VIDEO_TTS_SPEED, default 1.5), voice, TTS model
+          CONCEPT_VIDEO_SPEED: ${{ vars.CONCEPT_VIDEO_SPEED }}
+          VIDEO_TTS_VOICE: ${{ vars.VIDEO_TTS_VOICE }}
+          VIDEO_TTS_SPEED: ${{ vars.VIDEO_TTS_SPEED }}
+          VIDEO_TTS_MODEL: ${{ vars.VIDEO_TTS_MODEL }}
+          # TikTok (skipped while empty); refreshed tokens and the repeat marks in Upstash Redis
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+        run: |
+          # the runner has Google Chrome; ffmpeg from pip when the image has none
+          command -v ffmpeg >/dev/null || pip install imageio-ffmpeg
+          python -m jobs.concept_video \
+            --parts "$RUNNER_TEMP/concept_parts.json" \
+            --out "$RUNNER_TEMP/video/concept.mp4" \
+            ${{ (inputs.allow_silent || vars.VIDEO_ALLOW_SILENT == 'on') && '--allow-silent' || '' }} \
+            ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ inputs.force && '--force' || '' }}

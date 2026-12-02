@@ -287,6 +287,13 @@ HOUSE_THREADS_TOPIC = _get("HOUSE_THREADS_TOPIC", "มุมมองการ�
 HOUSE_VIEWS_JSON = REPO_ROOT / "jobs" / "house_views.json"
 # the house view post's video (jobs/house_view_video.py): its voice speed (empty: VIDEO_TTS_SPEED, default 1.5)
 HOUSE_VIDEO_SPEED = _get("HOUSE_VIDEO_SPEED", "")
+# Investing concept of the week (jobs/concept_post.py; .github/workflows/concept_post.yml, Thursday 11:45 via
+# QStash): how one market mechanism works, picked by the week's market moves, calendar and news (jobs/concepts.json).
+CONCEPT_SERIES = _get("CONCEPT_SERIES", "ความรู้การลงทุนประจำสัปดาห์")  # Thai for "investing knowledge of the week"
+CONCEPT_TAGS = _get("CONCEPT_TAGS", "#ความรู้การลงทุน #กลไกตลาด #เศรษฐกิจการเงิน #InvestingBasics #Investing")
+CONCEPT_THREADS_TOPIC = _get("CONCEPT_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
+CONCEPT_VIDEO_SPEED = _get("CONCEPT_VIDEO_SPEED", "")  # empty: VIDEO_TTS_SPEED, default 1.5
+CONCEPTS_JSON = REPO_ROOT / "jobs" / "concepts.json"
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.
