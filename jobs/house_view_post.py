@@ -35,6 +35,9 @@ old), with its S&P 500 target when it gives one (for a later roundup of the seas
 house_view:seen, when each document on the firms' pages was first found (a fixed page: each version, by
 its title). Without Redis nothing is posted (it would post the same outlook again); a dry run works.
 
+The video (Reel, Story, TikTok): --save-parts FILE saves the post's checked pieces, and
+jobs/house_view_video.py tells them as a short voiced video (the workflow's next step).
+
 The series line "🔭 <HOUSE_SERIES>" (no date) is the post's first line; a post with it made on the same
 Thai day is a repeat (--force posts a second one that day).
 """
@@ -704,6 +707,23 @@ def show_card(day: date, f: Dict, per: Dict, got: Dict):
     return image
 
 
+def save_parts(path: str, day: date, f: Dict, d: Dict, per: Dict, got: Dict) -> None:
+    """The post's pieces for its video (jobs/house_view_video.py): the firm, the period, and the checked
+    lines (headline, view, key forecasts, calls, risks, what it means for Thai investors)."""
+    parts = {"day": day.isoformat(), "model": got.get("model"),
+             "firm": {k: f[k] for k in ("id", "name", "short")}, "url": d["url"], "title": _title(d, got),
+             "label": per["label"], "horizon": per["horizon"], "headline": got["headline"],
+             "view": got.get("view") or "", "figures": [x["line"] for x in got.get("figures") or []],
+             "calls": [{k: c.get(k) or "" for k in ("topic", "short", "th")} for c in got["calls"]],
+             "risks": [x["th"] for x in got.get("risks") or []], "for_us": got.get("for_us") or "",
+             "hashtags": got.get("hashtags") or [], "hashtags_en": got.get("hashtags_en") or []}
+    try:
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(parts, fh, ensure_ascii=False)
+    except OSError as exc:
+        print("[{}] can't save the pieces for the video: {}".format(WHO, exc))
+
+
 def show_list(fs: List[Dict], day: date) -> None:
     done, found = posted() or [], seen()
     want = outlook_year(day)
@@ -748,6 +768,7 @@ def main(argv=None) -> int:
                                                          "(with --url: even if that document was posted)")
     ap.add_argument("--date", help="the day (Thai date, YYYY-MM-DD); default: today")
     ap.add_argument("--list", action="store_true", help="list the documents found and what was posted")
+    ap.add_argument("--save-parts", metavar="FILE", help="also save the post's pieces for its video")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -795,6 +816,8 @@ def main(argv=None) -> int:
     print("[{}] {} ({}, {}), written by {}; {} calls{}".format(
         WHO, f["id"], per["key"], per["horizon"], post["model"], len(got["calls"]),
         "; S&P 500 target {}".format(got["sp500"]["target"]) if got.get("sp500") else ""))
+    if args.save_parts:
+        save_parts(args.save_parts, day, f, d, per, got)
     image = show_card(day, f, per, got)
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")

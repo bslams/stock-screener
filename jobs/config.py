@@ -285,6 +285,8 @@ HOUSE_SERIES = _get("HOUSE_SERIES", "มุมมองตลาดจากส�
 HOUSE_TAGS = _get("HOUSE_TAGS", "#มุมมองตลาด #สรุปบทวิเคราะห์ #ตลาดหุ้นโลก #MarketOutlook #Investing")
 HOUSE_THREADS_TOPIC = _get("HOUSE_THREADS_TOPIC", "มุมมองการลงทุน")  # Thai for "investment views"
 HOUSE_VIEWS_JSON = REPO_ROOT / "jobs" / "house_views.json"
+# the house view post's video (jobs/house_view_video.py): its voice speed (empty: VIDEO_TTS_SPEED, default 1.5)
+HOUSE_VIDEO_SPEED = _get("HOUSE_VIDEO_SPEED", "")
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.
