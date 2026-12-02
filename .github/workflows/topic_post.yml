@@ -12,8 +12,11 @@ on:
   # a recent topic post is not posted again.
   # On demand: Actions -> Topic Post -> Run workflow with an article link (url)
   # or search words (topic) posts that story now. It doesn't count as the day's
-  # post: the 16:00 post still goes up (about another topic).
-  # The day's post (not an on-demand one) is then told as a ~60 s story video, facts
+  # post: the 16:00 post still goes up (about another topic). "kind" person suits a
+  # story about a person (their path / what comes next / impact instead of upside /
+  # risk); "video" also tells it as a video (its own repeat line: the day's video
+  # still goes up).
+  # The day's post (an on-demand one with "video") is then told as a ~60 s story video, facts
   # only (jobs/topic_video.py): a Facebook Reel and Story, and TikTok. What goes on
   # Facebook: the "output" input, else the repository variable TOPIC_OUTPUT (all /
   # post / reel / story / reel_story), else all (the post, Reel and Story).
@@ -39,6 +42,17 @@ on:
         type: string
         required: false
         default: ""
+      kind:
+        description: "On demand: news = upside / risk / impact; person = a story about a person (a death, retirement, new CEO...): their path, what comes next, impact (respectful tone)"
+        type: choice
+        options: [news, person]
+        required: false
+        default: news
+      video:
+        description: "On demand: also tell it as a video (Reel, Story, TikTok; 6 more text-to-speech requests). The day's post gets its video anyway."
+        type: boolean
+        required: false
+        default: false
       output:
         description: "The day's post on Facebook: all = post + Reel + Story, post = the post only (card image + text), reel / story / reel_story = the video only (default: the TOPIC_OUTPUT variable, else all). Threads always gets the post."
         type: choice
@@ -100,18 +114,21 @@ jobs:
           # the inputs as env values, not in the script (a link can't inject commands)
           INPUT_URL: ${{ inputs.url }}
           INPUT_TOPIC: ${{ inputs.topic }}
+          # person only with a url / topic (the day's post is always news)
+          INPUT_KIND: ${{ (inputs.url != '' || inputs.topic != '') && inputs.kind || 'news' }}
         run: |
-          python -m jobs.topic_post --url "$INPUT_URL" --topic "$INPUT_TOPIC" \
+          python -m jobs.topic_post --url "$INPUT_URL" --topic "$INPUT_TOPIC" --kind "${INPUT_KIND:-news}" \
             --save-parts "$RUNNER_TEMP/topic_parts.json" \
             ${{ inputs.dry_run && '--dry-run' || '' }} \
             ${{ inputs.force && '--force' || '' }}
 
       # The day's post as a story video (jobs/topic_video.py), from the facts the step
       # above saved (none when its post was already up: then no video). Runs even when
-      # the post above failed; skips where the video is up. Not for an on-demand post.
-      # Where it goes follows the output (post: no video).
+      # the post above failed; skips where the video is up. An on-demand post only with
+      # the "video" input (then always the Reel, Story and TikTok). Where the day's video
+      # goes follows the output (post: no video).
       - name: Make the story video and post it (Reel, Story, TikTok)
-        if: ${{ !cancelled() && inputs.url == '' && inputs.topic == '' }}
+        if: ${{ !cancelled() && ((inputs.url == '' && inputs.topic == '') || inputs.video) }}
         env:
           TOPIC_OUTPUT: ${{ (inputs.output && inputs.output != 'default') && inputs.output || vars.TOPIC_OUTPUT }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
@@ -142,6 +159,7 @@ jobs:
           python -m jobs.topic_video \
             --parts "$RUNNER_TEMP/topic_parts.json" \
             --out "$RUNNER_TEMP/video/topic.mp4" \
+            ${{ (inputs.url != '' || inputs.topic != '') && '--on-demand' || '' }} \
             ${{ (inputs.allow_silent || vars.VIDEO_ALLOW_SILENT == 'on') && '--allow-silent' || '' }} \
             ${{ inputs.dry_run && '--dry-run' || '' }} \
             ${{ inputs.force && '--force' || '' }}

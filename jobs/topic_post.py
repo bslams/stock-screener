@@ -43,6 +43,12 @@ then a recent topic) and is posted unless the same article is in a recent post.
   - --topic: words (English, or Thai: then translated for the search) searched
     in the feeds' headlines of the last 48 hours or more; the best-covered
     matching story with a readable text is posted.
+  - --kind person: a story about a person (a death, illness, retirement, new CEO,
+    arrest...). The analysis is their path and what they built, what comes next
+    and the impact on investors (no upside / risk), in a respectful tone.
+  - the workflow's "video" input also tells it as a video (jobs/topic_video.py
+    --on-demand: Reel, Story, TikTok; its own repeat line, so the day's video
+    still goes up).
 
 Usage:
     python -m jobs.topic_post            # write the post and publish it
@@ -51,6 +57,7 @@ Usage:
     python -m jobs.topic_post --force    # publish even if today's post is up
     python -m jobs.topic_post --url URL  # post this article now
     python -m jobs.topic_post --topic "Nvidia earnings"   # post the story about it now
+    python -m jobs.topic_post --url URL --kind person     # a story about a person (path / next / impact)
     python -m jobs.topic_post --save-parts F  # also save the post's facts for the video
                                               # (jobs/topic_video.py; the AI's view left out)
     python -m jobs.topic_post --output reel   # what the day's post is on Facebook (TOPIC_OUTPUT):
@@ -98,6 +105,16 @@ _TH_DEEP = "เจาะข่าว"                                      # "th
 _TH_DEEP_VIEW = "บทวิเคราะห์"                              # "analysis"
 _TH_DEEP_MORE = "บทวิเคราะห์เชิงลึก อยู่ในเธรดด้านล่าง"             # "read the deep dive in the thread below"
 _UP, _DOWN = "\U0001f7e2", "\U0001f534"                     # green / red circle
+_BULLET = "• "                                              # a key point's mark
+# --kind person (on demand): a story about a person (a death, retirement, new CEO...):
+# their path and what comes next instead of the upside / risk
+_TH_PATH = "เส้นทางและผลงาน"                               # "their path and what they built"
+_TH_NEXT = "ต่อจากนี้"                                     # "what comes next"
+KINDS = ("news", "person")
+# the analysis' keys by kind (in the post's order); a post needs one of the first two
+VIEWS = {"news": ("upside", "risk", "impact"), "person": ("legacy", "next", "impact")}
+_VIEW_HEAD = {"upside": (_UP, _TH_UPSIDE), "risk": (_DOWN, _TH_RISK), "impact": ("\U0001f3af", _TH_IMPACT),
+              "legacy": ("\U0001f9ed", _TH_PATH), "next": ("⏭️", _TH_NEXT)}
 
 # One outlet with several feeds counts once.
 _OUTLET = {"CNBC World": "CNBC", "Investing.com Crypto": "Investing.com"}
@@ -147,15 +164,7 @@ Return JSON with only the "social" key, written in {lang} in the "social" style:
   "background": "max ~50 words: the context - what led to this or why it is happening, from the
                  text; general well-known context (e.g. what the Fed does) is fine, but no facts,
                  numbers or dates that aren't below; empty string when there is none",
-  "upside": "max ~45 words: your analysis - the positive reading, why it matters and who may
-             benefit (markets, sectors, currencies or the companies in the text), with the
-             reason; empty string only when the text gives no basis for one",
-  "risk": "max ~45 words: your analysis - the risk or negative reading and what it may mean,
-           with the reason; empty string only when the text gives no basis for one",
-  "impact": "max ~50 words: your analysis - what it may mean for investors: the markets, sectors,
-             asset classes or currencies it touches, and for Thai investors (Thai stocks of that
-             sector, the baht, gold, exporters...) only where the link is clear; empty string
-             when the text gives no basis for one",
+{views}
   "watch": "max ~30 words: the next events, data, dates or decisions to watch, ONLY when the
             text names them; else empty string",
   "question": "one specific question that is easy to answer in a few words, asking readers'
@@ -163,11 +172,7 @@ Return JSON with only the "social" key, written in {lang} in the "social" style:
   "hashtags": ["#2 to #4 hashtags in {lang}, no spaces, for this topic"],
   "hashtags_en": ["#1 to #3 English hashtags for this topic, no spaces, e.g. #Fed #Nvidia"]
 }}}}
-"upside", "risk" and "impact" are your opinion (say different things in each, no repeats), so write them as one ("may", "could", "likely"
-in {lang}), never as a certainty, and never forecast prices or index levels. Base them on the
-facts below; you may name sectors, asset classes, currencies and well-known market relationships
-(e.g. higher rates weigh on growth stocks), but companies, people, numbers and events only when
-they are in the text. Balanced: no hype, no fear.
+{view_rule}
 Numbers anywhere: only numbers written in the text below, written the same way (years as
 written, not Buddhist-era years).
 When the articles and headlines disagree, follow the articles. When there is only headlines,
@@ -178,6 +183,38 @@ no "buy" / "sell", price targets or nudges to trade.
 {focus}
 {topic}
 """
+_VIEWS_PROMPT = {"news": """  "upside": "max ~45 words: your analysis - the positive reading, why it matters and who may
+             benefit (markets, sectors, currencies or the companies in the text), with the
+             reason; empty string only when the text gives no basis for one",
+  "risk": "max ~45 words: your analysis - the risk or negative reading and what it may mean,
+           with the reason; empty string only when the text gives no basis for one",
+  "impact": "max ~50 words: your analysis - what it may mean for investors: the markets, sectors,
+             asset classes or currencies it touches, and for Thai investors (Thai stocks of that
+             sector, the baht, gold, exporters...) only where the link is clear; empty string
+             when the text gives no basis for one",""",
+                 "person": """  "legacy": "max ~55 words: who this person is for investors and what they built or are known
+             for (their company, role, record, ideas, the lessons investors take from them),
+             from the text; well-known facts about them are fine, but numbers and dates only
+             when they are in the text; empty string when there is no basis",
+  "next": "max ~45 words: what comes next - who takes over or what changes at the company or
+           institution, the plans and open questions, from the text; anything beyond the text
+           as your reading ("may"); empty string when there is no basis",
+  "impact": "max ~50 words: your analysis - what it may mean for investors: the company's shares,
+             the companies, funds or markets tied to this person, and for Thai investors only where
+             the link is clear; empty string when the text gives no basis for one","""}
+_VIEW_RULE = {"news": """"upside", "risk" and "impact" are your opinion (say different things in each, no repeats), so write them as one ("may", "could", "likely"
+in {lang}), never as a certainty, and never forecast prices or index levels. Base them on the
+facts below; you may name sectors, asset classes, currencies and well-known market relationships
+(e.g. higher rates weigh on growth stocks), but companies, people, numbers and events only when
+they are in the text. Balanced: no hype, no fear.""",
+              "person": """This story is about a person (e.g. a death, illness, retirement, resignation, appointment or
+arrest). Be respectful and sober: never present a person's death, illness or misfortune as good
+news or an opportunity, no jokes, no guessing about causes, health or private life beyond the
+text. For a death, the headline and texts say it plainly and with respect. "legacy", "next" and
+"impact" say different things (no repeats); "next" and "impact" are your opinion, so write them
+as one ("may", "could", "likely" in {lang}), never as a certainty, and never forecast prices or
+index levels. Companies, people, numbers and events only when they are in the text (well-known
+facts about this person in "legacy" excepted, without numbers). Balanced: no hype, no fear."""}
 _HEADLINE_TRANSLATE = ('"a faithful translation of TO TRANSLATE / HEADLINE below: its full meaning, '
                        'nothing added or left out (not a teaser, not a summary)"')
 # a --topic story whose only text is in an article about several stories (a market wrap)
@@ -726,8 +763,10 @@ def _translate_headline(key: str, model: str, title: str) -> str:
         return ""
 
 
-def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = False) -> Optional[Dict]:
-    """The AI's pieces, checked, or None. `picked`: a story picked on demand."""
+def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = False,
+            kind: str = "news") -> Optional[Dict]:
+    """The AI's pieces, checked, or None. `picked`: a story picked on demand; `kind`:
+    "person" for a story about a person (KINDS)."""
     key = config.GEMINI_API_KEY
     if not key:
         print("[topic_post] GEMINI_API_KEY not set")
@@ -744,7 +783,10 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = Fals
     own_headline = bool(source.get("own_headline"))
     prompt = TOPIC_PROMPT.format(about=about, lang=config.AI_SOCIAL_LANG, topic=context,
                                  headline_rule=_HEADLINE_OWN if own_headline else _HEADLINE_TRANSLATE,
-                                 focus=_FOCUS.format(query=focus) if focus else "")
+                                 focus=_FOCUS.format(query=focus) if focus else "",
+                                 views=_VIEWS_PROMPT[kind],
+                                 view_rule=_VIEW_RULE[kind].format(lang=config.AI_SOCIAL_LANG))
+    views = VIEWS[kind]
     short = None  # an answer with few key points, used when the second one has none either
     for attempt in (1, 2):
         out, model = ai._ask(key, prompt)
@@ -779,16 +821,16 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = Fals
                 str(raw.get("headline") or "")[:80], model))
             got["headline"] = line(_translate_headline(key, model, source["title"]), "headline")
         missing = [k for k, v in got.items() if not v]
-        got.update({k: line(raw.get(k), k) for k in ("background", "upside", "risk", "impact", "watch")})
+        got.update({k: line(raw.get(k), k) for k in ("background",) + views + ("watch",)})
         got["points"] = lines("points", 6)
-        if not (got["upside"] or got["risk"]):
-            missing.append("upside / risk")
+        if not (got[views[0]] or got[views[1]]):
+            missing.append(" / ".join(views[:2]))
         if missing:
             print("[topic_post] AI attempt {}: no usable {}".format(attempt, ", ".join(missing)))
             continue
         got.update(question=ai._social_line(raw.get("question")),
                    hashtags=raw.get("hashtags") or [], hashtags_en=raw.get("hashtags_en") or [],
-                   model=model)
+                   model=model, kind=kind)
         if len(got["points"]) < 3 and attempt == 1:
             # the details are what this post is for: ask once more
             print("[topic_post] AI attempt 1: only {} usable key points; asking again".format(
@@ -803,8 +845,8 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = Fals
 
 def card(got: Dict, source: Dict, picked: bool = False):
     """The post's card image (headline, what the post covers), or None."""
-    covers = [t for k, t in (("points", _TH_POINTS), ("upside", _TH_UPSIDE), ("risk", _TH_RISK),
-                             ("impact", _TH_IMPACT)) if got.get(k)]
+    covers = [_TH_POINTS] if got.get("points") else []
+    covers += [_VIEW_HEAD[k][1] for k in VIEWS[got.get("kind") or "news"] if got.get(k)]
     return post_card.topic_card(
         _TH_DEEP if picked else _TH_VIEW, ai.th_date(datetime.now(timezone(timedelta(hours=7))).date()),
         got["headline"], " · ".join(covers), _TH_READ_ON,
@@ -846,16 +888,13 @@ def build_post(got: Dict, source: Dict, picked: bool = False) -> Dict:
     link = "\U0001f517 {}: {}".format(_TH_LINK, _clean_link(source["link"])) if source.get("link") else ""
     headline = "\U0001f4cc " + got["headline"]
     what = "\U0001f4dd {}\n{}".format(_TH_WHAT, got["what"])
-    # numbered (1️⃣ 2️⃣ 3️⃣...): easy to scan, and readers can refer to "ข้อ 3"
-    points = ((["\U0001f50e " + _TH_POINTS] + ["{} {}".format(ai._NUM_EMOJI[n], p)
-                                                for n, p in enumerate(got["points"][:len(ai._NUM_EMOJI)])])
+    # bullets (not 1️⃣ 2️⃣ 3️⃣): the points have no order
+    points = ((["\U0001f50e " + _TH_POINTS] + [_BULLET + p for p in got["points"]])
               if got.get("points") else [])
     background = ["\U0001f4da " + _TH_BACKGROUND, got["background"]] if got.get("background") else []
-    sides = [s for s in (
-        "{} {}: {}".format(_UP, _TH_UPSIDE, got["upside"]) if got.get("upside") else "",
-        "{} {}: {}".format(_DOWN, _TH_RISK, got["risk"]) if got.get("risk") else "",
-        "\U0001f3af {}: {}".format(_TH_IMPACT, got["impact"]) if got.get("impact") else "") if s]
-    # the analysis: its heading over the upside / risk / impact lines; what to watch
+    sides = ["{} {}: {}".format(*_VIEW_HEAD[k], got[k]) for k in VIEWS[got.get("kind") or "news"] if got.get(k)]
+    # the analysis: its heading over the upside / risk / impact (person: path / next /
+    # impact) lines; what to watch
     # next in its own block below (a "." line / an empty line above it)
     view = ["\U0001f9e0 " + (_TH_DEEP_VIEW if picked else _TH_VIEW)] + sides
     watch = ["\U0001f440 {}: {}".format(_TH_WATCH, got["watch"])] if got.get("watch") else []
@@ -901,10 +940,10 @@ def build_post(got: Dict, source: Dict, picked: bool = False) -> Dict:
 def save_parts(path: str, got: Dict, source: Dict, picked: bool) -> None:
     """The post's facts for the video (jobs/topic_video.py): the headline, the
     translation, the key points, background and what to watch, and the source.
-    The AI's view (upside / risk / impact) and the question are left out: the
-    video tells the facts only."""
+    The AI's view (upside / risk / impact; for a person: path / next / impact) and
+    the question are left out: the video tells the facts only."""
     parts = {"day": datetime.now(timezone(timedelta(hours=7))).date().isoformat(), "picked": picked,
-             "model": got.get("model"),
+             "model": got.get("model"), "kind": got.get("kind") or "news",
              "source": {k: source.get(k) or "" for k in ("title", "publisher", "link", "excerpt")}}
     parts.update({k: got.get(k) or ([] if k in ("points", "hashtags", "hashtags_en") else "")
                   for k in ("headline", "what", "points", "background", "watch", "hashtags", "hashtags_en")})
@@ -930,6 +969,9 @@ def main(argv=None) -> int:
                     help="post even if today's post (with --url / --topic: this article) is already up")
     ap.add_argument("--url", default="", help="post this article now (on demand)")
     ap.add_argument("--topic", default="", help="post the story about these words now (on demand)")
+    ap.add_argument("--kind", choices=KINDS, default="news",
+                    help="with --url / --topic: person = a story about a person (a death, retirement, "
+                         "new CEO...): their path, what comes next and the impact instead of upside / risk")
     ap.add_argument("--save-parts", metavar="FILE",
                     help="also save the post's facts (JSON) for the video (jobs/topic_video.py)")
     ap.add_argument("--output", choices=OUTPUTS, default=None,
@@ -942,6 +984,9 @@ def main(argv=None) -> int:
         print("[topic_post] --url must start with http:// or https://: {!r}".format(url[:100]))
         return 1
     on_demand = bool(url or query)
+    if args.kind != "news" and not on_demand:
+        print("[topic_post] --kind {} is for an on-demand post (--url / --topic)".format(args.kind))
+        return 1
     try:
         output = output_mode(args.output)
     except ValueError as exc:
@@ -999,7 +1044,7 @@ def main(argv=None) -> int:
               "Use --force to post it again.")
         return 0
 
-    got = _ask_ai(topic, articles, source, picked=on_demand)
+    got = _ask_ai(topic, articles, source, picked=on_demand, kind=args.kind)
     if not got:
         print("[topic_post] the AI gave no usable post; nothing posted")
         return 1

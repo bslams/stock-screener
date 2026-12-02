@@ -7,6 +7,12 @@ facts that post saved (python -m jobs.topic_post --save-parts FILE). Without the
 (no topic post in this run) no video is made: a topic can't be picked again once
 it is up.
 
+An on-demand post (topic_post --url / --topic, labelled เจาะข่าว) is told only with
+--on-demand (the workflow's "video" input): to the Reel, Story and TikTok whatever
+the output, under that label, with its article in the date line, so it doesn't
+block (or wait for) the day's video. It uses the day's text-to-speech quota too
+(6 requests).
+
 How it works:
   1. One Gemini request turns the post's facts (headline, translation, key points,
      background, what to watch) into a story told in five parts: the hook, what
@@ -307,7 +313,7 @@ def _page(slide: Dict, parts: Dict, i: int, n: int) -> str:
     if slide["kind"] == "hook":
         body = ('<div class="pill">{}</div><div class="date">{}</div><div class="hook">{}</div>'
                 '<div class="sub">{}</div><div class="src">{}</div>').format(
-            e(config.TOPIC_VIDEO_SERIES), e(ai.th_date(parts["date"])), e(slide["say"]),
+            e(series(parts)), e(ai.th_date(parts["date"])), e(slide["say"]),
             e(parts["headline"]) if parts["headline"] != slide["say"] else "", e(src))
     elif slide["kind"] == "end":
         body = '<div class="end">{}</div><div class="small">{}<br>{}</div>'.format(
@@ -373,14 +379,28 @@ def caption(parts: Dict, hook: str, line: str) -> str:
     lines = [hook, line, ""]
     if parts["headline"] != hook:
         lines.append("\U0001f4cc " + parts["headline"])
-    lines += ["\U0001f4c4 {}: \"{}\" ({})".format(_TH_SOURCE, parts["source"]["title"].replace('"', "'"),
-                                              parts["source"]["publisher"]), "",
-              "⚠️ " + _TH_DISCLAIMER, " ".join(tags[:9])]
+    if not parts.get("picked"):   # an on-demand video has it in its date line
+        lines.append(_source_line(parts))
+    lines += ["", "⚠️ " + _TH_DISCLAIMER, " ".join(tags[:9])]
     return "\n".join(lines)[:2200]
 
 
-def date_line(day: date) -> str:
-    return "{} {} | {}".format(_ICON, config.TOPIC_VIDEO_SERIES, ai.th_date(day))
+def _source_line(parts: Dict) -> str:
+    return "\U0001f4c4 {}: \"{}\" ({})".format(_TH_SOURCE, parts["source"]["title"].replace('"', "'"),
+                                             parts["source"]["publisher"])
+
+
+def series(parts: Dict) -> str:
+    """The video's label: TOPIC_VIDEO_SERIES for the day's video, the on-demand label otherwise."""
+    return tp._TH_DEEP if parts.get("picked") else config.TOPIC_VIDEO_SERIES
+
+
+def date_line(parts: Dict) -> str:
+    """How a repeat is spotted (the Reel's description; TikTok's mark): the day's video
+    by its label and date; an on-demand video also by its article, so another story
+    that day, or the day's video, still goes up."""
+    line = "{} {} | {}".format(_ICON, series(parts), ai.th_date(date.fromisoformat(parts["day"])))
+    return line + "\n" + _source_line(parts) if parts.get("picked") else line
 
 
 def make(parts: Dict, out: Path, with_voice: bool = True, with_ai: bool = True,
@@ -443,7 +463,7 @@ def make(parts: Dict, out: Path, with_voice: bool = True, with_ai: bool = True,
     print("[topic_video] {} ({:.1f}s): {}".format(out.name, seconds, ", ".join(
         "{} {:.1f}s".format(s["kind"], t) for s, t in zip(slides, times))))
     hook = beats[0]["say"]
-    line = date_line(parts["date"])
+    line = date_line(parts)
     text = caption(parts, hook, line)
     out.with_suffix(".txt").write_text("{}\n\n--- voice-over script ({}) ---\n{}\n".format(
         text, model or "the post's own text", "\n\n".join(
@@ -498,6 +518,9 @@ def main(argv=None) -> int:
                          "default TOPIC_OUTPUT, else all")
     ap.add_argument("--no-voice", action="store_true", help="silent video (no text-to-speech request)")
     ap.add_argument("--no-ai", action="store_true", help="the post's own text as the script (no AI request)")
+    ap.add_argument("--on-demand", action="store_true",
+                    help="also tell an on-demand post (topic_post --url / --topic): Reel, Story and "
+                         "TikTok, whatever the output")
     ap.add_argument("--allow-silent", action="store_true",
                     help="post the video even when it got no voice-over (TTS quota used up)")
     args = ap.parse_args(argv)
@@ -508,18 +531,21 @@ def main(argv=None) -> int:
     except ValueError as exc:
         print("[topic_video] {}".format(exc))
         return 1
-    if output == "post" and not args.only:
-        print("[topic_video] output post: the day's post is the post only; no video")
-        return 0
     parts = load_parts(Path(args.parts))
     if not parts:
         return 0   # no topic post in this run (already up, or none today): nothing to tell
-    if parts.get("picked"):
-        print("[topic_video] an on-demand post; the video is only made for the day's 16:00 post")
+    picked = bool(parts.get("picked"))
+    if picked and not args.on_demand:
+        print("[topic_video] an on-demand post; its video only with --on-demand")
         return 0
-    line = date_line(date.fromisoformat(parts["day"]))
+    if picked:
+        output = "all"   # the output setting is the day's post's
+    if output == "post" and not args.only:
+        print("[topic_video] output post: the day's post is the post only; no video")
+        return 0
+    line = date_line(parts)
     want = [args.only] if args.only else list(_WANT[output])
-    print("[topic_video] \"{}\" ({}): {}".format(line, " + ".join(want), parts["headline"]))
+    print("[topic_video] \"{}\" ({}): {}".format(line.replace("\n", " / "), " + ".join(want), parts["headline"]))
     todo, failed = (want, False) if args.dry_run else vp.destinations(want, line, args.force)
     alone = "story" in todo and "reel" not in want   # a Story without its Reel: its own mark
     if alone and not (args.force or args.dry_run):
@@ -553,7 +579,7 @@ def main(argv=None) -> int:
     failed = vp.publish(todo, got, line, done) or failed
     if alone and "story" in done:
         _mark_story(line)
-    if done and output in tp.VIDEO_ONLY:
+    if done and output in tp.VIDEO_ONLY and not picked:
         tp.remember_title(parts["source"]["title"])   # no text post on the Page tells it was posted
     return 1 if failed else 0
 
