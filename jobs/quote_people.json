@@ -1,0 +1,66 @@
+{
+  "_about": [
+    "Role models whose quotes jobs/quote_post.py takes straight from their own writing (jobs/quote_source.py).",
+    "Who belongs here: an investor or business leader with a long public record who publishes their own writing",
+    "(letters, memos, speeches) free on an official site. Only their documents are read, and a quote is posted only",
+    "when the code finds it in the document word for word: so a new person needs an official, free archive.",
+    "The role-model weeks take the person quoted least recently. To add someone, add an entry:",
+    "  id: lowercase letters / -; by, by_th: the name in English / Thai; about: one English line on who they are;",
+    "  doc, doc_th: what their documents are, in English / Thai (the post's source line: doc_th + title + year);",
+    "  index: the official page that links every document; link: a regex the document links match (href);",
+    "  skip: (optional) a regex of links or titles to leave out; titled: true to show each document's title.",
+    "Document links may be plain hrefs or javascript:openPDF('Title','url') (Oaktree). The year is taken from the",
+    "file name, else a <time datetime=...> tag just before the link, else the link text or its table row.",
+    "Web pages are read as text, PDFs with pypdf. Not here: Ray Dalio (no official free archive of his writing;",
+    "his quotes checked against principles.com are in jobs/quotes.json)."
+  ],
+  "people": [
+    {
+      "id": "buffett",
+      "by": "Warren Buffett",
+      "by_th": "วอร์เรน บัฟเฟตต์",
+      "about": "Chairman of Berkshire Hathaway, who has written a letter to its shareholders every year since 1965",
+      "doc": "Berkshire Hathaway shareholder letter",
+      "doc_th": "จดหมายถึงผู้ถือหุ้น Berkshire Hathaway",
+      "index": "https://www.berkshirehathaway.com/letters/letters.html",
+      "link": "^(19|20)\\d\\d(ltr)?\\.(html|pdf)$",
+      "titled": false
+    },
+    {
+      "id": "marks",
+      "by": "Howard Marks",
+      "by_th": "ฮาวเวิร์ด มาร์กส์",
+      "about": "Co-founder and co-chairman of Oaktree Capital Management, known for his memos to clients since 1990",
+      "doc": "memo to Oaktree clients",
+      "doc_th": "บันทึกถึงลูกค้า Oaktree",
+      "index": "https://www.oaktreecapital.com/insights/memos",
+      "link": "/memos/(19|20)\\d\\d-\\d\\d-\\d\\d-[^/]+\\.pdf|/insights/memo/[a-z0-9-]+/?$",
+      "skip": "complete-collection|best-of",
+      "titled": true
+    },
+    {
+      "id": "bogle",
+      "by": "John C. Bogle",
+      "by_th": "จอห์น โบเกิล",
+      "about": "Founder of Vanguard (1974), who brought index funds to ordinary investors",
+      "doc": "speech",
+      "doc_th": "สุนทรพจน์",
+      "index": "https://johncbogle.com/wordpress/speeches/",
+      "link": "/wp-content/uploads/.+\\.pdf$",
+      "skip": "Lown-|Salvation-Army",
+      "titled": true
+    },
+    {
+      "id": "watsa",
+      "by": "Prem Watsa",
+      "by_th": "เปรม วัตสา",
+      "about": "Founder, chairman and CEO of Fairfax Financial Holdings since 1985, often called Canada's Warren Buffett",
+      "doc": "Fairfax Financial shareholder letter",
+      "doc_th": "จดหมายถึงผู้ถือหุ้น Fairfax Financial",
+      "index": "https://www.fairfax.ca/investors/",
+      "link": "(Letter|ceo)[^/]*\\.pdf$",
+      "skip": "Interim|Q[1-4] |Chairman-Letter-August",
+      "titled": false
+    }
+  ]
+}

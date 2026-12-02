@@ -12,6 +12,7 @@ cards use no emoji (Linux runners may have no emoji font): arrows are CSS.
     path = post_card.agenda_card(...)   # tonight's / the week's events and earnings
     path = post_card.study_card(...)    # the weekly "proof by numbers" study
     path = post_card.stock_card(...)    # one stock: price chart, 52-week range, valuation
+    path = post_card.quote_card(...)    # an investor quote, who said it, the data behind it
 """
 import html
 import math
@@ -169,6 +170,19 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
 .chart.up .pr .l i{background:#34d399}.chart.up .prh .a{color:#34d399}
 .take{margin-top:22px;font-size:30px;line-height:1.4;border-left:8px solid #ffd43b;padding:4px 0 4px 24px}
 .take b{color:#ffd43b;font-weight:600}
+.qbox{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;margin-top:10px}
+.qmark{font-size:230px;font-weight:700;color:#ffd43b;line-height:.7;height:120px;margin-left:-6px}
+.qt{font-size:VAR_QT;font-weight:600;line-height:1.38}
+.qe{font-size:28px;color:#9fb4e6;line-height:1.4;margin-top:26px;font-style:italic}
+.qby{margin-top:34px;border-left:8px solid #ffd43b;padding-left:24px}
+.qby b{display:block;font-size:36px;font-weight:600;color:#ffd43b;line-height:1.3}
+.qby span{display:block;font-size:24px;color:#c6d3f5;line-height:1.35;margin-top:4px}
+.qfact{margin-top:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:22px;padding:18px 26px}
+.qfact small{display:block;font-size:24px;color:#9fb4e6;line-height:1.35}
+.qfact small i{font-style:normal;color:#ffd43b;font-weight:600}
+.qfact b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:30px;font-weight:600;line-height:1.38;margin-top:6px}
 """
 
 
@@ -464,6 +478,37 @@ def study_card(series: str, date_text: str, headline: str, big: str, big_label: 
             .replace("VAR_LBLW", lbl_w).replace("VAR_VALW", val_w).replace("VAR_BF", font).replace("VAR_BH", bar_h)
             .replace("</body>", _FIT_JS + "</body>"))
     return _make(page, "study")
+
+
+# the quote card: smaller type until the quote, the original and the name fit
+_QUOTE_FIT_JS = """<script>(async()=>{try{await document.fonts.ready}catch(e){}
+const box=document.querySelector('.qbox'),fit=()=>box.scrollHeight<=box.clientHeight+1;
+for(const [sel,min] of [['.qt',34],['.qe',20]]){const el=document.querySelector(sel);if(!el)continue;
+ let s=parseFloat(getComputedStyle(el).fontSize);while(!fit()&&s>min){s-=1;el.style.fontSize=s+'px'}}
+})()</script>"""
+
+
+def quote_card(series: str, date_text: str, quote: str, original: str, who: str, where: str,
+               fact_head: str = "", fact_q: str = "", fact: str = "", source_note: str = "") -> Optional[Path]:
+    """The investor quote card: series pill, date, a big yellow quote mark, the
+    quote (Thai) in big type, the original wording, who said it and where, and
+    (optional) a box with the data behind it: `fact_head` (yellow) and the
+    question `fact_q` in small type, the answer `fact` under them. None (logged)
+    when it can't be made."""
+    e = html.escape
+    if not quote or not who:
+        return None
+    if fact:
+        fact = '<div class="qfact"><small><i>{}</i> · {}</small><b>{}</b></div>'.format(e(fact_head), e(fact_q), e(fact))
+    body = ('<div class="top"><div class="pill">{}</div><div class="date">{}</div></div>'
+            '<div class="qbox"><div class="qmark">“</div><div class="qt">{}</div>{}'
+            '<div class="qby"><b>{}</b>{}</div></div>{}').format(
+        e(series), e(date_text), e(quote), '<div class="qe">“{}”</div>'.format(e(original)) if original else "",
+        e(who), "<span>{}</span>".format(e(where)) if where else "", fact)
+    n = len(quote)
+    size = next(s for most, s in ((40, "64px"), (70, "56px"), (110, "50px"), (10 ** 9, "44px")) if n <= most)
+    page = _page(body, source_note).replace("VAR_QT", size).replace("</body>", _QUOTE_FIT_JS + "</body>")
+    return _make(page, "quote")
 
 
 def _nice_step(span: float, most: int = 5) -> float:

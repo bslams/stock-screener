@@ -270,6 +270,13 @@ PROOF_THREADS_TOPIC = _get("PROOF_THREADS_TOPIC", "ความรู้กา�
 ASK_SERIES = _get("ASK_SERIES", "ไขข้อสงสัยการลงทุนด้วยข้อมูลจริง")  # Thai for "investing questions answered with real data"
 ASK_TAGS = _get("ASK_TAGS", "#ไขข้อสงสัยการลงทุน #ความรู้การลงทุน #วิเคราะห์ด้วยข้อมูล #Investing #MarketData")
 ASK_THREADS_TOPIC = _get("ASK_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
+# Investor quote post (jobs/quote_post.py; .github/workflows/quote_post.yml, Saturday 19:00 Thai time
+# via QStash, or run by hand with a quote): one quote of jobs/quotes.json explained.
+QUOTE_SERIES = _get("QUOTE_SERIES", "คำคมนักลงทุน")  # Thai for "investor quotes"
+QUOTE_TAGS = _get("QUOTE_TAGS", "#คำคมนักลงทุน #แนวคิดการลงทุน #ความรู้การลงทุน #Investing #InvestorQuotes")
+QUOTE_THREADS_TOPIC = _get("QUOTE_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
+QUOTES_JSON = REPO_ROOT / "jobs" / "quotes.json"
+QUOTE_PEOPLE_JSON = REPO_ROOT / "jobs" / "quote_people.json"  # role models quoted from their own documents
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.

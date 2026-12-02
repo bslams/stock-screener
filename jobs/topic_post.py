@@ -656,7 +656,7 @@ def _articles(topic: Dict, have: Optional[List[Dict]] = None) -> List[Dict]:
 
 _DATELINE = re.compile(r"^[A-Z][A-Z .'/]{1,30}(?:,[^()\-\u2013\u2014]{1,20})?\s*(?:\([^)]{2,30}\))?\s*[-\u2013\u2014]+\s+")
 _SENTENCE_END = re.compile(r"(?:(?<=[.!?])|(?<=[.!?][\"\u201d\u2019]))\s+(?=[\"\u201c\u2018']?[A-Z0-9])")
-_ABBREV = re.compile(r"(?:\b(?:[A-Z]\.){1,3}|\b(?:Mr|Mrs|Ms|Dr|Inc|Corp|Co|Ltd|Jr|Sr|St|vs|No|Gov|Sen|Rep|Gen|"
+_ABBREV = re.compile(r"(?:\b(?:[A-Z]\.){1,3}|\b[ap]\.m\.|\b(?:Mr|Mrs|Ms|Dr|Inc|Corp|Co|Ltd|Jr|Sr|St|vs|No|Gov|Sen|Rep|Gen|"
                      r"Jan|Feb|Mar|Apr|Aug|Sept?|Oct|Nov|Dec)\.)$")
 _MIN_EXCERPT, _MAX_EXCERPT = 50, 80  # words of the translated opening (at least 12)
 # A newsletter's or show's opening line, not news: "Hello, this is Leonie Kidd with
@@ -693,8 +693,8 @@ def _excerpt(text: str, starts=None, goes_on=None) -> str:
         parts = parts[first:]
     out, words = [], 0
     for p in parts:
-        if not re.search(r"[.!?][\"\u201d\u2019]?$", p):
-            break  # a cut sentence (feed descriptions are cut)
+        if not re.search(r"[.!?][\"\u201d\u2019]?$", p) or re.search(r"\b[ap]\.m\.$", p):
+            break  # a cut sentence (feed descriptions are cut; "As of 9:52 p.m." goes on)
         if out and goes_on and not goes_on(p):
             break  # the next story
         n = len(p.split())

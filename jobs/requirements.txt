@@ -10,4 +10,6 @@ beautifulsoup4>=4.11.0
 trafilatura>=1.6.0
 lxml>=4.9.0
 python-dotenv>=1.0.0
-
+pypdf>=3.0.0
+# pypdf needs it to open encrypted PDFs (some of Howard Marks's memos)
+cryptography>=3.1
