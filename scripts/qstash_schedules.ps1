@@ -1,12 +1,14 @@
 <#
 .SYNOPSIS
-  Create (or update) the QStash schedules that start the Health Check and the
-  Earnings Preview workflows.
+  Create (or update) the QStash schedules that start the Health Check, the
+  Earnings Preview and the Quote Post workflows.
 
 .DESCRIPTION
   Each schedule calls GitHub's workflow_dispatch API for one workflow on main:
     health_post.yml    Monday 08:00 Thai time
     earnings_post.yml  Monday to Friday, every hour 09:00-15:00 Thai time
+    quote_post.yml     Saturday 19:00 Thai time
+  -Only creates / updates just the given workflows' schedules.
   The schedules have fixed ids, so running this again updates them; it never adds
   duplicates. First it lists what is scheduled now (ids, cron, workflow; no tokens),
   and stops before creating anything when QStash's limit (10 on the free plan)
@@ -27,9 +29,13 @@
   ./scripts/qstash_schedules.ps1 -ListOnly   # only list what is scheduled now
 .EXAMPLE
   ./scripts/qstash_schedules.ps1 -QStashUrl https://qstash-us-east-1.upstash.io   # the account's region
+.EXAMPLE
+  ./scripts/qstash_schedules.ps1 -QStashUrl https://qstash-us-east-1.upstash.io -Only quote_post.yml
 #>
 param(
     [switch]$ListOnly,
+    # only these workflows' schedules (e.g. quote_post.yml); empty: all of them
+    [string[]]$Only = @(),
     [string]$Repo = "bslams/stock-screener",
     [string]$Ref = "main",
     # your account's QStash URL (the console's QSTASH_URL); empty: $env:QSTASH_URL, else
@@ -81,9 +87,14 @@ $github = Get-Token "GITHUB_DISPATCH_TOKEN" "GitHub token that can start workflo
 
 $schedules = @(
     @{ Id = "stock-screener-health-post"; Workflow = "health_post.yml"; Cron = "CRON_TZ=Asia/Bangkok 0 8 * * 1" },
-    @{ Id = "stock-screener-earnings-post"; Workflow = "earnings_post.yml"; Cron = "CRON_TZ=Asia/Bangkok 0 9-15 * * 1-5" }
+    @{ Id = "stock-screener-earnings-post"; Workflow = "earnings_post.yml"; Cron = "CRON_TZ=Asia/Bangkok 0 9-15 * * 1-5" },
+    @{ Id = "stock-screener-quote-post"; Workflow = "quote_post.yml"; Cron = "CRON_TZ=Asia/Bangkok 0 19 * * 6" }
 )
-# QStash's free plan allows 10 schedules; these two count once even when they exist already
+if ($Only) {
+    $schedules = @($schedules | Where-Object { $_.Workflow -in $Only })
+    if (-not $schedules) { throw "No schedule for: $($Only -join ', ')" }
+}
+# QStash's free plan allows 10 schedules; these count once even when they exist already
 $ids = $schedules | ForEach-Object { $_.Id }
 $others = @($existing | Where-Object { $_.scheduleId -notin $ids }).Count
 if ($others + $schedules.Count -gt 10) {
