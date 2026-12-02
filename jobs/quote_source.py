@@ -13,13 +13,18 @@ words the author is quoting), or was posted before is rejected. So every
 quote is checked against its source when it is picked, and its source line and
 link are the document's own.
 
-Which: the person quoted least recently (the file's order on a tie), then
-their documents not quoted yet first, in an order fixed by the day.
+Which: each run reads every person's index. A document that appeared there in
+the last 45 days and isn't quoted yet goes first (a new memo or letter: newest
+first); otherwise a random person (not the one quoted last time) and their
+documents not quoted yet, in a random order. The randomness is fixed by the
+day, so a dry run shows what the real run that day will pick.
 
-What was posted: Upstash Redis key quote_post:posted, a list of {"key" (the
-quote's letters and digits, hashed), "id", "person", "url", "en", "day"},
-newest last. Without Redis settings nothing is remembered (quote_post.py then
-takes the list's quotes in turn by week and no quotes from documents).
+Memory (Upstash Redis): quote_post:posted, the quotes posted, a list of {"key"
+(the quote's letters and digits, hashed), "id", "person", "url", "en", "day"},
+newest last; quote_post:seen, when each document was first seen on its index
+({person: {document: "YYYY-MM-DD"}}, "" for those there at the first look).
+Without Redis settings nothing is remembered (quote_post.py then takes the
+list's quotes in turn by week and no quotes from documents).
 """
 import hashlib
 import html
@@ -27,6 +32,7 @@ import io
 import json
 import random
 import re
+import unicodedata
 from datetime import date
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urljoin, urlsplit
@@ -38,6 +44,8 @@ from . import proof_post as pp
 
 WHO = "quote_post"
 POSTED_KEY = "quote_post:posted"
+SEEN_KEY = "quote_post:seen"  # when each document was first seen on its index
+_NEW_DAYS = 45  # a document this new goes first
 _KEEP = 500           # posted quotes remembered
 _MAX_CHARS = 200_000  # of a document given to the AI (a long PDF is cut)
 _MIN_WORDS, _MAX_WORDS = 10, 70
@@ -204,12 +212,36 @@ def doc_text(url: str, follow: bool = True) -> str:
         host = urlsplit(url).netloc
         pdf = next((u for u in (urljoin(url, a["href"]) for a in soup.find_all("a", href=True))
                     if urlsplit(u).netloc == host and urlsplit(u).path.lower().endswith(".pdf")), None)
-    text = re.sub(r"\s+", " ", text.replace("\xad", "")).strip()
+    # NFKC: a PDF's ligatures ("ﬁ" -> "fi") match the quote's plain letters
+    text = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text.replace("\xad", ""))).strip()
     if len(text) < 3000:
         if follow and pdf:
             return doc_text(pdf, follow=False)
         raise RuntimeError("only {} characters".format(len(text)))
     return text[:_MAX_CHARS]
+
+
+# --- stray English in Thai -----------------------------------------------------
+_TH = "฀-๿"
+_JOINERS = {"and": "และ", "or": "หรือ", "in": "ใน", "but": "แต่", "with": "กับ"}
+_JOINER = re.compile(r"(?<=[{0}]) ?\b({1})\b ?(?=[{0}])".format(_TH, "|".join(_JOINERS)))
+_STRAY = re.compile(r"(?<=[{0}]) ?\b(the|of|to|is|are|for|by|an?|that|this|from|on|at)\b ?(?=[{0}])"
+                    .format(_TH))
+
+
+def mend_thai(s: str, what: str = "line") -> str:
+    """A Thai line with an English word slipped in between Thai words (the AI's
+    "การคาด and เก็งกำไร"): a joining word becomes its Thai one, any other makes
+    the line unusable (""). English inside names and titles isn't touched."""
+    if not s or config.AI_SOCIAL_LANG.lower() != "thai":
+        return s
+    if _STRAY.search(s):
+        print("[{}] {} dropped (an English word in the Thai): {}".format(WHO, what, s[:90]))
+        return ""
+    fixed = _JOINER.sub(lambda m: _JOINERS[m.group(1)], s)
+    if fixed != s:
+        print("[{}] {}: English word in the Thai mended: {}".format(WHO, what, fixed[:90]))
+    return fixed
 
 
 # --- word-for-word check -----------------------------------------------------
@@ -395,7 +427,7 @@ def _from_doc(p: Dict, d: Dict, text: str, avoid: List[str], done: List[Dict]) -
         print("[{}] {}: {} found no passage that fits".format(WHO, name, model))
         return None
     en = exact(text, picked)
-    th = ai._social_line(out.get("th"))
+    th = mend_thai(ai._social_line(out.get("th")), "Thai translation")
     why = _reject(en, th, done, text)
     if why:
         print("[{}] {}: {} rejected ({}): {}".format(WHO, name, model, why, picked[:100]))
@@ -412,35 +444,96 @@ def _from_doc(p: Dict, d: Dict, text: str, avoid: List[str], done: List[Dict]) -
             "from_doc": True}
 
 
-def by_least_recent(ps: List[Dict], done: List[Dict]) -> List[Dict]:
-    """The people, the one quoted least recently first (never quoted: the file's order)."""
-    last = {p["id"]: max((i for i, d in enumerate(done) if d.get("person") == p["id"]), default=-1) for p in ps}
-    return sorted(ps, key=lambda p: last[p["id"]])
+# --- new documents -----------------------------------------------------------
+def _doc_key(url: str) -> str:
+    """A document's address without its query (Oaktree's ?sfvrsn=... changes with each upload)."""
+    u = urlsplit(url)
+    return u.netloc + u.path
+
+
+def seen() -> Optional[Dict[str, Dict[str, str]]]:
+    """When each document was first seen on its index, by person: {id: {doc: "YYYY-MM-DD"}}
+    ("" = already there at the first look). None without Redis."""
+    if not redis_store.is_configured():
+        return None
+    try:
+        got = redis_store.get_json(SEEN_KEY)
+    except (redis_store.RedisError, requests.RequestException, ValueError) as exc:
+        print("[{}] Redis: {}; new documents can't be told".format(WHO, exc))
+        return None
+    return got if isinstance(got, dict) else {}
+
+
+def new_documents(listed: Dict[str, List[Dict]], known: Optional[Dict], day: date) -> Dict[str, List[Dict]]:
+    """The documents that appeared on an index in the last _NEW_DAYS days, by person,
+    newest first; records the ones seen for the first time in `known`. A person's
+    first look only records what is there (the archive isn't new)."""
+    new = {}
+    if known is None:
+        return new
+    for pid, docs in listed.items():
+        first_look = not isinstance(known.get(pid), dict)
+        mine = {} if first_look else known[pid]
+        for d in docs:
+            mine.setdefault(_doc_key(d["url"]), "" if first_look else day.isoformat())
+        known[pid] = mine
+        recent = [d for d in docs if mine[_doc_key(d["url"])]
+                  and 0 <= (day - date.fromisoformat(mine[_doc_key(d["url"])])).days <= _NEW_DAYS]
+        if recent:
+            new[pid] = sorted(recent, key=lambda d: (mine[_doc_key(d["url"])], d.get("year") or 0), reverse=True)
+    return new
+
+
+def by_chance(ps: List[Dict], done: List[Dict], day: date, new: Dict[str, List[Dict]]) -> List[Dict]:
+    """The people in a random order (fixed by the day, so a dry run and the real run
+    agree): anyone with a new document first, the person quoted last time last."""
+    last = next((d.get("person") for d in reversed(done) if d.get("person")), None)
+    ps = random.Random(day.toordinal()).sample(ps, len(ps))
+    return sorted(ps, key=lambda p: (not new.get(p["id"]), p["id"] == last))
 
 
 def from_people(day: date, done: List[Dict], avoid: List[str], person: Optional[str] = None,
                 year: Optional[int] = None, tries: int = 3) -> Optional[Dict]:
-    """A new quote from a role model's document: `person` (an id) or the one
-    quoted least recently (the next one when theirs can't be read); `year`:
-    only that year's documents. None after `tries` documents of 2 people."""
+    """A new quote from a role model's document: `person` (an id), or anyone, in
+    the order of by_chance (the next when theirs can't be read or has nothing
+    that fits); `year`: only that year's documents. A document new on its index
+    goes first, then ones not quoted yet, in a random order fixed by the day.
+    None after `tries` documents of each of 3 people."""
     ps = people()
     if person:
         ps = [p for p in ps if p["id"] == person]
         if not ps:
             print("[{}] no person {!r} in {}".format(WHO, person, config.QUOTE_PEOPLE_JSON.name))
             return None
-    for p in by_least_recent(ps, done)[:2]:
+    listed = {}
+    for p in ps:  # every index, so a new document anywhere is seen
         try:
-            docs = [d for d in documents(p) if readable(d["url"])]
+            listed[p["id"]] = [d for d in documents(p) if readable(d["url"])]
         except (requests.RequestException, re.error) as exc:
             print("[{}] {}: index can't be read ({})".format(WHO, p["id"], exc))
-            continue
+    used = {_doc_key(x.get("url") or "") for x in done}
+    known = seen()
+    new = new_documents(listed, known, day)
+    new = {pid: [d for d in docs if _doc_key(d["url"]) not in used] for pid, docs in new.items()}
+    new = {pid: docs for pid, docs in new.items() if docs}
+    if known is not None:
+        try:
+            redis_store.set_json(SEEN_KEY, known)
+        except (redis_store.RedisError, requests.RequestException, ValueError) as exc:
+            print("[{}] Redis: {}; the documents seen aren't saved".format(WHO, exc))
+    for pid, docs in new.items():
+        print("[{}] {}: new on the index: {}".format(WHO, pid, ", ".join(d["url"].rsplit("/", 1)[-1][:50]
+                                                                          for d in docs)))
+    for p in by_chance([p for p in ps if p["id"] in listed], done, day, new)[:3]:
+        docs = listed[p["id"]]
         if year:
             docs = [d for d in docs if d["year"] == year]
-        used = {x.get("url") for x in done}
-        fresh = [d for d in docs if d["url"] not in used] or docs
-        order = random.Random(day.toordinal()).sample(fresh, len(fresh))
-        print("[{}] {}: {} documents ({} not quoted yet)".format(WHO, p["id"], len(docs), len(fresh)))
+        fresh = [d for d in docs if _doc_key(d["url"]) not in used] or docs
+        first = [d for d in new.get(p["id"], []) if d in fresh]
+        rest = [d for d in fresh if d not in first]
+        order = first + random.Random(day.toordinal()).sample(rest, len(rest))
+        print("[{}] {}: {} documents ({} not quoted yet, {} new)".format(WHO, p["id"], len(docs), len(fresh),
+                                                                        len(first)))
         for d in order[:tries]:
             try:
                 text = doc_text(d["url"])

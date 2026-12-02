@@ -9,11 +9,13 @@ on:
   # (QStash -> Schedules), not here.
   # Posts one investor quote, explained (jobs/quote_post.py): what it means,
   # where it comes from, the key points, a caveat and how to use it, with real
-  # numbers from market history when the quote has a study. The weekly post
-  # alternates the checked quotes of jobs/quotes.json and a new quote from a role
-  # model's own writing (jobs/quote_people.json: Buffett's letters, Howard Marks's
-  # memos, John Bogle's speeches, Prem Watsa's letters), found in the document word
-  # for word; each quote posted is remembered in Upstash Redis and never posted again.
+  # numbers from market history when the quote has a study. The weekly post is
+  # always a new quote from a role model's own writing (jobs/quote_people.json:
+  # Buffett's letters, Howard Marks's memos, John Bogle's speeches, Prem Watsa's
+  # letters), found in the document word for word: a document new on its archive
+  # first (a new memo or letter), else a random person and document. The checked
+  # quotes of jobs/quotes.json are the fallback when nothing fits that week. Each
+  # quote posted is remembered in Upstash Redis and never posted again.
   # On demand: Actions -> Quote Post -> Run workflow with a checked quote of the
   # list (its id, e.g. buffett-fearful-1986, or search words, e.g. buffett
   # greedy). Only quotes checked against their original source are posted: to
@@ -28,7 +30,7 @@ on:
         required: false
         default: ""
       source:
-        description: "The week's quote from: auto = the list and role models' own writing in turn, list = the list only, people = a new quote from a role model (jobs/quote_people.json)"
+        description: "The week's quote from: auto = a new quote from role models' own writing (the list when none fits), list = the list only, people = role models only"
         type: choice
         options: [auto, list, people]
         required: false

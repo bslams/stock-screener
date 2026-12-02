@@ -22,11 +22,12 @@ and misattributes, so every quote is checked against its original):
     letters; jobs/quote_source.py): Gemini picks a passage of one document,
     and the code posts it only when it finds it there word for word.
 No quote is posted twice: each one posted is remembered in Upstash Redis. The
-week's quote: on even weeks (from Saturday 5 Dec 2026) the next checked quote
-of the list not posted yet, on odd weeks (and once the list is used up) a new
-quote from the role model quoted least recently; --source list / people takes
-only one. Without Redis settings nothing is remembered: the list's checked
-quotes are then taken in turn by week, and no quotes from documents. --quote
+week's quote is always a new one from the role models' writing: a document
+new on its index first (a new memo or letter), else a random person (not the
+one quoted last time) and a random document of theirs not quoted yet; the
+list's next checked quote only when nothing fits that week. --source list /
+people takes only one. Without Redis settings nothing is remembered: the
+list's checked quotes are then taken in turn by week, and no quotes from documents. --quote
 takes a checked entry of the list by its id or by search words (who said it,
 words of the quote); --person (and --year) a new quote from that person.
 
@@ -68,7 +69,7 @@ _TH_DATA = "\U0001f4ca ข้อมูลจริงว่าอย่างไ
 _TH_DATA_CARD = "ข้อมูลจริง"                              # "real data" (on the card)
 _TH_CAVEAT = "⚖️ ข้อควรระวัง"                         # "be careful"
 _TH_APPLY = "\U0001f4a1 นำไปใช้อย่างไร"                  # "how to use it"
-_TH_FOLLOW = "ติดตามเพจไว้ ทุกวันเสาร์เราหยิบคำคมของนักลงทุนระดับโลกมาอธิบายให้ฟัง"
+_TH_FOLLOW = "ติดตามเพจไว้ ทุกสัปดาห์เราหยิบคำคมของนักลงทุนระดับโลกมาอธิบายให้ฟัง"  # no weekday: the schedule may change
 _TH_MORE = "ความหมาย ที่มา และวิธีนำไปใช้ อยู่ในเธรดด้านล่าง"   # "meaning, context, how to use it: in the thread"
 _TH_SAID = "คำกล่าวของ {}"                              # "words of {}" (a source line without a source)
 _TH_NUMBERS = "ตัวเลข"                                   # "the numbers"
@@ -215,7 +216,7 @@ def ask_ai(q: Dict, st: Optional[Dict]) -> Optional[Dict]:
         data="\n".join("- " + x for x in data) or "(none)")
 
     def line(s, what):
-        s = ai._social_line(s)
+        s = qs.mend_thai(ai._social_line(s), what)
         if s and not pp._numbers_ok(s, allowed):
             print("[{}] {} dropped (a number not in the quote or its data): {}".format(WHO, what, s[:90]))
             return ""
@@ -335,21 +336,23 @@ def avoid_lines(quotes: List[Dict], done: List[Dict]) -> List[str]:
 
 
 def weekly_quote(quotes: List[Dict], day: date, done: Optional[List[Dict]], source: str) -> Optional[Dict]:
-    """The week's quote. With the memory of what was posted: a quote of the list
-    not posted yet on even weeks (from the rotation's start), a new quote from a
-    role model's document on odd weeks and once the list is used up (each falls
-    back to the other); `source` "list" / "people" takes only that one. Without
-    the memory: the list's checked quotes in turn by week (documents would risk
-    a repeat)."""
+    """The week's quote. With the memory of what was posted: a new quote from a
+    role model's writing (a new document first, else a random person), or the
+    list's next quote not posted yet when none fits that week; `source` "list" /
+    "people" takes only that one. Without the memory: the list's checked quotes
+    in turn by week (documents would risk a repeat)."""
     if done is None:
         if source == "people":
             print("[{}] a quote from a document needs the memory of what was posted (Upstash Redis)".format(WHO))
             return None
         return weekly(quotes, day)
-    listed = next_listed(quotes, done) if source != "people" else None
-    if source == "list" or (listed and week_index(day) % 2 == 0):
-        return listed
-    return qs.from_people(day, done, avoid_lines(quotes, done)) or listed
+    if source == "list":
+        return next_listed(quotes, done)
+    q = qs.from_people(day, done, avoid_lines(quotes, done))
+    if q or source == "people":
+        return q
+    print("[{}] no new quote from the role models' writing: the list's next quote".format(WHO))
+    return next_listed(quotes, done)
 
 
 def show_list(quotes: List[Dict], day: date) -> None:
@@ -369,9 +372,8 @@ def show_list(quotes: List[Dict], day: date) -> None:
             print("  {}: {}".format(sat + timedelta(weeks=i), pick["id"] if pick else "-"))
         return
     left = sum(1 for q in quotes if q.get("checked") and not qs.is_posted(q["en"], done))
-    order = ", ".join(p["id"] for p in qs.by_least_recent(qs.people(), done))
-    print("{} quotes posted so far; {} of the list left (even weeks); role models next (odd weeks): {}".format(
-        len(done), left, order))
+    print("{} quotes posted so far; {} of the list left (used when the role models' writing gives none); "
+          "role models: {}".format(len(done), left, ", ".join(p["id"] for p in qs.people())))
     for d in done[-10:]:
         print("  {} {:<28} {}".format(d.get("day"), d.get("id"), (d.get("en") or "")[:60]))
 

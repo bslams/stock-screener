@@ -4,7 +4,7 @@
     "Who belongs here: an investor or business leader with a long public record who publishes their own writing",
     "(letters, memos, speeches) free on an official site. Only their documents are read, and a quote is posted only",
     "when the code finds it in the document word for word: so a new person needs an official, free archive.",
-    "The role-model weeks take the person quoted least recently. To add someone, add an entry:",
+    "Each week takes a document new on someone's index first, else a random person. To add someone, add an entry:",
     "  id: lowercase letters / -; by, by_th: the name in English / Thai; about: one English line on who they are;",
     "  doc, doc_th: what their documents are, in English / Thai (the post's source line: doc_th + title + year);",
     "  index: the official page that links every document; link: a regex the document links match (href);",
