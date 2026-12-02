@@ -479,10 +479,34 @@ def _english(query: str) -> str:
     return " ".join([q] + re.findall(r"[A-Za-z0-9][A-Za-z0-9&.'-]*", query))
 
 
+def _edits(a: str, b: str, most: int) -> int:
+    """Levenshtein distance of a and b, or most + 1 when it is larger."""
+    if abs(len(a) - len(b)) > most:
+        return most + 1
+    row = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        prev, row[0] = row[0], i
+        for j, cb in enumerate(b, 1):
+            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (ca != cb))
+        if min(row) > most:
+            return most + 1
+    return row[-1]
+
+
+def _same_word(w: str, t: str) -> bool:
+    """A headline word w is the search term t: the same, t's longer form ("Buffet" ->
+    "Buffett"), or t with a typo or another ending ("Warrent" -> "Warren", "died" ->
+    "dies"): 1 letter off from 4 letters, 2 from 8."""
+    if w == t or (len(t) > 3 and w.startswith(t)):
+        return True
+    most = 2 if len(t) >= 8 else 1 if len(t) >= 4 else 0
+    return most > 0 and len(w) >= 3 and _edits(w, t, most) <= most
+
+
 def _hits(text: str, terms: List[str]) -> int:
     """How many of the search terms the text has ("SpaceX-Tesla" has both)."""
     words = [_norm(w) for x in _WORD.findall(text.lower()) for w in x.split("-") if w]
-    return sum(any(w == t or (len(t) > 3 and w.startswith(t)) for w in words) for t in terms)
+    return sum(any(_same_word(w, t) for w in words) for t in terms)
 
 
 def _matches(title: str, terms: List[str], need: int) -> bool:
@@ -516,6 +540,11 @@ def from_topic(query: str, heads: List[Dict]):
     need = len(terms) if len(terms) <= 2 else max(2, (len(terms) + 1) // 2)
     found = [h for h in heads if _matches(h["title"], terms, need)]
     print("[topic_post] search \"{}\": {} matching headlines".format(" ".join(terms), len(found)))
+    if not found:   # what came closest, to fix the search words by
+        near = sorted((h for h in heads if _hits(h["title"], terms)), key=lambda h: -_hits(h["title"], terms))
+        for h in near[:3]:
+            print("[topic_post]   closest ({} of {} words, need {}): {}".format(
+                _hits(h["title"], terms), len(terms), need, h["title"][:100]))
 
     def about(s):
         return _matches(s, terms, need)
