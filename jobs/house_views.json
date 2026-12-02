@@ -1,0 +1,104 @@
+{
+  "_about": [
+    "The firms whose public market outlooks jobs/house_view_post.py summarizes in Thai (year-ahead, mid-year and",
+    "The order is the priority: among documents found the same week, the firm higher up is posted first.",
+    "quarterly outlooks). Only free public pages: no client-only research, no PDFs behind a form. Each entry:",
+    "  id: lowercase letters / -; name: the firm in the source line; short: its name in the Thai text;",
+    "  about: one English line on who they are (for the AI);",
+    "  index: the official page (or list of pages) that links the outlook documents;",
+    "  hub: (optional) a regex of a link on `index` to a yearly page to read instead (the newest year's is taken:",
+    "       Goldman's /insights/outlooks -> /insights/outlooks/2027-outlooks);",
+    "  link: a regex the document links match (href); label: (optional) a regex their link text must match;",
+    "  skip: (optional) a regex of links or titles to leave out; pages: (optional) fixed document addresses whose",
+    "       content is replaced with each new outlook (Schwab's us-stock-market-outlook);",
+    "  most: documents posted at most per period (default 1): a year, its second half (mid-year outlooks) or a quarter.",
+    "A document's year comes from its address or link text, else its title: an older year than the outlook year",
+    "(from November the next year's) is skipped. Tested from a script on 2026-12-02: UBS (403) and Invesco (406)",
+    "refuse scripts; BlackRock's PDF is behind a form (its web page is read); Goldman's research reports are",
+    "client-only teasers (its public articles are read)."
+  ],
+  "firms": [
+    {
+      "id": "goldman",
+      "name": "Goldman Sachs Research",
+      "short": "Goldman Sachs",
+      "about": "The research division of the US investment bank Goldman Sachs; its yearly outlooks cover the economy and markets",
+      "index": "https://www.goldmansachs.com/insights/outlooks",
+      "hub": "/insights/outlooks/20\\d\\d-outlooks/?$",
+      "link": "/insights/articles/[a-z0-9-]*20\\d\\d[a-z0-9-]*$",
+      "skip": "-uk-|europe|britain",
+      "most": 2
+    },
+    {
+      "id": "morgan-stanley",
+      "name": "Morgan Stanley",
+      "short": "Morgan Stanley",
+      "about": "A US investment bank; its strategists and economists publish yearly and mid-year outlooks",
+      "index": "https://www.morganstanley.com/Themes/outlooks",
+      "link": "/insights/articles/[a-z0-9-]*outlook[a-z0-9-]*$",
+      "skip": "private-market|holiday",
+      "most": 2
+    },
+    {
+      "id": "jpm-am",
+      "name": "J.P. Morgan Asset Management",
+      "short": "J.P. Morgan Asset Management",
+      "about": "The asset management arm of JPMorgan Chase; its Market Insights team writes a year-ahead and a mid-year investment outlook",
+      "index": "https://am.jpmorgan.com/us/en/asset-management/adv/insights/market-insights/investment-outlook/",
+      "link": "/investment-outlooks?/20\\d\\d/[^/]+\\.pdf$"
+    },
+    {
+      "id": "blackrock",
+      "name": "BlackRock Investment Institute",
+      "short": "BlackRock",
+      "about": "The research arm of BlackRock, the world's largest asset manager; publishes a global outlook each year and at mid-year",
+      "index": "https://www.blackrock.com/corporate/insights/blackrock-investment-institute/publications/outlook",
+      "link": "/blackrock-investment-institute/outlook/?$"
+    },
+    {
+      "id": "jpm-pb",
+      "name": "J.P. Morgan Private Bank",
+      "short": "J.P. Morgan Private Bank",
+      "about": "JPMorgan Chase's private bank for wealthy clients; publishes an annual and a mid-year outlook",
+      "index": [
+        "https://privatebank.jpmorgan.com/eur/en/insights/latest-and-featured/outlook",
+        "https://privatebank.jpmorgan.com/eur/en/insights/latest-and-featured/mid-year-outlook"
+      ],
+      "link": "/documents/[^/?#]*outlook[^/?#]*\\.pdf$"
+    },
+    {
+      "id": "vanguard",
+      "name": "Vanguard",
+      "short": "Vanguard",
+      "about": "A US asset manager known for index funds; its economic and market outlook comes out each December",
+      "index": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/vemo-return-forecasts.html",
+      "link": "/isg_vemo_20\\d\\d\\.pdf$"
+    },
+    {
+      "id": "schwab",
+      "name": "Charles Schwab",
+      "short": "Schwab",
+      "about": "A US broker; the Schwab Center for Financial Research publishes a yearly and a mid-year outlook for US stocks and the economy",
+      "pages": [
+        "https://www.schwab.com/learn/story/us-stock-market-outlook"
+      ]
+    },
+    {
+      "id": "amundi",
+      "name": "Amundi",
+      "short": "Amundi",
+      "about": "Europe's largest asset manager; its research center publishes a yearly and a mid-year investment outlook",
+      "index": "https://research-center.amundi.com/topics/global-outlook",
+      "link": "/article/20\\d\\d-(?:mid-year|investment)-outlook$"
+    },
+    {
+      "id": "pimco",
+      "name": "PIMCO",
+      "short": "PIMCO",
+      "about": "One of the world's largest bond managers; its Cyclical Outlook (each quarter) looks 6 to 12 months ahead",
+      "index": "https://www.pimco.com/us/en/insights",
+      "link": "^/us/en/insights/[a-z0-9-]+$",
+      "label": "^Cyclical Outlook$"
+    }
+  ]
+}

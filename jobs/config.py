@@ -279,6 +279,12 @@ QUOTE_THREADS_TOPIC = _get("QUOTE_THREADS_TOPIC", "ความรู้กา�
 QUOTE_VIDEO_SPEED = _get("QUOTE_VIDEO_SPEED", "")
 QUOTES_JSON = REPO_ROOT / "jobs" / "quotes.json"
 QUOTE_PEOPLE_JSON = REPO_ROOT / "jobs" / "quote_people.json"  # role models quoted from their own documents
+# Big firms' market outlooks summed up in Thai (jobs/house_view_post.py; .github/workflows/house_view_post.yml,
+# Tuesday and Friday via QStash): a new year-ahead / mid-year / quarterly outlook of jobs/house_views.json.
+HOUSE_SERIES = _get("HOUSE_SERIES", "มุมมองตลาดจากสถาบันการเงินระดับโลก")  # Thai for "market views of global financial firms"
+HOUSE_TAGS = _get("HOUSE_TAGS", "#มุมมองตลาด #สรุปบทวิเคราะห์ #ตลาดหุ้นโลก #MarketOutlook #Investing")
+HOUSE_THREADS_TOPIC = _get("HOUSE_THREADS_TOPIC", "มุมมองการลงทุน")  # Thai for "investment views"
+HOUSE_VIEWS_JSON = REPO_ROOT / "jobs" / "house_views.json"
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.
