@@ -771,7 +771,30 @@ def _numbers(text: str) -> Set[str]:
 
 def _numbers_ok(text: str, allowed: Set[str]) -> bool:
     """Every number of 2+ digits (or with a decimal point) is in the source text."""
-    return all(n in allowed for n in _numbers(text) if len(n) > 1)
+    return not _bad_numbers(text, allowed)
+
+
+def _bad_numbers(text: str, allowed: Set[str]) -> List[str]:
+    """The numbers of 2+ digits (or with a decimal point) that are not in the source text."""
+    return sorted(n for n in _numbers(text) if len(n) > 1 and n not in allowed)
+
+
+# a clock time: "9:19 p.m.", "21:30", "9.19 pm" (a dot only with am/pm, else it is a decimal)
+_CLOCK = re.compile(r"\b(\d{1,2})(?::(\d{2})(?:\s*([ap])\.?\s?m\b\.?)?|\.(\d{2})\s*([ap])\.?\s?m\b\.?)", re.I)
+
+
+def _clock_forms(text: str) -> Set[str]:
+    """The ways a translation may write the clock times of a text: Thai news writes
+    "9:19 p.m." as "21.19 น." or "9.19 น.", and US Eastern time + 12h is Thai time,
+    so both the 12- and the 24-hour hour, with ":" or "."."""
+    out = set()
+    for m in _CLOCK.finditer(text):
+        h, mm = int(m.group(1)), m.group(2) or m.group(4)
+        if h > 23:
+            continue
+        for hh in {h, h % 12, h % 12 + 12}:
+            out |= {str(hh), "{:02d}".format(hh), mm, "{}.{}".format(hh, mm), "{:02d}.{}".format(hh, mm)}
+    return out
 
 
 HEADLINE_PROMPT = """Translate this news headline into {lang}: its full meaning, nothing added
@@ -802,11 +825,13 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = Fals
         return None
     context = _context(topic, articles, source)
     # the news text only (not the headlines' times)
-    allowed = _numbers(" ".join([h["title"] + " " + h["desc"] for h in topic["items"][:_MAX_HEADLINES]]
-                                + [a["title"] + " " + a["text"] for a in articles]
-                                + [source["title"], source["excerpt"]]))
-    # the translation keeps every number of the opening (nothing left out)
-    must = {n for n in _numbers(source["excerpt"]) if len(n) > 1}
+    news = " ".join([h["title"] + " " + h["desc"] for h in topic["items"][:_MAX_HEADLINES]]
+                    + [a["title"] + " " + a["text"] for a in articles]
+                    + [source["title"], source["excerpt"]])
+    allowed = _numbers(news) | _clock_forms(news)
+    # the translation keeps every number of the opening (nothing left out), except
+    # clock times, which it may write another way (_clock_forms)
+    must = {n for n in _numbers(_CLOCK.sub(" ", source["excerpt"])) if len(n) > 1}
     about = (_ABOUT_PICKED if picked else _ABOUT_TOP).format(hours=config.TOPIC_LOOKBACK_HOURS)
     focus = source.get("focus") or ""
     own_headline = bool(source.get("own_headline"))
@@ -826,8 +851,9 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = Fals
 
         def line(v, name):
             s = ai._social_line(v)
-            if s and not _numbers_ok(s, allowed):
-                print("[topic_post] {} dropped (a number not in the news): {}".format(name, s[:80]))
+            bad = _bad_numbers(s, allowed) if s else []
+            if bad:
+                print("[topic_post] {} dropped ({} not in the news): {}".format(name, ", ".join(bad), s[:80]))
                 return ""
             return s if s and ai._lang_ok(s) else ""
 
