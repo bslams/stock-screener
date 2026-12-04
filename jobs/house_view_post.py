@@ -652,11 +652,12 @@ def source_line(f: Dict, d: Dict, got: Dict) -> str:
 
 
 def build_post(f: Dict, d: Dict, per: Dict, got: Dict) -> Dict:
-    line, bullets = series_line(), lambda xs: ["• " + x for x in xs]  # noqa: E731
-    who = "\U0001f3e6 {} · {}\n\U0001f4c5 {}".format(f["name"], _title(d, got), per["label"])
+    bullets = lambda xs: ["• " + x for x in xs]  # noqa: E731
+    # the opening is the highlight only, all in Thai: the period and the firm's own sentence (no series line,
+    # headline, English title or English quote); without a quote the headline stands in for it
+    when = "\U0001f4c5 " + per["label"]
+    quote = "❝ {} ❞".format(got["quote_th"]) if got.get("quote") and got.get("quote_th") else ""
     parts = []
-    if got.get("quote"):
-        parts.append(["❝ {} ❞".format(got["quote_th"]), "\"{}\"".format(got["quote"]), "— " + f["name"]])
     parts.append([_TH_VIEW, got["view"]])
     if got.get("shift"):
         parts.append([_TH_SHIFT, got["shift"]])
@@ -676,7 +677,7 @@ def build_post(f: Dict, d: Dict, per: Dict, got: Dict) -> Dict:
     op._tags(got.get("hashtags"), 1, tags)
     op._tags(got.get("hashtags_en"), 1, tags)
 
-    fb = [line, ai._SEP, got["headline"], who]
+    fb = [when, ai._SEP, quote or got["headline"]]
     for p in parts:
         fb += [ai._SEP] + p
     if got.get("question"):
@@ -685,11 +686,15 @@ def build_post(f: Dict, d: Dict, per: Dict, got: Dict) -> Dict:
     if tags:
         fb += [ai._SEP, " ".join(tags)]
 
-    # Threads: the headline in the main post, the rest in the replies
+    # Threads: the same highlight in the main post, the rest in the replies (a quote too long for the main
+    # post goes to the first reply, and the headline opens instead)
     topic = ai.topic_tag(config.HOUSE_THREADS_TOPIC)
-    main = "\n".join([line, "", got["headline"], who, "", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1]))
+    foot = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
+    main, rest = "\n".join([when, "", quote or got["headline"]] + foot), []
+    if quote and ai._tlen(main) > ai._THREADS_MAX:
+        main, rest = "\n".join([when, "", got["headline"]] + foot), [quote]
     main = ai._cut(main, ai._THREADS_MAX)
-    blocks = _fill([x for p in parts for x in p])
+    blocks = _fill(rest + [x for p in parts for x in p])
     last = "\n".join((["\U0001f4ac " + got["question"], ""] if got.get("question") else []) + end[:-1])
     blocks.append(ai._cut(last, ai._THREADS_MAX))
     # the source in a block of its own, so its link is never cut short

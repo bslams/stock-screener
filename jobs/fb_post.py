@@ -295,12 +295,8 @@ def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
 
     from . import ai_news, news_rank
-    if args.region == "th" and not args.force:
-        closed = set_closed(datetime.now(timezone(timedelta(hours=7))).date())
-        if closed:
-            print("[fb_post] the SET is closed today ({}); no Thai post. "
-                  "Use --force to post anyway.".format(closed))
-            return 0
+    if args.region == "th" and not args.force and th_closed_today():
+        return 0
     todo, failed = [], False
     if not args.dry_run:
         # before the slow news fetch + AI call
@@ -373,6 +369,15 @@ def set_closed(day) -> Optional[str]:
         if e.get("kind") == "holiday" and e.get("date") == day.isoformat():
             return e.get("title") or "holiday"
     return None
+
+
+def th_closed_today() -> bool:
+    """True (logged) when the SET is closed today: no Thai post."""
+    closed = set_closed(datetime.now(timezone(timedelta(hours=7))).date())
+    if closed:
+        print("[fb_post] the SET is closed today ({}); no Thai post. "
+              "Use --force to post anyway.".format(closed))
+    return bool(closed)
 
 
 def th_lookback() -> int:

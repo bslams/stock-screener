@@ -56,12 +56,12 @@ _TH_FIGURES_SAY = "ตัวเลขคาดการณ์สำคัญ"   
 _TH_AT = "อยู่ที่"                                                     # "<forecast> at <figure>"
 _TH_FROM = "{} จาก {}"                                                 # "<period outlook> from <firm>"
 _TH_FOLLOW = "กดติดตาม ลงทุนยังไง"                                     # "follow ลงทุนยังไง"
-_TH_FOLLOW_SUB = "สรุปมุมมองตลาดจากสถาบันการเงินชั้นนำของโลกเป็นภาษาไทย"   # "global firms' market views, in Thai"
+_TH_FOLLOW_SUB = "สรุปมุมมองตลาดจากสถาบันการเงินชั้นนำของโลกเป็นประจำ"   # "global firms' market views, regularly"
 _TH_VIEW_OF = "เป็นมุมมองของ {} ไม่ใช่ความเห็นของเพจ"                  # "the firm's view, not the page's"
 _TH_DISCLAIMER = "ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"              # "for education, not investment advice"
-# spoken at the end: "follow the Page: we sum up the market views of the world's leading financial firms in
-# Thai. This is <firm>'s view, not investment advice."
-_TH_END_SAY = ("ติดตามเพจลงทุนยังไงไว้ เราสรุปมุมมองตลาดจากสถาบันการเงินชั้นนำของโลกเป็นภาษาไทย "
+# spoken at the end: "follow the Page: we sum up the market views of the world's leading financial firms
+# regularly. This is <firm>'s view, not investment advice."
+_TH_END_SAY = ("ติดตามเพจลงทุนยังไงไว้ เราสรุปมุมมองตลาดจากสถาบันการเงินชั้นนำของโลกเป็นประจำ "
                "ข้อมูลนี้เป็นมุมมองของ {} ไม่ใช่คำแนะนำการลงทุนครับ")
 _DROP = ["risk", "for_us", "view"]   # left out in this order when the video is too long
 MAX_LETTERS = 1150                   # far longer than a Story: slides left out before the voice request

@@ -55,12 +55,12 @@ _TH_HEAD = {"what": "คืออะไร", "how": "ทำงานอย่า
             "worked": "ตัวอย่างการคำนวณ"}                                  # "a worked example" (made-up numbers)
 _TH_WHY = "ทำไมสัปดาห์นี้"                                             # "why this week"
 _TH_FOLLOW = "กดติดตาม ลงทุนยังไง"                                     # "follow ลงทุนยังไง"
-_TH_FOLLOW_SUB = "อธิบายกลไกการลงทุนสัปดาห์ละหนึ่งเรื่อง ด้วยตัวเลขจริง"     # "one investing mechanism a week, real numbers"
+_TH_FOLLOW_SUB = "อธิบายกลไกการลงทุนทุกสัปดาห์ ด้วยตัวเลขจริง"     # "investing mechanisms explained every week, real numbers"
 _TH_DISCLAIMER = "ข้อมูลเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"              # "for education, not investment advice"
 _TH_SRC = "ข้อมูลตลาด Yahoo Finance"
-# spoken at the end: "follow the Page: every week we explain one investing mechanism with real numbers. This is
+# spoken at the end: "follow the Page: we explain investing mechanisms every week, with real numbers. This is
 # not investment advice."
-_TH_END_SAY = ("ติดตามเพจลงทุนยังไงไว้ ทุกสัปดาห์เราอธิบายกลไกการลงทุนหนึ่งเรื่องด้วยตัวเลขจริง "
+_TH_END_SAY = ("ติดตามเพจลงทุนยังไงไว้ อธิบายกลไกการลงทุนทุกสัปดาห์ ด้วยตัวเลขจริง "
                "ข้อมูลนี้ไม่ใช่คำแนะนำการลงทุนครับ")
 _DROP = ["for_us", "how"]   # left out in this order when the video is too long
 MAX_LETTERS = 1150
