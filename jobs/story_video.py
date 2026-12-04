@@ -134,6 +134,30 @@ SERIES = {
         "tags": "COMPANY_TAGS",
         "threads_topic": "COMPANY_THREADS_TOPIC",
     },
+    "investor": {
+        "file": "investor_stories.json",
+        "key": "stock-screener:investor-posted:",
+        "tiktok": "investor:",
+        "about": "the life stories of legendary investors (their wins, their mistakes and their methods) as gripping documentaries",
+        "structure": (
+            "1. Hook (30-45 seconds): open on the investor's most dramatic moment, then say what the viewer will learn.\n"
+            "2. Beginnings: where they came from and how they started investing.\n"
+            "3. The method: how they think and pick investments, explained simply with the facts' examples.\n"
+            "4. The defining moment: the trade, bet or decision that made their name, step by step.\n"
+            "5. Mistakes and hard times: the losses and wrong calls in the facts, and what they learned\n"
+            "   (only real, well-known people and events).\n"
+            "6. Legacy: where they or their firm are now, and their influence.\n"
+            "7. Lessons for ordinary investors today: general lessons from their method and mistakes\n"
+            "   (patience, risk, costs, emotions, thinking for yourself); no buy or sell advice and\n"
+            "   no telling viewers to copy a professional's trades."),
+        "name_th": "เรื่องเล่านักลงทุนระดับตำนาน",                               # "legendary investor stories"
+        "follow_sub": "เล่าเรื่องนักลงทุนระดับตำนาน ทุกสัปดาห์",                 # "a legendary investor every week"
+        "end_say": ("ถ้าชอบเรื่องเล่าแบบนี้ กดติดตามช่องลงทุนยังไงไว้ได้เลยครับ "
+                    "ทุกสัปดาห์เราจะเล่าเรื่องนักลงทุนระดับตำนานของโลกให้ฟัง "
+                    "และอย่าลืมว่าข้อมูลในวิดีโอนี้เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุนครับ"),
+        "tags": "INVESTOR_TAGS",
+        "threads_topic": "INVESTOR_THREADS_TOPIC",
+    },
 }
 SERIES_NAME = "crash"
 ABOUT, STRUCTURE, TIKTOK_PREFIX, SERIES_TAGS, THREADS_TOPIC = "", "", "", "", ""
@@ -225,6 +249,23 @@ def chart_data(chart: Optional[Dict]) -> Optional[Dict]:
     if len(pts) < 20:
         _log("too little chart data for {}; the video goes without a chart".format(chart["symbol"]))
         return None
+    moves = [(pts[i][0], (pts[i][1] / pts[i - 1][1] - 1) * 100) for i in range(1, len(pts))]
+    common = {"symbol": chart["symbol"], "name_th": chart["name_th"], "points": pts, "last": pts[-1],
+              "worst_day": min(moves, key=lambda m: m[1]), "best_day": max(moves, key=lambda m: m[1])}
+    if chart.get("mode") == "rise":
+        # the rise (e.g. a great investor's record): the biggest climb from a low to a later high
+        bot, hi, lo, best = 0, 0, 0, 0.0
+        for i, (_, v) in enumerate(pts):
+            if v < pts[bot][1]:
+                bot = i
+            if v / pts[bot][1] - 1 > best:
+                best, lo, hi = v / pts[bot][1] - 1, bot, i
+        if not best:
+            _log("no rise in the chart of {}; the video goes without a chart".format(chart["symbol"]))
+            return None
+        return dict(common, rise=True, peak=pts[hi], low=pts[lo], pct=best * 100,
+                    days=(pts[hi][0] - pts[lo][0]).days, times=pts[hi][1] / pts[lo][1],
+                    since_peak=(pts[-1][1] / pts[hi][1] - 1) * 100)
     # the crash: the biggest fall from a high to a later low (not the range's highest
     # close, which can be after the recovery, e.g. 2020)
     top, hi, lo, worst = 0, 0, 0, 0.0
@@ -233,15 +274,25 @@ def chart_data(chart: Optional[Dict]) -> Optional[Dict]:
             top = i
         if v / pts[top][1] - 1 < worst:
             worst, hi, lo = v / pts[top][1] - 1, top, i
-    pct = worst * 100
     # more true numbers for the story, all computed from the same closes
-    moves = [(pts[i][0], (pts[i][1] / pts[i - 1][1] - 1) * 100) for i in range(1, len(pts))]
     regained = next((d for d, v in pts[lo:] if v >= pts[hi][1]), None)
-    return {"symbol": chart["symbol"], "name_th": chart["name_th"], "points": pts,
-            "peak": pts[hi], "low": pts[lo], "pct": pct, "last": pts[-1],
-            "days": (pts[lo][0] - pts[hi][0]).days, "worst_day": min(moves, key=lambda m: m[1]),
-            "best_day": max(moves, key=lambda m: m[1]), "rebound": (pts[-1][1] / pts[lo][1] - 1) * 100,
-            "regained": regained}
+    return dict(common, rise=False, peak=pts[hi], low=pts[lo], pct=worst * 100,
+                days=(pts[lo][0] - pts[hi][0]).days, rebound=(pts[-1][1] / pts[lo][1] - 1) * 100,
+                regained=regained)
+
+
+def _months(days: int) -> str:
+    return "1 month" if round(days / 30.4) <= 1 else (
+        "{} months".format(round(days / 30.4)) if days < 730 else "{:.1f} years".format(days / 365.25).replace(".0 ", " "))
+
+
+def chart_pct(data: Dict, decimals: int = 1) -> str:
+    """The chart's big move as shown: a fall like -45.2, a rise like +1,234.5 (thousands
+    with commas, whole numbers from 1,000)."""
+    p = data["pct"]
+    if not data.get("rise"):
+        return _pct(p, decimals)
+    return "+" + ("{:,.0f}".format(p) if p >= 1000 else "{:.{}f}".format(p, decimals))
 
 
 def data_lines(data: Optional[Dict]) -> str:
@@ -249,8 +300,23 @@ def data_lines(data: Optional[Dict]) -> str:
     if not data:
         return ""
     (pd_, pv), (ld, lv), (ed, ev) = data["peak"], data["low"], data["last"]
-    lines = ["CHART DATA (Yahoo Finance, {}, daily closes; the chart shown is \"{}\"):".format(
-                 data["symbol"], data["name_th"]),
+    head = "CHART DATA (Yahoo Finance, {}, daily closes; the chart shown is \"{}\"):".format(
+        data["symbol"], data["name_th"])
+    if data.get("rise"):
+        return "\n".join([
+            head,
+            "- low: {} on {}".format(_fmt(lv), ld.isoformat()),
+            "- highest close after the low: {} on {}".format(_fmt(pv), pd_.isoformat()),
+            "- rise from the low to the high: {}% (about {} times)".format(
+                chart_pct(data), "{:,.0f}".format(data["times"]) if data["times"] >= 10 else "{:.1f}".format(data["times"])),
+            "- from the low to the high took {} days (about {})".format(data["days"], _months(data["days"])),
+            "- biggest one-day fall in the chart: {:.1f}% on {}".format(
+                data["worst_day"][1], data["worst_day"][0].isoformat()),
+            "- biggest one-day rise in the chart: {:.1f}% on {}".format(
+                data["best_day"][1], data["best_day"][0].isoformat()),
+            "- at the end of the chart ({}): {}{}".format(
+                ed.isoformat(), _fmt(ev), "" if ed == pd_ else ", {:.1f}% below the high".format(-data["since_peak"]))])
+    lines = [head,
              "- peak: {} on {}".format(_fmt(pv), pd_.isoformat()),
              "- lowest close after the peak: {} on {}".format(_fmt(lv), ld.isoformat()),
              "- fall from peak to low: {}%".format(_pct(data["pct"])),
@@ -415,8 +481,10 @@ def write_script(story: Dict, data: Optional[Dict]) -> Optional[Dict]:
     # than lean on fit_length's added scenes for a big part of the video
     floor = int((config.STORY_MIN_SECONDS - 50) * 0.75 * config.STORY_LETTERS_PER_SEC)
     chart_rule = ('In chapter 4, exactly one scene has "chart": true. While it is on screen the chart '
-                  '"{}" is shown, so that scene walks the viewer through the CHART DATA: the peak, the '
-                  'low, the fall in percent, how long it took and the other CHART DATA lines.'.format(data["name_th"]) if data
+                  '"{}" is shown, so that scene walks the viewer through the CHART DATA: {}, how long it '
+                  'took and the other CHART DATA lines.'.format(
+                      data["name_th"], "the low, the high, the rise in percent and in times" if data.get("rise")
+                      else "the peak, the low, the fall in percent") if data
                   else 'No scene has "chart": true (there is no chart for this story).')
     prompt = PROMPT.format(about=ABOUT, structure=STRUCTURE, name_en=story["name_en"], name_th=story["name_th"],
                            facts="\n".join("- " + f for f in story["facts"]), data=data_lines(data),
@@ -968,7 +1036,7 @@ def bg_chart(data: Dict) -> str:
     x0, x1, y0, y1 = 150, 1790, 250, 880
     vmin, vmax = min(v for _, v in pts), max(v for _, v in pts)
     pad = (vmax - vmin) * 0.08
-    vmin, vmax = vmin - pad, vmax + pad
+    vmin, vmax = (max(0.0, vmin - pad) if vmin >= 0 else vmin - pad), vmax + pad   # no price below 0 on the axis
     d0, d1 = pts[0][0].toordinal(), pts[-1][0].toordinal()
 
     def xy(d: date, v: float) -> Tuple[float, float]:
@@ -984,9 +1052,11 @@ def bg_chart(data: Dict) -> str:
                     'text-anchor="end">{}</text>'.format(x0, x1, y, y, x0 - 16, y + 9, "{:,.0f}".format(v)))
     months = (d1 - d0) / 30.4
     every = 1 if months <= 15 else 3 if months <= 30 else 12
+    years = months / 12          # a long chart (e.g. 45 years): a label every 2, 5 or 10 years
+    ystep = 1 if years <= 15 else 2 if years <= 30 else 5 if years <= 75 else 10
     d = date(pts[0][0].year, pts[0][0].month, 1)
     while d.toordinal() <= d1:
-        if d.toordinal() >= d0 and (d.month - 1) % every == 0:
+        if d.toordinal() >= d0 and (d.month - 1) % every == 0 and (every < 12 or d.year % ystep == 0):
             x = xy(d, vmin)[0]
             label = str(d.year) if every == 12 else "{} {}".format(ai._TH_MONTHS[d.month - 1], str(d.year)[2:])
             grid.append('<line x1="{0:.0f}" x2="{0:.0f}" y1="{1}" y2="{2}" class="g"/><text x="{0:.0f}" y="{3}" '
@@ -997,6 +1067,8 @@ def bg_chart(data: Dict) -> str:
     lx, ly = xy(ld, lv)
 
     def label(x, y, head, val, when, beside):
+        if beside and y > y1 - 25:       # a low on the bottom edge (axis from 0): above it, clear of the years
+            beside = False
         anchor = "start" if x < (x0 + x1) / 2 else "end"
         dx = (34 if anchor == "start" else -34) if beside else (22 if anchor == "start" else -22)
         y = y - 8 if beside else y - 64
@@ -1029,22 +1101,22 @@ def bg_chart(data: Dict) -> str:
            'stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>'
            '{grid}<polygon points="{area}" fill="url(#f)"/><polyline points="{line}" fill="none" stroke="#7fb2ff" '
            'stroke-width="4" stroke-linejoin="round"/>'
-           '<line x1="{px:.0f}" y1="{py:.0f}" x2="{lx:.0f}" y2="{ly:.0f}" stroke="#ff5a5a" stroke-width="3" '
+           '<line x1="{px:.0f}" y1="{py:.0f}" x2="{lx:.0f}" y2="{ly:.0f}" stroke="{dash}" stroke-width="3" '
            'stroke-dasharray="10 8"/>'
            '<circle cx="{px:.0f}" cy="{py:.0f}" r="12" fill="#ffd43b"/><circle cx="{lx:.0f}" cy="{ly:.0f}" r="12" '
            'fill="#ff5a5a"/>{lp}{ll}'
            '<text x="{mx:.0f}" y="{my:.0f}" text-anchor="middle" class="pct">{pct}%</text></svg>').format(
         w=W, h=H, grid="".join(grid), area=area, line=line, px=px, py=py, lx=lx, ly=ly,
         lp=label(px, py, _TH_PEAK, pv, pd_, False), ll=label(lx, ly, _TH_LOW, lv, ld, True),
-        mx=mx, my=my, pct=_pct(data["pct"]))
+        mx=mx, my=my, pct=chart_pct(data), dash="#51cf66" if data.get("rise") else "#ff5a5a")
     return _page('<div class="t">{}</div>{}<div class="src">{}: Yahoo Finance ({})</div>'.format(
         html.escape(data["name_th"]), svg, _TH_DATA, html.escape(data["symbol"])),
         "body{" + _GRADIENT + "}svg{position:absolute;inset:0}.t{position:absolute;left:150px;top:120px;font-size:52px;"
         "font-weight:700}.src{position:absolute;right:130px;bottom:40px;font-size:24px;color:#8fa3d6}"
         ".g{stroke:rgba(255,255,255,.12);stroke-width:2}.ax{fill:#9fb4e6;font-size:26px;font-family:K}"
         ".lh{fill:#fff;font-size:34px;font-weight:600;font-family:K}.ld{fill:#c6d3f5;font-size:26px;font-family:K}"
-        ".pct{fill:#ff6b6b;font-size:96px;font-weight:700;font-family:K;paint-order:stroke;stroke:#050d22;"
-        "stroke-width:10px}")
+        ".pct{fill:" + ("#51cf66" if data.get("rise") else "#ff6b6b") + ";font-size:96px;font-weight:700;"
+        "font-family:K;paint-order:stroke;stroke:#050d22;stroke-width:10px}")
 
 
 def overlay(heading: str, text: str, credit: str) -> str:
@@ -1068,8 +1140,10 @@ def overlay(heading: str, text: str, credit: str) -> str:
 
 def thumbnail_page(pic: Optional[Dict], text: str, data: Optional[Dict], year: str, badge_text: str = "") -> str:
     img = ('<img class="bg" src="{}">'.format(Path(pic["path"]).as_uri()) if pic else "")
-    badge_text = badge_text or (_pct(data["pct"], 0) + "%" if data else "")
-    badge = '<div class="pct">{}</div>'.format(html.escape(badge_text)) if badge_text else ""
+    badge_text = badge_text or (chart_pct(data, 0) + "%" if data else "")
+    # green for a gain (a rise chart, or a badge like "29%/ปี" with no chart); red for a fall
+    green = not badge_text.startswith("-") and (not data or bool(data.get("rise")))
+    badge = '<div class="pct{}">{}</div>'.format(" up" if green else "", html.escape(badge_text)) if badge_text else ""
     return _page('{}<div class="shade"></div><div class="yr">{}</div><div class="t">{}</div>{}<div class="br">{}</div>'.format(
         img, html.escape(year), html.escape(text), badge, html.escape(_TH_BRAND)),
         "body{" + _GRADIENT + "}.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}"
@@ -1080,6 +1154,7 @@ def thumbnail_page(pic: Optional[Dict], text: str, data: Optional[Dict], year: s
         "color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.8)}"
         ".pct{position:absolute;right:50px;bottom:60px;font-size:120px;font-weight:700;color:#fff;background:#e03131;"
         "border-radius:20px;padding:0 26px;transform:rotate(-4deg);box-shadow:0 10px 40px rgba(0,0,0,.5)}"
+        ".pct.up{background:#2f9e44}"
         ".br{position:absolute;left:56px;bottom:40px;font-size:30px;color:#c6d3f5}", w=1280, h=720)
 
 

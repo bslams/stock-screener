@@ -203,6 +203,9 @@ STORY_TAGS = _get("STORY_TAGS", "ลงทุนยังไง,วิกฤต�
 STORY_THREADS_TOPIC = _get("STORY_THREADS_TOPIC", "ประวัติศาสตร์การเงิน")   # Thai for "financial history"
 COMPANY_THREADS_TOPIC = _get("COMPANY_THREADS_TOPIC", "เรื่องเล่าธุรกิจ")     # Thai for "business stories"
 COMPANY_TAGS = _get("COMPANY_TAGS", "ลงทุนยังไง,เรื่องเล่าธุรกิจ,บริษัทดัง,บทเรียนธุรกิจ,หุ้น,การลงทุน,business history,company stories")
+# the investor series (--series investor: legendary investors' lives, wins and mistakes)
+INVESTOR_TAGS = _get("INVESTOR_TAGS", "ลงทุนยังไง,นักลงทุนระดับตำนาน,บทเรียนการลงทุน,หุ้น,การลงทุน,แนวคิดการลงทุน,legendary investors,investing lessons")
+INVESTOR_THREADS_TOPIC = _get("INVESTOR_THREADS_TOPIC", "นักลงทุนระดับตำนาน")   # Thai for "legendary investors"
 PIXABAY_API_KEY = _get("PIXABAY_API_KEY", "")                 # optional: more pictures (pixabay.com/api/docs)
 # A contact (URL or email) in the User-Agent of picture downloads: Wikimedia refuses
 # automated downloads without one (its User-Agent policy). Empty = no Wikimedia pictures.

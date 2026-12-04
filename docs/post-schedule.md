@@ -28,6 +28,7 @@ Every video has a Gemini TTS voice-over.
 | 08:30       | Sun                 | Proof by numbers study        | ✅   | ✅   | ✅    | ✅     | `proof_post.yml`      |
 | 09:00–15:00 | Mon–Fri, every hour | Earnings preview ²            | ✅   | ✅   | ✅    | ✅     | `earnings_post.yml`   |
 | 09:30       | Mon–Fri ³           | Thai stock market news        | ✅   |      |       |        | `th_post.yml`         |
+| 11:30       | Mon                 | Legendary investor video ⁶    |      | ✅   |       | ✅     | `story_post.yml`      |
 | 11:30       | Sat                 | Market crash story video ⁶    |      | ✅   |       | ✅     | `story_post.yml`      |
 | 11:30       | Sun                 | Company rise and fall video ⁶ |      | ✅   |       | ✅     | `story_post.yml`      |
 | 11:45       | Tue, Fri            | House view (big firm outlook) ⁴ | ✅ | ✅   | ✅    | ✅     | `house_view_post.yml` |
@@ -51,12 +52,15 @@ Every video has a Gemini TTS voice-over.
 4. **House view:** posts only when a firm has a new outlook. Most come from mid-November to
    December and from June to July. Otherwise nothing is posted.
 5. **Tonight watchlist:** no post on a night with no economic data and no earnings.
-6. **Story videos:** an 8-10 minute video of the next story of the series: Saturday a market
-   crash (`jobs/crash_stories.json`), Sunday a company's rise and fall
-   (`jobs/company_stories.json`). Each is posted to YouTube and as a normal Facebook Page video, with a deep-insight thread
+6. **Story videos:** an 8-10 minute video of the next story of the series: Monday a legendary
+   investor (`jobs/investor_stories.json`), Saturday a market crash (`jobs/crash_stories.json`),
+   Sunday a company's rise and fall (`jobs/company_stories.json`). Each is posted to YouTube and as a normal Facebook Page video, with a deep-insight thread
    on Threads (5-7 insights and a link to the full video). A vertical teaser of up to 88
    seconds goes out as a YouTube Short, a Reel and on TikTok. The voice is edge-tts, not
-   Gemini TTS. Schedules: `scripts/qstash_story_schedule.ps1` (`-Series crash` / `-Series company`).
+   Gemini TTS. Schedules: `scripts/qstash_story_schedule.ps1` (`-Series crash` / `-Series company` / `-Series investor`).
+   Monday is the only weekday with room in the YouTube quota (10,000 units a day, reset at
+   15:00 Thailand time; 1,600 per upload): the story's 2 uploads bring Sunday 15:00 to Monday
+   15:00 to 8,000, the same as Saturday. Other days would reach 9,600 or more.
 
 ## Week at a glance
 
@@ -67,7 +71,7 @@ Every video has a Gemini TTS voice-over.
 | 08:30       | – | Movers | Movers | Movers | Movers | Movers | Proof 🎬 |
 | 09:00–15:00 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | – | – |
 | 09:30       | Thai news | Thai news | Thai news | Thai news | Thai news | – | – |
-| 11:30       | – | – | – | – | – | Crash story 🎬 | Company story 🎬 |
+| 11:30       | Investor story 🎬 | – | – | – | – | Crash story 🎬 | Company story 🎬 |
 | 11:45       | – | House view 🎬 | Quote 🎬 | Concept 🎬 | House view 🎬 | Quote 🎬 | – |
 | 16:00       | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 |
 | 17:30       | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news |

@@ -1,0 +1,898 @@
+{
+  "_comment": "Weekly long video, investor series (python -m jobs.story_video --series investor): the life of one legendary investor a week (how they started, their method, the defining moment, the mistakes, the lessons), told in this order; each is told once (a mark in Upstash Redis). 'facts' are what the AI may state as numbers (with the chart's own numbers from Yahoo Finance); keep them checked. 'chart': a Yahoo symbol and a date range, or null; \"mode\": \"rise\" shows the biggest climb from a low to a later high (a green +%), otherwise the biggest fall from a peak to a later low. Prices on Yahoo are adjusted for later share splits: say so in a fact. 'thumb_badge' (optional): the thumbnail's badge instead of the chart's move. Add new stories at the end.",
+  "stories": [
+    {
+      "id": "warren-buffett",
+      "name_th": "วอร์เรน บัฟเฟตต์: จากเด็กขายหมากฝรั่ง สู่ปราชญ์แห่งโอมาฮา",
+      "name_en": "Warren Buffett: the Oracle of Omaha",
+      "chart": {"symbol": "BRK-A", "start": "1980-03-17", "end": "2025-12-31", "mode": "rise",
+                "name_th": "ราคาหุ้น Berkshire Hathaway (BRK-A)"},
+      "facts": [
+        "Warren Buffett was born in 1930 in Omaha, Nebraska.",
+        "As a boy he sold chewing gum, Coca-Cola and newspapers, and he bought his first stock at age 11.",
+        "He studied under Benjamin Graham at Columbia Business School and later worked at Graham's firm, Graham-Newman.",
+        "He ran his own investment partnerships from 1956 to 1969.",
+        "In 1965 he took control of Berkshire Hathaway, a struggling textile company, and turned it into a holding company that owns insurance companies and many other businesses.",
+        "Buffett has called buying Berkshire Hathaway's textile business one of his biggest mistakes, because the textile business kept losing money; Berkshire closed its textile mills in 1985.",
+        "In 1988 Berkshire began buying shares of Coca-Cola.",
+        "From 1965 to 2023, Berkshire's market value per share rose at a compounded 19.8% a year, against 10.2% a year for the S&P 500 with dividends included.",
+        "In 2006 Buffett pledged to give most of his fortune to charity, much of it to the Gates Foundation.",
+        "In May 2025 Buffett announced that Greg Abel would replace him as CEO of Berkshire Hathaway at the end of 2025.",
+        "Berkshire's Class A shares (BRK-A) have never been split, so the chart's prices are the real prices per share."
+      ]
+    },
+    {
+      "id": "jesse-livermore",
+      "name_th": "เจสซี ลิเวอร์มอร์: เทรดเดอร์ผู้รวยและล้มละลายหลายครั้ง",
+      "name_en": "Jesse Livermore: the trader who made and lost fortunes",
+      "chart": {"symbol": "^GSPC", "start": "1929-09-01", "end": "1932-07-31",
+                "name_th": "ดัชนี S&P 500 ช่วงวิกฤต 1929-1932"},
+      "facts": [
+        "Jesse Livermore was born in 1877 in Massachusetts.",
+        "As a teenager he worked writing stock prices on the quote board of a Boston brokerage, then traded in bucket shops, which later banned him for winning too much.",
+        "He made a large profit by short selling during the Panic of 1907.",
+        "He was reported to have made about 100 million dollars by short selling during the 1929 crash.",
+        "He went bankrupt more than once during his career, the last time in 1934.",
+        "The 1923 book Reminiscences of a Stock Operator by Edwin Lefevre is a lightly fictionalised story of his life and is still read by traders today.",
+        "His rules included cutting losses quickly, letting winners run and not trading on tips.",
+        "He took his own life in 1940."
+      ]
+    },
+    {
+      "id": "peter-lynch",
+      "name_th": "ปีเตอร์ ลินช์: ผู้จัดการกองทุนที่ชนะตลาดด้วยการลงทุนในสิ่งที่รู้จัก",
+      "name_en": "Peter Lynch: the fund manager who invested in what he knew",
+      "chart": null,
+      "thumb_badge": "29%/ปี",
+      "facts": [
+        "As a young man Peter Lynch worked as a golf caddie at a club where executives of the fund company Fidelity played, which helped him get a summer job at Fidelity.",
+        "Lynch managed Fidelity's Magellan Fund from 1977 to 1990.",
+        "Under Lynch, Magellan averaged a return of about 29% a year.",
+        "The fund grew from about 18 million dollars to about 14 billion dollars in assets, becoming the largest mutual fund in the world.",
+        "He found ideas in everyday life, such as products his family liked, then checked the company's numbers.",
+        "He coined the word tenbagger for a stock that rises ten times.",
+        "His advice to invest in what you know comes from his 1989 book One Up on Wall Street.",
+        "He stopped running Magellan in 1990 at age 46 to spend more time with his family."
+      ]
+    },
+    {
+      "id": "george-soros-1992",
+      "name_th": "จอร์จ โซรอส: ชายผู้ทุบธนาคารกลางอังกฤษ 1992",
+      "name_en": "George Soros: the man who broke the Bank of England in 1992",
+      "chart": null,
+      "facts": [
+        "George Soros was born in 1930 in Budapest, Hungary, and survived the Nazi occupation of Hungary as a teenager.",
+        "He moved to London in 1947 and studied at the London School of Economics.",
+        "In 1973 he and Jim Rogers started the fund that became the Quantum Fund.",
+        "His theory of reflexivity says that what investors believe can change the fundamentals that prices are supposed to reflect; he wrote about it in his 1987 book The Alchemy of Finance.",
+        "In 1992 Britain was keeping the pound inside the European Exchange Rate Mechanism at a rate many thought was too high.",
+        "Soros's fund, with Stanley Druckenmiller running it day to day, bet heavily that the pound would fall.",
+        "On 16 September 1992, Black Wednesday, Britain raised interest rates and spent its reserves to defend the pound, then gave up and left the mechanism.",
+        "The fund made about 1 billion dollars, and Soros became known as the man who broke the Bank of England.",
+        "He has given billions of dollars through his Open Society Foundations."
+      ]
+    },
+    {
+      "id": "michael-burry",
+      "name_th": "ไมเคิล เบอร์รี: หมอผู้มองเห็นวิกฤตซับไพรม์ก่อนใคร",
+      "name_en": "Michael Burry: the doctor who saw the subprime crisis coming",
+      "chart": {"symbol": "^GSPC", "start": "2007-10-01", "end": "2009-06-30",
+                "name_th": "ดัชนี S&P 500 ช่วงวิกฤตซับไพรม์"},
+      "facts": [
+        "Michael Burry trained as a medical doctor before becoming an investor.",
+        "He wrote about value investing on internet message boards in the 1990s, which drew the attention of investors.",
+        "He founded the hedge fund Scion Capital in 2000.",
+        "In 2005 he began buying credit default swaps that would pay off if subprime mortgage bonds failed.",
+        "While he waited for the bet to pay off, some of his investors were angry and tried to take their money out.",
+        "When the US housing market collapsed in 2007 and 2008, the bet paid off.",
+        "He closed Scion Capital in 2008.",
+        "His story was told in Michael Lewis's book The Big Short (2010) and the 2015 film, where he was played by Christian Bale."
+      ]
+    },
+    {
+      "id": "charlie-munger",
+      "name_th": "ชาร์ลี มังเกอร์: คู่หูผู้เปลี่ยนวิธีคิดของบัฟเฟตต์",
+      "name_en": "Charlie Munger: the partner who changed how Buffett invests",
+      "chart": null,
+      "facts": [
+        "Charlie Munger was born in 1924 in Omaha, Nebraska, and died in November 2023, aged 99.",
+        "He was a lawyer in Los Angeles before he became a full-time investor.",
+        "He met Warren Buffett in 1959.",
+        "He ran his own investment partnership from 1962 to 1975, which lost heavily in 1973 and 1974.",
+        "He was vice chairman of Berkshire Hathaway from 1978 until his death.",
+        "He pushed Buffett to buy wonderful businesses at fair prices instead of fair businesses at wonderful prices.",
+        "In 1972 Berkshire's group bought See's Candies for 25 million dollars, the classic example of that idea.",
+        "He was known for his latticework of mental models from many fields, and for his 1995 talk on the psychology of human misjudgment.",
+        "One of his favourite sayings was: invert, always invert."
+      ]
+    },
+    {
+      "id": "john-templeton",
+      "name_th": "จอห์น เทมเปิลตัน: ซื้อหุ้นทุกตัวที่ต่ำกว่า 1 ดอลลาร์ ตอนสงครามโลก",
+      "name_en": "John Templeton: buying at the point of maximum pessimism",
+      "chart": {"symbol": "^GSPC", "start": "1939-01-01", "end": "1946-05-31", "mode": "rise",
+                "name_th": "ดัชนี S&P 500 ช่วงสงครามโลกครั้งที่ 2"},
+      "facts": [
+        "John Templeton was born in 1912 in Winchester, Tennessee.",
+        "In 1939, as World War II began in Europe, he borrowed 10,000 dollars and bought 100 shares of every stock on US exchanges that sold for under 1 dollar.",
+        "He bought shares of 104 companies; 34 of them were already in bankruptcy, and only 4 ended up worthless.",
+        "He sold the shares about four years later for a large profit.",
+        "He founded the Templeton Growth Fund in 1954 and was one of the first fund managers to invest around the world, including in Japan in the 1960s.",
+        "He said: bull markets are born on pessimism, grow on skepticism, mature on optimism and die on euphoria.",
+        "He became a British subject, lived in the Bahamas, and was knighted in 1987.",
+        "He died in 2008."
+      ]
+    },
+    {
+      "id": "jim-simons",
+      "name_th": "จิม ไซมอนส์: นักคณิตศาสตร์ผู้ไขความลับตลาด",
+      "name_en": "Jim Simons: the mathematician who solved the market",
+      "chart": null,
+      "thumb_badge": "66%/ปี",
+      "facts": [
+        "Jim Simons was a mathematician who worked as a code breaker for the US Institute for Defense Analyses and later led the math department at Stony Brook University.",
+        "With Shiing-Shen Chern he developed the Chern-Simons theory, which is used in physics.",
+        "In 1978 he started the firm that became Renaissance Technologies.",
+        "He hired mathematicians, physicists and computer scientists rather than Wall Street traders, and let computer models find patterns in prices.",
+        "Renaissance's Medallion Fund, started in 1988, averaged about 66% a year before fees from 1988 to 2018, according to Gregory Zuckerman's book The Man Who Solved the Market.",
+        "Medallion is now open only to Renaissance's own employees.",
+        "Simons gave much of his fortune to science and math education.",
+        "Simons died in May 2024, aged 86."
+      ]
+    },
+    {
+      "id": "cathie-wood",
+      "name_th": "แคธี วูด: เดิมพันนวัตกรรมพลิกโลก ขึ้นสุดและลงสุด",
+      "name_en": "Cathie Wood: the big bet on disruptive innovation",
+      "chart": {"symbol": "ARKK", "start": "2020-01-01", "end": "2022-12-31",
+                "name_th": "ราคา ARK Innovation ETF (ARKK)"},
+      "facts": [
+        "Cathie Wood founded ARK Invest in 2014, after working at AllianceBernstein.",
+        "ARK bets on what it calls disruptive innovation: electric cars, genomics, robotics, fintech and artificial intelligence.",
+        "She was an early, high-profile backer of Tesla.",
+        "ARK publishes its research and its funds' trades every day, which was unusual for a fund manager.",
+        "Her flagship ARK Innovation ETF (ARKK) rose about 150% in 2020.",
+        "Money poured into ARKK after the big gains, so many investors bought close to the top in February 2021.",
+        "ARKK then lost most of its value as interest rates rose in 2022 and growth stocks fell."
+      ]
+    },
+    {
+      "id": "benjamin-graham",
+      "name_th": "เบนจามิน เกรแฮม: บิดาแห่งการลงทุนแบบเน้นคุณค่า",
+      "name_en": "Benjamin Graham: the father of value investing",
+      "chart": {"symbol": "^GSPC", "start": "1929-09-01", "end": "1932-07-31",
+                "name_th": "ดัชนี S&P 500 ช่วงวิกฤต 1929-1932"},
+      "facts": [
+        "Benjamin Graham was born in London in 1894 and grew up in New York.",
+        "He graduated from Columbia University in 1914 and went to work on Wall Street.",
+        "His investment partnership lost heavily in the 1929 to 1932 crash.",
+        "In 1934 he and David Dodd published Security Analysis, and in 1949 he published The Intelligent Investor.",
+        "He described the market as Mr. Market, a moody partner who offers prices every day that you are free to ignore.",
+        "His key idea was the margin of safety: buy only when the price is well below what the business is worth.",
+        "He taught at Columbia Business School, where Warren Buffett was his student, and later hired Buffett at his firm Graham-Newman.",
+        "In 1948 Graham-Newman bought a large stake in the insurance company GEICO, which became its most profitable investment.",
+        "He died in 1976."
+      ]
+    },
+    {
+      "id": "ray-dalio",
+      "name_th": "เรย์ ดาลิโอ: ทำนายผิดจนเกือบหมดตัว สู่เฮดจ์ฟันด์ใหญ่ที่สุดในโลก",
+      "name_en": "Ray Dalio: from a ruinous wrong call to the world's largest hedge fund",
+      "chart": {"symbol": "^GSPC", "start": "1982-01-01", "end": "1987-08-31", "mode": "rise",
+                "name_th": "ดัชนี S&P 500 หลังคำทำนายปี 1982"},
+      "facts": [
+        "Ray Dalio founded Bridgewater Associates in 1975 from his two-bedroom apartment in New York.",
+        "In 1982 he publicly predicted a US depression and debt crisis; instead the stock market began a long rise.",
+        "The wrong call cost him so much that he had to let all his staff go and borrow 4,000 dollars from his father, as he tells in his book Principles.",
+        "The mistake taught him to look for smart people who disagreed with him, and to write down his principles for making decisions.",
+        "Bridgewater launched its Pure Alpha strategy in 1991 and its All Weather strategy in 1996, a portfolio meant to do reasonably well in any economic environment.",
+        "Bridgewater became the world's largest hedge fund.",
+        "His book Principles was published in 2017."
+      ]
+    },
+    {
+      "id": "john-bogle",
+      "name_th": "จอห์น โบเกิล: ผู้ให้กำเนิดกองทุนดัชนี",
+      "name_en": "John Bogle: the man who gave investors the index fund",
+      "chart": {"symbol": "^GSPC", "start": "1976-08-31", "end": "2018-12-31", "mode": "rise",
+                "name_th": "ดัชนี S&P 500 ตั้งแต่กองทุนดัชนีแรกเปิดตัว"},
+      "facts": [
+        "John Bogle founded Vanguard in 1975; the company is owned by its funds, and so by the people who invest in them.",
+        "In 1976 Vanguard launched the first index mutual fund for ordinary investors, which tracked the S&P 500.",
+        "Critics called it Bogle's folly; it raised only about 11 million dollars at launch, far below its target.",
+        "Bogle argued that costs matter, because after fees most actively managed funds do worse than the market over time.",
+        "Warren Buffett made a bet covering 2008 to 2017 that an S&P 500 index fund would beat a group of hedge funds chosen by Protege Partners; the index fund won.",
+        "In his 2016 letter Buffett wrote that if a statue is ever built for the person who has done the most for American investors, it should be of John Bogle.",
+        "Bogle died in January 2019.",
+        "Vanguard became one of the largest asset managers in the world."
+      ]
+    },
+    {
+      "id": "stanley-druckenmiller",
+      "name_th": "สแตนลีย์ ดรักเคนมิลเลอร์: 30 ปีไม่เคยขาดทุนรายปี",
+      "name_en": "Stanley Druckenmiller: 30 years without a losing year",
+      "chart": {"symbol": "^IXIC", "start": "2000-01-01", "end": "2000-12-31",
+                "name_th": "ดัชนี Nasdaq ปี 2000"},
+      "facts": [
+        "Stanley Druckenmiller founded Duquesne Capital in 1981 and ran it until 2010 without a single losing year.",
+        "He managed George Soros's Quantum Fund from 1988 to 2000 and was the main architect of the 1992 bet against the British pound.",
+        "In early 2000, after betting against technology stocks too early, he bought technology stocks near the top of the dot-com bubble.",
+        "He later said he bought about 6 billion dollars of technology stocks and lost about 3 billion dollars in six weeks.",
+        "He left the Quantum Fund in 2000.",
+        "He says the way to build long-term returns is to protect your capital and bet big when you are very sure.",
+        "In 2010 he closed Duquesne to outside investors and now manages his own money through a family office."
+      ]
+    },
+    {
+      "id": "bill-ackman",
+      "name_th": "บิล แอคแมน: แพ้หนัก 2 ครั้ง ก่อนพลิกเกมด้วยการป้องกันความเสี่ยงปี 2020",
+      "name_en": "Bill Ackman: big losses, then a famous hedge in 2020",
+      "chart": {"symbol": "BHC", "start": "2015-01-01", "end": "2017-04-30",
+                "name_th": "ราคาหุ้น Valeant (ปัจจุบันคือ Bausch Health)"},
+      "facts": [
+        "Bill Ackman founded Pershing Square Capital Management in 2004.",
+        "In 2012 he announced a bet of about 1 billion dollars against Herbalife and fought publicly with Carl Icahn over it; he exited the bet in 2018 with a loss.",
+        "From 2015 Pershing Square was a large shareholder in the drug maker Valeant Pharmaceuticals; its shares collapsed and Pershing Square lost about 4 billion dollars on it.",
+        "Valeant later changed its name to Bausch Health; the chart is its share price.",
+        "In March 2020 he spent about 27 million dollars on credit protection and turned it into about 2.6 billion dollars as markets crashed during COVID-19.",
+        "After the losses he said he had learned to stick to simple, high-quality businesses."
+      ]
+    },
+    {
+      "id": "howard-marks",
+      "name_th": "ฮาวเวิร์ด มาร์กส์: บันทึกที่บัฟเฟตต์ต้องอ่านเป็นอย่างแรก",
+      "name_en": "Howard Marks: the memos Buffett reads first",
+      "chart": {"symbol": "^GSPC", "start": "2008-09-01", "end": "2009-12-31",
+                "name_th": "ดัชนี S&P 500 หลังเลห์แมนล้ม"},
+      "facts": [
+        "Howard Marks co-founded Oaktree Capital Management in 1995; it specialises in high-yield and distressed debt.",
+        "Since 1990 he has written memos to his clients; Warren Buffett has said they are the first thing he opens when they arrive.",
+        "In January 2000 his memo bubble.com warned about the dot-com bubble, shortly before it burst.",
+        "After Lehman Brothers collapsed in September 2008, Oaktree bought large amounts of distressed debt while most investors were selling.",
+        "His 2011 book The Most Important Thing is about second-level thinking, risk and market cycles.",
+        "Second-level thinking means asking not only whether something is good, but what everyone else already expects and what is already in the price.",
+        "In 2019 Brookfield agreed to buy a majority stake in Oaktree."
+      ]
+    },
+    {
+      "id": "edward-thorp",
+      "name_th": "เอ็ดเวิร์ด ธอร์ป: จากชนะคาสิโน สู่ผู้บุกเบิกเฮดจ์ฟันด์เชิงปริมาณ",
+      "name_en": "Edward Thorp: from beating the casino to beating the market",
+      "chart": null,
+      "facts": [
+        "Edward Thorp is a mathematician who showed in his 1962 book Beat the Dealer that blackjack could be beaten by counting cards.",
+        "In 1961, with Claude Shannon, he built one of the first wearable computers, to predict roulette.",
+        "He moved from casinos to markets and in 1969 started Princeton Newport Partners, one of the first quantitative hedge funds, using hedged trades in warrants and convertible bonds.",
+        "He used a way to price options in his own trading before the Black-Scholes formula was published in 1973.",
+        "He made popular the Kelly criterion, a formula for how much to bet when you have an edge.",
+        "In 1991 he examined Bernard Madoff's returns for a client, concluded they could not be real and advised the client to pull out; the fraud was exposed in 2008.",
+        "His autobiography A Man for All Markets came out in 2017."
+      ]
+    },
+    {
+      "id": "carl-icahn",
+      "name_th": "คาร์ล ไอคาห์น: นักลงทุนนักเคลื่อนไหวผู้ดุดันที่สุดแห่งวอลล์สตรีท",
+      "name_en": "Carl Icahn: Wall Street's toughest activist investor",
+      "chart": {"symbol": "IEP", "start": "2023-01-01", "end": "2023-12-31",
+                "name_th": "ราคาหุ้น Icahn Enterprises ปี 2023"},
+      "facts": [
+        "Carl Icahn is an activist investor: he buys big stakes in companies and pushes their boards for changes.",
+        "In 1985 he took control of the airline TWA.",
+        "In 2013 he bought a large stake in Apple and pushed it to buy back more of its shares.",
+        "From 2013 he bet on Herbalife while Bill Ackman bet against it, and the two fought on live television.",
+        "His company Icahn Enterprises (IEP) paid a very high dividend.",
+        "In May 2023 short seller Hindenburg Research said the dividend was being paid partly with money from new investors and called the structure ponzi-like; Icahn rejected the claims.",
+        "IEP's shares fell sharply, and in August 2023 it cut its dividend in half.",
+        "Icahn had borrowed against his IEP shares, and he changed the terms of those personal loans after the report."
+      ]
+    },
+    {
+      "id": "paul-tudor-jones-1987",
+      "name_th": "พอล ทิวดอร์ โจนส์: มองเห็น Black Monday 1987 ล่วงหน้า",
+      "name_en": "Paul Tudor Jones: seeing Black Monday 1987 coming",
+      "chart": {"symbol": "^GSPC", "start": "1987-07-01", "end": "1987-12-31",
+                "name_th": "ดัชนี S&P 500 ช่วง Black Monday 1987"},
+      "facts": [
+        "Paul Tudor Jones founded Tudor Investment Corporation in 1980.",
+        "Before the October 1987 crash he compared the market with the run-up to the 1929 crash, as shown in the 1987 documentary Trader.",
+        "On Black Monday, 19 October 1987, the Dow Jones Industrial Average fell 22.6% in one day, its biggest one-day fall ever.",
+        "His fund profited from the crash.",
+        "He is known for strict risk control; he has said the most important rule of trading is to play great defense, not great offense.",
+        "In 1988 he founded the Robin Hood Foundation, a charity that fights poverty in New York.",
+        "In May 2020 he said he had bought bitcoin as a hedge against inflation."
+      ]
+    },
+    {
+      "id": "julian-robertson",
+      "name_th": "จูเลียน โรเบิร์ตสัน: เสือที่ไม่ยอมซื้อฟองสบู่ดอทคอม",
+      "name_en": "Julian Robertson: the Tiger who would not buy the dot-com bubble",
+      "chart": {"symbol": "^IXIC", "start": "1998-01-01", "end": "2002-10-31",
+                "name_th": "ดัชนี Nasdaq ช่วงฟองสบู่ดอทคอม"},
+      "facts": [
+        "Julian Robertson started Tiger Management in 1980 with about 8 million dollars.",
+        "By 1998 Tiger managed about 22 billion dollars and was among the largest hedge funds in the world.",
+        "He picked stocks by their fundamentals: he bought good companies and bet against bad ones.",
+        "He refused to buy the technology stocks of the dot-com bubble, saying the market had become irrational, and Tiger's returns fell behind.",
+        "After losses and investors taking their money out, he closed Tiger in March 2000, close to the top of the Nasdaq.",
+        "He then backed many former employees who started their own funds, known as the Tiger cubs.",
+        "He died in August 2022, aged 90."
+      ]
+    },
+    {
+      "id": "masayoshi-son",
+      "name_th": "มาซาโยชิ ซน: เดิมพันสุดตัว ได้อาลีบาบา เสีย WeWork",
+      "name_en": "Masayoshi Son: Alibaba, WeWork and the biggest bets in tech",
+      "chart": {"symbol": "9984.T", "start": "1999-06-01", "end": "2002-12-31",
+                "name_th": "ราคาหุ้น SoftBank ช่วงฟองสบู่ดอทคอม (เยน)"},
+      "facts": [
+        "Masayoshi Son founded SoftBank in Japan in 1981.",
+        "In 2000 he invested about 20 million dollars in a young Chinese company, Alibaba.",
+        "In the dot-com crash SoftBank's shares lost most of their value, and Son has said his personal wealth fell by about 70 billion dollars.",
+        "When Alibaba listed in 2014, SoftBank's stake was worth tens of billions of dollars.",
+        "In 2016 SoftBank bought the British chip designer Arm for about 32 billion dollars.",
+        "In 2017 he launched the Vision Fund, about 100 billion dollars, to invest in technology companies.",
+        "The Vision Fund lost heavily on WeWork, which filed for bankruptcy in 2023.",
+        "The chart's prices are in yen and adjusted for SoftBank's later share splits."
+      ]
+    },
+    {
+      "id": "philip-fisher",
+      "name_th": "ฟิลิป ฟิชเชอร์: ซื้อหุ้นเติบโตแล้วถือยาวเกือบ 50 ปี",
+      "name_en": "Philip Fisher: buying great growth companies and holding for decades",
+      "chart": null,
+      "facts": [
+        "Philip Fisher started his investment firm, Fisher & Co., in San Francisco in 1931.",
+        "His 1958 book Common Stocks and Uncommon Profits is one of the classic books on growth investing.",
+        "He used scuttlebutt: talking to customers, suppliers, competitors and former employees to judge a company.",
+        "He liked to buy a few outstanding growth companies and hold them for a very long time.",
+        "He bought Motorola in 1955 and held it until his death in 2004.",
+        "Warren Buffett once said he was 85% Benjamin Graham and 15% Philip Fisher.",
+        "His son Ken Fisher founded the money manager Fisher Investments."
+      ]
+    },
+    {
+      "id": "john-paulson",
+      "name_th": "จอห์น พอลสัน: การเทรดที่ยิ่งใหญ่ที่สุดตลอดกาล แล้วพลาดกับทองคำ",
+      "name_en": "John Paulson: the greatest trade ever, then the gold bet",
+      "chart": {"symbol": "GLD", "start": "2011-09-01", "end": "2013-12-31",
+                "name_th": "ราคากองทุนทองคำ GLD"},
+      "facts": [
+        "John Paulson founded Paulson & Co. in 1994.",
+        "In 2006 he began betting against subprime mortgage bonds by buying credit default swaps.",
+        "In 2007 his firm made about 15 billion dollars from the bet, and he personally earned about 4 billion dollars.",
+        "Gregory Zuckerman's 2009 book about it is called The Greatest Trade Ever.",
+        "He then bet heavily on gold, expecting inflation after the crisis.",
+        "In 2013 the price of gold fell about 28%, and his gold fund lost heavily.",
+        "In 2020 he turned Paulson & Co. into a family office managing mainly his own money."
+      ]
+    },
+    {
+      "id": "john-neff",
+      "name_th": "จอห์น เนฟฟ์: นักลงทุนหุ้น P/E ต่ำ ที่ชนะตลาด 31 ปี",
+      "name_en": "John Neff: the low P/E investor who beat the market for 31 years",
+      "chart": null,
+      "thumb_badge": "13.7%/ปี",
+      "facts": [
+        "John Neff managed Vanguard's Windsor Fund from 1964 to 1995.",
+        "Over those 31 years Windsor returned about 13.7% a year, against about 10.6% a year for the S&P 500.",
+        "He bought out-of-favour stocks with low price-to-earnings ratios and good dividends.",
+        "He judged stocks by their total return ratio: earnings growth plus dividend yield, divided by the P/E ratio.",
+        "He sold when a stock was no longer cheap, instead of waiting for it to become a favourite.",
+        "His book John Neff on Investing came out in 1999.",
+        "Neff died in 2019."
+      ]
+    },
+    {
+      "id": "joel-greenblatt",
+      "name_th": "โจเอล กรีนแบลตต์: สูตรมหัศจรรย์ ซื้อบริษัทดีในราคาถูก",
+      "name_en": "Joel Greenblatt: the magic formula of good companies at cheap prices",
+      "chart": null,
+      "facts": [
+        "Joel Greenblatt founded the investment firm Gotham Capital in 1985.",
+        "His 1997 book You Can Be a Stock Market Genius is about special situations such as spin-offs, restructurings and mergers.",
+        "His 2005 book The Little Book That Beats the Market presented the magic formula: buy good companies, with a high return on capital, at cheap prices, with a high earnings yield.",
+        "He wrote the book so that his children could understand it.",
+        "He has taught value investing at Columbia Business School since 1996.",
+        "He co-founded the Value Investors Club website in 2000, where investors share stock ideas.",
+        "He warned that the magic formula can do worse than the market for years at a time, which is why many people give up on it."
+      ]
+    },
+    {
+      "id": "walter-schloss",
+      "name_th": "วอลเตอร์ ชลอส: นักลงทุนไร้ปริญญา ผู้ถือหุ้นถูกนับร้อยตัว",
+      "name_en": "Walter Schloss: the superinvestor with no degree and a hundred cheap stocks",
+      "chart": null,
+      "facts": [
+        "Walter Schloss started on Wall Street in 1934 at age 18 as a runner, without a college degree.",
+        "He took Benjamin Graham's classes and later worked at Graham-Newman, where he shared an office with Warren Buffett.",
+        "He started his own partnership in 1955 and ran it until 2002, later together with his son Edwin.",
+        "He bought cheap stocks, often below their book value, and owned many of them at the same time.",
+        "He did not visit companies or talk to their managers; he mostly read their reports.",
+        "Buffett featured him in his 1984 article The Superinvestors of Graham-and-Doddsville.",
+        "He died in 2012, aged 95."
+      ]
+    },
+    {
+      "id": "nassim-taleb",
+      "name_th": "นาสซิม ทาเลบ: หงส์ดำ และกองทุนที่กำไร 3,612% ตอนตลาดพัง",
+      "name_en": "Nassim Taleb: the Black Swan and profiting from crashes",
+      "chart": {"symbol": "^GSPC", "start": "2020-02-01", "end": "2020-04-30",
+                "name_th": "ดัชนี S&P 500 ช่วงโควิดปี 2020"},
+      "facts": [
+        "Nassim Nicholas Taleb was born in Lebanon in 1960 and worked for many years as an options trader.",
+        "He made money in the October 1987 crash, which shaped his view that rare, extreme events matter most.",
+        "His books include Fooled by Randomness (2001) and The Black Swan (2007), about rare, unpredictable events with huge effects.",
+        "In his 2012 book Antifragile he describes things that gain from shocks and disorder.",
+        "He argues for a barbell strategy: keep most money very safe, and put a small part in high-risk bets with a big upside.",
+        "He is scientific adviser to Universa Investments, a fund founded by Mark Spitznagel in 2007 to protect investors against crashes.",
+        "Universa reported a return of 3,612% in March 2020 on its crash-protection strategy as markets fell during COVID-19."
+      ]
+    },
+    {
+      "id": "li-lu",
+      "name_th": "หลี่ลู่: จากผู้นำนักศึกษาเทียนอันเหมิน สู่บัฟเฟตต์แห่งจีน",
+      "name_en": "Li Lu: from Tiananmen student leader to the Chinese Warren Buffett",
+      "chart": {"symbol": "1211.HK", "start": "2008-09-01", "end": "2009-12-31", "mode": "rise",
+                "name_th": "ราคาหุ้น BYD (ฮ่องกง) หลัง Berkshire เข้าลงทุน"},
+      "facts": [
+        "Li Lu was a student leader of the 1989 Tiananmen Square protests in Beijing and fled China afterwards.",
+        "In the United States he studied at Columbia University and earned degrees in economics, law and business.",
+        "He heard Warren Buffett speak at Columbia in 1993 and decided to become a value investor.",
+        "He founded Himalaya Capital in 1997.",
+        "He introduced the Chinese battery and car maker BYD to Charlie Munger.",
+        "In 2008 Berkshire Hathaway agreed to buy about 10% of BYD for about 230 million dollars.",
+        "Munger called Li Lu the Chinese Warren Buffett and invested his own family's money with him.",
+        "The chart's prices are in Hong Kong dollars, as adjusted by Yahoo Finance for later share changes."
+      ]
+    },
+    {
+      "id": "ken-griffin",
+      "name_th": "เคน กริฟฟิน: จากจานดาวเทียมบนหอพัก สู่กำไร 16,000 ล้านดอลลาร์ในปีเดียว",
+      "name_en": "Ken Griffin: from a dorm-room satellite dish to Citadel",
+      "chart": null,
+      "thumb_badge": "16,000 ล้าน$",
+      "facts": [
+        "Ken Griffin started trading convertible bonds in 1987 as a student at Harvard University, with a satellite dish on his dormitory roof to get prices.",
+        "He founded Citadel in Chicago in 1990.",
+        "In 2008 Citadel's main funds lost about 55%, and it stopped investors from taking money out for a time.",
+        "The funds recovered in the following years.",
+        "In 2022 Citadel made about 16 billion dollars for its investors, the biggest yearly profit ever for a hedge fund, according to LCH Investments.",
+        "He also founded Citadel Securities, one of the largest market makers handling stock trades in the United States.",
+        "Citadel moved its headquarters from Chicago to Miami in 2022."
+      ]
+    },
+    {
+      "id": "rakesh-jhunjhunwala",
+      "name_th": "ราเกช จุนจุนวาลา: บิ๊กบูลแห่งอินเดีย จากเงิน 5,000 รูปี",
+      "name_en": "Rakesh Jhunjhunwala: the Big Bull of India",
+      "chart": {"symbol": "TITAN.NS", "start": "2003-01-01", "end": "2022-08-12", "mode": "rise",
+                "name_th": "ราคาหุ้น Titan (อินเดีย)"},
+      "facts": [
+        "Rakesh Jhunjhunwala was an Indian investor known as the Big Bull of India.",
+        "He started investing in 1985 with about 5,000 rupees.",
+        "His best-known investment was Titan, the watch and jewellery company of the Tata Group, which he began buying in the early 2000s.",
+        "He believed in India's long-term growth and liked to say he was always bullish on India.",
+        "In 2022 he backed the new Indian airline Akasa Air.",
+        "He died in August 2022, aged 62.",
+        "The chart's prices are in rupees and adjusted for Titan's later share splits."
+      ]
+    },
+    {
+      "id": "nicolas-darvas",
+      "name_th": "นิโคลัส ดาร์วาส: นักเต้นที่ทำเงิน 2 ล้านดอลลาร์จากหุ้น",
+      "name_en": "Nicolas Darvas: the dancer who made 2 million dollars in stocks",
+      "chart": null,
+      "thumb_badge": "$2,000,000",
+      "facts": [
+        "Nicolas Darvas was a Hungarian-born professional dancer who toured the world with his sister Julia.",
+        "He started investing in the 1950s after he was paid in shares instead of cash for a show in Canada.",
+        "After early losses, he developed his box theory: buy stocks rising to new highs, and sell when they fall below the bottom of their box.",
+        "He used a stop-loss order on every trade to cut losses quickly.",
+        "While touring, he traded by telegram with his broker, which kept him away from daily market noise.",
+        "His 1960 book How I Made $2,000,000 in the Stock Market tells how he made more than 2 million dollars in about 18 months."
+      ]
+    },
+    {
+      "id": "seth-klarman",
+      "name_th": "เซธ คลาร์แมน: ผู้เขียนหนังสือหายากที่สุดของนักลงทุน",
+      "name_en": "Seth Klarman: the Oracle of Boston and the rarest investing book",
+      "chart": null,
+      "facts": [
+        "Seth Klarman founded the Baupost Group in Boston in 1982 to manage money for a few wealthy families.",
+        "He studied economics at Cornell University and got an MBA at Harvard Business School.",
+        "Before Harvard he worked for the value investors Max Heine and Michael Price at Mutual Shares.",
+        "His 1991 book Margin of Safety went out of print, and used copies have sold for more than 1,000 dollars.",
+        "He puts avoiding losses first, and Baupost often holds a lot of cash when it cannot find bargains.",
+        "He likes to buy when other investors are forced to sell, for example in bankruptcies and during crises.",
+        "He is sometimes called the Oracle of Boston."
+      ]
+    },
+    {
+      "id": "bill-miller",
+      "name_th": "บิล มิลเลอร์: ชนะตลาด 15 ปีติด แล้วเจ็บหนักปี 2008",
+      "name_en": "Bill Miller: 15 years beating the market, then 2008",
+      "chart": null,
+      "thumb_badge": "15 ปีติด",
+      "facts": [
+        "Bill Miller's Legg Mason Value Trust beat the S&P 500 for 15 calendar years in a row, from 1991 to 2005.",
+        "No other well-known fund manager matched that streak at the time.",
+        "He called himself a value investor but bought companies like Amazon, which looked expensive to others, when he thought they were worth much more.",
+        "In 2007 and 2008 he bought more financial shares such as Bear Stearns, AIG and Freddie Mac as they fell, and Value Trust lost more than half its value in 2008.",
+        "He left Legg Mason in 2016 and started his own firm, Miller Value Partners.",
+        "He became an early, large holder of bitcoin."
+      ]
+    },
+    {
+      "id": "takashi-kotegawa",
+      "name_th": "BNF ทาคาชิ โคเทกาวะ: เทรดเดอร์ญี่ปุ่นกับออร์เดอร์ผิดพลาดหมื่นล้านเยน",
+      "name_en": "Takashi Kotegawa (BNF): the Japanese day trader and the J-Com fat finger",
+      "chart": null,
+      "thumb_badge": "2,000 ล้านเยน",
+      "facts": [
+        "Takashi Kotegawa is a Japanese day trader known by his internet name BNF.",
+        "He started trading in 2000 with about 1.6 million yen, according to Japanese media reports.",
+        "He became known for buying stocks that had fallen far below their 25-day moving average and selling after they bounced back.",
+        "On 8 December 2005, a trader at Mizuho Securities mistakenly entered an order to sell 610,000 shares of J-Com at 1 yen each, instead of 1 share at 610,000 yen.",
+        "Kotegawa bought thousands of the wrongly priced shares and made about 2 billion yen from the mistake.",
+        "Mizuho lost about 40 billion yen on the error.",
+        "He avoided the media and kept living simply despite his fortune."
+      ]
+    },
+    {
+      "id": "jeremy-grantham",
+      "name_th": "เจเรมี แกรนแธม: นักล่าฟองสบู่ที่ยอมเสียลูกค้า",
+      "name_en": "Jeremy Grantham: the bubble hunter",
+      "chart": {"symbol": "^N225", "start": "1989-06-01", "end": "1992-08-31",
+                "name_th": "ดัชนี Nikkei 225 หลังฟองสบู่ญี่ปุ่นแตก"},
+      "facts": [
+        "Jeremy Grantham was born in England in 1938 and co-founded the Boston investment firm GMO in 1977.",
+        "He studies bubbles and defines one as a price move two standard deviations away from the long-term trend.",
+        "In the late 1980s GMO refused to invest in Japan, whose stock market was in a bubble; the Nikkei 225 peaked at the end of 1989 and then fell for years.",
+        "In the late 1990s he refused to buy dot-com stocks, and GMO lost many clients before the bubble burst in 2000.",
+        "He also warned about the US housing bubble before 2008.",
+        "His quarterly letters are widely read by professional investors.",
+        "He has pledged most of his fortune to fighting climate change through the Grantham Foundation."
+      ]
+    },
+    {
+      "id": "david-tepper",
+      "name_th": "เดวิด เทปเปอร์: กล้าซื้อหุ้นธนาคารปี 2009 จนกำไร 7,000 ล้านดอลลาร์",
+      "name_en": "David Tepper: buying the banks in 2009",
+      "chart": {"symbol": "BAC", "start": "2009-01-01", "end": "2009-12-31", "mode": "rise",
+                "name_th": "ราคาหุ้น Bank of America ปี 2009"},
+      "facts": [
+        "David Tepper grew up in Pittsburgh and worked at Goldman Sachs as a junk bond trader.",
+        "He founded Appaloosa Management in 1993.",
+        "He specialises in buying the debt and shares of companies in trouble.",
+        "In early 2009, when many feared the big US banks would be nationalised, Appaloosa bought shares and bonds of banks such as Bank of America and Citigroup.",
+        "The bet paid off as bank shares recovered, and Appaloosa made about 7 billion dollars in 2009.",
+        "In 2018 he bought the Carolina Panthers American football team for about 2.2 billion dollars.",
+        "In 2019 he began turning Appaloosa into a family office that manages mainly his own money."
+      ]
+    },
+    {
+      "id": "hetty-green",
+      "name_th": "เฮตตี กรีน: แม่มดแห่งวอลล์สตรีท หญิงที่รวยที่สุดในอเมริกา",
+      "name_en": "Hetty Green: the Witch of Wall Street",
+      "chart": null,
+      "facts": [
+        "Hetty Green was born in 1834 in New Bedford, Massachusetts, into a rich whaling family.",
+        "She inherited about 7.5 million dollars in 1865 and invested it herself, at a time when few women did.",
+        "She bought railroad bonds, government bonds and property, often when others were selling, and kept plenty of cash.",
+        "She was famous for being extremely frugal, and the press called her the Witch of Wall Street.",
+        "During the Panic of 1907 she lent money to New York City.",
+        "She died in 1916; her fortune was estimated at 100 to 200 million dollars, making her the richest woman in America."
+      ]
+    },
+    {
+      "id": "mohnish-pabrai",
+      "name_th": "โมห์นิช ปาบราย: ก๊อปปี้นักลงทุนเก่ง และมื้อกลางวันกับบัฟเฟตต์",
+      "name_en": "Mohnish Pabrai: the cloner who bought lunch with Buffett",
+      "chart": null,
+      "facts": [
+        "Mohnish Pabrai was born in India in 1964 and moved to the United States to study at Clemson University.",
+        "In 1991 he started an IT company, TransTech, and sold it in 2000.",
+        "In 1999 he started Pabrai Investment Funds, copying the structure of Warren Buffett's early partnerships.",
+        "He is open about cloning: copying the best ideas of other great investors.",
+        "His 2007 book The Dhandho Investor sums up his idea as heads I win, tails I don't lose much.",
+        "In 2008 he and Guy Spier paid 650,100 dollars at a charity auction to have lunch with Warren Buffett.",
+        "He founded the Dakshana Foundation, which helps poor students in India prepare for top university entrance exams."
+      ]
+    },
+    {
+      "id": "steve-cohen",
+      "name_th": "สตีฟ โคเฮน: เทรดเดอร์ระดับตำนาน กับคดีอินไซเดอร์ 1,800 ล้านดอลลาร์",
+      "name_en": "Steve Cohen: the legendary trader and the insider trading case",
+      "chart": null,
+      "facts": [
+        "Steve Cohen founded SAC Capital Advisors in 1992 with about 25 million dollars.",
+        "SAC traded very actively and became known for high returns and high fees.",
+        "In 2013 SAC Capital pleaded guilty to insider trading charges and agreed to pay a penalty of 1.8 billion dollars; Cohen himself was not criminally charged.",
+        "He was banned from managing outside money until 2018.",
+        "He turned SAC into a family office called Point72, which reopened to outside investors in 2018.",
+        "In 2020 he bought the New York Mets baseball team for about 2.4 billion dollars."
+      ]
+    },
+    {
+      "id": "john-maynard-keynes",
+      "name_th": "จอห์น เมย์นาร์ด เคนส์: นักเศรษฐศาสตร์ที่เกือบหมดตัวในตลาด",
+      "name_en": "John Maynard Keynes: the economist who learned investing the hard way",
+      "chart": null,
+      "facts": [
+        "John Maynard Keynes was a British economist, famous for his 1936 book The General Theory of Employment, Interest and Money.",
+        "In 1920 he nearly lost all his money speculating in currencies and had to borrow to cover his losses.",
+        "From 1921 to 1946 he managed part of the endowment fund of King's College, Cambridge.",
+        "At first he tried to time markets using economic forecasts, and he lost heavily in the 1929 crash and the years after.",
+        "He then changed his style: he bought a small number of companies he knew well, often when they were cheap, and held them for the long term.",
+        "In a 1934 letter he wrote that he believed in putting fairly large sums into enterprises one knows something about.",
+        "A 2013 study by David Chambers and Elroy Dimson found that the stock portfolio he controlled beat the UK market over his time.",
+        "He died in 1946."
+      ]
+    },
+    {
+      "id": "terry-smith",
+      "name_th": "เทอร์รี สมิธ: ซื้อบริษัทดี อย่าจ่ายแพง แล้วไม่ต้องทำอะไร",
+      "name_en": "Terry Smith: buy good companies, don't overpay, do nothing",
+      "chart": null,
+      "facts": [
+        "Terry Smith was born in London in 1953.",
+        "In 1992 he wrote Accounting for Growth, a book showing how UK companies used accounting tricks to make profits look better, and his employer UBS Phillips & Drew fired him.",
+        "He later ran the broker Collins Stewart and the interdealer broker Tullett Prebon.",
+        "In 2010 he founded Fundsmith, and its Fundsmith Equity Fund became one of the largest funds in the UK.",
+        "His strategy has three steps: buy good companies, don't overpay, do nothing.",
+        "He owns companies with high returns on capital that can keep growing, and trades very little.",
+        "He argues that fees and too much trading are among the biggest drags on investors' returns."
+      ]
+    },
+    {
+      "id": "richard-dennis-turtles",
+      "name_th": "ริชาร์ด เดนนิส: การทดลองเต่า ฝึกมือใหม่เป็นเทรดเดอร์",
+      "name_en": "Richard Dennis and the Turtle traders",
+      "chart": null,
+      "facts": [
+        "Richard Dennis started trading commodity futures in Chicago in the early 1970s with a few thousand dollars and became known as the Prince of the Pit.",
+        "He was reported to have made about 200 million dollars from trading by the early 1980s.",
+        "In 1983 he made a bet with his partner William Eckhardt about whether great traders are born or made.",
+        "To settle it he recruited a group of beginners, the Turtles, taught them his trend-following rules in two weeks, and gave them his money to trade.",
+        "The rules included buying breakouts to new highs, cutting losses quickly and sizing each position by the market's volatility.",
+        "Many of the Turtles made large profits following the rules, and some later became professional fund managers.",
+        "Dennis himself lost heavily in 1987 and 1988 and stepped back from trading."
+      ]
+    },
+    {
+      "id": "nick-sleep",
+      "name_th": "นิค สลีป: กองทุนเล็กที่ถือ Amazon และ Costco ยาวนาน",
+      "name_en": "Nick Sleep: Nomad, Amazon, Costco and scale economies shared",
+      "chart": {"symbol": "AMZN", "start": "2005-01-01", "end": "2014-02-28", "mode": "rise",
+                "name_th": "ราคาหุ้น Amazon ช่วงที่ Nomad ถือ"},
+      "facts": [
+        "Nick Sleep and Qais Zakaria ran the Nomad Investment Partnership from 2001 to 2014.",
+        "Nomad owned only a few companies and held them for many years; by the end, most of its money was in Amazon, Costco and Berkshire Hathaway.",
+        "Sleep's favourite business model was scale economies shared: a company grows, passes its lower costs to customers as lower prices, and so grows even more.",
+        "Costco and Amazon were his main examples of that model.",
+        "He wrote long letters to his investors, which were later published and are read by many investors.",
+        "In 2014 they closed Nomad and returned the money to investors, having done far better than the MSCI World index.",
+        "The chart's prices are adjusted for Amazon's later share splits."
+      ]
+    },
+    {
+      "id": "bill-gross",
+      "name_th": "บิล กรอส: ราชาตราสารหนี้ ที่เริ่มจากนับไพ่แบล็กแจ็ก",
+      "name_en": "Bill Gross: the Bond King who started by counting cards",
+      "chart": {"symbol": "TLT", "start": "2011-01-01", "end": "2011-12-31", "mode": "rise",
+                "name_th": "ราคากองทุนพันธบัตรสหรัฐระยะยาว (TLT) ปี 2011"},
+      "facts": [
+        "As a young man Bill Gross read Edward Thorp's book Beat the Dealer and counted cards at blackjack in Las Vegas.",
+        "He co-founded PIMCO in 1971 and became known as the Bond King.",
+        "His Total Return Fund grew to about 293 billion dollars in 2013, then the largest mutual fund in the world.",
+        "In 2011 he sold US Treasury bonds and bet against them, but they rose; he later apologised to his investors in a letter.",
+        "He left PIMCO in 2014 after disagreements and joined Janus.",
+        "He retired from managing money in 2019."
+      ]
+    },
+    {
+      "id": "shelby-davis",
+      "name_th": "เชลบี เดวิส: เริ่มลงทุนตอนอายุ 38 จนมีเงิน 900 ล้านดอลลาร์",
+      "name_en": "Shelby Cullom Davis: starting at 38 and compounding to 900 million dollars",
+      "chart": null,
+      "thumb_badge": "$900 ล้าน",
+      "facts": [
+        "Shelby Cullom Davis started investing full time in 1947, at age 38, with about 50,000 dollars borrowed from his wife.",
+        "He specialised in insurance company shares, which were cheap and unpopular after World War II.",
+        "He used borrowed money and held his best companies for decades, letting their earnings compound.",
+        "He was the US ambassador to Switzerland from 1969 to 1975.",
+        "When he died in 1994 his fortune was about 900 million dollars.",
+        "His son Shelby and grandson Chris went on to run Davis funds, and the family's story is told in the book The Davis Dynasty by John Rothchild."
+      ]
+    },
+    {
+      "id": "jim-rogers",
+      "name_th": "จิม โรเจอร์ส: เกษียณตอนอายุ 37 แล้วขี่มอเตอร์ไซค์รอบโลก",
+      "name_en": "Jim Rogers: retired at 37 and rode around the world",
+      "chart": null,
+      "facts": [
+        "Jim Rogers was born in 1942 and grew up in Demopolis, Alabama.",
+        "In 1973 he and George Soros started the fund that became the Quantum Fund.",
+        "He retired from managing other people's money in 1980, at age 37.",
+        "He travelled around the world by motorcycle from 1990 to 1992, and by car from 1999 to 2002, a journey that set a Guinness world record.",
+        "His 1994 book Investment Biker tells the story of the motorcycle trip.",
+        "In 1998 he created the Rogers International Commodity Index, betting that commodities would rise.",
+        "He moved to Singapore in 2007 so that his daughters could learn Mandarin, believing that Asia's time had come."
+      ]
+    },
+    {
+      "id": "lou-simpson",
+      "name_th": "ลู ซิมป์สัน: นักลงทุนเงียบที่บัฟเฟตต์ไว้ใจ",
+      "name_en": "Lou Simpson: the quiet investor Buffett trusted",
+      "chart": null,
+      "thumb_badge": "20.3%/ปี",
+      "facts": [
+        "Lou Simpson managed the investments of the insurance company GEICO from 1979 to 2010.",
+        "Warren Buffett wrote in his 2004 letter that from 1980 through 2004 Simpson's stock portfolio returned 20.3% a year on average, against 13.5% for the S&P 500.",
+        "Buffett once named Simpson as the person who could manage Berkshire's investments if something happened to him.",
+        "He owned only a few stocks, often fewer than 10, and held them for years.",
+        "He avoided the spotlight, so few investors know his name.",
+        "He died in 2022."
+      ]
+    },
+    {
+      "id": "prem-watsa",
+      "name_th": "เปรม วัตซา: บัฟเฟตต์แห่งแคนาดา",
+      "name_en": "Prem Watsa: the Warren Buffett of Canada",
+      "chart": null,
+      "facts": [
+        "Prem Watsa was born in India in 1950 and moved to Canada in 1972.",
+        "In 1985 he took control of a small Canadian trucking insurance company and renamed it Fairfax Financial.",
+        "He runs Fairfax like Berkshire Hathaway, investing the insurance money in value investments, and is often called the Warren Buffett of Canada.",
+        "Before 2008 he bought credit default swaps as protection against a credit crisis, which earned Fairfax about 2 billion dollars when the crisis hit.",
+        "After the crisis he hedged Fairfax's stocks for years, expecting more trouble, which cost the company money as markets rose.",
+        "He removed most of those hedges in 2016.",
+        "Fairfax has invested heavily in India, including through Fairfax India."
+      ]
+    },
+    {
+      "id": "anthony-bolton",
+      "name_th": "แอนโธนี โบลตัน: ผู้จัดการกองทุนระดับตำนานของอังกฤษ ที่พลาดในจีน",
+      "name_en": "Anthony Bolton: Britain's star fund manager and the China fund",
+      "chart": {"symbol": "FCSS.L", "start": "2010-04-01", "end": "2014-03-31",
+                "name_th": "ราคาหุ้น Fidelity China Special Situations"},
+      "facts": [
+        "Anthony Bolton managed the Fidelity Special Situations Fund in the UK from its launch in December 1979 until 2007.",
+        "Over those 28 years the fund returned about 19.5% a year, against about 13.5% a year for the UK stock market.",
+        "He was a contrarian who bought unloved, out-of-favour companies, and he met company managers often.",
+        "In 2010 he came out of retirement and moved to Hong Kong to run the new Fidelity China Special Situations trust.",
+        "The China trust did badly at first, and he admitted he had underestimated the risks, including weak corporate governance.",
+        "He stepped down from the China trust in 2014."
+      ]
+    },
+    {
+      "id": "bernard-baruch",
+      "name_th": "เบอร์นาร์ด บารุค: เศรษฐีเก็งกำไรผู้รอดจากวิกฤต 1929",
+      "name_en": "Bernard Baruch: the speculator who got out before 1929",
+      "chart": {"symbol": "^GSPC", "start": "1928-01-01", "end": "1929-12-31",
+                "name_th": "ดัชนี S&P 500 ปี 1928-1929"},
+      "facts": [
+        "Bernard Baruch was born in 1870 in Camden, South Carolina, and moved to New York as a boy.",
+        "He started on Wall Street as an office boy and became a partner in a brokerage firm.",
+        "He became a millionaire before he turned 30, partly by speculating in sugar.",
+        "During World War I he chaired the War Industries Board, which organised US industry for the war.",
+        "He is widely reported to have sold most of his stocks before the 1929 crash.",
+        "He advised Presidents Woodrow Wilson and Franklin Roosevelt, and was called the park bench statesman because he often met people on a bench in Lafayette Park.",
+        "He died in 1965."
+      ]
+    },
+    {
+      "id": "irving-kahn",
+      "name_th": "เออร์วิง คาห์น: นักลงทุนเน้นคุณค่าอายุ 109 ปี",
+      "name_en": "Irving Kahn: the value investor who worked until 109",
+      "chart": null,
+      "thumb_badge": "109 ปี",
+      "facts": [
+        "Irving Kahn was born in 1905 and worked on Wall Street for more than 80 years.",
+        "He made his first trade in 1929, betting against a copper mining stock, and doubled his money in the crash.",
+        "He was Benjamin Graham's teaching assistant at Columbia Business School.",
+        "In 1978 he founded Kahn Brothers with his sons Alan and Thomas.",
+        "He followed Graham's value investing all his life: buy below what a company is worth, and be patient.",
+        "He was still going to the office past the age of 100 and died in 2015, aged 109."
+      ]
+    },
+    {
+      "id": "peter-thiel",
+      "name_th": "ปีเตอร์ ธีล: ลงทุน 500,000 ดอลลาร์ใน Facebook ปี 2004",
+      "name_en": "Peter Thiel: the first outside investor in Facebook",
+      "chart": {"symbol": "META", "start": "2012-05-18", "end": "2012-12-31",
+                "name_th": "ราคาหุ้น Facebook หลัง IPO ปี 2012"},
+      "facts": [
+        "Peter Thiel co-founded PayPal in 1998, which eBay bought in 2002.",
+        "In 2004 he became Facebook's first outside investor, putting in 500,000 dollars for about 10.2% of the company.",
+        "Facebook listed its shares in May 2012, and the price fell sharply in the months after the listing.",
+        "Thiel sold most of his Facebook shares in 2012.",
+        "In 2005 he co-founded the venture capital firm Founders Fund.",
+        "In his 2014 book Zero to One he argues that the best companies create something new and become monopolies in their niche.",
+        "He likes to ask: what important truth do very few people agree with you on?"
+      ]
+    },
+    {
+      "id": "joseph-kennedy",
+      "name_th": "โจเซฟ เคนเนดี: นักเก็งกำไรที่กลายเป็นประธาน ก.ล.ต. คนแรกของสหรัฐ",
+      "name_en": "Joseph Kennedy: from speculator to the first chairman of the SEC",
+      "chart": {"symbol": "^GSPC", "start": "1929-01-01", "end": "1930-06-30",
+                "name_th": "ดัชนี S&P 500 ช่วงวิกฤต 1929"},
+      "facts": [
+        "Joseph Kennedy was born in Boston in 1888 and became one of the richest men in America through banking, stock trading, film and property.",
+        "In the 1920s he traded stocks in a market with few rules, where pools of traders could push prices up and then sell to the public.",
+        "He is widely reported to have sold most of his stocks before the 1929 crash.",
+        "A famous story says he decided to sell when a shoeshine boy gave him stock tips, but it may be a legend.",
+        "In 1934 President Franklin Roosevelt made him the first chairman of the new Securities and Exchange Commission, the regulator of the stock market.",
+        "Roosevelt was criticised for picking a former speculator, but Kennedy helped set up the new rules against market manipulation.",
+        "He was the father of President John F. Kennedy."
+      ]
+    },
+    {
+      "id": "mark-mobius",
+      "name_th": "มาร์ก โมเบียส: ผู้บุกเบิกการลงทุนในตลาดเกิดใหม่",
+      "name_en": "Mark Mobius: the pioneer of emerging markets investing",
+      "chart": null,
+      "facts": [
+        "Mark Mobius was born in New York in 1936 and earned a PhD from the Massachusetts Institute of Technology.",
+        "He lived and worked in Asia for many years before joining John Templeton's firm.",
+        "In 1987 he began running the Templeton Emerging Markets Fund, one of the first funds for emerging stock markets.",
+        "He travelled constantly to visit companies and factories himself, and was called the Indiana Jones of emerging markets.",
+        "He believed in buying when emerging markets were in crisis and prices were at their lowest.",
+        "He retired from Franklin Templeton in 2018 and started a new firm, Mobius Capital Partners."
+      ]
+    },
+    {
+      "id": "guy-spier",
+      "name_th": "กาย สปายเออร์: นักลงทุนที่เปลี่ยนชีวิตเพราะบัฟเฟตต์",
+      "name_en": "Guy Spier: how a value investor changed his life",
+      "chart": null,
+      "facts": [
+        "Guy Spier studied at Oxford University and Harvard Business School.",
+        "After Harvard he worked at the investment bank D.H. Blair, and later wrote that he was ashamed of what he saw there.",
+        "Reading about Warren Buffett changed how he thought about investing and about life.",
+        "In 1997 he started the Aquamarine Fund, built in the style of Buffett's early partnerships.",
+        "In 2008 he and Mohnish Pabrai paid 650,100 dollars at a charity auction to have lunch with Warren Buffett.",
+        "He moved from New York to Zurich to get away from the noise of Wall Street.",
+        "His 2014 book The Education of a Value Investor tells his story, including his checklists and rules to avoid bad decisions."
+      ]
+    },
+    {
+      "id": "bill-ruane",
+      "name_th": "บิล รูเอน: ผู้จัดการกองทุนที่บัฟเฟตต์แนะนำให้ลูกค้าตัวเอง",
+      "name_en": "Bill Ruane: the fund manager Buffett recommended to his own partners",
+      "chart": null,
+      "facts": [
+        "Bill Ruane met Warren Buffett in 1951 in Benjamin Graham's class at Columbia Business School.",
+        "When Buffett closed his partnerships in 1969, he recommended Ruane to his partners who wanted to keep investing.",
+        "Ruane and Richard Cunniff started the Sequoia Fund in 1970 for them.",
+        "Sequoia held few stocks, including a large stake in Berkshire Hathaway, and kept them for many years.",
+        "Sequoia closed to new investors for many years so it would not grow too big.",
+        "Buffett featured Ruane in his 1984 article The Superinvestors of Graham-and-Doddsville.",
+        "Ruane died in 2005."
+      ]
+    },
+    {
+      "id": "niwes-hemvachiravarakorn",
+      "name_th": "ดร.นิเวศน์ เหมวชิรวรากร: ตกงานในวิกฤตต้มยำกุ้ง สู่ตำนาน VI ของไทย",
+      "name_en": "Dr. Niwes Hemvachiravarakorn: from losing his job in 1997 to Thailand's best-known value investor",
+      "chart": null,
+      "thumb_badge": "VI ไทย",
+      "facts": [
+        "Dr. Niwes Hemvachiravarakorn first studied engineering, then earned a PhD in finance in the United States.",
+        "He has written that he started trading stocks in 1986 and 1987, around the time he finished his PhD.",
+        "Back in Thailand he worked at the Industrial Finance Corporation of Thailand (IFCT), then for about 8 years at the securities firm Nava Thanakit, and later as an adviser to TAC, the company now known as DTAC.",
+        "He has said he failed in business ventures before he found value investing.",
+        "In the 1997 Tom Yum Kung crisis he lost his job at a financial institution, at age 44.",
+        "He decided to invest all his savings, about 10 million baht, in Thai stocks whose prices had fallen sharply, using value investing.",
+        "He has said he only started saving seriously at age 32, from a small salary.",
+        "He retired from regular work at about age 51 or 52 and became a full-time investor.",
+        "He became one of the first well-known value investors in Thailand, and his column The World from a Value Investor's Perspective is collected into books every year.",
+        "He was also an early Thai investor in Vietnam's stock market, starting as a way to spread his risk beyond Thailand, and he believes Vietnam can become another factory of the world.",
+        "He prefers defensive stocks that are cheap and can survive bad times.",
+        "In 2026 he advised investors to aim for a reasonable return of about 5% to 7% a year instead of trying to get rich quickly.",
+        "Thai media have reported his total portfolio at close to 10 billion baht."
+      ]
+    }
+  ]
+}

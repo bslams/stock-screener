@@ -1,15 +1,17 @@
-name: "Story Video (weekly market crash story / company rise and fall)"
+name: "Story Video (weekly market crash / company rise and fall / legendary investor)"
 
 on:
   # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
   # starts late by minutes to hours). QStash calls the workflow_dispatch API on
-  # two schedules (scripts/qstash_story_schedule.ps1 -Series ...), Thailand time:
+  # three schedules (scripts/qstash_story_schedule.ps1 -Series ...), Thailand time:
+  #   investor series: Monday 11:30  cron: CRON_TZ=Asia/Bangkok 30 11 * * 1   inputs: series=investor
   #   crash series:   Saturday 11:30  cron: CRON_TZ=Asia/Bangkok 30 11 * * 6   inputs: series=crash
   #   company series: Sunday 11:30    cron: CRON_TZ=Asia/Bangkok 30 11 * * 0   inputs: series=company
   # To change the time, update the schedule in the Upstash console
   # (QStash -> Schedules), not here.
   # Tells the next story of the series that isn't up yet (jobs/crash_stories.json:
-  # market crashes; jobs/company_stories.json: companies' rise and fall) as a long
+  # market crashes; jobs/company_stories.json: companies' rise and fall;
+  # jobs/investor_stories.json: legendary investors) as a long
   # video (8-10 minutes, 1920x1080) and posts it to YouTube's main Videos tab and
   # as a normal video of the Facebook Page, a deep-insight thread on Threads, plus
   # a vertical teaser (up to 88s) as
@@ -19,13 +21,13 @@ on:
   workflow_dispatch:
     inputs:
       series:
-        description: "Which series: crash (market crashes) or company (rise and fall of companies)"
+        description: "Which series: crash (market crashes), company (rise and fall of companies) or investor (legendary investors)"
         type: choice
-        options: [crash, company]
+        options: [crash, company, investor]
         required: false
         default: crash
       story:
-        description: "A given story id of the series, e.g. black-monday-1987 or nokia (empty: the next one not up yet)"
+        description: "A given story id of the series, e.g. black-monday-1987, nokia or warren-buffett (empty: the next one not up yet)"
         type: string
         required: false
         default: ""
@@ -118,6 +120,8 @@ jobs:
           COMPANY_TAGS: ${{ vars.COMPANY_TAGS }}
           STORY_THREADS_TOPIC: ${{ vars.STORY_THREADS_TOPIC }}
           COMPANY_THREADS_TOPIC: ${{ vars.COMPANY_THREADS_TOPIC }}
+          INVESTOR_TAGS: ${{ vars.INVESTOR_TAGS }}
+          INVESTOR_THREADS_TOPIC: ${{ vars.INVESTOR_THREADS_TOPIC }}
           INPUT_SERIES: ${{ inputs.series }}
           INPUT_STORY: ${{ inputs.story }}
           INPUT_PRIVACY: ${{ inputs.privacy }}
