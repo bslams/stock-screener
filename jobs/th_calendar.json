@@ -1,8 +1,27 @@
 {
-  "note": "Thai events for the week-ahead post (jobs/outlook_post.py); the Forex Factory calendar has none. Update once a year: BOT MPC dates from https://www.bot.or.th/en/our-roles/monetary-policy/mpc-meeting.html, SET holidays from https://www.set.or.th/en/about/event-calendar/holiday. kind: event | holiday (the SET is closed). 2027 dates are not added yet.",
+  "note": "Thai events for the week-ahead post (jobs/outlook_post.py); the Forex Factory calendar has none. Update once a year: BOT MPC dates from https://www.bot.or.th/en/our-roles/monetary-policy/mpc-meeting.html, SET holidays from https://www.set.or.th/en/about/event-calendar/holiday. kind: event | holiday (the SET is closed). SET holidays for 2027 are in (from SET_Calendar_2027.pdf); weekend holidays aren't listed (weekends are skipped anyway).",
   "events": [
+    {"date": "2026-12-07", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด ชดเชยวันพ่อแห่งชาติ"},
     {"date": "2026-12-09", "kind": "event", "title": "กนง. ประชุมกำหนดอัตราดอกเบี้ยนโยบาย (ครั้งที่ 6/2569)"},
     {"date": "2026-12-10", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันรัฐธรรมนูญ"},
-    {"date": "2026-12-31", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันสิ้นปี"}
+    {"date": "2026-12-31", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันสิ้นปี"},
+    {"date": "2027-01-01", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันขึ้นปีใหม่"},
+    {"date": "2027-02-22", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด ชดเชยวันมาฆบูชา"},
+    {"date": "2027-04-06", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันจักรี"},
+    {"date": "2027-04-13", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันสงกรานต์"},
+    {"date": "2027-04-14", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันสงกรานต์"},
+    {"date": "2027-04-15", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันสงกรานต์"},
+    {"date": "2027-05-03", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด ชดเชยวันแรงงานแห่งชาติ"},
+    {"date": "2027-05-04", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันฉัตรมงคล"},
+    {"date": "2027-05-20", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันวิสาขบูชา"},
+    {"date": "2027-06-03", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันเฉลิมพระชนมพรรษาพระราชินี"},
+    {"date": "2027-07-19", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด ชดเชยวันอาสาฬหบูชา"},
+    {"date": "2027-07-28", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันเฉลิมพระชนมพรรษาพระเจ้าอยู่หัว"},
+    {"date": "2027-08-12", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันแม่แห่งชาติ"},
+    {"date": "2027-10-13", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันนวมินทรมหาราช"},
+    {"date": "2027-10-25", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด ชดเชยวันปิยมหาราช"},
+    {"date": "2027-12-06", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด ชดเชยวันพ่อแห่งชาติ"},
+    {"date": "2027-12-10", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันรัฐธรรมนูญ"},
+    {"date": "2027-12-31", "kind": "holiday", "title": "ตลาดหุ้นไทยปิด วันสิ้นปี"}
   ]
 }

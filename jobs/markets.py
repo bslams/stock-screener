@@ -45,6 +45,8 @@ from .performance import _pct, _reference_indexes
 # symbol: the index the row describes (stats come from its daily history).
 # chart_symbol: what the chart opens when it differs from `symbol` (chart_note says why).
 # quote_only: no usable history on Yahoo -> live quote + our saved daily bars.
+# quote_fill: Yahoo's daily history of Asian indices sometimes still ends a session
+#   early when the 05:00 run reads it -> the live quote's close fills in that session.
 # valuation: ETFs tried in order for P/E, P/BV and dividend yield.
 MARKETS: List[Dict] = [
     {"key": "th", "country": "Thailand", "name": "SET Index",
@@ -52,26 +54,26 @@ MARKETS: List[Dict] = [
      "chart_note": "ThaiDEX SET50 ETF; Yahoo has no daily SET history",
      "currency": "THB", "valuation": ["TDEX.BK", "THD"]},
     {"key": "jp", "country": "Japan", "name": "Nikkei 225",
-     "symbol": "^N225", "currency": "JPY", "valuation": ["1321.T", "EWJ"]},
+     "symbol": "^N225", "quote_fill": True, "currency": "JPY", "valuation": ["1321.T", "EWJ"]},
     {"key": "kr", "country": "Korea", "name": "KOSPI",
-     "symbol": "^KS11", "currency": "KRW", "valuation": ["EWY"]},
+     "symbol": "^KS11", "quote_fill": True, "currency": "KRW", "valuation": ["EWY"]},
     {"key": "tw", "country": "Taiwan", "name": "TAIEX",
-     "symbol": "^TWII", "currency": "TWD", "valuation": ["0050.TW", "EWT"]},
+     "symbol": "^TWII", "quote_fill": True, "currency": "TWD", "valuation": ["0050.TW", "EWT"]},
     {"key": "in", "country": "India", "name": "SENSEX",
-     "symbol": "^BSESN", "currency": "INR", "valuation": ["INDA"]},
+     "symbol": "^BSESN", "quote_fill": True, "currency": "INR", "valuation": ["INDA"]},
     {"key": "vn", "country": "Vietnam", "name": "VN30 (VFMVN30 ETF)",
-     "symbol": "E1VFVN30.VN", "currency": "VND", "proxy": True,
+     "symbol": "E1VFVN30.VN", "quote_fill": True, "currency": "VND", "proxy": True,
      "valuation": ["E1VFVN30.VN", "VNM"]},
     {"key": "id", "country": "Indonesia", "name": "IDX Composite",
-     "symbol": "^JKSE", "currency": "IDR", "valuation": ["EIDO"]},
+     "symbol": "^JKSE", "quote_fill": True, "currency": "IDR", "valuation": ["EIDO"]},
     {"key": "my", "country": "Malaysia", "name": "FTSE Bursa Malaysia KLCI",
-     "symbol": "^KLSE", "currency": "MYR", "valuation": ["EWM"]},
+     "symbol": "^KLSE", "quote_fill": True, "currency": "MYR", "valuation": ["EWM"]},
     {"key": "sg", "country": "Singapore", "name": "Straits Times Index",
-     "symbol": "^STI", "currency": "SGD", "valuation": ["ES3.SI", "EWS"]},
+     "symbol": "^STI", "quote_fill": True, "currency": "SGD", "valuation": ["ES3.SI", "EWS"]},
     {"key": "cn", "country": "China", "name": "SSE Composite",
-     "symbol": "000001.SS", "currency": "CNY", "valuation": ["ASHR", "MCHI"]},
+     "symbol": "000001.SS", "quote_fill": True, "currency": "CNY", "valuation": ["ASHR", "MCHI"]},
     {"key": "hk", "country": "Hong Kong", "name": "Hang Seng",
-     "symbol": "^HSI", "currency": "HKD", "valuation": ["2800.HK", "EWH"]},
+     "symbol": "^HSI", "quote_fill": True, "currency": "HKD", "valuation": ["2800.HK", "EWH"]},
     {"key": "eu", "country": "Europe", "name": "Euro Stoxx 50",
      "symbol": "^STOXX50E", "currency": "EUR", "valuation": ["FEZ"]},
     {"key": "us", "country": "US", "name": "S&P 500",
@@ -424,7 +426,25 @@ def _price_row(m: Dict, quotes: Dict[str, Dict], daily: Dict[str, List[Dict]]) -
     df = fetch_data.fetch_history(m["symbol"], "1d", HISTORY_RANGE)
     if df is None or df.empty or "Close" not in df:
         return {"error": "no price data"}
+    if m.get("quote_fill"):
+        df = with_quote_close(df, quotes.get(m["symbol"]) or {}, m["key"])
     return index_stats(df, m.get("change_unit"))
+
+
+def with_quote_close(df: pd.DataFrame, q: Dict, key: str = "") -> pd.DataFrame:
+    """The daily history plus the live quote's close as one more bar, when the
+    quote is from a later session than the history's last bar and that session
+    is over (not marketState REGULAR, so no half-day bar). Else df unchanged."""
+    day, price = _quote_date(q), q.get("regularMarketPrice")
+    if not day or not isinstance(price, (int, float)) or q.get("marketState") == "REGULAR":
+        return df
+    last = _clean_close(df["Close"]).index
+    if len(last) and day <= last[-1].strftime("%Y-%m-%d"):
+        return df
+    print("[markets] {}: history ends {}; {} close {} from the live quote".format(
+        key, last[-1].date() if len(last) else "-", day, price))
+    bar = pd.DataFrame({"Close": [float(price)]}, index=[pd.Timestamp(day)])
+    return pd.concat([df, bar])
 
 
 def _row_valuation(m: Dict, session, crumb, history, today: str) -> Optional[Dict]:
@@ -444,7 +464,8 @@ def build(markets: List[Dict] = MARKETS):
     session, crumb = _yahoo_session()
     history = _load(config.MARKETS_VALUATION_JSON)
     daily = _load(config.MARKETS_DAILY_JSON)
-    quotes = fetch_quotes(session, crumb, [m["symbol"] for m in markets if m.get("quote_only")])
+    quotes = fetch_quotes(session, crumb, [m["symbol"] for m in markets
+                                           if m.get("quote_only") or m.get("quote_fill")])
     today = pd.Timestamp.utcnow().strftime("%Y-%m-%d")
     rows = []
     for m in markets:

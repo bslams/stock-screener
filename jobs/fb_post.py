@@ -365,9 +365,13 @@ def set_closed(day) -> Optional[str]:
         print("[fb_post] can't read {} ({}); holidays not checked".format(
             config.TH_CALENDAR_JSON.name, exc))
         return None
-    for e in events:
-        if e.get("kind") == "holiday" and e.get("date") == day.isoformat():
+    holidays = [e for e in events if e.get("kind") == "holiday"]
+    for e in holidays:
+        if e.get("date") == day.isoformat():
             return e.get("title") or "holiday"
+    if not any(str(e.get("date", "")).startswith(str(day.year)) for e in holidays):
+        print("[fb_post] WARNING: {} lists no SET holidays for {}; add them (see its note) "
+              "or holiday posts go out".format(config.TH_CALENDAR_JSON.name, day.year))
     return None
 
 

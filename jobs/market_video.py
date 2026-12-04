@@ -122,10 +122,13 @@ def _say_move(r: Dict, mode: str, unit: bool) -> str:
     return "{} {} {}".format(_say_name(r), _TH_PLUS if v > 0 else _TH_MINUS, num)
 
 
-def _region_says(reg: Dict, mode: str) -> str:
+def _region_says(reg: Dict, mode: str, as_of: date) -> str:
     """One short paragraph per region: two or three main moves, then why.
-    Only the first number says "percent" (the rest are understood)."""
-    rows = reg["rows"]                     # biggest gain first, biggest loss last
+    Only the first number says "percent" (the rest are understood). In a region
+    that is only partly closed, the closed markets aren't read out (their change
+    is from an earlier session)."""
+    closed = mp.row_notes(reg["key"], reg["rows"], as_of, mode)
+    rows = [r for r in reg["rows"] if r["key"] not in closed] or reg["rows"]  # biggest gain first
     k = reg["key"]
     pick = {r["key"]: r for r in rows}
     if k == "us":
@@ -164,7 +167,7 @@ def build_slides(parts: Dict) -> List[Dict]:
     slides = [{"kind": "title", "hook": hook,
                "subhook": _plain(parts["subhook"]) if parts["hook"] else "", "say": hook}]
     for reg in parts["regions"]:
-        slides.append({"kind": "region", "region": reg, "say": _region_says(reg, mode)})
+        slides.append({"kind": "region", "region": reg, "say": _region_says(reg, mode, parts["as_of"])})
     end = [s for s in (_plain(parts["question"]),) if s]
     slides.append({"kind": "end", "say": " ".join(end + [
         _TH_CTA_SAY_WEEK if mode == "weekly" else _TH_CTA_SAY, _TH_DISCLAIMER_SAY])})
@@ -397,18 +400,18 @@ def _page(slide: Dict, parts: Dict, i: int, n: int) -> str:
                .replace("VAR_CHG", "56px" if big else "40px" if dense else "46px")
                .replace("VAR_BAR", "22px" if big else "12px" if dense else "16px"))
         most = max(abs(mp._change(r, mode)[0] or 0) for r in rows) or 1
+        closed = mp.row_notes(reg["key"], rows, parts["as_of"], mode)
         lines = []
         for r in rows:
             v = mp._change(r, mode)[0] or 0
             cls = "up" if v > 0 else "down"
             lines.append('<div class="row"><div class="l"><span class="n">{}<span class="p">{}</span></span>{}</div>'
                          '<div class="bar"><b class="{}" style="width:{:.0f}%"></b></div></div>'.format(
-                e(mp._LABEL.get(r["key"]) or r.get("name") or r["key"]), e(_level(r)),
+                e(mp._LABEL.get(r["key"]) or r.get("name") or r["key"]),
+                e(_level(r) + (" · " + closed[r["key"]] if r["key"] in closed else "")),
                 _chg_html(r, mode), cls, max(3, abs(v) / most * 100)))
-        dates = {r.get("date") for r in rows}
-        note = ""
-        if mode == "daily" and reg["key"] != "macro" and len(dates) == 1 and parts["as_of"].isoformat() not in dates:
-            note = '<div class="note">{} {}</div>'.format(mp._TH_SESSION, mp._th_short(date.fromisoformat(dates.pop())))
+        whole = mp.region_note(reg["key"], rows, parts["as_of"], mode)
+        note = '<div class="note">{}</div>'.format(e(whole)) if whole else ""
         why = ('<div class="why"><div class="k">{}</div><div class="t">{}</div></div>'.format(
             _TH_WHY, e(_plain(reg["why"]))) if reg["why"] else "")
         body = '<div class="h">{}</div>{}<div class="rows">{}</div>{}'.format(

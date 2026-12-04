@@ -19,6 +19,10 @@ The post's date line is the US session's date, so each session (or week) is
 posted once: the Sunday / Monday runs and a run after a failed daily run find
 that post already up and skip. It refuses a markets.json saved before the US
 close or older than 5 days (exit 1).
+A stock index whose last session isn't the US session's date (closed for a holiday)
+is labelled "ปิด <date>" (closed_note): on the region's header when the whole region
+was closed, else on that market's own line (also the Threads main post, the card tile
+and the video, whose voice-over then leaves it out).
 
 Usage:
     python -m jobs.market_post                    # write the post and publish it
@@ -185,6 +189,32 @@ def date_line(mode: str, as_of: date) -> str:
                 "{}–{} {}".format(_th_short(start), _th_short(as_of), as_of.year + 543))
         return "{} {} | {}".format(_ICON, config.MARKETS_WEEKLY_SERIES, span)
     return "{} {} | {} {}".format(_ICON, config.MARKETS_SERIES, _TH_DAILY, ai.th_date(as_of))
+
+
+_MACRO_KEYS = set(next(keys for rkey, _, keys in REGIONS if rkey == "macro"))
+
+
+def closed_note(r: Dict, as_of: date, mode: str) -> str:
+    """'ปิด <date>' for a stock index whose last session isn't the US session's date
+    (closed for a holiday, so its change is from that earlier session), else ""."""
+    d = r.get("date")
+    if mode != "daily" or r.get("key") in _MACRO_KEYS or not d or d == as_of.isoformat():
+        return ""
+    return "{} {}".format(_TH_SESSION, _th_short(date.fromisoformat(d)))
+
+
+def region_note(rkey: str, rows: List[Dict], as_of: date, mode: str) -> str:
+    """The header note when the whole region was closed (all its rows on one earlier
+    date), else "" (then each closed row carries its own closed_note)."""
+    notes = {closed_note(r, as_of, mode) for r in rows}
+    return notes.pop() if rkey != "macro" and len(notes) == 1 else ""
+
+
+def row_notes(rkey: str, rows: List[Dict], as_of: date, mode: str) -> Dict[str, str]:
+    """{row key: closed_note} for the rows of a region that is only partly closed."""
+    if region_note(rkey, rows, as_of, mode):
+        return {}
+    return {r["key"]: n for r in rows if (n := closed_note(r, as_of, mode))}
 
 
 def pick_mode(as_of: date, today: Optional[date] = None) -> str:
@@ -355,10 +385,11 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
 
     blocks = []
     for rkey, title, g in groups:
-        dates = {r.get("date") for r in g}
-        if mode == "daily" and rkey != "macro" and len(dates) == 1 and as_of.isoformat() not in dates:
-            title += " · {} {}".format(_TH_SESSION, _th_short(date.fromisoformat(dates.pop())))
-        b = [title] + [_line(r, mode) for r in g]
+        note = region_note(rkey, g, as_of, mode)
+        if note:
+            title += " · " + note
+        notes = row_notes(rkey, g, as_of, mode)
+        b =[title] + [_line(r, mode) + (" · " + notes[r["key"]] if r["key"] in notes else "") for r in g]
         if why.get(rkey):
             b.append("↳ " + why[rkey])
         blocks.append(b)
@@ -395,6 +426,7 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
     tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
     head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
     quick = ["{} {} {}".format(_LABEL[k], _dot(_change(rows[k], mode)[0]), _change(rows[k], mode)[1])
+             + (" · " + closed_note(rows[k], as_of, mode) if closed_note(rows[k], as_of, mode) else "")
              for k in _HEADLINE_KEYS if k in rows and _line(rows[k], mode)]
     while quick and ai._tlen("\n".join(head + quick + tail)) > ai._THREADS_MAX:
         quick.pop()
@@ -423,7 +455,8 @@ def card(parts: Dict):
         if not r or not _line(r, mode):
             continue
         v, text = _change(r, mode)
-        note = (_TH_THB_UP if v > 0 else _TH_THB_DOWN) if k == "usdthb" and v else ""
+        note = ((_TH_THB_UP if v > 0 else _TH_THB_DOWN) if k == "usdthb" and v else
+                closed_note(r, parts["as_of"], mode))
         tiles.append({"name": _LABEL[k], "level": _close(r["close"]) + ("%" if k == "us10y" else ""),
                       "note": note, "value": v, "change": text})
     series = config.MARKETS_WEEKLY_SERIES if mode == "weekly" else config.MARKETS_SERIES
