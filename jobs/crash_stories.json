@@ -1,0 +1,199 @@
+{
+  "_comment": "Weekly long video (jobs/story_video.py): one market crash story a week, told in this order; each is told once (a mark in Upstash Redis). 'facts' are what the AI may state as numbers (with the chart's own numbers from Yahoo Finance); keep them checked. 'chart': a Yahoo symbol and a date range, or null when there is no price history. 'thumb_badge' (optional): the thumbnail's red badge instead of the chart's fall, e.g. when the chart is another market's. Add new stories at the end.",
+  "stories": [
+    {
+      "id": "tom-yum-kung-1997",
+      "name_th": "วิกฤตต้มยำกุ้ง 1997",
+      "name_en": "1997 Asian Financial Crisis (Tom Yum Kung crisis)",
+      "thumb_badge": "-88%",
+      "chart": {"symbol": "^HSI", "start": "1997-01-01", "end": "1998-12-31",
+                "name_th": "ดัชนีฮั่งเส็ง ฮ่องกง ระหว่างวิกฤตการเงินเอเชีย"},
+      "facts": [
+        "Thailand floated the baht on 2 July 1997, ending its peg of about 25 baht per US dollar.",
+        "By early 1998 the baht had weakened to more than 50 baht per US dollar.",
+        "Before the float, the Bank of Thailand spent most of its foreign reserves defending the peg against speculators.",
+        "Causes: heavy short-term foreign borrowing in US dollars, a property and stock bubble, and a large current account deficit.",
+        "The SET index peaked at 1,753.73 on 4 January 1994 and fell to 207.31 on 4 September 1998.",
+        "In August 1997 Thailand agreed an IMF-led rescue package of about 17.2 billion US dollars.",
+        "In December 1997, 56 Thai finance companies were closed permanently.",
+        "The crisis spread to Indonesia, South Korea, Malaysia, the Philippines and Hong Kong.",
+        "The SET index chart is not available from Yahoo Finance; the chart shows Hong Kong's Hang Seng index."
+      ]
+    },
+    {
+      "id": "subprime-2008",
+      "name_th": "วิกฤตซับไพรม์ 2008",
+      "name_en": "2008 Global Financial Crisis (subprime crisis)",
+      "chart": {"symbol": "^GSPC", "start": "2007-06-01", "end": "2009-12-31",
+                "name_th": "ดัชนี S&P 500 ช่วงวิกฤตซับไพรม์"},
+      "facts": [
+        "A US housing bubble was fed by subprime mortgages that were packaged into securities (MBS and CDOs) and sold worldwide.",
+        "In March 2008 Bear Stearns was rescued through a sale to JPMorgan.",
+        "Lehman Brothers filed for bankruptcy on 15 September 2008, the largest bankruptcy in US history, with more than 600 billion US dollars in assets.",
+        "AIG received a US government rescue in September 2008.",
+        "In October 2008 the US approved the 700 billion US dollar TARP rescue programme.",
+        "In December 2008 the Federal Reserve cut its policy rate to near zero (0 to 0.25%).",
+        "US unemployment peaked at 10% in October 2009."
+      ]
+    },
+    {
+      "id": "great-crash-1929",
+      "name_th": "วิกฤตตลาดหุ้นปี 1929 และ The Great Depression",
+      "name_en": "Wall Street Crash of 1929 and the Great Depression",
+      "chart": {"symbol": "^GSPC", "start": "1928-06-01", "end": "1933-06-30",
+                "name_th": "ดัชนี S&P (ข้อมูลย้อนหลัง) ช่วงปี 1928-1933"},
+      "facts": [
+        "In the late 1920s many Americans bought stocks on margin, with borrowed money.",
+        "The Dow Jones peaked at 381.17 on 3 September 1929.",
+        "Black Thursday was 24 October 1929; Black Monday and Black Tuesday followed on 28 and 29 October 1929.",
+        "The Dow Jones hit its low of 41.22 on 8 July 1932, about 89% below its peak.",
+        "About 9,000 US banks failed between 1930 and 1933.",
+        "US unemployment reached about 25% in 1933.",
+        "The Dow Jones did not regain its 1929 peak until November 1954."
+      ]
+    },
+    {
+      "id": "black-monday-1987",
+      "name_th": "Black Monday 1987",
+      "name_en": "Black Monday, 19 October 1987",
+      "chart": {"symbol": "^GSPC", "start": "1987-03-01", "end": "1988-06-30",
+                "name_th": "ดัชนี S&P 500 รอบ Black Monday 1987"},
+      "facts": [
+        "On 19 October 1987 the Dow Jones fell 508 points, or 22.6%, in one day, still its largest one-day percentage fall.",
+        "Computer-driven program trading and portfolio insurance were blamed for speeding up the selling.",
+        "Stock markets fell around the world; Hong Kong closed its stock exchange for four days.",
+        "Alan Greenspan had become Federal Reserve chair in August 1987; on 20 October 1987 the Fed said it was ready to provide liquidity.",
+        "After the crash, US exchanges introduced circuit breakers that halt trading after big falls.",
+        "The Dow Jones regained its pre-crash peak within about two years."
+      ]
+    },
+    {
+      "id": "dotcom-2000",
+      "name_th": "ฟองสบู่ดอทคอม 2000",
+      "name_en": "Dot-com bubble burst, 2000-2002",
+      "chart": {"symbol": "^IXIC", "start": "1998-01-01", "end": "2003-06-30",
+                "name_th": "ดัชนี Nasdaq Composite ช่วงฟองสบู่ดอทคอม"},
+      "facts": [
+        "In the late 1990s internet companies with little or no profit reached huge valuations, and IPOs often doubled on their first day.",
+        "The Federal Reserve raised its policy rate in 1999 and 2000, to 6.5% in May 2000.",
+        "Pets.com went public in February 2000 and was liquidated in November 2000.",
+        "Amazon's share price fell more than 90% from its peak, but the company survived.",
+        "The Enron (2001) and WorldCom (2002) accounting scandals came during the bust.",
+        "The Nasdaq Composite did not regain its March 2000 peak until April 2015."
+      ]
+    },
+    {
+      "id": "covid-2020",
+      "name_th": "วิกฤตโควิด 2020",
+      "name_en": "COVID-19 stock market crash, 2020",
+      "chart": {"symbol": "^GSPC", "start": "2019-11-01", "end": "2020-09-30",
+                "name_th": "ดัชนี S&P 500 ช่วงวิกฤตโควิด"},
+      "facts": [
+        "The World Health Organization declared COVID-19 a pandemic on 11 March 2020.",
+        "US market-wide circuit breakers halted trading four times in March 2020 (9, 12, 16 and 18 March).",
+        "The Federal Reserve cut its policy rate to near zero on 15 March 2020 and announced unlimited asset purchases on 23 March 2020.",
+        "The 2.2 trillion US dollar CARES Act was signed on 27 March 2020.",
+        "On 20 April 2020 the price of US oil futures (WTI) fell below zero, to minus 37.63 US dollars a barrel.",
+        "The S&P 500 was back at a record high by August 2020."
+      ]
+    },
+    {
+      "id": "japan-bubble-1990",
+      "name_th": "ฟองสบู่ญี่ปุ่น 1990",
+      "name_en": "Japanese asset price bubble burst, 1990",
+      "chart": {"symbol": "^N225", "start": "1988-01-01", "end": "1992-12-31",
+                "name_th": "ดัชนี Nikkei 225 ช่วงฟองสบู่แตก"},
+      "facts": [
+        "After the Plaza Accord of 1985 the yen rose strongly, and the Bank of Japan kept interest rates low.",
+        "Stock and land prices soared; it was said that the land under the Imperial Palace in Tokyo was worth more than all the real estate in California.",
+        "The Bank of Japan raised its discount rate from 2.5% in 1989 to 6% in August 1990.",
+        "The Nikkei 225 fell to 7,054.98 in March 2009.",
+        "The Nikkei 225 did not pass its December 1989 peak until February 2024, 34 years later.",
+        "The long stagnation that followed is called Japan's lost decades."
+      ]
+    },
+    {
+      "id": "oil-crisis-1973",
+      "name_th": "วิกฤตน้ำมันและตลาดหมี 1973-1974",
+      "name_en": "1973-1974 stock market crash and oil crisis",
+      "chart": {"symbol": "^GSPC", "start": "1972-06-01", "end": "1975-06-30",
+                "name_th": "ดัชนี S&P 500 ช่วงวิกฤตน้ำมัน"},
+      "facts": [
+        "In August 1971 President Nixon ended the US dollar's convertibility into gold, ending the Bretton Woods system.",
+        "In October 1973 Arab OPEC members began an oil embargo; the oil price roughly quadrupled, from about 3 to about 12 US dollars a barrel.",
+        "The popular Nifty Fifty growth stocks fell sharply.",
+        "US inflation rose above 12% in 1974, a mix of high inflation and weak growth called stagflation.",
+        "President Nixon resigned in August 1974 after the Watergate scandal."
+      ]
+    },
+    {
+      "id": "ltcm-1998",
+      "name_th": "รัสเซียผิดนัดชำระหนี้และการล่มสลายของ LTCM 1998",
+      "name_en": "1998 Russian default and the collapse of LTCM",
+      "chart": {"symbol": "^GSPC", "start": "1998-04-01", "end": "1999-01-31",
+                "name_th": "ดัชนี S&P 500 ช่วงวิกฤต LTCM"},
+      "facts": [
+        "Long-Term Capital Management (LTCM) was a hedge fund founded in 1994 by John Meriwether; its partners included Nobel laureates Myron Scholes and Robert Merton.",
+        "LTCM used very high leverage, borrowing more than 100 billion US dollars.",
+        "On 17 August 1998 Russia defaulted on its domestic debt and devalued the ruble.",
+        "In September 1998 the Federal Reserve Bank of New York organised a rescue of LTCM worth about 3.6 billion US dollars, paid by 14 banks and brokers.",
+        "The Federal Reserve cut interest rates three times in the autumn of 1998."
+      ]
+    },
+    {
+      "id": "china-2015",
+      "name_th": "หุ้นจีนร่วง 2015",
+      "name_en": "2015-2016 Chinese stock market crash",
+      "chart": {"symbol": "000001.SS", "start": "2014-10-01", "end": "2016-03-31",
+                "name_th": "ดัชนี Shanghai Composite ช่วงหุ้นจีนร่วง"},
+      "facts": [
+        "In 2014 and 2015 Chinese stocks rose quickly on a boom in margin lending, with millions of new retail investors.",
+        "In July 2015 trading in about half of all listed Chinese companies was suspended.",
+        "The government halted new IPOs, stopped big shareholders from selling, and had state-backed funds buy stocks.",
+        "On 11 August 2015 China devalued the yuan by about 2%.",
+        "On 24 August 2015 the Shanghai Composite fell 8.5% in one day.",
+        "A stock market circuit breaker started in January 2016 was suspended after four days."
+      ]
+    },
+    {
+      "id": "bear-market-2022",
+      "name_th": "ตลาดหมี 2022: เงินเฟ้อ ดอกเบี้ย และคริปโตล่ม",
+      "name_en": "2022 bear market: inflation, rate hikes and the crypto crash",
+      "chart": {"symbol": "^IXIC", "start": "2021-09-01", "end": "2023-03-31",
+                "name_th": "ดัชนี Nasdaq Composite ช่วงตลาดหมี 2022"},
+      "facts": [
+        "US consumer price inflation reached 9.1% in June 2022, the highest in about 40 years.",
+        "The Federal Reserve raised its policy rate seven times in 2022, from near zero to 4.25-4.50%.",
+        "The Terra/Luna cryptocurrency collapsed in May 2022.",
+        "The crypto exchange FTX filed for bankruptcy in November 2022.",
+        "Bitcoin fell from about 69,000 US dollars in November 2021 to around 16,000 US dollars by the end of 2022.",
+        "Meta's share price fell more than 70% from its peak."
+      ]
+    },
+    {
+      "id": "tulip-mania-1637",
+      "name_th": "ทิวลิปมาเนีย 1637",
+      "name_en": "Tulip mania in the Dutch Republic, 1637",
+      "chart": null,
+      "facts": [
+        "In the 1630s the Dutch Republic was rich from trade, and rare tulip bulbs became luxury items.",
+        "Traders bought and sold contracts for bulbs still in the ground, often in taverns.",
+        "Reported prices for the rarest bulbs, such as Semper Augustus, exceeded the price of a house in Amsterdam.",
+        "Prices collapsed in February 1637, when buyers stopped showing up at an auction in Haarlem.",
+        "Some modern historians argue the economic damage was smaller than the legend suggests."
+      ]
+    },
+    {
+      "id": "south-sea-1720",
+      "name_th": "ฟองสบู่ South Sea 1720",
+      "name_en": "South Sea Bubble, 1720",
+      "chart": null,
+      "facts": [
+        "The South Sea Company was a British company that took over part of the government's debt in exchange for trading rights in South America.",
+        "In 1720 its share price rose from about 128 pounds in January to about 1,000 pounds in the summer, then collapsed by the end of the year.",
+        "Parliament passed the Bubble Act in 1720 to stop new companies from raising money without a royal charter.",
+        "Isaac Newton is said to have lost a large sum in the bubble and to have said he could calculate the motions of the heavens but not the madness of people."
+      ]
+    }
+  ]
+}

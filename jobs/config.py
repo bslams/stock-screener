@@ -175,6 +175,27 @@ YOUTUBE_PRIVACY = _get("YOUTUBE_PRIVACY", "public")       # public / unlisted / 
 YOUTUBE_CATEGORY_ID = _get("YOUTUBE_CATEGORY_ID", "25")   # 25 News & Politics, 27 Education, 22 People & Blogs
 # on = YouTube's "altered or synthetic content" label (the voice is AI text-to-speech)
 YOUTUBE_SYNTHETIC = _get("YOUTUBE_SYNTHETIC", "off")
+# Weekly long video (jobs/story_video.py; .github/workflows/story_post.yml): a market crash
+# story of jobs/crash_stories.json, ~10-12 minutes, to YouTube's main Videos tab.
+STORY_VOICE = _get("STORY_VOICE", "th-TH-NiwatNeural")        # edge-tts voice (male); th-TH-PremwadeeNeural: female
+STORY_TTS_RATE = _get("STORY_TTS_RATE", "+0%")                # speaking speed, e.g. +10% / -5%
+# Every video's length: STORY_MIN_SECONDS..STORY_MAX_SECONDS (default 8-10 minutes). The AI is
+# asked for STORY_MIN_LETTERS-+15% letters; a short video then gets more scenes (deeper
+# explanations of the same checked facts and chart data), only then a slightly slower voice
+# (up to 8%); a long one loses scenes of its middle chapters. STORY_LETTERS_PER_SEC: the voice's speed.
+STORY_MIN_SECONDS = _get_int("STORY_MIN_SECONDS", 480)
+STORY_MAX_SECONDS = _get_int("STORY_MAX_SECONDS", 600)
+STORY_MIN_LETTERS = _get_int("STORY_MIN_LETTERS", 8000)
+STORY_LETTERS_PER_SEC = _get_float("STORY_LETTERS_PER_SEC", 14.2)
+STORY_PRIVACY = _get("STORY_PRIVACY", "")                     # public / unlisted / private; empty = YOUTUBE_PRIVACY
+STORY_CATEGORY_ID = _get("STORY_CATEGORY_ID", "27")           # 27 Education
+STORY_ALLOW_SA = _get("STORY_ALLOW_SA", "on")                 # off = no CC BY-SA pictures (public domain / CC0 / CC BY only)
+STORY_MUSIC_VOLUME = _get_float("STORY_MUSIC_VOLUME", 0.08)   # background music (jobs/assets/music/), under the voice
+STORY_TAGS = _get("STORY_TAGS", "ลงทุนยังไง,วิกฤตการเงิน,ประวัติศาสตร์การเงิน,ตลาดหุ้น,การลงทุน,market crash,financial history")
+PIXABAY_API_KEY = _get("PIXABAY_API_KEY", "")                 # optional: more pictures (pixabay.com/api/docs)
+# A contact (URL or email) in the User-Agent of picture downloads: Wikimedia refuses
+# automated downloads without one (its User-Agent policy). Empty = no Wikimedia pictures.
+STORY_CONTACT = _get("STORY_CONTACT", "")
 # Daily movers post (jobs/movers_post.py; .github/workflows/movers_post.yml via QStash):
 # the top gainers / losers of data/movers.json, with a reason from each stock's headlines.
 MOVERS_POST_TOP = _get_int("MOVERS_POST_TOP", 5)  # gainers and losers each (max 10)
@@ -331,6 +352,10 @@ CONCEPT_TAGS = _get("CONCEPT_TAGS", "#ความรู้การลงทุ
 CONCEPT_THREADS_TOPIC = _get("CONCEPT_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
 CONCEPT_VIDEO_SPEED = _get("CONCEPT_VIDEO_SPEED", "")  # empty: VIDEO_TTS_SPEED, default 1.5
 CONCEPTS_JSON = REPO_ROOT / "jobs" / "concepts.json"
+# Shopee affiliate link commented on every Facebook Reel right after it goes up (jobs/affiliate.py,
+# used by jobs/video_post.py): a random enabled product of jobs/shopee_links.json. "off" turns it off.
+SHOPEE_COMMENTS = _get("SHOPEE_COMMENTS", "on")
+SHOPEE_LINKS_JSON = REPO_ROOT / "jobs" / "shopee_links.json"
 
 INVESTING_RSS = _get("INVESTING_RSS", "https://www.investing.com/rss/news_25.rss")
 # NOTE: the old https://finance.yahoo.com/news/rssindex endpoint now returns 404.

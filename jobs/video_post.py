@@ -38,7 +38,7 @@ from typing import List, Optional, Tuple
 
 import requests
 
-from . import config, market_post as mp, market_video as mv, redis_store, tiktok_post as tt
+from . import affiliate, config, market_post as mp, market_video as mv, redis_store, tiktok_post as tt
 from . import youtube_post as yt
 from .fb_post import GRAPH_URL, _error
 
@@ -113,9 +113,11 @@ def _wait(video_id: str, what: str, most: int = 300) -> None:
 
 
 def post_reel(path: Path, description: str) -> str:
-    """Publish the Reel; its link. Raises when it fails."""
+    """Publish the Reel, then comment a Shopee affiliate link on it (jobs/affiliate.py;
+    a failed comment is only logged); its link. Raises when the Reel fails."""
     got = _upload("video_reels", path, video_state="PUBLISHED", description=description)
     _wait(got["video_id"], "Reel")
+    affiliate.comment_on(got["video_id"])
     return "https://www.facebook.com/reel/{}".format(got["video_id"])
 
 

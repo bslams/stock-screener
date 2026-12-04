@@ -41,7 +41,7 @@ import time
 import urllib.parse
 import webbrowser
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 import requests
 
@@ -139,29 +139,33 @@ def _tags(text: str):
 
 
 # --- Upload ----------------------------------------------------------------------
-def upload(video: Path, text: str, date_line: str, privacy: Optional[str] = None) -> str:
-    """Upload the video with the caption; its video id. Raises when it fails."""
+def upload_video(video: Path, video_title: str, desc: str, tags: List[str],
+                 privacy: Optional[str] = None, category: Optional[str] = None) -> str:
+    """Upload any video (a Short or a long one) with this title, description and
+    tags; its video id. The file is streamed, not read into memory. Raises when it fails."""
     token = access_token()
     privacy = privacy or config.YOUTUBE_PRIVACY or "public"
     meta = {
-        "snippet": {"title": title(text, date_line), "description": description(text),
-                    "tags": _tags(text), "categoryId": str(config.YOUTUBE_CATEGORY_ID),
+        "snippet": {"title": _clean(video_title)[:_TITLE_MAX], "description": description(desc),
+                    "tags": tags, "categoryId": str(category or config.YOUTUBE_CATEGORY_ID),
                     "defaultLanguage": "th", "defaultAudioLanguage": "th"},
         "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False,
                    "embeddable": True, "license": "youtube",
                    "containsSyntheticMedia": config.YOUTUBE_SYNTHETIC == "on"},
     }
-    data = video.read_bytes()
+    size = video.stat().st_size
     r = requests.post(UPLOAD_URL, timeout=60, json=meta,
                       params={"uploadType": "resumable", "part": "snippet,status"},
                       headers={"Authorization": "Bearer " + token,
                                "X-Upload-Content-Type": "video/mp4",
-                               "X-Upload-Content-Length": str(len(data))})
+                               "X-Upload-Content-Length": str(size)})
     where = r.headers.get("Location")
     if r.status_code != 200 or not where:
         raise RuntimeError("YouTube refused to start the upload: " + _error(r))
-    up = requests.put(where, data=data, timeout=900, headers={
-        "Authorization": "Bearer " + token, "Content-Type": "video/mp4"})
+    with open(video, "rb") as f:
+        up = requests.put(where, data=f, timeout=3600, headers={
+            "Authorization": "Bearer " + token, "Content-Type": "video/mp4",
+            "Content-Length": str(size)})
     got = up.json() if up.status_code in (200, 201) else {}
     if not got.get("id"):
         raise RuntimeError("the YouTube upload failed: " + _error(up))
@@ -173,6 +177,29 @@ def upload(video: Path, text: str, date_line: str, privacy: Optional[str] = None
         print("[youtube_post] YouTube made it private: the API project isn't audited yet "
               "(make it public in YouTube Studio, or ask Google for the audit)")
     return got["id"]
+
+
+def upload(video: Path, text: str, date_line: str, privacy: Optional[str] = None) -> str:
+    """Upload the video as a Short with the caption; its video id. Raises when it fails."""
+    return upload_video(video, title(text, date_line), text, _tags(text), privacy)
+
+
+def set_thumbnail(video_id: str, image: Path) -> bool:
+    """Set the video's thumbnail (JPEG or PNG, at most 2 MB). False (logged) when
+    YouTube refuses, e.g. a channel not yet verified for custom thumbnails."""
+    kind = "image/png" if image.suffix.lower() == ".png" else "image/jpeg"
+    try:
+        r = requests.post(UPLOAD_URL.replace("/videos", "/thumbnails/set"), timeout=120,
+                          params={"videoId": video_id}, data=image.read_bytes(),
+                          headers={"Authorization": "Bearer " + access_token(), "Content-Type": kind})
+    except (requests.RequestException, RuntimeError, OSError) as exc:
+        print("[youtube_post] thumbnail not set: {}".format(exc))
+        return False
+    if r.status_code != 200:
+        print("[youtube_post] thumbnail not set ({}); custom thumbnails need a phone-verified channel: "
+              "YouTube Studio -> Settings -> Channel -> Feature eligibility".format(_error(r)))
+        return False
+    return True
 
 
 def publish(video: Path, text: str, date_line: str) -> str:

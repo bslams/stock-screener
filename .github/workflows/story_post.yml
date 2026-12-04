@@ -1,0 +1,107 @@
+name: Story Video (YouTube, weekly market crash story)
+
+on:
+  # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
+  # starts late by minutes to hours). QStash calls the workflow_dispatch API
+  # every Saturday at 19:00 Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 0 19 * * 6
+  # To change the time, update the schedule in the Upstash console
+  # (QStash -> Schedules), not here.
+  # Tells the next story of jobs/crash_stories.json that isn't up yet as a long
+  # video (8-10 minutes, 1920x1080) and uploads it to YouTube's main Videos
+  # tab (jobs/story_video.py). Each story goes up once (a mark in Upstash Redis).
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "A given story id, e.g. black-monday-1987 (empty: the next one not up yet)"
+        type: string
+        required: false
+        default: ""
+      dry_run:
+        description: "Only make the video (download it from the run's artifacts), don't upload it"
+        type: boolean
+        required: false
+        default: false
+      force:
+        description: "Upload even if this story is already up"
+        type: boolean
+        required: false
+        default: false
+      privacy:
+        description: "YouTube privacy (default: STORY_PRIVACY, else YOUTUBE_PRIVACY)"
+        type: choice
+        options: [default, public, unlisted, private]
+        required: false
+        default: default
+
+permissions:
+  contents: read
+
+concurrency:
+  group: story-video
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r jobs/requirements.txt
+          # the runner has Google Chrome; ffmpeg from pip when the image has none
+          command -v ffmpeg >/dev/null || pip install imageio-ffmpeg
+
+      - name: Make the story video and upload it
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          # YouTube: OAuth client + the channel's refresh token (python -m jobs.youtube_post --authorize)
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
+          YOUTUBE_SYNTHETIC: ${{ vars.YOUTUBE_SYNTHETIC }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+          # pictures: Pixabay key (optional); a contact for Wikimedia's User-Agent policy
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          STORY_CONTACT: ${{ vars.STORY_CONTACT }}
+          # optional: voice, speed, length, privacy, category, music volume, tags
+          STORY_VOICE: ${{ vars.STORY_VOICE }}
+          STORY_TTS_RATE: ${{ vars.STORY_TTS_RATE }}
+          STORY_MIN_LETTERS: ${{ vars.STORY_MIN_LETTERS }}
+          STORY_MIN_SECONDS: ${{ vars.STORY_MIN_SECONDS }}
+          STORY_MAX_SECONDS: ${{ vars.STORY_MAX_SECONDS }}
+          STORY_PRIVACY: ${{ vars.STORY_PRIVACY }}
+          STORY_CATEGORY_ID: ${{ vars.STORY_CATEGORY_ID }}
+          STORY_ALLOW_SA: ${{ vars.STORY_ALLOW_SA }}
+          STORY_MUSIC_VOLUME: ${{ vars.STORY_MUSIC_VOLUME }}
+          STORY_TAGS: ${{ vars.STORY_TAGS }}
+          INPUT_STORY: ${{ inputs.story }}
+          INPUT_PRIVACY: ${{ inputs.privacy }}
+        run: |
+          args=""
+          [ -n "$INPUT_STORY" ] && args="$args --story $INPUT_STORY"
+          [ -n "$INPUT_PRIVACY" ] && [ "$INPUT_PRIVACY" != "default" ] && args="$args --privacy $INPUT_PRIVACY"
+          python -m jobs.story_video --out "$RUNNER_TEMP/story/story.mp4" $args \
+            ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ inputs.force && '--force' || '' }}
+
+      # the video, thumbnail and script, to check a dry run (or a failed upload)
+      - name: Keep the video for 7 days
+        if: ${{ inputs.dry_run || failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: story-video
+          path: ${{ runner.temp }}/story/
+          retention-days: 7
+          if-no-files-found: ignore

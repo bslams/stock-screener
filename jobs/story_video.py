@@ -1,0 +1,1368 @@
+"""Weekly long video: the story of a famous market crash, told in Thai (8-10
+minutes, 1920x1080), posted to YouTube's main Videos tab (not Shorts).
+
+Run by .github/workflows/story_post.yml once a week. Each run tells the next
+story of jobs/crash_stories.json that isn't up yet (a mark in Upstash Redis).
+
+How a video is made, all with free services:
+  - the script: Gemini (GEMINI_API_KEY), chapter by chapter, scene by scene. Its
+    numbers must come from the story's checked facts or from the chart's data;
+    a phrase with any other number is left out. A script that comes out short
+    gets more scenes: deeper explanations of the same facts and chart data and
+    of the financial terms (nothing new is made up), so every video is 8-10 minutes.
+  - the chart: the index around the crash, from Yahoo Finance daily closes (real
+    peak, low and fall).
+  - the voice: Microsoft Edge's Thai neural voice (edge-tts, no key; STORY_VOICE).
+    Not Gemini TTS: its 10 free requests a day go to the Shorts.
+  - the pictures: freely licensed photos from Wikimedia Commons and Openverse (no
+    key) and Pixabay (PIXABAY_API_KEY, optional); each credited on screen and in
+    the description. Never images from a web search.
+  - music (optional): a track from jobs/assets/music/ (e.g. from YouTube's Audio
+    Library), quietly under the voice.
+  - the video: headless Chrome draws each picture, chart, card and subtitle;
+    ffmpeg moves the pictures slowly (Ken Burns) and joins everything.
+Then: the thumbnail, chapters (timestamps) in the description, upload
+(jobs/youtube_post.py), the mark.
+
+Usage:
+    python -m jobs.story_video --dry-run                    # make the next story's video, don't upload
+    python -m jobs.story_video --dry-run --max-scenes 6     # quick test: a short cut of it
+    python -m jobs.story_video --story black-monday-1987    # a given story
+    python -m jobs.story_video --force                      # even when it is already up
+    python -m jobs.story_video --list                       # the stories and which are up
+"""
+import argparse
+import asyncio
+import html
+import json
+import math
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import wave
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+import numpy as np
+import requests
+
+from . import ai_news as ai, config, fetch_data as fd, market_video as mv, redis_store
+from . import youtube_post as yt
+
+WHO = "story_video"
+STORIES_JSON = Path(__file__).resolve().parent / "crash_stories.json"
+MUSIC_DIR = Path(__file__).resolve().parent / "assets" / "music"
+POSTED_KEY = "stock-screener:story-posted:"
+W, H = 1920, 1080
+SCALE = 1.25         # backgrounds drawn at 2400x1350: room for the 12% zoom, still sharp
+FPS = 25
+RATE = 24000         # the voice: 16-bit mono PCM at 24 kHz
+GAP = 0.35           # seconds of quiet after each scene
+CARD = 2.4           # seconds of a chapter's title card
+END_TAIL = 2.5       # seconds of the end card after its voice
+FADE = 0.3
+# Wikimedia's policy: automated clients give a contact (STORY_CONTACT: a URL or email);
+# without one its file server refuses downloads (HTTP 429) and pictures come from the others
+UA = {"User-Agent": "StoryVideoBot/1.0 ({}) python-requests".format(config.STORY_CONTACT or "no contact set")}
+
+_TH_BRAND = "ลงทุนยังไง · How To Invest"
+_TH_CHAPTER = "บทที่ {}"                                     # "chapter {}"
+_TH_FOLLOW = "กดติดตาม ลงทุนยังไง"                           # "follow ลงทุนยังไง"
+_TH_FOLLOW_SUB = "เล่าเรื่องวิกฤตการเงินครั้งสำคัญ ทุกสัปดาห์"      # "a big financial crisis told every week"
+_TH_END_SAY = ("ถ้าชอบเรื่องเล่าแบบนี้ กดติดตามช่องลงทุนยังไงไว้ได้เลยครับ "
+               "ทุกสัปดาห์เราจะเล่าวิกฤตการเงินครั้งสำคัญของโลกให้ฟัง "
+               "และอย่าลืมว่าข้อมูลในวิดีโอนี้เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุนครับ")
+_TH_DISCLAIMER = "วิดีโอนี้จัดทำเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"   # "for education, not investment advice"
+_TH_CONTENTS = "สารบัญ"                                            # "contents"
+_TH_THANKS = "ขอบคุณภาพจาก"                                        # "pictures courtesy of"
+_TH_DATA = "ข้อมูลกราฟ"                                            # "chart data"
+_TH_PEAK = "จุดสูงสุด"                                              # "peak"
+_TH_LOW = "จุดต่ำสุด"                                               # "low"
+_TH_SERIES = "เรื่องเล่าวิกฤตการเงิน"                                 # "financial crisis stories"
+
+
+def _log(msg: str) -> None:
+    print("[{}] {}".format(WHO, msg), flush=True)
+
+
+# ---------- the stories ----------
+
+def load_stories() -> List[Dict]:
+    return json.loads(STORIES_JSON.read_text(encoding="utf-8"))["stories"]
+
+
+def posted(story_id: str) -> Optional[Dict]:
+    return redis_store.get_json(POSTED_KEY + story_id)
+
+
+def pick(stories: List[Dict], wanted: Optional[str]) -> Optional[Dict]:
+    """The given story, else the first one not up yet (None: all are told)."""
+    if wanted:
+        for s in stories:
+            if s["id"] == wanted:
+                return s
+        raise ValueError("no story {} in {}".format(wanted, STORIES_JSON.name))
+    for s in stories:
+        if not posted(s["id"]):
+            return s
+    return None
+
+
+# ---------- the chart's data ----------
+
+def _epoch(d: str) -> int:
+    return int((datetime.fromisoformat(d) - datetime(1970, 1, 1)).total_seconds())
+
+
+def th_date(d: date) -> str:
+    return "{} {} {}".format(d.day, ai._TH_MONTHS[d.month - 1], d.year)
+
+
+def _fmt(v: float) -> str:
+    return "{:,.2f}".format(v)
+
+
+def chart_data(chart: Optional[Dict]) -> Optional[Dict]:
+    """Daily closes of the chart's symbol and range, with the peak, the low after it
+    and the fall; None when there is no chart or Yahoo gives nothing."""
+    if not chart:
+        return None
+    try:
+        r = fd._get(fd.CHART_URL.format(symbol=chart["symbol"]), headers=fd.HEADERS, timeout=30, params={
+            "period1": _epoch(chart["start"]), "period2": _epoch(chart["end"]) + 86400, "interval": "1d"})
+        res = ((r.json().get("chart") or {}).get("result") or [None])[0] or {}
+        closes = res["indicators"]["quote"][0]["close"]
+        pts = [((datetime(1970, 1, 1) + timedelta(seconds=t)).date(), float(c))
+               for t, c in zip(res.get("timestamp") or [], closes) if c]
+    except (requests.RequestException, ValueError, KeyError, IndexError, TypeError) as exc:
+        _log("no chart data for {} ({}); the video goes without a chart".format(chart["symbol"], exc))
+        return None
+    if len(pts) < 20:
+        _log("too little chart data for {}; the video goes without a chart".format(chart["symbol"]))
+        return None
+    # the crash: the biggest fall from a high to a later low (not the range's highest
+    # close, which can be after the recovery, e.g. 2020)
+    top, hi, lo, worst = 0, 0, 0, 0.0
+    for i, (_, v) in enumerate(pts):
+        if v > pts[top][1]:
+            top = i
+        if v / pts[top][1] - 1 < worst:
+            worst, hi, lo = v / pts[top][1] - 1, top, i
+    pct = worst * 100
+    # more true numbers for the story, all computed from the same closes
+    moves = [(pts[i][0], (pts[i][1] / pts[i - 1][1] - 1) * 100) for i in range(1, len(pts))]
+    regained = next((d for d, v in pts[lo:] if v >= pts[hi][1]), None)
+    return {"symbol": chart["symbol"], "name_th": chart["name_th"], "points": pts,
+            "peak": pts[hi], "low": pts[lo], "pct": pct, "last": pts[-1],
+            "days": (pts[lo][0] - pts[hi][0]).days, "worst_day": min(moves, key=lambda m: m[1]),
+            "best_day": max(moves, key=lambda m: m[1]), "rebound": (pts[-1][1] / pts[lo][1] - 1) * 100,
+            "regained": regained}
+
+
+def data_lines(data: Optional[Dict]) -> str:
+    """The chart's numbers for the AI: the only numbers it may say besides the facts."""
+    if not data:
+        return ""
+    (pd_, pv), (ld, lv), (ed, ev) = data["peak"], data["low"], data["last"]
+    lines = ["CHART DATA (Yahoo Finance, {}, daily closes; the chart shown is \"{}\"):".format(
+                 data["symbol"], data["name_th"]),
+             "- peak: {} on {}".format(_fmt(pv), pd_.isoformat()),
+             "- lowest close after the peak: {} on {}".format(_fmt(lv), ld.isoformat()),
+             "- fall from peak to low: {:.1f}%".format(data["pct"]),
+             "- from the peak to the low took {} days (about {})".format(
+                 data["days"], "1 month" if round(data["days"] / 30.4) <= 1
+                 else "{} months".format(round(data["days"] / 30.4))),
+             "- biggest one-day fall in the chart: {:.1f}% on {}".format(
+                 data["worst_day"][1], data["worst_day"][0].isoformat()),
+             "- biggest one-day rise in the chart: {:.1f}% on {}".format(
+                 data["best_day"][1], data["best_day"][0].isoformat()),
+             "- at the end of the chart ({}): {}, {:.1f}% above the low".format(
+                 ed.isoformat(), _fmt(ev), data["rebound"])]
+    lines.append("- it got back to the peak's level on {}".format(data["regained"].isoformat())
+                 if data["regained"] else
+                 "- by the end of the chart it had not got back to the peak's level")
+    return "\n".join(lines)
+
+
+# ---------- numbers the script may say ----------
+
+_NUM = re.compile(r"\d+(?:\.\d+)?")
+
+
+def _uncomma(s: str) -> str:
+    return re.sub(r"(?<=\d),(?=\d{3})", "", s)
+
+
+def allowed_numbers(text: str) -> set:
+    """Every number in the facts and data, also rounded (86.2 -> 86, 1565.15 -> 1565)."""
+    out = set()
+    for n in _NUM.findall(_uncomma(text)):
+        out.add(n)
+        if "." in n:
+            v = float(n)
+            out.update({n.split(".")[0], n.rstrip("0").rstrip("."), str(round(v)),
+                        "{:.1f}".format(v).rstrip("0").rstrip(".")})
+    return out
+
+
+def bad_numbers(text: str, allowed: set) -> List[str]:
+    """Numbers of `text` not in `allowed`; small whole numbers (1-12) and years
+    (1600-2035) are fine unless they are a percent."""
+    t, bad = _uncomma(text), []
+    for m in _NUM.finditer(t):
+        n = m.group()
+        if n in allowed:
+            continue
+        pct = re.match(r"\s*(?:%|เปอร์เซ็นต์)", t[m.end():])
+        if "." not in n and not pct and (int(n) <= 12 or 1600 <= int(n) <= 2035):
+            continue
+        bad.append(n)
+    return bad
+
+
+def check_say(say: str, allowed: set) -> str:
+    """The narration without the phrases (space-separated) that have a number not
+    in the facts or data."""
+    keep = []
+    for phrase in say.split(" "):
+        bad = bad_numbers(phrase, allowed)
+        if bad:
+            _log("left out (number {} not in the facts): {}".format(", ".join(bad), phrase[:80]))
+        else:
+            keep.append(phrase)
+    return " ".join(keep).strip()
+
+
+# ---------- the script ----------
+
+PROMPT = """You are the writer of "ลงทุนยังไง" (How To Invest), a Thai YouTube channel that tells
+the stories of famous market crashes as gripping documentaries.
+
+Write the full narration of one long video, in Thai, about: {name_en} ({name_th}).
+
+FACTS (checked; the only numbers you may say, besides years and the CHART DATA):
+{facts}
+{data}
+
+LENGTH: {lmin:,}-{lmax:,} Thai letters of narration in total (about {minutes} minutes spoken).
+This matters: a shorter script fails.
+
+STRUCTURE: 6 to 8 chapters, in this order:
+1. Hook (30-45 seconds): open on the most dramatic moment, then say what the viewer will learn.
+2. Background: the world and the mood before the crash; why people felt so sure.
+3. Warning signs that were missed.
+4. The crash itself, step by step where the facts allow.
+5. The human side: who won, who lost (only real, well-known people and events).
+6. Aftermath: how it ended and how long recovery took.
+7. Lessons for investors today: general lessons about risk, leverage, diversification,
+   emotions and time; no buy or sell advice.
+Each chapter has 4 to 9 scenes. Each scene is 150-350 Thai letters: one idea, about 10-25
+seconds spoken.
+
+STYLE: a documentary storyteller talking to the viewer; vivid but accurate; simple words;
+explain each financial term the first time it comes up. Male narrator: end some sentences
+with ครับ (not all). Thai writing: put a space between phrases every 5 to 15 words, never a
+long block without spaces. Write numbers as digits, percent as "เปอร์เซ็นต์", years in the
+Christian era as 4 digits (1997, never พ.ศ.). Never invent numbers, quotes, names or events
+that are not in the FACTS or widely known. No greeting, no channel name, no "subscribe"
+(the end card is added separately). No predictions, no buy or sell recommendations.
+
+{chart_rule}
+
+PICTURES: for each scene give "image": an English search phrase for a real photo (2-6
+words, concrete, e.g. "New York Stock Exchange 1929 crowd", "Bangkok skyline night",
+"worried trader stock screen"); "kind": "specific" when it names a real place, person,
+building or event, else "generic"; "image_alt": a broader generic phrase as a backup.
+
+Answer only with JSON:
+{{"title": "YouTube title in Thai, max 90 characters, specific and intriguing, true, no emoji",
+ "thumb": "2-5 punchy Thai words for the thumbnail",
+ "summary": "2-3 Thai sentences for the video description",
+ "tags": ["8-15 tags, Thai and English"],
+ "chapters": [{{"heading": "short Thai chapter name",
+   "scenes": [{{"say": "...", "image": "...", "image_alt": "...", "kind": "specific", "chart": false}}]}}]}}
+"""
+
+
+def _gemini(prompt: str) -> Tuple[Optional[Dict], Optional[str]]:
+    """(JSON answer, model) of the first model that answers, else (None, None)."""
+    key = config.GEMINI_API_KEY
+    if not key:
+        _log("GEMINI_API_KEY not set")
+        return None, None
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json",
+                                 "maxOutputTokens": 32768}}
+    for model in ai._model_chain(key):
+        for attempt in range(2):
+            try:
+                r = requests.post("{}/models/{}:generateContent".format(ai.GEMINI_URL, model),
+                                  headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                                  json=body, timeout=300)
+                if r.status_code != 200:
+                    raise RuntimeError("HTTP {}: {}".format(r.status_code, " ".join(r.text.split())[:200]))
+                cand = (r.json().get("candidates") or [{}])[0]
+                text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
+                text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+                return json.loads(text), model
+            except RuntimeError as exc:
+                _log("Gemini error ({}): {}".format(model, exc))
+                if str(exc).startswith(("HTTP 429", "HTTP 500", "HTTP 503")) and attempt == 0:
+                    time.sleep(20)
+                    continue
+                break
+            except (ValueError, requests.RequestException) as exc:
+                _log("Gemini failed ({}): {}".format(model, type(exc).__name__))
+                break
+    return None, None
+
+
+def _letters(s: str) -> int:
+    return len(re.sub(r"\s", "", s or ""))
+
+
+def _clean(s) -> str:
+    return re.sub(r"[*#_`]+", "", mv._plain(str(s or "")))
+
+
+def _script_letters(raw: Dict) -> int:
+    return sum(_letters(sc.get("say")) for ch in raw.get("chapters") or [] for sc in ch.get("scenes") or [])
+
+
+def write_script(story: Dict, data: Optional[Dict]) -> Optional[Dict]:
+    """The AI's script (one retry when it is far too short), else None. Its exact length
+    is fitted later (fit_length: more scenes when short, fewer when long)."""
+    lmin = config.STORY_MIN_LETTERS
+    # under ~3/4 of the minimum length (less ~50s of cards, end, pauses): ask again rather
+    # than lean on fit_length's added scenes for a big part of the video
+    floor = int((config.STORY_MIN_SECONDS - 50) * 0.75 * config.STORY_LETTERS_PER_SEC)
+    chart_rule = ('In chapter 4, exactly one scene has "chart": true. While it is on screen the chart '
+                  '"{}" is shown, so that scene walks the viewer through the CHART DATA: the peak, the '
+                  'low, the fall in percent, how long it took and the other CHART DATA lines.'.format(data["name_th"]) if data
+                  else 'No scene has "chart": true (there is no chart for this story).')
+    prompt = PROMPT.format(name_en=story["name_en"], name_th=story["name_th"],
+                           facts="\n".join("- " + f for f in story["facts"]), data=data_lines(data),
+                           lmin=lmin, lmax=int(lmin * 1.15), minutes="{}-{}".format(round(config.STORY_MIN_SECONDS / 60), round(config.STORY_MAX_SECONDS / 60)),
+                           chart_rule=chart_rule)
+    best, model = None, None
+    for attempt in range(2):
+        raw, m = _gemini(prompt)
+        if not isinstance(raw, dict) or not raw.get("chapters"):
+            continue
+        n = _script_letters(raw)
+        _log("script by {}: {} chapters, {:,} letters".format(m, len(raw["chapters"]), n))
+        if not best or n > _script_letters(best):
+            best, model = raw, m
+        if n >= floor:          # long enough: fit_length adds or trims scenes to the exact window
+            break
+        prompt += ("\n\nYour last script had only {:,} Thai letters. Write it again, at least {:,}: "
+                   "more scenes, more detail in each.".format(n, lmin))
+    if best:
+        best["model"] = model
+    return best
+
+
+REPAIR_PROMPT = """These scenes of a Thai documentary narration have numbers that are not in the FACTS
+or CHART DATA. Rewrite each scene in Thai: the same story, style and length, with a space between
+phrases, but only numbers from the FACTS or CHART DATA (years are fine). Where a number is not
+there, tell it without a number.
+
+FACTS:
+{facts}
+{data}
+
+SCENES: {scenes}
+
+Answer only with JSON: {{"scenes": [{{"i": 0, "say": "..."}}]}}"""
+
+
+def repair_numbers(says: List[str], story: Dict, data: Optional[Dict], allowed: set) -> List[str]:
+    """Scenes with a number not in the facts, rewritten by the AI (one request)."""
+    bad = [{"i": i, "say": s, "numbers": bad_numbers(s, allowed)} for i, s in enumerate(says)
+           if bad_numbers(s, allowed)]
+    if not bad:
+        return says
+    _log("{} scenes have numbers not in the facts; asking for a rewrite".format(len(bad)))
+    raw, _ = _gemini(REPAIR_PROMPT.format(facts="\n".join("- " + f for f in story["facts"]),
+                                          data=data_lines(data), scenes=json.dumps(bad, ensure_ascii=False)))
+    out = list(says)
+    for x in (raw or {}).get("scenes") or []:
+        try:
+            i, say = int(x["i"]), _clean(x["say"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if 0 <= i < len(out) and _letters(say) >= _letters(out[i]) * 0.6:
+            out[i] = say
+    return out
+
+
+def story_numbers(story: Dict, data: Optional[Dict]) -> set:
+    """The numbers the narration may say: the story's facts and the chart's data."""
+    return allowed_numbers(" ".join(story["facts"]) + "\n" + data_lines(data))
+
+
+def build_scenes(raw: Dict, story: Dict, data: Optional[Dict]) -> List[Dict]:
+    """The script as a list of scenes: a title card before each chapter after the
+    first, the chapter's scenes (numbers checked), the end card."""
+    allowed = story_numbers(story, data)
+    scenes, chart_at = [], None
+    chapters = [c for c in raw.get("chapters") or [] if isinstance(c, dict) and c.get("scenes")]
+    for ch in chapters:
+        ch["scenes"] = [sc for sc in ch["scenes"] if isinstance(sc, dict)]
+    flat = [sc for ch in chapters for sc in ch["scenes"]]
+    for sc, say in zip(flat, repair_numbers([_clean(sc.get("say")) for sc in flat], story, data, allowed)):
+        sc["say"] = say
+    for ci, ch in enumerate(chapters):
+        heading = _clean(ch.get("heading")) or story["name_th"]
+        first = len(scenes)
+        for sc in ch["scenes"]:
+            say = check_say(sc["say"], allowed)   # what is still wrong: the phrase is left out
+            if _letters(say) < 20:
+                continue
+            s = {"type": "say", "chapter": ci, "heading": heading, "say": say,
+                 "image": _clean(sc.get("image")), "image_alt": _clean(sc.get("image_alt")),
+                 "kind": "specific" if sc.get("kind") == "specific" else "generic"}
+            if data and sc.get("chart") and chart_at is None:
+                s["type"], chart_at = "chart", len(scenes)
+            scenes.append(s)
+        if len(scenes) > first and ci > 0:
+            scenes.insert(first, {"type": "card", "chapter": ci, "heading": heading, "say": ""})
+    if data and chart_at is None:   # no scene asked for it: the first scene of the middle chapter
+        mid = len(chapters) // 2
+        for s in scenes:
+            if s["chapter"] == mid and s["type"] == "say":
+                s["type"] = "chart"
+                break
+    last = scenes[-1]["chapter"] if scenes else 0
+    scenes.append({"type": "end", "chapter": last, "heading": scenes[-1]["heading"] if scenes else "",
+                   "say": _TH_END_SAY})
+    return scenes
+
+
+# ---------- the voice ----------
+
+def _decode(path: Path) -> np.ndarray:
+    """An audio file as 16-bit mono PCM at RATE."""
+    out = subprocess.run([mv._ffmpeg(), "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1",
+                          "-ar", str(RATE), "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(out, dtype="<i2")
+
+
+def _rate(extra: int = 0) -> str:
+    """STORY_TTS_RATE plus `extra` percent (negative = slower), as edge-tts wants it."""
+    m = re.match(r"\s*([+-]?\d+)\s*%", config.STORY_TTS_RATE or "")
+    return "{:+d}%".format((int(m.group(1)) if m else 0) + extra)
+
+
+_VOICED = [0]   # voice files made so far: each file gets a new name
+
+
+def voice(scenes: List[Dict], folder: Path, rate: Optional[str] = None, again: bool = False) -> None:
+    """Each scene's narration (edge-tts) as PCM in scene["pcm"]: the scenes that have none
+    yet, or all of them when `again` (another speed). Raises when a scene gets no audio
+    after three tries: a video with a missing part isn't posted."""
+    try:
+        import edge_tts
+    except ImportError:
+        raise RuntimeError("edge-tts is not installed (pip install -r jobs/requirements.txt)")
+    rate = rate or _rate()
+
+    async def one(text: str, path: Path) -> None:
+        await edge_tts.Communicate(text, config.STORY_VOICE, rate=rate).save(str(path))
+
+    todo = [(i, s) for i, s in enumerate(scenes) if s["say"] and (again or "pcm" not in s)]
+    for n, (i, s) in enumerate(todo):
+        _VOICED[0] += 1
+        path = folder / "voice{}.mp3".format(_VOICED[0])
+        for attempt in range(3):
+            try:
+                asyncio.run(one(s["say"], path))
+                s["pcm"] = mv._trim(_decode(path))
+                if len(s["pcm"]) > RATE // 2:
+                    break
+                raise RuntimeError("no audio")
+            except Exception as exc:  # noqa: BLE001 - network / service errors: retried
+                if attempt == 2:
+                    raise RuntimeError("edge-tts failed on scene {}: {}: {}".format(i, type(exc).__name__, exc))
+                time.sleep(5 * (attempt + 1))
+        if (n + 1) % 10 == 0:
+            _log("voice: {} of {} scenes".format(n + 1, len(todo)))
+
+
+def _droppable(scenes: List[Dict]) -> List[int]:
+    """Scenes that can go when the video is too long: in the middle chapters only (not the
+    hook, not the lessons), never a chapter's first scene or the chart."""
+    last = max((s["chapter"] for s in scenes if s["type"] != "end"), default=0)
+    out, seen = [], set()
+    for i, s in enumerate(scenes):
+        if s["type"] not in ("say", "chart"):
+            continue
+        first = s["chapter"] not in seen
+        seen.add(s["chapter"])
+        if s["type"] == "say" and not first and 0 < s["chapter"] < last:
+            out.append(i)
+    return out
+
+
+EXPAND_PROMPT = """Below is the Thai narration of a documentary video of "ลงทุนยังไง" (How To Invest)
+about {name_en} ({name_th}). It is about {short} seconds too short. Write {n} NEW scenes to add
+to it, each 200-350 Thai letters (about 15-25 seconds spoken), in the same style: a male
+documentary storyteller, simple words, a space between phrases every 5 to 15 words, some
+sentences ending with ครับ. IMPORTANT: like the narration below, put a space between Thai
+phrases every 5 to 15 words; never a long block without spaces.
+
+Everything in a new scene must be 100% true. A new scene may only:
+- explain a FACT or a CHART DATA line more deeply: how it worked, why it happened, what it
+  meant for ordinary people, companies and investors at the time;
+- explain a financial term of this story in simple words (e.g. bubble, leverage, margin call,
+  currency peg, short selling, panic selling, bank run, interest rates, recession, index);
+- give a clearly hypothetical example that starts with "สมมติว่า", to make the story easy to
+  feel, with no numbers or only numbers from the FACTS or CHART DATA;
+- draw a general, timeless lesson for investors from what the FACTS show (no buy or sell advice).
+Never add an event, person, company, place, date, quote or number that is not in the FACTS or
+CHART DATA. Don't repeat what a scene already says; each new scene adds something useful.
+Numbers as digits, percent as "เปอร์เซ็นต์", years as 4 digits (Christian era). No greeting,
+no channel name, no "subscribe".
+
+FACTS (checked; the only numbers you may say, besides years and the CHART DATA):
+{facts}
+{data}
+
+THE NARRATION NOW (n: the scene's number, chapter: its chapter):
+{scenes}
+
+Put each new scene where it fits the story best: "after" is the number n of the scene it
+follows (any scene except those of the first chapter, the hook).
+
+Answer only with JSON:
+{{"scenes": [{{"after": 12, "say": "...", "image": "English photo search phrase, 2-6 concrete words",
+  "image_alt": "a broader generic phrase", "kind": "generic"}}]}}"""
+
+
+def expand(scenes: List[Dict], story: Dict, data: Optional[Dict], short: float) -> int:
+    """`short` seconds more narration: new scenes from the AI (deeper explanations of the
+    same facts and chart data, terms, hypothetical examples; numbers checked), each put
+    after the scene it follows. The number of scenes added (not voiced yet)."""
+    told = [(i, s) for i, s in enumerate(scenes) if s["type"] in ("say", "chart")]
+    if not told:
+        return 0
+    # new scenes come out shorter than asked: ask for enough at ~200 letters each (too many
+    # is fine, fit_length trims)
+    n = min(24, int(short * config.STORY_LETTERS_PER_SEC / 200) + 2)
+    _log("asking for {} more scenes (about {:.0f}s short)".format(n, short))
+    raw, _ = _gemini(EXPAND_PROMPT.format(
+        name_en=story["name_en"], name_th=story["name_th"], short=int(round(short)), n=n,
+        facts="\n".join("- " + f for f in story["facts"]), data=data_lines(data),
+        scenes=json.dumps([{"n": k, "chapter": s["heading"], "say": s["say"]} for k, (_, s) in enumerate(told)],
+                          ensure_ascii=False, indent=0)))
+    new = []
+    for x in (raw or {}).get("scenes") or []:
+        try:
+            k, say = int(x["after"]), re.sub(r"ครับ(?=\S)", "ครับ ", _clean(x["say"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if 0 <= k < len(told) and told[k][1]["chapter"] > 0 and _letters(say) >= 100:
+            new.append((told[k][0], x, say))
+    allowed = story_numbers(story, data)
+    fixed = repair_numbers([say for _, _, say in new], story, data, allowed)
+    known = {s["say"] for s in scenes}
+    added = letters = 0
+    # from the back, so the places of the scenes before stay right; the same place keeps
+    # the AI's order
+    groups = {}
+    for (at, x, _), say in zip(new, fixed):
+        groups.setdefault(at, []).append((x, say))
+    for at in sorted(groups, reverse=True):
+        anchor = scenes[at]
+        for x, say in reversed(groups[at]):
+            say = check_say(say, allowed)
+            if _letters(say) < 100 or say in known:
+                continue
+            scenes.insert(at + 1, {"type": "say", "chapter": anchor["chapter"], "heading": anchor["heading"],
+                                   "say": say, "image": _clean(x.get("image")),
+                                   "image_alt": _clean(x.get("image_alt")),
+                                   "kind": "specific" if x.get("kind") == "specific" else "generic",
+                                   "added": True})
+            known.add(say)
+            added += 1
+            letters += _letters(say)
+    _log("{} scenes added, {:,} letters".format(added, letters))
+    return added
+
+
+def fit_length(scenes: List[Dict], folder: Path, story: Dict, data: Optional[Dict]) -> float:
+    """Bring the video into STORY_MIN_SECONDS..STORY_MAX_SECONDS (default 8-10 minutes):
+    too short -> more scenes (expand, up to two rounds), only then the voice up to 8%
+    slower; too long -> scenes of the middle chapters left out (the one that fixes it
+    with the least cut). The length; raises when it can't be brought into the window."""
+    lo, hi = config.STORY_MIN_SECONDS, config.STORY_MAX_SECONDS
+    total = timeline(scenes)
+    for _ in range(2):
+        if total >= lo:
+            break
+        _log("{} is under {}: more scenes".format(_stamp(total), _stamp(lo)))
+        if not expand(scenes, story, data, (lo + hi) / 2 - total):
+            continue
+        voice(scenes, folder)            # only the new scenes
+        total = timeline(scenes)
+    if total < lo and total * 1.08 >= lo:
+        slower = (lo + 5) / total                               # how much longer it must get
+        extra = -math.ceil((1 - 1 / slower) * 100)              # edge-tts: -5% = 5% slower
+        _log("{} is under {}: the voice again at {}".format(_stamp(total), _stamp(lo), _rate(extra)))
+        voice(scenes, folder, _rate(extra), again=True)
+        total = timeline(scenes)
+    while total > hi:
+        over = total - (lo + hi) / 2
+        cands = _droppable(scenes)
+        if not cands:
+            break
+        # from the chapter with the most scenes left, so no chapter is gutted
+        count = {}
+        for s in scenes:
+            if s["type"] in ("say", "chart"):
+                count[s["chapter"]] = count.get(s["chapter"], 0) + 1
+        top = max(count.get(scenes[i]["chapter"], 0) for i in cands)
+        cands = [i for i in cands if count.get(scenes[i]["chapter"], 0) == top]
+        enough = [i for i in cands if scenes[i]["len"] >= total - hi]
+        # the shortest scene that fixes it, else the longest (then again)
+        i = min(enough, key=lambda k: abs(scenes[k]["len"] - over)) if enough \
+            else max(cands, key=lambda k: scenes[k]["len"])
+        _log("{} is over {}: left out \"{}...\" ({:.0f}s)".format(
+            _stamp(total), _stamp(hi), scenes[i]["say"][:40], scenes[i]["len"]))
+        scenes.pop(i)
+        total = timeline(scenes)
+    if not lo <= total <= hi:
+        # every video must be in the window: rather no video this run than a wrong one
+        raise RuntimeError("the video would be {}, outside {}-{}; "
+                           "nothing made, run it again".format(_stamp(total), _stamp(lo), _stamp(hi)))
+    _log("length {} (target {}-{})".format(_stamp(total), _stamp(lo), _stamp(hi)))
+    return total
+
+
+def timeline(scenes: List[Dict]) -> float:
+    """Each scene's start and length (seconds); the total."""
+    t = 0.0
+    for s in scenes:
+        if s["type"] == "card":
+            s["len"] = CARD
+        else:
+            s["len"] = len(s["pcm"]) / RATE + (END_TAIL if s["type"] == "end" else GAP)
+        s["start"] = t
+        t += s["len"]
+    return t
+
+
+def write_voice(scenes: List[Dict], path: Path) -> None:
+    parts = []
+    for s in scenes:
+        pcm = s.get("pcm")
+        n = int(round(s["len"] * RATE))
+        clip = np.zeros(n, dtype="<i2")
+        if pcm is not None:
+            clip[:min(n, len(pcm))] = pcm[:n]
+        parts.append(clip)
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes(np.concatenate(parts).tobytes())
+
+
+# ---------- the pictures ----------
+
+_STOP = {"the", "and", "with", "for", "from", "photo", "image", "picture", "stock", "old", "of", "in"}
+
+
+def _words(q: str) -> List[str]:
+    return [w for w in re.findall(r"[a-z0-9]+", q.lower()) if len(w) > 2 and w not in _STOP]
+
+
+def _relevant(text: str, q: str) -> bool:
+    """At least half of the query's words are in the file's title / description."""
+    ws, text = _words(q), text.lower()
+    return not ws or sum(w in text for w in ws) >= max(1, (len(ws) + 1) // 2)
+
+
+def _license(name: str) -> Optional[str]:
+    """The license's short name when it allows use in a video (credit given), else None."""
+    n = re.sub(r"[-_]", " ", (name or "").lower()).strip()
+    if not n:
+        return None
+    if "public domain" in n or n.startswith(("pd", "cc0", "cc zero")) or n in ("no restrictions", "pdm"):
+        return "Public domain" if "cc0" not in n else "CC0"
+    words = n.split()
+    if "nc" in words or "nd" in words:
+        return None
+    if n.startswith(("cc by", "by")):
+        if "sa" in words and config.STORY_ALLOW_SA != "on":
+            return None
+        return name.upper().replace("CC-", "CC ") if not name.lower().startswith("cc") else name
+    return None
+
+
+def _strip_html(s: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+
+def wikimedia(q: str) -> List[Dict]:
+    try:
+        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
+            "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+            "gsrsearch": "{} filetype:bitmap".format(q), "gsrlimit": 15, "prop": "imageinfo",
+            "iiprop": "url|extmetadata|size|mime", "iiurlwidth": int(W * SCALE)})
+        pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    except (requests.RequestException, ValueError):
+        return []
+    out = []
+    for p in pages:
+        ii = (p.get("imageinfo") or [{}])[0]
+        md = ii.get("extmetadata") or {}
+        lic = _license((md.get("LicenseShortName") or {}).get("value", ""))
+        if not lic or ii.get("mime") not in ("image/jpeg", "image/png"):
+            continue
+        if (ii.get("width") or 0) < 900 or (ii.get("height") or 0) < 500:
+            continue
+        title = p.get("title", "").replace("File:", "")
+        desc = _strip_html((md.get("ImageDescription") or {}).get("value", ""))
+        if not _relevant(title + " " + desc, q):
+            continue
+        out.append({"url": ii.get("thumburl") or ii.get("url"), "page": ii.get("descriptionurl", ""),
+                    "author": _strip_html((md.get("Artist") or {}).get("value", ""))[:60] or "Unknown",
+                    "title": title.rsplit(".", 1)[0][:70], "license": lic, "source": "Wikimedia Commons",
+                    "aspect": ii["width"] / ii["height"]})
+    return out
+
+
+def openverse(q: str) -> List[Dict]:
+    try:
+        r = requests.get("https://api.openverse.org/v1/images/", headers=UA, timeout=30, params={
+            "q": q, "license_type": "commercial,modification", "page_size": 12, "size": "large",
+            "mature": "false"})
+        results = (r.json().get("results") or []) if r.status_code == 200 else []
+    except (requests.RequestException, ValueError):
+        return []
+    out = []
+    for x in results:
+        code = (x.get("license") or "").lower()
+        lic = _license("cc0" if code == "cc0" else "public domain" if code == "pdm"
+                       else "CC {} {}".format(code.upper(), x.get("license_version") or ""))
+        if not lic or not x.get("url") or not x.get("width") or not x.get("height"):
+            continue
+        if x["width"] < 900 or x["height"] < 500:
+            continue
+        if not _relevant("{} {}".format(x.get("title") or "", " ".join(t.get("name", "") for t in x.get("tags") or [])), q):
+            continue
+        out.append({"url": x["url"], "page": x.get("foreign_landing_url") or "", "license": lic.strip(),
+                    "author": (x.get("creator") or "Unknown")[:60], "title": (x.get("title") or "")[:70],
+                    "source": "Openverse / {}".format(x.get("source") or "?"), "aspect": x["width"] / x["height"]})
+    return out
+
+
+def pixabay(q: str) -> List[Dict]:
+    if not config.PIXABAY_API_KEY:
+        return []
+    try:
+        r = requests.get("https://pixabay.com/api/", timeout=30, params={
+            "key": config.PIXABAY_API_KEY, "q": q[:100], "image_type": "photo", "orientation": "horizontal",
+            "min_width": 1600, "safesearch": "true", "per_page": 12})
+        hits = (r.json().get("hits") or []) if r.status_code == 200 else []
+    except (requests.RequestException, ValueError):
+        return []
+    # Pixabay's search is loose ("trader panic phone" -> a man drinking whiskey): half of
+    # the query's words must be in its tags, as for the other sources
+    return [{"url": h["largeImageURL"], "page": h.get("pageURL", ""), "license": "Pixabay License",
+             "author": h.get("user") or "Pixabay", "title": "", "source": "Pixabay",
+             "aspect": (h.get("imageWidth") or 16) / (h.get("imageHeight") or 9)} for h in hits
+            if h.get("largeImageURL") and _relevant(h.get("tags") or "", q)]
+
+
+def _download(url: str, path: Path) -> bool:
+    try:
+        r = requests.get(url, headers=UA, timeout=60)
+    except requests.RequestException:
+        return False
+    if r.status_code != 200 or not r.headers.get("Content-Type", "").startswith("image/") \
+            or len(r.content) > 25 * 1024 * 1024:
+        return False
+    path.write_bytes(r.content)
+    return True
+
+
+def find_image(scene: Dict, used: set, path: Path) -> Optional[Dict]:
+    """A freely licensed picture for the scene, downloaded to `path` (not one used
+    before in this video); None when every source comes up empty."""
+    order = (wikimedia, openverse, pixabay) if scene["kind"] == "specific" else (pixabay, wikimedia, openverse)
+    for q in [x for x in (scene.get("image"), scene.get("image_alt")) if x]:
+        for source in order:
+            for cand in source(q):
+                key = cand["page"] or cand["url"]
+                if key in used:
+                    continue
+                if _download(cand["url"], path):
+                    used.add(key)
+                    cand["path"] = path
+                    return cand
+    return None
+
+
+def pictures(scenes: List[Dict], folder: Path) -> None:
+    """scene["pic"] for each narrated scene; a scene without one reuses the last
+    picture (its motion differs), or gets a plain card when there is none yet."""
+    used, last, found = set(), None, 0
+    for i, s in enumerate(scenes):
+        if s["type"] != "say":
+            continue
+        pic = find_image(s, used, folder / "img{}".format(i))
+        if pic:
+            found += 1
+            last = pic
+        s["pic"] = pic or last
+    n = sum(1 for s in scenes if s["type"] == "say")
+    _log("pictures: {} found for {} scenes".format(found, n))
+
+
+# ---------- the frames (headless Chrome) ----------
+
+def _faces() -> str:
+    return "".join("@font-face{{font-family:K;src:url('{}');font-weight:{}}}".format(
+        (mv._FONTS / "Kanit-{}.ttf".format(n)).as_uri(), w)
+        for n, w in (("Regular", 400), ("Medium", 500), ("SemiBold", 600), ("Bold", 700)))
+
+
+def _page(body: str, css: str, w: int = W, h: int = H, transparent: bool = False) -> str:
+    bg = "transparent" if transparent else "#050d22"
+    return ('<!doctype html><html><head><meta charset="utf-8"><style>{}*{{box-sizing:border-box;margin:0;padding:0}}'
+            'html,body{{width:{}px;height:{}px;overflow:hidden;background:{};font-family:K,sans-serif;color:#eef3ff}}'
+            '{}</style></head><body>{}</body></html>').format(_faces(), w, h, bg, css, body)
+
+
+_GRADIENT = ("background:radial-gradient(1200px 800px at 85% -10%,#1e4fd8 0%,rgba(30,79,216,0) 60%),"
+             "radial-gradient(1000px 900px at -10% 110%,#0c7c74 0%,rgba(12,124,116,0) 58%),"
+             "linear-gradient(180deg,#081633 0%,#050d22 100%)")
+
+
+def bg_picture(pic: Optional[Dict], heading: str) -> str:
+    """A picture filling the frame; one of another shape sits on a blurred copy of itself."""
+    if not pic:
+        return _page('<div class="t">{}</div>'.format(html.escape(heading)),
+                     "body{" + _GRADIENT + "}.t{position:absolute;inset:0;display:flex;align-items:center;"
+                     "justify-content:center;font-size:84px;font-weight:700;padding:0 160px;text-align:center}")
+    src = Path(pic["path"]).as_uri()
+    if 1.45 <= pic.get("aspect", 1.78) <= 2.1:
+        return _page('<img class="full" src="{}">'.format(src),
+                     ".full{width:100%;height:100%;object-fit:cover}")
+    return _page('<img class="blur" src="{0}"><img class="mid" src="{0}">'.format(src),
+                 ".blur{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);"
+                 "object-fit:cover;filter:blur(40px) brightness(.45)}"
+                 ".mid{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;object-fit:contain;"
+                 "box-shadow:0 0 80px rgba(0,0,0,.6)}")
+
+
+def bg_card(n: int, heading: str) -> str:
+    return _page('<div class="w"><div class="n">{}</div><div class="h">{}</div><div class="b">{}</div></div>'.format(
+        html.escape(_TH_CHAPTER.format(n)), html.escape(heading), html.escape(_TH_BRAND)),
+        "body{" + _GRADIENT + "}.w{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;"
+        "justify-content:center;text-align:center;padding:0 160px}"
+        ".n{font-size:40px;font-weight:600;color:#081633;background:#ffd43b;border-radius:40px;padding:6px 34px}"
+        ".h{font-size:96px;font-weight:700;margin-top:34px;line-height:1.25}"
+        ".b{position:absolute;bottom:70px;font-size:30px;color:#9fb4e6}")
+
+
+def bg_end() -> str:
+    logo = '<img src="{}">'.format(mv._LOGO.as_uri()) if mv._LOGO.exists() else ""
+    return _page('<div class="w">{}<div class="t">{}</div><div class="s">{}</div><div class="d">{}</div></div>'.format(
+        logo, html.escape(_TH_FOLLOW), html.escape(_TH_FOLLOW_SUB), html.escape(_TH_DISCLAIMER)),
+        "body{" + _GRADIENT + "}.w{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;"
+        "justify-content:center}img{width:360px;height:360px;filter:drop-shadow(0 0 60px rgba(255,190,60,.35))}"
+        ".t{font-size:80px;font-weight:700;margin-top:40px}.s{font-size:40px;color:#c6d3f5;margin-top:10px}"
+        ".d{font-size:28px;color:#8fa3d6;margin-top:50px}")
+
+
+def bg_chart(data: Dict) -> str:
+    """The index around the crash: line, peak, low and the fall, from Yahoo's closes."""
+    pts = data["points"]
+    step = max(1, len(pts) // 600)
+    pts = pts[::step] + ([pts[-1]] if (len(pts) - 1) % step else [])
+    x0, x1, y0, y1 = 150, 1790, 250, 880
+    vmin, vmax = min(v for _, v in pts), max(v for _, v in pts)
+    pad = (vmax - vmin) * 0.08
+    vmin, vmax = vmin - pad, vmax + pad
+    d0, d1 = pts[0][0].toordinal(), pts[-1][0].toordinal()
+
+    def xy(d: date, v: float) -> Tuple[float, float]:
+        return (x0 + (d.toordinal() - d0) / max(1, d1 - d0) * (x1 - x0), y1 - (v - vmin) / (vmax - vmin) * (y1 - y0))
+
+    line = " ".join("{:.1f},{:.1f}".format(*xy(d, v)) for d, v in pts)
+    area = "{:.1f},{} {} {:.1f},{}".format(x0, y1, line, x1, y1)
+    grid = []
+    for k in range(5):
+        v = vmin + (vmax - vmin) * k / 4
+        y = y1 - (y1 - y0) * k / 4
+        grid.append('<line x1="{}" x2="{}" y1="{:.0f}" y2="{:.0f}" class="g"/><text x="{}" y="{:.0f}" class="ax" '
+                    'text-anchor="end">{}</text>'.format(x0, x1, y, y, x0 - 16, y + 9, "{:,.0f}".format(v)))
+    months = (d1 - d0) / 30.4
+    every = 1 if months <= 15 else 3 if months <= 30 else 12
+    d = date(pts[0][0].year, pts[0][0].month, 1)
+    while d.toordinal() <= d1:
+        if d.toordinal() >= d0 and (d.month - 1) % every == 0:
+            x = xy(d, vmin)[0]
+            label = str(d.year) if every == 12 else "{} {}".format(ai._TH_MONTHS[d.month - 1], str(d.year)[2:])
+            grid.append('<line x1="{0:.0f}" x2="{0:.0f}" y1="{1}" y2="{2}" class="g"/><text x="{0:.0f}" y="{3}" '
+                        'class="ax" text-anchor="middle">{4}</text>'.format(x, y0, y1, y1 + 44, label))
+        d = date(d.year + (d.month == 12), d.month % 12 + 1, 1)
+    (pd_, pv), (ld, lv) = data["peak"], data["low"]
+    px, py = xy(pd_, pv)
+    lx, ly = xy(ld, lv)
+
+    def label(x, y, head, val, when, beside):
+        anchor = "start" if x < (x0 + x1) / 2 else "end"
+        dx = (34 if anchor == "start" else -34) if beside else (22 if anchor == "start" else -22)
+        y = y - 8 if beside else y - 64
+        return ('<text x="{x:.0f}" y="{y:.0f}" text-anchor="{a}" class="lh">{h} {v}</text>'
+                '<text x="{x:.0f}" y="{y2:.0f}" text-anchor="{a}" class="ld">{w}</text>').format(
+            x=x + dx, y=y, y2=y + 36, a=anchor, h=html.escape(head), v=_fmt(val), w=html.escape(th_date(when)))
+
+    # the fall's big number: the free spot (no line, no label under it) nearest the fall's middle
+    xys = [xy(d, v) for d, v in pts]
+    dots = []
+    for (ax, ay), (bx, by) in zip(xys, xys[1:]):
+        n = max(1, int(max(abs(bx - ax), abs(by - ay)) / 8))
+        dots += [(ax + (bx - ax) * k / n, ay + (by - ay) * k / n) for k in range(n)]
+    taken = [(px - 340, py - 110, px + 340, py - 10), (lx - 420, ly - 50, lx + 420, ly + 40)]
+    bw, bh = 400, 110                     # the number's box (96px text)
+    cx, cy = (px + lx) / 2, (py + ly) / 2
+    mx, my, best = cx, y0 + 60, None
+    for gx in range(int(x0 + bw / 2), int(x1 - bw / 2), 40):
+        for gy in range(int(y0 + bh / 2), int(y1 - bh / 2), 30):
+            box = (gx - bw / 2, gy - bh / 2, gx + bw / 2, gy + bh / 2)
+            if any(box[0] < x < box[2] and box[1] - 20 < y < box[3] + 20 for x, y in dots):
+                continue
+            if any(box[0] < t[2] and t[0] < box[2] and box[1] < t[3] and t[1] < box[3] for t in taken):
+                continue
+            dist = (gx - cx) ** 2 + (gy - cy) ** 2
+            if best is None or dist < best:
+                best, mx, my = dist, gx, gy + 34     # text baseline
+    svg = ('<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
+           '<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6" '
+           'stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></linearGradient></defs>'
+           '{grid}<polygon points="{area}" fill="url(#f)"/><polyline points="{line}" fill="none" stroke="#7fb2ff" '
+           'stroke-width="4" stroke-linejoin="round"/>'
+           '<line x1="{px:.0f}" y1="{py:.0f}" x2="{lx:.0f}" y2="{ly:.0f}" stroke="#ff5a5a" stroke-width="3" '
+           'stroke-dasharray="10 8"/>'
+           '<circle cx="{px:.0f}" cy="{py:.0f}" r="12" fill="#ffd43b"/><circle cx="{lx:.0f}" cy="{ly:.0f}" r="12" '
+           'fill="#ff5a5a"/>{lp}{ll}'
+           '<text x="{mx:.0f}" y="{my:.0f}" text-anchor="middle" class="pct">{pct:.1f}%</text></svg>').format(
+        w=W, h=H, grid="".join(grid), area=area, line=line, px=px, py=py, lx=lx, ly=ly,
+        lp=label(px, py, _TH_PEAK, pv, pd_, False), ll=label(lx, ly, _TH_LOW, lv, ld, True),
+        mx=mx, my=my, pct=data["pct"])
+    return _page('<div class="t">{}</div>{}<div class="src">{}: Yahoo Finance ({})</div>'.format(
+        html.escape(data["name_th"]), svg, _TH_DATA, html.escape(data["symbol"])),
+        "body{" + _GRADIENT + "}svg{position:absolute;inset:0}.t{position:absolute;left:150px;top:120px;font-size:52px;"
+        "font-weight:700}.src{position:absolute;right:130px;bottom:40px;font-size:24px;color:#8fa3d6}"
+        ".g{stroke:rgba(255,255,255,.12);stroke-width:2}.ax{fill:#9fb4e6;font-size:26px;font-family:K}"
+        ".lh{fill:#fff;font-size:34px;font-weight:600;font-family:K}.ld{fill:#c6d3f5;font-size:26px;font-family:K}"
+        ".pct{fill:#ff6b6b;font-size:96px;font-weight:700;font-family:K;paint-order:stroke;stroke:#050d22;"
+        "stroke-width:10px}")
+
+
+def overlay(heading: str, text: str, credit: str) -> str:
+    """What sits still over the moving picture: the chapter, the brand, the subtitle, the credit."""
+    sub = '<div class="sub"><span>{}</span></div>'.format(html.escape(text)) if text else ""
+    cr = '<div class="cr">{}</div>'.format(html.escape(credit)) if credit else ""
+    return _page('<div class="ch">{}</div><div class="br">{}</div>{}{}'.format(
+        html.escape(heading), html.escape(_TH_BRAND), sub, cr),
+        ".ch{position:absolute;left:56px;top:44px;font-size:28px;font-weight:600;color:#081633;background:#ffd43b;"
+        "border-radius:30px;padding:4px 22px;box-shadow:0 4px 20px rgba(0,0,0,.35)}"
+        ".br{position:absolute;right:56px;top:48px;font-size:26px;font-weight:500;color:rgba(255,255,255,.8);"
+        "text-shadow:0 2px 8px rgba(0,0,0,.8)}"
+        ".sub{position:absolute;left:180px;right:180px;bottom:84px;text-align:center}"
+        ".sub span{display:inline;font-size:46px;font-weight:500;line-height:1.55;color:#fff;"
+        "background:rgba(5,13,34,.72);padding:6px 22px;border-radius:12px;-webkit-box-decoration-break:clone;"
+        "box-decoration-break:clone}"
+        ".cr{position:absolute;right:24px;bottom:18px;font-size:17px;color:rgba(255,255,255,.75);"
+        "text-shadow:0 1px 4px #000;max-width:900px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+        transparent=True)
+
+
+def thumbnail_page(pic: Optional[Dict], text: str, data: Optional[Dict], year: str, badge_text: str = "") -> str:
+    img = ('<img class="bg" src="{}">'.format(Path(pic["path"]).as_uri()) if pic else "")
+    badge_text = badge_text or ("{:.0f}%".format(data["pct"]) if data else "")
+    badge = '<div class="pct">{}</div>'.format(html.escape(badge_text)) if badge_text else ""
+    return _page('{}<div class="shade"></div><div class="yr">{}</div><div class="t">{}</div>{}<div class="br">{}</div>'.format(
+        img, html.escape(year), html.escape(text), badge, html.escape(_TH_BRAND)),
+        "body{" + _GRADIENT + "}.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}"
+        ".shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,13,34,.95) 0%,rgba(5,13,34,.75) 45%,"
+        "rgba(5,13,34,.1) 100%)}.yr{position:absolute;left:56px;top:48px;font-size:44px;font-weight:700;color:#081633;"
+        "background:#ffd43b;border-radius:14px;padding:0 20px}"
+        ".t{position:absolute;left:56px;top:150px;width:880px;font-size:88px;font-weight:700;line-height:1.15;"
+        "color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.8)}"
+        ".pct{position:absolute;right:50px;bottom:60px;font-size:120px;font-weight:700;color:#fff;background:#e03131;"
+        "border-radius:20px;padding:0 26px;transform:rotate(-4deg);box-shadow:0 10px 40px rgba(0,0,0,.5)}"
+        ".br{position:absolute;left:56px;bottom:40px;font-size:30px;color:#c6d3f5}", w=1280, h=720)
+
+
+def _shoot(job: Tuple[str, Path, int, int, float, bool]) -> Path:
+    page, png, w, h, scale, transparent = job
+    src = png.with_suffix(".html")
+    src.write_text(page, encoding="utf-8")
+    flags = ["--no-sandbox"] if sys.platform.startswith("linux") else []
+    if transparent:
+        flags.append("--default-background-color=00000000")
+    subprocess.run([mv._chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars"] + flags + [
+                    "--force-device-scale-factor={}".format(scale), "--allow-file-access-from-files",
+                    "--window-size={},{}".format(w, h), "--virtual-time-budget=4000",
+                    "--screenshot={}".format(png), src.as_uri()], check=True, capture_output=True, timeout=180)
+    return png
+
+
+def shoot(jobs: List[Tuple[str, Path, int, int, float, bool]]) -> None:
+    with ThreadPoolExecutor(max_workers=min(6, (os.cpu_count() or 2) + 1)) as pool:
+        list(pool.map(_shoot, jobs))
+
+
+# ---------- subtitles ----------
+
+# Thai words a long phrase without spaces can be cut before (a subtitle line break only)
+_JOINS = re.compile("ทำให้|เพราะ|แต่|และ|ซึ่ง|จนกระทั่ง|เพื่อ|โดย|หรือ|ที่|ก็|เป็น|จน|จาก|ของ|ให้|กับ|ใน")
+_MARKS = set("ะัาำิีึืุูเแโใไ็่้๊๋์")   # vowels and tone marks: a cut next to them splits a syllable
+
+
+def _split_long(phrase: str, most: int) -> List[str]:
+    """A phrase longer than `most` letters (the AI left out the spaces) in pieces, cut
+    before a joining word near the middle, else near the middle between syllables."""
+    if _letters(phrase) <= most:
+        return [phrase]
+    cuts = [m.start() for m in _JOINS.finditer(phrase) if 8 <= m.start() <= len(phrase) - 8]
+    if cuts:
+        at = min(cuts, key=lambda k: abs(k - len(phrase) / 2))
+    else:
+        at = len(phrase) // 2
+        while at < len(phrase) - 1 and (phrase[at] in _MARKS or phrase[at - 1] in "เแโใไ"):
+            at += 1
+    return _split_long(phrase[:at], most) + _split_long(phrase[at:], most)
+
+
+def chunks(say: str, most: int = 90) -> List[str]:
+    """The narration in subtitle pieces of at most ~`most` letters, cut at spaces."""
+    out, cur = [], ""
+    for phrase in (p for ph in say.split(" ") for p in _split_long(ph, most)):
+        if cur and _letters(cur + phrase) > most:
+            out.append(cur.strip())
+            cur = ""
+        cur += phrase + " "
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+def credit_line(pic: Optional[Dict]) -> str:
+    if not pic:
+        return ""
+    # "ขอบคุณภาพจาก <creator> / <site>", the only credit (none in the description); a
+    # Creative Commons BY / BY-SA picture also names its license, as that license requires
+    site = pic["source"].split(" / ")[-1] if pic["source"].startswith("Openverse") else pic["source"]
+    who = pic["author"] if pic["author"] and pic["author"] not in ("Unknown", site) else ""
+    lic = " ({})".format(pic["license"]) if re.match(r"(?i)cc[ -]by", pic["license"]) else ""
+    return "{} {}{}".format(_TH_THANKS, " / ".join(x for x in (who, site) if x), lic)
+
+
+# ---------- the video (ffmpeg) ----------
+
+# The slow movement of a picture: (zoom, x, y) at progress p (0..1); x / y place the
+# visible window inside the picture (0 = left / top, 1 = right / bottom). Each frame is
+# cut out with sub-pixel precision and smooth resampling (Pillow), so the picture glides;
+# ffmpeg's zoompan moves in whole pixels, which makes slow zooms shake.
+_MOTIONS = [
+    lambda p: (1 + 0.12 * p, 0.5, 0.5),           # zoom in
+    lambda p: (1.12 - 0.12 * p, 0.5, 0.5),        # zoom out
+    lambda p: (1.12, p, 0.5),                     # pan to the right
+    lambda p: (1.12, 1 - p, 0.5),                 # pan to the left
+]
+_STILL = lambda p: (1 + 0.02 * p, 0.5, 0.5)      # noqa: E731 - chart, cards: barely moving
+
+
+def _strips(ov) -> List[Tuple]:
+    """The overlay's non-transparent parts (in 60 px bands), so each frame pastes only
+    the chapter label, subtitle and credit, not a whole transparent frame."""
+    alpha, out = ov.getchannel("A"), []
+    for y in range(0, ov.size[1], 60):
+        box = alpha.crop((0, y, ov.size[0], min(ov.size[1], y + 60))).getbbox()
+        if box:
+            box = (box[0], y + box[1], box[2], y + box[3])
+            out.append((ov.crop(box), box[:2]))
+    return out
+
+
+def _ease(p: float) -> float:
+    return p * p * (3 - 2 * p)                    # starts and ends softly
+
+
+def _segment(job: Tuple) -> Path:
+    """One scene as an MP4: the moving picture, its subtitles on top, a fade at each end."""
+    from PIL import Image
+
+    bg, overlays, frames, motion, out = job
+    src = Image.open(bg).convert("RGB")
+    sw, sh = src.size
+    ovs = [(_strips(Image.open(png).convert("RGBA")), a, b) for png, a, b in overlays]
+    black = Image.new("RGB", (W, H))
+    enc = subprocess.Popen([mv._ffmpeg(), "-y", "-hide_banner", "-loglevel", "error",
+                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "{}x{}".format(W, H),
+                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
+                            "-crf", "21", "-pix_fmt", "yuv420p", "-an", str(out)], stdin=subprocess.PIPE)
+    try:
+        for n in range(frames):
+            p = _ease(n / max(1, frames - 1))
+            z, fx, fy = motion(p)
+            cw, ch = sw / z, sh / z
+            left, top = (sw - cw) * fx, (sh - ch) * fy
+            # a sub-pixel crop box, resampled (area-filtered) to the frame
+            frame = src.resize((W, H), Image.BILINEAR, box=(left, top, left + cw, top + ch))
+            t = n / FPS
+            for strips, a, b in ovs:
+                if a <= t < b or (b >= frames / FPS - 1e-6 and t >= a):
+                    for piece, xy in strips:
+                        frame.paste(piece, xy, piece)
+                    break
+            fade = min(1.0, t / FADE, (frames / FPS - t) / FADE)
+            if fade < 1:
+                frame = Image.blend(black, frame, max(0.0, fade))
+            enc.stdin.write(frame.tobytes())
+    finally:
+        enc.stdin.close()
+        enc.wait()
+    if enc.returncode:
+        raise RuntimeError("ffmpeg failed on {}".format(out.name))
+    return out
+
+
+def _music() -> Optional[Path]:
+    tracks = sorted(p for p in MUSIC_DIR.glob("*") if p.suffix.lower() in (".mp3", ".m4a", ".wav", ".ogg"))
+    if not tracks:
+        return None
+    return tracks[date.today().isocalendar()[1] % len(tracks)]   # another track each week
+
+
+def encode(scenes: List[Dict], data: Optional[Dict], folder: Path, out: Path) -> float:
+    """Draw every frame, move and join them, add the voice (and music); the length."""
+    total = timeline(scenes)
+    write_voice(scenes, folder / "voice.wav")
+    shots, plan = [], []
+    for i, s in enumerate(scenes):
+        bg = folder / "bg{}.png".format(i)
+        if s["type"] == "card":
+            shots.append((bg_card(s["chapter"] + 1, s["heading"]), bg, W, H, SCALE, False))
+        elif s["type"] == "end":
+            shots.append((bg_end(), bg, W, H, SCALE, False))
+        elif s["type"] == "chart":
+            shots.append((bg_chart(data), bg, W, H, SCALE, False))
+        else:
+            shots.append((bg_picture(s.get("pic"), s["heading"]), bg, W, H, SCALE, False))
+        ovs = []
+        if s["type"] in ("say", "chart"):
+            parts = chunks(s["say"])
+            sizes = [max(1, _letters(p)) for p in parts]
+            speak = s["len"] - GAP
+            t = 0.0
+            credit = credit_line(s.get("pic")) if s["type"] == "say" else ""
+            for k, (p, n) in enumerate(zip(parts, sizes)):
+                end = s["len"] if k == len(parts) - 1 else t + speak * n / sum(sizes)
+                png = folder / "ov{}_{}.png".format(i, k)
+                shots.append((overlay(s["heading"], p, credit), png, W, H, 1, True))
+                ovs.append((png, t, end))
+                t = end
+        a, b = int(round(s["start"] * FPS)), int(round((s["start"] + s["len"]) * FPS))
+        motion = _MOTIONS[i % len(_MOTIONS)] if s["type"] == "say" else _STILL
+        plan.append((bg, ovs, max(1, b - a), motion, folder / "seg{:03d}.mp4".format(i)))
+    _log("drawing {} frames with Chrome".format(len(shots)))
+    shoot(shots)
+    _log("encoding {} scenes ({:.0f}s of video)".format(len(plan), total))
+    with ThreadPoolExecutor(max_workers=max(1, min(4, (os.cpu_count() or 2)))) as pool:
+        segs = list(pool.map(_segment, plan))
+    (folder / "list.txt").write_text("".join("file '{}'\n".format(p.as_posix()) for p in segs), encoding="utf-8")
+    cmd = [mv._ffmpeg(), "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0",
+           "-i", str(folder / "list.txt"), "-i", str(folder / "voice.wav")]
+    music = _music()
+    if music:
+        _log("music: {}".format(music.name))
+        cmd += ["-stream_loop", "-1", "-i", str(music), "-filter_complex",
+                "[1:a]aresample=48000,aformat=channel_layouts=stereo[v];"
+                "[2:a]aresample=48000,aformat=channel_layouts=stereo,volume={vol},"
+                "afade=t=out:st={fo:.2f}:d=4[m];[v][m]amix=inputs=2:duration=first:dropout_transition=0,"
+                "volume=2[a]".format(vol=config.STORY_MUSIC_VOLUME, fo=max(0.0, total - 4)),
+                "-map", "0:v", "-map", "[a]"]
+    else:
+        cmd += ["-map", "0:v", "-map", "1:a", "-ar", "48000", "-ac", "2"]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", "{:.3f}".format(total),
+            "-movflags", "+faststart", str(out)]
+    subprocess.run(cmd, check=True)
+    return total
+
+
+# ---------- the YouTube texts ----------
+
+def _stamp(t: float) -> str:
+    t = int(t)
+    return "{}:{:02d}:{:02d}".format(t // 3600, t % 3600 // 60, t % 60) if t >= 3600 else \
+        "{:02d}:{:02d}".format(t // 60, t % 60)
+
+
+def chapters(scenes: List[Dict]) -> List[Tuple[float, str]]:
+    out = []
+    for s in scenes:
+        if s["type"] != "end" and (not out or s["chapter"] != out[-1][2]):
+            out.append((0.0 if not out else s["start"], s["heading"], s["chapter"]))
+    return [(t, h) for t, h, _ in out]
+
+
+def description(raw: Dict, scenes: List[Dict], data: Optional[Dict], tags: List[str]) -> str:
+    lines = [_clean(raw.get("summary")), "", _TH_CONTENTS]
+    lines += ["{} {}".format(_stamp(t), h) for t, h in chapters(scenes)]
+    lines.append("")
+    if data:
+        lines += ["{}: Yahoo Finance ({})".format(_TH_DATA, data["symbol"]), ""]
+    tail = ["⚠️ " + _TH_DISCLAIMER, " ".join("#" + t.replace(" ", "") for t in tags[:5])]
+    # picture credits are on screen only (credit_line), not here
+    return "\n".join(lines + tail)
+
+
+def video_tags(raw: Dict, story: Dict) -> List[str]:
+    out, size = [], 0
+    for t in [_clean(x).lstrip("#") for x in (raw.get("tags") or [])] + str(config.STORY_TAGS).split(","):
+        t = t.strip().lstrip("#")
+        if t and t.lower() not in (x.lower() for x in out) and size + len(t) + 1 <= 450:
+            out.append(t)
+            size += len(t) + 1
+    return out
+
+
+def video_title(raw: Dict, story: Dict) -> str:
+    t = _clean(raw.get("title"))
+    if not t or len(t) > 100:
+        t = "{} | {}".format(story["name_th"], _TH_SERIES)
+    return t
+
+
+# ---------- the job ----------
+
+def make(story: Dict, out: Path, max_scenes: int = 0) -> Optional[Dict]:
+    """Write the video, its thumbnail (.jpg) and its texts (.txt) next to `out`;
+    {"title", "description", "tags", "thumb", "seconds"} or None when the script failed."""
+    data = chart_data(story.get("chart"))
+    if data:
+        _log("chart {}: peak {} ({}), low {} ({}), {:.1f}%".format(
+            data["symbol"], _fmt(data["peak"][1]), data["peak"][0], _fmt(data["low"][1]), data["low"][0], data["pct"]))
+    raw = write_script(story, data)
+    if not raw:
+        _log("no script from Gemini; nothing made")
+        return None
+    scenes = build_scenes(raw, story, data)
+    if max_scenes:
+        scenes = scenes[:max_scenes] + scenes[-1:]
+    _log("{} scenes, {:,} letters of narration".format(len(scenes), sum(_letters(s["say"]) for s in scenes)))
+    with tempfile.TemporaryDirectory(prefix="story_") as tmp:
+        folder = Path(tmp)
+        voice(scenes, folder)
+        if not max_scenes:     # a test cut is short on purpose
+            fit_length(scenes, folder, story, data)
+        pictures(scenes, folder)
+        seconds = encode(scenes, data, folder, out)
+        thumb = out.with_suffix(".jpg")
+        pic = next((s["pic"] for s in scenes if s.get("pic") and 1.3 <= s["pic"].get("aspect", 0) <= 2.2), None) \
+            or next((s["pic"] for s in scenes if s.get("pic")), None)
+        year = re.search(r"\d{4}", story["name_th"] + story["name_en"])
+        png = folder / "thumb.png"
+        _shoot((thumbnail_page(pic, _clean(raw.get("thumb")) or story["name_th"], data,
+                               year.group() if year else "", story.get("thumb_badge", "")),
+                png, 1280, 720, 1, False))
+        subprocess.run([mv._ffmpeg(), "-y", "-v", "error", "-i", str(png), "-q:v", "3", str(thumb)], check=True)
+        for s in scenes:      # the temp folder is going away
+            if s.get("pic"):
+                s["pic"] = {k: v for k, v in s["pic"].items() if k != "path"}
+    tags = video_tags(raw, story)
+    got = {"title": video_title(raw, story), "description": description(raw, scenes, data, tags),
+           "tags": tags, "thumb": thumb, "seconds": seconds}
+    out.with_suffix(".txt").write_text("{}\n\n{}\n\nTAGS: {}\n\n--- script ({}) ---\n{}\n".format(
+        got["title"], got["description"], ", ".join(tags), raw.get("model"), "\n\n".join(
+            "[{} {} | {}] {}\n    picture: {}".format(_stamp(s["start"]), s["type"], s["heading"], s["say"],
+                                                     credit_line(s.get("pic")) or "-")
+            for s in scenes)), encoding="utf-8")
+    _log("video {} ({}), thumbnail {}, texts {}".format(out, _stamp(seconds), thumb.name, out.with_suffix(".txt").name))
+    return got
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--story", help="a given story id (default: the next one not up yet)")
+    ap.add_argument("--out", default="out/story/story.mp4", help="where to write the video")
+    ap.add_argument("--dry-run", action="store_true", help="make the video, don't upload it")
+    ap.add_argument("--force", action="store_true", help="upload even when the story is already up")
+    ap.add_argument("--privacy", choices=["public", "unlisted", "private"],
+                    help="default STORY_PRIVACY, else YOUTUBE_PRIVACY")
+    ap.add_argument("--max-scenes", type=int, default=0, help="test: only the first N scenes (and the end card)")
+    ap.add_argument("--list", action="store_true", help="list the stories and which are up")
+    args = ap.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")
+
+    stories = load_stories()
+    if args.list:
+        for s in stories:
+            mark = posted(s["id"]) if redis_store.is_configured() else None
+            print("{:<22} {:<10} {}".format(s["id"], "up" if mark else "-", s["name_th"]))
+        return 0
+    if not args.dry_run:
+        why = yt.ready()
+        if why:
+            _log("YouTube: {}; nothing made".format(why))
+            return 1
+    try:
+        if not args.story and not redis_store.is_configured():
+            story = stories[0]
+        else:
+            story = pick(stories, args.story)
+    except ValueError as exc:
+        _log(str(exc))
+        return 1
+    except (redis_store.RedisError, requests.RequestException) as exc:
+        _log("can't read the marks ({}); nothing made".format(exc))
+        return 1
+    if not story:
+        _log("every story of {} is up; add new ones at the end".format(STORIES_JSON.name))
+        return 0
+    if args.story and not (args.force or args.dry_run) and redis_store.is_configured() and posted(story["id"]):
+        _log("{} is already up ({}); use --force to post it again".format(
+            story["id"], posted(story["id"]).get("url")))
+        return 0
+    _log("story: {} ({})".format(story["name_th"], story["id"]))
+    try:
+        got = make(story, Path(args.out), args.max_scenes)
+    except Exception as exc:  # noqa: BLE001 - TTS / Chrome / ffmpeg failures: logged, then exit 1
+        _log("can't make the video: {}: {}".format(type(exc).__name__, exc))
+        return 1
+    if not got:
+        return 1
+    if args.dry_run:
+        _log("dry run; nothing uploaded. Title: {}".format(got["title"]))
+        return 0
+    try:
+        vid = yt.upload_video(Path(args.out), got["title"], got["description"], got["tags"],
+                              privacy=args.privacy or config.STORY_PRIVACY or None,
+                              category=config.STORY_CATEGORY_ID)
+    except (RuntimeError, requests.RequestException, OSError) as exc:
+        _log("YouTube upload failed: {}".format(exc))
+        return 1
+    url = "https://www.youtube.com/watch?v=" + vid
+    redis_store.set_json(POSTED_KEY + story["id"], {"video_id": vid, "url": url, "at": int(time.time())})
+    yt.set_thumbnail(vid, got["thumb"])
+    _log("uploaded: {}".format(url))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

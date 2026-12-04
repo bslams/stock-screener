@@ -13,3 +13,7 @@ python-dotenv>=1.0.0
 pypdf>=3.0.0
 # pypdf needs it to open encrypted PDFs (some of Howard Marks's memos)
 cryptography>=3.1
+# Thai neural voice of the weekly long video (jobs/story_video.py), free, no key
+edge-tts>=7.0
+# smooth picture movement in the weekly long video (jobs/story_video.py)
+Pillow>=9.0
