@@ -190,7 +190,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="out/video/health.mp4", help="where to write the video")
     ap.add_argument("--dry-run", action="store_true", help="only make the video")
     ap.add_argument("--force", action="store_true", help="post even where it is already up")
-    ap.add_argument("--only", choices=["reel", "story", "tiktok"], help="post to just one of them")
+    ap.add_argument("--only", choices=vp.DESTINATIONS, help="post to just one of them")
     ap.add_argument("--no-voice", action="store_true", help="silent video (no text-to-speech request)")
     ap.add_argument("--no-ai", action="store_true", help="the script written by code (no AI request)")
     ap.add_argument("--allow-silent", action="store_true",
@@ -200,7 +200,7 @@ def main(argv=None) -> int:
 
     day = date.fromisoformat(args.date) if args.date else datetime.now(op.TH_TZ).date()
     line = date_line(day)
-    want = [args.only] if args.only else ["reel", "story", "tiktok"]
+    want = [args.only] if args.only else list(vp.DESTINATIONS)
     print("[{}] \"{}\" ({})".format(WHO, line, " + ".join(want)))
     todo, failed = (want, False) if args.dry_run else vp.destinations(want, line, args.force)
     if not todo:

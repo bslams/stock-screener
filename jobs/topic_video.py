@@ -82,8 +82,8 @@ _TH_DISCLAIMER = "ข้อมูลเพื่อการศึกษา ไ�
 # This is not investment advice."
 _TH_END_SAY = "ติดตามเพจลงทุนยังไงไว้ ทุกวันเราเล่าข่าวการลงทุนสำคัญให้ฟัง ข้อมูลนี้ไม่ใช่คำแนะนำการลงทุนครับ"
 
-_WANT = {"all": ["reel", "story", "tiktok"], "reel_story": ["reel", "story", "tiktok"],
-         "reel": ["reel", "tiktok"], "story": ["story", "tiktok"], "post": []}
+_WANT = {"all": ["reel", "story", "tiktok", "youtube"], "reel_story": ["reel", "story", "tiktok", "youtube"],
+         "reel": ["reel", "tiktok", "youtube"], "story": ["story", "tiktok", "youtube"], "post": []}
 STORY_KEY = "stock-screener:topic-story-posted:"   # + date line: a Story posted without its Reel
 _PARTS = ["hook", "what", "detail", "background", "watch"]
 _DROP = ["watch", "detail", "background"]   # left out in this order when the video is too long
@@ -512,7 +512,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="out/video/topic.mp4", help="where to write the video")
     ap.add_argument("--dry-run", action="store_true", help="only make the video")
     ap.add_argument("--force", action="store_true", help="post even where it is already up")
-    ap.add_argument("--only", choices=["reel", "story", "tiktok"], help="post to just one of them")
+    ap.add_argument("--only", choices=vp.DESTINATIONS, help="post to just one of them")
     ap.add_argument("--output", choices=tp.OUTPUTS, default=None,
                     help="all / reel_story (Reel + Story), reel, story, post (no video); "
                          "default TOPIC_OUTPUT, else all")

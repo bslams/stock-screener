@@ -1,5 +1,5 @@
 """Post the world market video (jobs/market_video.py) to the Facebook Page as a
-Reel and a Story, and to TikTok.
+Reel and a Story, to TikTok and to YouTube (a Short).
 
 Run by .github/workflows/market_post.yml right after the 08:00 post: it uses the
 pieces that post saved (--parts), so it makes no second AI request for the text.
@@ -12,6 +12,8 @@ Repeat check, before the video is made (each destination on its own):
     so the Sunday / Monday runs post neither. --only story posts it alone.
   - TikTok: a mark in Upstash Redis, written once TikTok accepted the video
     (jobs/tiktok_post.py).
+  - YouTube: the same kind of mark, written once YouTube has the video
+    (jobs/youtube_post.py).
 A destination whose settings are empty is skipped. Nothing is posted when there
 is no voice-over (the TTS quota is used up), so the next run tries again, unless
 --allow-silent: then the video goes up without sound.
@@ -24,7 +26,7 @@ Usage:
     python -m jobs.video_post --dry-run           # only make the video (out/video/)
     python -m jobs.video_post --parts FILE        # the pieces market_post --save-parts wrote
     python -m jobs.video_post --force             # post even where it is already up
-    python -m jobs.video_post --only tiktok       # reel / story / tiktok: just one of them
+    python -m jobs.video_post --only youtube      # reel / story / tiktok / youtube: just one of them
     python -m jobs.video_post --mode weekly       # daily / weekly instead of by the day
 """
 import argparse
@@ -37,10 +39,12 @@ from typing import List, Optional, Tuple
 import requests
 
 from . import config, market_post as mp, market_video as mv, redis_store, tiktok_post as tt
+from . import youtube_post as yt
 from .fb_post import GRAPH_URL, _error
 
 RUPLOAD_URL = "https://rupload.facebook.com/video-upload/" + GRAPH_URL.rsplit("/", 1)[-1]
-_NAMES = {"reel": "Reel", "story": "Story", "tiktok": "TikTok"}
+_NAMES = {"reel": "Reel", "story": "Story", "tiktok": "TikTok", "youtube": "YouTube"}
+DESTINATIONS = ["reel", "story", "tiktok", "youtube"]
 
 
 def _token() -> str:
@@ -160,6 +164,23 @@ def destinations(want: List[str], line: str, force: bool) -> Tuple[List[str], bo
                       "Use --force to post again.".format(mark.get("publish_id")))
             elif mark is None:
                 todo.append("tiktok")
+    if "youtube" in want:
+        why = yt.ready()
+        if why:
+            print("[video_post] YouTube: {}; skipped".format(why))
+        elif force:
+            todo.append("youtube")
+        else:
+            try:
+                mark = yt.posted(line)
+            except (redis_store.RedisError, requests.RequestException) as exc:
+                print("[video_post] YouTube: can't read the repeat mark ({}); skipped".format(exc))
+                mark, failed = False, True
+            if mark:
+                print("[video_post] YouTube: this video is already up (https://youtube.com/shorts/{}); "
+                      "skipped. Use --force to post again.".format(mark.get("video_id")))
+            elif mark is None:
+                todo.append("youtube")
     return todo, failed
 
 
@@ -167,7 +188,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true", help="only make the video")
     ap.add_argument("--force", action="store_true", help="post even where it is already up")
-    ap.add_argument("--only", choices=["reel", "story", "tiktok"], help="post to just one of them")
+    ap.add_argument("--only", choices=DESTINATIONS, help="post to just one of them")
     ap.add_argument("--mode", choices=["auto", "daily", "weekly"], default="auto")
     ap.add_argument("--parts", metavar="FILE", help="the pieces market_post --save-parts wrote")
     ap.add_argument("--out", default="out/video/market.mp4", help="where to write the video")
@@ -187,7 +208,7 @@ def main(argv=None) -> int:
         print("[video_post] {}; nothing posted".format(problem))
         return 1
     as_of, mode, line = mv.session(markets, args.mode)
-    want = [args.only] if args.only else ["reel", "story", "tiktok"]
+    want = [args.only] if args.only else list(DESTINATIONS)
     print("[video_post] {} video, US session {} (\"{}\")".format(mode, as_of, line))
 
     todo, failed = (want, False) if args.dry_run else destinations(want, line, args.force)
@@ -234,7 +255,8 @@ def publish(todo: List[str], got: dict, line: str, done: Optional[List[str]] = N
     done = [] if done is None else done
     steps = {"reel": lambda: post_reel(got["video"], got["caption"]),
              "story": lambda: post_story(got["story"]),
-             "tiktok": lambda: tt.publish(got["video"], got["caption"], line)}
+             "tiktok": lambda: tt.publish(got["video"], got["caption"], line),
+             "youtube": lambda: yt.publish(got["video"], got["caption"], line)}
     for name in todo:
         if name == "story" and "reel" in todo and "reel" not in done:
             # a Story without its Reel would go up again with the next run's Reel

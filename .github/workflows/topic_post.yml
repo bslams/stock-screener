@@ -127,7 +127,7 @@ jobs:
       # the post above failed; skips where the video is up. An on-demand post only with
       # the "video" input (then always the Reel, Story and TikTok). Where the day's video
       # goes follows the output (post: no video).
-      - name: Make the story video and post it (Reel, Story, TikTok)
+      - name: Make the story video and post it (Reel, Story, TikTok, YouTube)
         if: ${{ !cancelled() && ((inputs.url == '' && inputs.topic == '') || inputs.video) }}
         env:
           TOPIC_OUTPUT: ${{ (inputs.output && inputs.output != 'default') && inputs.output || vars.TOPIC_OUTPUT }}
@@ -151,6 +151,14 @@ jobs:
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL }}
+          # YouTube Shorts (skipped while empty): OAuth client + the channel's refresh token
+          # (python -m jobs.youtube_post --authorize); repeat marks in Upstash Redis
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
+          YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID }}
+          YOUTUBE_SYNTHETIC: ${{ vars.YOUTUBE_SYNTHETIC }}
           UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
         run: |

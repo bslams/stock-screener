@@ -27,7 +27,7 @@ Usage:
     python -m jobs.house_view_video --parts parts.json --dry-run     # only make the video (out/video/)
     python -m jobs.house_view_video --parts parts.json               # make it and post it
     python -m jobs.house_view_video --parts parts.json --no-voice    # silent (no text-to-speech request)
-    python -m jobs.house_view_video --parts parts.json --only tiktok # reel / story / tiktok: just one
+    python -m jobs.house_view_video --parts parts.json --only tiktok # reel / story / tiktok / youtube: just one
 """
 import argparse
 import html
@@ -285,7 +285,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default="out/video/house_view.mp4", help="where to write the video")
     ap.add_argument("--dry-run", action="store_true", help="only make the video")
     ap.add_argument("--force", action="store_true", help="post even where it is already up")
-    ap.add_argument("--only", choices=["reel", "story", "tiktok"], help="post to just one of them")
+    ap.add_argument("--only", choices=vp.DESTINATIONS, help="post to just one of them")
     ap.add_argument("--no-voice", action="store_true", help="silent video (no text-to-speech request)")
     ap.add_argument("--allow-silent", action="store_true",
                     help="post the video even when it got no voice-over (TTS quota used up)")
@@ -296,7 +296,7 @@ def main(argv=None) -> int:
     if not parts:
         return 0   # no house view post in this run (nothing new, or already up): nothing to tell
     line = date_line(parts)
-    want = [args.only] if args.only else ["reel", "story", "tiktok"]
+    want = [args.only] if args.only else list(vp.DESTINATIONS)
     print("[{}] \"{}\" ({}): {} | {}".format(WHO, line, " + ".join(want), parts["firm"]["id"], parts["headline"][:80]))
     todo, failed = (want, False) if args.dry_run else vp.destinations(want, line, args.force)
     if not todo:

@@ -82,7 +82,7 @@ jobs:
 
       # The check as a short video (jobs/health_video.py): a Facebook Reel and Story,
       # and TikTok. Runs even when the post above failed; skips where the video is up.
-      - name: Make the health check video and post it (Reel, Story, TikTok)
+      - name: Make the health check video and post it (Reel, Story, TikTok, YouTube)
         if: ${{ !cancelled() && inputs.output != 'post' }}
         env:
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
@@ -103,6 +103,14 @@ jobs:
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL }}
+          # YouTube Shorts (skipped while empty): OAuth client + the channel's refresh token
+          # (python -m jobs.youtube_post --authorize); repeat marks in Upstash Redis
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
+          YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID }}
+          YOUTUBE_SYNTHETIC: ${{ vars.YOUTUBE_SYNTHETIC }}
           UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
         run: |
