@@ -70,8 +70,12 @@ MARKETS: List[Dict] = [
      "symbol": "^KLSE", "quote_fill": True, "currency": "MYR", "valuation": ["EWM"]},
     {"key": "sg", "country": "Singapore", "name": "Straits Times Index",
      "symbol": "^STI", "quote_fill": True, "currency": "SGD", "valuation": ["ES3.SI", "EWS"]},
-    {"key": "cn", "country": "China", "name": "SSE Composite",
+    {"key": "cn", "country": "China", "name": "SSE Composite (Shanghai)",
      "symbol": "000001.SS", "quote_fill": True, "currency": "CNY", "valuation": ["ASHR", "MCHI"]},
+    # No ETF on Yahoo tracks the SZSE Component with holdings data: ChiNext
+    # (CNXT, all Shenzhen-listed growth stocks) is the closest, CSI 500 next.
+    {"key": "sz", "country": "China", "name": "SZSE Component (Shenzhen)",
+     "symbol": "399001.SZ", "quote_fill": True, "currency": "CNY", "valuation": ["CNXT", "ASHS"]},
     {"key": "hk", "country": "Hong Kong", "name": "Hang Seng",
      "symbol": "^HSI", "quote_fill": True, "currency": "HKD", "valuation": ["2800.HK", "EWH"]},
     {"key": "eu", "country": "Europe", "name": "Euro Stoxx 50",
@@ -102,6 +106,9 @@ MARKETS: List[Dict] = [
     {"key": "gold", "group": "macro", "country": "Commodity", "name": "Gold",
      "symbol": "GC=F", "currency": "USD",
      "hint": "Demand for safety, or a weaker dollar"},
+    {"key": "silver", "group": "macro", "country": "Commodity", "name": "Silver",
+     "symbol": "SI=F", "currency": "USD",
+     "hint": "Like gold (safety, weaker dollar) plus factory demand (solar, electronics); swings harder"},
     {"key": "copper", "group": "macro", "country": "Commodity", "name": "Copper",
      "symbol": "HG=F", "currency": "USD",
      "hint": "Stronger factory demand (China, Asia); good for cyclical stocks"},

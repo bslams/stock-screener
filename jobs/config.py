@@ -176,7 +176,13 @@ YOUTUBE_CATEGORY_ID = _get("YOUTUBE_CATEGORY_ID", "25")   # 25 News & Politics, 
 # on = YouTube's "altered or synthetic content" label (the voice is AI text-to-speech)
 YOUTUBE_SYNTHETIC = _get("YOUTUBE_SYNTHETIC", "off")
 # Weekly long video (jobs/story_video.py; .github/workflows/story_post.yml): a market crash
-# story of jobs/crash_stories.json, ~10-12 minutes, to YouTube's main Videos tab.
+# story of jobs/crash_stories.json, 8-10 minutes, to YouTube's main Videos tab.
+# STORY_DESTINATIONS: youtube = the long video on YouTube; facebook = the same video as a
+# normal (long) video of the Page; short / reel / tiktok = a vertical teaser of it (up to
+# STORY_TEASER_SECONDS: the opening and the chart, then "watch the full story") as a YouTube
+# Short, a Facebook Reel and on TikTok. One without its settings (keys, tokens) is skipped.
+STORY_DESTINATIONS = _get("STORY_DESTINATIONS", "youtube,facebook,short,reel,tiktok")
+STORY_TEASER_SECONDS = _get_int("STORY_TEASER_SECONDS", 88)   # Facebook Reels: at most 90 seconds
 STORY_VOICE = _get("STORY_VOICE", "th-TH-NiwatNeural")        # edge-tts voice (male); th-TH-PremwadeeNeural: female
 STORY_TTS_RATE = _get("STORY_TTS_RATE", "+0%")                # speaking speed, e.g. +10% / -5%
 # Every video's length: STORY_MIN_SECONDS..STORY_MAX_SECONDS (default 8-10 minutes). The AI is

@@ -1109,7 +1109,9 @@ def build_news_html(stories: list, ai: Optional[Dict] = None) -> str:
 
 # ---- "Today in 30 seconds" -------------------------------------------------
 
-_ASIA_KEYS = ("th", "jp", "kr", "tw", "in", "vn", "id", "my", "sg", "cn", "hk")
+_ASIA_KEYS = ("th", "jp", "kr", "tw", "in", "vn", "id", "my", "sg", "cn", "sz", "hk")
+# Two rows share "China": the best / worst line names the exchange instead.
+_ASIA_LABEL = {"cn": "Shanghai", "sz": "Shenzhen"}
 
 
 def _signed(v, suffix="%") -> str:
@@ -1132,8 +1134,8 @@ def _summary_markets(markets: Dict) -> list:
         best = max(asia, key=lambda m: m["d1_pct"])
         worst = min(asia, key=lambda m: m["d1_pct"])
         bits.append("Asia: best {} {}, worst {} {}".format(
-            html.escape(best["country"]), _signed(best["d1_pct"]),
-            html.escape(worst["country"]), _signed(worst["d1_pct"])))
+            html.escape(_ASIA_LABEL.get(best["key"], best["country"])), _signed(best["d1_pct"]),
+            html.escape(_ASIA_LABEL.get(worst["key"], worst["country"])), _signed(worst["d1_pct"])))
     if bits:
         lines.append("<b>Markets</b>: " + " &middot; ".join(bits))
 

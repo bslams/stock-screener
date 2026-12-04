@@ -1,8 +1,12 @@
 """Weekly long video: the story of a famous market crash, told in Thai (8-10
-minutes, 1920x1080), posted to YouTube's main Videos tab (not Shorts).
+minutes, 1920x1080), posted to YouTube's main Videos tab (not Shorts) and as a
+normal video of the Facebook Page; plus a vertical teaser of it (1080x1920, up to
+STORY_TEASER_SECONDS: the opening, the chart, "watch the full story") as a
+YouTube Short, a Facebook Reel and on TikTok. STORY_DESTINATIONS picks them.
 
 Run by .github/workflows/story_post.yml once a week. Each run tells the next
-story of jobs/crash_stories.json that isn't up yet (a mark in Upstash Redis).
+story of jobs/crash_stories.json that isn't up yet (a mark in Upstash Redis, with
+each destination it reached; a rerun with --story posts only the missing ones).
 
 How a video is made, all with free services:
   - the script: Gemini (GEMINI_API_KEY), chapter by chapter, scene by scene. Its
@@ -15,21 +19,22 @@ How a video is made, all with free services:
   - the voice: Microsoft Edge's Thai neural voice (edge-tts, no key; STORY_VOICE).
     Not Gemini TTS: its 10 free requests a day go to the Shorts.
   - the pictures: freely licensed photos from Wikimedia Commons and Openverse (no
-    key) and Pixabay (PIXABAY_API_KEY, optional); each credited on screen and in
-    the description. Never images from a web search.
+    key) and Pixabay (PIXABAY_API_KEY, optional); each credited on screen. Never
+    images from a web search.
   - music (optional): a track from jobs/assets/music/ (e.g. from YouTube's Audio
     Library), quietly under the voice.
   - the video: headless Chrome draws each picture, chart, card and subtitle;
     ffmpeg moves the pictures slowly (Ken Burns) and joins everything.
-Then: the thumbnail, chapters (timestamps) in the description, upload
-(jobs/youtube_post.py), the mark.
+Then: the thumbnail, chapters (timestamps) in the description, the uploads
+(jobs/youtube_post.py, jobs/video_post.py, jobs/tiktok_post.py), the marks.
 
 Usage:
     python -m jobs.story_video --dry-run                    # make the next story's video, don't upload
     python -m jobs.story_video --dry-run --max-scenes 6     # quick test: a short cut of it
     python -m jobs.story_video --story black-monday-1987    # a given story
-    python -m jobs.story_video --force                      # even when it is already up
-    python -m jobs.story_video --list                       # the stories and which are up
+    python -m jobs.story_video --force                      # even where it is already up
+    python -m jobs.story_video --story svb-2023 --only reel,tiktok   # given destinations only
+    python -m jobs.story_video --list                       # the stories and where they are up
 """
 import argparse
 import asyncio
@@ -52,7 +57,7 @@ import numpy as np
 import requests
 
 from . import ai_news as ai, config, fetch_data as fd, market_video as mv, redis_store
-from . import youtube_post as yt
+from . import tiktok_post as tt, video_post as vp, youtube_post as yt
 
 WHO = "story_video"
 STORIES_JSON = Path(__file__).resolve().parent / "crash_stories.json"
@@ -124,7 +129,17 @@ def th_date(d: date) -> str:
 
 
 def _fmt(v: float) -> str:
+    """A price: 2 decimals, or enough to show a tiny one (a crypto coin near zero: 0.000048)."""
+    if 0 < abs(v) < 0.01:
+        return "{:.{}f}".format(v, min(10, 1 - math.floor(math.log10(abs(v)))))
     return "{:,.2f}".format(v)
+
+
+def _pct(p: float, decimals: int = 1) -> str:
+    """A change in percent; a fall of almost all is cut, not rounded up to -100 (-99.99)."""
+    if abs(p) >= 100 - 0.5 * 10 ** -decimals and abs(p) < 100:
+        return "{:.2f}".format(math.trunc(p * 100) / 100)
+    return "{:.{}f}".format(p, decimals)
 
 
 def chart_data(chart: Optional[Dict]) -> Optional[Dict]:
@@ -173,7 +188,7 @@ def data_lines(data: Optional[Dict]) -> str:
                  data["symbol"], data["name_th"]),
              "- peak: {} on {}".format(_fmt(pv), pd_.isoformat()),
              "- lowest close after the peak: {} on {}".format(_fmt(lv), ld.isoformat()),
-             "- fall from peak to low: {:.1f}%".format(data["pct"]),
+             "- fall from peak to low: {}%".format(_pct(data["pct"])),
              "- from the peak to the low took {} days (about {})".format(
                  data["days"], "1 month" if round(data["days"] / 30.4) <= 1
                  else "{} months".format(round(data["days"] / 30.4))),
@@ -956,10 +971,10 @@ def bg_chart(data: Dict) -> str:
            'stroke-dasharray="10 8"/>'
            '<circle cx="{px:.0f}" cy="{py:.0f}" r="12" fill="#ffd43b"/><circle cx="{lx:.0f}" cy="{ly:.0f}" r="12" '
            'fill="#ff5a5a"/>{lp}{ll}'
-           '<text x="{mx:.0f}" y="{my:.0f}" text-anchor="middle" class="pct">{pct:.1f}%</text></svg>').format(
+           '<text x="{mx:.0f}" y="{my:.0f}" text-anchor="middle" class="pct">{pct}%</text></svg>').format(
         w=W, h=H, grid="".join(grid), area=area, line=line, px=px, py=py, lx=lx, ly=ly,
         lp=label(px, py, _TH_PEAK, pv, pd_, False), ll=label(lx, ly, _TH_LOW, lv, ld, True),
-        mx=mx, my=my, pct=data["pct"])
+        mx=mx, my=my, pct=_pct(data["pct"]))
     return _page('<div class="t">{}</div>{}<div class="src">{}: Yahoo Finance ({})</div>'.format(
         html.escape(data["name_th"]), svg, _TH_DATA, html.escape(data["symbol"])),
         "body{" + _GRADIENT + "}svg{position:absolute;inset:0}.t{position:absolute;left:150px;top:120px;font-size:52px;"
@@ -991,7 +1006,7 @@ def overlay(heading: str, text: str, credit: str) -> str:
 
 def thumbnail_page(pic: Optional[Dict], text: str, data: Optional[Dict], year: str, badge_text: str = "") -> str:
     img = ('<img class="bg" src="{}">'.format(Path(pic["path"]).as_uri()) if pic else "")
-    badge_text = badge_text or ("{:.0f}%".format(data["pct"]) if data else "")
+    badge_text = badge_text or (_pct(data["pct"], 0) + "%" if data else "")
     badge = '<div class="pct">{}</div>'.format(html.escape(badge_text)) if badge_text else ""
     return _page('{}<div class="shade"></div><div class="yr">{}</div><div class="t">{}</div>{}<div class="br">{}</div>'.format(
         img, html.escape(year), html.escape(text), badge, html.escape(_TH_BRAND)),
@@ -1106,13 +1121,13 @@ def _segment(job: Tuple) -> Path:
     """One scene as an MP4: the moving picture, its subtitles on top, a fade at each end."""
     from PIL import Image
 
-    bg, overlays, frames, motion, out = job
+    bg, overlays, frames, motion, out, (w, h) = job
     src = Image.open(bg).convert("RGB")
     sw, sh = src.size
     ovs = [(_strips(Image.open(png).convert("RGBA")), a, b) for png, a, b in overlays]
-    black = Image.new("RGB", (W, H))
+    black = Image.new("RGB", (w, h))
     enc = subprocess.Popen([mv._ffmpeg(), "-y", "-hide_banner", "-loglevel", "error",
-                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "{}x{}".format(W, H),
+                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "{}x{}".format(w, h),
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
                             "-crf", "21", "-pix_fmt", "yuv420p", "-an", str(out)], stdin=subprocess.PIPE)
     try:
@@ -1122,7 +1137,7 @@ def _segment(job: Tuple) -> Path:
             cw, ch = sw / z, sh / z
             left, top = (sw - cw) * fx, (sh - ch) * fy
             # a sub-pixel crop box, resampled (area-filtered) to the frame
-            frame = src.resize((W, H), Image.BILINEAR, box=(left, top, left + cw, top + ch))
+            frame = src.resize((w, h), Image.BILINEAR, box=(left, top, left + cw, top + ch))
             t = n / FPS
             for strips, a, b in ovs:
                 if a <= t < b or (b >= frames / FPS - 1e-6 and t >= a):
@@ -1148,6 +1163,25 @@ def _music() -> Optional[Path]:
     return tracks[date.today().isocalendar()[1] % len(tracks)]   # another track each week
 
 
+def _subtitles(s: Dict, i: int, folder: Path, shots: List, draw, size: Tuple[int, int],
+               most: int = 90) -> List[Tuple[Path, float, float]]:
+    """The scene's subtitle overlays, timed by their share of the letters: each drawn by
+    draw(text, credit) and added to `shots`; [(png, from, to)] in seconds of the scene."""
+    if s["type"] not in ("say", "chart"):
+        return []
+    parts = chunks(s["say"], most)
+    sizes = [max(1, _letters(p)) for p in parts]
+    speak, t, ovs = s["len"] - GAP, 0.0, []
+    credit = credit_line(s.get("pic")) if s["type"] == "say" else ""
+    for k, (p, n) in enumerate(zip(parts, sizes)):
+        end = s["len"] if k == len(parts) - 1 else t + speak * n / sum(sizes)
+        png = folder / "ov{}_{}.png".format(i, k)
+        shots.append((draw(p, credit), png, size[0], size[1], 1, True))
+        ovs.append((png, t, end))
+        t = end
+    return ovs
+
+
 def encode(scenes: List[Dict], data: Optional[Dict], folder: Path, out: Path) -> float:
     """Draw every frame, move and join them, add the voice (and music); the length."""
     total = timeline(scenes)
@@ -1163,25 +1197,20 @@ def encode(scenes: List[Dict], data: Optional[Dict], folder: Path, out: Path) ->
             shots.append((bg_chart(data), bg, W, H, SCALE, False))
         else:
             shots.append((bg_picture(s.get("pic"), s["heading"]), bg, W, H, SCALE, False))
-        ovs = []
-        if s["type"] in ("say", "chart"):
-            parts = chunks(s["say"])
-            sizes = [max(1, _letters(p)) for p in parts]
-            speak = s["len"] - GAP
-            t = 0.0
-            credit = credit_line(s.get("pic")) if s["type"] == "say" else ""
-            for k, (p, n) in enumerate(zip(parts, sizes)):
-                end = s["len"] if k == len(parts) - 1 else t + speak * n / sum(sizes)
-                png = folder / "ov{}_{}.png".format(i, k)
-                shots.append((overlay(s["heading"], p, credit), png, W, H, 1, True))
-                ovs.append((png, t, end))
-                t = end
+        ovs = _subtitles(s, i, folder, shots, lambda text, credit: overlay(s["heading"], text, credit), (W, H))
         a, b = int(round(s["start"] * FPS)), int(round((s["start"] + s["len"]) * FPS))
         motion = _MOTIONS[i % len(_MOTIONS)] if s["type"] == "say" else _STILL
-        plan.append((bg, ovs, max(1, b - a), motion, folder / "seg{:03d}.mp4".format(i)))
+        plan.append((bg, ovs, max(1, b - a), motion, folder / "seg{:03d}.mp4".format(i), (W, H)))
     _log("drawing {} frames with Chrome".format(len(shots)))
     shoot(shots)
     _log("encoding {} scenes ({:.0f}s of video)".format(len(plan), total))
+    _join(plan, folder, total, out)
+    return total
+
+
+def _join(plan: List[Tuple], folder: Path, total: float, out: Path) -> None:
+    """Encode the scenes of `plan` (in parallel), join them, add folder/voice.wav and the
+    week's music."""
     with ThreadPoolExecutor(max_workers=max(1, min(4, (os.cpu_count() or 2)))) as pool:
         segs = list(pool.map(_segment, plan))
     (folder / "list.txt").write_text("".join("file '{}'\n".format(p.as_posix()) for p in segs), encoding="utf-8")
@@ -1202,7 +1231,126 @@ def encode(scenes: List[Dict], data: Optional[Dict], folder: Path, out: Path) ->
     cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", "{:.3f}".format(total),
             "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
+
+
+# ---------- the vertical teaser (YouTube Short, Facebook Reel, TikTok) ----------
+
+TW, TH = 1080, 1920
+_TEASER_END = 7.0    # seconds of the "watch the full story" card, about (its voice + END_TAIL)
+_TH_TEASER_SAY = "เรื่องนี้ยังไม่จบแค่นี้ ดูเรื่องเต็มได้ที่ช่องลงทุนยังไงครับ"   # "there's more: the full story on ลงทุนยังไง"
+_TH_FULL = "ดูเรื่องเต็ม {} นาที"                                       # "the full story, {} minutes"
+_TH_WHERE = "YouTube · Facebook"
+_TH_FULL_AT = "▶️ ดูคลิปเต็มได้ที่ {}"                                   # "watch the full clip at <link>"
+_TH_FULL_CHANNEL = "▶️ ดูคลิปเต็มได้ที่ YouTube และเพจ ลงทุนยังไง"          # "... on YouTube and the Page"
+
+
+def teaser_scenes(scenes: List[Dict], most: float) -> List[Dict]:
+    """The teaser's scenes, copies of the long video's (same voice and pictures): the
+    opening chapter scene by scene while it fits, the chart, then the "watch the full
+    story" card (not voiced yet). Without room for the chart, the opening alone."""
+    hook = [s for s in scenes if s["chapter"] == 0 and s["type"] == "say"]
+    chart = [s for s in scenes if s["type"] == "chart"][:1]
+    out: List[Dict] = []
+    for extra in (chart, []):
+        room, out, t = most - _TEASER_END - sum(x["len"] for x in extra), [], 0.0
+        for s in hook:
+            if t + s["len"] > room:
+                break
+            out.append(s)
+            t += s["len"]
+        if out:
+            out += extra
+            break
+    return [dict(s) for s in out] + [{"type": "end", "chapter": 0, "heading": "", "say": _TH_TEASER_SAY}]
+
+
+def v_picture(pic: Optional[Dict]) -> str:
+    """The picture across the middle of a tall frame, on a blurred copy of itself."""
+    if not pic:
+        return _page("", "body{" + _GRADIENT + "}", TW, TH)
+    fit = "cover" if 1.3 <= pic.get("aspect", 1.78) <= 2.2 else "contain"
+    return _page('<img class="blur" src="{0}"><img class="mid" src="{0}">'.format(Path(pic["path"]).as_uri()),
+                 ".blur{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);"
+                 "object-fit:cover;filter:blur(40px) brightness(.4)}"
+                 ".mid{position:absolute;left:0;top:560px;width:1080px;height:760px;object-fit:" + fit + ";"
+                 "box-shadow:0 0 80px rgba(0,0,0,.6)}", TW, TH)
+
+
+def v_chart(png: Path) -> str:
+    """The long video's chart (drawn wide) across the middle of a tall frame."""
+    return _page('<img class="c" src="{}">'.format(png.as_uri()),
+                 "body{" + _GRADIENT + "}.c{position:absolute;left:0;top:640px;width:1080px;height:608px}", TW, TH)
+
+
+def v_end(minutes: int) -> str:
+    logo = '<img src="{}">'.format(mv._LOGO.as_uri()) if mv._LOGO.exists() else ""
+    return _page('<div class="w">{}<div class="t">{}</div><div class="s">{}</div><div class="b">{}</div>'
+                 '<div class="d">{}</div></div>'.format(
+                     logo, html.escape(_TH_FULL.format(minutes)), html.escape(_TH_WHERE),
+                     html.escape(_TH_BRAND), html.escape(_TH_DISCLAIMER)),
+                 "body{" + _GRADIENT + "}.w{position:absolute;left:0;right:0;top:330px;display:flex;"
+                 "flex-direction:column;align-items:center;text-align:center;padding:0 80px}"
+                 "img{width:320px;height:320px;filter:drop-shadow(0 0 60px rgba(255,190,60,.35))}"
+                 ".t{font-size:92px;font-weight:700;margin-top:50px;color:#ffd43b}"
+                 ".s{font-size:52px;font-weight:600;margin-top:16px}.b{font-size:40px;color:#c6d3f5;margin-top:16px}"
+                 ".d{font-size:28px;color:#8fa3d6;margin-top:70px}", TW, TH)
+
+
+def v_overlay(title: str, text: str, credit: str) -> str:
+    """Over the tall frame: the brand and the story's name on top, the subtitle under the
+    picture (clear of the apps' buttons on the right and captions at the bottom)."""
+    sub = '<div class="sub"><span>{}</span></div>'.format(html.escape(text)) if text else ""
+    cr = '<div class="cr">{}</div>'.format(html.escape(credit)) if credit else ""
+    return _page('<div class="br">{}</div><div class="t">{}</div>{}{}'.format(
+        html.escape(_TH_BRAND), html.escape(title), sub, cr),
+        ".br{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:30px;font-weight:500;"
+        "color:rgba(255,255,255,.85);text-shadow:0 2px 8px rgba(0,0,0,.8)}"
+        ".t{position:absolute;left:70px;right:70px;top:210px;height:330px;display:flex;align-items:center;"
+        "justify-content:center;text-align:center;font-size:76px;font-weight:700;line-height:1.2;color:#fff;"
+        "text-shadow:0 4px 18px rgba(0,0,0,.9)}"
+        ".sub{position:absolute;left:60px;right:150px;top:1430px;text-align:center}"
+        ".sub span{display:inline;font-size:54px;font-weight:500;line-height:1.55;color:#fff;"
+        "background:rgba(5,13,34,.78);padding:6px 22px;border-radius:12px;-webkit-box-decoration-break:clone;"
+        "box-decoration-break:clone}"
+        ".cr{position:absolute;right:24px;top:1378px;font-size:20px;color:rgba(255,255,255,.75);"
+        "text-shadow:0 1px 4px #000;max-width:1030px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+        TW, TH, transparent=True)
+
+
+def encode_teaser(scenes: List[Dict], data: Optional[Dict], folder: Path, out: Path, title: str,
+                  minutes: int) -> float:
+    """The teaser as a 1080x1920 video (voice, music, subtitles like the long one); its length."""
+    folder.mkdir(parents=True, exist_ok=True)
+    total = timeline(scenes)
+    write_voice(scenes, folder / "voice.wav")
+    chart_png = folder / "chart.png"
+    if data and any(s["type"] == "chart" for s in scenes):
+        _shoot((bg_chart(data), chart_png, W, H, 1, False))
+    shots, plan = [], []
+    for i, s in enumerate(scenes):
+        bg = folder / "bg{}.png".format(i)
+        page = (v_end(minutes) if s["type"] == "end" else v_chart(chart_png) if s["type"] == "chart"
+                else v_picture(s.get("pic")))
+        shots.append((page, bg, TW, TH, SCALE, False))
+        ovs = _subtitles(s, i, folder, shots, lambda text, credit: v_overlay(title, text, credit), (TW, TH), 60)
+        a, b = int(round(s["start"] * FPS)), int(round((s["start"] + s["len"]) * FPS))
+        motion = _MOTIONS[i % len(_MOTIONS)] if s["type"] == "say" else _STILL
+        plan.append((bg, ovs, max(1, b - a), motion, folder / "seg{:03d}.mp4".format(i), (TW, TH)))
+    _log("teaser: drawing {} frames, encoding {} scenes ({:.0f}s)".format(len(shots), len(plan), total))
+    shoot(shots)
+    _join(plan, folder, total, out)
     return total
+
+
+def make_teaser(scenes: List[Dict], data: Optional[Dict], folder: Path, out: Path, title: str,
+                minutes: int) -> float:
+    """Pick, voice and encode the teaser (at most STORY_TEASER_SECONDS); its length."""
+    most = config.STORY_TEASER_SECONDS
+    tscenes = teaser_scenes(scenes, most)
+    voice(tscenes, folder)            # only its end card: the rest has the long video's voice
+    while timeline(tscenes) > most and sum(s["type"] == "say" for s in tscenes) > 1:
+        tscenes.pop(max(i for i, s in enumerate(tscenes) if s["type"] == "say"))
+    return encode_teaser(tscenes, data, folder / "teaser", out, title, minutes)
 
 
 # ---------- the YouTube texts ----------
@@ -1221,13 +1369,22 @@ def chapters(scenes: List[Dict]) -> List[Tuple[float, str]]:
     return [(t, h) for t, h, _ in out]
 
 
+_NOT_IN_TAG = re.compile(r"[\s&#.,:;!?'\"()/+\-]")   # breaks a hashtag (not \W: it drops Thai vowel marks)
+
+
+def hashtags(tags: List[str], n: int = 5) -> str:
+    """The first `n` tags as hashtags: "S&P 500" -> #SP500."""
+    out = ["#" + _NOT_IN_TAG.sub("", t) for t in tags]
+    return " ".join([t for t in out if len(t) > 1][:n])
+
+
 def description(raw: Dict, scenes: List[Dict], data: Optional[Dict], tags: List[str]) -> str:
     lines = [_clean(raw.get("summary")), "", _TH_CONTENTS]
     lines += ["{} {}".format(_stamp(t), h) for t, h in chapters(scenes)]
     lines.append("")
     if data:
         lines += ["{}: Yahoo Finance ({})".format(_TH_DATA, data["symbol"]), ""]
-    tail = ["⚠️ " + _TH_DISCLAIMER, " ".join("#" + t.replace(" ", "") for t in tags[:5])]
+    tail = ["⚠️ " + _TH_DISCLAIMER, hashtags(tags)]
     # picture credits are on screen only (credit_line), not here
     return "\n".join(lines + tail)
 
@@ -1249,11 +1406,27 @@ def video_title(raw: Dict, story: Dict) -> str:
     return t
 
 
+def teaser_texts(got: Dict, yt_url: str = "", fb_url: str = "") -> Dict[str, str]:
+    """The teaser's texts: "short_title" / "short" (YouTube Short), "reel", "tiktok"; each
+    points to the full video (its link where the platform shows links)."""
+    tags = hashtags(got["tags"])
+    warn = "⚠️ " + _TH_DISCLAIMER
+    channel = _TH_FULL_CHANNEL
+    suffix = " #Shorts"
+    full = _TH_FULL_AT.format(fb_url or yt_url) if (fb_url or yt_url) else channel
+    return {"short_title": got["title"][:100 - len(suffix)].rstrip() + suffix,
+            "short": "\n\n".join([got["summary"], _TH_FULL_AT.format(yt_url) if yt_url else channel,
+                                  warn, tags]),
+            "reel": "\n\n".join([got["title"], got["summary"], full, warn, tags]),
+            "tiktok": "\n\n".join([got["title"], got["summary"], channel, warn, tags])}
+
+
 # ---------- the job ----------
 
-def make(story: Dict, out: Path, max_scenes: int = 0) -> Optional[Dict]:
-    """Write the video, its thumbnail (.jpg) and its texts (.txt) next to `out`;
-    {"title", "description", "tags", "thumb", "seconds"} or None when the script failed."""
+def make(story: Dict, out: Path, max_scenes: int = 0, teaser: bool = True) -> Optional[Dict]:
+    """Write the video, its thumbnail (.jpg) and its texts (.txt) next to `out`, and the
+    vertical teaser (<out>_teaser.mp4) when `teaser`; {"title", "description", "summary",
+    "tags", "thumb", "seconds", "teaser", "teaser_seconds"} or None when the script failed."""
     data = chart_data(story.get("chart"))
     if data:
         _log("chart {}: peak {} ({}), low {} ({}), {:.1f}%".format(
@@ -1273,6 +1446,10 @@ def make(story: Dict, out: Path, max_scenes: int = 0) -> Optional[Dict]:
             fit_length(scenes, folder, story, data)
         pictures(scenes, folder)
         seconds = encode(scenes, data, folder, out)
+        short, short_len = None, 0.0
+        if teaser:
+            short = out.with_name(out.stem + "_teaser.mp4")
+            short_len = make_teaser(scenes, data, folder, short, story["name_th"], max(1, round(seconds / 60)))
         thumb = out.with_suffix(".jpg")
         pic = next((s["pic"] for s in scenes if s.get("pic") and 1.3 <= s["pic"].get("aspect", 0) <= 2.2), None) \
             or next((s["pic"] for s in scenes if s.get("pic")), None)
@@ -1287,40 +1464,90 @@ def make(story: Dict, out: Path, max_scenes: int = 0) -> Optional[Dict]:
                 s["pic"] = {k: v for k, v in s["pic"].items() if k != "path"}
     tags = video_tags(raw, story)
     got = {"title": video_title(raw, story), "description": description(raw, scenes, data, tags),
-           "tags": tags, "thumb": thumb, "seconds": seconds}
+           "summary": _clean(raw.get("summary")), "tags": tags, "thumb": thumb, "seconds": seconds,
+           "teaser": short, "teaser_seconds": short_len}
     out.with_suffix(".txt").write_text("{}\n\n{}\n\nTAGS: {}\n\n--- script ({}) ---\n{}\n".format(
         got["title"], got["description"], ", ".join(tags), raw.get("model"), "\n\n".join(
             "[{} {} | {}] {}\n    picture: {}".format(_stamp(s["start"]), s["type"], s["heading"], s["say"],
                                                      credit_line(s.get("pic")) or "-")
             for s in scenes)), encoding="utf-8")
     _log("video {} ({}), thumbnail {}, texts {}".format(out, _stamp(seconds), thumb.name, out.with_suffix(".txt").name))
+    if short:
+        _log("teaser {} ({})".format(short, _stamp(short_len)))
     return got
+
+
+DESTS = ["youtube", "facebook", "short", "reel", "tiktok"]
+TEASER_DESTS = ("short", "reel", "tiktok")
+
+
+def done(mark: Optional[Dict]) -> Dict[str, Dict]:
+    """Where the story is up already: {destination: {"id", "url", "at"}}."""
+    if not mark:
+        return {}
+    out = dict(mark.get("done") or {})
+    if mark.get("video_id") and "youtube" not in out:      # a mark from before the other destinations
+        out["youtube"] = {"id": mark["video_id"], "url": mark.get("url"), "at": mark.get("at")}
+    return out
+
+
+def _save(story_id: str, dest: str, vid: str, url: str) -> None:
+    """Mark the story as up on `dest` (the mark that makes pick() skip it next week)."""
+    mark = posted(story_id) or {}
+    mark.setdefault("done", {})[dest] = {"id": vid, "url": url, "at": int(time.time())}
+    if dest == "youtube":
+        mark["url"] = url
+    mark["at"] = int(time.time())
+    redis_store.set_json(POSTED_KEY + story_id, mark)
+
+
+def _dest_ready(dest: str) -> Optional[str]:
+    """None when `dest` can be posted to, else what is missing."""
+    if dest in ("youtube", "short"):
+        return yt.ready()
+    if dest in ("facebook", "reel"):
+        if config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN:
+            return None
+        return "FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN empty"
+    return tt.ready()
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--story", help="a given story id (default: the next one not up yet)")
     ap.add_argument("--out", default="out/story/story.mp4", help="where to write the video")
-    ap.add_argument("--dry-run", action="store_true", help="make the video, don't upload it")
-    ap.add_argument("--force", action="store_true", help="upload even when the story is already up")
+    ap.add_argument("--dry-run", action="store_true", help="make the video and the teaser, post nothing")
+    ap.add_argument("--force", action="store_true", help="post even where the story is already up")
+    ap.add_argument("--only", help="comma-separated destinations of " + ", ".join(DESTS) +
+                    " (default STORY_DESTINATIONS)")
     ap.add_argument("--privacy", choices=["public", "unlisted", "private"],
-                    help="default STORY_PRIVACY, else YOUTUBE_PRIVACY")
+                    help="YouTube privacy (default STORY_PRIVACY, else YOUTUBE_PRIVACY)")
     ap.add_argument("--max-scenes", type=int, default=0, help="test: only the first N scenes (and the end card)")
-    ap.add_argument("--list", action="store_true", help="list the stories and which are up")
+    ap.add_argument("--list", action="store_true", help="list the stories and where they are up")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
     stories = load_stories()
     if args.list:
         for s in stories:
-            mark = posted(s["id"]) if redis_store.is_configured() else None
-            print("{:<22} {:<10} {}".format(s["id"], "up" if mark else "-", s["name_th"]))
+            up = done(posted(s["id"])) if redis_store.is_configured() else {}
+            print("{:<24} {:<34} {}".format(s["id"], ",".join(d for d in DESTS if d in up) or "-", s["name_th"]))
         return 0
-    if not args.dry_run:
-        why = yt.ready()
+    want = [d.strip().lower() for d in (args.only or config.STORY_DESTINATIONS).split(",") if d.strip()]
+    unknown = [d for d in want if d not in DESTS]
+    if unknown:
+        _log("unknown destination {} (use {})".format(", ".join(unknown), ", ".join(DESTS)))
+        return 1
+    todo = []
+    for d in want:
+        why = None if args.dry_run else _dest_ready(d)
         if why:
-            _log("YouTube: {}; nothing made".format(why))
-            return 1
+            _log("{}: {}; skipped".format(d, why))
+        else:
+            todo.append(d)
+    if not todo:
+        _log("no destination can be posted to; nothing made")
+        return 1
     try:
         if not args.story and not redis_store.is_configured():
             story = stories[0]
@@ -1335,32 +1562,90 @@ def main(argv=None) -> int:
     if not story:
         _log("every story of {} is up; add new ones at the end".format(STORIES_JSON.name))
         return 0
-    if args.story and not (args.force or args.dry_run) and redis_store.is_configured() and posted(story["id"]):
-        _log("{} is already up ({}); use --force to post it again".format(
-            story["id"], posted(story["id"]).get("url")))
-        return 0
-    _log("story: {} ({})".format(story["name_th"], story["id"]))
+    up = done(posted(story["id"])) if redis_store.is_configured() else {}
+    if not (args.force or args.dry_run):
+        for d in [d for d in todo if d in up]:
+            _log("{}: already up ({}); skipped (--force posts it again)".format(d, up[d].get("url")))
+        todo = [d for d in todo if d not in up]
+        if not todo:
+            _log("{} is already up everywhere asked".format(story["id"]))
+            return 0
+    _log("story: {} ({}) -> {}".format(story["name_th"], story["id"], ", ".join(todo)))
+    out = Path(args.out)
     try:
-        got = make(story, Path(args.out), args.max_scenes)
+        got = make(story, out, args.max_scenes, teaser=args.dry_run or any(d in TEASER_DESTS for d in todo))
     except Exception as exc:  # noqa: BLE001 - TTS / Chrome / ffmpeg failures: logged, then exit 1
         _log("can't make the video: {}: {}".format(type(exc).__name__, exc))
         return 1
     if not got:
         return 1
     if args.dry_run:
-        _log("dry run; nothing uploaded. Title: {}".format(got["title"]))
+        texts = teaser_texts(got, (up.get("youtube") or {}).get("url") or "https://www.youtube.com/watch?v=...")
+        with out.with_suffix(".txt").open("a", encoding="utf-8") as f:
+            f.write("\n--- teaser texts ---\n" + "\n\n".join(
+                "[{}]\n{}".format(k, v) for k, v in texts.items()) + "\n")
+        _log("dry run; nothing posted. Title: {}".format(got["title"]))
         return 0
-    try:
-        vid = yt.upload_video(Path(args.out), got["title"], got["description"], got["tags"],
-                              privacy=args.privacy or config.STORY_PRIVACY or None,
+
+    privacy = args.privacy or config.STORY_PRIVACY or None
+    yt_url = (up.get("youtube") or {}).get("url") or ""
+    fb_url = (up.get("facebook") or {}).get("url") or ""
+    failed = []
+
+    def post(dest: str, fn) -> str:
+        """Run one destination's upload: (id, url) -> marked; a failure is logged, the
+        others still go. The url, or "" when it failed."""
+        try:
+            vid, url = fn()
+        except Exception as exc:  # noqa: BLE001 - network / API errors of one platform
+            _log("{}: failed: {}: {}".format(dest, type(exc).__name__, exc))
+            failed.append(dest)
+            return ""
+        try:
+            _save(story["id"], dest, vid, url)
+        except (redis_store.RedisError, requests.RequestException) as exc:
+            _log("{}: up, but its mark failed ({}); don't rerun this story without --only".format(dest, exc))
+        _log("{}: {}".format(dest, url))
+        return url
+
+    def youtube():
+        vid = yt.upload_video(out, got["title"], got["description"], got["tags"], privacy=privacy,
                               category=config.STORY_CATEGORY_ID)
-    except (RuntimeError, requests.RequestException, OSError) as exc:
-        _log("YouTube upload failed: {}".format(exc))
+        yt.set_thumbnail(vid, got["thumb"])
+        return vid, "https://www.youtube.com/watch?v=" + vid
+
+    def facebook():
+        url = vp.post_page_video(out, got["title"], got["description"], got["thumb"])
+        return url.rstrip("/").rsplit("/", 1)[-1], url
+
+    if "youtube" in todo:
+        yt_url = post("youtube", youtube) or yt_url
+    if "facebook" in todo:
+        fb_url = post("facebook", facebook) or fb_url
+    teaser = got.get("teaser")
+    if teaser and any(d in TEASER_DESTS for d in todo):
+        texts = teaser_texts(got, yt_url, fb_url)
+
+        def short():
+            vid = yt.upload_video(teaser, texts["short_title"], texts["short"], got["tags"], privacy=privacy,
+                                  category=config.STORY_CATEGORY_ID)
+            return vid, "https://youtube.com/shorts/" + vid
+
+        def reel():
+            url = vp.post_reel(teaser, texts["reel"], comment=False)
+            return url.rstrip("/").rsplit("/", 1)[-1], url
+
+        def tiktok():
+            pid = tt.publish(teaser, texts["tiktok"], "story:" + story["id"])
+            return pid, "tiktok publish id " + pid
+
+        for dest, fn in (("short", short), ("reel", reel), ("tiktok", tiktok)):
+            if dest in todo:
+                post(dest, fn)
+    if failed:
+        _log("failed: {}; rerun with --story {} to post only where it isn't up".format(
+            ", ".join(failed), story["id"]))
         return 1
-    url = "https://www.youtube.com/watch?v=" + vid
-    redis_store.set_json(POSTED_KEY + story["id"], {"video_id": vid, "url": url, "at": int(time.time())})
-    yt.set_thumbnail(vid, got["thumb"])
-    _log("uploaded: {}".format(url))
     return 0
 
 

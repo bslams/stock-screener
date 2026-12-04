@@ -98,7 +98,8 @@ def _plain(s: str) -> str:
 
 
 # names to read out where the voice garbles the index code (TAIEX, SENSEX...): the country
-_SAY_NAME = {"jp": "ญี่ปุ่น", "kr": "เกาหลีใต้", "tw": "ไต้หวัน", "cn": "จีน", "hk": "ฮ่องกง",
+_SAY_NAME = {"jp": "ญี่ปุ่น", "kr": "เกาหลีใต้", "tw": "ไต้หวัน", "cn": "เซี่ยงไฮ้", "sz": "เซินเจิ้น",
+             "hk": "ฮ่องกง",
              "in": "อินเดีย", "th": "หุ้นไทย", "sg": "สิงคโปร์", "my": "มาเลเซีย",
              "id": "อินโดนีเซีย", "vn": "เวียดนาม", "btc": "บิตคอยน์"}
 

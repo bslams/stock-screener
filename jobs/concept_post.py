@@ -60,10 +60,11 @@ _KEEP = 200
 _ICON = "\U0001f4d8"   # blue book: the series line
 # Thai names of the markets of data/markets.json (the post's data lines)
 _TH_NAME = {"us": "S&P 500", "ndx": "Nasdaq 100", "dji": "Dow Jones", "th": "ดัชนี SET", "jp": "Nikkei 225",
-            "cn": "ดัชนีเซี่ยงไฮ้", "hk": "Hang Seng", "eu": "Euro Stoxx 50",
+            "cn": "ดัชนีเซี่ยงไฮ้", "sz": "ดัชนีเซินเจิ้น", "hk": "Hang Seng", "eu": "Euro Stoxx 50",
             "us10y": "ผลตอบแทนพันธบัตรรัฐบาลสหรัฐฯ อายุ 10 ปี", "usdthb": "ค่าเงินบาท (USD/THB)",
             "dxy": "ดัชนีค่าเงินดอลลาร์ (DXY)", "vix": "ดัชนีความผันผวน VIX", "brent": "น้ำมันดิบ Brent",
-            "gold": "ทองคำ (ดอลลาร์ต่อออนซ์)", "copper": "ทองแดง (ดอลลาร์ต่อปอนด์)",
+            "gold": "ทองคำ (ดอลลาร์ต่อออนซ์)", "silver": "แร่เงิน (ดอลลาร์ต่อออนซ์)",
+"copper": "ทองแดง (ดอลลาร์ต่อปอนด์)",
             "curve": "ส่วนต่างผลตอบแทนพันธบัตรสหรัฐฯ 10 ปี กับ 3 เดือน",
             "breadth": "สัดส่วนหุ้นใน S&P 500 ที่อยู่เหนือเส้นค่าเฉลี่ย 200 วัน", "btc": "Bitcoin"}
 _TH_WEEK, _TH_YEAR, _TH_10Y = "รอบสัปดาห์", "รอบ 1 ปี", "ย้อนหลัง 10 ปี"

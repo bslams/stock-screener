@@ -194,6 +194,455 @@
         "Parliament passed the Bubble Act in 1720 to stop new companies from raising money without a royal charter.",
         "Isaac Newton is said to have lost a large sum in the bubble and to have said he could calculate the motions of the heavens but not the madness of people."
       ]
+    },
+    {
+      "id": "svb-2023",
+      "name_th": "ซิลิคอนวัลเลย์แบงก์ล่ม 2023",
+      "name_en": "Silicon Valley Bank collapse, 2023",
+      "chart": {"symbol": "KRE", "start": "2023-01-01", "end": "2023-07-31",
+                "name_th": "กองทุน ETF หุ้นธนาคารภูมิภาคสหรัฐ (KRE) ช่วงวิกฤตแบงก์ 2023"},
+      "facts": [
+        "Silicon Valley Bank (SVB) was the 16th largest bank in the US, and most of its customers were technology startups and their investors.",
+        "SVB had put much of its deposits into long-term US government bonds and mortgage bonds, which lost value when interest rates rose in 2022.",
+        "On 8 March 2023 SVB announced a loss of 1.8 billion US dollars from selling bonds and a plan to raise new capital.",
+        "On 9 March 2023 depositors tried to withdraw 42 billion US dollars in a single day, much of it requested online.",
+        "US regulators closed SVB on 10 March 2023, then the second-largest bank failure in US history.",
+        "The US government guaranteed all of SVB's deposits, including those above the insured limit of 250,000 US dollars.",
+        "Signature Bank failed on 12 March 2023 and First Republic Bank on 1 May 2023; in Switzerland, UBS took over Credit Suisse in March 2023.",
+        "The chart shows KRE, a fund that holds shares of US regional banks."
+      ]
+    },
+    {
+      "id": "barings-1995",
+      "name_th": "นิค ลีสัน กับการล่มสลายของแบริ่งส์ 1995",
+      "name_en": "Nick Leeson and the collapse of Barings Bank, 1995",
+      "chart": {"symbol": "^N225", "start": "1994-10-01", "end": "1995-08-31",
+                "name_th": "ดัชนี Nikkei 225 ช่วงแผ่นดินไหวโกเบ"},
+      "facts": [
+        "Barings, founded in 1762, was the oldest merchant bank in London.",
+        "Nick Leeson, a trader at Barings in Singapore, hid his losses in a secret account numbered 88888.",
+        "He made large bets with futures and options that Japan's Nikkei 225 index would stay steady or rise.",
+        "The Kobe earthquake in Japan on 17 January 1995 sent the Nikkei sharply lower, and Leeson made even bigger bets to win his losses back.",
+        "His losses reached about 827 million pounds, more than the bank's capital, and Barings collapsed on 26 February 1995.",
+        "The Dutch bank ING bought Barings for 1 pound.",
+        "Leeson was sentenced in Singapore to six and a half years in prison."
+      ]
+    },
+    {
+      "id": "enron-2001",
+      "name_th": "เอนรอน 2001: บริษัทที่ตกแต่งบัญชีทั้งระบบ",
+      "name_en": "The Enron scandal, 2001",
+      "chart": null,
+      "facts": [
+        "Enron was an energy company based in Houston, Texas; Fortune magazine named it America's Most Innovative Company six years in a row.",
+        "Enron hid debts and losses in separate companies kept off its balance sheet, so it looked far healthier than it was.",
+        "Its share price fell from about 90 US dollars in August 2000 to under 1 US dollar by late November 2001.",
+        "Enron filed for bankruptcy on 2 December 2001, then the largest bankruptcy in US history.",
+        "Many employees lost their jobs and their retirement savings, which were heavily invested in Enron shares.",
+        "Its auditor Arthur Andersen was convicted of obstruction of justice in 2002 and collapsed; the conviction was overturned in 2005.",
+        "Former CEO Jeffrey Skilling was sentenced to 24 years in prison in 2006 (later reduced).",
+        "The scandal led to the Sarbanes-Oxley Act of 2002, which tightened rules on company accounts."
+      ]
+    },
+    {
+      "id": "gamestop-2021",
+      "name_th": "GameStop 2021: นักลงทุนรายย่อยถล่มเฮดจ์ฟันด์",
+      "name_en": "GameStop short squeeze, 2021",
+      "chart": {"symbol": "GME", "start": "2020-12-01", "end": "2021-03-31",
+                "name_th": "ราคาหุ้น GameStop (ปรับตามการแตกพาร์ปี 2022)"},
+      "facts": [
+        "GameStop was a US video game retailer whose shares were among the most shorted in the market; short interest was more than 100% of the shares available to trade.",
+        "Short selling means borrowing shares and selling them, hoping to buy them back cheaper later; if the price rises instead, losses have no limit.",
+        "In January 2021 members of the Reddit forum r/wallstreetbets bought GameStop shares and call options in huge numbers.",
+        "The share price rose from under 20 US dollars at the start of January 2021 to a close of 347.51 US dollars on 27 January 2021 (before the 2022 split).",
+        "The hedge fund Melvin Capital, which had bet against GameStop, lost about 53% in January 2021 and received 2.75 billion US dollars from Citadel and Point72.",
+        "On 28 January 2021 Robinhood and other brokers stopped customers from buying GameStop shares for a time.",
+        "By 19 February 2021 the price had fallen back to about 40 US dollars (before the split).",
+        "GameStop split each share into 4 in July 2022; the chart's prices are adjusted for the split, so they are the old prices divided by 4."
+      ]
+    },
+    {
+      "id": "black-wednesday-1992",
+      "name_th": "Black Wednesday 1992: จอร์จ โซรอส ทุบเงินปอนด์",
+      "name_en": "Black Wednesday: George Soros and the pound, 1992",
+      "chart": null,
+      "facts": [
+        "In October 1990 the UK joined the European Exchange Rate Mechanism (ERM), which kept the pound within a band against the German mark.",
+        "With high interest rates in Germany, many traders believed the pound was too strong and could not stay in the band.",
+        "On 16 September 1992 the UK government raised its interest rate from 10% to 12% and announced a rise to 15%, but could not stop the selling of the pound.",
+        "That evening the UK left the ERM and let the pound fall.",
+        "George Soros's Quantum Fund was reported to have made about 1 billion US dollars by betting against the pound.",
+        "The UK Treasury later estimated the cost of Black Wednesday at about 3.3 billion pounds."
+      ]
+    },
+    {
+      "id": "bitcoin-2018",
+      "name_th": "ฟองสบู่บิตคอยน์ 2017-2018",
+      "name_en": "The bitcoin bubble and crash, 2017-2018",
+      "chart": {"symbol": "BTC-USD", "start": "2017-06-01", "end": "2019-03-31",
+                "name_th": "ราคาบิตคอยน์ (BTC-USD)"},
+      "facts": [
+        "Bitcoin rose from under 1,000 US dollars in January 2017 to nearly 20,000 US dollars in December 2017.",
+        "In 2017 many new crypto projects sold tokens to the public in initial coin offerings (ICOs), often with little more than a white paper.",
+        "In December 2017 bitcoin futures began trading on the Cboe and CME exchanges in Chicago.",
+        "In January 2018 the Japanese exchange Coincheck was hacked and lost NEM coins worth about 530 million US dollars.",
+        "By December 2018 bitcoin had fallen to about 3,200 US dollars, more than 80% below its peak."
+      ]
+    },
+    {
+      "id": "madoff-2008",
+      "name_th": "เบอร์นี แมดอฟฟ์: แชร์ลูกโซ่ที่ใหญ่ที่สุดในประวัติศาสตร์",
+      "name_en": "Bernie Madoff's Ponzi scheme, exposed in 2008",
+      "chart": null,
+      "facts": [
+        "Bernard Madoff was a well-known Wall Street figure and a former chairman of the Nasdaq stock market.",
+        "His investment business paid steady returns year after year, which were in fact paid with money from newer investors: a Ponzi scheme.",
+        "He was arrested on 11 December 2008, a day after confessing to his sons, as investors asked for their money back during the financial crisis.",
+        "Account statements showed about 65 billion US dollars that did not exist.",
+        "The analyst Harry Markopolos had warned the US Securities and Exchange Commission (SEC) about Madoff several times starting in 2000.",
+        "In 2009 Madoff was sentenced to 150 years in prison; he died in prison in 2021.",
+        "A court-appointed trustee has recovered more than 14 billion US dollars for victims."
+      ]
+    },
+    {
+      "id": "tequila-1994",
+      "name_th": "วิกฤตเตกีลา เม็กซิโก 1994",
+      "name_en": "Mexico's Tequila crisis, 1994-1995",
+      "chart": {"symbol": "^MXX", "start": "1994-01-01", "end": "1995-12-31",
+                "name_th": "ดัชนีตลาดหุ้นเม็กซิโก (IPC)"},
+      "facts": [
+        "Before the crisis Mexico had a large current account deficit, financed by foreign money, and had issued short-term bonds linked to the US dollar called tesobonos.",
+        "In December 1994, weeks after a new government took office, Mexico devalued the peso and then let it float.",
+        "The peso lost about half of its value against the US dollar within a few months.",
+        "In early 1995 the US, the IMF and others arranged a rescue package of about 50 billion US dollars.",
+        "Mexico repaid its loans from the US Treasury early, by January 1997.",
+        "The crisis also hit other Latin American markets such as Argentina, which became known as the tequila effect."
+      ]
+    },
+    {
+      "id": "panic-1907",
+      "name_th": "วิกฤตตื่นตระหนกปี 1907 กับ เจ.พี. มอร์แกน",
+      "name_en": "The Panic of 1907 and J.P. Morgan",
+      "chart": null,
+      "facts": [
+        "In October 1907 a failed attempt to corner the shares of the United Copper Company set off fears about the banks linked to it.",
+        "Depositors ran to take their money out of New York banks and trust companies.",
+        "The Knickerbocker Trust Company, one of the largest trusts in New York, failed on 22 October 1907 after a run.",
+        "The US had no central bank, so the banker J.P. Morgan led a group of bankers who put up money to stop the panic.",
+        "The New York Stock Exchange fell almost 50% from its peak in 1906.",
+        "The panic led Congress to create the Federal Reserve, the US central bank, in 1913."
+      ]
+    },
+    {
+      "id": "oil-negative-2020",
+      "name_th": "ราคาน้ำมันติดลบ 2020",
+      "name_en": "Oil prices turn negative, April 2020",
+      "thumb_badge": "-$37.63",
+      "chart": {"symbol": "BZ=F", "start": "2019-12-01", "end": "2020-08-31",
+                "name_th": "ราคาน้ำมันดิบเบรนท์ ช่วงโควิด"},
+      "facts": [
+        "In early 2020 lockdowns during the COVID pandemic cut world demand for oil sharply.",
+        "In March 2020 Saudi Arabia and Russia started a price war, pumping more oil just as demand fell.",
+        "On 20 April 2020 the May contract for US crude oil (WTI) settled at minus 37.63 US dollars a barrel, the first negative oil price in history.",
+        "A futures contract is a promise to buy or sell at a future date; holders who could not take delivery of the oil paid others to take the contracts, because storage tanks, such as at Cushing, Oklahoma, were nearly full.",
+        "In April 2020 the OPEC+ group agreed record output cuts of about 9.7 million barrels a day.",
+        "In China, many retail investors lost money in Bank of China's Crude Oil Treasure product, which was linked to the WTI contract.",
+        "The chart shows Brent crude oil, the world benchmark, which fell sharply but did not go below zero."
+      ]
+    },
+    {
+      "id": "iceland-2008",
+      "name_th": "ไอซ์แลนด์ล้มละลาย 2008",
+      "name_en": "Iceland's banking collapse, 2008",
+      "chart": null,
+      "facts": [
+        "Iceland's three largest banks, Kaupthing, Landsbanki and Glitnir, grew to assets of about 10 times the country's GDP, mostly with borrowed money from abroad.",
+        "Landsbanki's online savings account Icesave drew deposits from savers in the UK and the Netherlands with high interest rates.",
+        "All three banks collapsed within about a week in October 2008 and were taken over by the state.",
+        "The UK government used an anti-terrorism law to freeze Landsbanki's assets in the UK.",
+        "The Icelandic krona lost about half of its value against the euro in 2008.",
+        "The main Icelandic stock index (OMX Iceland 15) fell by more than 90% from its peak.",
+        "In November 2008 Iceland received an IMF loan of about 2.1 billion US dollars; several bank executives were later jailed."
+      ]
+    },
+    {
+      "id": "greek-debt-crisis",
+      "name_th": "วิกฤตหนี้กรีซ 2010-2015",
+      "name_en": "The Greek debt crisis, 2010-2015",
+      "chart": {"symbol": "GD.AT", "start": "2009-10-01", "end": "2012-06-30",
+                "name_th": "ดัชนีตลาดหุ้นเอเธนส์ (Athens General)"},
+      "facts": [
+        "In October 2009 Greece's new government revealed that the budget deficit was about 12.7% of GDP, about double what had been reported.",
+        "Greece uses the euro, so it could not devalue its own currency to make its debts easier to carry.",
+        "In May 2010 Greece received a first bailout of 110 billion euros from eurozone countries and the IMF, in exchange for deep spending cuts and tax rises.",
+        "A second bailout in 2012 included the largest government debt restructuring in history, in which private bondholders took losses on about 200 billion euros of Greek bonds.",
+        "In 2015 Greece closed its banks for three weeks and limited cash withdrawals to 60 euros a day.",
+        "Greece's economy shrank by about a quarter between 2008 and 2013.",
+        "Greece left its last bailout programme in August 2018."
+      ]
+    },
+    {
+      "id": "silver-thursday-1980",
+      "name_th": "Silver Thursday 1980: พี่น้องฮันต์กับการกักตุนแร่เงิน",
+      "name_en": "Silver Thursday and the Hunt brothers, 1980",
+      "chart": null,
+      "facts": [
+        "The Hunt brothers, Nelson Bunker Hunt and William Herbert Hunt, sons of a Texas oil billionaire, bought huge amounts of silver and silver futures in the late 1970s.",
+        "The price of silver rose from about 6 US dollars an ounce in early 1979 to nearly 50 US dollars in January 1980.",
+        "In January 1980 the COMEX exchange changed its rules to limit buying silver with borrowed money.",
+        "On 27 March 1980, Silver Thursday, the Hunts could not meet a margin call, and silver fell to 10.80 US dollars an ounce.",
+        "A group of banks lent the Hunts about 1.1 billion US dollars so their losses would not spread to the wider financial system.",
+        "In 1988 a jury found the Hunts had conspired to manipulate the silver market; both brothers later filed for bankruptcy."
+      ]
+    },
+    {
+      "id": "terra-luna-2022",
+      "name_th": "Terra-Luna 2022: สเตเบิลคอยน์ที่พังในไม่กี่วัน",
+      "name_en": "The Terra-Luna crypto collapse, 2022",
+      "chart": {"symbol": "LUNC-USD", "start": "2022-03-01", "end": "2022-06-30",
+                "name_th": "ราคาเหรียญ LUNA (ปัจจุบันชื่อ LUNC)"},
+      "facts": [
+        "TerraUSD (UST) was an algorithmic stablecoin: a crypto coin meant to stay at 1 US dollar through a link with another token, Luna, not through cash in a bank.",
+        "The Anchor protocol paid savers about 20% a year on UST, which drew in billions of dollars.",
+        "In May 2022 UST lost its peg to the dollar, and Luna fell from about 80 US dollars to almost zero within days.",
+        "About 40 billion US dollars of market value was wiped out.",
+        "The collapse led to the failure of crypto firms such as the lender Celsius and the fund Three Arrows Capital.",
+        "Founder Do Kwon was arrested in Montenegro in March 2023 and later sent to the United States to face charges."
+      ]
+    },
+    {
+      "id": "argentina-2001",
+      "name_th": "อาร์เจนตินาล้มละลาย 2001",
+      "name_en": "Argentina's crisis and default, 2001-2002",
+      "chart": null,
+      "facts": [
+        "From 1991 Argentina fixed its peso at 1 peso per US dollar, backed by dollar reserves (the Convertibility plan).",
+        "From 1998 the economy was in a long recession, while government debt kept rising.",
+        "In December 2001 the government limited cash withdrawals from banks (the corralito), which led to protests and riots.",
+        "President Fernando de la Rúa resigned on 20 December 2001.",
+        "Days later Argentina stopped paying about 100 billion US dollars of government debt, then the largest government default in history.",
+        "In January 2002 Argentina ended the 1-to-1 link with the dollar, and the peso fell to nearly 4 pesos per US dollar later that year."
+      ]
+    },
+    {
+      "id": "swiss-franc-2015",
+      "name_th": "สวิสฟรังก์ช็อก 2015",
+      "name_en": "The Swiss franc shock, January 2015",
+      "chart": {"symbol": "EURCHF=X", "start": "2014-09-01", "end": "2015-06-30",
+                "name_th": "ค่าเงินยูโรเทียบฟรังก์สวิส (EUR/CHF)"},
+      "facts": [
+        "In September 2011 the Swiss National Bank (SNB) set a minimum exchange rate of 1.20 Swiss francs per euro, to stop the franc from rising too much and hurting Swiss exporters.",
+        "On 15 January 2015 the SNB suddenly removed this floor without warning.",
+        "Within minutes the franc jumped by about 30% against the euro.",
+        "Switzerland's stock market index (SMI) fell about 9% that day.",
+        "Several currency brokers suffered huge losses: Alpari UK went into insolvency, and FXCM needed a rescue loan of 300 million US dollars.",
+        "The SNB also cut its interest rate to minus 0.75%.",
+        "The chart shows how many Swiss francs one euro buys; when the line falls, the franc is getting stronger."
+      ]
+    },
+    {
+      "id": "wirecard-2020",
+      "name_th": "Wirecard 2020: เงินสดที่ไม่มีอยู่จริง",
+      "name_en": "The Wirecard scandal, 2020",
+      "chart": null,
+      "facts": [
+        "Wirecard was a German payments company that joined the DAX, Germany's index of its largest listed companies, in September 2018.",
+        "From 2019 the Financial Times reported signs of accounting fraud; instead, the German regulator BaFin banned short selling of Wirecard shares and filed complaints against journalists.",
+        "In June 2020 Wirecard admitted that 1.9 billion euros of cash shown in its accounts probably did not exist.",
+        "Its share price fell by more than 95% within about a week.",
+        "Wirecard filed for insolvency on 25 June 2020, the first DAX company ever to do so.",
+        "CEO Markus Braun was arrested; the chief operating officer, Jan Marsalek, fled and is still wanted.",
+        "Its auditor was EY, which had signed off on its accounts for years."
+      ]
+    },
+    {
+      "id": "us-downgrade-2011",
+      "name_th": "สหรัฐฯ ถูกลดอันดับเครดิต 2011",
+      "name_en": "The US credit downgrade and the August 2011 sell-off",
+      "chart": {"symbol": "^GSPC", "start": "2011-04-01", "end": "2012-03-31",
+                "name_th": "ดัชนี S&P 500 ช่วงสหรัฐฯ ถูกลดอันดับเครดิต"},
+      "facts": [
+        "In mid-2011 the US Congress fought for months over raising the debt ceiling, the legal limit on government borrowing, and settled on 2 August 2011.",
+        "On 5 August 2011 Standard & Poor's cut the US government's credit rating from AAA to AA+, the first downgrade in history.",
+        "On 8 August 2011 the Dow Jones fell 634.76 points (5.55%) and the S&P 500 fell 6.66%.",
+        "At the same time Europe's debt crisis was spreading to Italy and Spain.",
+        "Even after the downgrade, investors bought US government bonds as a safe place, and their yields fell.",
+        "Gold rose above 1,900 US dollars an ounce in September 2011, a record at the time."
+      ]
+    },
+    {
+      "id": "russia-1998",
+      "name_th": "วิกฤตรัสเซีย 1998",
+      "name_en": "The Russian financial crisis, 1998",
+      "chart": null,
+      "facts": [
+        "In the 1990s the Russian government relied on short-term bonds called GKOs, paying very high interest rates.",
+        "Falling oil prices and the Asian financial crisis hurt Russia's income and scared foreign investors.",
+        "In July 1998 the IMF and others agreed a rescue package of about 22.6 billion US dollars.",
+        "On 17 August 1998 Russia devalued the rouble, defaulted on its domestic government bonds and stopped some payments to foreign creditors.",
+        "The rouble fell from about 6 roubles per US dollar to about 21 within weeks.",
+        "The default contributed to the near-collapse of the US hedge fund Long-Term Capital Management (LTCM) later in 1998."
+      ]
+    },
+    {
+      "id": "ftx-2022",
+      "name_th": "FTX 2022: กระดานคริปโตที่ล่มในหนึ่งสัปดาห์",
+      "name_en": "The collapse of FTX, November 2022",
+      "chart": {"symbol": "FTT-USD", "start": "2022-09-01", "end": "2022-12-31",
+                "name_th": "ราคาเหรียญ FTT ของ FTX"},
+      "facts": [
+        "FTX was one of the world's largest crypto exchanges, founded by Sam Bankman-Fried; in January 2022 investors valued it at 32 billion US dollars.",
+        "On 2 November 2022 CoinDesk reported that much of the balance sheet of Alameda Research, Bankman-Fried's trading firm, was FTT, a token created by FTX itself.",
+        "On 6 November 2022 Binance said it would sell its FTT, and FTX customers rushed to withdraw about 6 billion US dollars within 72 hours.",
+        "FTX filed for bankruptcy on 11 November 2022.",
+        "Customers' deposits had been moved to Alameda Research and used for its trades and investments.",
+        "In November 2023 Bankman-Fried was convicted of fraud, and in March 2024 he was sentenced to 25 years in prison."
+      ]
+    },
+    {
+      "id": "mississippi-bubble-1720",
+      "name_th": "ฟองสบู่มิสซิสซิปปี 1720 กับ จอห์น ลอว์",
+      "name_en": "John Law and the Mississippi Bubble, 1720",
+      "chart": null,
+      "facts": [
+        "The Scottish economist John Law persuaded the regent of France to let him open a bank that issued paper money, in 1716.",
+        "His Mississippi Company won a monopoly on trade with French Louisiana in North America, and it took over France's national debt.",
+        "Its share price rose from about 500 livres in 1719 to about 10,000 livres by early 1720, while Law's bank printed more and more paper money.",
+        "The word millionaire is said to have come into use in Paris at this time.",
+        "In 1720 the bubble burst, the share price collapsed, and the paper money lost its value.",
+        "John Law fled France and died poor in Venice in 1729."
+      ]
+    },
+    {
+      "id": "brexit-2016",
+      "name_th": "Brexit 2016: วันที่เงินปอนด์ดิ่งหนัก",
+      "name_en": "The Brexit vote and the pound's plunge, 2016",
+      "chart": {"symbol": "GBPUSD=X", "start": "2016-01-01", "end": "2017-03-31",
+                "name_th": "ค่าเงินปอนด์เทียบดอลลาร์สหรัฐ (GBP/USD)"},
+      "facts": [
+        "On 23 June 2016 the UK voted to leave the European Union, by 51.9% to 48.1%.",
+        "Most markets and opinion polls had expected the UK to vote to remain.",
+        "On 24 June 2016 the pound fell to about 1.32 US dollars during the day, its lowest level since 1985.",
+        "World stock markets lost about 2 trillion US dollars of value on 24 June 2016.",
+        "Prime Minister David Cameron announced his resignation the same day.",
+        "In October 2016 the pound fell briefly below 1.20 US dollars.",
+        "The UK formally left the EU on 31 January 2020."
+      ]
+    },
+    {
+      "id": "evergrande-2021",
+      "name_th": "เอเวอร์แกรนด์ 2021: ยักษ์อสังหาจีนที่จมกองหนี้",
+      "name_en": "China Evergrande's debt crisis, 2021",
+      "chart": null,
+      "facts": [
+        "China Evergrande was once China's largest property developer by sales, building homes in hundreds of cities.",
+        "It grew with borrowed money and by selling homes before they were built.",
+        "In August 2020 China introduced the three red lines, rules that limited how much property developers could borrow.",
+        "By 2021 Evergrande had liabilities of more than 300 billion US dollars, the most of any property developer in the world.",
+        "In December 2021 Evergrande was declared in default on its US dollar bonds.",
+        "On 29 January 2024 a Hong Kong court ordered Evergrande to be liquidated.",
+        "Its founder Hui Ka Yan had once been one of Asia's richest men."
+      ]
+    },
+    {
+      "id": "flash-crash-2010",
+      "name_th": "Flash Crash 2010: ตลาดหุ้นดิ่งในไม่กี่นาที",
+      "name_en": "The Flash Crash of 6 May 2010",
+      "chart": {"symbol": "^GSPC", "start": "2010-03-01", "end": "2010-09-30",
+                "name_th": "ดัชนี S&P 500 ช่วง Flash Crash"},
+      "facts": [
+        "On 6 May 2010, in the afternoon, the Dow Jones fell almost 1,000 points (about 9%) within minutes, then recovered most of the fall.",
+        "About 1 trillion US dollars of market value disappeared for a short time.",
+        "Some shares traded for a single cent, while others traded at 100,000 US dollars.",
+        "A report by US regulators in 2010 pointed to one fund's very large sell order of E-mini S&P 500 futures, made worse by high-speed computer trading.",
+        "In 2015 a UK trader, Navinder Sarao, was charged with placing fake orders (spoofing) that contributed to the crash.",
+        "Markets were already nervous about Greece's debt crisis at the time.",
+        "After the crash, US exchanges added circuit breakers that pause trading in a single stock when it moves too fast."
+      ]
+    },
+    {
+      "id": "archegos-2021",
+      "name_th": "Archegos 2021: เลเวอเรจที่ทำแบงก์ใหญ่เจ็บหนัก",
+      "name_en": "The collapse of Archegos Capital, 2021",
+      "chart": null,
+      "facts": [
+        "Archegos Capital Management was the family office of Bill Hwang, a former hedge fund manager, investing his own fortune.",
+        "Using derivatives called total return swaps from several banks, Archegos built huge positions in a few stocks, such as ViacomCBS and Chinese technology companies, mostly with borrowed money and without public disclosure.",
+        "In late March 2021 ViacomCBS shares fell, Archegos could not meet its margin calls, and from 26 March 2021 banks sold its positions.",
+        "Banks lost more than 10 billion US dollars; Credit Suisse lost about 5.5 billion US dollars and Nomura about 2.9 billion US dollars.",
+        "In 2024 Bill Hwang was convicted of fraud and sentenced to 18 years in prison.",
+        "The losses added to Credit Suisse's troubles; it was taken over by UBS in 2023."
+      ]
+    },
+    {
+      "id": "northern-rock-2007",
+      "name_th": "Northern Rock 2007: แบงก์รันครั้งแรกของอังกฤษในรอบร้อยปี",
+      "name_en": "The run on Northern Rock, 2007",
+      "chart": null,
+      "facts": [
+        "Northern Rock was a British mortgage bank that funded most of its lending by borrowing from money markets rather than from savers' deposits.",
+        "When money markets froze in August 2007 at the start of the global financial crisis, it could no longer borrow enough.",
+        "On 14 September 2007 the Bank of England announced emergency support for Northern Rock, and savers queued outside its branches to take their money out.",
+        "It was the first run on a British bank in more than 100 years.",
+        "Days later the UK government guaranteed all deposits at Northern Rock, and the queues stopped.",
+        "Northern Rock was nationalised in February 2008; its main banking business was sold to Virgin Money in January 2012."
+      ]
+    },
+    {
+      "id": "cyprus-2013",
+      "name_th": "ไซปรัส 2013: วันที่เงินฝากในแบงก์ถูกตัด",
+      "name_en": "The Cyprus banking crisis and deposit bail-in, 2013",
+      "chart": null,
+      "facts": [
+        "Cyprus's banks had grown to several times the size of the island's economy, with many deposits from abroad.",
+        "They lost heavily on Greek government bonds in Greece's 2012 debt restructuring.",
+        "In March 2013 Cyprus agreed a rescue loan of 10 billion euros from eurozone countries and the IMF.",
+        "For the first time in the euro area, bank deposits above the insured limit of 100,000 euros were used to rescue banks, called a bail-in.",
+        "Laiki Bank was closed, and depositors at Bank of Cyprus lost 47.5% of their deposits above 100,000 euros, which were turned into bank shares.",
+        "Banks were closed for about two weeks, and limits on cash withdrawals and transfers abroad followed."
+      ]
+    },
+    {
+      "id": "mt-gox-2014",
+      "name_th": "Mt. Gox 2014: บิตคอยน์ที่หายไป",
+      "name_en": "The collapse of the Mt. Gox bitcoin exchange, 2014",
+      "chart": null,
+      "facts": [
+        "Mt. Gox, based in Tokyo, was the world's largest bitcoin exchange around 2013, handling about 70% of all bitcoin trades.",
+        "In February 2014 it stopped customer withdrawals and then filed for bankruptcy.",
+        "It said about 850,000 bitcoins were missing; it later found about 200,000 of them.",
+        "Most of the missing coins had been stolen by hackers over several years without the exchange noticing.",
+        "CEO Mark Karpelès was found guilty in Japan in 2019 of falsifying data, but not of embezzlement.",
+        "Creditors began receiving repayments in 2024, about ten years after the collapse."
+      ]
+    },
+    {
+      "id": "black-friday-1869",
+      "name_th": "Black Friday 1869: แผนกักตุนทองคำ",
+      "name_en": "Black Friday 1869: the gold corner of Gould and Fisk",
+      "chart": null,
+      "facts": [
+        "In 1869 the financiers Jay Gould and James Fisk tried to corner the gold market in New York, buying up as much gold as they could.",
+        "Their plan depended on the US government not selling gold, and they used people close to President Ulysses S. Grant to try to influence him.",
+        "On 24 September 1869, Black Friday, the price of gold rose to about 160 (in paper dollars per 100 dollars of gold).",
+        "That day the US Treasury sold 4 million dollars of gold, and the price fell to about 133 within minutes.",
+        "Many speculators were ruined, and the stock market fell by about 20%."
+      ]
+    },
+    {
+      "id": "railway-mania-1840s",
+      "name_th": "เรลเวย์มาเนีย: ฟองสบู่หุ้นรถไฟอังกฤษ ทศวรรษ 1840",
+      "name_en": "Railway Mania in Britain, the 1840s",
+      "chart": null,
+      "facts": [
+        "In the 1840s British investors poured money into new railway companies, sure that railways were the future.",
+        "In 1846 alone Parliament approved 272 acts for new railway companies.",
+        "Many investors bought shares by paying only a small deposit, and had to pay the rest when the company asked for it.",
+        "When the Bank of England raised interest rates, railway share prices collapsed, and by 1847 many middle-class investors were ruined.",
+        "Among the investors were Charles Darwin and the Brontë sisters.",
+        "George Hudson, called the Railway King, was later found to have paid dividends out of capital.",
+        "Even so, the mania left Britain with about 6,000 miles of railway by 1850."
+      ]
     }
   ]
 }

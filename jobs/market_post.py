@@ -48,20 +48,20 @@ _ICON = "\U0001f310"                    # globe: only in the date line (how a re
 REGIONS = [
     ("us", "\U0001f1fa\U0001f1f8 ตลาดหุ้นสหรัฐฯ", ["us", "ndx", "dji"]),
     ("europe", "\U0001f1ea\U0001f1fa ตลาดหุ้นยุโรป", ["eu"]),
-    ("asia", "\U0001f30f ตลาดหุ้นเอเชีย", ["jp", "kr", "tw", "cn", "hk", "in"]),
+    ("asia", "\U0001f30f ตลาดหุ้นเอเชีย", ["jp", "kr", "tw", "cn", "sz", "hk", "in"]),
     ("asean", "\U0001f1f9\U0001f1ed ตลาดหุ้นไทยและอาเซียน", ["th", "sg", "my", "id", "vn"]),
     ("macro", "\U0001f4b5 ค่าเงิน อัตราดอกเบี้ย และสินค้าโภคภัณฑ์",
-     ["usdthb", "us10y", "dxy", "vix", "gold", "brent", "copper", "btc"]),
+     ["usdthb", "us10y", "dxy", "vix", "gold", "silver", "brent", "copper", "btc"]),
 ]
 # row key: name in the post (with the country in Thai where the index name doesn't say it)
 _LABEL = {
     "us": "S&P 500", "ndx": "Nasdaq 100", "dji": "Dow Jones", "eu": "Euro Stoxx 50",
     "jp": "Nikkei 225 (ญี่ปุ่น)", "kr": "KOSPI (เกาหลีใต้)", "tw": "TAIEX (ไต้หวัน)",
-    "cn": "SSE (จีน)", "hk": "Hang Seng (ฮ่องกง)", "in": "SENSEX (อินเดีย)",
+    "cn": "SSE เซี่ยงไฮ้ (จีน)", "sz": "SZSE เซินเจิ้น (จีน)", "hk": "Hang Seng (ฮ่องกง)", "in": "SENSEX (อินเดีย)",
     "th": "SET (ไทย)", "sg": "STI (สิงคโปร์)", "my": "KLCI (มาเลเซีย)",
     "id": "IDX (อินโดนีเซีย)", "vn": "VN30 ETF (เวียดนาม)",
     "usdthb": "เงินบาท USD/THB", "us10y": "บอนด์สหรัฐฯ 10 ปี", "dxy": "ดัชนีดอลลาร์ (DXY)",
-    "vix": "VIX (ดัชนีความกลัว)", "gold": "ทองคำ", "brent": "น้ำมันดิบ Brent",
+    "vix": "VIX (ดัชนีความกลัว)", "gold": "ทองคำ", "silver": "แร่เงิน (Silver)", "brent": "น้ำมันดิบ Brent",
     "copper": "ทองแดง", "btc": "Bitcoin",
 }
 # the main Threads post: one line each
@@ -102,7 +102,7 @@ moves as counted below (a region that mostly fell -> a reason it fell). Say no m
 headlines. The hook and takeaway must not say all / global markets rose or fell unless every
 region below moved that way. A region line gives the cause; don't say which of its markets
 rose or fell (the numbers are shown next to it). "macro" is about the baht, US yields, the
-dollar, VIX, gold, oil, copper and bitcoin; "asean" includes Thailand's SET.
+dollar, VIX, gold, silver, oil, copper and bitcoin; "asean" includes Thailand's SET.
 Numbers in any text: only the % changes given below, written the same way; don't repeat a
 region's numbers in its line (they are shown already). Keep index and company names in English;
 no emoji in the texts (they are added); no engagement bait; no "buy" / "sell" or targets.
@@ -240,7 +240,7 @@ def _headlines(mode: str, most: int = 24) -> List[Dict]:
     queries = ['("stock market" OR "Wall Street" OR "S&P 500") when:{}d',
                '("Asian stocks" OR "Asian markets" OR Nikkei OR "Hang Seng") when:{}d',
                '("European stocks" OR "Stoxx 600" OR "Thai stocks" OR "SET index") when:{}d',
-               '("gold prices" OR "oil prices" OR "Treasury yields" OR bitcoin) when:{}d']
+               '("gold prices" OR "silver prices" OR "oil prices" OR "Treasury yields" OR bitcoin) when:{}d']
     out, seen = [], set()
     for q in queries:
         url = "https://news.google.com/rss/search?" + urlencode(

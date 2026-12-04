@@ -112,13 +112,67 @@ def _wait(video_id: str, what: str, most: int = 300) -> None:
         what, most, status.get("video_status")))
 
 
-def post_reel(path: Path, description: str) -> str:
-    """Publish the Reel, then comment a Shopee affiliate link on it (jobs/affiliate.py;
-    a failed comment is only logged); its link. Raises when the Reel fails."""
+def post_reel(path: Path, description: str, comment: bool = True) -> str:
+    """Publish the Reel, then (`comment`) comment a Shopee affiliate link on it
+    (jobs/affiliate.py; a failed comment is only logged); its link. Raises when the Reel fails."""
     got = _upload("video_reels", path, video_state="PUBLISHED", description=description)
     _wait(got["video_id"], "Reel")
-    affiliate.comment_on(got["video_id"])
+    if comment:
+        affiliate.comment_on(got["video_id"])
     return "https://www.facebook.com/reel/{}".format(got["video_id"])
+
+
+GRAPH_VIDEO_URL = GRAPH_URL.replace("//graph.", "//graph-video.")
+
+
+def post_page_video(path: Path, title: str, description: str, thumb: Optional[Path] = None) -> str:
+    """A normal (long, not Reel) video on the Page, uploaded in chunks (Facebook's
+    resumable upload), with a custom thumbnail when given (a failed thumbnail is only
+    logged); its link. Raises when the video fails."""
+    url = "{}/{}/videos".format(GRAPH_VIDEO_URL, config.FACEBOOK_PAGE_ID)
+    r = requests.post(url, data={"upload_phase": "start", "file_size": path.stat().st_size,
+                                 "access_token": _token()}, timeout=60)
+    got = r.json() if r.status_code == 200 else {}
+    session, video_id = got.get("upload_session_id"), got.get("video_id")
+    if not session or not video_id:
+        raise RuntimeError("Facebook refused to start the video upload: " + _error(r))
+    start, end = int(got["start_offset"]), int(got["end_offset"])
+    with path.open("rb") as f:
+        while start < end:
+            f.seek(start)
+            chunk = f.read(end - start)
+            for attempt in range(3):
+                try:
+                    r = requests.post(url, timeout=300, data={
+                        "upload_phase": "transfer", "upload_session_id": session, "start_offset": start,
+                        "access_token": _token()}, files={"video_file_chunk": ("chunk", chunk)})
+                    if r.status_code == 200:
+                        break
+                    why = _error(r)
+                except requests.RequestException as exc:
+                    why = type(exc).__name__
+                if attempt == 2:
+                    raise RuntimeError("the video upload failed at byte {}: {}".format(start, why))
+                time.sleep(5 * (attempt + 1))
+            got = r.json()
+            start, end = int(got["start_offset"]), int(got["end_offset"])
+    r = requests.post(url, timeout=120, data={
+        "upload_phase": "finish", "upload_session_id": session, "title": title[:250],
+        "description": description, "published": "true", "access_token": _token()})
+    if r.status_code != 200 or not (r.json() or {}).get("success"):
+        raise RuntimeError("Facebook refused to publish the video: " + _error(r))
+    _wait(video_id, "Page video", most=900)
+    if thumb:
+        try:
+            with thumb.open("rb") as f:
+                t = requests.post("{}/{}/thumbnails".format(GRAPH_URL, video_id), timeout=60,
+                                  data={"is_preferred": "true", "access_token": _token()},
+                                  files={"source": (thumb.name, f, "image/jpeg")})
+            if t.status_code != 200:
+                print("[video_post] the video's thumbnail was refused: " + _error(t))
+        except (requests.RequestException, OSError) as exc:
+            print("[video_post] the video's thumbnail failed ({})".format(type(exc).__name__))
+    return "https://www.facebook.com/{}/videos/{}".format(config.FACEBOOK_PAGE_ID, video_id)
 
 
 def post_story(path: Path) -> str:
