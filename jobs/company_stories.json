@@ -1,0 +1,371 @@
+{
+  "_comment": "Weekly long video, company series (python -m jobs.story_video --series company): the rise and fall (or comeback) of one famous company a week, told in this order; each is told once (a mark in Upstash Redis). 'facts' are what the AI may state as numbers (with the chart's own numbers from Yahoo Finance); keep them checked. 'chart': a Yahoo symbol and a date range, or null when there is no price history (private or delisted). Prices on Yahoo are adjusted for later share splits: say so in a fact. 'thumb_badge' (optional): the thumbnail's red badge instead of the chart's fall. Add new stories at the end.",
+  "stories": [
+    {
+      "id": "nokia",
+      "name_th": "Nokia: จากเบอร์ 1 มือถือโลก สู่การขายกิจการ",
+      "name_en": "Nokia: from the world's top phone maker to selling its phone business",
+      "chart": {"symbol": "NOK", "start": "2007-01-01", "end": "2013-12-31",
+                "name_th": "ราคาหุ้น Nokia ช่วงยุคสมาร์ทโฟน"},
+      "facts": [
+        "Nokia began in Finland in 1865 as a paper mill.",
+        "From 1998 Nokia was the world's largest maker of mobile phones for more than ten years.",
+        "In 2007 Nokia sold about 40% of all mobile phones in the world.",
+        "Apple launched the iPhone in 2007, and the first phone using Google's Android went on sale in 2008.",
+        "In February 2011 new CEO Stephen Elop wrote the burning platform memo, and Nokia chose Microsoft's Windows Phone for its smartphones.",
+        "In 2013 Nokia agreed to sell its phone business to Microsoft for about 5.4 billion euros.",
+        "Nokia continues today mainly as a maker of telecom network equipment."
+      ]
+    },
+    {
+      "id": "apple-comeback",
+      "name_th": "Apple: จากเกือบล้มละลาย สู่บริษัทล้านล้านดอลลาร์",
+      "name_en": "Apple: from near bankruptcy to the first trillion-dollar company",
+      "chart": {"symbol": "AAPL", "start": "1995-01-01", "end": "1998-12-31",
+                "name_th": "ราคาหุ้น Apple ช่วงเกือบล้มละลาย"},
+      "facts": [
+        "Apple was founded in 1976 by Steve Jobs, Steve Wozniak and Ronald Wayne.",
+        "Jobs was pushed out of Apple in 1985.",
+        "In 1997 Apple was losing money; Jobs later said it had been about 90 days from going bankrupt.",
+        "Apple bought Jobs's company NeXT for 429 million US dollars, and Jobs became Apple's interim CEO in 1997.",
+        "In August 1997 Microsoft invested 150 million US dollars in Apple.",
+        "The iMac (1998), the iPod (2001) and the iPhone (2007) turned Apple around.",
+        "On 2 August 2018 Apple became the first US company valued at 1 trillion US dollars.",
+        "The chart's prices are adjusted for the company's later share splits, so they look much lower than the prices at the time."
+      ]
+    },
+    {
+      "id": "kodak",
+      "name_th": "Kodak: บริษัทที่คิดค้นกล้องดิจิทัล แต่ล้มเพราะกล้องดิจิทัล",
+      "name_en": "Kodak: the company that invented the digital camera and was ruined by it",
+      "chart": null,
+      "facts": [
+        "Eastman Kodak was founded by George Eastman, whose slogan was You press the button, we do the rest.",
+        "In 1975 Kodak engineer Steven Sasson built the first digital camera.",
+        "In 1976 Kodak had about 90% of US film sales and 85% of US camera sales.",
+        "Kodak earned most of its profit from film and feared that digital photos would hurt that business.",
+        "Kodak filed for bankruptcy in January 2012.",
+        "It came out of bankruptcy in 2013 as a much smaller company."
+      ]
+    },
+    {
+      "id": "nvidia",
+      "name_th": "Nvidia: จากการ์ดจอเกม สู่บริษัทมูลค่าสูงสุดในโลก",
+      "name_en": "Nvidia: from gaming graphics cards to the world's most valuable company",
+      "chart": {"symbol": "NVDA", "start": "2021-09-01", "end": "2023-06-30",
+                "name_th": "ราคาหุ้น Nvidia ช่วงปี 2022 ก่อนยุค AI"},
+      "facts": [
+        "Nvidia was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem, who planned it at a Denny's restaurant.",
+        "In 1999 it launched the GeForce 256, which it called the world's first GPU (graphics processing unit).",
+        "In 2006 it released CUDA, which let programmers use its GPUs for general computing, not only graphics.",
+        "In 2022 its share price fell sharply as demand from gamers and crypto miners dropped.",
+        "After OpenAI launched ChatGPT in November 2022, demand for Nvidia's AI chips soared.",
+        "In July 2025 Nvidia became the first company valued at 4 trillion US dollars, and in October 2025 the first valued at 5 trillion.",
+        "The chart's prices are adjusted for Nvidia's 10-for-1 share split in June 2024."
+      ]
+    },
+    {
+      "id": "blockbuster",
+      "name_th": "Blockbuster: ร้านเช่าหนังที่ปฏิเสธซื้อ Netflix",
+      "name_en": "Blockbuster: the video rental giant that turned down Netflix",
+      "chart": null,
+      "facts": [
+        "Blockbuster opened its first store in Dallas, Texas, in 1985.",
+        "At its peak in 2004 it had about 9,000 stores.",
+        "Late fees for returning films late were a big part of its income.",
+        "In 2000 Blockbuster turned down a chance to buy Netflix for 50 million US dollars.",
+        "Blockbuster filed for bankruptcy in September 2010.",
+        "One Blockbuster store is still open, in Bend, Oregon."
+      ]
+    },
+    {
+      "id": "tesla",
+      "name_th": "Tesla: จากเกือบเจ๊ง สู่ค่ายรถมูลค่าสูงสุดในโลก",
+      "name_en": "Tesla: from near collapse to the world's most valuable carmaker",
+      "chart": {"symbol": "TSLA", "start": "2021-09-01", "end": "2023-03-31",
+                "name_th": "ราคาหุ้น Tesla ช่วงปี 2021-2023"},
+      "facts": [
+        "Tesla was founded in 2003 by Martin Eberhard and Marc Tarpenning; Elon Musk led its first big funding round in 2004 and became chairman.",
+        "Its first car, the Roadster, went on sale in 2008, a year when Tesla nearly ran out of money.",
+        "Tesla listed its shares in June 2010 at 17 US dollars each.",
+        "In 2018 making the Model 3 was so hard that Musk called it production hell.",
+        "Tesla joined the S&P 500 index in December 2020, and in October 2021 its value passed 1 trillion US dollars.",
+        "In 2022 Tesla's shares fell about 65%.",
+        "Tesla split its shares 5-for-1 in 2020 and 3-for-1 in 2022, so the 17 dollar listing price equals about 1.13 dollars in today's shares; the chart's prices are adjusted for the 2022 split."
+      ]
+    },
+    {
+      "id": "myspace",
+      "name_th": "Myspace: โซเชียลอันดับ 1 ที่แพ้ Facebook",
+      "name_en": "Myspace: the number one social network that lost to Facebook",
+      "chart": null,
+      "facts": [
+        "Myspace was launched in 2003.",
+        "In 2005 News Corporation, Rupert Murdoch's company, bought it for 580 million US dollars.",
+        "Facebook overtook Myspace in worldwide visitors in 2008.",
+        "In 2011 News Corporation sold Myspace for about 35 million US dollars.",
+        "In 2019 Myspace said it had lost many years of music uploaded by users during a server move."
+      ]
+    },
+    {
+      "id": "general-electric",
+      "name_th": "GE: จากบริษัทมูลค่าสูงสุดในโลก สู่การแยกเป็น 3 บริษัท",
+      "name_en": "General Electric: from the world's most valuable company to a break-up",
+      "chart": {"symbol": "GE", "start": "2016-06-01", "end": "2018-12-31",
+                "name_th": "ราคาหุ้น GE ช่วงปี 2016-2018"},
+      "facts": [
+        "General Electric was founded in 1892, with Thomas Edison among its founders.",
+        "Under CEO Jack Welch, from 1981 to 2001, GE became the world's most valuable company, worth about 600 billion US dollars in 2000.",
+        "Its finance arm, GE Capital, grew huge and needed government help during the 2008 financial crisis.",
+        "GE halved its dividend in 2017 and cut it to 1 cent a share per quarter in 2018.",
+        "In June 2018 GE was removed from the Dow Jones Industrial Average, where it had been a member since 1907.",
+        "By April 2024 GE had split into three companies: GE HealthCare, GE Vernova and GE Aerospace.",
+        "The chart's prices are adjusted for GE's 1-for-8 reverse split in 2021 and its spin-offs, so they differ from the prices at the time."
+      ]
+    },
+    {
+      "id": "boeing-737-max",
+      "name_th": "Boeing 737 MAX: วิกฤตความเชื่อมั่นของยักษ์การบิน",
+      "name_en": "Boeing and the 737 MAX crisis",
+      "chart": {"symbol": "BA", "start": "2019-01-01", "end": "2020-12-31",
+                "name_th": "ราคาหุ้น Boeing ช่วงวิกฤต 737 MAX และโควิด"},
+      "facts": [
+        "Boeing, founded in 1916, is one of the world's two largest makers of passenger jets, with Airbus.",
+        "In October 2018 a Lion Air 737 MAX crashed in Indonesia, and in March 2019 an Ethiopian Airlines 737 MAX crashed; 346 people died in the two crashes.",
+        "Investigators found that new flight control software, MCAS, pushed the planes' noses down because of faulty sensor readings.",
+        "The 737 MAX was grounded around the world in March 2019; US regulators cleared it to fly again in November 2020, about 20 months later.",
+        "The COVID pandemic in 2020 also hit air travel and Boeing's shares.",
+        "In January 2021 Boeing agreed to pay 2.5 billion US dollars to settle a US criminal charge.",
+        "In January 2024 a door plug blew off an Alaska Airlines 737 MAX 9 during a flight."
+      ]
+    },
+    {
+      "id": "netflix",
+      "name_th": "Netflix: จากส่ง DVD ทางไปรษณีย์ สู่ยักษ์สตรีมมิ่ง",
+      "name_en": "Netflix: from DVDs by mail to streaming giant",
+      "chart": {"symbol": "NFLX", "start": "2011-06-01", "end": "2012-12-31",
+                "name_th": "ราคาหุ้น Netflix ช่วงวิกฤต Qwikster"},
+      "facts": [
+        "Netflix was founded in 1997 by Reed Hastings and Marc Randolph, renting DVDs by mail.",
+        "It started streaming video in 2007.",
+        "In July 2011 it raised prices by about 60% for customers who wanted both DVDs and streaming.",
+        "In September 2011 it announced it would split its DVD service into a separate company called Qwikster, then dropped the plan weeks later.",
+        "Netflix lost about 800,000 US subscribers in the third quarter of 2011.",
+        "In 2013 it released its first major original series, House of Cards.",
+        "The chart's prices are adjusted for the company's later share splits, so they look much lower than the prices at the time."
+      ]
+    },
+    {
+      "id": "toys-r-us",
+      "name_th": "Toys \"R\" Us: ร้านของเล่นที่ล้มเพราะหนี้",
+      "name_en": "Toys \"R\" Us: the toy store sunk by debt",
+      "chart": null,
+      "facts": [
+        "Toys \"R\" Us grew from a baby furniture store that Charles Lazarus opened in 1948.",
+        "In 2005 the investment firms KKR, Bain Capital and Vornado bought it for 6.6 billion US dollars, mostly with borrowed money, in a leveraged buyout.",
+        "The company was left with about 5 billion US dollars of debt and paid hundreds of millions of dollars in interest each year.",
+        "Online sellers such as Amazon and big stores such as Walmart took its customers.",
+        "It filed for bankruptcy in September 2017 and closed its US stores in 2018; about 33,000 jobs were lost."
+      ]
+    },
+    {
+      "id": "meta-2022",
+      "name_th": "Meta 2022: เดิมพัน Metaverse ที่ทำหุ้นหายไป 3 ใน 4",
+      "name_en": "Meta's 2022 metaverse bet and its comeback",
+      "chart": {"symbol": "META", "start": "2021-08-01", "end": "2023-03-31",
+                "name_th": "ราคาหุ้น Meta ช่วงปี 2022"},
+      "facts": [
+        "Mark Zuckerberg launched Facebook at Harvard University in February 2004.",
+        "Facebook listed its shares in May 2012 at 38 US dollars each.",
+        "In October 2021 the company renamed itself Meta and bet heavily on the metaverse.",
+        "On 3 February 2022 Meta's market value fell by about 232 billion US dollars in one day, then the largest one-day loss for a US company.",
+        "Its Reality Labs division, which builds the metaverse, lost 13.7 billion US dollars in 2022.",
+        "Zuckerberg called 2023 the year of efficiency, and Meta cut about 21,000 jobs in two rounds."
+      ]
+    },
+    {
+      "id": "blackberry",
+      "name_th": "BlackBerry: มือถือของนักธุรกิจที่แพ้จอสัมผัส",
+      "name_en": "BlackBerry: the business phone that lost to the touch screen",
+      "chart": {"symbol": "BB", "start": "2008-01-01", "end": "2013-12-31",
+                "name_th": "ราคาหุ้น BlackBerry (RIM) ปี 2008-2013"},
+      "facts": [
+        "Research In Motion (RIM) was founded in Waterloo, Canada, in 1984 by Mike Lazaridis and Douglas Fregin.",
+        "Its BlackBerry phones, with physical keyboards and secure email, were loved by businesses and governments; US President Barack Obama kept using one.",
+        "At its peak around 2009, BlackBerry had about 20% of the world smartphone market.",
+        "RIM's leaders were slow to see the threat from the iPhone's touch screen and app store.",
+        "In 2013 the company renamed itself BlackBerry and launched BlackBerry 10, which sold poorly.",
+        "It stopped designing its own phones in 2016 and now sells security software."
+      ]
+    },
+    {
+      "id": "amazon-dotcom",
+      "name_th": "Amazon: หุ้นร่วง 90% แล้วกลับมาเป็นยักษ์",
+      "name_en": "Amazon: surviving a 90% share price fall after the dot-com bubble",
+      "chart": {"symbol": "AMZN", "start": "1999-09-01", "end": "2002-06-30",
+                "name_th": "ราคาหุ้น Amazon ช่วงฟองสบู่ดอทคอมแตก"},
+      "facts": [
+        "Jeff Bezos founded Amazon in 1994 as an online bookstore.",
+        "Amazon listed its shares in May 1997 at 18 US dollars each.",
+        "When the dot-com bubble burst, Amazon's share price fell more than 90% from its December 1999 peak by 2001.",
+        "Many people doubted Amazon would ever make money; it made its first full-year profit in 2003.",
+        "It launched Amazon Prime in 2005 and Amazon Web Services (AWS) in 2006.",
+        "The chart's prices are adjusted for the company's later share splits, so they look much lower than the prices at the time."
+      ]
+    },
+    {
+      "id": "wework",
+      "name_th": "WeWork: สตาร์ทอัพ 47,000 ล้านดอลลาร์ที่ล้มละลาย",
+      "name_en": "WeWork: from a 47 billion dollar valuation to bankruptcy",
+      "chart": null,
+      "facts": [
+        "WeWork was founded in 2010 by Adam Neumann and Miguel McKelvey; it rented offices long-term and rented desks and rooms out short-term.",
+        "In January 2019 private investors, led by SoftBank, valued WeWork at 47 billion US dollars.",
+        "In August 2019 it filed to list its shares; the filing showed large losses and unusual deals with Neumann, and the listing was cancelled in September 2019.",
+        "Neumann stepped down as CEO in September 2019, and SoftBank took control.",
+        "WeWork listed its shares in October 2021 through a merger with a SPAC, valued at about 9 billion US dollars.",
+        "It filed for bankruptcy in November 2023."
+      ]
+    },
+    {
+      "id": "sears",
+      "name_th": "Sears: ห้างที่ใหญ่ที่สุดในอเมริกา ที่ล้มละลาย",
+      "name_en": "Sears: the largest retailer in America that went bankrupt",
+      "chart": null,
+      "facts": [
+        "Sears began in 1886 when Richard Sears sold watches by mail, and its catalogue became famous across America.",
+        "Sears was once the largest retailer in the US, and the Sears Tower in Chicago, finished in 1973, was the world's tallest building.",
+        "Walmart passed Sears as the largest US retailer around 1990.",
+        "In 2005 Sears merged with Kmart under the investor Eddie Lampert.",
+        "Sears filed for bankruptcy in October 2018."
+      ]
+    },
+    {
+      "id": "theranos",
+      "name_th": "Theranos: สตาร์ทอัพตรวจเลือดหยดเดียวที่เป็นเรื่องโกหก",
+      "name_en": "Theranos: the blood test start-up built on a lie",
+      "chart": null,
+      "facts": [
+        "Elizabeth Holmes founded Theranos in 2003, at age 19, after leaving Stanford University.",
+        "She claimed its device could run many tests from a few drops of blood from a finger.",
+        "By 2014 investors valued Theranos at 9 billion US dollars.",
+        "In October 2015 Wall Street Journal reporter John Carreyrou revealed that the technology did not work as claimed.",
+        "Theranos shut down in 2018.",
+        "Holmes was convicted of fraud in January 2022 and sentenced to 11 years and 3 months in prison."
+      ]
+    },
+    {
+      "id": "intel",
+      "name_th": "Intel: ยักษ์ชิปที่ตกขบวน",
+      "name_en": "Intel: the chip giant that fell behind",
+      "chart": {"symbol": "INTC", "start": "2023-10-01", "end": "2024-12-31",
+                "name_th": "ราคาหุ้น Intel ปี 2024"},
+      "facts": [
+        "Intel was founded in 1968 by Robert Noyce and Gordon Moore, who gave his name to Moore's Law.",
+        "For decades Intel's chips powered most personal computers, with the slogan Intel Inside.",
+        "Intel did not make the chip for Apple's first iPhone, and it fell behind Taiwan's TSMC in making the most advanced chips.",
+        "On 1 August 2024 Intel announced a loss, about 15,000 job cuts and a pause of its dividend; the next day its shares fell 26%.",
+        "In November 2024 Nvidia replaced Intel in the Dow Jones Industrial Average.",
+        "In August 2025 the US government agreed to take a stake of about 10% in Intel."
+      ]
+    },
+    {
+      "id": "yahoo",
+      "name_th": "Yahoo: เจ้าแห่งอินเทอร์เน็ตที่พลาดทุกโอกาส",
+      "name_en": "Yahoo: the internet king that missed its chances",
+      "chart": null,
+      "facts": [
+        "Yahoo was started in 1994 by Stanford students Jerry Yang and David Filo as a list of websites.",
+        "At the peak of the dot-com bubble in January 2000, Yahoo was valued at about 125 billion US dollars.",
+        "In 2002 Yahoo talked about buying Google but did not agree on a price.",
+        "In 2005 Yahoo bought about 40% of Alibaba for 1 billion US dollars, a stake that later became worth far more than Yahoo's own business.",
+        "In 2008 Yahoo rejected a takeover offer from Microsoft of about 44.6 billion US dollars.",
+        "In 2017 Yahoo sold its main internet business to Verizon for about 4.5 billion US dollars."
+      ]
+    },
+    {
+      "id": "lego",
+      "name_th": "LEGO: จากเกือบล้มละลาย สู่ผู้ผลิตของเล่นอันดับ 1",
+      "name_en": "LEGO: from near bankruptcy to the world's biggest toy maker",
+      "chart": null,
+      "facts": [
+        "LEGO was founded in Denmark in 1932 by Ole Kirk Christiansen; its name comes from the Danish words leg godt, meaning play well.",
+        "Its plastic brick with tubes inside was patented in 1958.",
+        "By 2003 LEGO was losing money after making too many new products and building theme parks.",
+        "In 2004 Jørgen Vig Knudstorp became CEO; he cut the number of products, and in 2005 LEGO sold its LEGOLAND parks.",
+        "Partnerships such as Star Wars (from 1999) and The LEGO Movie (2014) helped its comeback.",
+        "By the mid-2010s LEGO was the world's largest toy maker by sales.",
+        "LEGO is a private company owned by its founding family, so it has no share price chart."
+      ]
+    },
+    {
+      "id": "luckin-coffee",
+      "name_th": "Luckin Coffee: แต่งยอดขาย ล้ม แล้วลุกขึ้นแซง Starbucks",
+      "name_en": "Luckin Coffee: fake sales, a collapse and a comeback",
+      "chart": {"symbol": "LKNCY", "start": "2019-10-01", "end": "2020-12-31",
+                "name_th": "ราคาหุ้น Luckin Coffee ปี 2020"},
+      "facts": [
+        "Luckin Coffee was founded in China in 2017 and grew fast with app-only ordering and big discounts.",
+        "It listed its shares on the Nasdaq in May 2019.",
+        "In April 2020 it admitted that about 2.2 billion yuan of its 2019 sales had been made up.",
+        "Nasdaq removed its shares in June 2020; they then traded over the counter.",
+        "After restructuring, Luckin returned to growth, and by 2023 it had more stores in China than Starbucks."
+      ]
+    },
+    {
+      "id": "pan-am",
+      "name_th": "Pan Am: สายการบินในตำนานที่หายไป",
+      "name_en": "Pan Am: the legendary airline that disappeared",
+      "chart": null,
+      "facts": [
+        "Pan American World Airways was founded in 1927 and became the best-known US international airline.",
+        "In January 1970 Pan Am flew the first commercial Boeing 747 flight.",
+        "The oil crisis of 1973 and the end of US government control of airline routes and fares in 1978 hurt it.",
+        "In 1980 it bought National Airlines, and in 1985 it sold its Pacific routes to United Airlines.",
+        "On 21 December 1988 a bomb destroyed Pan Am Flight 103 over Lockerbie, Scotland.",
+        "Pan Am stopped flying on 4 December 1991."
+      ]
+    },
+    {
+      "id": "peloton",
+      "name_th": "Peloton: หุ้นดาวรุ่งยุคโควิดที่ร่วง 95%",
+      "name_en": "Peloton: the pandemic star whose shares fell 95%",
+      "chart": {"symbol": "PTON", "start": "2020-10-01", "end": "2022-12-31",
+                "name_th": "ราคาหุ้น Peloton ปี 2021-2022"},
+      "facts": [
+        "Peloton was founded in 2012 and sells exercise bikes and treadmills with live and recorded classes.",
+        "It listed its shares in September 2019 at 29 US dollars each.",
+        "During COVID lockdowns in 2020 demand soared, and its share price rose many times over.",
+        "In May 2021 it recalled its Tread+ treadmill after a child died and others were injured.",
+        "As gyms reopened, demand fell; in February 2022 co-founder John Foley stepped down as CEO and about 2,800 jobs were cut."
+      ]
+    },
+    {
+      "id": "toshiba",
+      "name_th": "Toshiba: ตำนานญี่ปุ่นที่ล้มเพราะแต่งบัญชีและนิวเคลียร์",
+      "name_en": "Toshiba: accounting scandal, a nuclear disaster and a break-up",
+      "chart": null,
+      "facts": [
+        "Toshiba, whose roots go back to 1875, was one of Japan's best-known electronics companies.",
+        "In 2015 an investigation found it had overstated its profits by about 150 billion yen over several years, and its CEO resigned.",
+        "Its US nuclear business, Westinghouse, filed for bankruptcy in March 2017, causing huge losses.",
+        "To survive, Toshiba sold its memory chip business, now called Kioxia, in 2018 for about 18 billion US dollars.",
+        "In December 2023 Toshiba left the stock market after a takeover by a group of Japanese investors, ending 74 years as a listed company."
+      ]
+    },
+    {
+      "id": "polaroid",
+      "name_th": "Polaroid: ราชากล้องโพลารอยด์ที่ล้มละลาย 2 ครั้ง",
+      "name_en": "Polaroid: the instant camera king that went bankrupt twice",
+      "chart": null,
+      "facts": [
+        "Edwin Land founded Polaroid in 1937, and in 1948 it sold the first instant camera.",
+        "Instant photos made Polaroid one of America's most admired companies.",
+        "In 1986 a court ruled that Kodak's instant cameras broke Polaroid's patents, and in 1991 Kodak paid about 925 million US dollars.",
+        "Digital cameras, and later phones, took away demand for instant film.",
+        "Polaroid filed for bankruptcy in 2001 and again in 2008.",
+        "Instant film later made a comeback with fans, and the Polaroid brand still exists."
+      ]
+    }
+  ]
+}

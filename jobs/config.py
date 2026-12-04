@@ -178,10 +178,11 @@ YOUTUBE_SYNTHETIC = _get("YOUTUBE_SYNTHETIC", "off")
 # Weekly long video (jobs/story_video.py; .github/workflows/story_post.yml): a market crash
 # story of jobs/crash_stories.json, 8-10 minutes, to YouTube's main Videos tab.
 # STORY_DESTINATIONS: youtube = the long video on YouTube; facebook = the same video as a
-# normal (long) video of the Page; short / reel / tiktok = a vertical teaser of it (up to
+# normal (long) video of the Page; threads = a deep-insight thread about the story on Threads
+# (the thumbnail, 5-7 insights, the lesson, a link to the full video); short / reel / tiktok = a vertical teaser of it (up to
 # STORY_TEASER_SECONDS: the opening and the chart, then "watch the full story") as a YouTube
 # Short, a Facebook Reel and on TikTok. One without its settings (keys, tokens) is skipped.
-STORY_DESTINATIONS = _get("STORY_DESTINATIONS", "youtube,facebook,short,reel,tiktok")
+STORY_DESTINATIONS = _get("STORY_DESTINATIONS", "youtube,facebook,threads,short,reel,tiktok")
 STORY_TEASER_SECONDS = _get_int("STORY_TEASER_SECONDS", 88)   # Facebook Reels: at most 90 seconds
 STORY_VOICE = _get("STORY_VOICE", "th-TH-NiwatNeural")        # edge-tts voice (male); th-TH-PremwadeeNeural: female
 STORY_TTS_RATE = _get("STORY_TTS_RATE", "+0%")                # speaking speed, e.g. +10% / -5%
@@ -198,6 +199,10 @@ STORY_CATEGORY_ID = _get("STORY_CATEGORY_ID", "27")           # 27 Education
 STORY_ALLOW_SA = _get("STORY_ALLOW_SA", "on")                 # off = no CC BY-SA pictures (public domain / CC0 / CC BY only)
 STORY_MUSIC_VOLUME = _get_float("STORY_MUSIC_VOLUME", 0.08)   # background music (jobs/assets/music/), under the voice
 STORY_TAGS = _get("STORY_TAGS", "ลงทุนยังไง,วิกฤตการเงิน,ประวัติศาสตร์การเงิน,ตลาดหุ้น,การลงทุน,market crash,financial history")
+# tags of the company series (python -m jobs.story_video --series company: rise and fall of companies)
+STORY_THREADS_TOPIC = _get("STORY_THREADS_TOPIC", "ประวัติศาสตร์การเงิน")   # Thai for "financial history"
+COMPANY_THREADS_TOPIC = _get("COMPANY_THREADS_TOPIC", "เรื่องเล่าธุรกิจ")     # Thai for "business stories"
+COMPANY_TAGS = _get("COMPANY_TAGS", "ลงทุนยังไง,เรื่องเล่าธุรกิจ,บริษัทดัง,บทเรียนธุรกิจ,หุ้น,การลงทุน,business history,company stories")
 PIXABAY_API_KEY = _get("PIXABAY_API_KEY", "")                 # optional: more pictures (pixabay.com/api/docs)
 # A contact (URL or email) in the User-Agent of picture downloads: Wikimedia refuses
 # automated downloads without one (its User-Agent policy). Empty = no Wikimedia pictures.

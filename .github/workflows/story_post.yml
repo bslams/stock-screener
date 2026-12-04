@@ -1,22 +1,31 @@
-name: Story Video (YouTube, weekly market crash story)
+name: "Story Video (weekly market crash story / company rise and fall)"
 
 on:
   # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
-  # starts late by minutes to hours). QStash calls the workflow_dispatch API
-  # every Saturday at 19:00 Thailand time:
-  #   cron: CRON_TZ=Asia/Bangkok 0 19 * * 6
+  # starts late by minutes to hours). QStash calls the workflow_dispatch API on
+  # two schedules (scripts/qstash_story_schedule.ps1 -Series ...), Thailand time:
+  #   crash series:   Saturday 11:30  cron: CRON_TZ=Asia/Bangkok 30 11 * * 6   inputs: series=crash
+  #   company series: Sunday 11:30    cron: CRON_TZ=Asia/Bangkok 30 11 * * 0   inputs: series=company
   # To change the time, update the schedule in the Upstash console
   # (QStash -> Schedules), not here.
-  # Tells the next story of jobs/crash_stories.json that isn't up yet as a long
+  # Tells the next story of the series that isn't up yet (jobs/crash_stories.json:
+  # market crashes; jobs/company_stories.json: companies' rise and fall) as a long
   # video (8-10 minutes, 1920x1080) and posts it to YouTube's main Videos tab and
-  # as a normal video of the Facebook Page, plus a vertical teaser (up to 88s) as
+  # as a normal video of the Facebook Page, a deep-insight thread on Threads, plus
+  # a vertical teaser (up to 88s) as
   # a YouTube Short, a Facebook Reel and on TikTok (jobs/story_video.py;
   # STORY_DESTINATIONS). Each story goes up once per destination (a mark in
   # Upstash Redis); a rerun with the story id posts only where it isn't up yet.
   workflow_dispatch:
     inputs:
+      series:
+        description: "Which series: crash (market crashes) or company (rise and fall of companies)"
+        type: choice
+        options: [crash, company]
+        required: false
+        default: crash
       story:
-        description: "A given story id, e.g. black-monday-1987 (empty: the next one not up yet)"
+        description: "A given story id of the series, e.g. black-monday-1987 or nokia (empty: the next one not up yet)"
         type: string
         required: false
         default: ""
@@ -26,7 +35,7 @@ on:
         required: false
         default: false
       only:
-        description: "Only these destinations, comma-separated: youtube,facebook,short,reel,tiktok (empty: STORY_DESTINATIONS)"
+        description: "Only these destinations, comma-separated: youtube,facebook,threads,short,reel,tiktok (empty: STORY_DESTINATIONS)"
         type: string
         required: false
         default: ""
@@ -78,9 +87,11 @@ jobs:
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
           YOUTUBE_SYNTHETIC: ${{ vars.YOUTUBE_SYNTHETIC }}
-          # Facebook Page (the long video + the teaser as a Reel) and TikTok (the teaser)
+          # Facebook Page (the long video + the teaser as a Reel), Threads (the insight thread), TikTok (the teaser)
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
           FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID || vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
@@ -104,11 +115,15 @@ jobs:
           STORY_ALLOW_SA: ${{ vars.STORY_ALLOW_SA }}
           STORY_MUSIC_VOLUME: ${{ vars.STORY_MUSIC_VOLUME }}
           STORY_TAGS: ${{ vars.STORY_TAGS }}
+          COMPANY_TAGS: ${{ vars.COMPANY_TAGS }}
+          STORY_THREADS_TOPIC: ${{ vars.STORY_THREADS_TOPIC }}
+          COMPANY_THREADS_TOPIC: ${{ vars.COMPANY_THREADS_TOPIC }}
+          INPUT_SERIES: ${{ inputs.series }}
           INPUT_STORY: ${{ inputs.story }}
           INPUT_PRIVACY: ${{ inputs.privacy }}
           INPUT_ONLY: ${{ inputs.only }}
         run: |
-          args=""
+          args="--series ${INPUT_SERIES:-crash}"
           [ -n "$INPUT_STORY" ] && args="$args --story $INPUT_STORY"
           [ -n "$INPUT_ONLY" ] && args="$args --only $INPUT_ONLY"
           [ -n "$INPUT_PRIVACY" ] && [ "$INPUT_PRIVACY" != "default" ] && args="$args --privacy $INPUT_PRIVACY"

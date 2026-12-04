@@ -643,6 +643,424 @@
         "George Hudson, called the Railway King, was later found to have paid dividends out of capital.",
         "Even so, the mania left Britain with about 6,000 miles of railway by 1850."
       ]
+    },
+    {
+      "id": "sumitomo-copper-1996",
+      "name_th": "Mr. Five Percent: เทรดเดอร์ทองแดงซูมิโตโม 1996",
+      "name_en": "The Sumitomo copper scandal, 1996",
+      "chart": null,
+      "facts": [
+        "Yasuo Hamanaka, the head copper trader of Japan's Sumitomo Corporation, controlled a large share of the world copper market for years and was nicknamed Mr. Five Percent.",
+        "His unauthorised trades over about ten years were exposed in June 1996.",
+        "Sumitomo first announced losses of about 1.8 billion US dollars, later raised to about 2.6 billion.",
+        "Copper prices fell sharply after the news.",
+        "Hamanaka was sentenced to eight years in prison in 1998."
+      ]
+    },
+    {
+      "id": "thai-capital-controls-2006",
+      "name_th": "SET ดิ่ง 15% ในวันเดียว: มาตรการกันสำรอง 30% ปี 2006",
+      "name_en": "Thailand's 30% reserve requirement and the SET's one-day crash, December 2006",
+      "chart": null,
+      "facts": [
+        "In 2006 the baht rose strongly as foreign money flowed into Thailand.",
+        "On 18 December 2006 the Bank of Thailand announced that 30% of most foreign money coming into Thailand had to be held back for one year, to slow the baht's rise.",
+        "On 19 December 2006 the SET index fell 108.41 points, or 14.84%, its biggest one-day fall.",
+        "That evening the authorities exempted investments in Thai stocks from the rule, and the SET rose sharply the next day.",
+        "The 30% reserve requirement was fully lifted in March 2008.",
+        "The SET index chart is not available from Yahoo Finance, so this video has no chart."
+      ]
+    },
+    {
+      "id": "korea-1997",
+      "name_th": "วิกฤต IMF เกาหลีใต้ 1997",
+      "name_en": "South Korea's IMF crisis, 1997-1998",
+      "chart": {"symbol": "^KS11", "start": "1997-01-01", "end": "1998-12-31",
+                "name_th": "ดัชนี KOSPI เกาหลีใต้ ช่วงวิกฤต IMF"},
+      "facts": [
+        "South Korea's big family-run business groups, the chaebol, had grown with heavy borrowing; Hanbo Steel collapsed in January 1997 and Kia got into trouble in July 1997.",
+        "After the crisis began in Thailand in July 1997, foreign lenders pulled money out of Korea.",
+        "In late 1997 the won lost about half of its value against the US dollar.",
+        "On 3 December 1997 South Korea agreed an IMF-led rescue package of about 58 billion US dollars, then the largest in history.",
+        "In early 1998 millions of Koreans gave their gold, such as rings and medals, to a national campaign to help repay foreign debt.",
+        "Daewoo, then the country's second-largest chaebol, collapsed in 1999.",
+        "South Korea repaid its IMF loans early, in August 2001."
+      ]
+    },
+    {
+      "id": "christmas-eve-2018",
+      "name_th": "Christmas Eve 2018: หุ้นสหรัฐเกือบเข้าตลาดหมี",
+      "name_en": "The December 2018 sell-off and the Christmas Eve low",
+      "chart": {"symbol": "^GSPC", "start": "2018-08-01", "end": "2019-04-30",
+                "name_th": "ดัชนี S&P 500 ช่วงปลายปี 2018"},
+      "facts": [
+        "In 2018 the Federal Reserve raised interest rates four times, and in December it signalled more increases.",
+        "The trade war between the US and China added to worries about growth.",
+        "A partial US government shutdown began on 22 December 2018.",
+        "On 24 December 2018 the S&P 500 fell 2.7%, its worst Christmas Eve on record, and closed almost 20% below its September peak.",
+        "On 26 December 2018 the Dow Jones rose 1,086 points, then its biggest one-day point gain.",
+        "In January 2019 the Fed said it would be patient about further rate increases, and the market recovered."
+      ]
+    },
+    {
+      "id": "weimar-1923",
+      "name_th": "เงินเฟ้อรุนแรงเยอรมนี 1923",
+      "name_en": "Hyperinflation in Weimar Germany, 1923",
+      "chart": null,
+      "facts": [
+        "After World War I Germany had to pay large war reparations, and the government printed money to cover its spending.",
+        "In January 1923 French and Belgian troops occupied the Ruhr, Germany's industrial heartland, after Germany fell behind on reparations; the government paid striking workers by printing even more money.",
+        "By November 1923 one US dollar was worth about 4.2 trillion marks.",
+        "At the peak, prices doubled every few days, and workers were paid twice a day so they could spend their wages before prices rose again.",
+        "People's savings became worthless, while people with debts or with real assets such as land were relieved.",
+        "In November 1923 a new currency, the Rentenmark, replaced the old mark at 1 Rentenmark for 1 trillion marks."
+      ]
+    },
+    {
+      "id": "china-bubble-2007",
+      "name_th": "ฟองสบู่หุ้นจีน 2007",
+      "name_en": "China's stock bubble and crash, 2007-2008",
+      "chart": {"symbol": "000001.SS", "start": "2006-06-01", "end": "2008-12-31",
+                "name_th": "ดัชนี Shanghai Composite ช่วงฟองสบู่ 2007"},
+      "facts": [
+        "In 2006 and 2007 millions of new investors in China opened stock trading accounts.",
+        "The Shanghai Composite index rose from about 1,000 points in mid-2005 to a record close of 6,124 on 16 October 2007.",
+        "On 27 February 2007 the Shanghai index fell almost 9% in one day, which shook stock markets around the world.",
+        "In May 2007 the government tripled the stamp duty on share trades to cool the market.",
+        "In November 2007 PetroChina listed in Shanghai, and on its first day it briefly became the world's first company valued at 1 trillion US dollars.",
+        "By October 2008 the Shanghai index had fallen more than 70% from its peak."
+      ]
+    },
+    {
+      "id": "savings-and-loan-crisis",
+      "name_th": "วิกฤต Savings and Loan สหรัฐฯ 1980s",
+      "name_en": "The US savings and loan crisis, 1980s-1990s",
+      "chart": null,
+      "facts": [
+        "Savings and loan associations (S&Ls), also called thrifts, took savers' deposits and made long-term fixed-rate home loans.",
+        "When interest rates rose sharply around 1980, they had to pay more on deposits than they earned on their old mortgages.",
+        "In 1982 new rules let S&Ls make riskier loans and investments, while their deposits stayed insured by the government.",
+        "From 1986 to 1995, 1,043 of the 3,234 S&Ls in the US failed or were closed.",
+        "The Resolution Trust Corporation was set up in 1989 to sell the assets of failed S&Ls.",
+        "The clean-up cost US taxpayers about 124 billion US dollars."
+      ]
+    },
+    {
+      "id": "uk-gilt-crisis-2022",
+      "name_th": "วิกฤตพันธบัตรอังกฤษ 2022: งบประมาณ 45 วันของ ลิซ ทรัสส์",
+      "name_en": "The UK mini-budget and gilt crisis, 2022",
+      "chart": {"symbol": "GBPUSD=X", "start": "2022-06-01", "end": "2022-12-31",
+                "name_th": "ค่าเงินปอนด์เทียบดอลลาร์สหรัฐ (GBP/USD) ปี 2022"},
+      "facts": [
+        "On 23 September 2022 the new UK government of Prime Minister Liz Truss announced large tax cuts without saying how they would be paid for, in a mini-budget.",
+        "On 26 September 2022 the pound fell to a record low of about 1.03 US dollars during the day.",
+        "UK government bond (gilt) yields jumped, and pension funds using liability-driven investment (LDI) strategies faced margin calls and had to sell gilts.",
+        "On 28 September 2022 the Bank of England said it would buy long-dated gilts to stop the selling.",
+        "Finance minister Kwasi Kwarteng was fired on 14 October 2022.",
+        "Liz Truss announced her resignation on 20 October 2022, after 45 days in office."
+      ]
+    },
+    {
+      "id": "panic-1873",
+      "name_th": "วิกฤตตื่นตระหนกปี 1873 และภาวะซึมเศร้ายาวนาน",
+      "name_en": "The Panic of 1873 and the Long Depression",
+      "chart": null,
+      "facts": [
+        "In May 1873 the Vienna Stock Exchange crashed, starting a financial crisis in Europe.",
+        "Jay Cooke & Company, a leading US bank that had sold government bonds during the Civil War, failed on 18 September 1873 after lending heavily to the Northern Pacific Railway.",
+        "The New York Stock Exchange closed for 10 days from 20 September 1873.",
+        "89 of the 364 railroads in the US went bankrupt in the following years.",
+        "The US economic downturn that followed lasted from October 1873 to March 1879, 65 months, the longest in US records."
+      ]
+    },
+    {
+      "id": "japan-carry-trade-2024",
+      "name_th": "Nikkei ดิ่ง 12% ในวันเดียว: Carry Trade เงินเยน 2024",
+      "name_en": "The yen carry trade unwind and the Nikkei crash, August 2024",
+      "chart": {"symbol": "^N225", "start": "2024-06-01", "end": "2024-10-31",
+                "name_th": "ดัชนี Nikkei 225 ช่วงสิงหาคม 2024"},
+      "facts": [
+        "For years the Bank of Japan kept interest rates near zero or below, so investors borrowed cheap yen to buy higher-yielding assets abroad: the yen carry trade.",
+        "On 31 July 2024 the Bank of Japan raised its policy rate to 0.25%, and the yen began to rise.",
+        "On 2 August 2024 weak US jobs data raised fears of a US recession.",
+        "On 5 August 2024 the Nikkei 225 fell 12.4%, a drop of 4,451 points, the biggest point fall in its history.",
+        "The next day the Nikkei rose about 10%, its biggest point gain ever."
+      ]
+    },
+    {
+      "id": "indonesia-1998",
+      "name_th": "วิกฤตอินโดนีเซีย 1998: ค่าเงินรูเปียห์พังและการล่มของซูฮาร์โต",
+      "name_en": "Indonesia's financial crisis and the fall of Suharto, 1997-1998",
+      "chart": {"symbol": "^JKSE", "start": "1997-01-01", "end": "1998-12-31",
+                "name_th": "ดัชนีตลาดหุ้นจาการ์ตา ช่วงวิกฤต 1997-1998"},
+      "facts": [
+        "After Thailand floated the baht in July 1997, the Indonesian rupiah came under heavy selling.",
+        "Many Indonesian companies had borrowed in US dollars, so their debts soared as the rupiah fell.",
+        "The rupiah fell from about 2,400 per US dollar in mid-1997 to more than 16,000 per US dollar in 1998.",
+        "In late 1997 Indonesia agreed an IMF-led rescue programme, but the crisis deepened.",
+        "Food and fuel prices soared, and riots broke out in May 1998.",
+        "President Suharto, in power for more than 30 years, resigned on 21 May 1998.",
+        "Indonesia's economy shrank by about 13% in 1998."
+      ]
+    },
+    {
+      "id": "volmageddon-2018",
+      "name_th": "Volmageddon 2018: วันที่กองทุนเดิมพันความสงบพังในคืนเดียว",
+      "name_en": "Volmageddon: the volatility crash of February 2018",
+      "chart": {"symbol": "SVXY", "start": "2017-10-01", "end": "2018-04-30",
+                "name_th": "ราคา SVXY กองทุนที่ได้กำไรเมื่อตลาดสงบ"},
+      "facts": [
+        "In 2017 US stock markets were very calm, and many investors bet that this would continue, using funds such as XIV and SVXY that rose when the VIX index fell.",
+        "The VIX, often called the fear index, measures how much the S&P 500 is expected to move, using option prices.",
+        "On 5 February 2018 the Dow Jones fell 1,175 points, then its biggest one-day point drop, and the VIX more than doubled in a day, its biggest one-day rise.",
+        "XIV lost more than 90% of its value overnight, and Credit Suisse closed it soon after.",
+        "SVXY also lost most of its value, and its manager later changed it to take smaller bets.",
+        "The chart shows SVXY, a fund that bet against the VIX."
+      ]
+    },
+    {
+      "id": "latin-debt-1982",
+      "name_th": "วิกฤตหนี้ละตินอเมริกา 1982: ทศวรรษที่สูญหาย",
+      "name_en": "The Latin American debt crisis, 1982",
+      "chart": null,
+      "facts": [
+        "In the 1970s banks lent heavily to Latin American governments, recycling money from oil exporters (petrodollars).",
+        "To fight inflation, the US Federal Reserve raised interest rates to about 20% in 1981, and the cost of these dollar loans soared.",
+        "In August 1982 Mexico announced that it could not pay its debts on time.",
+        "Within months many other countries in the region, including Brazil and Argentina, had to reschedule their debts.",
+        "The 1980s became known as Latin America's lost decade.",
+        "In 1989 the Brady Plan turned many of the bad loans into new bonds, called Brady bonds, with part of the debt forgiven."
+      ]
+    },
+    {
+      "id": "tariff-crash-2025",
+      "name_th": "ภาษีวันปลดแอก 2025: หุ้นสหรัฐดิ่ง 10% ใน 2 วัน",
+      "name_en": "The Liberation Day tariff crash, April 2025",
+      "chart": {"symbol": "^GSPC", "start": "2025-01-01", "end": "2025-07-31",
+                "name_th": "ดัชนี S&P 500 ช่วงสงครามภาษี 2025"},
+      "facts": [
+        "On 2 April 2025 US President Donald Trump announced broad new tariffs on imports from most countries, an event he called Liberation Day.",
+        "On 3 and 4 April 2025 the S&P 500 fell about 10.5% over two days.",
+        "US government bond yields also rose during the sell-off, which is unusual in a panic.",
+        "On 9 April 2025 the US paused most of the higher tariffs for 90 days, and the S&P 500 rose 9.5% that day."
+      ]
+    },
+    {
+      "id": "amaranth-2006",
+      "name_th": "Amaranth 2006: เฮดจ์ฟันด์ที่เสีย 6 พันล้านดอลลาร์จากก๊าซธรรมชาติ",
+      "name_en": "The collapse of Amaranth Advisors, 2006",
+      "chart": {"symbol": "NG=F", "start": "2006-06-01", "end": "2006-11-30",
+                "name_th": "ราคาก๊าซธรรมชาติล่วงหน้า (สหรัฐ) ปี 2006"},
+      "facts": [
+        "Amaranth Advisors was a US hedge fund that managed about 9 billion US dollars.",
+        "Its trader Brian Hunter made huge bets with natural gas futures, especially on the price difference between winter months and other months.",
+        "In September 2006 natural gas prices moved against him, and Amaranth lost about 6 billion US dollars that month.",
+        "It was then the largest hedge fund collapse since LTCM in 1998.",
+        "A futures contract is an agreement to buy or sell something at a set price on a future date; small price moves can bring large gains or losses."
+      ]
+    },
+    {
+      "id": "zimbabwe-2008",
+      "name_th": "ซิมบับเว 2008: ธนบัตร 100 ล้านล้านดอลลาร์",
+      "name_en": "Hyperinflation in Zimbabwe, 2007-2009",
+      "chart": null,
+      "facts": [
+        "From 2000 land reforms disrupted Zimbabwe's farming, the economy shrank, and the government printed money to pay its bills.",
+        "Official figures put annual inflation at 231 million percent in July 2008; independent estimates for later in 2008 were far higher.",
+        "The Zimbabwe dollar cut 10 zeros in August 2008 and 12 more in February 2009.",
+        "In January 2009 the central bank issued a 100 trillion Zimbabwe dollar note.",
+        "In 2009 Zimbabwe stopped using its own currency and used foreign currencies, such as the US dollar and the South African rand, instead."
+      ]
+    },
+    {
+      "id": "socgen-kerviel-2008",
+      "name_th": "เจอโรม แกร์เวียล: เทรดเดอร์ที่ทำแบงก์เสีย 4.9 พันล้านยูโร",
+      "name_en": "Jérôme Kerviel and the Société Générale trading loss, 2008",
+      "chart": {"symbol": "GLE.PA", "start": "2007-06-01", "end": "2008-12-31",
+                "name_th": "ราคาหุ้น Société Générale ปี 2007-2008"},
+      "facts": [
+        "In January 2008 Société Générale, one of France's largest banks, found that trader Jérôme Kerviel had built hidden positions of about 50 billion euros in stock index futures.",
+        "The bank said he had hidden the positions with fake trades that seemed to cancel them out.",
+        "The bank sold the positions over three days in falling markets and lost about 4.9 billion euros; it announced the loss on 24 January 2008.",
+        "Kerviel said he had not made any money for himself from the trades.",
+        "In 2010 a court sentenced him to prison and ordered him to repay 4.9 billion euros; the damages were later greatly reduced on appeal."
+      ]
+    },
+    {
+      "id": "september-11-2001",
+      "name_th": "ตลาดหุ้นหลังเหตุการณ์ 9/11",
+      "name_en": "The stock market after the 11 September 2001 attacks",
+      "chart": {"symbol": "^GSPC", "start": "2001-08-01", "end": "2001-12-31",
+                "name_th": "ดัชนี S&P 500 ช่วงเหตุการณ์ 9/11"},
+      "facts": [
+        "After the attacks of 11 September 2001, the New York Stock Exchange stayed closed until 17 September 2001, its longest closure since 1933.",
+        "Before the market reopened on 17 September 2001, the Federal Reserve cut interest rates by 0.5 percentage points.",
+        "When trading restarted, the Dow Jones fell 684.81 points (7.1%), then its biggest one-day point drop.",
+        "By the end of that week the Dow had fallen about 14%, and US stocks had lost about 1.4 trillion US dollars in value.",
+        "Airline and insurance shares fell the most, while some defence shares rose."
+      ]
+    },
+    {
+      "id": "kuwait-souk-al-manakh-1982",
+      "name_th": "Souk al-Manakh: ตลาดหุ้นใต้ดินคูเวต 1982",
+      "name_en": "The Souk al-Manakh crash in Kuwait, 1982",
+      "chart": null,
+      "facts": [
+        "In the early 1980s an unofficial stock market, the Souk al-Manakh, grew in Kuwait City beside the official exchange.",
+        "Traders bought shares with post-dated cheques, promising to pay later, often at large premiums over the price.",
+        "In August 1982 the market collapsed when a post-dated cheque bounced.",
+        "The unpaid cheques added up to about 94 billion US dollars.",
+        "The government stepped in to settle the debts, and the crash hurt Kuwait's economy for years."
+      ]
+    },
+    {
+      "id": "china-tech-crackdown-2021",
+      "name_th": "จีนปราบบริษัทเทค 2021: หุ้นเทคจีนหายไป 80%",
+      "name_en": "China's tech crackdown and the fall of Chinese tech shares, 2021-2022",
+      "chart": {"symbol": "KWEB", "start": "2021-01-01", "end": "2022-06-30",
+                "name_th": "กองทุน KWEB หุ้นอินเทอร์เน็ตจีน"},
+      "facts": [
+        "In November 2020 Chinese regulators halted Ant Group's planned 34.5 billion US dollar share sale (IPO), days before it was due.",
+        "In April 2021 Alibaba was fined a record 18.2 billion yuan for abusing its market position.",
+        "In July 2021 Didi was removed from app stores days after its US listing, and China banned for-profit tutoring in school subjects.",
+        "New rules also limited online gaming time for children and tightened control of data.",
+        "The chart shows KWEB, a fund that holds Chinese internet companies listed in the US and Hong Kong."
+      ]
+    },
+    {
+      "id": "bond-massacre-1994",
+      "name_th": "Bond Massacre 1994 กับการล้มละลายของ Orange County",
+      "name_en": "The great bond massacre of 1994 and Orange County's bankruptcy",
+      "chart": null,
+      "facts": [
+        "In February 1994 the Federal Reserve began raising interest rates, from 3% to 6% by February 1995.",
+        "Bond prices fell around the world; when interest rates rise, the prices of existing bonds fall.",
+        "The US 10-year government bond yield rose from about 5.2% in late 1993 to about 8% in late 1994.",
+        "Orange County in California, whose treasurer Robert Citron had borrowed to bet that rates would stay low, lost about 1.6 billion US dollars.",
+        "Orange County filed for bankruptcy in December 1994, then the largest local government bankruptcy in US history."
+      ]
+    },
+    {
+      "id": "kennedy-slide-1962",
+      "name_th": "Kennedy Slide 1962",
+      "name_en": "The Kennedy Slide of 1962",
+      "chart": {"symbol": "^GSPC", "start": "1961-10-01", "end": "1963-06-30",
+                "name_th": "ดัชนี S&P 500 ช่วงปี 1962"},
+      "facts": [
+        "In 1961 US stocks rose strongly, and many investors paid very high prices for new growth stocks.",
+        "In April 1962 President John F. Kennedy pressured US steel companies to reverse a price increase, which worried business leaders.",
+        "On 28 May 1962 the Dow Jones fell 5.7%, then its biggest one-day fall since 1929.",
+        "In October 1962 the Cuban Missile Crisis brought new fear, but the market soon recovered."
+      ]
+    },
+    {
+      "id": "deepseek-nvidia-2025",
+      "name_th": "DeepSeek ช็อกตลาด 2025: Nvidia หายไป 590,000 ล้านดอลลาร์ในวันเดียว",
+      "name_en": "The DeepSeek shock and Nvidia's record one-day loss, January 2025",
+      "chart": {"symbol": "NVDA", "start": "2024-12-01", "end": "2025-02-28",
+                "name_th": "ราคาหุ้น Nvidia ช่วง DeepSeek"},
+      "facts": [
+        "In January 2025 the Chinese AI company DeepSeek released its R1 model, which it said matched leading US models at a much lower cost.",
+        "Investors worried that cheaper AI would need fewer of Nvidia's expensive chips.",
+        "On 27 January 2025 Nvidia's share price fell about 17%, wiping out about 590 billion US dollars of market value, the largest one-day loss of any company in history.",
+        "Other AI-related shares, such as chip makers and power companies, also fell that day."
+      ]
+    },
+    {
+      "id": "adani-hindenburg-2023",
+      "name_th": "Adani vs Hindenburg 2023",
+      "name_en": "Hindenburg Research and the Adani Group sell-off, 2023",
+      "chart": {"symbol": "ADANIENT.NS", "start": "2022-11-01", "end": "2023-06-30",
+                "name_th": "ราคาหุ้น Adani Enterprises (อินเดีย)"},
+      "facts": [
+        "On 24 January 2023 the US short seller Hindenburg Research accused India's Adani Group of stock manipulation and accounting fraud; the group denied the claims.",
+        "Before the report, Gautam Adani was the world's third-richest person.",
+        "Adani Group companies lost more than 100 billion US dollars of market value within weeks.",
+        "On 1 February 2023 Adani Enterprises cancelled a 2.5 billion US dollar share sale, even though it had been fully subscribed.",
+        "India's Supreme Court asked the market regulator SEBI to investigate.",
+        "A short seller makes money when a share price falls, so short sellers have a reason to find problems in companies."
+      ]
+    },
+    {
+      "id": "kreuger-1932",
+      "name_th": "อีวาร์ ครอยเกอร์ ราชาไม้ขีดไฟ 1932",
+      "name_en": "Ivar Kreuger, the Match King, and the Kreuger crash of 1932",
+      "chart": null,
+      "facts": [
+        "Ivar Kreuger, a Swedish businessman called the Match King, controlled much of the world's match production.",
+        "He lent money to governments in exchange for monopolies on selling matches in their countries.",
+        "His companies' securities were widely owned by American investors.",
+        "He died in Paris on 12 March 1932; police ruled it a suicide.",
+        "Investigations then found large frauds in his companies' accounts, including forged Italian government bonds.",
+        "The scandal added to calls for stricter rules, such as the US Securities Act of 1933."
+      ]
+    },
+    {
+      "id": "credit-suisse-2023",
+      "name_th": "จุดจบ Credit Suisse 2023: ธนาคารอายุ 167 ปี",
+      "name_en": "The fall of Credit Suisse, 2023",
+      "chart": null,
+      "facts": [
+        "Credit Suisse, founded in 1856, was Switzerland's second-largest bank.",
+        "It suffered years of scandals and losses, including about 5.5 billion US dollars from the collapse of Archegos and the failure of Greensill Capital funds it had sold, both in 2021.",
+        "In the last three months of 2022 customers withdrew about 110 billion Swiss francs.",
+        "On 15 March 2023 its largest shareholder, Saudi National Bank, said it would not invest more, and the share price fell about 24% that day.",
+        "On 19 March 2023 UBS agreed to take over Credit Suisse for about 3 billion Swiss francs, in a deal arranged by the Swiss government.",
+        "About 16 billion Swiss francs of its AT1 bonds were written down to zero, while shareholders still received UBS shares."
+      ]
+    },
+    {
+      "id": "florida-land-boom-1926",
+      "name_th": "ฟองสบู่ที่ดินฟลอริดา 1926",
+      "name_en": "The Florida land boom and bust, 1920s",
+      "chart": null,
+      "facts": [
+        "In the early 1920s land prices in Florida rose fast as new roads and railways brought buyers from the north.",
+        "Speculators bought plots with small deposits, called binders, and sold them on before paying the rest.",
+        "In January 1926 the ship Prinz Valdemar capsized and blocked Miami's harbour, holding up building materials.",
+        "A hurricane hit Miami in September 1926, killing hundreds of people and ending the boom.",
+        "Many Florida banks failed in the years that followed."
+      ]
+    },
+    {
+      "id": "poseidon-bubble-1969",
+      "name_th": "ฟองสบู่ Poseidon ออสเตรเลีย 1969",
+      "name_en": "The Poseidon nickel bubble in Australia, 1969-1970",
+      "chart": null,
+      "facts": [
+        "In September 1969 the small Australian company Poseidon announced a nickel discovery at Windarra in Western Australia.",
+        "Nickel prices were high at the time because of a strike at the Canadian producer Inco and demand linked to the Vietnam War.",
+        "Poseidon's share price rose from about 0.80 Australian dollars to a peak of 280 dollars in February 1970.",
+        "The shares of many other small mining companies soared on rumours and then collapsed in 1970.",
+        "The mine produced less nickel than hoped, and Poseidon later failed."
+      ]
+    },
+    {
+      "id": "turkey-lira-2018",
+      "name_th": "วิกฤตค่าเงินลีราตุรกี 2018",
+      "name_en": "The Turkish lira crisis, 2018",
+      "chart": null,
+      "facts": [
+        "In 2018 Turkey had high inflation and a large current account deficit, and its companies had borrowed heavily in foreign currencies.",
+        "A dispute with the US over a detained American pastor led to US sanctions and higher US tariffs on Turkish steel and aluminium in August 2018.",
+        "The lira lost more than 40% of its value against the US dollar between January and August 2018.",
+        "In September 2018 the central bank raised its main interest rate to 24%."
+      ]
+    },
+    {
+      "id": "sri-lanka-2022",
+      "name_th": "ศรีลังกาล้มละลาย 2022",
+      "name_en": "Sri Lanka's economic crisis and default, 2022",
+      "chart": null,
+      "facts": [
+        "Sri Lanka's foreign reserves ran low after tax cuts in 2019, the loss of tourism during COVID and large foreign debts.",
+        "In 2021 the government banned chemical fertilisers, which hurt harvests.",
+        "In 2022 there were long power cuts and shortages of fuel, food and medicine.",
+        "In April 2022 Sri Lanka stopped paying its foreign debt, its first default since independence.",
+        "Inflation reached about 70% in 2022.",
+        "In July 2022 protesters occupied the president's house, and President Gotabaya Rajapaksa fled the country and resigned.",
+        "In March 2023 the IMF approved a loan of about 3 billion US dollars."
+      ]
     }
   ]
 }

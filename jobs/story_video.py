@@ -57,12 +57,10 @@ import numpy as np
 import requests
 
 from . import ai_news as ai, config, fetch_data as fd, market_video as mv, redis_store
-from . import tiktok_post as tt, video_post as vp, youtube_post as yt
+from . import fb_post as fbp, tiktok_post as tt, video_post as vp, youtube_post as yt
 
 WHO = "story_video"
-STORIES_JSON = Path(__file__).resolve().parent / "crash_stories.json"
 MUSIC_DIR = Path(__file__).resolve().parent / "assets" / "music"
-POSTED_KEY = "stock-screener:story-posted:"
 W, H = 1920, 1080
 SCALE = 1.25         # backgrounds drawn at 2400x1350: room for the 12% zoom, still sharp
 FPS = 25
@@ -78,17 +76,84 @@ UA = {"User-Agent": "StoryVideoBot/1.0 ({}) python-requests".format(config.STORY
 _TH_BRAND = "ลงทุนยังไง · How To Invest"
 _TH_CHAPTER = "บทที่ {}"                                     # "chapter {}"
 _TH_FOLLOW = "กดติดตาม ลงทุนยังไง"                           # "follow ลงทุนยังไง"
-_TH_FOLLOW_SUB = "เล่าเรื่องวิกฤตการเงินครั้งสำคัญ ทุกสัปดาห์"      # "a big financial crisis told every week"
-_TH_END_SAY = ("ถ้าชอบเรื่องเล่าแบบนี้ กดติดตามช่องลงทุนยังไงไว้ได้เลยครับ "
-               "ทุกสัปดาห์เราจะเล่าวิกฤตการเงินครั้งสำคัญของโลกให้ฟัง "
-               "และอย่าลืมว่าข้อมูลในวิดีโอนี้เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุนครับ")
 _TH_DISCLAIMER = "วิดีโอนี้จัดทำเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน"   # "for education, not investment advice"
 _TH_CONTENTS = "สารบัญ"                                            # "contents"
 _TH_THANKS = "ขอบคุณภาพจาก"                                        # "pictures courtesy of"
 _TH_DATA = "ข้อมูลกราฟ"                                            # "chart data"
 _TH_PEAK = "จุดสูงสุด"                                              # "peak"
 _TH_LOW = "จุดต่ำสุด"                                               # "low"
-_TH_SERIES = "เรื่องเล่าวิกฤตการเงิน"                                 # "financial crisis stories"
+_TH_SERIES = _TH_FOLLOW_SUB = _TH_END_SAY = ""                     # set by use_series()
+
+
+# ---------- the series ----------
+# Each series has its own list of stories, its own marks in Redis and its own words; the
+# video is made the same way. --series picks one (default crash); use_series() sets it.
+SERIES = {
+    "crash": {
+        "file": "crash_stories.json",
+        "key": "stock-screener:story-posted:",
+        "tiktok": "story:",
+        "about": "the stories of famous market crashes as gripping documentaries",
+        "structure": (
+            "1. Hook (30-45 seconds): open on the most dramatic moment, then say what the viewer will learn.\n"
+            "2. Background: the world and the mood before the crash; why people felt so sure.\n"
+            "3. Warning signs that were missed.\n"
+            "4. The crash itself, step by step where the facts allow.\n"
+            "5. The human side: who won, who lost (only real, well-known people and events).\n"
+            "6. Aftermath: how it ended and how long recovery took.\n"
+            "7. Lessons for investors today: general lessons about risk, leverage, diversification,\n"
+            "   emotions and time; no buy or sell advice."),
+        "name_th": "เรื่องเล่าวิกฤตการเงิน",                                   # "financial crisis stories"
+        "follow_sub": "เล่าเรื่องวิกฤตการเงินครั้งสำคัญ ทุกสัปดาห์",              # "a big financial crisis every week"
+        "end_say": ("ถ้าชอบเรื่องเล่าแบบนี้ กดติดตามช่องลงทุนยังไงไว้ได้เลยครับ "
+                    "ทุกสัปดาห์เราจะเล่าวิกฤตการเงินครั้งสำคัญของโลกให้ฟัง "
+                    "และอย่าลืมว่าข้อมูลในวิดีโอนี้เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุนครับ"),
+        "tags": "STORY_TAGS",
+        "threads_topic": "STORY_THREADS_TOPIC",
+    },
+    "company": {
+        "file": "company_stories.json",
+        "key": "stock-screener:company-posted:",
+        "tiktok": "company:",
+        "about": "the rise and fall (and sometimes the comeback) of famous companies as gripping documentaries",
+        "structure": (
+            "1. Hook (30-45 seconds): open on the most dramatic moment, then say what the viewer will learn.\n"
+            "2. Origins: the founders, the idea and the early struggle.\n"
+            "3. The rise: what made the company win, and its peak.\n"
+            "4. The turn: what changed (technology, competitors, debt, decisions), step by step.\n"
+            "5. The fall, or the fight back: what happened to the company, its people and its shareholders\n"
+            "   (only real, well-known people and events).\n"
+            "6. Where it is now.\n"
+            "7. Lessons for investors today: general lessons about competitive advantage, disruption,\n"
+            "   debt, management and paying too much for a story; no buy or sell advice."),
+        "name_th": "เรื่องเล่าบริษัทดัง รุ่งและร่วง",                            # "famous companies: rise and fall"
+        "follow_sub": "เล่าเรื่องบริษัทดังที่รุ่งและร่วง ทุกสัปดาห์",              # "a company's rise and fall every week"
+        "end_say": ("ถ้าชอบเรื่องเล่าแบบนี้ กดติดตามช่องลงทุนยังไงไว้ได้เลยครับ "
+                    "ทุกสัปดาห์เราจะเล่าเรื่องบริษัทดังที่รุ่งและร่วงให้ฟัง "
+                    "และอย่าลืมว่าข้อมูลในวิดีโอนี้เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุนครับ"),
+        "tags": "COMPANY_TAGS",
+        "threads_topic": "COMPANY_THREADS_TOPIC",
+    },
+}
+SERIES_NAME = "crash"
+ABOUT, STRUCTURE, TIKTOK_PREFIX, SERIES_TAGS, THREADS_TOPIC = "", "", "", "", ""
+
+
+def use_series(name: str) -> None:
+    """Make `name` (a key of SERIES) the series this run tells: its stories file, its
+    Redis marks and its words."""
+    global SERIES_NAME, STORIES_JSON, POSTED_KEY, TIKTOK_PREFIX, ABOUT, STRUCTURE, SERIES_TAGS, THREADS_TOPIC
+    global _TH_SERIES, _TH_FOLLOW_SUB, _TH_END_SAY
+    s = SERIES[name]
+    SERIES_NAME = name
+    STORIES_JSON = Path(__file__).resolve().parent / s["file"]
+    POSTED_KEY, TIKTOK_PREFIX = s["key"], s["tiktok"]
+    ABOUT, STRUCTURE, SERIES_TAGS = s["about"], s["structure"], getattr(config, s["tags"])
+    THREADS_TOPIC = getattr(config, s["threads_topic"])
+    _TH_SERIES, _TH_FOLLOW_SUB, _TH_END_SAY = s["name_th"], s["follow_sub"], s["end_say"]
+
+
+use_series("crash")
 
 
 def _log(msg: str) -> None:
@@ -256,7 +321,7 @@ def check_say(say: str, allowed: set) -> str:
 # ---------- the script ----------
 
 PROMPT = """You are the writer of "ลงทุนยังไง" (How To Invest), a Thai YouTube channel that tells
-the stories of famous market crashes as gripping documentaries.
+{about}.
 
 Write the full narration of one long video, in Thai, about: {name_en} ({name_th}).
 
@@ -268,14 +333,7 @@ LENGTH: {lmin:,}-{lmax:,} Thai letters of narration in total (about {minutes} mi
 This matters: a shorter script fails.
 
 STRUCTURE: 6 to 8 chapters, in this order:
-1. Hook (30-45 seconds): open on the most dramatic moment, then say what the viewer will learn.
-2. Background: the world and the mood before the crash; why people felt so sure.
-3. Warning signs that were missed.
-4. The crash itself, step by step where the facts allow.
-5. The human side: who won, who lost (only real, well-known people and events).
-6. Aftermath: how it ended and how long recovery took.
-7. Lessons for investors today: general lessons about risk, leverage, diversification,
-   emotions and time; no buy or sell advice.
+{structure}
 Each chapter has 4 to 9 scenes. Each scene is 150-350 Thai letters: one idea, about 10-25
 seconds spoken.
 
@@ -360,7 +418,7 @@ def write_script(story: Dict, data: Optional[Dict]) -> Optional[Dict]:
                   '"{}" is shown, so that scene walks the viewer through the CHART DATA: the peak, the '
                   'low, the fall in percent, how long it took and the other CHART DATA lines.'.format(data["name_th"]) if data
                   else 'No scene has "chart": true (there is no chart for this story).')
-    prompt = PROMPT.format(name_en=story["name_en"], name_th=story["name_th"],
+    prompt = PROMPT.format(about=ABOUT, structure=STRUCTURE, name_en=story["name_en"], name_th=story["name_th"],
                            facts="\n".join("- " + f for f in story["facts"]), data=data_lines(data),
                            lmin=lmin, lmax=int(lmin * 1.15), minutes="{}-{}".format(round(config.STORY_MIN_SECONDS / 60), round(config.STORY_MAX_SECONDS / 60)),
                            chart_rule=chart_rule)
@@ -383,9 +441,9 @@ def write_script(story: Dict, data: Optional[Dict]) -> Optional[Dict]:
 
 
 REPAIR_PROMPT = """These scenes of a Thai documentary narration have numbers that are not in the FACTS
-or CHART DATA. Rewrite each scene in Thai: the same story, style and length, with a space between
-phrases, but only numbers from the FACTS or CHART DATA (years are fine). Where a number is not
-there, tell it without a number.
+or CHART DATA. Rewrite each scene in Thai: the same story, style and length, {spacing}, but only
+numbers from the FACTS or CHART DATA (years are fine, as AD years like 1997, never Buddhist years
+like 2540). Where a number is not there, tell it without a number.
 
 FACTS:
 {facts}
@@ -396,14 +454,18 @@ SCENES: {scenes}
 Answer only with JSON: {{"scenes": [{{"i": 0, "say": "..."}}]}}"""
 
 
-def repair_numbers(says: List[str], story: Dict, data: Optional[Dict], allowed: set) -> List[str]:
-    """Scenes with a number not in the facts, rewritten by the AI (one request)."""
+def repair_numbers(says: List[str], story: Dict, data: Optional[Dict], allowed: set,
+                   spaced: bool = True) -> List[str]:
+    """Scenes with a number not in the facts, rewritten by the AI (one request). `spaced`:
+    a space between phrases (the narration, for the subtitles); else normal Thai writing."""
     bad = [{"i": i, "say": s, "numbers": bad_numbers(s, allowed)} for i, s in enumerate(says)
            if bad_numbers(s, allowed)]
     if not bad:
         return says
     _log("{} scenes have numbers not in the facts; asking for a rewrite".format(len(bad)))
-    raw, _ = _gemini(REPAIR_PROMPT.format(facts="\n".join("- " + f for f in story["facts"]),
+    raw, _ = _gemini(REPAIR_PROMPT.format(spacing="with a space between phrases" if spaced else
+                                          "written as normal Thai text (no extra spaces between words)",
+                                          facts="\n".join("- " + f for f in story["facts"]),
                                           data=data_lines(data), scenes=json.dumps(bad, ensure_ascii=False)))
     out = list(says)
     for x in (raw or {}).get("scenes") or []:
@@ -1391,7 +1453,7 @@ def description(raw: Dict, scenes: List[Dict], data: Optional[Dict], tags: List[
 
 def video_tags(raw: Dict, story: Dict) -> List[str]:
     out, size = [], 0
-    for t in [_clean(x).lstrip("#") for x in (raw.get("tags") or [])] + str(config.STORY_TAGS).split(","):
+    for t in [_clean(x).lstrip("#") for x in (raw.get("tags") or [])] + str(SERIES_TAGS).split(","):
         t = t.strip().lstrip("#")
         if t and t.lower() not in (x.lower() for x in out) and size + len(t) + 1 <= 450:
             out.append(t)
@@ -1421,12 +1483,112 @@ def teaser_texts(got: Dict, yt_url: str = "", fb_url: str = "") -> Dict[str, str
             "tiktok": "\n\n".join([got["title"], got["summary"], channel, warn, tags])}
 
 
+# ---------- the Threads thread (deep insight) ----------
+
+_TH_THREAD_MORE = "{} insight เชิงลึกจากเรื่องนี้"                         # "{} deep insights from this story"
+THREAD_PROMPT = """You write for "ลงทุนยังไง" (How To Invest) on Threads. Below is the narration of our new
+documentary video about {name_en} ({name_th}), with its checked FACTS and CHART DATA.
+
+Write a Thai Threads thread that gives DEEP INSIGHT, not a summary of the video: the non-obvious
+"why" behind what happened, how the mechanism worked (debt, leverage, incentives, competition,
+technology, human behaviour), what most people get wrong about it, and what it means for
+investors today.
+
+- "hook": 1-2 sentences, at most 180 characters: a surprising insight or question that makes
+  people open the thread.
+- "insights": 5 to 7 items, each {{"title": at most 60 characters, "body": 2-4 sentences, at most
+  380 characters}}. Each one a different insight; together they tell the story's logic in order.
+  Do NOT retell the timeline: every insight explains a cause, a mechanism, a mistake or a lesson
+  (the "why" and "so what"), with the facts only as evidence. The title states the insight itself
+  (e.g. "ความสำเร็จทำให้ปรับตัวช้า"), not a topic or a date.
+- "takeaway": one sentence, at most 200 characters: the single most important lesson.
+- "question": one question to the readers that invites replies, at most 120 characters.
+
+Rules: everything 100% true; numbers only from the FACTS or CHART DATA (years are fine, as AD years
+like 1997, never Buddhist years like 2540); never
+invent names, quotes, events or numbers; simple Thai with a space between phrases; numbers as
+digits; dates in Thai words like "6 พ.ย. 2007", never "2007-11-06"; a fall as "ร่วง 95.9%"
+(no minus sign after a word that already says down); no buy or sell advice; no hashtags, no links,
+no emoji (they are added separately).
+
+FACTS:
+{facts}
+{data}
+
+NARRATION OF THE VIDEO:
+{narration}
+
+Answer only with JSON:
+{{"hook": "...", "insights": [{{"title": "...", "body": "..."}}], "takeaway": "...", "question": "..."}}"""
+
+
+_ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+# a Buddhist year after "ปี", "พ.ศ." or a short Thai month ("ม.ค. 2540"): told as AD (1997)
+_BE_YEAR = re.compile(r"(ปี\s*|พ\.ศ\.\s*|[ก-ฮ]\.\s?[ก-ฮ]\.\s*)(2[45]\d\d)(?![\d.,%])")
+
+
+def _ad_years(text: str) -> str:
+    """Buddhist years as AD years (ปี 2540 -> ปี 1997, พ.ศ. 2540 -> ปี 1997)."""
+    return _BE_YEAR.sub(lambda m: ("ปี " if m.group(1).startswith("พ.ศ.") else m.group(1)) +
+                        str(int(m.group(2)) - 543), text)
+
+
+def write_thread(story: Dict, data: Optional[Dict], scenes: List[Dict]) -> Optional[Dict]:
+    """The deep-insight thread from the AI ({"hook", "items": [(title, body)], "takeaway",
+    "question"}), its numbers checked like the narration's; None when there is none."""
+    narration = "\n".join(s["say"] for s in scenes if s["type"] in ("say", "chart"))
+    raw, model = _gemini(THREAD_PROMPT.format(
+        name_en=story["name_en"], name_th=story["name_th"], facts="\n".join("- " + f for f in story["facts"]),
+        data=data_lines(data), narration=narration))
+    if not isinstance(raw, dict):
+        _log("Threads: no thread from Gemini")
+        return None
+    items = [(_clean(x.get("title")), _clean(x.get("body"))) for x in raw.get("insights") or [] if isinstance(x, dict)]
+    texts = [_clean(raw.get(k)) for k in ("hook", "takeaway", "question")] + [t for it in items for t in it]
+    allowed = story_numbers(story, data)
+    texts = [_ad_years(t) for t in texts]
+    texts = [check_say(t, allowed) for t in repair_numbers(texts, story, data, allowed, spaced=False)]
+    texts = [_ISO_DATE.sub(lambda m: th_date(date(*map(int, m.groups()))), t) for t in texts]
+    hook, takeaway, question = texts[:3]
+    rest = texts[3:]
+    items = [(rest[2 * i], rest[2 * i + 1]) for i in range(len(items))]
+    items = [(t, b) for t, b in items if t and _letters(b) >= 40]
+    if not hook or len(items) < 3:
+        _log("Threads: the thread came out too thin ({} insights); skipped".format(len(items)))
+        return None
+    _log("Threads: {} insights by {}".format(len(items), model))
+    return {"hook": hook, "items": items, "takeaway": takeaway, "question": question}
+
+
+def thread_posts(th: Dict, story: Dict, link: str, tags: List[str]) -> List[str]:
+    """The thread as Threads posts (500 characters each): the main post (hook, the story,
+    the topic), one reply per insight, then the lesson, the question, the link to the full
+    video, the disclaimer and hashtags."""
+    most = ai._THREADS_MAX
+    topic = ai.topic_tag(THREADS_TOPIC)
+    rest = ["", story["name_th"], "", "\U0001f447 " + _TH_THREAD_MORE.format(len(th["items"]))] + \
+        ([topic] if topic else [])
+    tail = "\n".join(rest)
+    main = "\U0001f9f5 " + ai._cut(th["hook"], most - ai._tlen(tail) - 3) + "\n" + tail
+    posts = [main]
+    for n, (title, body) in enumerate(th["items"][:len(ai._NUM_EMOJI)]):
+        posts.append(ai._cut("{} {}\n{}".format(ai._NUM_EMOJI[n], title, body), most))
+    end = ([("\U0001f4a1 " + th["takeaway"]) if th["takeaway"] else ""] +
+           (["", "\U0001f4ac " + th["question"]] if th["question"] else []) +
+           ["", _TH_FULL_AT.format(link) if link else _TH_FULL_CHANNEL, "⚠️ " + _TH_DISCLAIMER])
+    posts.append(ai.tag_line(ai._cut("\n".join(end).strip(), most),
+                             ([topic] if topic else []) + hashtags(tags).split()))
+    return posts
+
+
 # ---------- the job ----------
 
-def make(story: Dict, out: Path, max_scenes: int = 0, teaser: bool = True) -> Optional[Dict]:
+def make(story: Dict, out: Path, max_scenes: int = 0, teaser: bool = True,
+         thread: bool = False) -> Optional[Dict]:
     """Write the video, its thumbnail (.jpg) and its texts (.txt) next to `out`, and the
     vertical teaser (<out>_teaser.mp4) when `teaser`; {"title", "description", "summary",
-    "tags", "thumb", "seconds", "teaser", "teaser_seconds"} or None when the script failed."""
+    "tags", "thumb", "seconds", "teaser", "teaser_seconds", "thread"} or None when the script
+    failed. `thread`: also the deep-insight thread for Threads (write_thread)."""
     data = chart_data(story.get("chart"))
     if data:
         _log("chart {}: peak {} ({}), low {} ({}), {:.1f}%".format(
@@ -1465,7 +1627,8 @@ def make(story: Dict, out: Path, max_scenes: int = 0, teaser: bool = True) -> Op
     tags = video_tags(raw, story)
     got = {"title": video_title(raw, story), "description": description(raw, scenes, data, tags),
            "summary": _clean(raw.get("summary")), "tags": tags, "thumb": thumb, "seconds": seconds,
-           "teaser": short, "teaser_seconds": short_len}
+           "teaser": short, "teaser_seconds": short_len,
+           "thread": write_thread(story, data, scenes) if thread else None}
     out.with_suffix(".txt").write_text("{}\n\n{}\n\nTAGS: {}\n\n--- script ({}) ---\n{}\n".format(
         got["title"], got["description"], ", ".join(tags), raw.get("model"), "\n\n".join(
             "[{} {} | {}] {}\n    picture: {}".format(_stamp(s["start"]), s["type"], s["heading"], s["say"],
@@ -1477,7 +1640,7 @@ def make(story: Dict, out: Path, max_scenes: int = 0, teaser: bool = True) -> Op
     return got
 
 
-DESTS = ["youtube", "facebook", "short", "reel", "tiktok"]
+DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok"]
 TEASER_DESTS = ("short", "reel", "tiktok")
 
 
@@ -1509,11 +1672,16 @@ def _dest_ready(dest: str) -> Optional[str]:
         if config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN:
             return None
         return "FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN empty"
+    if dest == "threads":
+        return None if config.THREADS_ACCESS_TOKEN else "THREADS_ACCESS_TOKEN empty"
     return tt.ready()
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--series", choices=sorted(SERIES), default="crash",
+                    help="which series: crash (market crashes, jobs/crash_stories.json) or company "
+                         "(rise and fall of companies, jobs/company_stories.json)")
     ap.add_argument("--story", help="a given story id (default: the next one not up yet)")
     ap.add_argument("--out", default="out/story/story.mp4", help="where to write the video")
     ap.add_argument("--dry-run", action="store_true", help="make the video and the teaser, post nothing")
@@ -1526,6 +1694,7 @@ def main(argv=None) -> int:
     ap.add_argument("--list", action="store_true", help="list the stories and where they are up")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
+    use_series(args.series)
 
     stories = load_stories()
     if args.list:
@@ -1573,7 +1742,8 @@ def main(argv=None) -> int:
     _log("story: {} ({}) -> {}".format(story["name_th"], story["id"], ", ".join(todo)))
     out = Path(args.out)
     try:
-        got = make(story, out, args.max_scenes, teaser=args.dry_run or any(d in TEASER_DESTS for d in todo))
+        got = make(story, out, args.max_scenes, teaser=args.dry_run or any(d in TEASER_DESTS for d in todo),
+                   thread="threads" in todo)
     except Exception as exc:  # noqa: BLE001 - TTS / Chrome / ffmpeg failures: logged, then exit 1
         _log("can't make the video: {}: {}".format(type(exc).__name__, exc))
         return 1
@@ -1584,6 +1754,11 @@ def main(argv=None) -> int:
         with out.with_suffix(".txt").open("a", encoding="utf-8") as f:
             f.write("\n--- teaser texts ---\n" + "\n\n".join(
                 "[{}]\n{}".format(k, v) for k, v in texts.items()) + "\n")
+            if got.get("thread"):
+                posts = thread_posts(got["thread"], story, "https://www.facebook.com/<page>/videos/<id>", got["tags"])
+                f.write("\n--- Threads ({} posts) ---\n".format(len(posts)) + "\n\n".join(
+                    "[{}/{}, {} characters]\n{}".format(n, len(posts), ai._tlen(p), p)
+                    for n, p in enumerate(posts, 1)) + "\n")
         _log("dry run; nothing posted. Title: {}".format(got["title"]))
         return 0
 
@@ -1622,6 +1797,16 @@ def main(argv=None) -> int:
         yt_url = post("youtube", youtube) or yt_url
     if "facebook" in todo:
         fb_url = post("facebook", facebook) or fb_url
+
+    def threads():
+        if not got.get("thread"):
+            raise RuntimeError("no thread text (Gemini gave none)")
+        posts = thread_posts(got["thread"], story, fb_url or yt_url, got["tags"])
+        link = fbp._th_post(posts, fbp._image_link(got["thumb"], {}))
+        return link.rstrip("/").rsplit("/", 1)[-1], link
+
+    if "threads" in todo:
+        post("threads", threads)
     teaser = got.get("teaser")
     if teaser and any(d in TEASER_DESTS for d in todo):
         texts = teaser_texts(got, yt_url, fb_url)
@@ -1636,7 +1821,7 @@ def main(argv=None) -> int:
             return url.rstrip("/").rsplit("/", 1)[-1], url
 
         def tiktok():
-            pid = tt.publish(teaser, texts["tiktok"], "story:" + story["id"])
+            pid = tt.publish(teaser, texts["tiktok"], TIKTOK_PREFIX + story["id"])
             return pid, "tiktok publish id " + pid
 
         for dest, fn in (("short", short), ("reel", reel), ("tiktok", tiktok)):
