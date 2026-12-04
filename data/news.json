@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03 22:11 UTC",
+  "generated_at": "2026-12-04 22:09 UTC",
   "ranking": "most-popular (cross-source coverage, last 30h)",
   "sections": [
     {
@@ -9,92 +9,92 @@
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "NSA and Big Tech sound alarm over AI threat to encryption",
-          "link": "https://www.investing.com/news/stock-market-news/us-tech-companies-tell-organizations-to-migrate-to-advanced-encryption-as-soon-as-possible-5063298",
-          "published": "2026-12-03 21:42:48",
-          "popularity": 19.0,
-          "summary": "NSA and Big Tech sound alarm over AI threat to encryption"
+          "title": "AI spending doubts hammer Wall Street as Nvidia leads tech selloff",
+          "link": "https://www.investing.com/news/stock-market-news/us-stock-futures-flat-amid-cybersecurity-rate-hike-risks-payrolls-awaited-5065957",
+          "published": "2026-12-04 21:34:29",
+          "popularity": 30.3,
+          "summary": "AI spending doubts hammer Wall Street as Nvidia leads tech selloff"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Quantum, security stocks rally as crypto shares sink on encryption warning",
-          "link": "https://www.investing.com/news/stock-market-news/quantum-security-stocks-rally-as-crypto-shares-sink-on-encryption-warning-5063963",
-          "published": "2026-12-03 21:27:00",
-          "popularity": 18.0,
-          "summary": "Quantum, security stocks rally as crypto shares sink on encryption warning"
+          "title": "China-linked hackers used AI to breach US agencies, NYT reports",
+          "link": "https://www.investing.com/news/stock-market-news/anthropic-and-openai-systems-vulnerable-to-chinese-state-hackers-ft-reports-5067924",
+          "published": "2026-12-04 21:36:49",
+          "popularity": 24.0,
+          "summary": "China-linked hackers used AI to breach US agencies, NYT reports"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Huang in public Senate hearing says computers with Nvidia chips were smuggled",
-          "link": "https://www.investing.com/news/stock-market-news/nvidia-shares-slip-ahead-of-huang-appearance-before-senate-committee-5064148",
-          "published": "2026-12-03 21:12:25",
-          "popularity": 13.3,
-          "summary": "Huang in public Senate hearing says computers with Nvidia chips were smuggled"
+          "title": "NVIDIA delays quarterly filing amid Huang probe and control failures",
+          "link": "https://www.investing.com/news/stock-market-news/nvidia-delays-10q-filing-amid-huang-probe-and-control-failures-5068157",
+          "published": "2026-12-04 21:57:36",
+          "popularity": 16.7,
+          "summary": "NVIDIA delays quarterly filing amid Huang probe and control failures"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "U.S. stocks mixed at close of trade; Dow Jones Industrial Average down 0.20%",
-          "link": "https://www.investing.com/news/stock-market-news/us-stocks-mixed-at-close-of-trade-dow-jones-industrial-average-down-020-5065530",
-          "published": "2026-12-03 21:31:02",
-          "popularity": 10.3,
-          "summary": "U.S. stocks mixed at close of trade; Dow Jones Industrial Average down 0.20%"
+          "title": "Nvidia shares slide as Semafor reports company expected to delay 10-Q filing",
+          "link": "https://www.investing.com/news/stock-market-news/nvidia-shares-slide-as-semafor-reports-company-expected-to-delay-10q-filing-5067502",
+          "published": "2026-12-04 22:01:46",
+          "popularity": 16.0,
+          "summary": "Nvidia shares slide as Semafor reports company expected to delay 10-Q filing"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Canada stocks higher at close of trade; S&P/TSX Composite up 0.18%",
-          "link": "https://www.investing.com/news/stock-market-news/canada-stocks-higher-at-close-of-trade-sptsx-composite-up-018-5065512",
-          "published": "2026-12-03 21:30:04",
-          "popularity": 10.3,
-          "summary": "Canada stocks higher at close of trade; S&P/TSX Composite up 0.18%"
+          "title": "Analysis-As Huang falters before lawmakers, Nvidia board confronts governance test",
+          "link": "https://www.investing.com/news/stock-market-news/analysisas-huang-falters-before-lawmakers-nvidia-board-confronts-governance-test-5068067",
+          "published": "2026-12-04 21:36:36",
+          "popularity": 14.7,
+          "summary": "Analysis-As Huang falters before lawmakers, Nvidia board confronts governance test"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Russia stocks higher at close of trade; MOEX Russia Index up 0.15%",
-          "link": "https://www.investing.com/news/stock-market-news/russia-stocks-higher-at-close-of-trade-moex-russia-index-up-015-5065460",
-          "published": "2026-12-03 21:20:03",
-          "popularity": 10.3,
-          "summary": "Russia stocks higher at close of trade; MOEX Russia Index up 0.15%"
+          "title": "U.S. stocks lower at close of trade; Dow Jones Industrial Average down 0.78%",
+          "link": "https://www.investing.com/news/stock-market-news/us-stocks-lower-at-close-of-trade-dow-jones-industrial-average-down-078-5068080",
+          "published": "2026-12-04 21:30:56",
+          "popularity": 6.0,
+          "summary": "U.S. stocks lower at close of trade; Dow Jones Industrial Average down 0.78%"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.51%",
-          "link": "https://www.investing.com/news/stock-market-news/mexico-stocks-lower-at-close-of-trade-spbmv-ipc-down-051-5065523",
-          "published": "2026-12-03 21:30:34",
-          "popularity": 8.7,
-          "summary": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.51%"
+          "title": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.12%",
+          "link": "https://www.investing.com/news/stock-market-news/mexico-stocks-lower-at-close-of-trade-spbmv-ipc-down-012-5068069",
+          "published": "2026-12-04 21:30:29",
+          "popularity": 6.0,
+          "summary": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.12%"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Colombia stocks lower at close of trade; COLCAP down 1.06%",
-          "link": "https://www.investing.com/news/stock-market-news/colombia-stocks-lower-at-close-of-trade-colcap-down-106-5065502",
-          "published": "2026-12-03 21:25:06",
-          "popularity": 8.7,
-          "summary": "Colombia stocks lower at close of trade; COLCAP down 1.06%"
+          "title": "S&P revises Terex outlook to positive on $1.4 billion aerials unit sale",
+          "link": "https://www.investing.com/news/stock-market-news/sp-revises-terex-outlook-to-positive-on-14-billion-aerials-unit-sale-5068153",
+          "published": "2026-12-04 21:54:11",
+          "popularity": 3.7,
+          "summary": "S&P revises Terex outlook to positive on $1.4 billion aerials unit sale"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "Tesla, SpaceX yet to reach agreement on mega merger",
-          "link": "https://www.investing.com/news/stock-market-news/tesla-shareholders-set-to-meet-as-spacex-merger-talks-loom-5065053",
-          "published": "2026-12-03 21:30:26",
-          "popularity": 5.0,
-          "summary": "Tesla, SpaceX yet to reach agreement on mega merger"
+          "title": "S&P upgrades Carvana to \u2019BB\u2019 on stronger operating performance and lower leverage",
+          "link": "https://www.investing.com/news/stock-market-news/sp-upgrades-carvana-to-bb-on-stronger-operating-performance-and-lower-leverage-5068119",
+          "published": "2026-12-04 21:43:41",
+          "popularity": 2.7,
+          "summary": "S&P upgrades Carvana to \u2019BB\u2019 on stronger operating performance and lower leverage"
         },
         {
           "source": "Investing.com",
           "category": "stocks",
-          "title": "After-Hours Movers: S, DOCU, PATH, VEEV, GWRE, IOT, ULTA",
-          "link": "https://www.investing.com/news/stock-market-news/afterhours-movers-s-docu-path-veev-gwre-iot-ulta-432SI-5065558",
-          "published": "2026-12-03 21:38:01",
+          "title": "Why is Modexus Solutions stock surging after hours Friday?",
+          "link": "https://www.investing.com/news/stock-market-news/why-is-modexus-solutions-stock-surging-after-hours-friday-93CH-5068089",
+          "published": "2026-12-04 21:32:01",
           "popularity": 1.7,
-          "summary": "After-Hours Movers: S, DOCU, PATH, VEEV, GWRE, IOT, ULTA"
+          "summary": "Why is Modexus Solutions stock surging after hours Friday?"
         }
       ]
     },
@@ -105,92 +105,92 @@
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "Investors Are Betting AI Will Make Cybersecurity Obsolete\u2014and Overpaying for the Fix",
-          "link": "https://finance.yahoo.com/m/b37210cf-9ac2-3daa-be1a-e80ded167d4e/investors-are-betting-ai-will.html?.tsrc=rss",
-          "published": "Thu, 03 Dec 2026 21:37:00 +0000",
-          "popularity": 19.7,
-          "summary": "Bitcoin is down, but gold, cybersecurity, and AI stocks are climbing. Valuations suggest investors should proceed with."
+          "title": "Stocks Had Their Worst November in 18 Years. Here's What History Says Will Happen Next.",
+          "link": "https://www.fool.com/investing/2026/12/04/stocks-worst-november-18-years-what-history-says-happen-next/?.tsrc=rss",
+          "published": "Fri, 04 Dec 2026 21:19:11 +0000",
+          "popularity": 26.3,
+          "summary": "December has a strong record after a losing November. But the two years that broke the pattern hold the most useful lesson for long-term investors."
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "Stock Market Today, Dec. 3: D-Wave Quantum Jumps 13% After NSA Cybersecurity Warning Lifts Quantum Stocks",
-          "link": "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-d-wave-quantum-jumps-13-after-nsa-cybersecurity-warning-lifts-quantum-stocks/?.tsrc=rss",
-          "published": "Thu, 03 Dec 2026 21:56:49 +0000",
-          "popularity": 17.7,
-          "summary": "On Dec. 3, 2026, quantum stocks rallied hard as encryption worries rippled through the sector, with trading volume far above its norm."
+          "title": "Update: AI Stock Sell-Off Drives Worst Nasdaq Composite Day in 2 Weeks",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/ai-stock-sell-off-drives-214024795.html?.tsrc=rss",
+          "published": "Fri, 04 Dec 2026 21:40:24 +0000",
+          "popularity": 20.7,
+          "summary": "(Updates with market moves at the end of the day, and other changes, if any.) The Nasdaq Composit"
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "Update: Dow 7-Day Rally Ends as Nvidia Falls After CEO's Testimony",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/dow-7-day-rally-ends-213817417.html?.tsrc=rss",
-          "published": "Thu, 03 Dec 2026 21:38:17 +0000",
-          "popularity": 15.0,
-          "summary": "(Updates with market moves at the end of the day, and other changes, if any.) The Dow Jones Indus"
+          "title": "The AI Selloff Is a Bad Omen for the Rest of December",
+          "link": "https://finance.yahoo.com/m/66bfbded-3990-3d7b-8c9e-bf40b1e6b144/the-ai-selloff-is-a-bad-omen.html?.tsrc=rss",
+          "published": "Fri, 04 Dec 2026 21:06:04 +0000",
+          "popularity": 19.3,
+          "summary": "To say the stock market ended the week on a bad note might be underselling it."
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "CrowdStrike CEO Sold Stock\u2014but Just Missed the Quantum-Triggered Cybersecurity Rally",
-          "link": "https://finance.yahoo.com/m/0bfc5b4a-b54b-33c6-b042-ae051b3224c5/crowdstrike-ceo-sold.html?.tsrc=rss",
-          "published": "Thu, 03 Dec 2026 21:30:00 +0000",
-          "popularity": 14.0,
-          "summary": "CrowdStrike CEO George Kurtz nets $4.65 million in pre-scheduled stock sales just days before quantum computing fears sparked a cybersecurity rally."
+          "title": "Dow Jones Futures: S&P 500 Breaks Support On OpenAI, Nvidia; Fed Rate Hike, 23-Hour Trading Ahead",
+          "link": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures%3A-s%26p-500.html?.tsrc=rss",
+          "published": "Fri, 04 Dec 2026 21:36:41 +0000",
+          "popularity": 18.3,
+          "summary": "The major indexes essentially erased weekly stock market gains as Nvidia and OpenAI slammed AI stocks on Friday."
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "Stock Market Today: Dow Slips, Nasdaq Holds Its Winnings; Encryption Fears Spread To Big Banks (Live Coverage)",
-          "link": "https://finance.yahoo.com/m/a8b17762-be21-3a91-8e30-eb7651528f27/stock-market-today%3A-dow.html?.tsrc=rss",
-          "published": "Thu, 03 Dec 2026 21:42:24 +0000",
-          "popularity": 12.0,
-          "summary": "Futures tumbled while bitcoin dived on new encryption fears, but cybersecurity stocks soared. Nvidia CEO Jensen Huang faces a Senate hearing."
+          "title": "Stock Market Today: Nasdaq Sinks As S&P 500 Breaks A Key Level; Nvidia, Taiwan Semi Tumble (Live Coverage)",
+          "link": "https://finance.yahoo.com/m/91f40ef0-23cf-382c-9745-f3879df453dd/stock-market-today%3A-nasdaq.html?.tsrc=rss",
+          "published": "Fri, 04 Dec 2026 21:28:19 +0000",
+          "popularity": 14.7,
+          "summary": "The Dow slipped and the Nasdaq dived as AI stocks sold off on OpenAI and Nvidia reports. Jobs unexpectedly fell in November."
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "Dow Jones Futures: Stocks Resilient As Nvidia's Jensen Huang Grilled; CrowdStrike, Palo Alto, Anthropic Flash Buy Signals",
-          "link": "https://finance.yahoo.com/m/5f57383d-d872-3c97-b1dd-a5bcf9a1aa43/dow-jones-futures%3A-stocks.html?.tsrc=rss",
-          "published": "Thu, 03 Dec 2026 21:56:26 +0000",
+          "title": "Update: US Equity Indexes Drop as Mega-Cap Technology Slides Following OpenAI's Revenue Slowdown Speculation",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-drop-mega-212124106.html?.tsrc=rss",
+          "published": "Fri, 04 Dec 2026 21:21:24 +0000",
+          "popularity": 11.0,
+          "summary": "(Updates with index/price moves, macroeconomic data, and company/geopolitical news from the first pa"
+        },
+        {
+          "source": "Yahoo Finance",
+          "category": "stocks",
+          "title": "The Stock Market Just Did This for Only the 13th Time in 56 Years. Here's What History Says Comes Next.",
+          "link": "https://www.fool.com/investing/2026/12/04/stock-market-did-this-13th-time-56-years-what-history-says-comes-next/?.tsrc=rss",
+          "published": "Fri, 04 Dec 2026 21:20:05 +0000",
           "popularity": 10.7,
-          "summary": "The stock market held support as senators grilled Nvidia CEO Jensen Huang. Cybersecurity stocks soared on an encryption warning."
+          "summary": "The S&amp;P 500 lost 8.6% in the week that ended Nov. 20. A look at every similar week since 1970 shows why the usual rebound story is incomplete."
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "How major US stock indexes fared Thursday 12/3/2026",
-          "link": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212014343.html?.tsrc=rss",
-          "published": "Thu, 03 Dec 2026 21:20:14 +0000",
-          "popularity": 8.0,
-          "summary": "stock market swung through an unsettled day of trading as Nvidia zigzagged after its CEO faced tough questions from senators on Capitol Hill.1% Thursday after veering between an early loss of 0."
+          "title": "US Equity Indexes Edge Up Following Huang's Testimony, Mixed Macroeconomic Data This Week",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-edge-following-212302906.html?.tsrc=rss",
+          "published": "Fri, 04 Dec 2026 21:23:02 +0000",
+          "popularity": 10.3,
+          "summary": "US equity indexes eked out a gain after Jensen Huang, Nvidia's (NVDA) chief executive officer, testi"
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "UnitedHealth Group (UNH) Grabbing Hedge Funds\u2019 Attention Amid Broader Down Jones Rally",
-          "link": "https://finance.yahoo.com/healthcare/articles/unitedhealth-group-unh-grabbing-hedge-212913015.html?.tsrc=rss",
-          "published": "Thu, 03 Dec 2026 21:29:13 +0000",
-          "popularity": 6.7,
-          "summary": "We just published the list of the 10 Best Dow Jones Stocks To Buy Right Now and UnitedHealth Group Inc. (NYSE:UNH) ranked 8th on this list. For much of 2026, the Dow Jones Industrial Average has been setting records. The 30-stock index surpassed the 50,000 barrier for the first time earlier in February."
+          "title": "How major US stock indexes fared Friday 12/4/2026",
+          "link": "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html?.tsrc=rss",
+          "published": "Fri, 04 Dec 2026 21:18:29 +0000",
+          "popularity": 10.0,
+          "summary": "Sharp drops for AI stocks wiped out Wall Street\u2019s gains for the week.5% Friday, even though more stocks rose within the index than fell."
         },
         {
           "source": "Yahoo Finance",
           "category": "stocks",
-          "title": "5 Best Dow Jones Stocks To Buy Right Now",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/5-best-dow-jones-stocks-212611649.html?.tsrc=rss",
-          "published": "Thu, 03 Dec 2026 21:26:11 +0000",
-          "popularity": 6.3,
-          "summary": "For much of 2026, the Dow Jones Industrial Average has been setting records. The 30-stock index surpassed the 50,000 barrier for the first time earlier in February. The rally since then has been based on broad runs across healthcare, industrials, consumer, and financials."
-        },
-        {
-          "source": "Yahoo Finance",
-          "category": "stocks",
-          "title": "Why is Apple (AAPL) One of the Most Favored Dow Jones Names for Hedge Funds?",
-          "link": "https://finance.yahoo.com/markets/stocks/articles/why-apple-aapl-one-most-213149137.html?.tsrc=rss",
-          "published": "Thu, 03 Dec 2026 21:31:49 +0000",
-          "popularity": 5.7,
-          "summary": "We just published the list of the 10 Best Dow Jones Stocks To Buy Right Now and Apple Inc. (NASDAQ:AAPL) ranked 6th on this list. For much of 2026, the Dow Jones Industrial Average has been setting records. The 30-stock index surpassed the 50,000 barrier for the first time earlier in February."
+          "title": "Will Stocks Rally in December, or Is a Stock Market Crash Coming? What History Says Is Most Likely.",
+          "link": "https://www.fool.com/investing/2026/12/04/will-stocks-rally-in-december-or-is-a-stock-market-crash-coming-what-history-says-is-most-likely/?.tsrc=rss",
+          "published": "Fri, 04 Dec 2026 21:40:02 +0000",
+          "popularity": 7.3,
+          "summary": "December is historically a strong month for stocks."
         }
       ]
     },
@@ -201,92 +201,92 @@
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "Big Tech\u2019s encryption warning is rattling crypto markets. Here\u2019s what needs to happen before bitcoin gets back to $60,000.",
-          "link": "https://www.marketwatch.com/story/why-big-techs-encryption-warning-sent-bitcoin-down-over-10-77ba7697?mod=mw_rss_topstories",
-          "published": "Thu, 03 Dec 2026 19:57:00 GMT",
-          "popularity": 24.3,
-          "summary": "The world\u2019s largest cryptocurrency was getting hammered on Thursday after titans of the artificial-intelligence world warned that AI\u2019s rapid advancement could leave bitcoin vulnerable to digital pickpockets."
+          "title": "Nvidia, Oracle and other AI stocks fall as new questions emerge about OpenAI\u2019s finances",
+          "link": "https://www.marketwatch.com/story/nvidia-oracle-and-other-ai-stocks-fall-as-new-questions-emerge-about-openais-finances-b83d696a?mod=mw_rss_topstories",
+          "published": "Fri, 04 Dec 2026 21:30:00 GMT",
+          "popularity": 32.0,
+          "summary": "A report from the Wall Street Journal says that the ChatGPT creator has fallen behind internal projections on a closely watched financial metric."
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "Should you worry about AI cracking the encryption on your bank account? Here\u2019s what to know.",
-          "link": "https://www.marketwatch.com/story/should-you-worry-about-ai-cracking-the-encryption-on-your-bank-account-heres-what-to-know-d5771d04?mod=mw_rss_topstories",
-          "published": "Thu, 03 Dec 2026 20:32:00 GMT",
-          "popularity": 20.0,
-          "summary": "Tech giants are sounding the alarm on cybersecurity. Here\u2019s what consumers should do \u2014 and not do."
+          "title": "Treasury yields are falling Friday, but don\u2019t blame the ugly jobs report",
+          "link": "https://www.marketwatch.com/story/treasury-yields-are-falling-friday-but-dont-blame-the-ugly-jobs-report-c0a06f11?mod=mw_rss_topstories",
+          "published": "Fri, 04 Dec 2026 21:07:00 GMT",
+          "popularity": 22.0,
+          "summary": "The recent selloff in the stock market \u201cdoes some of the Fed\u2019s tightening for it,\u201d one portfolio manager said. \u201cA soft payroll number does not.\u201d"
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "Nvidia\u2019s Jensen Huang is battling to defend his stewardship over the AI ecosystem. And here\u2019s how exposed the S&P 500 really is.",
-          "link": "https://www.marketwatch.com/story/nvidias-jensen-huang-is-battling-to-defend-his-stewardship-over-the-ai-ecosystem-and-heres-how-exposed-the-s-p-500-really-is-d5330984?mod=mw_rss_topstories",
-          "published": "Thu, 03 Dec 2026 19:57:00 GMT",
+          "title": "The winners and losers of November\u2019s job market, in 3 charts",
+          "link": "https://www.marketwatch.com/story/the-winners-and-losers-of-novembers-job-market-in-3-charts-e8d929e5?mod=mw_rss_topstories",
+          "published": "Fri, 04 Dec 2026 21:21:00 GMT",
           "popularity": 19.7,
-          "summary": "Roughly $4 out of every $10 in the S&amp;P 500 is riding directly on the AI buildout, according to one estimate"
+          "summary": "The Bureau of Labor Statistics\u2019 jobs report released Friday estimates 6,000 job losses"
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "Congress is fired up about Nvidia. Jensen Huang\u2019s Washington problems are just beginning.",
-          "link": "https://www.marketwatch.com/story/congress-is-fired-up-about-nvidia-jensen-huangs-washington-problems-are-just-beginning-3df0e255?mod=mw_rss_topstories",
-          "published": "Thu, 03 Dec 2026 21:26:00 GMT",
-          "popularity": 14.7,
-          "summary": "Several senators who questioned Nvidia CEO Jensen Huang Thursday have called for more questioning and subpoenas."
+          "title": "AI isn\u2019t coming for your job. It\u2019s creating new ones instead.",
+          "link": "https://www.marketwatch.com/story/ai-isnt-coming-for-your-job-its-creating-new-ones-instead-3727a2b3?mod=mw_rss_topstories",
+          "published": "Fri, 04 Dec 2026 20:22:00 GMT",
+          "popularity": 18.0,
+          "summary": "Maybe artificial intelligence has a human side after all: The new technology appears to creating more jobs for people than it\u2019s destroying."
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "Anthropic shares reach a new high as cybersecurity fears spike",
-          "link": "https://www.marketwatch.com/story/anthropic-shares-reach-a-new-high-as-cybersecurity-fears-spike-6f632de1?mod=mw_rss_topstories",
-          "published": "Thu, 03 Dec 2026 21:39:00 GMT",
-          "popularity": 13.0,
-          "summary": "Anthropic has called cybersecurity \u201cone of our most important near-term opportunities.\u201d"
+          "title": "Nvidia\u2019s stock slides as report says the company may miss its 10-Q filing deadline",
+          "link": "https://www.marketwatch.com/story/nvidias-stock-slides-as-report-says-the-company-may-miss-its-10-q-filing-deadline-2075860f?mod=mw_rss_topstories",
+          "published": "Fri, 04 Dec 2026 21:44:00 GMT",
+          "popularity": 15.7,
+          "summary": "The company has an opportunity to delay the filing under SEC rules, although doing so could increase scrutiny of its accounting, according to an expert."
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "They lined up at 3:45 a.m. for the Jensen Huang hearing. \u2018We\u2019re here to watch Jensen get raked over the coals.\u2019",
-          "link": "https://www.marketwatch.com/story/they-lined-up-at-3-45-a-m-for-the-jensen-huang-hearing-were-here-to-watch-jensen-get-raked-over-the-coals-291e7211?mod=mw_rss_topstories",
-          "published": "Thu, 03 Dec 2026 19:44:00 GMT",
-          "popularity": 10.7,
-          "summary": "The Nvidia CEO\u2019s public hearing on Thursday attracted high school and college students, stock-market investors, artificial-intelligence researchers and safety activists."
+          "title": "Oracle shares sink toward their worst year since 2001 as debt fears mount",
+          "link": "https://www.marketwatch.com/story/oracle-shares-sink-toward-their-worst-year-since-2001-as-debt-fears-mount-caa58e20?mod=mw_rss_topstories",
+          "published": "Fri, 04 Dec 2026 20:16:00 GMT",
+          "popularity": 4.7,
+          "summary": "Fresh questions about OpenAI\u2019s growth trajectory are hanging over Oracle\u2019s stock and credit markets."
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "Belief in \u2018buying the dip\u2019 is near an all-time high. Why that\u2019s a warning sign for stocks.",
-          "link": "https://www.marketwatch.com/story/belief-in-buying-the-dip-is-near-an-all-time-high-why-thats-a-warning-sign-for-stocks-f4f73221?mod=mw_rss_topstories",
-          "published": "Thu, 03 Dec 2026 21:29:00 GMT",
-          "popularity": 8.7,
-          "summary": "Investor overconfidence may signal the top of a bull market"
+          "title": "These 3 stocks look like strong bets in the thriving healthcare sector, a fund manager says",
+          "link": "https://www.marketwatch.com/story/3-stocks-of-small-cap-healthcare-innovators-selected-by-a-five-star-money-manager-4e6987d8?mod=mw_rss_topstories",
+          "published": "Fri, 04 Dec 2026 21:45:00 GMT",
+          "popularity": 4.3,
+          "summary": "Healthcare and small-cap stocks have been outperforming as the broader market has weakened, and these three stocks that are part of both groups stand out, a fund manager says."
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "How Warren Buffett\u2019s stock-selection strategy can live forever",
-          "link": "https://www.marketwatch.com/story/how-warren-buffetts-stock-selection-strategy-can-live-forever-b8efc8bd?mod=mw_rss_topstories",
-          "published": "Thu, 03 Dec 2026 20:36:00 GMT",
-          "popularity": 5.7,
-          "summary": "Researchers have discovered an investment formula that matches Berkshire Hathaway\u2019s long-term return"
+          "title": "Housing costs aren\u2019t just a Gen Z problem \u2014 their parents also pay a price when young adults buy homes",
+          "link": "https://www.marketwatch.com/story/housing-costs-arent-just-a-gen-z-problem-their-parents-also-pay-a-price-when-young-adults-buy-homes-41dcd092?mod=mw_rss_topstories",
+          "published": "Fri, 04 Dec 2026 20:15:00 GMT",
+          "popularity": 4.3,
+          "summary": "Unexpected home expenses, and their impact on both homebuyers and their parents, is one area policymakers should look at closer"
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "Micron\u2019s stock is now a \u2018buy\u2019 \u2014 and more of Goldman Sachs\u2019s new calls on the chip sector",
-          "link": "https://www.marketwatch.com/story/microns-stock-is-now-a-buy-and-more-of-goldman-sachss-new-calls-on-the-chip-sector-d31622b6?mod=mw_rss_topstories",
-          "published": "Thu, 03 Dec 2026 21:33:00 GMT",
-          "popularity": 5.3,
-          "summary": "A Goldman Sachs analyst believes that Micron\u2019s stock has been unfairly beaten down, but he\u2019s taking a more cautious view of Seagate shares."
+          "title": "\u2018We live on a pension and Social Security\u2019: My wife and I are financially secure, but we\u2019re afraid to touch our nest egg. What\u2019s wrong with us?",
+          "link": "https://www.marketwatch.com/story/we-have-4-000-a-month-in-interest-we-dont-even-touch-im-66-and-financially-secure-why-is-it-so-hard-to-spend-money-af7e04f1?mod=mw_rss_topstories",
+          "published": "Fri, 04 Dec 2026 22:00:00 GMT",
+          "popularity": 3.3,
+          "summary": "\u201cCombined, our accounts generate about $4,000 a month in bond and money-market interest.\u201d"
         },
         {
           "source": "MarketWatch",
           "category": "stocks",
-          "title": "\u2018He wants to play golf\u2019: My husband broke his promise to retire by the ocean. Do I go to battle over this?",
-          "link": "https://www.marketwatch.com/story/he-wants-to-play-golf-my-husband-and-i-agreed-to-retire-to-a-condo-by-the-ocean-now-hes-changed-his-mind-6dde7a35?mod=mw_rss_topstories",
-          "published": "Thu, 03 Dec 2026 19:30:00 GMT",
-          "popularity": 2.3,
-          "summary": "\u201cHe said I\u2019m treating a conversation we had 10 years ago as a contract.\u201d"
+          "title": "Kazakh billionaire and chess chief hit with SEC fraud charges. His company\u2019s Nasdaq-listed stock is plunging.",
+          "link": "https://www.marketwatch.com/story/kazakh-billionaire-and-chess-chief-hit-with-sec-fraud-charges-his-companys-nasdaq-listed-stock-is-plunging-2b8c2589?mod=mw_rss_topstories",
+          "published": "Fri, 04 Dec 2026 21:41:00 GMT",
+          "popularity": 3.0,
+          "summary": "Freedom Holding Corp.\u2019s stock falls 25% as SEC alleges fraud against the company and its CEO."
         }
       ]
     },
@@ -297,92 +297,92 @@
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Gold jumps almost 3% as bitcoin slides on latest encryption panic",
-          "link": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html",
-          "published": "Thu, 03 Dec 2026 20:04:53 GMT",
-          "popularity": 21.3,
-          "summary": "Gold rallied Thursday as bitcoin slid with investors weighing fresh warnings regarding security risks surrounding encryption systems."
+          "title": "10-year Treasury yield slides after unexpected November decline in jobs",
+          "link": "https://www.cnbc.com/2026/12/04/treasury-yields-bonds-fed.html",
+          "published": "Fri, 04 Dec 2026 21:11:46 GMT",
+          "popularity": 39.7,
+          "summary": "Treasury yields were lower on Friday as the economy unexpectedly lost 6,000 jobs in November."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "AI, quantum computing and encryption security explained",
-          "link": "https://www.cnbc.com/2026/12/03/ai-quantum-encryption-security.html",
-          "published": "Thu, 03 Dec 2026 15:59:54 GMT",
-          "popularity": 21.3,
-          "summary": "Cryptography, encryption, post-quantum cryptography \u2014 these are all terms you may have come across. Let's break down what's happened and what it all means."
+          "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
+          "link": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+          "published": "Fri, 04 Dec 2026 15:52:20 GMT",
+          "popularity": 39.7,
+          "summary": "The new payroll numbers counter earlier signs of labor market stability, though the unemployment rate edged lower."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Bitcoin drops 12% as quantum security worries grow",
-          "link": "https://www.cnbc.com/2026/12/03/bitcoin-btc-crypto-quantum-security-risks.html",
-          "published": "Thu, 03 Dec 2026 21:49:33 GMT",
-          "popularity": 20.3,
-          "summary": "Cryptocurrencies are built on cryptography. The industry has been concerned about advancements in AI or quantum computing that could undermine that."
+          "title": "Bitcoin drops below $50,000 for the first time in 2 years on fears AI will crack its encryption",
+          "link": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
+          "published": "Fri, 04 Dec 2026 20:52:36 GMT",
+          "popularity": 24.3,
+          "summary": "Bitcoin saw its \"largest capitulation day ever,\" on Thursday, according to data platform Glassnode, with holders realizing $4 billion in losses."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "'Do not ignore this\u2019: Tech giants urge post-quantum encryption after NSA cybersecurity warning",
-          "link": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
-          "published": "Thu, 03 Dec 2026 15:00:11 GMT",
-          "popularity": 20.0,
-          "summary": "Tech giants issued a call on Thursday for firms to adopt stronger encryption to resist quantum computers after a breakthrough in cryptographic discoveries."
+          "title": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
+          "link": "https://www.cnbc.com/investingclub/2026/12/04/ai-stocks-slide-on-openai-growth-jitters-plus-the-latest-on-salesforce-.html",
+          "published": "Fri, 04 Dec 2026 19:49:21 GMT",
+          "popularity": 24.3,
+          "summary": "Every weekday, the Investing Club releases the Homestretch; an actionable afternoon update just in time for the last hour of trading."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Michael Saylor\u2019s Strategy plummets as security scare sends bitcoin far below company's purchase levels",
-          "link": "https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html",
-          "published": "Thu, 03 Dec 2026 21:48:58 GMT",
-          "popularity": 17.3,
-          "summary": "The latest bitcoin rout has investors on high alert that Strategy's financing cycle could soon enter a danger zone."
+          "title": "Jensen Huang had high-level security clearance until November: Rep. Meeks",
+          "link": "https://www.cnbc.com/2026/12/04/jensen-huang-security-clearance-meeks-nvidia.html",
+          "published": "Fri, 04 Dec 2026 19:08:18 GMT",
+          "popularity": 24.0,
+          "summary": "Huang was repeatedly asked about his security clearance during his testimony before the Senate banking committee \u2014 and his answers only raised more questions."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Tech companies give markets a scare about encryption. What investors need to know",
-          "link": "https://www.cnbc.com/2026/12/02/anthropic-cryptography-post-quantum-security.html",
-          "published": "Thu, 03 Dec 2026 14:13:57 GMT",
-          "popularity": 14.7,
-          "summary": "A leak from Anthropic is posing theoretical threats to next-gen cryptographic standards"
+          "title": "Business leaders warn AI boom could be leaving Black Americans behind",
+          "link": "https://www.cnbc.com/2026/12/04/ai-black-workers-jobs.html",
+          "published": "Fri, 04 Dec 2026 21:24:04 GMT",
+          "popularity": 18.0,
+          "summary": "Business leaders expressed concern this week about the human impact of artificial intelligence, especially on minority communities."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Major crypto political donors lend Trump Media $450 million to help repay debt",
-          "link": "https://www.cnbc.com/2026/12/03/trump-media-coinbase-blockchain-crypto-loans.html",
-          "published": "Thu, 03 Dec 2026 16:13:18 GMT",
-          "popularity": 13.7,
-          "summary": "Coinbase and Blockchain.com collectively lent Trump Media $450 million through affiliates to help repay debt tied to its bitcoin bet."
+          "title": "The cyber industry\u2019s 'open secret': AI attacks are overwhelming the firms meant to stop them",
+          "link": "https://www.cnbc.com/2026/12/03/ai-cybersecurity-post-quantum-encryption.html",
+          "published": "Fri, 04 Dec 2026 13:58:13 GMT",
+          "popularity": 17.7,
+          "summary": "Cybersecurity teams are facing rising AI-assisted attacks as Anthropic\u2019s research has added urgency to post-quantum migration"
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "\u2018You sold out your country\u2019: Six takeaways from the Nvidia CEO\u2019s Senate hearing",
-          "link": "https://www.cnbc.com/2026/12/03/jensen-huang-senate-testimony-takeaways.html",
-          "published": "Thu, 03 Dec 2026 22:08:09 GMT",
-          "popularity": 13.0,
-          "summary": "Huang received harsh treatment from senators of both parties, even as Trump chimed in from Truth Social to praise the Nvidia CEO and push back on Democrats."
+          "title": "Sen. Kevin Cramer says Nvidia CEO Jensen Huang is \u2018too cozy\u2019 with China",
+          "link": "https://www.cnbc.com/2026/12/04/kevin-cramer-jensen-huang-china-chip-risks.html",
+          "published": "Fri, 04 Dec 2026 13:39:52 GMT",
+          "popularity": 15.7,
+          "summary": "Sen. Kevin Cramer told CNBC that Nvidia CEO Jensen Huang downplayed the risks of doing business with China, as lawmakers scrutinize U.S. chip export controls."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
-          "link": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
-          "published": "Thu, 03 Dec 2026 21:13:49 GMT",
-          "popularity": 13.0,
-          "summary": "Trump said the pair discussed the economy and the labor market."
+          "title": "Nvidia says quarterly earnings filing will be delayed",
+          "link": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
+          "published": "Fri, 04 Dec 2026 22:08:40 GMT",
+          "popularity": 15.0,
+          "summary": "Nvidia said in a filing that it won\u2019t be able to submit its quarterly earnings statement on time with the SEC."
         },
         {
           "source": "CNBC",
           "category": "stocks",
-          "title": "Cyber stocks soar on new AI fears. How we view the moves in CrowdStrike and Palo Alto",
-          "link": "https://www.cnbc.com/investingclub/2026/12/03/cyber-stocks-soar-on-new-ai-fears-how-we-view-crowdstrike-palo-alto.html",
-          "published": "Thu, 03 Dec 2026 20:31:42 GMT",
-          "popularity": 13.0,
-          "summary": "It's a big, thesis-reaffirming day for cybersecurity stocks."
+          "title": "Bitcoin sell-off tests Trump Media\u2019s new $200 million loan",
+          "link": "https://www.cnbc.com/2026/12/04/bitcoin-sell-off-tests-trump-media-new-200-million-loan.html",
+          "published": "Fri, 04 Dec 2026 15:02:30 GMT",
+          "popularity": 12.0,
+          "summary": "Bitcoin's plunge exposed a risk in Trump Media's newly refinanced debt, where one of the lenders could liquidate the bitcoin backing a $200 million loan."
         }
       ]
     },
@@ -393,92 +393,92 @@
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "Cybersecurity stocks jump and bitcoin slumps after Big Tech warns of encryption dangers - MarketWatch",
-          "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNU3N2N3o2Ui1aNExSWEpBMC1NNE1wS2duMHRSUWtuOEZxSDMyWkEyUDBpaFdjTl9TblBfX0U0LU9MbGdhM2VteUNBWDhMT1pkdU51cHhFOGFoZ0dBWkI1RTRpeXB5OHBleUliNkx6NVpPbnlRLXVOTjFSR3h6X1hJLXE5U0pCVHlCTGk3VE1MSzZNNjdrLUp4elFNWVRFZTYwbkRUQ21ScXNHYUQ0RE9RcS14UGZEZ2tVQVlGdnFXV3o5Q0U?oc=5",
-          "published": "Thu, 03 Dec 2026 16:29:00 GMT",
-          "popularity": 26.7,
-          "summary": "Cybersecurity stocks jump and bitcoin slumps after Big Tech warns of encryption dangers &nbsp;&nbsp; MarketWatch"
+          "title": "The AI trade and jobs report push stocks lower: The Investment Committee weighs in - CNBC",
+          "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNbjRyMEpZWWRPa0Q1U1lGX2V3anhfaE5mYlJzcUlpUWxfSWs0c096ZGNuOVBHVkJneTJKUFJuX3RfUm9CR0s0UVozZHlyaHk3UFNSb0c5bGpncUttVTBPLUROYmROeWhFa0Rna1NHd0hQOXhEa2tQdXp6THliY2laVWRQaFNWWTZKRG5mYnVKOHRBeXZEMXZXUjBta2NIM2loTVJkWmRDbmdNamFyX2NtQjNpc3MtUjUyWmNXaE1Md2VXQQ?oc=5",
+          "published": "Fri, 04 Dec 2026 17:25:21 GMT",
+          "popularity": 38.3,
+          "summary": "The AI trade and jobs report push stocks lower: The Investment Committee weighs in &nbsp;&nbsp; CNBC"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "U.S. Stocks Mixed as Bitcoin Slides on Worries AI Could Crack Crypto - WSJ",
-          "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPNG5rYjN4Yk5BNVFjc054LVkxQW5hT3ZCTzg4bkhLZ1J5bWNIdFJnTVlQY0NQMEVIbjU3UEpyQl9BZHpTWGdJTHg5UVFnekg2T0E5c0lEbENkM2VsWGoteElucWwtYUROeGk2Q1RuUFZDN1pjbDFVcGtmY2owRm83ZFczenRDZjF6bHBicnY5S2g1Y09NckZWUTFIN1ZmVzg?oc=5",
-          "published": "Thu, 03 Dec 2026 19:34:00 GMT",
-          "popularity": 25.0,
-          "summary": "U.S. Stocks Mixed as Bitcoin Slides on Worries AI Could Crack Crypto &nbsp;&nbsp; WSJ"
+          "title": "Major Tech Stocks Tumble Amid Nvidia Filing Delay And Poor Jobs Report - Forbes",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPc1BSQnFCdF9ESHpUTExwdkxlRHZUNWhBZ3FGTmtRVnRwRE9KVzI3WjZPMU4xWWU3Q2RudjR0Yk42VEY5SFhEdFRDNVl3cTFQVmFhcWJ4aXdHbm1vZFVONFN3OGZPTG5vSmtjZkZ3UGVOdUhRekZHMWNDdmRqdHRGRUl5ZEhjQjYtRWtmeTVGZGVhMTg4SEpBV1R3RXVQSThLekNNaUtld0dnX04xQnE3Y1doUVRFUGs3WnoydXVIbDNMTnU2bEww?oc=5",
+          "published": "Fri, 04 Dec 2026 17:43:38 GMT",
+          "popularity": 34.7,
+          "summary": "Major Tech Stocks Tumble Amid Nvidia Filing Delay And Poor Jobs Report &nbsp;&nbsp; Forbes"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "Bitcoin tumbles below $52,000 as US stocks swing with Nvidia - Oskaloosa Herald",
-          "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNTTZzd09NUy1mUDlOaU9SSUR3UG1wLTh5WDZROTVCcUpVRWJBZXFHQWlvdXpicHcySU12bFNXZmhibnJWWEdNRDZ2ai1Jb0tTX1RRMXN4MXNNWktiamQ1Z0tGSkVPZzllM0tJbXU5bklrc2VFYm9zcHIteEpkdXdqS01YbVhYWWxzMWtFUmJIZDlWdEx2M0FwUGg2R2prRGpHclNJVnRuME00bzE1a21ZRE1kMnZ3WXVnOGZ6M3FzaEU1Ny1HZFdRZDRhZ2pDRWRzakxXNUVkQlBtZVI1bVVCZWFWWkRuUEhWbVE?oc=5",
-          "published": "Thu, 03 Dec 2026 20:21:36 GMT",
-          "popularity": 24.3,
-          "summary": "Bitcoin tumbles below $52,000 as US stocks swing with Nvidia &nbsp;&nbsp; Oskaloosa Herald"
+          "title": "Futures Slip on OpenAI Revenue Worries, Looming US Jobs Report - Bloomberg.com",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYXRPczY5SjJQZTRMdGRqMUdMWWxKeXd1eUNxMUdZN3Zic3hVdGVXN1dyaWYyX182WnRDdU1xVVVMdWpJREd0YUFLejRTemk2c0lZczRJWjU2YmhrZU9IX1F6djF6V0c3Q3ppaElMbTFzUmJubkJzT3doQkdQaDFmX1ZVaXNOQXdPLS1xTGV3Z2x0ZC01NFM2ckZ5RE9xazJjaC1UNllKYlFPbTFTOTJ4ZHh3?oc=5",
+          "published": "Fri, 04 Dec 2026 21:24:31 GMT",
+          "popularity": 33.0,
+          "summary": "Futures Slip on OpenAI Revenue Worries, Looming US Jobs Report &nbsp;&nbsp; Bloomberg.com"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "Bitcoin tumbles below $52,000 as US stocks swing with Nvidia - The Killeen Daily Herald",
-          "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPQ25FYVNMUjFPRzVlMTBady04cFdHbFlERmtKSkhfby01NVhFLTdLeDIzanhLYzAyTkpNSkd3NGVnZk5ZUTdUNDVTZmVJMVlZcWV3czlTSzNNWmo0S2JTQkZMMTFNZTFkY1dVaUM5OWd2WHRHQUxDa3huSXdJRHptbVhldU1tMnJHcFVQd3VWOGxXSmRWNnVNZ2FXZmJKRTQtN2wyNE0tQXRGaFB6RFNiYlVEZmRTM1R4QWtUX2tqS1Q5VlZxUEhTQmwyTWh5U0xvcTRjd1lCbWc?oc=5",
-          "published": "Thu, 03 Dec 2026 20:21:36 GMT",
-          "popularity": 24.3,
-          "summary": "Bitcoin tumbles below $52,000 as US stocks swing with Nvidia &nbsp;&nbsp; The Killeen Daily Herald"
+          "title": "Nvidia, Oracle and other AI stocks fall as new questions emerge about OpenAI\u2019s finances - MarketWatch",
+          "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQb0RyWk5aX2pzelRGNFVhM0pHb1g2VHJWdUJpWGlHTnNSZ19TVEVtNXNaLVFpNTNFbVFzRUJ1WjE4RlFFczNhYndMUFBrUWhrMEVfS2tJSFVMb3NYTHRZU25udDV1LWRSU2NTempGdURsN09UY1NTMW9UREhiZ3kyZ1NkY0dUX2RNRzZ2ZW1haEdRT0NBSU1xVkpTWGZyQ3NaM0dOczNYd2xyV01KdzZYQ3BGRER2SDExWllKNk1GR1hVX1dlQ2JF?oc=5",
+          "published": "Fri, 04 Dec 2026 21:30:00 GMT",
+          "popularity": 32.0,
+          "summary": "Nvidia, Oracle and other AI stocks fall as new questions emerge about OpenAI\u2019s finances &nbsp;&nbsp; MarketWatch"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "One Government Warning Sent Cybersecurity Stocks Surging and Bitcoin Plunging More Than 10%. Here's What Investors Should Do - Nasdaq",
-          "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWG1qMzBVMjNJdWNmMnl5ai1fQnR0Ry1RTHJGOS1jd2w3XzNaRmRBNVh1YjA0emRJdVZ2TFhCeE5aYy1fTndrcVM1UHlBOHpIVU15SEgyWlRoYVRyTldNc29GWlNhN2ZlOEMyLTAtU3dZVW8yUWtySGdjSmt5Q1JUMmVsSVhPZE5sQUV1d2dsQmUyYlBOOENPSHJuNzFsX0g0em5uckxfUlltMHVVSFloc0Iyb2lIRm02?oc=5",
-          "published": "Thu, 03 Dec 2026 21:59:00 GMT",
-          "popularity": 24.0,
-          "summary": "One Government Warning Sent Cybersecurity Stocks Surging and Bitcoin Plunging More Than 10%. Here's What Investors Should Do &nbsp;&nbsp; Nasdaq"
+          "title": "Sharp drops for Nvidia and other AI stocks wipe out Wall Street's gain for the week - Idaho State Journal",
+          "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPanNvUnd2OV9wNzZuZkNwRmYwaURZUG90ejJ6WEd0dUhNd3liU2xHeHBUZnJYa1gxMWNocEtOaEUzNFhUWDFWSmk2LUowVnprMHFvVm5vdlIxVVVlTkptVkE0RG9CZHNCemQtTUFqb3NyRHRsYkVHb2ZCOFZpZ09Qd3drNnMwZFlSTjJ1RmdfT1hNUE1zOVNCZUJadVFFMEdhMGlHV2xpbV9aQVlkaTF5cjZwWm1vbmdhZ25ESGJlWUw2ejhCSDNOQUNDUk5PcDM5aXhqSlRtclY1LUx1ckJWcTlZTnc5eW91THk2NDVyc1VlOTRxY2htTw?oc=5",
+          "published": "Fri, 04 Dec 2026 21:15:36 GMT",
+          "popularity": 29.3,
+          "summary": "Sharp drops for Nvidia and other AI stocks wipe out Wall Street's gain for the week &nbsp;&nbsp; Idaho State Journal"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "One Government Warning Sent Cybersecurity Stocks Surging and Bitcoin Plunging More Than 10%. Here's What Investors Should Do - The Motley Fool",
-          "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNa3RVbjZ0a3k5MnJoMUJhalM3UXp6UmYxbTQwMVRjMzJXX0FGcnFnQmVLb1o2YUNLMUhtOWRBcVF4Zko1dVM3bGR4X1JKMEgyeExMd0FTWUF4TEQ0MGVwNW5Bb3RmMmE2aDVVNDl4djg4a1g4UEZsWWFrSDFkTnlobFk3UU4wUzJwRDRiX09SODFzOThpc1l6WHl1WWRselV4RjFxa2NtMEo0YnJvQXU4RGxOY215SzFzUWlFMl9UVVVsOFFKemoxRzQ0Q0RaZTNHeVJiMDNGN0tiUmtHVFJQYXB1bWhyUEFXZWxWLXZSbU9CM0V1XzNjNA?oc=5",
-          "published": "Thu, 03 Dec 2026 21:39:41 GMT",
-          "popularity": 24.0,
-          "summary": "One Government Warning Sent Cybersecurity Stocks Surging and Bitcoin Plunging More Than 10%. Here's What Investors Should Do &nbsp;&nbsp; The Motley Fool"
+          "title": "Drops for Nvidia and other AI stocks erase Wall Street\u2019s gain for the week - The Business Journal",
+          "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOc29Ib2VsTzJ3RXVQME90ZFh3X1hNX1NhR1Q5aDZBMjFoSHFJTDNKRWdSLVl4Sll6Q19sOUlyUVpEeERjZnAtUE5LYnZwQi1PN2FEcjUtb0ZiSVNrYXZSYVFwelBDMElteDFoWXRWdGJManUtZTN3Uk5SM3gtNFJtc0Y4VjUwdw?oc=5",
+          "published": "Fri, 04 Dec 2026 21:09:45 GMT",
+          "popularity": 29.3,
+          "summary": "Drops for Nvidia and other AI stocks erase Wall Street\u2019s gain for the week &nbsp;&nbsp; The Business Journal"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "Bitcoin Dives, Cybersecurity Stocks Jump On Cryptography Warning - Investor's Business Daily",
-          "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOVFpJVl9wdVZIRWMzWTlBS1RLT3pZSV9xcG5yNVBVTjJxZ0NaakNJY0tQbFU2eGRHU2FqUmxCUmx4a1RtVG9KRFRiYWN3eTA2NjgtY0NIZmRpUUdhbWgxYUtVd2VrMXVBU3ZhcENLaGUxX3ZDcHFSWmRSeDdjZzZPVlFqSm4xakUyZkE4Y0c4eFRZTVBPYlNicG5scGlDWlYxX1l5WTQ0STlGNlBiQWJYdVBJZmtGeHgwTk9tNWJoWUZxRDF6Y205UWtfMlR3YU9qM0tCX0dKZnUySmtkLWNpQ2JHRQ?oc=5",
-          "published": "Thu, 03 Dec 2026 17:57:00 GMT",
-          "popularity": 24.0,
-          "summary": "Bitcoin Dives, Cybersecurity Stocks Jump On Cryptography Warning &nbsp;&nbsp; Investor's Business Daily"
+          "title": "Sharp drops for Nvidia and other AI stocks wipe out Wall Street's gain for the week - Yakima Herald-Republic",
+          "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOMjV1bWVPakU1Zno0SzY2VU9oa3I3RUJGX3FucVZDaHRPeUt6S1FrNEZDb0RrMlFJSllWdzVtY2RlSXNEX3dwM28tMm1tM0V5YkxsUXNkU0Y4Und0aTdpeGRWR3gwelByWXRCeUppbjdpMllpUThXNWVCLXdrMUNySG53dk9aMTJhS0hKdlROd0NId21Eb0JKMTI2a1NJYjRMMGltd191R29zcG91N2RES0QtU2lleUFTSnh3VEJiTzZ5bHRiZzVXT09ZRE1pWm5oQ244aTI2dUdzWGhVUjFob05YaWJucGZRaXJ0M3lBUk5tMFZqcmdCcUlfZDF0N1oydWRJdkdzV0FaR0ZxZUt6RFBGWTcyQdIBmwJBVV95cUxQRXhFZDdBb2tKVExWTmV4aXE2QnFzbXhEc3JDb3diUEZ1ZlBuNU93RnNvZ0k5MFBkQ29SS0EyX0c0eG00SGJla3MxU1VXcVp6UGlPYk9LeHdWM1lweVJFXy02Nm5HdkxBdEhMOGRlNzVPbzI0NVEwWEZDWFlJODVZbnVuVEhOQ0JrT1Zpdk51dVRxbE5Rekl6TC1wT25NazBDcUxEemlsbXY5MlJUNlMycFdnbzBWb2Myd3dVakhRb2FWQzdLWXZUUWIxOUhNT24tZ0puOVRVeHk4R1pOLVBSa3g1UExzX05BVFZDT1V0TzBUU2lHWkxBaW5TdnJlVXlVS2dXUDMtZjZKclZvcFMyNmxMeWF4OUlKMnNJ?oc=5",
+          "published": "Fri, 04 Dec 2026 21:04:12 GMT",
+          "popularity": 29.3,
+          "summary": "Sharp drops for Nvidia and other AI stocks wipe out Wall Street's gain for the week &nbsp;&nbsp; Yakima Herald-Republic"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "Bitcoin is crashing, cybersecurity stocks are soaring, Jensen Huang is under fire \u2014 and Wall Street is getting spooked by a chilling warning - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPUjhOMkJtX1dXQkFTVEd4LWhLN0FiaWJLU01NNUtxLWc1VloyRlJjcHBnQ0VwSE1MZjJLcnIzRmdzSExCVGpwSXpHWmUwUl9MbjdjaU5aNGx4TXN4aFRBWEJzWm95MUk4Mmg0alQ1Yk84LXBjQ2FuZk1Wa1ZXY2dBblVYaVpCUEFKVlBUb2lBR2NycXpiUmFYXzZiVTlPTTVERG1ieXUxUVdrMzJaemVpRmJpRDZmcFRxUXpPTXFtRW1CdnpnaEYxZ3N0RVliaDZ5UUs0dkdCZ3g1aDBPSlFUOHQwVnhJOHBBU1VZLW5RSlozUDFlZUVxMWhZN0l5VFI2WFJsZG1vblVmdDBiUmRpMzVHcTNpd0VjNTFRM203Yw?oc=5",
-          "published": "Thu, 03 Dec 2026 15:34:09 GMT",
-          "popularity": 24.0,
-          "summary": "Bitcoin is crashing, cybersecurity stocks are soaring, Jensen Huang is under fire \u2014 and Wall Street is getting spooked by a chilling warning &nbsp;&nbsp; Yahoo Finance"
+          "title": "Drops for Nvidia and other AI stocks erase Wall Street's gain for the week - Yakima Herald-Republic",
+          "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQRUZhNUhxSHhRU202MkI3amlRTVFJS0x5VzFHWDRfcERCaFVJNURFckR1N0h4YWFDeFphWC04UTJzOUhWeFVxWEtfWHFTeVNYRzVldWlZSXVDOHFBWVotMEowV0VhMnBGRk5xbzdqU3plZThfWXU2YzU2MTJfeDhldjhYWE1neHJyV2ZHZTVNS0NoRHdjck1sbXM5ZDFFMnBqUmVKNnNITVBXVVJ1ZGRyYXl3OUgwbkxtWXBQR2hxUXNnOE90VWZ1V3ZHTmIzZFpFTHdJZ1JUcmFSVnNQYlZ0MVRZRVNKeVRoQ1RnT1J3QWd1ZnE1SGNQek5NOElSeEhPOENXNFkyVV9UVGZtWjZQedIBlgJBVV95cUxNM0hWLThXOEJwMHhoc0hTLW5BWWxUdDlEMmFSZlhaVHh0aXZXa21EaVR3bXhRdmQtVm4zbEtqUDJSUXlBUlhhb1dGeHBYRllQTkMzc2dBUVE2OFJlSjlHNDJ2ak9KOXc2NHc5WWFKUlJTMThBM29QRVdFb1g1WTZSRG94MkM2X2ZpREFxVTRVbllkUUtsYUx2Snp6Y2xMeXVSUE5ITXdTdXhlUTVxWVJTQ2VibnVNSVZENERuU2tIcEZzcUg2eUY5Y2tIbTBudXdlMTMySDRCUFUtRVNrMjBUblVEUHVqSDE5amtSbVRUZmFhT29SUFRhdUIyOTF1TWdnN0VuN2JQcmtyeXphNWtkVGprd1FWdw?oc=5",
+          "published": "Fri, 04 Dec 2026 20:09:25 GMT",
+          "popularity": 29.3,
+          "summary": "Drops for Nvidia and other AI stocks erase Wall Street's gain for the week &nbsp;&nbsp; Yakima Herald-Republic"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "Stock Market Today, Dec. 3: Wall Street's AI Trade Takes a Turn as Cybersecurity Stocks Surge and Nvidia CEO Faces Congress - Nasdaq",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNMDJJdlh5V21najRTOFRySVRrVFZsa25aMkhyWExPSDRCNi1aRjJpb0xMU0hVZDhsV2JKYXhNWGlkRWZKYk1pQmswTmUyMGlsQzY3am9FMlNHYmJKd2N0emJxS1A3S2dXNk5oTDJVNGtCenhEcGpEM0NpZVVjbWcwMllKQVdXcXZqcm9iem5UM1dOUFBLdGQxS05GSUV1akVrVWhodUJwNVZqOFdwb3Vydnd1U0tqbWpjWG9Zbw?oc=5",
-          "published": "Thu, 03 Dec 2026 17:42:00 GMT",
-          "popularity": 22.3,
-          "summary": "Stock Market Today, Dec. 3: Wall Street's AI Trade Takes a Turn as Cybersecurity Stocks Surge and Nvidia CEO Faces Congress &nbsp;&nbsp; Nasdaq"
+          "title": "Should You Forget Nvidia and Buy These 3 AI Semiconductor Stocks Instead? - Nasdaq",
+          "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQl9PZmhwMk93VWlES19mMjhSV0FzOVhlcGNrWXhqWTFWekIwUXhPbXNXOVZOMHFxeENPZFdPOUpoRUZJZEIwYWJZalktQjlTV1BYMzRJS3pwN09hWXJwWi03WHRTV1hLNTlDeEdLZ0NCSFFvSUZ5c205MjJIeGZNUnJ2bWtKZDItMk9jZVJUUmdBSThMRXpjNzJ2dnNHVDRJYTRFMGptMA?oc=5",
+          "published": "Fri, 04 Dec 2026 18:14:00 GMT",
+          "popularity": 27.7,
+          "summary": "Should You Forget Nvidia and Buy These 3 AI Semiconductor Stocks Instead? &nbsp;&nbsp; Nasdaq"
         },
         {
           "source": "Google News",
           "category": "stocks",
-          "title": "Stock Market Today, Dec. 3: Wall Street's AI Trade Takes a Turn as Cybersecurity Stocks Surge and Nvidia CEO Faces Congress - The Motley Fool",
-          "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNcEN2QUtIVThXVUl1T19kY19kLVg2QUI5bGhqdlFxeXZMZkxUemhtRnJyaGdObm9yVVpNLVRKSkM2WURCenhCcHVPVWJBOUtoQVU3OW03ZG9UenNVUUlHVXBVTzBUdlNfcWpqTzlMTWt0MjNXalA5UnFMVGxfRHpaQXBUMXJpbGxlclpjOXRfbnJMaUxjVmpnT3g3M283MGlRdUtfWXJFRHBRVWVXajlMNjMzU0FNQjRBck5vWnJuczFUQk9oeDc3RmRHdUJmeVlRSUdROUpveHpuSEczQTVHRHlkem1Vai1sM0tmeTZObFByT2FQMld1bXU1d1VmeWt0czBlMl8yYlVkUFFhenc?oc=5",
-          "published": "Thu, 03 Dec 2026 17:22:31 GMT",
-          "popularity": 22.3,
-          "summary": "Stock Market Today, Dec. 3: Wall Street's AI Trade Takes a Turn as Cybersecurity Stocks Surge and Nvidia CEO Faces Congress &nbsp;&nbsp; The Motley Fool"
+          "title": "Stocks Had Their Worst November in 18 Years. Here's What History Says Will Happen Next. - Yahoo Finance",
+          "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZUxHUDB6ZjZXZzk2MmhidTA3TldjdzU5TENsUDZ0RURDS0RmdXVDUmxXZ24xd202T0lnQ2lpTVo2bEYzRi1kQ3ZhallPSGxERGlWQjR1YUJIOXhCR3dyS1h2NkxqbGdxbWZWanQxaFZuWllFQ1ZuemNIZ09ETllzSUpKU1owYmw4cXctT0VXdXg1T2pDMEt5Rw?oc=5",
+          "published": "Fri, 04 Dec 2026 21:19:11 GMT",
+          "popularity": 26.3,
+          "summary": "Stocks Had Their Worst November in 18 Years. Here's What History Says Will Happen Next. &nbsp;&nbsp; Yahoo Finance"
         }
       ]
     },
@@ -489,74 +489,83 @@
         {
           "source": "CNBC World",
           "category": "world",
-          "title": "Gold jumps almost 3% as bitcoin slides on latest encryption panic",
-          "link": "https://www.cnbc.com/2026/12/03/gold-jumps-2percent-as-bitcoin-slides-on-latest-encryption-panic-.html",
-          "published": "Thu, 03 Dec 2026 20:04:53 GMT",
-          "popularity": 21.3,
-          "summary": "Gold rallied Thursday as bitcoin slid with investors weighing fresh warnings regarding security risks surrounding encryption systems."
+          "title": "World economy\u2019s \u2018buffers wearing thin\u2019 as OECD warns AI sell-off could hamper global growth",
+          "link": "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html",
+          "published": "Fri, 04 Dec 2026 13:57:27 GMT",
+          "popularity": 43.0,
+          "summary": "The OECD raised its global growth forecast Friday, but warned inflation, high debt and financial market risks could test an increasingly thin economic cushion."
         },
         {
           "source": "CNBC World",
           "category": "world",
-          "title": "AI, quantum computing and encryption security explained",
-          "link": "https://www.cnbc.com/2026/12/03/ai-quantum-encryption-security.html",
-          "published": "Thu, 03 Dec 2026 15:59:54 GMT",
-          "popularity": 21.3,
-          "summary": "Cryptography, encryption, post-quantum cryptography \u2014 these are all terms you may have come across. Let's break down what's happened and what it all means."
+          "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
+          "link": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html",
+          "published": "Fri, 04 Dec 2026 15:52:20 GMT",
+          "popularity": 39.7,
+          "summary": "The new payroll numbers counter earlier signs of labor market stability, though the unemployment rate edged lower."
         },
         {
           "source": "CNBC World",
           "category": "world",
-          "title": "Bitcoin drops 12% as quantum security worries grow",
-          "link": "https://www.cnbc.com/2026/12/03/bitcoin-btc-crypto-quantum-security-risks.html",
-          "published": "Thu, 03 Dec 2026 21:49:33 GMT",
-          "popularity": 20.3,
-          "summary": "Cryptocurrencies are built on cryptography. The industry has been concerned about advancements in AI or quantum computing that could undermine that."
+          "title": "Nvidia\u2019s chips helped train a Chinese satellite\u2019s AI. Then Iran used it to attack the U.S.",
+          "link": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html",
+          "published": "Thu, 03 Dec 2026 18:01:31 GMT",
+          "popularity": 27.3,
+          "summary": "Nvidia chips were used to train an Iranian-owned satellite's AI, according to documents reviewed by CNBC. The satellite targeted U.S. military bases."
         },
         {
           "source": "CNBC World",
           "category": "world",
-          "title": "'Do not ignore this\u2019: Tech giants urge post-quantum encryption after NSA cybersecurity warning",
-          "link": "https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html",
-          "published": "Thu, 03 Dec 2026 15:00:11 GMT",
-          "popularity": 20.0,
-          "summary": "Tech giants issued a call on Thursday for firms to adopt stronger encryption to resist quantum computers after a breakthrough in cryptographic discoveries."
+          "title": "Business leaders warn AI boom could be leaving Black Americans behind",
+          "link": "https://www.cnbc.com/2026/12/04/ai-black-workers-jobs.html",
+          "published": "Fri, 04 Dec 2026 21:24:04 GMT",
+          "popularity": 18.0,
+          "summary": "Business leaders expressed concern this week about the human impact of artificial intelligence, especially on minority communities."
         },
         {
           "source": "CNBC World",
           "category": "world",
-          "title": "Michael Saylor\u2019s Strategy plummets as security scare sends bitcoin far below company's purchase levels",
-          "link": "https://www.cnbc.com/2026/12/03/strategy-bitcoin-quantum-security.html",
-          "published": "Thu, 03 Dec 2026 21:48:58 GMT",
-          "popularity": 17.3,
-          "summary": "The latest bitcoin rout has investors on high alert that Strategy's financing cycle could soon enter a danger zone."
+          "title": "Jensen Huang\u2019s brutal congressional hearing was just the start for Nvidia. Here\u2019s what comes next",
+          "link": "https://www.cnbc.com/2026/12/04/jensen-huang-hearing-nvidia-tech-download.html",
+          "published": "Fri, 04 Dec 2026 12:26:31 GMT",
+          "popularity": 17.7,
+          "summary": "The pressure is set to continue, with Commerce Secretary Howard Lutnick due to testify under oath before the Senate Banking Committee on Dec. 17."
         },
         {
           "source": "CNBC World",
           "category": "world",
-          "title": "Tech companies give markets a scare about encryption. What investors need to know",
-          "link": "https://www.cnbc.com/2026/12/02/anthropic-cryptography-post-quantum-security.html",
-          "published": "Thu, 03 Dec 2026 14:13:57 GMT",
-          "popularity": 14.7,
-          "summary": "A leak from Anthropic is posing theoretical threats to next-gen cryptographic standards"
+          "title": "AI jitters are giving this 'Victorian' market an edge over U.S. stocks this year",
+          "link": "https://www.cnbc.com/2026/12/04/ftse-100-ai-volatility-uk-stocks.html",
+          "published": "Fri, 04 Dec 2026 09:07:43 GMT",
+          "popularity": 17.0,
+          "summary": "London's FTSE 100 has outpaced the Nasdaq-100 as investors look for a defense against market volatility."
         },
         {
           "source": "CNBC World",
           "category": "world",
-          "title": "Jensen Huang admitted that Nvidia chips had been diverted to China, lawmakers say",
-          "link": "https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html",
-          "published": "Wed, 02 Dec 2026 17:48:47 GMT",
-          "popularity": 14.7,
-          "summary": "In remarks ahead of the hearing, Huang said Nvidia had not sold restricted chips to \"any customer it believed was diverting or would divert chips to China.\""
+          "title": "Jensen Huang testimony shows national security commitment, Nvidia says",
+          "link": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-national-security.html",
+          "published": "Fri, 04 Dec 2026 01:57:58 GMT",
+          "popularity": 16.3,
+          "summary": "Nvidia said Jensen Huang's Senate testimony underscored the company's commitment to national security and U.S. technology leadership."
         },
         {
           "source": "CNBC World",
           "category": "world",
-          "title": "Major crypto political donors lend Trump Media $450 million to help repay debt",
-          "link": "https://www.cnbc.com/2026/12/03/trump-media-coinbase-blockchain-crypto-loans.html",
-          "published": "Thu, 03 Dec 2026 16:13:18 GMT",
-          "popularity": 13.7,
-          "summary": "Coinbase and Blockchain.com collectively lent Trump Media $450 million through affiliates to help repay debt tied to its bitcoin bet."
+          "title": "Sen. Kevin Cramer says Nvidia CEO Jensen Huang is \u2018too cozy\u2019 with China",
+          "link": "https://www.cnbc.com/2026/12/04/kevin-cramer-jensen-huang-china-chip-risks.html",
+          "published": "Fri, 04 Dec 2026 13:39:52 GMT",
+          "popularity": 15.7,
+          "summary": "Sen. Kevin Cramer told CNBC that Nvidia CEO Jensen Huang downplayed the risks of doing business with China, as lawmakers scrutinize U.S. chip export controls."
+        },
+        {
+          "source": "CNBC World",
+          "category": "world",
+          "title": "Nvidia says quarterly earnings filing will be delayed",
+          "link": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
+          "published": "Fri, 04 Dec 2026 22:08:40 GMT",
+          "popularity": 15.0,
+          "summary": "Nvidia said in a filing that it won\u2019t be able to submit its quarterly earnings statement on time with the SEC."
         },
         {
           "source": "CNBC World",
@@ -564,17 +573,8 @@
           "title": "\u2018You sold out your country\u2019: Six takeaways from the Nvidia CEO\u2019s Senate hearing",
           "link": "https://www.cnbc.com/2026/12/03/jensen-huang-senate-testimony-takeaways.html",
           "published": "Thu, 03 Dec 2026 22:08:09 GMT",
-          "popularity": 13.0,
+          "popularity": 13.7,
           "summary": "Huang received harsh treatment from senators of both parties, even as Trump chimed in from Truth Social to praise the Nvidia CEO and push back on Democrats."
-        },
-        {
-          "source": "CNBC World",
-          "category": "world",
-          "title": "Trump says he received phone call from Warsh ahead of Fed meeting",
-          "link": "https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html",
-          "published": "Thu, 03 Dec 2026 21:13:49 GMT",
-          "popularity": 13.0,
-          "summary": "Trump said the pair discussed the economy and the labor market."
         }
       ]
     },
@@ -585,92 +585,92 @@
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Fed chair praises US economy, but may push for higher interest rates \u2014 Trump - TRT World",
-          "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9fTHg0eERKckU4ODQ2Vm1xd0lTSWFVU0tsWUFtYk5sVjhXdEE0UGdlQTc3Sy1PTlV5cDFOclR0T1c3Nm1VSUo4Y0pwRmhmV0Z2eVdZSnMya0U?oc=5",
-          "published": "Thu, 03 Dec 2026 21:26:27 GMT",
-          "popularity": 28.3,
-          "summary": "Fed chair praises US economy, but may push for higher interest rates \u2014 Trump &nbsp;&nbsp; TRT World"
+          "title": "U.S. economy loses 6,000 jobs in November, falling short of expectations - cbs19.tv",
+          "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQNnZ5WHN6THV3R05ybjQzaWdQaUtaS3Z2VFNEbU1xVE5qQ0tKUFU5T2JPbkRUSXFhRTJWa3FWV0JfSWMzSFB5cVhPQ3lCNUxJd29FMDNTdTlMNVhycG82ejl2eDIxWDI1U2kxU21PT3JySm1uNTB2Ulg4MGtRT2g3X195ZW5LYTNSeDg5aEdWVlZjOXNYS0FnVE8xMGJXdDgzQTRseU9OaGdjSjNfR25YdjZySl9pYVlkamg2MGxyc1E5RGxNaHlERFBzOXR5VzJYdHBSeWw3MkY4SVNKbWZ1MA?oc=5",
+          "published": "Fri, 04 Dec 2026 19:10:07 GMT",
+          "popularity": 62.7,
+          "summary": "U.S. economy loses 6,000 jobs in November, falling short of expectations &nbsp;&nbsp; cbs19.tv"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Trump says he spoke with Fed Chair Warsh about strong US economy - Reuters",
-          "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQUG81UFU1VnpRd1hnYnR3eWVWTVROYlBBYXFoZmJ1alJqbU9aQ2l4SzA2THZEZnhrNHlJc1BOSnBaRXlYVjdEekVNYl9TdWpPd2xRNnN2b0JWbktUSjZfRnBIQzQ4Z1JROFhncFdzX1ZFT3Z3TXkxSDh2X3NVSUxpZzhRamlVa0N4am9qMm0zNnNRWGdNN0NjTC1aVFFYS0t4dUZhN0hGeEZsYU1SdFVZ?oc=5",
-          "published": "Thu, 03 Dec 2026 21:23:24 GMT",
-          "popularity": 28.3,
-          "summary": "Trump says he spoke with Fed Chair Warsh about strong US economy &nbsp;&nbsp; Reuters"
+          "title": "U.S. economy loses jobs in November, unemployment rate falls to 4% - Maryland Daily Record",
+          "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNUVseW9tNi1PRWt6VGI5ZUdIZllEMktUSTUycTNmbnVOZ3FPTHFIMzBiUWQtaXphb3FzaFBpTkZGbmJ1MTlUZE5QMzBXLWlkajVrSnZZUU9WUFlXVHF3STlwbE9IZ0FBUUFmR1ZtUWtLOTljN3FMRDVGaXpsME1jRzVMM0JhRWt0OURKNVBvcmg0a3ItY2tyZkZyeXRNOEUxT0ZudA?oc=5",
+          "published": "Fri, 04 Dec 2026 18:36:32 GMT",
+          "popularity": 62.7,
+          "summary": "U.S. economy loses jobs in November, unemployment rate falls to 4% &nbsp;&nbsp; Maryland Daily Record"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Trump says he spoke with Fed Chair Warsh about strong US economy - The Lufkin Daily News",
-          "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOYW4tZVhjcnBqTGZmUWtFWVBFaFJiVHA0anFUb05tODR1ZDN5T05ZTWdKekpxRGNwaWJQdEhLNXpNeWVyMjAyZUUzTWE1WlNYSkFHUWc3Znl2X3laTGtWUVptQm9Eb2t1M2RvZUs0WVpLZE1ZSlZkeDg0d3o0UDRYUWRsSTY5c0U3UFhBVGxpbi1SOWNyTEp2dURpRmJPRzhwQ3RlUzB3RThDSW9HLUhzSmpQRWhfOUU4bEhBcGNlaERWa3lJU3U3LWpGZW0tVnM5YWlYSVczSU5pbHhrNEctLWVDM21fV1cyeG5obXE4Qk5feGdPeExF?oc=5",
-          "published": "Thu, 03 Dec 2026 21:20:42 GMT",
-          "popularity": 28.3,
-          "summary": "Trump says he spoke with Fed Chair Warsh about strong US economy &nbsp;&nbsp; The Lufkin Daily News"
+          "title": "U.S. economy loses 6,000 jobs in November - Gray TV",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTzgzZ3JnbUpfLVZFckdIcWVMbmhHQUVZTG1mbzFteWJOVXViOE9EWmhLWmlETDY0ckl0ZnFNa25SNmxmclYxRVVybklmeXhoNDRENFFLV19lWGM5VHl6cEpwN1dLbmlrY0NIWWtiQjFuU2hXMGF3YnRpd0NmV0F4a2dfTG1aYlMzUnBV?oc=5",
+          "published": "Fri, 04 Dec 2026 18:16:00 GMT",
+          "popularity": 62.7,
+          "summary": "U.S. economy loses 6,000 jobs in November &nbsp;&nbsp; Gray TV"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Trump says he spoke with Fed Chair Warsh about strong US economy - TradingView",
-          "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNbjdCT2dGYUxwTU1rR0VUWlRSa3VRVjhoeHp5azZQUEhKZmlreG44akI4Nkl5MVoyU283RXhnSUota09LRE5oS1c2TW5lOWQ4Q2NrT3JseWpkMll1X0NsWWFJdGxWV09zcmdZTTNoZGdxcm5SOU9sblVmekhOTHRyYnpYOWJRdlFVVjQ5aU5mazRmV3lycmxFeG9maEZ6Y1c1WVF2V2tNbWRYSzdva0NCVW9fa1hmRTVqM3dGS1A4THZ2TV9kbXRFbUVibUVLb1E?oc=5",
-          "published": "Thu, 03 Dec 2026 21:04:59 GMT",
-          "popularity": 28.3,
-          "summary": "Trump says he spoke with Fed Chair Warsh about strong US economy &nbsp;&nbsp; TradingView"
+          "title": "U.S. economy loses 6,000 jobs in November - WSMV",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE52OURtMGFOSnRsazU4R1I3NGN4VjFrdHJfT0VORlhlUW5CanpGTHdoVWtabDNIS1hKR3pCTzlOdnlIT1dTUWtud3lTeUFrUk01am1ROTZQeVZoLXgtbS0tZV9uT0dEZEdtZWhQbFhQU09QT3VRVS11X04wcVNaZlU?oc=5",
+          "published": "Fri, 04 Dec 2026 18:16:00 GMT",
+          "popularity": 62.7,
+          "summary": "U.S. economy loses 6,000 jobs in November &nbsp;&nbsp; WSMV"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Trump Says Warsh Called Him to Praise Strong US Economy - Bloomberg.com",
-          "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUFgwZGk0V3U0WFhweDVuM0lUaXFWeXMxMGVUcFJaQ0tZU1JHOEVFQnQ1ZF9TSW5kcTltQlBWY1RkaC1NNE9WRUVIYmhWcVRaZDc3ZUM4VUUtTTc3ZXRXS1RhSWdGaVZzaExWeGswNEhzLXNyeVc4cGJwT1JYeVlDeVM3bnotRkJudFh3US1IOGxkWUhTZElESzlQblpGTjMwZEVlbTlvbzRSZw?oc=5",
-          "published": "Thu, 03 Dec 2026 21:03:38 GMT",
-          "popularity": 28.3,
-          "summary": "Trump Says Warsh Called Him to Praise Strong US Economy &nbsp;&nbsp; Bloomberg.com"
+          "title": "U.S. economy loses 6,000 jobs in November - WAFB",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBmVmFDQlNsQjhKX0IzZDI1bURsYTA0LXhNUW5OVE1tNFkzMG9qdzlkNm9NRk5vU2NQT01LdkVRQlAwMUxYUDRxWWFVWE1tRkdZZTVNaFRzTURmeHB2NGxkRC1BVFc0OTVBbkk0Ry03QUxHTVZFRHFXYTVBOG4yLVk?oc=5",
+          "published": "Fri, 04 Dec 2026 18:16:00 GMT",
+          "popularity": 62.7,
+          "summary": "U.S. economy loses 6,000 jobs in November &nbsp;&nbsp; WAFB"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Trump says Fed chair praises US economy but may push for higher interest rates - A News",
-          "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSndsRjFpR3pzTW16U0NTcEZNbGJwbjNMOWJuaFBjY2ZMMkFMQnAwR1E1TkliOU82eV9TY1Q5cmZPNURweWZNV2FGUWVNYUpURTY4UzdIak12dG44bkswQ0treFBkVV9YOG9DTkZGLXlDVkNPblAxMUt3MlR4TmVWWmpaVDNYWXdnVE1qWnhaVGkwVjFTU2hWSnFMeXBYcmlneFc1Qnd1YUVoVWptLU81S2dyMHlKRjFPUjV0eQ?oc=5",
-          "published": "Thu, 03 Dec 2026 20:51:50 GMT",
-          "popularity": 28.3,
-          "summary": "Trump says Fed chair praises US economy but may push for higher interest rates &nbsp;&nbsp; A News"
+          "title": "U.S. economy loses 6,000 jobs in November - AZ Family",
+          "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPYjBoZVRqclEzSDlYb3B1dFprRkdHSGZSOF9QcnNvUWJWVURGV1ZfMEdPcU5CNXNPNEZaUXpic202YTZDRVVob201NU1HdVpCTGdGMUNqTTA4TkV1Q0ZXci1DbEU1TUlkZ185UXBnVjJVRTRVNkExVDNzYVBBS3h1RzVUSjQ?oc=5",
+          "published": "Fri, 04 Dec 2026 18:16:00 GMT",
+          "popularity": 62.7,
+          "summary": "U.S. economy loses 6,000 jobs in November &nbsp;&nbsp; AZ Family"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Trump Says Warsh Called Him to Praise Strong US Economy - Yahoo Finance",
-          "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOMmxRempfblZjQkVzMC1kSXJwM01DWmRYTlhEamYwTWM2TEpWWGxHVzdPYjBPNjhiNXpBNEMwYnpQbXJkbUl3c2F3OUt6ZDVTTzkxOFo1VG1peDlfZ1c1VHdvUXUxVE9yVUtVbXBJM09fT3Z2eGhzbEZ3aU5Mb3JmUzIzWmY4UENMbGllcnZ3?oc=5",
-          "published": "Thu, 03 Dec 2026 20:06:56 GMT",
-          "popularity": 28.3,
-          "summary": "Trump Says Warsh Called Him to Praise Strong US Economy &nbsp;&nbsp; Yahoo Finance"
+          "title": "U.S. economy loses 6,000 jobs in November - fox10tv.com",
+          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOYW8wV0tvMDFWUnhkUEpwTUFwVTFzQldLZWdlbldLQmxkSDIwb3VRbkdZaE1jck1EakQ1VXB2UUoyX0NXV19VU3pJZlJSTDJRX0N5dEE5RjBEeFo3TkdnQ2l6MnRQZlRjT3Fsbm01M3hPa0QwZnA3UHNvZW5sQ0RzazlnVQ?oc=5",
+          "published": "Fri, 04 Dec 2026 18:16:00 GMT",
+          "popularity": 62.7,
+          "summary": "U.S. economy loses 6,000 jobs in November &nbsp;&nbsp; fox10tv.com"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Get a Job, in This Economy? Here\u2019s How. - The New York Times",
-          "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPVkRMZDlQSkkzRDJIclBnVExjN2VjYTE0UEF5bk9UWE1TVmt6eGRjSmdMU0dtc05uV21fNlJFSTJ1UFYzT20zRXRvQm13VGczOElLek52NWxkV25qOTluV1BieUFkcU05LWF3bmU0aGZxUHd0VWVHWjMxUUwtekM2eDEySQ?oc=5",
-          "published": "Thu, 03 Dec 2026 21:34:57 GMT",
-          "popularity": 27.0,
-          "summary": "Get a Job, in This Economy? Here\u2019s How. &nbsp;&nbsp; The New York Times"
+          "title": "U.S. economy loses 6,000 jobs in November - KPTV",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1QMDZkUG5MVGVQNnI5bkRyWU9wdDJGaHFlc0YxYzQybC1FbVdGblNieHc0ZnhudGRNRHo2XzFlcXhZMDJvT2g0QmtRbjZSc29xR3RURDRZcVJGblFEcW04R1ltYlNZM2c1M1N5andNRldYTWNKYW5iRDB2d3JLbkU?oc=5",
+          "published": "Fri, 04 Dec 2026 18:16:00 GMT",
+          "popularity": 62.7,
+          "summary": "U.S. economy loses 6,000 jobs in November &nbsp;&nbsp; KPTV"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Free the Economy podcast: Tariffs in a divided government with Bryan Riley - Competitive Enterprise Institute",
-          "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNOXVjeE9GS2dTTnY4THNQU2xoeFdoUGJrTktpWUF2eENBRVl1cXRCMHFFTnhsc3pDYmU5MjQ2ei1HUmVKZF9hUHlVV0hsY3FfSVhyQnU2TV9rSGdVMU43YXhIOXgxb1NJNTg4QjUzSXFGcUFYS240cDVvSGlnVTZSdU9mdWMyMTJWQ1lpX3F0eUJXdjBUalJmeU9raw?oc=5",
-          "published": "Thu, 03 Dec 2026 18:16:45 GMT",
-          "popularity": 26.3,
-          "summary": "Free the Economy podcast: Tariffs in a divided government with Bryan Riley &nbsp;&nbsp; Competitive Enterprise Institute"
+          "title": "U.S. economy loses 6,000 jobs in November - WTVG",
+          "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVFlRcHlmZkxzd1RyTkVxZXZ2ZFJrbHBFRWRMbk00RjF0ZFNJM1BDajNkOGwyVks1QkFHaFdWVmxhRVVIODJiZU5WTVdYSWwtOW9ablo1VmRYZ1Vvd2NEMFFLanFRNE1UOFBQLVBETDJMWmFrNGtuQjVPSExOYU50dQ?oc=5",
+          "published": "Fri, 04 Dec 2026 18:16:00 GMT",
+          "popularity": 62.7,
+          "summary": "U.S. economy loses 6,000 jobs in November &nbsp;&nbsp; WTVG"
         },
         {
           "source": "Google News World",
           "category": "world",
-          "title": "Economic outlook 2027: The world economy between AI investments, inflation pressures and higher interest rates - Munich Re",
-          "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE54bUhsaGoxckxvNUljZXlMVkZIalJGUWdDSmJJaWNyeEx5RGdPRmVMclJJQWZFQ2xVRldjR3pYc2ZLZHJzdHFNRWY5VzNOUGRWZHZ2c1R5dVhxNXBhMmRVVlZub0NnYThKeU5Ta0FEZEhFbmZlZng4YkJYRQ?oc=5",
-          "published": "Thu, 03 Dec 2026 16:26:59 GMT",
-          "popularity": 26.3,
-          "summary": "Economic outlook 2027: The world economy between AI investments, inflation pressures and higher interest rates &nbsp;&nbsp; Munich Re"
+          "title": "U.S. economy loses 6,000 jobs in November - KTTC",
+          "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE00U3VpYlR4X09paGxpVmt0blRRS3A2WU03enlUVklnR2VQSDZrMUg4VjlJZHItcVFnS3pycHZJdjNwamNfdTBkTy1qN2RwZVloOFNWOWFDVjY1aTk2UU1ubWlpbUdBUVh2U3pKR09JR0VQdXhZUF9KSzZqZHUwMVk?oc=5",
+          "published": "Fri, 04 Dec 2026 18:16:00 GMT",
+          "popularity": 62.7,
+          "summary": "U.S. economy loses 6,000 jobs in November &nbsp;&nbsp; KTTC"
         }
       ]
     },
@@ -681,47 +681,65 @@
         {
           "source": "Investing.com Crypto",
           "category": "crypto",
-          "title": "Bitcoin tumbles to lowest since Feb 2024 as AI warnings rattle crypto market",
+          "title": "Bitcoin slumps below $49k, crypto-exposed stocks fall amid AI security fears",
+          "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-slumps-to-28mth-low-as-ai-security-risks-rate-fears-weigh-5066163",
+          "published": "2026-12-04 22:00:54",
+          "popularity": 23.0,
+          "summary": "Bitcoin slumps below $49k, crypto-exposed stocks fall amid AI security fears"
+        },
+        {
+          "source": "Investing.com Crypto",
+          "category": "crypto",
+          "title": "Bitcoin Falls 10% In Selloff",
+          "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-falls-10-in-selloff-5068011",
+          "published": "2026-12-04 21:12:02",
+          "popularity": 8.0,
+          "summary": "Bitcoin Falls 10% In Selloff"
+        },
+        {
+          "source": "Investing.com Crypto",
+          "category": "crypto",
+          "title": "Bitcoin dips $50,000",
+          "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-dips-50000-432SI-5067818",
+          "published": "2026-12-04 18:04:02",
+          "popularity": 8.0,
+          "summary": "Bitcoin dips $50,000"
+        },
+        {
+          "source": "Investing.com Crypto",
+          "category": "crypto",
+          "title": "Bitcoin pares losses, rebounding slightly after tumbling to lowest since Feb 2024",
           "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-slides-to-56k-as-rate-hike-fears-quash-crypto-appetite-5063388",
-          "published": "2026-12-03 19:01:26",
-          "popularity": 25.0,
-          "summary": "Bitcoin tumbles to lowest since Feb 2024 as AI warnings rattle crypto market"
+          "published": "2026-12-03 22:38:21",
+          "popularity": 7.3,
+          "summary": "Bitcoin pares losses, rebounding slightly after tumbling to lowest since Feb 2024"
         },
         {
           "source": "Investing.com Crypto",
           "category": "crypto",
-          "title": "Bitcoin Falls 10% In Bearish Trade",
-          "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-falls-10-in-bearish-trade-5063770",
-          "published": "2026-12-03 09:53:00",
-          "popularity": 20.7,
-          "summary": "Bitcoin Falls 10% In Bearish Trade"
+          "title": "Standard Chartered warns of Bitcoin vulnerabilities, cuts forecasts through 2030",
+          "link": "https://www.investing.com/news/cryptocurrency-news/standard-chartered-warns-of-bitcoin-vulnerabilities-cuts-forecasts-through-2030-5067748",
+          "published": "2026-12-04 17:01:04",
+          "popularity": 6.7,
+          "summary": "Standard Chartered warns of Bitcoin vulnerabilities, cuts forecasts through 2030"
         },
         {
           "source": "Investing.com Crypto",
           "category": "crypto",
-          "title": "Beyond Bitcoin: These large-cap cryptos are at heavy discounts heading into 2027",
-          "link": "https://www.investing.com/news/cryptocurrency-news/beyond-bitcoin-these-largecap-cryptos-are-at-heavy-discounts-heading-into-2027-93CH-5063265",
-          "published": "2026-12-03 05:08:25",
-          "popularity": 12.7,
-          "summary": "Beyond Bitcoin: These large-cap cryptos are at heavy discounts heading into 2027"
+          "title": "Could Bitcoin\u2019s biggest strength become its biggest weakness? BCA explains",
+          "link": "https://www.investing.com/news/cryptocurrency-news/could-bitcoins-biggest-strength-become-its-biggest-weakness-bca-explains-5067534",
+          "published": "2026-12-04 14:21:48",
+          "popularity": 6.7,
+          "summary": "Could Bitcoin\u2019s biggest strength become its biggest weakness? BCA explains"
         },
         {
           "source": "Investing.com Crypto",
           "category": "crypto",
-          "title": "Cardano Falls 11% In Bearish Trade",
-          "link": "https://www.investing.com/news/cryptocurrency-news/cardano-falls-11-in-bearish-trade-5064101",
-          "published": "2026-12-03 12:11:55",
-          "popularity": 9.7,
-          "summary": "Cardano Falls 11% In Bearish Trade"
-        },
-        {
-          "source": "Investing.com Crypto",
-          "category": "crypto",
-          "title": "Bitrue Research December Outlook Finds XRP Funds Held Firm in Sell-Off",
-          "link": "https://www.investing.com/news/cryptocurrency-news/bitrue-research-december-outlook-finds-xrp-funds-held-firm-in-selloff-5064254",
-          "published": "2026-12-03 12:43:27",
-          "popularity": 6.0,
-          "summary": "Bitrue Research December Outlook Finds XRP Funds Held Firm in Sell-Off"
+          "title": "XRP Falls 10% In Bearish Trade",
+          "link": "https://www.investing.com/news/cryptocurrency-news/xrp-falls-10-in-bearish-trade-5067917",
+          "published": "2026-12-04 20:05:04",
+          "popularity": 5.3,
+          "summary": "XRP Falls 10% In Bearish Trade"
         },
         {
           "source": "Investing.com Crypto",
@@ -729,327 +747,824 @@
           "title": "XRP Falls 10% In Selloff",
           "link": "https://www.investing.com/news/cryptocurrency-news/xrp-falls-10-in-selloff-5065208",
           "published": "2026-12-03 18:23:03",
-          "popularity": 5.7,
+          "popularity": 4.0,
           "summary": "XRP Falls 10% In Selloff"
         },
         {
           "source": "Investing.com Crypto",
           "category": "crypto",
-          "title": "Margex Launches $1M Tether Gold (XAUt) Airdrop Campaign Running Through December 18",
-          "link": "https://www.investing.com/news/cryptocurrency-news/margex-launches-1m-tether-gold-xaut-airdrop-campaign-running-through-december-18-5065013",
-          "published": "2026-12-03 15:47:56",
-          "popularity": 5.7,
-          "summary": "Margex Launches $1M Tether Gold (XAUt) Airdrop Campaign Running Through December 18"
-        },
-        {
-          "source": "Investing.com Crypto",
-          "category": "crypto",
-          "title": "Ethereum Falls 10% In Selloff",
-          "link": "https://www.investing.com/news/cryptocurrency-news/ethereum-falls-10-in-selloff-5064090",
-          "published": "2026-12-03 12:10:00",
-          "popularity": 5.3,
-          "summary": "Ethereum Falls 10% In Selloff"
-        },
-        {
-          "source": "Investing.com Crypto",
-          "category": "crypto",
-          "title": "EOS Falls 10% In Rout",
-          "link": "https://www.investing.com/news/cryptocurrency-news/eos-falls-10-in-rout-5063757",
-          "published": "2026-12-03 09:41:01",
-          "popularity": 4.7,
-          "summary": "EOS Falls 10% In Rout"
-        },
-        {
-          "source": "Investing.com Crypto",
-          "category": "crypto",
-          "title": "SimpleSwap Launches Investor Diary: a Free Portfolio Diary for Self-Custody Wallets",
-          "link": "https://www.investing.com/news/cryptocurrency-news/simpleswap-launches-investor-diary-a-free-portfolio-diary-for-selfcustody-wallets-5064253",
-          "published": "2026-12-03 12:43:27",
+          "title": "Hypernative Announces Becoming The Real-Time Security Partner for Dirham-Denominated Stablecoin Issuers DDSC and Rakba",
+          "link": "https://www.investing.com/news/cryptocurrency-news/hypernative-announces-becoming-the-realtime-security-partner-for-dirhamdenominated-stablecoin-issuers-ddsc-and-rakba-5067766",
+          "published": "2026-12-04 17:08:27",
           "popularity": 3.3,
-          "summary": "SimpleSwap Launches Investor Diary: a Free Portfolio Diary for Self-Custody Wallets"
+          "summary": "Hypernative Announces Becoming The Real-Time Security Partner for Dirham-Denominated Stablecoin Issuers DDSC and Rakba"
+        },
+        {
+          "source": "Investing.com Crypto",
+          "category": "crypto",
+          "title": "Apertum Announces Tether Gold and Payment Initiatives as $APTM Rallies Over 10%",
+          "link": "https://www.investing.com/news/cryptocurrency-news/apertum-announces-tether-gold-and-payment-initiatives-as-aptm-rallies-over-10-5067826",
+          "published": "2026-12-04 18:09:02",
+          "popularity": 1.7,
+          "summary": "Apertum Announces Tether Gold and Payment Initiatives as $APTM Rallies Over 10%"
         }
       ]
     },
     {
       "source": "CoinDesk",
       "category": "crypto",
-      "items": [
-        {
-          "source": "CoinDesk",
-          "category": "crypto",
-          "title": "The U.S. just issued a quantum security warning that could put bitcoin\u2019s math to the test",
-          "link": "https://www.coindesk.com/tech/2026/12/03/u-s-says-ai-discoveries-affect-cryptography-in-use-is-bitcoin-s-math-at-risk",
-          "published": "Thu, 03 Dec 2026 07:28:07 +0000",
-          "popularity": 22.0,
-          "summary": "The U.S. just issued a quantum security warning that could put bitcoin\u2019s math to the test"
-        },
-        {
-          "source": "CoinDesk",
-          "category": "crypto",
-          "title": "Japan's Next Technology has sold 1,300 bitcoin in eight days to pay for AI work",
-          "link": "https://www.coindesk.com/markets/2026/12/03/japan-s-next-technology-has-sold-1-300-bitcoin-in-eight-days-to-pay-for-ai-work",
-          "published": "Thu, 03 Dec 2026 06:46:21 +0000",
-          "popularity": 21.7,
-          "summary": "Japan's Next Technology has sold 1,300 bitcoin in eight days to pay for AI work"
-        },
-        {
-          "source": "CoinDesk",
-          "category": "crypto",
-          "title": "U.S. government urges faster move to quantum-resistant encryption, bitcoin crashes to $52,000",
-          "link": "https://www.coindesk.com/markets/2026/12/03/u-s-government-urges-faster-move-to-quantum-resistant-encryption-bitcoin-crashes-to-usd52-000",
-          "published": "Thu, 03 Dec 2026 10:27:34 +0000",
-          "popularity": 21.3,
-          "summary": "U.S. government urges faster move to quantum-resistant encryption, bitcoin crashes to $52,000"
-        },
-        {
-          "source": "CoinDesk",
-          "category": "crypto",
-          "title": "Bitcoin falls under $57,000 on quantum fears, renewed 50bps Fed hike talk",
-          "link": "https://www.coindesk.com/markets/2026/12/03/bitcoin-falls-under-usd58-000-as-50-basis-point-fed-hike-talk-resurfaces",
-          "published": "Thu, 03 Dec 2026 05:45:09 +0000",
-          "popularity": 21.0,
-          "summary": "Bitcoin falls under $57,000 on quantum fears, renewed 50bps Fed hike talk"
-        },
-        {
-          "source": "CoinDesk",
-          "category": "crypto",
-          "title": "Trump Media gave its bitcoin lender the right to sell coins backing a $200 million loan",
-          "link": "https://www.coindesk.com/markets/2026/12/03/trump-media-gave-its-bitcoin-lender-the-right-to-sell-coins-backing-a-usd200-million-loan",
-          "published": "Thu, 03 Dec 2026 05:14:43 +0000",
-          "popularity": 20.3,
-          "summary": "Trump Media gave its bitcoin lender the right to sell coins backing a $200 million loan"
-        },
-        {
-          "source": "CoinDesk",
-          "category": "crypto",
-          "title": "Live updates: Bitcoin pulls off worst levels as Bitcoin Core developers promise imminent quantum fix",
-          "link": "https://www.coindesk.com/markets/2026/12/03/live-updates-bitcoin-nosedives-below-usd53-000-as-quantum-fears-grip-crypto",
-          "published": "Thu, 03 Dec 2026 10:00:49 +0000",
-          "popularity": 18.3,
-          "summary": "Live updates: Bitcoin pulls off worst levels as Bitcoin Core developers promise imminent quantum fix"
-        },
-        {
-          "source": "CoinDesk",
-          "category": "crypto",
-          "title": "Bitcoin Core developers promise quantum fix proposals by end of January 2027",
-          "link": "https://www.coindesk.com/markets/2026/12/03/bitcoin-core-developers-promise-quantum-fix-proposals-by-end-january-2027",
-          "published": "Thu, 03 Dec 2026 21:42:27 +0000",
-          "popularity": 18.0,
-          "summary": "Bitcoin Core developers promise quantum fix proposals by end of January 2027"
-        },
-        {
-          "source": "CoinDesk",
-          "category": "crypto",
-          "title": "Bitcoin slid on a cryptography warning that never said which systems were at risk",
-          "link": "https://www.coindesk.com/business/2026/12/03/bitcoin-slid-on-a-cryptography-warning-that-never-said-which-systems-were-at-risk",
-          "published": "Thu, 03 Dec 2026 17:03:38 +0000",
-          "popularity": 18.0,
-          "summary": "Bitcoin slid on a cryptography warning that never said which systems were at risk"
-        },
-        {
-          "source": "CoinDesk",
-          "category": "crypto",
-          "title": "Bitcoin sinks to lowest since 2024 as NSA and Cloudflare warnings stoke cryptography fears",
-          "link": "https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears",
-          "published": "Thu, 03 Dec 2026 11:48:26 +0000",
-          "popularity": 17.7,
-          "summary": "Bitcoin sinks to lowest since 2024 as NSA and Cloudflare warnings stoke cryptography fears"
-        },
-        {
-          "source": "CoinDesk",
-          "category": "crypto",
-          "title": "As bitcoin wilts, there\u2019s one crypto-market sector that\u2019s forging ahead",
-          "link": "https://www.coindesk.com/daybook-us/2026/12/03/as-bitcoin-wilts-there-s-one-crypto-market-sector-that-s-forging-ahead",
-          "published": "Thu, 03 Dec 2026 12:38:49 +0000",
-          "popularity": 15.7,
-          "summary": "As bitcoin wilts, there\u2019s one crypto-market sector that\u2019s forging ahead"
-        }
-      ]
+      "items": []
     }
   ],
   "investing": [
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "NSA and Big Tech sound alarm over AI threat to encryption",
-      "link": "https://www.investing.com/news/stock-market-news/us-tech-companies-tell-organizations-to-migrate-to-advanced-encryption-as-soon-as-possible-5063298",
-      "published": "2026-12-03 21:42:48",
-      "popularity": 19.0,
-      "summary": "NSA and Big Tech sound alarm over AI threat to encryption"
+      "title": "AI spending doubts hammer Wall Street as Nvidia leads tech selloff",
+      "link": "https://www.investing.com/news/stock-market-news/us-stock-futures-flat-amid-cybersecurity-rate-hike-risks-payrolls-awaited-5065957",
+      "published": "2026-12-04 21:34:29",
+      "popularity": 30.3,
+      "summary": "AI spending doubts hammer Wall Street as Nvidia leads tech selloff"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Quantum, security stocks rally as crypto shares sink on encryption warning",
-      "link": "https://www.investing.com/news/stock-market-news/quantum-security-stocks-rally-as-crypto-shares-sink-on-encryption-warning-5063963",
-      "published": "2026-12-03 21:27:00",
-      "popularity": 18.0,
-      "summary": "Quantum, security stocks rally as crypto shares sink on encryption warning"
+      "title": "China-linked hackers used AI to breach US agencies, NYT reports",
+      "link": "https://www.investing.com/news/stock-market-news/anthropic-and-openai-systems-vulnerable-to-chinese-state-hackers-ft-reports-5067924",
+      "published": "2026-12-04 21:36:49",
+      "popularity": 24.0,
+      "summary": "China-linked hackers used AI to breach US agencies, NYT reports"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Huang in public Senate hearing says computers with Nvidia chips were smuggled",
-      "link": "https://www.investing.com/news/stock-market-news/nvidia-shares-slip-ahead-of-huang-appearance-before-senate-committee-5064148",
-      "published": "2026-12-03 21:12:25",
-      "popularity": 13.3,
-      "summary": "Huang in public Senate hearing says computers with Nvidia chips were smuggled"
+      "title": "NVIDIA delays quarterly filing amid Huang probe and control failures",
+      "link": "https://www.investing.com/news/stock-market-news/nvidia-delays-10q-filing-amid-huang-probe-and-control-failures-5068157",
+      "published": "2026-12-04 21:57:36",
+      "popularity": 16.7,
+      "summary": "NVIDIA delays quarterly filing amid Huang probe and control failures"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "U.S. stocks mixed at close of trade; Dow Jones Industrial Average down 0.20%",
-      "link": "https://www.investing.com/news/stock-market-news/us-stocks-mixed-at-close-of-trade-dow-jones-industrial-average-down-020-5065530",
-      "published": "2026-12-03 21:31:02",
-      "popularity": 10.3,
-      "summary": "U.S. stocks mixed at close of trade; Dow Jones Industrial Average down 0.20%"
+      "title": "Nvidia shares slide as Semafor reports company expected to delay 10-Q filing",
+      "link": "https://www.investing.com/news/stock-market-news/nvidia-shares-slide-as-semafor-reports-company-expected-to-delay-10q-filing-5067502",
+      "published": "2026-12-04 22:01:46",
+      "popularity": 16.0,
+      "summary": "Nvidia shares slide as Semafor reports company expected to delay 10-Q filing"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Canada stocks higher at close of trade; S&P/TSX Composite up 0.18%",
-      "link": "https://www.investing.com/news/stock-market-news/canada-stocks-higher-at-close-of-trade-sptsx-composite-up-018-5065512",
-      "published": "2026-12-03 21:30:04",
-      "popularity": 10.3,
-      "summary": "Canada stocks higher at close of trade; S&P/TSX Composite up 0.18%"
+      "title": "Analysis-As Huang falters before lawmakers, Nvidia board confronts governance test",
+      "link": "https://www.investing.com/news/stock-market-news/analysisas-huang-falters-before-lawmakers-nvidia-board-confronts-governance-test-5068067",
+      "published": "2026-12-04 21:36:36",
+      "popularity": 14.7,
+      "summary": "Analysis-As Huang falters before lawmakers, Nvidia board confronts governance test"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Russia stocks higher at close of trade; MOEX Russia Index up 0.15%",
-      "link": "https://www.investing.com/news/stock-market-news/russia-stocks-higher-at-close-of-trade-moex-russia-index-up-015-5065460",
-      "published": "2026-12-03 21:20:03",
-      "popularity": 10.3,
-      "summary": "Russia stocks higher at close of trade; MOEX Russia Index up 0.15%"
+      "title": "U.S. stocks lower at close of trade; Dow Jones Industrial Average down 0.78%",
+      "link": "https://www.investing.com/news/stock-market-news/us-stocks-lower-at-close-of-trade-dow-jones-industrial-average-down-078-5068080",
+      "published": "2026-12-04 21:30:56",
+      "popularity": 6.0,
+      "summary": "U.S. stocks lower at close of trade; Dow Jones Industrial Average down 0.78%"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.51%",
-      "link": "https://www.investing.com/news/stock-market-news/mexico-stocks-lower-at-close-of-trade-spbmv-ipc-down-051-5065523",
-      "published": "2026-12-03 21:30:34",
-      "popularity": 8.7,
-      "summary": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.51%"
+      "title": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.12%",
+      "link": "https://www.investing.com/news/stock-market-news/mexico-stocks-lower-at-close-of-trade-spbmv-ipc-down-012-5068069",
+      "published": "2026-12-04 21:30:29",
+      "popularity": 6.0,
+      "summary": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.12%"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Colombia stocks lower at close of trade; COLCAP down 1.06%",
-      "link": "https://www.investing.com/news/stock-market-news/colombia-stocks-lower-at-close-of-trade-colcap-down-106-5065502",
-      "published": "2026-12-03 21:25:06",
-      "popularity": 8.7,
-      "summary": "Colombia stocks lower at close of trade; COLCAP down 1.06%"
+      "title": "S&P revises Terex outlook to positive on $1.4 billion aerials unit sale",
+      "link": "https://www.investing.com/news/stock-market-news/sp-revises-terex-outlook-to-positive-on-14-billion-aerials-unit-sale-5068153",
+      "published": "2026-12-04 21:54:11",
+      "popularity": 3.7,
+      "summary": "S&P revises Terex outlook to positive on $1.4 billion aerials unit sale"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "Tesla, SpaceX yet to reach agreement on mega merger",
-      "link": "https://www.investing.com/news/stock-market-news/tesla-shareholders-set-to-meet-as-spacex-merger-talks-loom-5065053",
-      "published": "2026-12-03 21:30:26",
-      "popularity": 5.0,
-      "summary": "Tesla, SpaceX yet to reach agreement on mega merger"
+      "title": "S&P upgrades Carvana to \u2019BB\u2019 on stronger operating performance and lower leverage",
+      "link": "https://www.investing.com/news/stock-market-news/sp-upgrades-carvana-to-bb-on-stronger-operating-performance-and-lower-leverage-5068119",
+      "published": "2026-12-04 21:43:41",
+      "popularity": 2.7,
+      "summary": "S&P upgrades Carvana to \u2019BB\u2019 on stronger operating performance and lower leverage"
     },
     {
       "source": "Investing.com",
       "category": "stocks",
-      "title": "After-Hours Movers: S, DOCU, PATH, VEEV, GWRE, IOT, ULTA",
-      "link": "https://www.investing.com/news/stock-market-news/afterhours-movers-s-docu-path-veev-gwre-iot-ulta-432SI-5065558",
-      "published": "2026-12-03 21:38:01",
+      "title": "Why is Modexus Solutions stock surging after hours Friday?",
+      "link": "https://www.investing.com/news/stock-market-news/why-is-modexus-solutions-stock-surging-after-hours-friday-93CH-5068089",
+      "published": "2026-12-04 21:32:01",
       "popularity": 1.7,
-      "summary": "After-Hours Movers: S, DOCU, PATH, VEEV, GWRE, IOT, ULTA"
+      "summary": "Why is Modexus Solutions stock surging after hours Friday?"
     }
   ],
   "yahoo": [
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "Investors Are Betting AI Will Make Cybersecurity Obsolete\u2014and Overpaying for the Fix",
-      "link": "https://finance.yahoo.com/m/b37210cf-9ac2-3daa-be1a-e80ded167d4e/investors-are-betting-ai-will.html?.tsrc=rss",
-      "published": "Thu, 03 Dec 2026 21:37:00 +0000",
-      "popularity": 19.7,
-      "summary": "Bitcoin is down, but gold, cybersecurity, and AI stocks are climbing. Valuations suggest investors should proceed with."
+      "title": "Stocks Had Their Worst November in 18 Years. Here's What History Says Will Happen Next.",
+      "link": "https://www.fool.com/investing/2026/12/04/stocks-worst-november-18-years-what-history-says-happen-next/?.tsrc=rss",
+      "published": "Fri, 04 Dec 2026 21:19:11 +0000",
+      "popularity": 26.3,
+      "summary": "December has a strong record after a losing November. But the two years that broke the pattern hold the most useful lesson for long-term investors."
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "Stock Market Today, Dec. 3: D-Wave Quantum Jumps 13% After NSA Cybersecurity Warning Lifts Quantum Stocks",
-      "link": "https://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-d-wave-quantum-jumps-13-after-nsa-cybersecurity-warning-lifts-quantum-stocks/?.tsrc=rss",
-      "published": "Thu, 03 Dec 2026 21:56:49 +0000",
-      "popularity": 17.7,
-      "summary": "On Dec. 3, 2026, quantum stocks rallied hard as encryption worries rippled through the sector, with trading volume far above its norm."
+      "title": "Update: AI Stock Sell-Off Drives Worst Nasdaq Composite Day in 2 Weeks",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/ai-stock-sell-off-drives-214024795.html?.tsrc=rss",
+      "published": "Fri, 04 Dec 2026 21:40:24 +0000",
+      "popularity": 20.7,
+      "summary": "(Updates with market moves at the end of the day, and other changes, if any.) The Nasdaq Composit"
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "Update: Dow 7-Day Rally Ends as Nvidia Falls After CEO's Testimony",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/dow-7-day-rally-ends-213817417.html?.tsrc=rss",
-      "published": "Thu, 03 Dec 2026 21:38:17 +0000",
-      "popularity": 15.0,
-      "summary": "(Updates with market moves at the end of the day, and other changes, if any.) The Dow Jones Indus"
+      "title": "The AI Selloff Is a Bad Omen for the Rest of December",
+      "link": "https://finance.yahoo.com/m/66bfbded-3990-3d7b-8c9e-bf40b1e6b144/the-ai-selloff-is-a-bad-omen.html?.tsrc=rss",
+      "published": "Fri, 04 Dec 2026 21:06:04 +0000",
+      "popularity": 19.3,
+      "summary": "To say the stock market ended the week on a bad note might be underselling it."
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "CrowdStrike CEO Sold Stock\u2014but Just Missed the Quantum-Triggered Cybersecurity Rally",
-      "link": "https://finance.yahoo.com/m/0bfc5b4a-b54b-33c6-b042-ae051b3224c5/crowdstrike-ceo-sold.html?.tsrc=rss",
-      "published": "Thu, 03 Dec 2026 21:30:00 +0000",
-      "popularity": 14.0,
-      "summary": "CrowdStrike CEO George Kurtz nets $4.65 million in pre-scheduled stock sales just days before quantum computing fears sparked a cybersecurity rally."
+      "title": "Dow Jones Futures: S&P 500 Breaks Support On OpenAI, Nvidia; Fed Rate Hike, 23-Hour Trading Ahead",
+      "link": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures%3A-s%26p-500.html?.tsrc=rss",
+      "published": "Fri, 04 Dec 2026 21:36:41 +0000",
+      "popularity": 18.3,
+      "summary": "The major indexes essentially erased weekly stock market gains as Nvidia and OpenAI slammed AI stocks on Friday."
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "Stock Market Today: Dow Slips, Nasdaq Holds Its Winnings; Encryption Fears Spread To Big Banks (Live Coverage)",
-      "link": "https://finance.yahoo.com/m/a8b17762-be21-3a91-8e30-eb7651528f27/stock-market-today%3A-dow.html?.tsrc=rss",
-      "published": "Thu, 03 Dec 2026 21:42:24 +0000",
-      "popularity": 12.0,
-      "summary": "Futures tumbled while bitcoin dived on new encryption fears, but cybersecurity stocks soared. Nvidia CEO Jensen Huang faces a Senate hearing."
+      "title": "Stock Market Today: Nasdaq Sinks As S&P 500 Breaks A Key Level; Nvidia, Taiwan Semi Tumble (Live Coverage)",
+      "link": "https://finance.yahoo.com/m/91f40ef0-23cf-382c-9745-f3879df453dd/stock-market-today%3A-nasdaq.html?.tsrc=rss",
+      "published": "Fri, 04 Dec 2026 21:28:19 +0000",
+      "popularity": 14.7,
+      "summary": "The Dow slipped and the Nasdaq dived as AI stocks sold off on OpenAI and Nvidia reports. Jobs unexpectedly fell in November."
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "Dow Jones Futures: Stocks Resilient As Nvidia's Jensen Huang Grilled; CrowdStrike, Palo Alto, Anthropic Flash Buy Signals",
-      "link": "https://finance.yahoo.com/m/5f57383d-d872-3c97-b1dd-a5bcf9a1aa43/dow-jones-futures%3A-stocks.html?.tsrc=rss",
-      "published": "Thu, 03 Dec 2026 21:56:26 +0000",
+      "title": "Update: US Equity Indexes Drop as Mega-Cap Technology Slides Following OpenAI's Revenue Slowdown Speculation",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-drop-mega-212124106.html?.tsrc=rss",
+      "published": "Fri, 04 Dec 2026 21:21:24 +0000",
+      "popularity": 11.0,
+      "summary": "(Updates with index/price moves, macroeconomic data, and company/geopolitical news from the first pa"
+    },
+    {
+      "source": "Yahoo Finance",
+      "category": "stocks",
+      "title": "The Stock Market Just Did This for Only the 13th Time in 56 Years. Here's What History Says Comes Next.",
+      "link": "https://www.fool.com/investing/2026/12/04/stock-market-did-this-13th-time-56-years-what-history-says-comes-next/?.tsrc=rss",
+      "published": "Fri, 04 Dec 2026 21:20:05 +0000",
       "popularity": 10.7,
-      "summary": "The stock market held support as senators grilled Nvidia CEO Jensen Huang. Cybersecurity stocks soared on an encryption warning."
+      "summary": "The S&amp;P 500 lost 8.6% in the week that ended Nov. 20. A look at every similar week since 1970 shows why the usual rebound story is incomplete."
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "How major US stock indexes fared Thursday 12/3/2026",
-      "link": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212014343.html?.tsrc=rss",
-      "published": "Thu, 03 Dec 2026 21:20:14 +0000",
-      "popularity": 8.0,
-      "summary": "stock market swung through an unsettled day of trading as Nvidia zigzagged after its CEO faced tough questions from senators on Capitol Hill.1% Thursday after veering between an early loss of 0."
+      "title": "US Equity Indexes Edge Up Following Huang's Testimony, Mixed Macroeconomic Data This Week",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-edge-following-212302906.html?.tsrc=rss",
+      "published": "Fri, 04 Dec 2026 21:23:02 +0000",
+      "popularity": 10.3,
+      "summary": "US equity indexes eked out a gain after Jensen Huang, Nvidia's (NVDA) chief executive officer, testi"
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "UnitedHealth Group (UNH) Grabbing Hedge Funds\u2019 Attention Amid Broader Down Jones Rally",
-      "link": "https://finance.yahoo.com/healthcare/articles/unitedhealth-group-unh-grabbing-hedge-212913015.html?.tsrc=rss",
-      "published": "Thu, 03 Dec 2026 21:29:13 +0000",
-      "popularity": 6.7,
-      "summary": "We just published the list of the 10 Best Dow Jones Stocks To Buy Right Now and UnitedHealth Group Inc. (NYSE:UNH) ranked 8th on this list. For much of 2026, the Dow Jones Industrial Average has been setting records. The 30-stock index surpassed the 50,000 barrier for the first time earlier in February."
+      "title": "How major US stock indexes fared Friday 12/4/2026",
+      "link": "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html?.tsrc=rss",
+      "published": "Fri, 04 Dec 2026 21:18:29 +0000",
+      "popularity": 10.0,
+      "summary": "Sharp drops for AI stocks wiped out Wall Street\u2019s gains for the week.5% Friday, even though more stocks rose within the index than fell."
     },
     {
       "source": "Yahoo Finance",
       "category": "stocks",
-      "title": "5 Best Dow Jones Stocks To Buy Right Now",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/5-best-dow-jones-stocks-212611649.html?.tsrc=rss",
-      "published": "Thu, 03 Dec 2026 21:26:11 +0000",
-      "popularity": 6.3,
-      "summary": "For much of 2026, the Dow Jones Industrial Average has been setting records. The 30-stock index surpassed the 50,000 barrier for the first time earlier in February. The rally since then has been based on broad runs across healthcare, industrials, consumer, and financials."
-    },
-    {
-      "source": "Yahoo Finance",
-      "category": "stocks",
-      "title": "Why is Apple (AAPL) One of the Most Favored Dow Jones Names for Hedge Funds?",
-      "link": "https://finance.yahoo.com/markets/stocks/articles/why-apple-aapl-one-most-213149137.html?.tsrc=rss",
-      "published": "Thu, 03 Dec 2026 21:31:49 +0000",
-      "popularity": 5.7,
-      "summary": "We just published the list of the 10 Best Dow Jones Stocks To Buy Right Now and Apple Inc. (NASDAQ:AAPL) ranked 6th on this list. For much of 2026, the Dow Jones Industrial Average has been setting records. The 30-stock index surpassed the 50,000 barrier for the first time earlier in February."
+      "title": "Will Stocks Rally in December, or Is a Stock Market Crash Coming? What History Says Is Most Likely.",
+      "link": "https://www.fool.com/investing/2026/12/04/will-stocks-rally-in-december-or-is-a-stock-market-crash-coming-what-history-says-is-most-likely/?.tsrc=rss",
+      "published": "Fri, 04 Dec 2026 21:40:02 +0000",
+      "popularity": 7.3,
+      "summary": "December is historically a strong month for stocks."
     }
   ],
-  "ai": null
+  "ai": {
+    "generated_at": "2026-12-04 22:10 UTC",
+    "model": "gemini-flash-lite-latest",
+    "story_count": 15,
+    "brief": [
+      "Major U.S. stock indexes fell as technology stocks dropped following a report that OpenAI fell behind internal projections on a financial metric (2, 9, 11).",
+      "The U.S. economy lost 6,000 jobs in November, missing expectations, while the S&P 500 recorded its worst November since 2008 (1, 6).",
+      "Bitcoin tumbled below $50,000 for the first time in two years amid concerns that artificial intelligence could eventually compromise its cryptographic security (4).",
+      "The OECD warned that global economic buffers are wearing thin and that a potential market correction in artificial intelligence could hamper global growth (5)."
+    ],
+    "takeaway": "Broader economic headwinds and growing scrutiny over artificial intelligence valuations could sustain volatility across equity and digital asset markets.",
+    "stories": [
+      {
+        "rank": 1,
+        "title": "U.S. economy loses 6,000 jobs in November, falling short of expectations",
+        "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQNnZ5WHN6THV3R05ybjQzaWdQaUtaS3Z2VFNEbU1xVE5qQ0tKUFU5T2JPbkRUSXFhRTJWa3FWV0JfSWMzSFB5cVhPQ3lCNUxJd29FMDNTdTlMNVhycG82ejl2eDIxWDI1U2kxU21PT3JySm1uNTB2Ulg4MGtRT2g3X195ZW5LYTNSeDg5aEdWVlZjOXNYS0FnVE8xMGJXdDgzQTRseU9OaGdjSjNfR25YdjZySl9pYVlkamg2MGxyc1E5RGxNaHlERFBzOXR5VzJYdHBSeWw3MkY4SVNKbWZ1MA?oc=5",
+        "sources": [
+          "cbs19.tv",
+          "Maryland Daily Record",
+          "Gray TV",
+          "WSMV",
+          "WAFB",
+          "AZ Family",
+          "fox10tv.com",
+          "KPTV",
+          "WTVG",
+          "KTTC"
+        ],
+        "category": "world",
+        "related": [
+          {
+            "title": "10-year Treasury yield slides after unexpected November decline in jobs",
+            "link": "https://www.cnbc.com/2026/12/04/treasury-yields-bonds-fed.html"
+          },
+          {
+            "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
+            "link": "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
+          },
+          {
+            "title": "The winners and losers of November\u2019s job market, in 3 charts",
+            "link": "https://www.marketwatch.com/story/the-winners-and-losers-of-novembers-job-market-in-3-charts-e8d929e5?mod=mw_rss_topstories"
+          }
+        ],
+        "basis": "headline",
+        "summary": "The U.S. economy lost 6,000 jobs in November, falling short of expectations. The weak employment report added to recent pressures on financial markets."
+      },
+      {
+        "rank": 2,
+        "title": "Nvidia, Oracle and other AI stocks fall as new questions emerge about OpenAI\u2019s finances",
+        "link": "https://www.marketwatch.com/story/nvidia-oracle-and-other-ai-stocks-fall-as-new-questions-emerge-about-openais-finances-b83d696a?mod=mw_rss_topstories",
+        "sources": [
+          "MarketWatch",
+          "Idaho State Journal",
+          "The Business Journal",
+          "Google News"
+        ],
+        "category": "stocks",
+        "related": [
+          {
+            "title": "AI spending doubts hammer Wall Street as Nvidia leads tech selloff",
+            "link": "https://www.investing.com/news/stock-market-news/us-stock-futures-flat-amid-cybersecurity-rate-hike-risks-payrolls-awaited-5065957"
+          },
+          {
+            "title": "Sharp drops for Nvidia and other AI stocks wipe out Wall Street's gain for the week - Yakima Herald-Republic",
+            "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOMjV1bWVPakU1Zno0SzY2VU9oa3I3RUJGX3FucVZDaHRPeUt6S1FrNEZDb0RrMlFJSllWdzVtY2RlSXNEX3dwM28tMm1tM0V5YkxsUXNkU0Y4Und0aTdpeGRWR3gwelByWXRCeUppbjdpMllpUThXNWVCLXdrMUNySG53dk9aMTJhS0hKdlROd0NId21Eb0JKMTI2a1NJYjRMMGltd191R29zcG91N2RES0QtU2lleUFTSnh3VEJiTzZ5bHRiZzVXT09ZRE1pWm5oQ244aTI2dUdzWGhVUjFob05YaWJucGZRaXJ0M3lBUk5tMFZqcmdCcUlfZDF0N1oydWRJdkdzV0FaR0ZxZUt6RFBGWTcyQdIBmwJBVV95cUxQRXhFZDdBb2tKVExWTmV4aXE2QnFzbXhEc3JDb3diUEZ1ZlBuNU93RnNvZ0k5MFBkQ29SS0EyX0c0eG00SGJla3MxU1VXcVp6UGlPYk9LeHdWM1lweVJFXy02Nm5HdkxBdEhMOGRlNzVPbzI0NVEwWEZDWFlJODVZbnVuVEhOQ0JrT1Zpdk51dVRxbE5Rekl6TC1wT25NazBDcUxEemlsbXY5MlJUNlMycFdnbzBWb2Myd3dVakhRb2FWQzdLWXZUUWIxOUhNT24tZ0puOVRVeHk4R1pOLVBSa3g1UExzX05BVFZDT1V0TzBUU2lHWkxBaW5TdnJlVXlVS2dXUDMtZjZKclZvcFMyNmxMeWF4OUlKMnNJ?oc=5"
+          },
+          {
+            "title": "Should You Forget Nvidia and Buy These 3 AI Semiconductor Stocks Instead?",
+            "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQl9PZmhwMk93VWlES19mMjhSV0FzOVhlcGNrWXhqWTFWekIwUXhPbXNXOVZOMHFxeENPZFdPOUpoRUZJZEIwYWJZalktQjlTV1BYMzRJS3pwN09hWXJwWi03WHRTV1hLNTlDeEdLZ0NCSFFvSUZ5c205MjJIeGZNUnJ2bWtKZDItMk9jZVJUUmdBSThMRXpjNzJ2dnNHVDRJYTRFMGptMA?oc=5"
+          },
+          {
+            "title": "Nvidia\u2019s chips helped train a Chinese satellite\u2019s AI. Then Iran used it to attack the U.S.",
+            "link": "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html"
+          },
+          {
+            "title": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
+            "link": "https://www.cnbc.com/investingclub/2026/12/04/ai-stocks-slide-on-openai-growth-jitters-plus-the-latest-on-salesforce-.html"
+          },
+          {
+            "title": "China-linked hackers used AI to breach US agencies, NYT reports",
+            "link": "https://www.investing.com/news/stock-market-news/anthropic-and-openai-systems-vulnerable-to-chinese-state-hackers-ft-reports-5067924"
+          },
+          {
+            "title": "The AI Selloff Is a Bad Omen for the Rest of December",
+            "link": "https://finance.yahoo.com/m/66bfbded-3990-3d7b-8c9e-bf40b1e6b144/the-ai-selloff-is-a-bad-omen.html?.tsrc=rss"
+          },
+          {
+            "title": "Dow Jones Futures: S&P 500 Breaks Support On OpenAI, Nvidia; Fed Rate Hike, 23-Hour Trading Ahead",
+            "link": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures%3A-s%26p-500.html?.tsrc=rss"
+          },
+          {
+            "title": "AI isn\u2019t coming for your job. It\u2019s creating new ones instead.",
+            "link": "https://www.marketwatch.com/story/ai-isnt-coming-for-your-job-its-creating-new-ones-instead-3727a2b3?mod=mw_rss_topstories"
+          },
+          {
+            "title": "The cyber industry\u2019s 'open secret': AI attacks are overwhelming the firms meant to stop them",
+            "link": "https://www.cnbc.com/2026/12/03/ai-cybersecurity-post-quantum-encryption.html"
+          },
+          {
+            "title": "Jensen Huang testimony shows national security commitment, Nvidia says",
+            "link": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-national-security.html"
+          },
+          {
+            "title": "Sen. Kevin Cramer says Nvidia CEO Jensen Huang is \u2018too cozy\u2019 with China",
+            "link": "https://www.cnbc.com/2026/12/04/kevin-cramer-jensen-huang-china-chip-risks.html"
+          },
+          {
+            "title": "Analysis-As Huang falters before lawmakers, Nvidia board confronts governance test",
+            "link": "https://www.investing.com/news/stock-market-news/analysisas-huang-falters-before-lawmakers-nvidia-board-confronts-governance-test-5068067"
+          },
+          {
+            "title": "Stock Market Today: Nasdaq Sinks As S&P 500 Breaks A Key Level; Nvidia, Taiwan Semi Tumble (Live Coverage)",
+            "link": "https://finance.yahoo.com/m/91f40ef0-23cf-382c-9745-f3879df453dd/stock-market-today%3A-nasdaq.html?.tsrc=rss"
+          },
+          {
+            "title": "\u2018You sold out your country\u2019: Six takeaways from the Nvidia CEO\u2019s Senate hearing",
+            "link": "https://www.cnbc.com/2026/12/03/jensen-huang-senate-testimony-takeaways.html"
+          }
+        ],
+        "basis": "headline",
+        "summary": "Nvidia, Oracle, and other artificial intelligence stocks fell after a Wall Street Journal report indicated that ChatGPT creator OpenAI has fallen behind internal revenue projections. The news raised fresh questions about growth and financial metrics across the AI sector."
+      },
+      {
+        "rank": 3,
+        "title": "Major Tech Stocks Tumble Amid Nvidia Filing Delay And Poor Jobs Report",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPc1BSQnFCdF9ESHpUTExwdkxlRHZUNWhBZ3FGTmtRVnRwRE9KVzI3WjZPMU4xWWU3Q2RudjR0Yk42VEY5SFhEdFRDNVl3cTFQVmFhcWJ4aXdHbm1vZFVONFN3OGZPTG5vSmtjZkZ3UGVOdUhRekZHMWNDdmRqdHRGRUl5ZEhjQjYtRWtmeTVGZGVhMTg4SEpBV1R3RXVQSThLekNNaUtld0dnX04xQnE3Y1doUVRFUGs3WnoydXVIbDNMTnU2bEww?oc=5",
+        "sources": [
+          "Forbes",
+          "Investing.com",
+          "MarketWatch"
+        ],
+        "category": "stocks",
+        "related": [
+          {
+            "title": "NVIDIA delays quarterly filing amid Huang probe and control failures",
+            "link": "https://www.investing.com/news/stock-market-news/nvidia-delays-10q-filing-amid-huang-probe-and-control-failures-5068157"
+          },
+          {
+            "title": "The AI trade and jobs report push stocks lower: The Investment Committee weighs in",
+            "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNbjRyMEpZWWRPa0Q1U1lGX2V3anhfaE5mYlJzcUlpUWxfSWs0c096ZGNuOVBHVkJneTJKUFJuX3RfUm9CR0s0UVozZHlyaHk3UFNSb0c5bGpncUttVTBPLUROYmROeWhFa0Rna1NHd0hQOXhEa2tQdXp6THliY2laVWRQaFNWWTZKRG5mYnVKOHRBeXZEMXZXUjBta2NIM2loTVJkWmRDbmdNamFyX2NtQjNpc3MtUjUyWmNXaE1Md2VXQQ?oc=5"
+          },
+          {
+            "title": "Futures Slip on OpenAI Revenue Worries, Looming US Jobs Report",
+            "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYXRPczY5SjJQZTRMdGRqMUdMWWxKeXd1eUNxMUdZN3Zic3hVdGVXN1dyaWYyX182WnRDdU1xVVVMdWpJREd0YUFLejRTemk2c0lZczRJWjU2YmhrZU9IX1F6djF6V0c3Q3ppaElMbTFzUmJubkJzT3doQkdQaDFmX1ZVaXNOQXdPLS1xTGV3Z2x0ZC01NFM2ckZ5RE9xazJjaC1UNllKYlFPbTFTOTJ4ZHh3?oc=5"
+          }
+        ],
+        "basis": "headline",
+        "summary": "Major tech stocks tumbled amid Nvidia filing delays and a poor U.S. jobs report. Experts noted that delayed SEC filings could increase scrutiny of company accounting."
+      },
+      {
+        "rank": 4,
+        "title": "Bitcoin drops below $50,000 for the first time in 2 years on fears AI will crack its encryption",
+        "link": "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
+        "sources": [
+          "CNBC",
+          "Investing.com"
+        ],
+        "category": "crypto",
+        "related": [
+          {
+            "title": "AI jitters are giving this 'Victorian' market an edge over U.S. stocks this year",
+            "link": "https://www.cnbc.com/2026/12/04/ftse-100-ai-volatility-uk-stocks.html"
+          },
+          {
+            "title": "Bitcoin Falls 10% In Selloff",
+            "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-falls-10-in-selloff-5068011"
+          },
+          {
+            "title": "Bitcoin dips $50,000",
+            "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-dips-50000-432SI-5067818"
+          },
+          {
+            "title": "Bitcoin pares losses, rebounding slightly after tumbling to lowest since Feb 2024",
+            "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-slides-to-56k-as-rate-hike-fears-quash-crypto-appetite-5063388"
+          },
+          {
+            "title": "Standard Chartered warns of Bitcoin vulnerabilities, cuts forecasts through 2030",
+            "link": "https://www.investing.com/news/cryptocurrency-news/standard-chartered-warns-of-bitcoin-vulnerabilities-cuts-forecasts-through-2030-5067748"
+          },
+          {
+            "title": "Could Bitcoin\u2019s biggest strength become its biggest weakness? BCA explains",
+            "link": "https://www.investing.com/news/cryptocurrency-news/could-bitcoins-biggest-strength-become-its-biggest-weakness-bca-explains-5067534"
+          }
+        ],
+        "basis": "article",
+        "summary": "Bitcoin fell below $50,000 for the first time in two years due to fears that artificial intelligence could eventually crack its encryption. Intelligence agencies and tech giants recently urged security upgrades to post-quantum cryptography, triggering widespread liquidations and billions in realized losses."
+      },
+      {
+        "rank": 5,
+        "title": "World economy\u2019s \u2018buffers wearing thin\u2019 as OECD warns AI sell-off could hamper global growth",
+        "link": "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html",
+        "sources": [
+          "CNBC"
+        ],
+        "category": "world",
+        "related": [
+          {
+            "title": "Update: AI Stock Sell-Off Drives Worst Nasdaq Composite Day in 2 Weeks",
+            "link": "https://finance.yahoo.com/markets/stocks/articles/ai-stock-sell-off-drives-214024795.html?.tsrc=rss"
+          },
+          {
+            "title": "Business leaders warn AI boom could be leaving Black Americans behind",
+            "link": "https://www.cnbc.com/2026/12/04/ai-black-workers-jobs.html"
+          }
+        ],
+        "basis": "article",
+        "summary": "The OECD warned that global economic buffers are wearing thin, citing risks from potential energy shocks, rising sovereign debt, and an artificial intelligence sell-off. While global growth forecasts were slightly upgraded to 3.2% for the year, the organization cautioned that equity market corrections could hamper future expansion."
+      },
+      {
+        "rank": 6,
+        "title": "Stocks Had Their Worst November in 18 Years. Here's What History Says Will Happen Next.",
+        "link": "https://www.fool.com/investing/2026/12/04/stocks-worst-november-18-years-what-history-says-happen-next/?.tsrc=rss",
+        "sources": [
+          "Yahoo Finance"
+        ],
+        "category": "stocks",
+        "related": [
+          {
+            "title": "Jensen Huang had high-level security clearance until November: Rep. Meeks",
+            "link": "https://www.cnbc.com/2026/12/04/jensen-huang-security-clearance-meeks-nvidia.html"
+          }
+        ],
+        "basis": "article",
+        "summary": "The S&P 500 fell 3.1% in November, marking its worst November performance since 2008. While historical data shows December typically yields positive returns after a losing November, analysts emphasize that long-term investment plans remain more reliable than seasonal bets."
+      },
+      {
+        "rank": 7,
+        "title": "Jensen Huang\u2019s brutal congressional hearing was just the start for Nvidia. Here\u2019s what comes next",
+        "link": "https://www.cnbc.com/2026/12/04/jensen-huang-hearing-nvidia-tech-download.html",
+        "sources": [
+          "CNBC"
+        ],
+        "category": "world",
+        "related": [],
+        "basis": "article",
+        "summary": "Nvidia CEO Jensen Huang faced extensive congressional questioning regarding semiconductor policies and export controls. Analysts expect ongoing regulatory scrutiny and political battles to keep Nvidia's share price volatile over the coming quarters."
+      },
+      {
+        "rank": 8,
+        "title": "Bitcoin sell-off tests Trump Media\u2019s new $200 million loan",
+        "link": "https://www.cnbc.com/2026/12/04/bitcoin-sell-off-tests-trump-media-new-200-million-loan.html",
+        "sources": [
+          "CNBC"
+        ],
+        "category": "crypto",
+        "related": [],
+        "basis": "article",
+        "summary": "Bitcoin's recent price drop tested Trump Media's new $200 million loan agreement with a Blockchain.com affiliate. A continued decline in bitcoin could allow the lender to automatically sell the underlying collateral without a margin call."
+      },
+      {
+        "rank": 9,
+        "title": "Update: US Equity Indexes Drop as Mega-Cap Technology Slides Following OpenAI's Revenue Slowdown Speculation",
+        "link": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-drop-mega-212124106.html?.tsrc=rss",
+        "sources": [
+          "Yahoo Finance"
+        ],
+        "category": "stocks",
+        "related": [],
+        "basis": "headline",
+        "summary": "US equity indexes dropped as mega-cap technology stocks slid following speculation over OpenAI's revenue slowdown. The market move reflected broader tech sector weakness."
+      },
+      {
+        "rank": 10,
+        "title": "The Stock Market Just Did This for Only the 13th Time in 56 Years. Here's What History Says Comes Next.",
+        "link": "https://www.fool.com/investing/2026/12/04/stock-market-did-this-13th-time-56-years-what-history-says-comes-next/?.tsrc=rss",
+        "sources": [
+          "Yahoo Finance"
+        ],
+        "category": "stocks",
+        "related": [],
+        "basis": "article",
+        "summary": "The S&P 500 experienced an 8.6% drop in the week ending November 20, marking only the 13th time such a decline has occurred in 56 years. Historical data following similar sharp weekly drops shows mixed one-year outcomes, pointing toward higher market volatility rather than an immediate market bottom."
+      },
+      {
+        "rank": 11,
+        "title": "U.S. stocks lower at close of trade; Dow Jones Industrial Average down 0.78%",
+        "link": "https://www.investing.com/news/stock-market-news/us-stocks-lower-at-close-of-trade-dow-jones-industrial-average-down-078-5068080",
+        "sources": [
+          "Investing.com"
+        ],
+        "category": "stocks",
+        "related": [],
+        "basis": "headline",
+        "summary": ""
+      },
+      {
+        "rank": 12,
+        "title": "Mexico stocks lower at close of trade; S&P/BMV IPC down 0.12%",
+        "link": "https://www.investing.com/news/stock-market-news/mexico-stocks-lower-at-close-of-trade-spbmv-ipc-down-012-5068069",
+        "sources": [
+          "Investing.com"
+        ],
+        "category": "stocks",
+        "related": [],
+        "basis": "headline",
+        "summary": ""
+      },
+      {
+        "rank": 13,
+        "title": "XRP Falls 10% In Bearish Trade",
+        "link": "https://www.investing.com/news/cryptocurrency-news/xrp-falls-10-in-bearish-trade-5067917",
+        "sources": [
+          "Investing.com"
+        ],
+        "category": "crypto",
+        "related": [],
+        "basis": "headline",
+        "summary": ""
+      },
+      {
+        "rank": 14,
+        "title": "Oracle shares sink toward their worst year since 2001 as debt fears mount",
+        "link": "https://www.marketwatch.com/story/oracle-shares-sink-toward-their-worst-year-since-2001-as-debt-fears-mount-caa58e20?mod=mw_rss_topstories",
+        "sources": [
+          "MarketWatch"
+        ],
+        "category": "stocks",
+        "related": [],
+        "basis": "headline",
+        "summary": ""
+      },
+      {
+        "rank": 15,
+        "title": "These 3 stocks look like strong bets in the thriving healthcare sector, a fund manager says",
+        "link": "https://www.marketwatch.com/story/3-stocks-of-small-cap-healthcare-innovators-selected-by-a-five-star-money-manager-4e6987d8?mod=mw_rss_topstories",
+        "sources": [
+          "MarketWatch"
+        ],
+        "category": "stocks",
+        "related": [],
+        "basis": "headline",
+        "summary": ""
+      }
+    ],
+    "social": {
+      "facebook": "\ud83d\udcc9 \u0e2b\u0e38\u0e49\u0e19 AI \u0e23\u0e48\u0e27\u0e07\u0e41\u0e25\u0e30\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e14\u0e34\u0e48\u0e07\u0e2b\u0e25\u0e38\u0e14 50,000 \u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\n\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e40\u0e1c\u0e0a\u0e34\u0e0d\u0e41\u0e23\u0e07\u0e01\u0e14\u0e14\u0e31\u0e19\u0e08\u0e32\u0e01\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e01\u0e32\u0e23\u0e08\u0e49\u0e32\u0e07\u0e07\u0e32\u0e19\u0e41\u0e25\u0e30\u0e01\u0e23\u0e30\u0e41\u0e2a\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\n.\n\ud83d\uddde\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 | \u0e40\u0e2a\u0e32\u0e23\u0e4c 5 \u0e18.\u0e04. 2569\n.\n1\ufe0f\u20e3 \u0e2b\u0e38\u0e49\u0e19 AI \u0e14\u0e34\u0e48\u0e07\u0e25\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e21\u0e35\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19 OpenAI\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e01\u0e23\u0e30\u0e17\u0e1a\u0e15\u0e48\u0e2d\u0e04\u0e27\u0e32\u0e21\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e31\u0e48\u0e19\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e41\u0e25\u0e30\u0e1b\u0e31\u0e0d\u0e0d\u0e32\u0e1b\u0e23\u0e30\u0e14\u0e34\u0e29\u0e10\u0e4c\n.\n2\ufe0f\u20e3 \u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e2a\u0e39\u0e0d\u0e40\u0e2a\u0e35\u0e22\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e07\u0e32\u0e19 6,000 \u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e43\u0e19\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e21\u0e35\u0e1c\u0e25\u0e15\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e15\u0e31\u0e14\u0e2a\u0e34\u0e19\u0e43\u0e08\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2d\u0e31\u0e15\u0e23\u0e32\u0e14\u0e2d\u0e01\u0e40\u0e1a\u0e35\u0e49\u0e22\u0e02\u0e2d\u0e07\u0e18\u0e19\u0e32\u0e04\u0e32\u0e23\u0e01\u0e25\u0e32\u0e07\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e2b\u0e23\u0e37\u0e2d Fed\n.\n3\ufe0f\u20e3 \u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e23\u0e48\u0e27\u0e07\u0e2b\u0e25\u0e38\u0e14 50,000 \u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e04\u0e23\u0e31\u0e49\u0e07\u0e41\u0e23\u0e01\u0e43\u0e19\u0e23\u0e2d\u0e1a 2 \u0e1b\u0e35\n\u21b3 \u0e23\u0e48\u0e27\u0e07\u0e25\u0e07\u0e41\u0e15\u0e30\u0e23\u0e30\u0e14\u0e31\u0e1a 48,256 \u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25\u0e27\u0e48\u0e32\u0e1b\u0e31\u0e0d\u0e0d\u0e32\u0e1b\u0e23\u0e30\u0e14\u0e34\u0e29\u0e10\u0e4c\u0e2d\u0e32\u0e08\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e01\u0e23\u0e30\u0e17\u0e1a\u0e15\u0e48\u0e2d\u0e23\u0e30\u0e1a\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e1b\u0e25\u0e2d\u0e14\u0e20\u0e31\u0e22\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e15\u0e48\u0e2d\u0e15\u0e25\u0e32\u0e14\u0e2a\u0e34\u0e19\u0e17\u0e23\u0e31\u0e1e\u0e22\u0e4c\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\u0e41\u0e25\u0e30\u0e2b\u0e38\u0e49\u0e19\u0e17\u0e35\u0e48\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e02\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e1a\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e1a\u0e25\u0e47\u0e2d\u0e01\u0e40\u0e0a\u0e19\n.\n4\ufe0f\u20e3 \u0e14\u0e31\u0e0a\u0e19\u0e35 S&P 500 \u0e17\u0e33\u0e2a\u0e16\u0e34\u0e15\u0e34\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\u0e41\u0e22\u0e48\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e43\u0e19\u0e23\u0e2d\u0e1a 18 \u0e1b\u0e35\n\u21b3 \u0e14\u0e31\u0e0a\u0e19\u0e35\u0e1b\u0e23\u0e31\u0e1a\u0e15\u0e31\u0e27\u0e25\u0e14\u0e25\u0e07 3.1% \u0e15\u0e25\u0e2d\u0e14\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e30\u0e17\u0e49\u0e2d\u0e19\u0e16\u0e36\u0e07\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e17\u0e35\u0e48\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e02\u0e36\u0e49\u0e19\u0e43\u0e19\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e0a\u0e48\u0e27\u0e07\u0e2a\u0e34\u0e49\u0e19\u0e1b\u0e35\n.\n5\ufe0f\u20e3 \u0e0b\u0e35\u0e2d\u0e35\u0e42\u0e2d Nvidia \u0e40\u0e1c\u0e0a\u0e34\u0e0d\u0e01\u0e32\u0e23\u0e44\u0e15\u0e48\u0e2a\u0e27\u0e19\u0e08\u0e32\u0e01\u0e2a\u0e20\u0e32\u0e04\u0e2d\u0e07\u0e40\u0e01\u0e23\u0e2a\n\u21b3 Jensen Huang \u0e40\u0e02\u0e49\u0e32\u0e43\u0e2b\u0e49\u0e1b\u0e32\u0e01\u0e04\u0e33\u0e23\u0e27\u0e21 15 \u0e0a\u0e31\u0e48\u0e27\u0e42\u0e21\u0e07\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e19\u0e42\u0e22\u0e1a\u0e32\u0e22\u0e40\u0e0b\u0e21\u0e34\u0e04\u0e2d\u0e19\u0e14\u0e31\u0e01\u0e40\u0e15\u0e2d\u0e23\u0e4c\n\ud83d\udca1 \u0e04\u0e27\u0e32\u0e21\u0e44\u0e21\u0e48\u0e41\u0e19\u0e48\u0e19\u0e2d\u0e19\u0e14\u0e49\u0e32\u0e19\u0e01\u0e0e\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e1a\u0e2d\u0e32\u0e08\u0e17\u0e33\u0e43\u0e2b\u0e49\u0e23\u0e32\u0e04\u0e32\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e2b\u0e27\u0e43\u0e19\u0e01\u0e23\u0e2d\u0e1a\u0e08\u0e33\u0e01\u0e31\u0e14\n.\n6\ufe0f\u20e3 OECD \u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e42\u0e25\u0e01\u0e41\u0e25\u0e30\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\n\u21b3 \u0e23\u0e30\u0e1a\u0e38\u0e27\u0e48\u0e32\u0e04\u0e27\u0e32\u0e21\u0e02\u0e31\u0e14\u0e41\u0e22\u0e49\u0e07\u0e41\u0e25\u0e30\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e1b\u0e31\u0e0d\u0e0d\u0e32\u0e1b\u0e23\u0e30\u0e14\u0e34\u0e29\u0e10\u0e4c\u0e2d\u0e32\u0e08\u0e01\u0e14\u0e14\u0e31\u0e19\u0e01\u0e32\u0e23\u0e40\u0e15\u0e34\u0e1a\u0e42\u0e15\u0e17\u0e32\u0e07\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e42\u0e25\u0e01\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e17\u0e33\u0e43\u0e2b\u0e49\u0e18\u0e19\u0e32\u0e04\u0e32\u0e23\u0e01\u0e25\u0e32\u0e07\u0e17\u0e31\u0e48\u0e27\u0e42\u0e25\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e23\u0e30\u0e21\u0e31\u0e14\u0e23\u0e30\u0e27\u0e31\u0e07\u0e43\u0e19\u0e01\u0e32\u0e23\u0e14\u0e33\u0e40\u0e19\u0e34\u0e19\u0e19\u0e42\u0e22\u0e1a\u0e32\u0e22\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19\u0e21\u0e32\u0e01\u0e02\u0e36\u0e49\u0e19\n.\n7\ufe0f\u20e3 \u0e14\u0e31\u0e0a\u0e19\u0e35 S&P 500 \u0e40\u0e04\u0e22\u0e23\u0e48\u0e27\u0e07\u0e41\u0e23\u0e07\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e19\u0e35\u0e49\u0e40\u0e1e\u0e35\u0e22\u0e07 13 \u0e04\u0e23\u0e31\u0e49\u0e07\u0e43\u0e19\u0e23\u0e2d\u0e1a 56 \u0e1b\u0e35\n\u21b3 \u0e2a\u0e16\u0e34\u0e15\u0e34\u0e0a\u0e35\u0e49\u0e01\u0e32\u0e23\u0e23\u0e48\u0e27\u0e07\u0e25\u0e07\u0e23\u0e32\u0e22\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c\u0e40\u0e01\u0e34\u0e19 8% \u0e21\u0e31\u0e01\u0e40\u0e01\u0e34\u0e14\u0e02\u0e36\u0e49\u0e19\u0e43\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e15\u0e25\u0e32\u0e14\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e2a\u0e39\u0e07\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e1a\u0e48\u0e07\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e15\u0e25\u0e32\u0e14\u0e01\u0e33\u0e25\u0e31\u0e07\u0e40\u0e02\u0e49\u0e32\u0e2a\u0e39\u0e48\u0e0a\u0e48\u0e27\u0e07\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e2a\u0e39\u0e07\u0e0b\u0e36\u0e48\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e43\u0e01\u0e25\u0e49\u0e0a\u0e34\u0e14\n.\n8\ufe0f\u20e3 \u0e23\u0e32\u0e04\u0e32\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e17\u0e35\u0e48\u0e25\u0e14\u0e25\u0e07\u0e01\u0e23\u0e30\u0e17\u0e1a\u0e40\u0e07\u0e34\u0e19\u0e01\u0e39\u0e49\u0e02\u0e2d\u0e07 Trump Media\n\u21b3 \u0e21\u0e39\u0e25\u0e04\u0e48\u0e32\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e17\u0e35\u0e48\u0e04\u0e49\u0e33\u0e1b\u0e23\u0e30\u0e01\u0e31\u0e19\u0e40\u0e07\u0e34\u0e19\u0e01\u0e39\u0e49 200 \u0e25\u0e49\u0e32\u0e19\u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e40\u0e02\u0e49\u0e32\u0e43\u0e01\u0e25\u0e49\u0e40\u0e01\u0e13\u0e11\u0e4c\u0e17\u0e35\u0e48\u0e1c\u0e39\u0e49\u0e43\u0e2b\u0e49\u0e01\u0e39\u0e49\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e02\u0e32\u0e22\u0e2b\u0e25\u0e31\u0e01\u0e1b\u0e23\u0e30\u0e01\u0e31\u0e19\u0e44\u0e14\u0e49\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e41\u0e23\u0e07\u0e01\u0e14\u0e14\u0e31\u0e19\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e40\u0e15\u0e34\u0e21\u0e15\u0e48\u0e2d\u0e23\u0e32\u0e04\u0e32\u0e2b\u0e38\u0e49\u0e19\u0e41\u0e25\u0e30\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e17\u0e32\u0e07\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19\u0e02\u0e2d\u0e07\u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17\n.\n\ud83d\udcac \u0e19\u0e31\u0e01\u0e25\u0e07\u0e17\u0e38\u0e19\u0e04\u0e34\u0e14\u0e27\u0e48\u0e32\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07 AI \u0e08\u0e30\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e01\u0e23\u0e30\u0e17\u0e1a\u0e15\u0e48\u0e2d\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e19\u0e32\u0e19\u0e41\u0e04\u0e48\u0e44\u0e2b\u0e19\n.\n\ud83d\udd14 \u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e40\u0e1e\u0e08\u0e44\u0e27\u0e49 \u0e40\u0e23\u0e32\u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e41\u0e25\u0e30\u0e20\u0e32\u0e27\u0e30\u0e15\u0e25\u0e32\u0e14\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e2b\u0e49\u0e17\u0e38\u0e01\u0e27\u0e31\u0e19\n\u26a0\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e28\u0e36\u0e01\u0e29\u0e32 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e33\u0e41\u0e19\u0e30\u0e19\u0e33\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\n\ud83d\udcf0 \u0e17\u0e35\u0e48\u0e21\u0e32: MarketWatch, Idaho State Journal, The Business Journal, Google News, cbs19.tv\n.\n#\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10 #\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c #\u0e25\u0e07\u0e17\u0e38\u0e19 #\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19 #Investment #Invest #News #Economy #Stocks #Crypto #Bitcoin #AI",
+      "threads": [
+        "\ud83d\udcc9 \u0e2b\u0e38\u0e49\u0e19 AI \u0e23\u0e48\u0e27\u0e07\u0e41\u0e25\u0e30\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e14\u0e34\u0e48\u0e07\u0e2b\u0e25\u0e38\u0e14 50,000 \u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\n\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e40\u0e1c\u0e0a\u0e34\u0e0d\u0e41\u0e23\u0e07\u0e01\u0e14\u0e14\u0e31\u0e19\u0e08\u0e32\u0e01\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e01\u0e32\u0e23\u0e08\u0e49\u0e32\u0e07\u0e07\u0e32\u0e19\u0e41\u0e25\u0e30\u0e01\u0e23\u0e30\u0e41\u0e2a\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\n\n\ud83d\uddde\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e1b\u0e23\u0e30\u0e08\u0e33\u0e27\u0e31\u0e19\u0e19\u0e35\u0e49 | \u0e40\u0e2a\u0e32\u0e23\u0e4c 5 \u0e18.\u0e04. 2569\n1\ufe0f\u20e3 \u0e2b\u0e38\u0e49\u0e19 AI \u0e14\u0e34\u0e48\u0e07\u0e25\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e21\u0e35\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19 OpenAI\n2\ufe0f\u20e3 \u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e2a\u0e39\u0e0d\u0e40\u0e2a\u0e35\u0e22\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e07\u0e32\u0e19 6,000 \u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e43\u0e19\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\n3\ufe0f\u20e3 \u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e23\u0e48\u0e27\u0e07\u0e2b\u0e25\u0e38\u0e14 50,000 \u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e04\u0e23\u0e31\u0e49\u0e07\u0e41\u0e23\u0e01\u0e43\u0e19\u0e23\u0e2d\u0e1a 2 \u0e1b\u0e35\n4\ufe0f\u20e3 \u0e14\u0e31\u0e0a\u0e19\u0e35 S&P 500 \u0e17\u0e33\u0e2a\u0e16\u0e34\u0e15\u0e34\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\u0e41\u0e22\u0e48\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e43\u0e19\u0e23\u0e2d\u0e1a 18 \u0e1b\u0e35\n\n\ud83d\udc47 \u0e02\u0e48\u0e32\u0e27\u0e17\u0e31\u0e49\u0e07 8 \u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e1e\u0e23\u0e49\u0e2d\u0e21\u0e04\u0e33\u0e2d\u0e18\u0e34\u0e1a\u0e32\u0e22 \u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e40\u0e18\u0e23\u0e14\u0e14\u0e49\u0e32\u0e19\u0e25\u0e48\u0e32\u0e07\n#\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19",
+        "1\ufe0f\u20e3 \u0e2b\u0e38\u0e49\u0e19 AI \u0e14\u0e34\u0e48\u0e07\u0e25\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e21\u0e35\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19 OpenAI\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e01\u0e23\u0e30\u0e17\u0e1a\u0e15\u0e48\u0e2d\u0e04\u0e27\u0e32\u0e21\u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21\u0e31\u0e48\u0e19\u0e02\u0e2d\u0e07\u0e19\u0e31\u0e01\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e41\u0e25\u0e30\u0e1b\u0e31\u0e0d\u0e0d\u0e32\u0e1b\u0e23\u0e30\u0e14\u0e34\u0e29\u0e10\u0e4c\n\n2\ufe0f\u20e3 \u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e2a\u0e39\u0e0d\u0e40\u0e2a\u0e35\u0e22\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e07\u0e32\u0e19 6,000 \u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e43\u0e19\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e21\u0e35\u0e1c\u0e25\u0e15\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e15\u0e31\u0e14\u0e2a\u0e34\u0e19\u0e43\u0e08\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07\u0e2d\u0e31\u0e15\u0e23\u0e32\u0e14\u0e2d\u0e01\u0e40\u0e1a\u0e35\u0e49\u0e22\u0e02\u0e2d\u0e07\u0e18\u0e19\u0e32\u0e04\u0e32\u0e23\u0e01\u0e25\u0e32\u0e07\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e2b\u0e23\u0e37\u0e2d Fed",
+        "3\ufe0f\u20e3 \u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e23\u0e48\u0e27\u0e07\u0e2b\u0e25\u0e38\u0e14 50,000 \u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e04\u0e23\u0e31\u0e49\u0e07\u0e41\u0e23\u0e01\u0e43\u0e19\u0e23\u0e2d\u0e1a 2 \u0e1b\u0e35\n\u21b3 \u0e23\u0e48\u0e27\u0e07\u0e25\u0e07\u0e41\u0e15\u0e30\u0e23\u0e30\u0e14\u0e31\u0e1a 48,256 \u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e17\u0e48\u0e32\u0e21\u0e01\u0e25\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25\u0e27\u0e48\u0e32\u0e1b\u0e31\u0e0d\u0e0d\u0e32\u0e1b\u0e23\u0e30\u0e14\u0e34\u0e29\u0e10\u0e4c\u0e2d\u0e32\u0e08\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e01\u0e23\u0e30\u0e17\u0e1a\u0e15\u0e48\u0e2d\u0e23\u0e30\u0e1a\u0e1a\u0e04\u0e27\u0e32\u0e21\u0e1b\u0e25\u0e2d\u0e14\u0e20\u0e31\u0e22\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e15\u0e48\u0e2d\u0e15\u0e25\u0e32\u0e14\u0e2a\u0e34\u0e19\u0e17\u0e23\u0e31\u0e1e\u0e22\u0e4c\u0e14\u0e34\u0e08\u0e34\u0e17\u0e31\u0e25\u0e41\u0e25\u0e30\u0e2b\u0e38\u0e49\u0e19\u0e17\u0e35\u0e48\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e02\u0e49\u0e2d\u0e07\u0e01\u0e31\u0e1a\u0e40\u0e17\u0e04\u0e42\u0e19\u0e42\u0e25\u0e22\u0e35\u0e1a\u0e25\u0e47\u0e2d\u0e01\u0e40\u0e0a\u0e19\n\n4\ufe0f\u20e3 \u0e14\u0e31\u0e0a\u0e19\u0e35 S&P 500 \u0e17\u0e33\u0e2a\u0e16\u0e34\u0e15\u0e34\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\u0e41\u0e22\u0e48\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e43\u0e19\u0e23\u0e2d\u0e1a 18 \u0e1b\u0e35\n\u21b3 \u0e14\u0e31\u0e0a\u0e19\u0e35\u0e1b\u0e23\u0e31\u0e1a\u0e15\u0e31\u0e27\u0e25\u0e14\u0e25\u0e07 3.1% \u0e15\u0e25\u0e2d\u0e14\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e30\u0e17\u0e49\u0e2d\u0e19\u0e16\u0e36\u0e07\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e17\u0e35\u0e48\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e02\u0e36\u0e49\u0e19\u0e43\u0e19\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e0a\u0e48\u0e27\u0e07\u0e2a\u0e34\u0e49\u0e19\u0e1b\u0e35",
+        "5\ufe0f\u20e3 \u0e0b\u0e35\u0e2d\u0e35\u0e42\u0e2d Nvidia \u0e40\u0e1c\u0e0a\u0e34\u0e0d\u0e01\u0e32\u0e23\u0e44\u0e15\u0e48\u0e2a\u0e27\u0e19\u0e08\u0e32\u0e01\u0e2a\u0e20\u0e32\u0e04\u0e2d\u0e07\u0e40\u0e01\u0e23\u0e2a\n\u21b3 Jensen Huang \u0e40\u0e02\u0e49\u0e32\u0e43\u0e2b\u0e49\u0e1b\u0e32\u0e01\u0e04\u0e33\u0e23\u0e27\u0e21 15 \u0e0a\u0e31\u0e48\u0e27\u0e42\u0e21\u0e07\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e01\u0e31\u0e1a\u0e19\u0e42\u0e22\u0e1a\u0e32\u0e22\u0e40\u0e0b\u0e21\u0e34\u0e04\u0e2d\u0e19\u0e14\u0e31\u0e01\u0e40\u0e15\u0e2d\u0e23\u0e4c\n\ud83d\udca1 \u0e04\u0e27\u0e32\u0e21\u0e44\u0e21\u0e48\u0e41\u0e19\u0e48\u0e19\u0e2d\u0e19\u0e14\u0e49\u0e32\u0e19\u0e01\u0e0e\u0e23\u0e30\u0e40\u0e1a\u0e35\u0e22\u0e1a\u0e2d\u0e32\u0e08\u0e17\u0e33\u0e43\u0e2b\u0e49\u0e23\u0e32\u0e04\u0e32\u0e2b\u0e38\u0e49\u0e19\u0e40\u0e04\u0e25\u0e37\u0e48\u0e2d\u0e19\u0e44\u0e2b\u0e27\u0e43\u0e19\u0e01\u0e23\u0e2d\u0e1a\u0e08\u0e33\u0e01\u0e31\u0e14\n\n6\ufe0f\u20e3 OECD \u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e42\u0e25\u0e01\u0e41\u0e25\u0e30\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\n\u21b3 \u0e23\u0e30\u0e1a\u0e38\u0e27\u0e48\u0e32\u0e04\u0e27\u0e32\u0e21\u0e02\u0e31\u0e14\u0e41\u0e22\u0e49\u0e07\u0e41\u0e25\u0e30\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e1b\u0e31\u0e0d\u0e0d\u0e32\u0e1b\u0e23\u0e30\u0e14\u0e34\u0e29\u0e10\u0e4c\u0e2d\u0e32\u0e08\u0e01\u0e14\u0e14\u0e31\u0e19\u0e01\u0e32\u0e23\u0e40\u0e15\u0e34\u0e1a\u0e42\u0e15\u0e17\u0e32\u0e07\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e42\u0e25\u0e01\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e17\u0e33\u0e43\u0e2b\u0e49\u0e18\u0e19\u0e32\u0e04\u0e32\u0e23\u0e01\u0e25\u0e32\u0e07\u0e17\u0e31\u0e48\u0e27\u0e42\u0e25\u0e01\u0e15\u0e49\u0e2d\u0e07\u0e23\u0e30\u0e21\u0e31\u0e14\u0e23\u0e30\u0e27\u0e31\u0e07\u0e43\u0e19\u0e01\u0e32\u0e23\u0e14\u0e33\u0e40\u0e19\u0e34\u0e19\u0e19\u0e42\u0e22\u0e1a\u0e32\u0e22\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19\u0e21\u0e32\u0e01\u0e02\u0e36\u0e49\u0e19",
+        "7\ufe0f\u20e3 \u0e14\u0e31\u0e0a\u0e19\u0e35 S&P 500 \u0e40\u0e04\u0e22\u0e23\u0e48\u0e27\u0e07\u0e41\u0e23\u0e07\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e19\u0e35\u0e49\u0e40\u0e1e\u0e35\u0e22\u0e07 13 \u0e04\u0e23\u0e31\u0e49\u0e07\u0e43\u0e19\u0e23\u0e2d\u0e1a 56 \u0e1b\u0e35\n\u21b3 \u0e2a\u0e16\u0e34\u0e15\u0e34\u0e0a\u0e35\u0e49\u0e01\u0e32\u0e23\u0e23\u0e48\u0e27\u0e07\u0e25\u0e07\u0e23\u0e32\u0e22\u0e2a\u0e31\u0e1b\u0e14\u0e32\u0e2b\u0e4c\u0e40\u0e01\u0e34\u0e19 8% \u0e21\u0e31\u0e01\u0e40\u0e01\u0e34\u0e14\u0e02\u0e36\u0e49\u0e19\u0e43\u0e19\u0e0a\u0e48\u0e27\u0e07\u0e15\u0e25\u0e32\u0e14\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e2a\u0e39\u0e07\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e1a\u0e48\u0e07\u0e1a\u0e2d\u0e01\u0e27\u0e48\u0e32\u0e15\u0e25\u0e32\u0e14\u0e01\u0e33\u0e25\u0e31\u0e07\u0e40\u0e02\u0e49\u0e32\u0e2a\u0e39\u0e48\u0e0a\u0e48\u0e27\u0e07\u0e04\u0e27\u0e32\u0e21\u0e1c\u0e31\u0e19\u0e1c\u0e27\u0e19\u0e2a\u0e39\u0e07\u0e0b\u0e36\u0e48\u0e07\u0e15\u0e49\u0e2d\u0e07\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e43\u0e01\u0e25\u0e49\u0e0a\u0e34\u0e14\n\n8\ufe0f\u20e3 \u0e23\u0e32\u0e04\u0e32\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e17\u0e35\u0e48\u0e25\u0e14\u0e25\u0e07\u0e01\u0e23\u0e30\u0e17\u0e1a\u0e40\u0e07\u0e34\u0e19\u0e01\u0e39\u0e49\u0e02\u0e2d\u0e07 Trump Media\n\u21b3 \u0e21\u0e39\u0e25\u0e04\u0e48\u0e32\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e17\u0e35\u0e48\u0e04\u0e49\u0e33\u0e1b\u0e23\u0e30\u0e01\u0e31\u0e19\u0e40\u0e07\u0e34\u0e19\u0e01\u0e39\u0e49 200 \u0e25\u0e49\u0e32\u0e19\u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e40\u0e02\u0e49\u0e32\u0e43\u0e01\u0e25\u0e49\u0e40\u0e01\u0e13\u0e11\u0e4c\u0e17\u0e35\u0e48\u0e1c\u0e39\u0e49\u0e43\u0e2b\u0e49\u0e01\u0e39\u0e49\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e02\u0e32\u0e22\u0e2b\u0e25\u0e31\u0e01\u0e1b\u0e23\u0e30\u0e01\u0e31\u0e19\u0e44\u0e14\u0e49\n\ud83d\udca1 \u0e2d\u0e32\u0e08\u0e2a\u0e23\u0e49\u0e32\u0e07\u0e41\u0e23\u0e07\u0e01\u0e14\u0e14\u0e31\u0e19\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e40\u0e15\u0e34\u0e21\u0e15\u0e48\u0e2d\u0e23\u0e32\u0e04\u0e32\u0e2b\u0e38\u0e49\u0e19\u0e41\u0e25\u0e30\u0e2a\u0e16\u0e32\u0e19\u0e30\u0e17\u0e32\u0e07\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19\u0e02\u0e2d\u0e07\u0e1a\u0e23\u0e34\u0e29\u0e31\u0e17",
+        "\ud83d\udcac \u0e19\u0e31\u0e01\u0e25\u0e07\u0e17\u0e38\u0e19\u0e04\u0e34\u0e14\u0e27\u0e48\u0e32\u0e04\u0e27\u0e32\u0e21\u0e01\u0e31\u0e07\u0e27\u0e25\u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07 AI \u0e08\u0e30\u0e2a\u0e48\u0e07\u0e1c\u0e25\u0e01\u0e23\u0e30\u0e17\u0e1a\u0e15\u0e48\u0e2d\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e19\u0e32\u0e19\u0e41\u0e04\u0e48\u0e44\u0e2b\u0e19\n\n\ud83d\udd14 \u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e44\u0e27\u0e49 \u0e40\u0e23\u0e32\u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e41\u0e25\u0e30\u0e20\u0e32\u0e27\u0e30\u0e15\u0e25\u0e32\u0e14\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e2b\u0e49\u0e17\u0e38\u0e01\u0e27\u0e31\u0e19\n\u26a0\ufe0f \u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e40\u0e1e\u0e37\u0e48\u0e2d\u0e01\u0e32\u0e23\u0e28\u0e36\u0e01\u0e29\u0e32 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e04\u0e33\u0e41\u0e19\u0e30\u0e19\u0e33\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\n\ud83d\udcf0 \u0e17\u0e35\u0e48\u0e21\u0e32: MarketWatch, Idaho State Journal, The Business Journal, Google News, cbs19.tv\n\n#\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19 #\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10 #\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c #\u0e25\u0e07\u0e17\u0e38\u0e19 #\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19 #Investment #Invest #News #Economy #Stocks #Crypto #Bitcoin #AI"
+      ],
+      "tiktok_script": {
+        "hook": "\u0e2b\u0e38\u0e49\u0e19 AI \u0e23\u0e48\u0e27\u0e07\u0e41\u0e25\u0e30\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e14\u0e34\u0e48\u0e07\u0e2b\u0e25\u0e38\u0e14 50,000 \u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c",
+        "points": [
+          "\u0e2b\u0e38\u0e49\u0e19 AI \u0e14\u0e34\u0e48\u0e07\u0e25\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e21\u0e35\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19 OpenAI",
+          "\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e2a\u0e39\u0e0d\u0e40\u0e2a\u0e35\u0e22\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e07\u0e32\u0e19 6,000 \u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e43\u0e19\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19",
+          "\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e23\u0e48\u0e27\u0e07\u0e2b\u0e25\u0e38\u0e14 50,000 \u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e04\u0e23\u0e31\u0e49\u0e07\u0e41\u0e23\u0e01\u0e43\u0e19\u0e23\u0e2d\u0e1a 2 \u0e1b\u0e35"
+        ],
+        "outro": "\u0e15\u0e34\u0e14\u0e15\u0e32\u0e21\u0e44\u0e27\u0e49 \u0e40\u0e23\u0e32\u0e2a\u0e23\u0e38\u0e1b\u0e02\u0e48\u0e32\u0e27\u0e41\u0e25\u0e30\u0e20\u0e32\u0e27\u0e30\u0e15\u0e25\u0e32\u0e14\u0e01\u0e32\u0e23\u0e25\u0e07\u0e17\u0e38\u0e19\u0e43\u0e2b\u0e49\u0e17\u0e38\u0e01\u0e27\u0e31\u0e19 \ud83d\udd14"
+      },
+      "tiktok_caption": "\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e41\u0e25\u0e30\u0e04\u0e23\u0e34\u0e1b\u0e42\u0e15\u0e40\u0e1c\u0e0a\u0e34\u0e0d\u0e41\u0e23\u0e07\u0e01\u0e14\u0e14\u0e31\u0e19\u0e04\u0e23\u0e31\u0e49\u0e07\u0e43\u0e2b\u0e0d\u0e48 \u0e19\u0e31\u0e01\u0e25\u0e07\u0e17\u0e38\u0e19\u0e21\u0e2d\u0e07\u0e2a\u0e16\u0e32\u0e19\u0e01\u0e32\u0e23\u0e13\u0e4c\u0e19\u0e35\u0e49\u0e2d\u0e22\u0e48\u0e32\u0e07\u0e44\u0e23\n#\u0e2b\u0e38\u0e49\u0e19\u0e2a\u0e2b\u0e23\u0e31\u0e10 #\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c #\u0e25\u0e07\u0e17\u0e38\u0e19 #\u0e02\u0e48\u0e32\u0e27\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19 #Investment #Invest",
+      "story_ranks": [
+        2,
+        1,
+        4,
+        6,
+        7,
+        5,
+        10,
+        8
+      ],
+      "picked": [
+        {
+          "title": "Nvidia, Oracle and other AI stocks fall as new questions emerge about OpenAI\u2019s finances",
+          "links": [
+            "https://www.marketwatch.com/story/nvidia-oracle-and-other-ai-stocks-fall-as-new-questions-emerge-about-openais-finances-b83d696a?mod=mw_rss_topstories",
+            "https://news.google.com/rss/articles/CBMixwFBVV95cUxQb0RyWk5aX2pzelRGNFVhM0pHb1g2VHJWdUJpWGlHTnNSZ19TVEVtNXNaLVFpNTNFbVFzRUJ1WjE4RlFFczNhYndMUFBrUWhrMEVfS2tJSFVMb3NYTHRZU25udDV1LWRSU2NTempGdURsN09UY1NTMW9UREhiZ3kyZ1NkY0dUX2RNRzZ2ZW1haEdRT0NBSU1xVkpTWGZyQ3NaM0dOczNYd2xyV01KdzZYQ3BGRER2SDExWllKNk1GR1hVX1dlQ2JF?oc=5",
+            "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPanNvUnd2OV9wNzZuZkNwRmYwaURZUG90ejJ6WEd0dUhNd3liU2xHeHBUZnJYa1gxMWNocEtOaEUzNFhUWDFWSmk2LUowVnprMHFvVm5vdlIxVVVlTkptVkE0RG9CZHNCemQtTUFqb3NyRHRsYkVHb2ZCOFZpZ09Qd3drNnMwZFlSTjJ1RmdfT1hNUE1zOVNCZUJadVFFMEdhMGlHV2xpbV9aQVlkaTF5cjZwWm1vbmdhZ25ESGJlWUw2ejhCSDNOQUNDUk5PcDM5aXhqSlRtclY1LUx1ckJWcTlZTnc5eW91THk2NDVyc1VlOTRxY2htTw?oc=5",
+            "https://news.google.com/rss/articles/CBMihgFBVV95cUxOc29Ib2VsTzJ3RXVQME90ZFh3X1hNX1NhR1Q5aDZBMjFoSHFJTDNKRWdSLVl4Sll6Q19sOUlyUVpEeERjZnAtUE5LYnZwQi1PN2FEcjUtb0ZiSVNrYXZSYVFwelBDMElteDFoWXRWdGJManUtZTN3Uk5SM3gtNFJtc0Y4VjUwdw?oc=5",
+            "https://news.google.com/rss/articles/CBMikAJBVV95cUxQRUZhNUhxSHhRU202MkI3amlRTVFJS0x5VzFHWDRfcERCaFVJNURFckR1N0h4YWFDeFphWC04UTJzOUhWeFVxWEtfWHFTeVNYRzVldWlZSXVDOHFBWVotMEowV0VhMnBGRk5xbzdqU3plZThfWXU2YzU2MTJfeDhldjhYWE1neHJyV2ZHZTVNS0NoRHdjck1sbXM5ZDFFMnBqUmVKNnNITVBXVVJ1ZGRyYXl3OUgwbkxtWXBQR2hxUXNnOE90VWZ1V3ZHTmIzZFpFTHdJZ1JUcmFSVnNQYlZ0MVRZRVNKeVRoQ1RnT1J3QWd1ZnE1SGNQek5NOElSeEhPOENXNFkyVV9UVGZtWjZQedIBlgJBVV95cUxNM0hWLThXOEJwMHhoc0hTLW5BWWxUdDlEMmFSZlhaVHh0aXZXa21EaVR3bXhRdmQtVm4zbEtqUDJSUXlBUlhhb1dGeHBYRllQTkMzc2dBUVE2OFJlSjlHNDJ2ak9KOXc2NHc5WWFKUlJTMThBM29QRVdFb1g1WTZSRG94MkM2X2ZpREFxVTRVbllkUUtsYUx2Snp6Y2xMeXVSUE5ITXdTdXhlUTVxWVJTQ2VibnVNSVZENERuU2tIcEZzcUg2eUY5Y2tIbTBudXdlMTMySDRCUFUtRVNrMjBUblVEUHVqSDE5amtSbVRUZmFhT29SUFRhdUIyOTF1TWdnN0VuN2JQcmtyeXphNWtkVGprd1FWdw?oc=5"
+          ]
+        },
+        {
+          "title": "AI spending doubts hammer Wall Street as Nvidia leads tech selloff",
+          "links": [
+            "https://www.investing.com/news/stock-market-news/us-stock-futures-flat-amid-cybersecurity-rate-hike-risks-payrolls-awaited-5065957"
+          ]
+        },
+        {
+          "title": "Sharp drops for Nvidia and other AI stocks wipe out Wall Street's gain for the week - Yakima Herald-Republic",
+          "links": [
+            "https://news.google.com/rss/articles/CBMilgJBVV95cUxOMjV1bWVPakU1Zno0SzY2VU9oa3I3RUJGX3FucVZDaHRPeUt6S1FrNEZDb0RrMlFJSllWdzVtY2RlSXNEX3dwM28tMm1tM0V5YkxsUXNkU0Y4Und0aTdpeGRWR3gwelByWXRCeUppbjdpMllpUThXNWVCLXdrMUNySG53dk9aMTJhS0hKdlROd0NId21Eb0JKMTI2a1NJYjRMMGltd191R29zcG91N2RES0QtU2lleUFTSnh3VEJiTzZ5bHRiZzVXT09ZRE1pWm5oQ244aTI2dUdzWGhVUjFob05YaWJucGZRaXJ0M3lBUk5tMFZqcmdCcUlfZDF0N1oydWRJdkdzV0FaR0ZxZUt6RFBGWTcyQdIBmwJBVV95cUxQRXhFZDdBb2tKVExWTmV4aXE2QnFzbXhEc3JDb3diUEZ1ZlBuNU93RnNvZ0k5MFBkQ29SS0EyX0c0eG00SGJla3MxU1VXcVp6UGlPYk9LeHdWM1lweVJFXy02Nm5HdkxBdEhMOGRlNzVPbzI0NVEwWEZDWFlJODVZbnVuVEhOQ0JrT1Zpdk51dVRxbE5Rekl6TC1wT25NazBDcUxEemlsbXY5MlJUNlMycFdnbzBWb2Myd3dVakhRb2FWQzdLWXZUUWIxOUhNT24tZ0puOVRVeHk4R1pOLVBSa3g1UExzX05BVFZDT1V0TzBUU2lHWkxBaW5TdnJlVXlVS2dXUDMtZjZKclZvcFMyNmxMeWF4OUlKMnNJ?oc=5"
+          ]
+        },
+        {
+          "title": "Should You Forget Nvidia and Buy These 3 AI Semiconductor Stocks Instead?",
+          "links": [
+            "https://news.google.com/rss/articles/CBMipwFBVV95cUxNQl9PZmhwMk93VWlES19mMjhSV0FzOVhlcGNrWXhqWTFWekIwUXhPbXNXOVZOMHFxeENPZFdPOUpoRUZJZEIwYWJZalktQjlTV1BYMzRJS3pwN09hWXJwWi03WHRTV1hLNTlDeEdLZ0NCSFFvSUZ5c205MjJIeGZNUnJ2bWtKZDItMk9jZVJUUmdBSThMRXpjNzJ2dnNHVDRJYTRFMGptMA?oc=5"
+          ]
+        },
+        {
+          "title": "Nvidia\u2019s chips helped train a Chinese satellite\u2019s AI. Then Iran used it to attack the U.S.",
+          "links": [
+            "https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html"
+          ]
+        },
+        {
+          "title": "AI stocks slide on OpenAI growth jitters. Plus, the latest on Salesforce",
+          "links": [
+            "https://www.cnbc.com/investingclub/2026/12/04/ai-stocks-slide-on-openai-growth-jitters-plus-the-latest-on-salesforce-.html"
+          ]
+        },
+        {
+          "title": "China-linked hackers used AI to breach US agencies, NYT reports",
+          "links": [
+            "https://www.investing.com/news/stock-market-news/anthropic-and-openai-systems-vulnerable-to-chinese-state-hackers-ft-reports-5067924"
+          ]
+        },
+        {
+          "title": "The AI Selloff Is a Bad Omen for the Rest of December",
+          "links": [
+            "https://finance.yahoo.com/m/66bfbded-3990-3d7b-8c9e-bf40b1e6b144/the-ai-selloff-is-a-bad-omen.html?.tsrc=rss"
+          ]
+        },
+        {
+          "title": "Dow Jones Futures: S&P 500 Breaks Support On OpenAI, Nvidia; Fed Rate Hike, 23-Hour Trading Ahead",
+          "links": [
+            "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures%3A-s%26p-500.html?.tsrc=rss"
+          ]
+        },
+        {
+          "title": "AI isn\u2019t coming for your job. It\u2019s creating new ones instead.",
+          "links": [
+            "https://www.marketwatch.com/story/ai-isnt-coming-for-your-job-its-creating-new-ones-instead-3727a2b3?mod=mw_rss_topstories"
+          ]
+        },
+        {
+          "title": "The cyber industry\u2019s 'open secret': AI attacks are overwhelming the firms meant to stop them",
+          "links": [
+            "https://www.cnbc.com/2026/12/03/ai-cybersecurity-post-quantum-encryption.html"
+          ]
+        },
+        {
+          "title": "Jensen Huang testimony shows national security commitment, Nvidia says",
+          "links": [
+            "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-national-security.html"
+          ]
+        },
+        {
+          "title": "Sen. Kevin Cramer says Nvidia CEO Jensen Huang is \u2018too cozy\u2019 with China",
+          "links": [
+            "https://www.cnbc.com/2026/12/04/kevin-cramer-jensen-huang-china-chip-risks.html"
+          ]
+        },
+        {
+          "title": "Analysis-As Huang falters before lawmakers, Nvidia board confronts governance test",
+          "links": [
+            "https://www.investing.com/news/stock-market-news/analysisas-huang-falters-before-lawmakers-nvidia-board-confronts-governance-test-5068067"
+          ]
+        },
+        {
+          "title": "Stock Market Today: Nasdaq Sinks As S&P 500 Breaks A Key Level; Nvidia, Taiwan Semi Tumble (Live Coverage)",
+          "links": [
+            "https://finance.yahoo.com/m/91f40ef0-23cf-382c-9745-f3879df453dd/stock-market-today%3A-nasdaq.html?.tsrc=rss"
+          ]
+        },
+        {
+          "title": "\u2018You sold out your country\u2019: Six takeaways from the Nvidia CEO\u2019s Senate hearing",
+          "links": [
+            "https://www.cnbc.com/2026/12/03/jensen-huang-senate-testimony-takeaways.html"
+          ]
+        },
+        {
+          "title": "U.S. economy loses 6,000 jobs in November, falling short of expectations",
+          "links": [
+            "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQNnZ5WHN6THV3R05ybjQzaWdQaUtaS3Z2VFNEbU1xVE5qQ0tKUFU5T2JPbkRUSXFhRTJWa3FWV0JfSWMzSFB5cVhPQ3lCNUxJd29FMDNTdTlMNVhycG82ejl2eDIxWDI1U2kxU21PT3JySm1uNTB2Ulg4MGtRT2g3X195ZW5LYTNSeDg5aEdWVlZjOXNYS0FnVE8xMGJXdDgzQTRseU9OaGdjSjNfR25YdjZySl9pYVlkamg2MGxyc1E5RGxNaHlERFBzOXR5VzJYdHBSeWw3MkY4SVNKbWZ1MA?oc=5",
+            "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNUVseW9tNi1PRWt6VGI5ZUdIZllEMktUSTUycTNmbnVOZ3FPTHFIMzBiUWQtaXphb3FzaFBpTkZGbmJ1MTlUZE5QMzBXLWlkajVrSnZZUU9WUFlXVHF3STlwbE9IZ0FBUUFmR1ZtUWtLOTljN3FMRDVGaXpsME1jRzVMM0JhRWt0OURKNVBvcmg0a3ItY2tyZkZyeXRNOEUxT0ZudA?oc=5",
+            "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTzgzZ3JnbUpfLVZFckdIcWVMbmhHQUVZTG1mbzFteWJOVXViOE9EWmhLWmlETDY0ckl0ZnFNa25SNmxmclYxRVVybklmeXhoNDRENFFLV19lWGM5VHl6cEpwN1dLbmlrY0NIWWtiQjFuU2hXMGF3YnRpd0NmV0F4a2dfTG1aYlMzUnBV?oc=5",
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE52OURtMGFOSnRsazU4R1I3NGN4VjFrdHJfT0VORlhlUW5CanpGTHdoVWtabDNIS1hKR3pCTzlOdnlIT1dTUWtud3lTeUFrUk01am1ROTZQeVZoLXgtbS0tZV9uT0dEZEdtZWhQbFhQU09QT3VRVS11X04wcVNaZlU?oc=5",
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTFBmVmFDQlNsQjhKX0IzZDI1bURsYTA0LXhNUW5OVE1tNFkzMG9qdzlkNm9NRk5vU2NQT01LdkVRQlAwMUxYUDRxWWFVWE1tRkdZZTVNaFRzTURmeHB2NGxkRC1BVFc0OTVBbkk0Ry03QUxHTVZFRHFXYTVBOG4yLVk?oc=5",
+            "https://news.google.com/rss/articles/CBMihAFBVV95cUxPYjBoZVRqclEzSDlYb3B1dFprRkdHSGZSOF9QcnNvUWJWVURGV1ZfMEdPcU5CNXNPNEZaUXpic202YTZDRVVob201NU1HdVpCTGdGMUNqTTA4TkV1Q0ZXci1DbEU1TUlkZ185UXBnVjJVRTRVNkExVDNzYVBBS3h1RzVUSjQ?oc=5",
+            "https://news.google.com/rss/articles/CBMigwFBVV95cUxOYW8wV0tvMDFWUnhkUEpwTUFwVTFzQldLZWdlbldLQmxkSDIwb3VRbkdZaE1jck1EakQ1VXB2UUoyX0NXV19VU3pJZlJSTDJRX0N5dEE5RjBEeFo3TkdnQ2l6MnRQZlRjT3Fsbm01M3hPa0QwZnA3UHNvZW5sQ0RzazlnVQ?oc=5",
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE1QMDZkUG5MVGVQNnI5bkRyWU9wdDJGaHFlc0YxYzQybC1FbVdGblNieHc0ZnhudGRNRHo2XzFlcXhZMDJvT2g0QmtRbjZSc29xR3RURDRZcVJGblFEcW04R1ltYlNZM2c1M1N5andNRldYTWNKYW5iRDB2d3JLbkU?oc=5",
+            "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVFlRcHlmZkxzd1RyTkVxZXZ2ZFJrbHBFRWRMbk00RjF0ZFNJM1BDajNkOGwyVks1QkFHaFdWVmxhRVVIODJiZU5WTVdYSWwtOW9ablo1VmRYZ1Vvd2NEMFFLanFRNE1UOFBQLVBETDJMWmFrNGtuQjVPSExOYU50dQ?oc=5",
+            "https://news.google.com/rss/articles/CBMif0FVX3lxTE00U3VpYlR4X09paGxpVmt0blRRS3A2WU03enlUVklnR2VQSDZrMUg4VjlJZHItcVFnS3pycHZJdjNwamNfdTBkTy1qN2RwZVloOFNWOWFDVjY1aTk2UU1ubWlpbUdBUVh2U3pKR09JR0VQdXhZUF9KSzZqZHUwMVk?oc=5"
+          ]
+        },
+        {
+          "title": "10-year Treasury yield slides after unexpected November decline in jobs",
+          "links": [
+            "https://www.cnbc.com/2026/12/04/treasury-yields-bonds-fed.html"
+          ]
+        },
+        {
+          "title": "Jobs market hits the brakes with 'shocking' 6,000 drop in November, clouding the picture for the Fed",
+          "links": [
+            "https://www.cnbc.com/2026/12/04/jobs-report-november-2026-.html"
+          ]
+        },
+        {
+          "title": "The winners and losers of November\u2019s job market, in 3 charts",
+          "links": [
+            "https://www.marketwatch.com/story/the-winners-and-losers-of-novembers-job-market-in-3-charts-e8d929e5?mod=mw_rss_topstories"
+          ]
+        },
+        {
+          "title": "Bitcoin drops below $50,000 for the first time in 2 years on fears AI will crack its encryption",
+          "links": [
+            "https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html",
+            "https://www.investing.com/news/cryptocurrency-news/bitcoin-slumps-to-28mth-low-as-ai-security-risks-rate-fears-weigh-5066163"
+          ]
+        },
+        {
+          "title": "AI jitters are giving this 'Victorian' market an edge over U.S. stocks this year",
+          "links": [
+            "https://www.cnbc.com/2026/12/04/ftse-100-ai-volatility-uk-stocks.html"
+          ]
+        },
+        {
+          "title": "Bitcoin Falls 10% In Selloff",
+          "links": [
+            "https://www.investing.com/news/cryptocurrency-news/bitcoin-falls-10-in-selloff-5068011"
+          ]
+        },
+        {
+          "title": "Bitcoin dips $50,000",
+          "links": [
+            "https://www.investing.com/news/cryptocurrency-news/bitcoin-dips-50000-432SI-5067818"
+          ]
+        },
+        {
+          "title": "Bitcoin pares losses, rebounding slightly after tumbling to lowest since Feb 2024",
+          "links": [
+            "https://www.investing.com/news/cryptocurrency-news/bitcoin-slides-to-56k-as-rate-hike-fears-quash-crypto-appetite-5063388"
+          ]
+        },
+        {
+          "title": "Standard Chartered warns of Bitcoin vulnerabilities, cuts forecasts through 2030",
+          "links": [
+            "https://www.investing.com/news/cryptocurrency-news/standard-chartered-warns-of-bitcoin-vulnerabilities-cuts-forecasts-through-2030-5067748"
+          ]
+        },
+        {
+          "title": "Could Bitcoin\u2019s biggest strength become its biggest weakness? BCA explains",
+          "links": [
+            "https://www.investing.com/news/cryptocurrency-news/could-bitcoins-biggest-strength-become-its-biggest-weakness-bca-explains-5067534"
+          ]
+        },
+        {
+          "title": "Stocks Had Their Worst November in 18 Years. Here's What History Says Will Happen Next.",
+          "links": [
+            "https://www.fool.com/investing/2026/12/04/stocks-worst-november-18-years-what-history-says-happen-next/?.tsrc=rss",
+            "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZUxHUDB6ZjZXZzk2MmhidTA3TldjdzU5TENsUDZ0RURDS0RmdXVDUmxXZ24xd202T0lnQ2lpTVo2bEYzRi1kQ3ZhallPSGxERGlWQjR1YUJIOXhCR3dyS1h2NkxqbGdxbWZWanQxaFZuWllFQ1ZuemNIZ09ETllzSUpKU1owYmw4cXctT0VXdXg1T2pDMEt5Rw?oc=5"
+          ]
+        },
+        {
+          "title": "Jensen Huang had high-level security clearance until November: Rep. Meeks",
+          "links": [
+            "https://www.cnbc.com/2026/12/04/jensen-huang-security-clearance-meeks-nvidia.html"
+          ]
+        },
+        {
+          "title": "Jensen Huang\u2019s brutal congressional hearing was just the start for Nvidia. Here\u2019s what comes next",
+          "links": [
+            "https://www.cnbc.com/2026/12/04/jensen-huang-hearing-nvidia-tech-download.html"
+          ]
+        },
+        {
+          "title": "World economy\u2019s \u2018buffers wearing thin\u2019 as OECD warns AI sell-off could hamper global growth",
+          "links": [
+            "https://www.cnbc.com/2026/12/04/oecd-growth-forecast-ai-sell-off.html"
+          ]
+        },
+        {
+          "title": "Update: AI Stock Sell-Off Drives Worst Nasdaq Composite Day in 2 Weeks",
+          "links": [
+            "https://finance.yahoo.com/markets/stocks/articles/ai-stock-sell-off-drives-214024795.html?.tsrc=rss"
+          ]
+        },
+        {
+          "title": "Business leaders warn AI boom could be leaving Black Americans behind",
+          "links": [
+            "https://www.cnbc.com/2026/12/04/ai-black-workers-jobs.html"
+          ]
+        },
+        {
+          "title": "The Stock Market Just Did This for Only the 13th Time in 56 Years. Here's What History Says Comes Next.",
+          "links": [
+            "https://www.fool.com/investing/2026/12/04/stock-market-did-this-13th-time-56-years-what-history-says-comes-next/?.tsrc=rss"
+          ]
+        },
+        {
+          "title": "Bitcoin sell-off tests Trump Media\u2019s new $200 million loan",
+          "links": [
+            "https://www.cnbc.com/2026/12/04/bitcoin-sell-off-tests-trump-media-new-200-million-loan.html"
+          ]
+        }
+      ],
+      "card": {
+        "hook": "\u0e2b\u0e38\u0e49\u0e19 AI \u0e23\u0e48\u0e27\u0e07\u0e41\u0e25\u0e30\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e14\u0e34\u0e48\u0e07\u0e2b\u0e25\u0e38\u0e14 50,000 \u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c",
+        "points": [
+          "\u0e2b\u0e38\u0e49\u0e19 AI \u0e14\u0e34\u0e48\u0e07\u0e25\u0e07\u0e2b\u0e25\u0e31\u0e07\u0e21\u0e35\u0e23\u0e32\u0e22\u0e07\u0e32\u0e19\u0e15\u0e31\u0e27\u0e40\u0e25\u0e02\u0e01\u0e32\u0e23\u0e40\u0e07\u0e34\u0e19 OpenAI",
+          "\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e2a\u0e2b\u0e23\u0e31\u0e10\u0e2f \u0e2a\u0e39\u0e0d\u0e40\u0e2a\u0e35\u0e22\u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e07\u0e32\u0e19 6,000 \u0e15\u0e33\u0e41\u0e2b\u0e19\u0e48\u0e07\u0e43\u0e19\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19",
+          "\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e23\u0e48\u0e27\u0e07\u0e2b\u0e25\u0e38\u0e14 50,000 \u0e14\u0e2d\u0e25\u0e25\u0e32\u0e23\u0e4c\u0e04\u0e23\u0e31\u0e49\u0e07\u0e41\u0e23\u0e01\u0e43\u0e19\u0e23\u0e2d\u0e1a 2 \u0e1b\u0e35",
+          "\u0e14\u0e31\u0e0a\u0e19\u0e35 S&P 500 \u0e17\u0e33\u0e2a\u0e16\u0e34\u0e15\u0e34\u0e40\u0e14\u0e37\u0e2d\u0e19\u0e1e\u0e24\u0e28\u0e08\u0e34\u0e01\u0e32\u0e22\u0e19\u0e41\u0e22\u0e48\u0e17\u0e35\u0e48\u0e2a\u0e38\u0e14\u0e43\u0e19\u0e23\u0e2d\u0e1a 18 \u0e1b\u0e35",
+          "\u0e0b\u0e35\u0e2d\u0e35\u0e42\u0e2d Nvidia \u0e40\u0e1c\u0e0a\u0e34\u0e0d\u0e01\u0e32\u0e23\u0e44\u0e15\u0e48\u0e2a\u0e27\u0e19\u0e08\u0e32\u0e01\u0e2a\u0e20\u0e32\u0e04\u0e2d\u0e07\u0e40\u0e01\u0e23\u0e2a",
+          "OECD \u0e40\u0e15\u0e37\u0e2d\u0e19\u0e04\u0e27\u0e32\u0e21\u0e40\u0e2a\u0e35\u0e48\u0e22\u0e07\u0e40\u0e28\u0e23\u0e29\u0e10\u0e01\u0e34\u0e08\u0e42\u0e25\u0e01\u0e41\u0e25\u0e30\u0e15\u0e25\u0e32\u0e14\u0e2b\u0e38\u0e49\u0e19",
+          "\u0e14\u0e31\u0e0a\u0e19\u0e35 S&P 500 \u0e40\u0e04\u0e22\u0e23\u0e48\u0e27\u0e07\u0e41\u0e23\u0e07\u0e23\u0e30\u0e14\u0e31\u0e1a\u0e19\u0e35\u0e49\u0e40\u0e1e\u0e35\u0e22\u0e07 13 \u0e04\u0e23\u0e31\u0e49\u0e07\u0e43\u0e19\u0e23\u0e2d\u0e1a 56 \u0e1b\u0e35",
+          "\u0e23\u0e32\u0e04\u0e32\u0e1a\u0e34\u0e15\u0e04\u0e2d\u0e22\u0e19\u0e4c\u0e17\u0e35\u0e48\u0e25\u0e14\u0e25\u0e07\u0e01\u0e23\u0e30\u0e17\u0e1a\u0e40\u0e07\u0e34\u0e19\u0e01\u0e39\u0e49\u0e02\u0e2d\u0e07 Trump Media"
+        ],
+        "sources": "\u0e17\u0e35\u0e48\u0e21\u0e32: MarketWatch, Idaho State Journal, The Business Journal"
+      }
+    }
+  }
 }
