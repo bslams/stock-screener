@@ -220,8 +220,8 @@ ASIA_SCMP_RSS = _get("ASIA_SCMP_RSS", "https://www.scmp.com/rss/92/feed")  # SCM
 ASIA_GOOGLE_RSS = _get(
     "ASIA_GOOGLE_RSS",
     "https://news.google.com/rss/search?q=(%22Asian+markets%22+OR+%22Asian+shares%22+OR+Nikkei"
-    "+OR+%22Hang+Seng%22+OR+%22China+stocks%22+OR+Kospi+OR+%22Bank+of+Japan%22+OR+PBOC+OR+yuan"
-    "+OR+%22Bank+of+Thailand%22+OR+%22Thai+baht%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "+OR+%22Hang+Seng%22+OR+%22China+stocks%22+OR+Kospi+OR+%22Bank+of+Japan%22+OR+PBOC+OR+yuan)"
+    "+when:1d&hl=en-US&gl=US&ceid=US:en",
 )
 EUROPE_CNBC_RSS = _get("EUROPE_CNBC_RSS", "https://www.cnbc.com/id/19794221/device/rss/rss.html")
 # Reuters market news (mostly Europe, some Asia / global; the AI drops the US ones)
@@ -237,6 +237,33 @@ EUROPE_GOOGLE_RSS = _get(
     "https://news.google.com/rss/search?q=(%22European+stocks%22+OR+%22European+shares%22"
     "+OR+%22Stoxx+600%22+OR+%22FTSE+100%22+OR+%22DAX+index%22+OR+ECB+OR+%22Bank+of+England%22"
     "+OR+%22euro+zone%22)+when:1d&hl=en-US&gl=US&ceid=US:en",
+)
+# Thai stock market news post (jobs/fb_post.py --region th; .github/workflows/th_post.yml,
+# Monday to Friday 09:30 Thai time via QStash, before the SET opens; skipped on SET holidays
+# in jobs/th_calendar.json): the TH_POINTS biggest Thailand stories for SET investors, from
+# English-language Thai news feeds (the AI writes the post in Thai; English headlines keep the
+# ranking and the repeat check working). Thailand stories are left out of the 17:30 post.
+TH_SERIES = _get("TH_SERIES", "ข่าวการลงทุนไทย")  # Thai for "Thai investment news"
+TH_TAGS = _get("TH_TAGS", "#ข่าวหุ้นไทย #หุ้นไทย #ตลาดหุ้นไทย #SET #ThaiStocks")
+TH_THREADS_TOPIC = _get("TH_THREADS_TOPIC", "หุ้นไทย")  # Thai for "Thai stocks"
+TH_POINTS = _get_int("TH_POINTS", 6)  # news in the post (the 07:30 / 17:30 posts: AI_SOCIAL_POINTS)
+TH_LOOKBACK_HOURS = _get_int("TH_LOOKBACK_HOURS", 20)  # 09:30 back to the SET's close; Monday +48
+TH_STORIES = _get_int("TH_STORIES", 25)  # top stories the AI picks the post's points from
+TH_PER_SOURCE = _get_int("TH_PER_SOURCE", 15)  # most popular stories taken from each feed
+TH_BANGKOKPOST_RSS = _get("TH_BANGKOKPOST_RSS", "https://www.bangkokpost.com/rss/data/business.xml")
+TH_KAOHOON_RSS = _get("TH_KAOHOON_RSS", "https://www.kaohooninternational.com/feed")
+TH_TBN_RSS = _get("TH_TBN_RSS", "https://www.thailand-business-news.com/feed")  # Thailand Business News
+TH_NATION_RSS = _get(
+    "TH_NATION_RSS",
+    "https://news.google.com/rss/search?q=site:nationthailand.com+(business+OR+economy+OR+SET"
+    "+OR+baht+OR+stocks+OR+shares)+when:1d&hl=en-US&gl=US&ceid=US:en",
+)
+TH_GOOGLE_RSS = _get(
+    "TH_GOOGLE_RSS",
+    "https://news.google.com/rss/search?q=(%22SET+index%22+OR+%22Thai+stocks%22+OR+%22Thai+shares%22"
+    "+OR+%22Stock+Exchange+of+Thailand%22+OR+%22Bank+of+Thailand%22+OR+%22Thai+baht%22"
+    "+OR+%22Thai+economy%22+OR+%22Thai+government%22+OR+%22Thai+exports%22)+when:1d"
+    "&hl=en-US&gl=US&ceid=US:en",
 )
 
 # On-demand stock post (jobs/stock_post.py --ticker X): one stock's price chart,

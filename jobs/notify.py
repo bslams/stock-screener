@@ -935,7 +935,8 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None,
         if same:
             if cat != "stocks" and same["category"] == "stocks":
                 same["category"] = cat
-            if source and source not in same["sources"]:
+            # one outlet in other letter case ("kaohoon international" from Google News)
+            if source and source.lower() not in [s.lower() for s in same["sources"]]:
                 same["sources"].append(source)
             if it.get("link") and it["link"] not in same["links"]:
                 same["links"].append(it["link"])

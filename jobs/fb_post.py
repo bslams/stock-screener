@@ -29,7 +29,11 @@ The 07:30 post is US news only (news.US_FEEDS from the last
 NEWS_POST_LOOKBACK_HOURS). With --region asia it makes the Asia + Europe post
 instead (17:30 Thai time, .github/workflows/asia_post.yml): news.ASIA_FEEDS from
 the last ASIA_LOOKBACK_HOURS, the same layout under its own series line
-(ASIA_SERIES), so the two posts don't block each other.
+(ASIA_SERIES), so the two posts don't block each other. With --region th it makes
+the Thai stock market post (Monday to Friday 09:30 Thai time, before the SET opens,
+.github/workflows/th_post.yml): news.TH_FEEDS from the last TH_LOOKBACK_HOURS
+(Monday: +48 for the weekend), TH_POINTS stories under TH_SERIES; skipped on
+weekends and SET holidays (jobs/th_calendar.json) unless --force.
 No repeats: the stories of the news posts of the last 48 hours (kept in Upstash
 Redis, jobs/news_rank.py) are removed before ranking, and the AI is also given
 the points of those posts on the Page so it doesn't pick the same events in
@@ -41,8 +45,10 @@ Usage:
     python -m jobs.fb_post --dry-run  # fetch news, write the post, only print it
     python -m jobs.fb_post --force    # publish even if today's post is already up
     python -m jobs.fb_post --region asia [--dry-run]  # the Asia + Europe post
+    python -m jobs.fb_post --region th [--dry-run]    # the Thai stock market post
 """
 import argparse
+import json
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -94,12 +100,12 @@ def _fb_todays_post(date_line: str, day=None, limit: int = 10) -> Optional[str]:
 
 
 def recent_points(hours: int = 48) -> List[str]:
-    """The numbered points ("1️⃣ ...") of the 07:30 and 17:30 posts on the Page
-    in the last `hours` (empty when Facebook isn't set or on an error)."""
+    """The numbered points ("1️⃣ ...") of the 07:30, 09:30 and 17:30 posts on
+    the Page in the last `hours` (empty when Facebook isn't set or on an error)."""
     if not (config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN):
         return []
     from .ai_news import _NUM_EMOJI
-    series = [s for s in (config.AI_SOCIAL_SERIES, config.ASIA_SERIES) if s]
+    series = [s for s in (config.AI_SOCIAL_SERIES, config.ASIA_SERIES, config.TH_SERIES) if s]
     since = datetime.now(timezone.utc) - timedelta(hours=hours)
     try:
         r = requests.get("{}/{}/posts".format(GRAPH_URL, config.FACEBOOK_PAGE_ID),
@@ -282,12 +288,19 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="only print the post")
     ap.add_argument("--force", action="store_true",
                     help="post even if today's post is already up")
-    ap.add_argument("--region", choices=["asia"],
-                    help="the regional post instead of the 07:30 one: asia = Asia + Europe (17:30)")
+    ap.add_argument("--region", choices=["asia", "th"],
+                    help="the regional post instead of the 07:30 one: asia = Asia + Europe "
+                         "(17:30), th = the Thai stock market (09:30)")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
-    from . import ai_news, news as news_job, news_rank
+    from . import ai_news, news_rank
+    if args.region == "th" and not args.force:
+        closed = set_closed(datetime.now(timezone(timedelta(hours=7))).date())
+        if closed:
+            print("[fb_post] the SET is closed today ({}); no Thai post. "
+                  "Use --force to post anyway.".format(closed))
+            return 0
     todo, failed = [], False
     if not args.dry_run:
         # before the slow news fetch + AI call
@@ -296,14 +309,7 @@ def main(argv=None) -> int:
             print("[fb_post] nothing to post")
             return 1 if failed else 0
 
-    print("[fb_post] fetching the {} news...".format("Asia + Europe" if args.region else "US"))
-    if args.region == "asia":
-        news = news_job.gather_news(news_job.ASIA_FEEDS, config.ASIA_LOOKBACK_HOURS,
-                                    config.ASIA_PER_SOURCE)
-    else:
-        news = news_job.gather_news(news_job.US_FEEDS, config.NEWS_POST_LOOKBACK_HOURS)
-    print("[fb_post] news: " + ", ".join(
-        "{} {}".format(s["source"], len(s["items"])) for s in news["sections"]))
+    news = fetch_news(args.region)
     # no other region's news, nothing our last posts had
     done = news_rank.posted()
     dropped = news_rank.drop(news, args.region, done)
@@ -333,6 +339,46 @@ def main(argv=None) -> int:
     if posted:
         news_rank.remember(social.get("picked") or [], args.region)
     return 1 if failed else 0
+
+
+def fetch_news(region: Optional[str]) -> dict:
+    """The news of the post's feeds (US, or the region's), from its lookback."""
+    from . import news as news_job
+    print("[fb_post] fetching the {} news...".format(
+        {"asia": "Asia + Europe", "th": "Thai stock market"}.get(region, "US")))
+    if region == "asia":
+        news = news_job.gather_news(news_job.ASIA_FEEDS, config.ASIA_LOOKBACK_HOURS,
+                                    config.ASIA_PER_SOURCE)
+    elif region == "th":
+        news = news_job.gather_news(news_job.TH_FEEDS, th_lookback(), config.TH_PER_SOURCE)
+    else:
+        news = news_job.gather_news(news_job.US_FEEDS, config.NEWS_POST_LOOKBACK_HOURS)
+    print("[fb_post] news: " + ", ".join(
+        "{} {}".format(s["source"], len(s["items"])) for s in news["sections"]))
+    return news
+
+
+def set_closed(day) -> Optional[str]:
+    """Why the SET is closed on `day` (a weekend or a holiday in
+    jobs/th_calendar.json), else None. An unreadable calendar counts as open."""
+    if day.weekday() >= 5:
+        return "weekend"
+    try:
+        events = json.loads(config.TH_CALENDAR_JSON.read_text(encoding="utf-8")).get("events") or []
+    except (OSError, ValueError) as exc:
+        print("[fb_post] can't read {} ({}); holidays not checked".format(
+            config.TH_CALENDAR_JSON.name, exc))
+        return None
+    for e in events:
+        if e.get("kind") == "holiday" and e.get("date") == day.isoformat():
+            return e.get("title") or "holiday"
+    return None
+
+
+def th_lookback() -> int:
+    """Hours of news for the Thai post: TH_LOOKBACK_HOURS, plus the weekend on Monday."""
+    monday = datetime.now(timezone(timedelta(hours=7))).weekday() == 0
+    return config.TH_LOOKBACK_HOURS + (48 if monday else 0)
 
 
 def news_card(card: dict, region: Optional[str] = None) -> Optional[Path]:

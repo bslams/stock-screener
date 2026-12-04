@@ -68,8 +68,9 @@ jobs:
           AI_SOCIAL_POINTS: ${{ vars.AI_SOCIAL_POINTS }}
           AI_SOCIAL_TAGS: ${{ vars.AI_SOCIAL_TAGS }}
           AI_SOCIAL_SERIES: ${{ vars.AI_SOCIAL_SERIES }}
-          # the 17:30 series name (its points on the Page count as already posted)
+          # the 17:30 and 09:30 series names (their points on the Page count as already posted)
           ASIA_SERIES: ${{ vars.ASIA_SERIES }}
+          TH_SERIES: ${{ vars.TH_SERIES }}
           NEWS_MIN_WORLD: ${{ vars.NEWS_MIN_WORLD }}
           NEWS_MIN_CRYPTO: ${{ vars.NEWS_MIN_CRYPTO }}
           NEWS_POST_LOOKBACK_HOURS: ${{ vars.NEWS_POST_LOOKBACK_HOURS }}

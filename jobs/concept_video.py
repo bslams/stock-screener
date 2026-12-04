@@ -9,7 +9,9 @@ model, then the next model):
   1. the concept's name, the headline and why it is timely this week;
   2. what it is;
   3. how it works (up to 3 points);
-  4. this week's real numbers (up to 4 boxes), spoken as the post's worked example;
+  4. this week's real numbers (up to 4 boxes), spoken as the post's worked example; for a concept with a
+     comparison (jobs/concept_compare.py) the comparison instead (the formula, bars, the result, a note),
+     right after slide 2;
   5. what it means for Thai investors;
   6. the closing line (follow the Page, not investment advice), then the logo card.
 The spoken texts are the post's own (each number checked against the data when the post was written), so the
@@ -48,7 +50,9 @@ from .movers_post import _tags
 WHO = "concept_video"
 _ICON = "\U0001f3ac"                                                  # clapper board
 _TH_HEAD = {"what": "คืออะไร", "how": "ทำงานอย่างไร",                 # "what it is", "how it works"
-            "data": "ตัวเลขล่าสุด", "for_us": "สำคัญอย่างไรกับนักลงทุนไทย"}  # "the latest numbers", "for Thai investors"
+            "data": "ตัวเลขล่าสุด", "for_us": "สำคัญอย่างไรกับนักลงทุนไทย",  # "the latest numbers", "for Thai investors"
+            "compare": "เทียบกันด้วยตัวเลขล่าสุด",                         # "compared, with the latest numbers"
+            "worked": "ตัวอย่างการคำนวณ"}                                  # "a worked example" (made-up numbers)
 _TH_WHY = "ทำไมสัปดาห์นี้"                                             # "why this week"
 _TH_FOLLOW = "กดติดตาม ลงทุนยังไง"                                     # "follow ลงทุนยังไง"
 _TH_FOLLOW_SUB = "อธิบายกลไกการลงทุนสัปดาห์ละหนึ่งเรื่อง ด้วยตัวเลขจริง"     # "one investing mechanism a week, real numbers"
@@ -64,8 +68,11 @@ _MAX_HOW, _MAX_DATA = 3, 4
 
 
 def _spoken(s: str) -> str:
-    """A line as it is read aloud: "%", "$" and "bp" in words."""
+    """A line as it is read aloud: "%", "$", "bp" and the comparison's math signs in words."""
     s = re.sub(r"([+-]?\d[\d.,]*)\s*bp\b", r"\1 เบสิสพอยต์", s)
+    for sign, word in (("÷", " หารด้วย "), ("×", " คูณ "), ("√", " รากที่สองของ "), ("±", " บวกลบ "),
+                       ("≈", " ประมาณ "), ("^", " ยกกำลัง "), ("→", " เป็น ")):
+        s = s.replace(sign, word)
     return hvv._spoken(s)
 
 
@@ -100,6 +107,15 @@ def script(parts: Dict) -> List[Dict]:
         slides.append({"kind": "data", "boxes": boxes, "say": say, "show": clean(parts.get("example"))})
     if parts.get("for_us"):
         slides.append({"kind": "for_us", "say": clean(parts["for_us"])})
+    cmp = parts.get("compare")
+    if cmp:   # the comparison is the point: right after the definition, on its own layout
+        data = [s for s in slides if s["kind"] == "data"]
+        if data:
+            data[0]["compare"] = cmp
+            if not clean(parts.get("example")):   # no example from the AI: read out the result box
+                data[0]["say"] = " ".join(clean(x) for x in (cmp.get("show") or {}).get("result") or [] if x)
+            slides.remove(data[0])
+            slides.insert(next((i + 1 for i, s in enumerate(slides) if s["kind"] == "what"), 1), data[0])
     for s in slides:
         if s["kind"] in ("what", "for_us"):
             s.setdefault("show", s["say"])   # the screen shows the post's wording, the voice reads "%" in words
@@ -128,7 +144,50 @@ _CSS = """
 .bx small{display:block;font-size:27px;color:#9fb4e6;margin-top:4px}
 .ex{margin-top:26px;font-size:VAR_EX;line-height:1.45;color:#e8eeff}
 .end{font-size:56px;font-weight:700;line-height:1.3}
+.fx{margin-top:34px;background:rgba(255,255,255,.07);border-radius:22px;padding:22px 30px;font-size:32px;
+  color:#c6d3f5;line-height:1.4}
+.fx b{display:block;font-size:54px;color:#fff;margin-top:6px}
+.cb{margin-top:26px}
+.cb span{display:block;font-size:32px;color:#c6d3f5;line-height:1.35}
+.cb .row{display:flex;align-items:center;gap:22px;margin-top:10px}
+.cb .bar{height:78px;border-radius:14px;background:#5b6f9e}
+.cb .bar.on{background:#ffd43b}
+.cb .bar.neg{background:#ff6b6b}
+.cb b{font-size:60px;font-weight:700;white-space:nowrap}
+.gap{margin-top:40px;border:3px solid #ffd43b;border-radius:24px;padding:22px 30px}
+.gap i{font-style:normal;display:block;font-size:30px;color:#c6d3f5}
+.gap b{display:block;font-size:64px;color:#ffd43b;line-height:1.2}
+.gap span{display:block;font-size:36px;font-weight:600;line-height:1.35;margin-top:4px}
+.even{margin-top:30px;font-size:32px;color:#c6d3f5;line-height:1.4}
+.even b{color:#fff}
 """
+
+
+def _compare_html(cmp: Dict) -> str:
+    """The comparison (jobs/concept_compare.py "show"): the formula, the values as bars on one scale (negative
+    ones red, the one that matters yellow), the result box and a note."""
+    e, sh = html.escape, cmp.get("show") or {}
+    out = ""
+    if sh.get("formula"):
+        label, big = sh["formula"]
+        size = qv._size(len(big), [(20, "54px"), (30, "44px"), (40, "38px")], "32px")
+        out += '<div class="fx">{}<b style="font-size:{}">{}</b></div>'.format(e(label), size, e(big))
+    bars = sh.get("bars") or []
+    top = max((abs(b["num"]) for b in bars), default=0) or 1
+    for b in bars:
+        cls = "neg" if b["num"] < 0 else ("on" if b.get("on") else "")
+        out += ('<div class="cb"><span>{}</span><div class="row"><div class="bar {}" style="width:{:.0f}%"></div>'
+                '<b style="font-size:{}">{}</b></div></div>').format(
+            e(b["name"]), cls, max(3, 100 * abs(b["num"]) / top * 0.55),
+            qv._size(len(b["value"]), [(8, "60px"), (11, "50px")], "42px"), e(b["value"]))
+    if sh.get("result"):
+        label, big, sub = (list(sh["result"]) + ["", "", ""])[:3]
+        size = qv._size(len(big), [(14, "64px"), (22, "52px")], "44px")
+        out += '<div class="gap"><i>{}</i><b style="font-size:{}">{}</b>{}</div>'.format(
+            e(label), size, e(big), "<span>{}</span>".format(e(sub)) if sub else "")
+    if sh.get("note"):
+        out += '<div class="even">{}</div>'.format(e(sh["note"]))
+    return out
 
 
 def _page(slide: Dict, parts: Dict, i: int, n: int) -> str:
@@ -154,8 +213,12 @@ def _page(slide: Dict, parts: Dict, i: int, n: int) -> str:
     elif slide["kind"] == "how":
         body = '<div class="pill">{}</div>{}'.format(_TH_HEAD["how"], "".join(
             '<div class="pt"><i>{}</i><span>{}</span></div>'.format(k, e(p)) for k, p in enumerate(slide["points"], 1)))
+    elif slide["kind"] == "data" and slide.get("compare"):
+        body = '<div class="pill">{}</div>{}'.format(
+            _TH_HEAD["compare"] if slide["compare"].get("live", True) else _TH_HEAD["worked"],
+            _compare_html(slide["compare"]))
     elif slide["kind"] == "data":
-        boxes = "".join('<div class="bx"><span>{}</span><b>{}</b>{}</div>'.format(
+        boxes ="".join('<div class="bx"><span>{}</span><b>{}</b>{}</div>'.format(
             e(a), e(b), "<small>{}</small>".format(e(x)) if x else "") for a, b, x in slide["boxes"])
         body = '<div class="pill">{}</div>{}{}'.format(
             _TH_HEAD["data"], boxes, '<div class="ex">{}</div>'.format(e(slide["show"])) if slide.get("show") else "")

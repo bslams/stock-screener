@@ -135,6 +135,16 @@ ASIA_FEEDS = [
     ("Google News Europe", config.EUROPE_GOOGLE_RSS),
 ]
 
+# Feeds of the Thai stock market post (jobs/fb_post.py --region th, 09:30 Thai time).
+# English-language, so the ranking and repeat check (word based) work on them.
+TH_FEEDS = [
+    ("Bangkok Post", config.TH_BANGKOKPOST_RSS),
+    ("Kaohoon International", config.TH_KAOHOON_RSS),
+    ("Thailand Business News", config.TH_TBN_RSS),
+    ("Google News Nation", config.TH_NATION_RSS),
+    ("Google News Thailand", config.TH_GOOGLE_RSS),
+]
+
 # Alternate feed per source, used when the primary returns no items.
 FEED_FALLBACKS = {
     "Yahoo Finance": config.YAHOO_FALLBACK_RSS,

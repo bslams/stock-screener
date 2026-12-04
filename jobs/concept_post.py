@@ -22,7 +22,11 @@ the concept is timely ("📌 ทำไมสัปดาห์นี้: ...", w
 
 The numbers: this week's values of the concept's markets (data/markets.json: the level, the week's and the
 year's change), the P/E, P/BV and dividend yield of its indexes (data/markets_valuation.json) and, for some,
-10 years of history (Yahoo Finance: the average, the low and the high). Gemini explains the concept (what it
+10 years of history (Yahoo Finance: the average, the low and the high). For the concepts with a "compare"
+(jobs/concept_compare.py: earnings yield vs bonds, P/E and P/BV of two markets, dividends, a bond's price move,
+the yield curve, a foreign return in baht, the VIX's range, fees) the code works out the comparison that is the
+point of the example; the post shows only its steps, and the AI walks through them (the other numbers are its
+background). Gemini explains the concept (what it
 is, how it works, a worked example with these numbers, a common misreading, what it means for Thai investors)
 in the tone of a professional research note; a line with a number that isn't in the data is dropped. No
 advice, no single stocks or funds. Without Gemini nothing is posted.
@@ -44,6 +48,7 @@ import pandas as pd
 import requests
 
 from . import ai_news as ai, config, fb_post, post_card, redis_store
+from . import concept_compare as cc
 from . import house_view_post as hv
 from . import outlook_post as op
 from . import proof_post as pp
@@ -67,6 +72,7 @@ _TH_WHY = "\U0001f4cc ทำไมสัปดาห์นี้"               
 _TH_WHAT = "\U0001f50e คืออะไร"                           # "what it is"
 _TH_HOW = "⚙️ ทำงานอย่างไร"                           # "how it works"
 _TH_DATA = "\U0001f4ca ตัวอย่างจากตัวเลขล่าสุด"            # "an example with the latest numbers"
+_TH_WORKED = "\U0001f4ca ตัวอย่างการคำนวณ"                  # "a worked example" (made-up numbers)
 _TH_MISREAD = "\U0001f9d0 เข้าใจผิดบ่อย"                  # "a common misreading"
 _TH_FOR_US = "\U0001f4a1 สำคัญอย่างไรกับนักลงทุนไทย"        # "why it matters for Thai investors"
 _TH_FOLLOW = "ติดตามเพจไว้ ทุกสัปดาห์เราอธิบายกลไกการลงทุนหนึ่งเรื่องด้วยตัวเลขจริง"
@@ -77,35 +83,56 @@ _TH_NEWS = "ข่าวเรื่อง \"{}\" จาก {} สำนัก�
 
 CONCEPT_PROMPT = """You write a social media post for Thai investors who want to understand how markets work:
 one investing concept explained, in the tone of a professional research note by the strategy team of a Thai
-securities firm: precise, measured, clear, with cause and effect made explicit. It teaches; it never advises.
+securities firm: precise, measured, with cause and effect made explicit. It teaches; it never advises.
+It must be understood at first reading by an investor who has never met the concept: short sentences, one idea
+per sentence, each technical term explained in plain words the first time, no chains of jargon. Everything in
+the post serves one point: what the concept shows this week, with this week's numbers.
 CONCEPT: {en} ({th})
 WHAT TO EXPLAIN: {about}
 WHY THIS WEEK: {why}
-DATA (this week's real numbers):
+DATA (this week's real numbers, background):
 {data}
-Return JSON only:
-{{"headline": "a Thai headline of at most 90 characters that makes the reader want to understand the concept",
-  "what": "2-3 Thai sentences: what it is, defined precisely in plain words",
-  "how": ["3 or 4 points, each 1-2 Thai sentences: how it works, the mechanism and cause and effect, each about a
-           different aspect"],
-  "example": "2-3 Thai sentences: read this week's DATA through the concept, a worked example using the DATA
-              numbers (only those); if DATA is empty, a simple worked example with round numbers (100 บาท, 1%)",
+{compare}Return JSON only:
+{{"headline": "a Thai headline of at most 90 characters that states this week's finding (with its key number
+               when there is a COMPARISON) and makes the reader want to understand the concept",
+  "what": "2 short Thai sentences: what it is, defined precisely in plain words (with its formula, if it has one)",
+  "how": ["{how}"],
+  "example": "{example}",
   "misread": "1-2 Thai sentences: a common misreading or a limit of the concept",
   "for_us": "2-3 Thai sentences: why it matters to an investor in Thailand (the baht, Thai rates and markets,
              foreign investment funds); no buy or sell advice, no named stocks or funds, no market timing",
-  "card": ["3 or 4 key takeaways for the image, each at most 55 characters of Thai"],
+  "card": ["3 or 4 key takeaways for the image, each at most 55 characters of Thai; with a COMPARISON, the first
+           one states it with its numbers"],
   "question": "one Thai question for discussion, answerable in a few words, about the reader's own understanding",
   "hashtags": ["1 or 2 Thai hashtags, no spaces"],
   "hashtags_en": ["1 or 2 English hashtags, no spaces"]}}
-Numbers: use only numbers that appear in DATA or WHY THIS WEEK, copied exactly (same rounding, same sign), or
-round example numbers in "example" when DATA is empty; no forecasts, no targets. Never name a single company,
+Numbers: use only numbers that appear in DATA, COMPARISON or WHY THIS WEEK, copied exactly (same rounding, same
+sign), or round example numbers in "example" when DATA is empty; never compute a number of your own; no
+forecasts, no targets. Never name a single company,
 stock, fund or fund manager; index names (S&P 500, SET) and central banks are fine. No "buy", "sell", "should
 invest". Thai style: formal written Thai of a professional research note, complete and well-linked sentences,
 standard Thai financial terms, English terms in brackets the first time where Thai investors use them (P/E,
 Fed, CPI); no slang, no filler ("นั่นเอง", "ก็คือ"), no hype, no exclamation marks, no emoji; don't address the
-reader ("ท่าน", "คุณ") except in "question". No numbers written as words ("สองเท่า", "ครึ่งหนึ่ง"). Check the
+reader ("ท่าน", "คุณ") except in "question". No numbers written as words ("สองเท่า", "ครึ่งหนึ่ง", "หนึ่งปี", "สิบปี"):
+digits always ("1 ปี", "10 ปี"). Check the
 spelling and the choice of every Thai word: only real, standard Thai words.
 """
+# with a comparison (jobs/concept_compare.py): the worked example walks through it; without: reads the DATA
+_COMPARE_BLOCK = """COMPARISON (worked out from the DATA, step by step, in the post's own Thai: the heart of the post):
+{}
+The same in English, for its meaning only (never copy its English words into the Thai text):
+{}
+"""
+_EXAMPLE_COMPARE = ("3-4 short Thai sentences walking the reader through COMPARISON step by step, in its order, "
+                    "saying in plain words what each result means for the reader this week, up to its last step; "
+                    "COMPARISON's numbers only, copied exactly")
+_HOW_COMPARE = ("3 points, each 1 short Thai sentence: the mechanism behind COMPARISON, in cause and effect (why "
+                "the two numbers are compared, what makes the result bigger or smaller, how prices or returns "
+                "adjust), each about a different aspect")
+_HOW_PLAIN = ("3 points, each 1 short Thai sentence: how it works, the mechanism and cause and effect, each about a "
+              "different aspect")
+_EXAMPLE_PLAIN = ("2-3 Thai sentences: read this week's DATA through the concept, a worked example using the DATA "
+                  "numbers (only those); if DATA is empty, a simple worked example with round numbers (100 บาท, 1%)")
 
 
 # --- the concepts ----------------------------------------------------------------------
@@ -358,18 +385,26 @@ def _line(s, allowed: set, what: str) -> str:
     return s
 
 
-def ask_ai(c: Dict, why: List[str], th: List[str], en: List[str]) -> Optional[Dict]:
-    """The AI's explanation, every line checked, or None (no key / no usable answer in 2 attempts)."""
+def ask_ai(c: Dict, why: List[str], th: List[str], en: List[str], cmp: Optional[Dict] = None) -> Optional[Dict]:
+    """The AI's explanation, every line checked, or None (no key / no usable answer in 2 attempts). `cmp`: the
+    comparison (jobs/concept_compare.py), which the worked example must walk through: given in Thai (the post's
+    own wording, so the AI doesn't copy English phrases into Thai text), with the English as a reference."""
     key = config.GEMINI_API_KEY
     if not key:
         print("[{}] GEMINI_API_KEY not set".format(WHO))
         return None
+    cmp_th, cmp_en = (cmp or {}).get("th") or [], (cmp or {}).get("en") or []
     why_text = "; ".join(why) or "(a concept of the regular rotation)"
-    allowed = hv._numbers(" ".join(th + en + why))
+    allowed = hv._numbers(" ".join(th + en + cmp_th + cmp_en + why))
+    block = _COMPARE_BLOCK.format("\n".join("- " + x for x in cmp_th),
+                                  "\n".join("- " + x for x in cmp_en)) if cmp_th else ""
     prompt = CONCEPT_PROMPT.format(en=c["en"], th=c["th"], about=c["about"], why=why_text,
-                                   data="\n".join("- " + x for x in en) or "(none)")
-    # with no data, the worked example may use round numbers of its own
-    loose = allowed | ({"100", "1000", "10", "1", "5", "50", "20", "2", "3"} if not en else set())
+                                   data="\n".join("- " + x for x in en) or "(none)", compare=block,
+                                   example=_EXAMPLE_COMPARE if cmp_th else _EXAMPLE_PLAIN,
+                                   how=_HOW_COMPARE if cmp_th else _HOW_PLAIN)
+    # with no data, the worked example may use round numbers of its own; the comparison may be told per 100
+    loose = allowed | ({"100", "1000", "10", "1", "5", "50", "20", "2", "3"} if not (en or cmp_th) else set()) | (
+        {"100"} if cmp_th else set())
     best = None
     for attempt in (1, 2):
         out, model = ai._ask(key, prompt)
@@ -402,19 +437,21 @@ def series_line() -> str:
     return "{} {}".format(_ICON, config.CONCEPT_SERIES)
 
 
-def build_post(c: Dict, why: List[str], th: List[str], got: Dict, day: date) -> Dict:
+def build_post(c: Dict, why: List[str], th: List[str], got: Dict, day: date, live: Optional[bool] = None) -> Dict:
+    """`live`: the numbers are this week's market data (the source line); default: any data lines."""
+    live = bool(th) if live is None else live
     line, bullets = series_line(), lambda xs: ["• " + x for x in xs]  # noqa: E731
     name = "\U0001f4da {} ({})".format(c["th"], c["en"])
     head = [got["headline"], name] + (["{}: {}".format(_TH_WHY, why[0])] if why else [])
     parts = [[_TH_WHAT, got["what"]], [_TH_HOW] + bullets(got["how"])]
     if th or got.get("example"):
-        parts.append([_TH_DATA] + bullets(th) + ([got["example"]] if got.get("example") else []))
+        parts.append([_TH_DATA if live else _TH_WORKED] + bullets(th) + ([got["example"]] if got.get("example") else []))
     if got.get("misread"):
         parts.append([_TH_MISREAD, got["misread"]])
     if got.get("for_us"):
         parts.append([_TH_FOR_US, got["for_us"]])
-    src = "{}: {}{}".format(ai._TH_SOURCES, _TH_SRC, " ({})".format(ai.th_date(day)) if th else "")
-    end = [_TH_FOLLOW, "⚠️ " + op._TH_DISCLAIMER] + ([src] if th else [])
+    src = "{}: {} ({})".format(ai._TH_SOURCES, _TH_SRC, ai.th_date(day))
+    end = [_TH_FOLLOW, "⚠️ " + op._TH_DISCLAIMER] + ([src] if live else [])
     tags = []
     op._tags(str(config.CONCEPT_TAGS).split(), 6, tags)
     op._tags(got.get("hashtags"), 1, tags)
@@ -446,10 +483,11 @@ def show_card(day: date, c: Dict, got: Dict):
     return image
 
 
-def save_parts(path: str, day: date, c: Dict, why: List[str], th: List[str], got: Dict) -> None:
+def save_parts(path: str, day: date, c: Dict, why: List[str], th: List[str], got: Dict,
+               cmp: Optional[Dict] = None) -> None:
     """The post's pieces for its video (jobs/concept_video.py)."""
     parts = {"day": day.isoformat(), "model": got.get("model"),
-             "concept": {k: c[k] for k in ("id", "th", "en")}, "why": why[:1], "data": th,
+             "concept": {k: c[k] for k in ("id", "th", "en")}, "why": why[:1], "data": th, "compare": cmp,
              **{k: got.get(k) or ("" if k not in ("how", "card", "hashtags", "hashtags_en") else [])
                 for k in ("headline", "what", "how", "example", "misread", "for_us", "card", "hashtags",
                           "hashtags_en")}}
@@ -503,14 +541,17 @@ def main(argv=None) -> int:
     print("[{}] concept: {} (score {}{}){}".format(WHO, c["id"], r["score"], ", resting" if r["rest"] else "",
                                                   ": " + " | ".join(why) if why else ": the rotation"))
     th, en = data_lines(c, w["markets"], day)
-    got = ask_ai(c, why, th, en)
+    cmp = cc.compare(c.get("compare"), w["markets"], _valuations(), lambda k: _TH_NAME.get(k, k))
+    if cmp:   # the post shows the comparison only (the point); the other numbers are the AI's background
+        th = cmp["th"]
+    got = ask_ai(c, why, th, en, cmp)
     if not got:
         print("[{}] the AI gave no usable explanation; nothing posted".format(WHO))
         return 1
-    post = build_post(c, why, th, got, day)
+    post = build_post(c, why, th, got, day, live=bool(th) and (not cmp or cmp["live"]))
     print("[{}] written by {}".format(WHO, post["model"]))
     if args.save_parts:
-        save_parts(args.save_parts, day, c, why, th, got)
+        save_parts(args.save_parts, day, c, why, th, got, cmp)
     image = show_card(day, c, got)
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")

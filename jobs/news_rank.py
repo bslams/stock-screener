@@ -1,9 +1,10 @@
-"""What the news posts (jobs/fb_post.py: 07:30 US, 17:30 Asia + Europe) may pick,
-how big a story is, and which stories were posted already.
+"""What the news posts (jobs/fb_post.py: 07:30 US, 09:30 Thailand, 17:30 Asia +
+Europe) may pick, how big a story is, and which stories were posted already.
 
-- region_ok(): the 07:30 post is US news only, the 17:30 post Asia + Europe only
-  (by the places / markets a headline names; a headline that names none is left
-  to the AI's rules).
+- region_ok(): the 07:30 post is US news only, the 09:30 post Thailand only, the
+  17:30 post Asia (without Thailand) + Europe only (by the places / markets a
+  headline names; a headline that names none is left to the AI's rules). The
+  Thai post also drops the general news of its feeds (crime, sport...).
 - impact(): a headline's market impact + reader interest from its words (central
   banks, key data, index / bond / oil moves, tariffs, results and deals, big
   names), minus features, tips and general news. top_news(by_impact=True) ranks
@@ -50,6 +51,23 @@ _EUROPE = re.compile(
 
 _CRYPTO = re.compile(r"\b(bitcoin|btc|crypto\w*|ethereum|ether|stablecoins?|solana|xrp|dogecoin)\b", _I)
 
+# Thailand: its own 09:30 post (region "th"); the 17:30 post leaves these stories out.
+_TH = re.compile(
+    r"\b(thai\w*|baht|bangkok|set index|set50|set100|stock exchange of thailand|"
+    r"anutin|krungthai|kasikorn\w*|pattaya|phuket|chiang mai|eec)\b", _I)
+_TH_SET_RE = re.compile(r"\bSET\b")   # the index in capitals ("SET falls"), not the verb
+# general news of the Thai feeds (crime, accidents, sport, society): never in the Thai post
+_TH_GENERAL = re.compile(
+    r"\b(shooting|shot dead|gunman|murder\w*|stabb\w*|meth|drug bust|drunk driv\w*|"
+    r"influencer|football|boxing|premier league|funeral|cremation|monks?|temples?|unesco)\b", _I)
+# Kaohoon's daily data lists ("Top 30 Short-Selling Thai Stocks on 3 December 2026")
+_TH_LISTS = re.compile(r"^top \d+\b", _I)
+
+
+def thai(title: str) -> bool:
+    """The headline is about Thailand."""
+    return bool(_TH.search(title or "") or _TH_SET_RE.search(title or ""))
+
 
 def _first(rx, title: str) -> Optional[int]:
     m = rx.search(title)
@@ -66,14 +84,25 @@ def regions(title: str) -> Dict[str, int]:
 
 def region_ok(title: str, region: Optional[str]) -> bool:
     """May the post of `region` (None: the 07:30 US post, "asia": the 17:30
-    Asia + Europe post) carry this headline? A headline naming both the US and
-    Asia / Europe belongs to the one named first ("Nvidia ... amid China curbs":
-    US; "China hits back at US tariffs": Asia). Trump, the dollar... alone don't
-    make a story American ("Trump praises India's economy": Asia)."""
+    Asia + Europe post, "th": the 09:30 Thai post) carry this headline? A
+    headline naming both the US and Asia / Europe belongs to the one named first
+    ("Nvidia ... amid China curbs": US; "China hits back at US tariffs": Asia).
+    Trump, the dollar... alone don't make a story American ("Trump praises
+    India's economy": Asia). A headline about Thailand goes to the Thai post
+    whatever else it names ("US tariffs hit Thai exports"), and to the 17:30
+    post only when it also names another Asian / European place (a regional wrap)."""
     r = regions(title)
+    if region == "th":
+        if thai(title):
+            return True
+        # nothing about Thailand: only a story of no place from a Thai feed
+        # ("Hotels say bribery measures ineffective"), not crypto
+        return not r and not _CRYPTO.search(title)
     abroad = min([r[k] for k in ("asia", "europe") if k in r], default=None)
     us = r.get("us")
     if region == "asia":
+        if thai(title) and "europe" not in r and not _ASIA.search(_TH.sub(" ", title)):
+            return False  # Thailand only: the 09:30 Thai post has it
         if abroad is not None:
             return us is None or abroad < us
         # nothing about Asia / Europe: only a story of no region (oil...), not crypto
@@ -111,6 +140,14 @@ _SCORES = [
     # names Thai investors follow (engagement)
     (r"\b(nvidia|apple|microsoft|alphabet|google|amazon|meta|tesla|broadcom|berkshire|buffett|openai|"
      r"netflix|amd|tsmc|palantir|musk|bitcoin|thai\w*|baht)\b", 2),
+    # the Thai market and its biggest companies (the 09:30 Thai post)
+    (r"\b(set index|set50|set100|stock exchange of thailand|thai (?:stocks|shares|bourse)|nvdr|"
+     r"foreign (?:investors?|inflows?|outflows?|selling|buying|funds?)|net (?:buy|sell)\w*|"
+     r"bank of thailand|monetary policy committee|mpc|airports of thailand|kasikorn\w*|"
+     r"siam commercial|scb x|bangkok bank|krungthai|cp all|cp axtra|charoen pokphand|siam cement|"
+     r"central pattana|bangkok dusit|bumrungrad|thai beverage|thaibev|true corp\w*|advanced info|"
+     r"gulf development|gulf energy|delta electronics|pttep|ptt|egat|digital wallet|"
+     r"tourist arrivals|foreign arrivals)\b", 2),
     # features, tips, general news (low impact)
     (r"\b(scams?|scammers?|fraud alert|tips?|how to|holiday shopping|gift guide|black friday deals|"
      r"cyber monday deals|retire\w*|social security|savings accounts?|mortgage rates today|credit cards?|"
@@ -183,18 +220,24 @@ def drop(news: Dict, region: Optional[str], done: List[Dict]) -> List[str]:
     from .notify import _same_story, _story_title, _story_words
     links = {l for s in done for l in s.get("links") or []}
     words = [_story_words(s["title"]) for s in done if s.get("title")]
+    def _why(it) -> Optional[str]:
+        title = _story_title(it)[0]
+        if not region_ok(title, region):
+            return "region"
+        if region == "th" and (_TH_GENERAL.search(title) or _TH_LISTS.search(title)):
+            return "general"
+        if junk(title):
+            return "low"
+        if it.get("link") in links or any(_same_story(_story_words(title), w) for w in words):
+            return "posted"
+        return None
+
     log = []
     for sec in news.get("sections") or []:
         keep = []
         for it in sec.get("items") or []:
             title = _story_title(it)[0]
-            why = None
-            if not region_ok(title, region):
-                why = "region"
-            elif junk(title):
-                why = "low"
-            elif it.get("link") in links or any(_same_story(_story_words(title), w) for w in words):
-                why = "posted"
+            why = _why(it)
             if why:
                 log.append("{:<7} {}".format(why, title[:90]))
             else:

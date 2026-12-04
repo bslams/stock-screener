@@ -380,9 +380,10 @@ wrap) already says."""
 # Which stories the Asia + Europe post picks (jobs/fb_post.py --region asia, 17:30).
 _PICK_ASIA = """This is the Asia + Europe post at 17:30 Thai time: Asian markets have closed and
 Europe is trading. Points only about Asia-Pacific (China, Japan, Hong Kong, South Korea, Taiwan,
-India, Southeast Asia; Thailand's stocks, baht and central bank matter most to these readers) or
-Europe (euro zone, UK, Switzerland, Nordics): their stock markets, companies, central banks,
-economies, currencies and policy. No US stories (Wall Street, US companies such as an American
+India, Southeast Asia) or Europe (euro zone, UK, Switzerland, Nordics): their stock markets,
+companies, central banks, economies, currencies and policy. No Thailand stories (the SET,
+Thai companies, the baht, the Bank of Thailand: the 09:30 Thai post covers them) unless the
+story is mainly about the region. No US stories (Wall Street, US companies such as an American
 IPO, US data: the morning post covers them) unless the story is mainly about the effect on Asia
 or Europe; a global story (e.g. oil) only when it moves these markets today. About two thirds
 Asia, the rest Europe: at least 2 Europe points when the list has Europe stories.
@@ -398,8 +399,32 @@ No repeats: at most one market wrap for Asia and one for Europe, and no point th
 what another point (or a wrap) already says, e.g. "China stocks rally" next to an Asia wrap led
 by the China rally."""
 
+# Which stories the Thai stock market post picks (jobs/fb_post.py --region th, 09:30).
+_PICK_TH = """This is the Thai stock market post at 09:30 Thai time, before the SET opens: points
+only about Thailand that matter to investors in Thai stocks - the SET index and its sectors,
+foreign fund flows, SET-listed companies (results, deals, new shares, IPOs, dividends, big
+contracts, management changes, regulators' actions), the Bank of Thailand and its rate
+decisions, the baht, Thai economic data (GDP, inflation, exports, tourist arrivals, consumer
+confidence), government policy and the budget (stimulus, taxes, energy prices, trade deals,
+investment promotion), and world news only as it affects Thailand (e.g. US tariffs on Thai
+exports). The stories come from English-language Thai media: write about them in Thai, and
+write Thai people's names in Thai script, with their title (e.g. "นายกรัฐมนตรี อนุทิน" for
+"PM Anutin"); this overrides the style's rule on names. Foreign people's names, company
+names, tickers and index names stay in English. Every
+point must have a clear link to the SET or a listed company; leave out general news (crime,
+accidents, society, sport, culture, weather) and politics without a market effect.
+Pick by impact, the biggest first: what moves the SET or a large listed company today or
+changes the outlook (rate decisions, key data, big policy, results and deals of large
+companies such as PTT, AOT, DELTA, ADVANC, GULF, CPALL, the big banks). A story more sources
+carried is usually bigger. A "basis: headline" story counts as much as one with article text:
+pick by impact, not by how much text there is (its point then says only what the headline
+says). Leave out single-stock tips, broker recommendations and price targets, data lists
+(top gainers, short selling) and features without a clear market effect.
+No repeats: at most one SET market wrap or outlook, and no point that only repeats what
+another point (or the wrap) already says."""
+
 # Regional posts of jobs/fb_post.py (--region).
-REGIONS = ("asia",)
+REGIONS = ("asia", "th")
 
 
 def _profile(region: Optional[str] = None) -> Dict:
@@ -407,19 +432,25 @@ def _profile(region: Optional[str] = None) -> Dict:
     the date line's icon and series, the Threads topic, the tags that lead the
     hashtags, the AI's rules for picking stories, how many top stories it
     picks from and how many of those one feed may give (None: notify's default;
-    a regional Google News search spans many publishers, so it gets more) and the
-    reserved world / crypto places among them."""
+    a regional Google News search spans many publishers, so it gets more), the
+    reserved world / crypto places among them and the news points in the post."""
     if region == "asia":
         return {"icon": "\U0001f30f", "series": config.ASIA_SERIES,
                 "topic": config.ASIA_THREADS_TOPIC, "tags": str(config.ASIA_TAGS).split(),
                 "pick": _PICK_ASIA, "stories": config.ASIA_STORIES, "per_feed": 6,
-                "mins": {"world": 0, "crypto": 0}}
+                "mins": {"world": 0, "crypto": 0}, "points": config.AI_SOCIAL_POINTS}
+    if region == "th":
+        return {"icon": "\U0001f1f9\U0001f1ed", "series": config.TH_SERIES,
+                "topic": config.TH_THREADS_TOPIC, "tags": str(config.TH_TAGS).split(),
+                "pick": _PICK_TH, "stories": config.TH_STORIES, "per_feed": 6,
+                "mins": {"world": 0, "crypto": 0}, "points": config.TH_POINTS}
     if region:
         raise ValueError("unknown region: {}".format(region))
     return {"icon": "\U0001f5de️", "series": config.AI_SOCIAL_SERIES,
             "topic": config.THREADS_TOPIC, "tags": [], "pick": _PICK_US,
             "stories": config.NEWS_POST_STORIES, "per_feed": 5,
-            "mins": {"world": 0, "crypto": min(1, config.NEWS_MIN_CRYPTO)}}
+            "mins": {"world": 0, "crypto": min(1, config.NEWS_MIN_CRYPTO)},
+            "points": config.AI_SOCIAL_POINTS}
 
 
 def post_date_line(region: Optional[str] = None) -> str:
@@ -430,9 +461,10 @@ def post_date_line(region: Optional[str] = None) -> str:
     return "{} {} | {}".format(p["icon"], p["series"], th_date(now))
 
 
-def _points_wanted() -> int:
-    """News points in the Facebook post (AI_SOCIAL_POINTS, 2 to 10)."""
-    return max(2, min(len(_NUM_EMOJI), config.AI_SOCIAL_POINTS))
+def _points_wanted(region: Optional[str] = None) -> int:
+    """News points in the Facebook post (the region's: AI_SOCIAL_POINTS or
+    TH_POINTS, 2 to 10)."""
+    return max(2, min(len(_NUM_EMOJI), _profile(region)["points"]))
 
 
 # Letters of other scripts (Greek, Cyrillic, Hebrew, Arabic, Indic, Myanmar, Japanese,
@@ -478,10 +510,11 @@ def _social(raw, stories: List[Dict], region: Optional[str] = None) -> Optional[
                 detail = ""
             points.append((i, text, detail, why, _score(p)))
     # most critical first, then what readers care about (the AI's order breaks ties)
-    points = sorted(points, key=lambda q: -q[4])[:_points_wanted()]
+    wanted = _points_wanted(region)
+    points = sorted(points, key=lambda q: -q[4])[:wanted]
     points = [q[:4] for q in points]
-    if len(points) < _points_wanted():
-        print("[ai_news] social draft has {} of {} news points".format(len(points), _points_wanted()))
+    if len(points) < wanted:
+        print("[ai_news] social draft has {} of {} news points".format(len(points), wanted))
     hook = _social_line(raw.get("hook"))
     if not hook or len(points) < 2:
         print("[ai_news] social draft unusable: {}".format(
@@ -656,7 +689,7 @@ def _social_prompt(region: Optional[str] = None, posted: Optional[List[str]] = N
                 "only a big new development of one may be a point, and then it says what is new):\n"
                 + "\n".join("- " + t for t in posted[:40]) + "\n")
     return SOCIAL_PROMPT.format(
-        lang=config.AI_SOCIAL_LANG, n_points=_points_wanted(),
+        lang=config.AI_SOCIAL_LANG, n_points=_points_wanted(region),
         icons=", ".join(_ICONS), pick_rules=_profile(region)["pick"], posted=done)
 
 
