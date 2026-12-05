@@ -120,6 +120,7 @@ jobs:
           HOUSE_VIDEO_SPEED: ${{ vars.HOUSE_VIDEO_SPEED }}
           VIDEO_TTS_VOICE: ${{ vars.VIDEO_TTS_VOICE }}
           VIDEO_TTS_SPEED: ${{ vars.VIDEO_TTS_SPEED }}
+          VIDEO_SLIDE_CLICK: ${{ vars.VIDEO_SLIDE_CLICK }}
           VIDEO_TTS_MODEL: ${{ vars.VIDEO_TTS_MODEL }}
           # TikTok (skipped while empty); refreshed tokens and the repeat marks in Upstash Redis
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}

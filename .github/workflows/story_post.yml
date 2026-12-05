@@ -78,6 +78,12 @@ jobs:
           pip install -r jobs/requirements.txt
           # the runner has Google Chrome; ffmpeg from pip when the image has none
           command -v ffmpeg >/dev/null || pip install imageio-ffmpeg
+          # fonts for every script: a picture's creator may be named in Chinese, Japanese,
+          # Korean, Arabic... (the video's own font, Kanit, has Thai and Latin only); without
+          # them Chrome draws empty boxes in the on-screen picture credit
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-noto-cjk fonts-noto-core >/dev/null
+          fc-cache -f >/dev/null
 
       - name: Make the story video and upload it
         env:
@@ -116,6 +122,8 @@ jobs:
           STORY_CATEGORY_ID: ${{ vars.STORY_CATEGORY_ID }}
           STORY_ALLOW_SA: ${{ vars.STORY_ALLOW_SA }}
           STORY_MUSIC_VOLUME: ${{ vars.STORY_MUSIC_VOLUME }}
+          STORY_CARD_CLICK: ${{ vars.STORY_CARD_CLICK }}
+          VIDEO_SLIDE_CLICK: ${{ vars.VIDEO_SLIDE_CLICK }}
           STORY_TAGS: ${{ vars.STORY_TAGS }}
           COMPANY_TAGS: ${{ vars.COMPANY_TAGS }}
           STORY_THREADS_TOPIC: ${{ vars.STORY_THREADS_TOPIC }}
@@ -134,6 +142,20 @@ jobs:
           python -m jobs.story_video --out "$RUNNER_TEMP/story/story.mp4" $args \
             ${{ inputs.dry_run && '--dry-run' || '' }} \
             ${{ inputs.force && '--force' || '' }}
+
+      # the thumbnail and texts of every run (small): until the YouTube channel is phone
+      # verified, YouTube refuses custom thumbnails (HTTP 403), so set it by hand in
+      # YouTube Studio -> Content -> the video -> Thumbnail -> Upload file
+      - name: Keep the thumbnail for 30 days
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: story-thumbnail
+          path: |
+            ${{ runner.temp }}/story/*.jpg
+            ${{ runner.temp }}/story/*.txt
+          retention-days: 30
+          if-no-files-found: ignore
 
       # the video, teaser, thumbnail and script, to check a dry run (or a failed upload)
       - name: Keep the video for 7 days

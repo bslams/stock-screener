@@ -198,6 +198,12 @@ STORY_PRIVACY = _get("STORY_PRIVACY", "")                     # public / unliste
 STORY_CATEGORY_ID = _get("STORY_CATEGORY_ID", "27")           # 27 Education
 STORY_ALLOW_SA = _get("STORY_ALLOW_SA", "on")                 # off = no CC BY-SA pictures (public domain / CC0 / CC BY only)
 STORY_MUSIC_VOLUME = _get_float("STORY_MUSIC_VOLUME", 0.08)   # background music (jobs/assets/music/), under the voice
+# the "Enter key" click as each chapter title card moves on (0 = off; jobs/assets/sfx/enter.wav
+# replaces the built-in synthesized click when present)
+STORY_CARD_CLICK = _get_float("STORY_CARD_CLICK", 0.5)
+# the same click at every slide change of the short videos (Reels / TikTok / Shorts of the
+# market, topic, quote, house view, concept, proof, earnings and health posts); 0 = off
+VIDEO_SLIDE_CLICK = _get_float("VIDEO_SLIDE_CLICK", 0.5)
 STORY_TAGS = _get("STORY_TAGS", "ลงทุนยังไง,วิกฤตการเงิน,ประวัติศาสตร์การเงิน,ตลาดหุ้น,การลงทุน,market crash,financial history")
 # tags of the company series (python -m jobs.story_video --series company: rise and fall of companies)
 STORY_THREADS_TOPIC = _get("STORY_THREADS_TOPIC", "ประวัติศาสตร์การเงิน")   # Thai for "financial history"

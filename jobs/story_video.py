@@ -38,6 +38,7 @@ Usage:
 """
 import argparse
 import asyncio
+import hashlib
 import html
 import json
 import math
@@ -802,7 +803,10 @@ def timeline(scenes: List[Dict]) -> float:
     return t
 
 
-def write_voice(scenes: List[Dict], path: Path) -> None:
+def write_voice(scenes: List[Dict], path: Path, every_slide: bool = False) -> None:
+    """The voice track with the Enter key's click: the long video when a chapter title card
+    moves on (STORY_CARD_CLICK); the teaser (`every_slide`) at every slide change, like the
+    other Reels (VIDEO_SLIDE_CLICK)."""
     parts = []
     for s in scenes:
         pcm = s.get("pcm")
@@ -811,11 +815,21 @@ def write_voice(scenes: List[Dict], path: Path) -> None:
         if pcm is not None:
             clip[:min(n, len(pcm))] = pcm[:n]
         parts.append(clip)
+    track = np.concatenate(parts).astype(np.float64)
+    cards = scenes[:-1] if every_slide else [s for s in scenes if s["type"] == "card"]
+    loud = config.VIDEO_SLIDE_CLICK if every_slide else config.STORY_CARD_CLICK
+    if cards and loud > 0:
+        click = mv.enter_click(RATE) * 32767 * min(1.0, loud)
+        for s in cards:
+            # the key goes down just before the cut, so the next scene comes in on the click
+            at = max(0, int(round((s["start"] + s["len"] - 0.12) * RATE)))
+            piece = click[:max(0, len(track) - at)]
+            track[at:at + len(piece)] += piece
     with wave.open(str(path), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(RATE)
-        w.writeframes(np.concatenate(parts).tobytes())
+        w.writeframes(np.clip(track, -32768, 32767).astype("<i2").tobytes())
 
 
 # ---------- the pictures ----------
@@ -938,37 +952,80 @@ def _download(url: str, path: Path) -> bool:
     return True
 
 
-def find_image(scene: Dict, used: set, path: Path) -> Optional[Dict]:
-    """A freely licensed picture for the scene, downloaded to `path` (not one used
-    before in this video); None when every source comes up empty."""
+# when a scene's own phrases find nothing new: broader photos that fit any money story
+_FALLBACK_QUERIES = ["stock exchange trading floor", "stock market screen", "financial district skyline",
+                     "banknotes money", "coins money", "newspaper business", "business meeting office",
+                     "bank building", "calculator documents", "world map", "city night skyline",
+                     "factory industry", "shopping street people", "computer office work", "gold bars"]
+
+
+def _image_keys(cand: Dict) -> set:
+    """Every name of a picture: its page, its URL and its file name (the same file comes
+    from Wikimedia and from Openverse under other links; thumbnails start "1600px-")."""
+    url = (cand.get("url") or "").split("?")[0]
+    name = re.sub(r"^\d+px-", "", url.rsplit("/", 1)[-1].lower())
+    return {k for k in (cand.get("page"), url, name) if k}
+
+
+def _shorter(q: Optional[str]) -> Optional[str]:
+    """The phrase's first two words ("1929 wall street crowd panic" -> "1929 wall"): more hits."""
+    words = (q or "").split()
+    return " ".join(words[:2]) if len(words) > 2 else None
+
+
+def find_image(scene: Dict, used: set, path: Path, extra: Optional[List[str]] = None,
+               cache: Optional[Dict] = None) -> Optional[Dict]:
+    """A freely licensed picture for the scene, downloaded to `path`, never one used
+    before in this video (same page, link, file name or the same bytes): the scene's
+    phrases, then shorter ones, then `extra` (broader phrases); None when all come up empty."""
     order = (wikimedia, openverse, pixabay) if scene["kind"] == "specific" else (pixabay, wikimedia, openverse)
-    for q in [x for x in (scene.get("image"), scene.get("image_alt")) if x]:
+    own = [scene.get("image"), scene.get("image_alt")]
+    queries = list(dict.fromkeys(q for q in own + [_shorter(q) for q in own] + (extra or []) if q))
+    cache = {} if cache is None else cache
+    for q in queries:
         for source in order:
-            for cand in source(q):
-                key = cand["page"] or cand["url"]
-                if key in used:
+            if (source.__name__, q) not in cache:        # each search once per video
+                cache[(source.__name__, q)] = source(q)
+            for cand in cache[(source.__name__, q)]:
+                keys = _image_keys(cand)
+                if keys & used:
                     continue
-                if _download(cand["url"], path):
-                    used.add(key)
-                    cand["path"] = path
-                    return cand
+                used.update(keys)                         # tried: not again, downloaded or not
+                if not _download(cand["url"], path):
+                    continue
+                digest = hashlib.sha1(path.read_bytes()).hexdigest()
+                if digest in used:                        # the same picture under another name
+                    continue
+                used.add(digest)
+                cand = dict(cand, path=path)
+                return cand
     return None
 
 
-def pictures(scenes: List[Dict], folder: Path) -> None:
-    """scene["pic"] for each narrated scene; a scene without one reuses the last
-    picture (its motion differs), or gets a plain card when there is none yet."""
-    used, last, found = set(), None, 0
+def pictures(scenes: List[Dict], folder: Path, story: Optional[Dict] = None) -> None:
+    """scene["pic"] for each narrated scene, a new picture for every one: its own phrases,
+    then the story's subject, then broader money photos. Only when every source is empty
+    does a scene reuse a picture: the least used one, never the one just before it."""
+    subject = re.split(r"[:(]", story["name_en"])[0].strip() if story else ""
+    extra = ([subject] if subject else []) + _FALLBACK_QUERIES
+    used, cache, got, uses = set(), {}, [], {}
+    prev, found, reused = None, 0, 0
     for i, s in enumerate(scenes):
         if s["type"] != "say":
             continue
-        pic = find_image(s, used, folder / "img{}".format(i))
+        pic = find_image(s, used, folder / "img{}".format(i), extra, cache)
         if pic:
             found += 1
-            last = pic
-        s["pic"] = pic or last
+            got.append(pic)
+        elif got:
+            reused += 1
+            pic = min((p for p in got if p is not prev), key=lambda p: uses.get(id(p), 0), default=got[0])
+        if pic:
+            uses[id(pic)] = uses.get(id(pic), 0) + 1
+        s["pic"] = prev = pic
     n = sum(1 for s in scenes if s["type"] == "say")
-    _log("pictures: {} found for {} scenes".format(found, n))
+    _log("pictures: {} new for {} scenes{}".format(
+        found, n, ", {} reused (no new picture anywhere)".format(reused) if reused else ""))
 
 
 # ---------- the frames (headless Chrome) ----------
@@ -982,7 +1039,7 @@ def _faces() -> str:
 def _page(body: str, css: str, w: int = W, h: int = H, transparent: bool = False) -> str:
     bg = "transparent" if transparent else "#050d22"
     return ('<!doctype html><html><head><meta charset="utf-8"><style>{}*{{box-sizing:border-box;margin:0;padding:0}}'
-            'html,body{{width:{}px;height:{}px;overflow:hidden;background:{};font-family:K,sans-serif;color:#eef3ff}}'
+            'html,body{{width:{}px;height:{}px;overflow:hidden;background:{};font-family:K,"Noto Sans CJK SC","Noto Sans",sans-serif;color:#eef3ff}}'
             '{}</style></head><body>{}</body></html>').format(_faces(), w, h, bg, css, body)
 
 
@@ -1459,7 +1516,7 @@ def encode_teaser(scenes: List[Dict], data: Optional[Dict], folder: Path, out: P
     """The teaser as a 1080x1920 video (voice, music, subtitles like the long one); its length."""
     folder.mkdir(parents=True, exist_ok=True)
     total = timeline(scenes)
-    write_voice(scenes, folder / "voice.wav")
+    write_voice(scenes, folder / "voice.wav", every_slide=True)
     chart_png = folder / "chart.png"
     if data and any(s["type"] == "chart" for s in scenes):
         _shoot((bg_chart(data), chart_png, W, H, 1, False))
@@ -1519,8 +1576,7 @@ def description(raw: Dict, scenes: List[Dict], data: Optional[Dict], tags: List[
     lines = [_clean(raw.get("summary")), "", _TH_CONTENTS]
     lines += ["{} {}".format(_stamp(t), h) for t, h in chapters(scenes)]
     lines.append("")
-    if data:
-        lines += ["{}: Yahoo Finance ({})".format(_TH_DATA, data["symbol"]), ""]
+    # the chart's source (Yahoo Finance) is on the chart itself in the video, not here
     tail = ["⚠️ " + _TH_DISCLAIMER, hashtags(tags)]
     # picture credits are on screen only (credit_line), not here
     return "\n".join(lines + tail)
@@ -1681,7 +1737,7 @@ def make(story: Dict, out: Path, max_scenes: int = 0, teaser: bool = True,
         voice(scenes, folder)
         if not max_scenes:     # a test cut is short on purpose
             fit_length(scenes, folder, story, data)
-        pictures(scenes, folder)
+        pictures(scenes, folder, story)
         seconds = encode(scenes, data, folder, out)
         short, short_len = None, 0.0
         if teaser:

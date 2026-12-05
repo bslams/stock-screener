@@ -474,13 +474,118 @@ def _ffmpeg() -> str:
         raise RuntimeError("no ffmpeg found (install it or pip install imageio-ffmpeg)")
 
 
+SFX_DIR = Path(__file__).resolve().parent / "assets" / "sfx"
+
+
+def enter_click(rate: int) -> np.ndarray:
+    """The sound of pressing a keyboard's Enter key (float, peak 1.0, at `rate`): jobs/assets/
+    sfx/enter.wav when there is one, else made here: the press (a sharp click and the key's
+    low thock), then the softer release 90 ms later. Every video uses the same click."""
+    own = SFX_DIR / "enter.wav"
+    if own.exists():
+        try:
+            with wave.open(str(own), "rb") as w:
+                ch, width, sr = w.getnchannels(), w.getsampwidth(), w.getframerate()
+                raw = np.frombuffer(w.readframes(w.getnframes()), dtype={1: "u1", 2: "<i2", 4: "<i4"}[width])
+            x = raw.astype(np.float64).reshape(-1, ch).mean(axis=1)
+            x = x - 128 if width == 1 else x
+            if sr != rate:
+                x = np.interp(np.arange(0, len(x), sr / rate), np.arange(len(x)), x)
+            return x / (np.abs(x).max() or 1)
+        except (wave.Error, KeyError, ValueError, OSError) as exc:
+            print("[video] {} not used ({}); the built-in click instead".format(own.name, exc))
+    rng = np.random.default_rng(7)
+
+    def hit(ms: float, tone: float, loud: float) -> np.ndarray:
+        n = int(rate * ms / 1000)
+        t = np.arange(n) / rate
+        noise = rng.standard_normal(n)
+        noise = noise - np.convolve(noise, np.ones(4) / 4, "same")       # crisp: keep the highs
+        return loud * (0.6 * noise * np.exp(-t / 0.004) + np.sin(2 * np.pi * tone * t) * np.exp(-t / 0.018))
+
+    out = np.zeros(int(rate * 0.2))
+    press, release = hit(60, 190, 1.0), hit(45, 260, 0.45)
+    out[:len(press)] += press
+    at = int(rate * 0.09)
+    out[at:at + len(release)] += release
+    return out / np.abs(out).max()
+
+
+def _drop_sparks(x: np.ndarray, a: int, b: int, rate: int) -> None:
+    """Silence a tiny burst (a click or crackle of at most 40 ms, then 80 ms of quiet) at
+    the start or end of the voice clip x[a:b]: TTS clips sometimes begin or end with one,
+    heard as a spark when the slide changes. Real speech is longer, so it stays."""
+    step = rate // 100                                       # 10 ms frames
+    n = (b - a) // step
+    if n < 4:
+        return
+    frames = x[a:a + n * step].reshape(n, step)
+    loud = 20 * np.log10(np.sqrt((frames ** 2).mean(axis=1)) / 32768 + 1e-9) > -40
+    for order in (range(n), range(n - 1, -1, -1)):           # from the start, then from the end
+        idx = [i for i in order]
+        first = next((k for k, i in enumerate(idx) if loud[i]), None)
+        if first is None:
+            return
+        run = next((k for k in range(first, len(idx)) if not loud[idx[k]]), len(idx)) - first
+        quiet = next((k for k in range(first + run, len(idx)) if loud[idx[k]]), len(idx)) - first - run
+        if run <= 4 and quiet >= 8:
+            for k in range(first, first + run):
+                i = idx[k]
+                x[a + i * step:a + (i + 1) * step] = 0.0
+
+
+def _fx(voice: Path, times: List[float], folder: Path) -> Tuple[Path, Optional[Path]]:
+    """The voice with its joins smoothed (no sparks, no pops where one slide's clip meets
+    the next), and a track of the Enter key's click at every slide change (or None when
+    VIDEO_SLIDE_CLICK is 0), on the video's own timeline (after the speed-up)."""
+    with wave.open(str(voice), "rb") as w:
+        rate = w.getframerate()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(np.float64)
+    cuts = np.cumsum(times[:-1])                             # seconds of the video
+    edges = [0] + [min(len(x), int(round(c * TTS_SPEED * rate))) for c in cuts] + [len(x)]
+    for a, b in zip(edges, edges[1:]):
+        _drop_sparks(x, a, b, rate)
+    fade = int(rate * 0.012)                                 # 12 ms in and out at each join: no pop
+    ramp = 0.5 - 0.5 * np.cos(np.linspace(0, np.pi, fade))
+    for e in edges[1:-1]:
+        if e - fade >= 0 and e + fade <= len(x):
+            x[e - fade:e] *= ramp[::-1]
+            x[e:e + fade] *= ramp
+    smooth = folder / (voice.stem + "_smooth.wav")
+    with wave.open(str(smooth), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(np.clip(x, -32768, 32767).astype("<i2").tobytes())
+    loud = config.VIDEO_SLIDE_CLICK
+    if loud <= 0 or not len(cuts):
+        return smooth, None
+    click = enter_click(rate) * 32767 * min(1.0, loud)
+    track = np.zeros(int(round(sum(times) * rate)) + len(click))
+    for c in cuts:                                           # the key goes down just before the cut
+        at = max(0, int(round((c - 0.12) * rate)))
+        track[at:at + len(click)] += click
+    clicks = folder / (voice.stem + "_clicks.wav")
+    with wave.open(str(clicks), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(np.clip(track, -32768, 32767).astype("<i2").tobytes())
+    return smooth, clicks
+
+
 def encode(pngs: List[Path], times: List[float], voice: Optional[Path], out: Path) -> None:
-    """Slides (each zooming in slowly, fading in and out) and the voice as an MP4."""
+    """Slides (each zooming in slowly, fading in and out) and the voice as an MP4, with
+    the Enter key's click at every slide change."""
     cmd = [_ffmpeg(), "-y", "-hide_banner", "-loglevel", "error"]
     for png, t in zip(pngs, times):
         cmd += ["-loop", "1", "-framerate", str(FPS), "-t", "{:.3f}".format(t), "-i", str(png)]
+    clicks = None
     if voice:
+        voice, clicks = _fx(voice, times, voice.parent)
         cmd += ["-i", str(voice)]
+        if clicks:
+            cmd += ["-i", str(clicks)]
     chains = []
     for i, t in enumerate(times):
         frames = max(1, int(round(t * FPS)))
@@ -492,10 +597,16 @@ def encode(pngs: List[Path], times: List[float], voice: Optional[Path], out: Pat
                 fo=max(0.0, t - _FADE)))
     chains.append("{}concat=n={}:v=1:a=0[v]".format("".join("[v{}]".format(i) for i in range(len(times))),
                                                     len(times)))
+    if voice:
+        n = len(times)
+        # the voice sped up; the clicks join after the speed-up, so they keep their sound
+        chains.append("[{}:a]atempo={:.3f},apad[va]".format(n, TTS_SPEED))
+        if clicks:
+            chains.append("[{}:a]apad[ca];[va][ca]amix=inputs=2:duration=first:dropout_transition=0,"
+                          "volume=2[a]".format(n + 1))
     cmd += ["-filter_complex", ";".join(chains), "-map", "[v]"]
     if voice:
-        cmd += ["-map", "{}:a".format(len(times)), "-c:a", "aac", "-b:a", "160k",
-                "-af", "atempo={:.3f},apad".format(TTS_SPEED)]
+        cmd += ["-map", "[a]" if clicks else "[va]", "-c:a", "aac", "-b:a", "160k"]
     cmd += ["-t", "{:.3f}".format(sum(times)), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
             "-pix_fmt", "yuv420p", "-r", str(FPS), "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True)
