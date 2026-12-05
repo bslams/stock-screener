@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 22:06 UTC",
+  "generated_at": "2026-12-05 22:06 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -10408,7 +10408,7 @@
           "current": 6.5116,
           "avg5": 7.1222
         },
-        "next_earnings": "2027-02-17",
+        "next_earnings": "2027-02-10",
         "earnings_estimate": false,
         "years": 4,
         "negative_equity": false,
@@ -22547,57 +22547,6 @@
       }
     },
     {
-      "symbol": "TSLA",
-      "name": "Tesla, Inc.",
-      "sector": "Consumer Discretionary",
-      "peak": 424.76,
-      "peak_date": "2026-11-30",
-      "current": 410.65,
-      "drawdown_pct": 3.32,
-      "dilution_date": "2026-06-30",
-      "fundamentals": {
-        "pe": {
-          "current": 451.2637,
-          "avg5": 174.624
-        },
-        "pbv": {
-          "current": 18.1787,
-          "avg5": 14.8657
-        },
-        "de": {
-          "current": 0.1842,
-          "avg5": 0.1619
-        },
-        "roe": {
-          "current": 3.604,
-          "avg5": 16.6231
-        },
-        "roa": {
-          "current": 2.043,
-          "avg5": 9.486
-        },
-        "revenue": {
-          "current": 103570000000.0,
-          "avg5": 92688000000.0
-        },
-        "net_profit": {
-          "current": 3218000000.0,
-          "avg5": 9626500000.0
-        },
-        "fcf_yield": {
-          "current": 0.2031,
-          "avg5": 0.7845
-        },
-        "next_earnings": "2027-01-27",
-        "earnings_estimate": false,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null
-      }
-    },
-    {
       "symbol": "LIN",
       "name": "Linde plc",
       "sector": "Materials",
@@ -24236,57 +24185,6 @@
       }
     },
     {
-      "symbol": "EMR",
-      "name": "Emerson Electric",
-      "sector": "Industrials",
-      "peak": 169.5,
-      "peak_date": "2026-11-30",
-      "current": 166.98,
-      "drawdown_pct": 1.49,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 34.9331,
-          "avg5": 26.0113
-        },
-        "pbv": {
-          "current": 4.4869,
-          "avg5": 3.4222
-        },
-        "de": {
-          "current": 0.6205,
-          "avg5": 0.5247
-        },
-        "roe": {
-          "current": 12.9749,
-          "avg5": 24.2962
-        },
-        "roa": {
-          "current": 6.4356,
-          "avg5": 11.8077
-        },
-        "revenue": {
-          "current": 18982000000.0,
-          "avg5": 17413750000.0
-        },
-        "net_profit": {
-          "current": 2691000000.0,
-          "avg5": 5038500000.0
-        },
-        "fcf_yield": {
-          "current": 3.7987,
-          "avg5": 3.1304
-        },
-        "next_earnings": "2027-02-02",
-        "earnings_estimate": false,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2023-09-30..2026-09-30",
-        "split": null
-      }
-    },
-    {
       "symbol": "LLY",
       "name": "Lilly (Eli)",
       "sector": "Health Care",
@@ -24695,57 +24593,6 @@
       }
     },
     {
-      "symbol": "MLM",
-      "name": "Martin Marietta Materials",
-      "sector": "Materials",
-      "peak": 561.14,
-      "peak_date": "2026-11-30",
-      "current": 555.99,
-      "drawdown_pct": 0.92,
-      "dilution_date": "2026-09-30",
-      "fundamentals": {
-        "pe": {
-          "current": 14.9219,
-          "avg5": 25.1547
-        },
-        "pbv": {
-          "current": 2.2391,
-          "avg5": 3.4803
-        },
-        "de": {
-          "current": 0.7503,
-          "avg5": 0.6317
-        },
-        "roe": {
-          "current": 13.0189,
-          "avg5": 14.77
-        },
-        "roa": {
-          "current": 6.1993,
-          "avg5": 7.6419
-        },
-        "revenue": {
-          "current": 7211000000.0,
-          "avg5": 5956000000.0
-        },
-        "net_profit": {
-          "current": 2299000000.0,
-          "avg5": 1292000000.0
-        },
-        "fcf_yield": {
-          "current": 2.2129,
-          "avg5": 2.4351
-        },
-        "next_earnings": "2027-02-10",
-        "earnings_estimate": false,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null
-      }
-    },
-    {
       "symbol": "TRGP",
       "name": "Targa Resources",
       "sector": "Energy",
@@ -25004,57 +24851,6 @@
       }
     },
     {
-      "symbol": "NDSN",
-      "name": "Nordson Corporation",
-      "sector": "Industrials",
-      "peak": 338.59,
-      "peak_date": "2026-11-30",
-      "current": 336.23,
-      "drawdown_pct": 0.7,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 34.0314,
-          "avg5": 27.2817
-        },
-        "pbv": {
-          "current": 5.8828,
-          "avg5": 4.8888
-        },
-        "de": {
-          "current": 0.5562,
-          "avg5": 0.6427
-        },
-        "roe": {
-          "current": 16.9828,
-          "avg5": 18.2454
-        },
-        "roa": {
-          "current": 9.334,
-          "avg5": 9.6717
-        },
-        "revenue": {
-          "current": 2979795000.0,
-          "avg5": 2675129500.0
-        },
-        "net_profit": {
-          "current": 555178000.0,
-          "avg5": 488088500.0
-        },
-        "fcf_yield": {
-          "current": 3.7648,
-          "avg5": 4.2284
-        },
-        "next_earnings": "2026-12-15",
-        "earnings_estimate": false,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-07-31",
-        "avg_period": "2022-10-31..2025-10-31",
-        "split": null
-      }
-    },
-    {
       "symbol": "MSCI",
       "name": "MSCI",
       "sector": "Financials",
@@ -25160,264 +24956,6 @@
       }
     },
     {
-      "symbol": "EXPD",
-      "name": "Expeditors International",
-      "sector": "Industrials",
-      "peak": 207.94,
-      "peak_date": "2026-11-30",
-      "current": 206.97,
-      "drawdown_pct": 0.47,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 26.2986,
-          "avg5": 20.7369
-        },
-        "pbv": {
-          "current": 11.4516,
-          "avg5": 7.0878
-        },
-        "de": {
-          "current": 0.2459,
-          "avg5": 0.2214
-        },
-        "roe": {
-          "current": 44.4624,
-          "avg5": 36.4957
-        },
-        "roa": {
-          "current": 17.9925,
-          "avg5": 18.6301
-        },
-        "revenue": {
-          "current": 13248900000.0,
-          "avg5": 12010229500.0
-        },
-        "net_profit": {
-          "current": 1041055000.0,
-          "avg5": 932671750.0
-        },
-        "fcf_yield": {
-          "current": 3.4605,
-          "avg5": 6.8539
-        },
-        "next_earnings": "2027-02-16",
-        "earnings_estimate": false,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null
-      }
-    },
-    {
-      "symbol": "DRI",
-      "name": "Darden Restaurants",
-      "sector": "Consumer Discretionary",
-      "peak": 243.98,
-      "peak_date": "2026-11-30",
-      "current": 243.13,
-      "drawdown_pct": 0.35,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 23.7664,
-          "avg5": 20.5061
-        },
-        "pbv": {
-          "current": 13.3178,
-          "avg5": 9.5942
-        },
-        "de": {
-          "current": 3.2032,
-          "avg5": 2.5396
-        },
-        "roe": {
-          "current": 57.1601,
-          "avg5": 47.6251
-        },
-        "roa": {
-          "current": 8.9388,
-          "avg5": 9.0958
-        },
-        "revenue": {
-          "current": 13366500000.0,
-          "avg5": 11791350000.0
-        },
-        "net_profit": {
-          "current": 1182300000.0,
-          "avg5": 1066450000.0
-        },
-        "fcf_yield": {
-          "current": 3.7086,
-          "avg5": 4.766
-        },
-        "next_earnings": "2026-12-18",
-        "earnings_estimate": false,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-08-30",
-        "avg_period": "2023-05-31..2026-05-31",
-        "split": null
-      }
-    },
-    {
-      "symbol": "NDAQ",
-      "name": "Nasdaq, Inc.",
-      "sector": "Financials",
-      "peak": 111.58,
-      "peak_date": "2026-11-30",
-      "current": 111.24,
-      "drawdown_pct": 0.3,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 30.3934,
-          "avg5": 31.727
-        },
-        "pbv": {
-          "current": 5.2101,
-          "avg5": 4.1299
-        },
-        "de": {
-          "current": 0.7681,
-          "avg5": 0.9031
-        },
-        "roe": {
-          "current": 17.3681,
-          "avg5": 13.1713
-        },
-        "roa": {
-          "current": 7.6106,
-          "avg5": 4.5258
-        },
-        "revenue": {
-          "current": 9150000000.0,
-          "avg5": 6988000000.0
-        },
-        "net_profit": {
-          "current": 2084000000.0,
-          "avg5": 1272250000.0
-        },
-        "fcf_yield": {
-          "current": 3.6119,
-          "avg5": 4.3033
-        },
-        "next_earnings": "2027-01-28",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null
-      }
-    },
-    {
-      "symbol": "MAR",
-      "name": "Marriott International",
-      "sector": "Consumer Discretionary",
-      "peak": 424.05,
-      "peak_date": "2026-11-30",
-      "current": 423.03,
-      "drawdown_pct": 0.24,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 42.1765,
-          "avg5": 27.18
-        },
-        "pbv": {
-          "current": null,
-          "avg5": 81.4177,
-          "note": "neg. equity"
-        },
-        "de": {
-          "current": null,
-          "avg5": 19.5387,
-          "note": "neg. equity"
-        },
-        "roe": {
-          "current": null,
-          "avg5": 415.1408,
-          "note": "neg. equity"
-        },
-        "roa": {
-          "current": 9.4676,
-          "avg5": 10.0065
-        },
-        "revenue": {
-          "current": 27420000000.0,
-          "avg5": 23943000000.0
-        },
-        "net_profit": {
-          "current": 2653000000.0,
-          "avg5": 2604250000.0
-        },
-        "fcf_yield": {
-          "current": 3.1882,
-          "avg5": 3.5737
-        },
-        "next_earnings": "2027-02-09",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": true,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null
-      }
-    },
-    {
-      "symbol": "ALLE",
-      "name": "Allegion",
-      "sector": "Industrials",
-      "peak": 192.74,
-      "peak_date": "2026-11-30",
-      "current": 192.37,
-      "drawdown_pct": 0.19,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 23.9266,
-          "avg5": 20.4245
-        },
-        "pbv": {
-          "current": 7.5302,
-          "avg5": 8.1021
-        },
-        "de": {
-          "current": 0.9354,
-          "avg5": 1.5106
-        },
-        "roe": {
-          "current": 31.8127,
-          "avg5": 40.1437
-        },
-        "roa": {
-          "current": 12.6415,
-          "avg5": 12.4119
-        },
-        "revenue": {
-          "current": 4390900000.0,
-          "avg5": 3690550000.0
-        },
-        "net_profit": {
-          "current": 691100000.0,
-          "avg5": 559925000.0
-        },
-        "fcf_yield": {
-          "current": 4.523,
-          "avg5": 4.7694
-        },
-        "next_earnings": "2027-02-16",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null
-      }
-    },
-    {
       "symbol": "COST",
       "name": "Costco",
       "sector": "Consumer Staples",
@@ -25465,6 +25003,111 @@
         "negative_equity": false,
         "statement_date": "2026-08-30",
         "avg_period": "2023-08-31..2026-08-31",
+        "split": null
+      }
+    },
+    {
+      "symbol": "DRI",
+      "name": "Darden Restaurants",
+      "sector": "Consumer Discretionary",
+      "peak": 243.26,
+      "peak_date": "2026-11-23",
+      "current": 243.13,
+      "drawdown_pct": 0.05,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 23.7664,
+          "avg5": 20.5061
+        },
+        "pbv": {
+          "current": 13.3178,
+          "avg5": 9.5942
+        },
+        "de": {
+          "current": 3.2032,
+          "avg5": 2.5396
+        },
+        "roe": {
+          "current": 57.1601,
+          "avg5": 47.6251
+        },
+        "roa": {
+          "current": 8.9388,
+          "avg5": 9.0958
+        },
+        "revenue": {
+          "current": 13366500000.0,
+          "avg5": 11791350000.0
+        },
+        "net_profit": {
+          "current": 1182300000.0,
+          "avg5": 1066450000.0
+        },
+        "fcf_yield": {
+          "current": 3.7086,
+          "avg5": 4.766
+        },
+        "next_earnings": "2026-12-18",
+        "earnings_estimate": false,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-08-30",
+        "avg_period": "2023-05-31..2026-05-31",
+        "split": null
+      }
+    },
+    {
+      "symbol": "MAR",
+      "name": "Marriott International",
+      "sector": "Consumer Discretionary",
+      "peak": 423.16,
+      "peak_date": "2026-11-09",
+      "current": 423.03,
+      "drawdown_pct": 0.03,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 42.1765,
+          "avg5": 27.18
+        },
+        "pbv": {
+          "current": null,
+          "avg5": 81.4177,
+          "note": "neg. equity"
+        },
+        "de": {
+          "current": null,
+          "avg5": 19.5387,
+          "note": "neg. equity"
+        },
+        "roe": {
+          "current": null,
+          "avg5": 415.1408,
+          "note": "neg. equity"
+        },
+        "roa": {
+          "current": 9.4676,
+          "avg5": 10.0065
+        },
+        "revenue": {
+          "current": 27420000000.0,
+          "avg5": 23943000000.0
+        },
+        "net_profit": {
+          "current": 2653000000.0,
+          "avg5": 2604250000.0
+        },
+        "fcf_yield": {
+          "current": 3.1882,
+          "avg5": 3.5737
+        },
+        "next_earnings": "2027-02-09",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": true,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
         "split": null
       }
     },
@@ -25520,62 +25163,11 @@
       }
     },
     {
-      "symbol": "WEC",
-      "name": "WEC Energy Group",
-      "sector": "Utilities",
-      "peak": 119.33,
-      "peak_date": "2026-11-30",
-      "current": 119.32,
-      "drawdown_pct": 0.01,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 21.6945,
-          "avg5": 20.6421
-        },
-        "pbv": {
-          "current": 2.6877,
-          "avg5": 2.4473
-        },
-        "de": {
-          "current": 1.5866,
-          "avg5": 1.5967
-        },
-        "roe": {
-          "current": 12.3971,
-          "avg5": 11.8546
-        },
-        "roa": {
-          "current": 3.3595,
-          "avg5": 3.1629
-        },
-        "revenue": {
-          "current": 10324000000.0,
-          "avg5": 9222600000.0
-        },
-        "net_profit": {
-          "current": 1810700000.0,
-          "avg5": 1457325000.0
-        },
-        "fcf_yield": {
-          "current": -2.3688,
-          "avg5": -0.0936
-        },
-        "next_earnings": "2027-02-02",
-        "earnings_estimate": false,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null
-      }
-    },
-    {
       "symbol": "A",
       "name": "Agilent Technologies",
       "sector": "Health Care",
       "peak": 184.37,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 184.37,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -25622,11 +25214,62 @@
       }
     },
     {
+      "symbol": "ALLE",
+      "name": "Allegion",
+      "sector": "Industrials",
+      "peak": 192.37,
+      "peak_date": "2026-11-30",
+      "current": 192.37,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 23.9266,
+          "avg5": 20.4245
+        },
+        "pbv": {
+          "current": 7.5302,
+          "avg5": 8.1021
+        },
+        "de": {
+          "current": 0.9354,
+          "avg5": 1.5106
+        },
+        "roe": {
+          "current": 31.8127,
+          "avg5": 40.1437
+        },
+        "roa": {
+          "current": 12.6415,
+          "avg5": 12.4119
+        },
+        "revenue": {
+          "current": 4390900000.0,
+          "avg5": 3690550000.0
+        },
+        "net_profit": {
+          "current": 691100000.0,
+          "avg5": 559925000.0
+        },
+        "fcf_yield": {
+          "current": 4.523,
+          "avg5": 4.7694
+        },
+        "next_earnings": "2027-02-16",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null
+      }
+    },
+    {
       "symbol": "AMGN",
       "name": "Amgen",
       "sector": "Health Care",
       "peak": 485.35,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 485.35,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -25677,7 +25320,7 @@
       "name": "Church & Dwight",
       "sector": "Consumer Staples",
       "peak": 114.27,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 114.27,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -25728,7 +25371,7 @@
       "name": "Consolidated Edison",
       "sector": "Utilities",
       "peak": 121.69,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 121.69,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -25779,7 +25422,7 @@
       "name": "Corpay",
       "sector": "Financials",
       "peak": 465.63,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 465.63,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -25830,7 +25473,7 @@
       "name": "DuPont",
       "sector": "Industrials",
       "peak": 160.72,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 160.72,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -25881,7 +25524,7 @@
       "name": "Ecolab",
       "sector": "Materials",
       "peak": 313.33,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 313.33,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -25928,11 +25571,113 @@
       }
     },
     {
+      "symbol": "EMR",
+      "name": "Emerson Electric",
+      "sector": "Industrials",
+      "peak": 166.98,
+      "peak_date": "2026-11-30",
+      "current": 166.98,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 34.9331,
+          "avg5": 26.0113
+        },
+        "pbv": {
+          "current": 4.4869,
+          "avg5": 3.4222
+        },
+        "de": {
+          "current": 0.6205,
+          "avg5": 0.5247
+        },
+        "roe": {
+          "current": 12.9749,
+          "avg5": 24.2962
+        },
+        "roa": {
+          "current": 6.4356,
+          "avg5": 11.8077
+        },
+        "revenue": {
+          "current": 18982000000.0,
+          "avg5": 17413750000.0
+        },
+        "net_profit": {
+          "current": 2691000000.0,
+          "avg5": 5038500000.0
+        },
+        "fcf_yield": {
+          "current": 3.7987,
+          "avg5": 3.1304
+        },
+        "next_earnings": "2027-02-02",
+        "earnings_estimate": false,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2023-09-30..2026-09-30",
+        "split": null
+      }
+    },
+    {
+      "symbol": "EXPD",
+      "name": "Expeditors International",
+      "sector": "Industrials",
+      "peak": 206.97,
+      "peak_date": "2026-11-30",
+      "current": 206.97,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 26.2986,
+          "avg5": 20.7369
+        },
+        "pbv": {
+          "current": 11.4516,
+          "avg5": 7.0878
+        },
+        "de": {
+          "current": 0.2459,
+          "avg5": 0.2214
+        },
+        "roe": {
+          "current": 44.4624,
+          "avg5": 36.4957
+        },
+        "roa": {
+          "current": 17.9925,
+          "avg5": 18.6301
+        },
+        "revenue": {
+          "current": 13248900000.0,
+          "avg5": 12010229500.0
+        },
+        "net_profit": {
+          "current": 1041055000.0,
+          "avg5": 932671750.0
+        },
+        "fcf_yield": {
+          "current": 3.4605,
+          "avg5": 6.8539
+        },
+        "next_earnings": "2027-02-16",
+        "earnings_estimate": false,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null
+      }
+    },
+    {
       "symbol": "FTV",
       "name": "Fortive",
       "sector": "Industrials",
       "peak": 68.43,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 68.43,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -25983,7 +25728,7 @@
       "name": "Labcorp",
       "sector": "Health Care",
       "peak": 381.83,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 381.83,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26034,7 +25779,7 @@
       "name": "Live Nation Entertainment",
       "sector": "Communication Services",
       "peak": 191.65,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 191.65,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26081,11 +25826,62 @@
       }
     },
     {
+      "symbol": "MLM",
+      "name": "Martin Marietta Materials",
+      "sector": "Materials",
+      "peak": 555.99,
+      "peak_date": "2026-11-30",
+      "current": 555.99,
+      "drawdown_pct": 0.0,
+      "dilution_date": "2026-09-30",
+      "fundamentals": {
+        "pe": {
+          "current": 14.9219,
+          "avg5": 25.1547
+        },
+        "pbv": {
+          "current": 2.2391,
+          "avg5": 3.4803
+        },
+        "de": {
+          "current": 0.7503,
+          "avg5": 0.6317
+        },
+        "roe": {
+          "current": 13.0189,
+          "avg5": 14.77
+        },
+        "roa": {
+          "current": 6.1993,
+          "avg5": 7.6419
+        },
+        "revenue": {
+          "current": 7211000000.0,
+          "avg5": 5956000000.0
+        },
+        "net_profit": {
+          "current": 2299000000.0,
+          "avg5": 1292000000.0
+        },
+        "fcf_yield": {
+          "current": 2.2129,
+          "avg5": 2.4351
+        },
+        "next_earnings": "2027-02-10",
+        "earnings_estimate": false,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null
+      }
+    },
+    {
       "symbol": "MAS",
       "name": "Masco",
       "sector": "Industrials",
       "peak": 87.93,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 87.93,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26139,7 +25935,7 @@
       "name": "Mastercard",
       "sector": "Financials",
       "peak": 668.06,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 668.06,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26190,7 +25986,7 @@
       "name": "Motorola Solutions",
       "sector": "Information Technology",
       "peak": 566.97,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 566.97,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26237,11 +26033,113 @@
       }
     },
     {
+      "symbol": "NDAQ",
+      "name": "Nasdaq, Inc.",
+      "sector": "Financials",
+      "peak": 111.24,
+      "peak_date": "2026-11-30",
+      "current": 111.24,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 30.3934,
+          "avg5": 31.727
+        },
+        "pbv": {
+          "current": 5.2101,
+          "avg5": 4.1299
+        },
+        "de": {
+          "current": 0.7681,
+          "avg5": 0.9031
+        },
+        "roe": {
+          "current": 17.3681,
+          "avg5": 13.1713
+        },
+        "roa": {
+          "current": 7.6106,
+          "avg5": 4.5258
+        },
+        "revenue": {
+          "current": 9150000000.0,
+          "avg5": 6988000000.0
+        },
+        "net_profit": {
+          "current": 2084000000.0,
+          "avg5": 1272250000.0
+        },
+        "fcf_yield": {
+          "current": 3.6119,
+          "avg5": 4.3033
+        },
+        "next_earnings": "2027-01-28",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null
+      }
+    },
+    {
+      "symbol": "NDSN",
+      "name": "Nordson Corporation",
+      "sector": "Industrials",
+      "peak": 336.23,
+      "peak_date": "2026-11-30",
+      "current": 336.23,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 34.0314,
+          "avg5": 27.2817
+        },
+        "pbv": {
+          "current": 5.8828,
+          "avg5": 4.8888
+        },
+        "de": {
+          "current": 0.5562,
+          "avg5": 0.6427
+        },
+        "roe": {
+          "current": 16.9828,
+          "avg5": 18.2454
+        },
+        "roa": {
+          "current": 9.334,
+          "avg5": 9.6717
+        },
+        "revenue": {
+          "current": 2979795000.0,
+          "avg5": 2675129500.0
+        },
+        "net_profit": {
+          "current": 555178000.0,
+          "avg5": 488088500.0
+        },
+        "fcf_yield": {
+          "current": 3.7648,
+          "avg5": 4.2284
+        },
+        "next_earnings": "2026-12-15",
+        "earnings_estimate": false,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-07-31",
+        "avg_period": "2022-10-31..2025-10-31",
+        "split": null
+      }
+    },
+    {
       "symbol": "NUE",
       "name": "Nucor",
       "sector": "Materials",
       "peak": 274.16,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 274.16,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26292,7 +26190,7 @@
       "name": "Omnicom Group",
       "sector": "Communication Services",
       "peak": 93.47,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 93.47,
       "drawdown_pct": 0.0,
       "dilution_date": "2025-12-31",
@@ -26343,7 +26241,7 @@
       "name": "Palo Alto Networks",
       "sector": "Information Technology",
       "peak": 466.61,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 466.61,
       "drawdown_pct": 0.0,
       "dilution_date": "2026-04-30",
@@ -26445,7 +26343,7 @@
       "name": "Quest Diagnostics",
       "sector": "Health Care",
       "peak": 270.37,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 270.37,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26492,11 +26390,62 @@
       }
     },
     {
+      "symbol": "TSLA",
+      "name": "Tesla, Inc.",
+      "sector": "Consumer Discretionary",
+      "peak": 410.65,
+      "peak_date": "2026-11-30",
+      "current": 410.65,
+      "drawdown_pct": 0.0,
+      "dilution_date": "2026-06-30",
+      "fundamentals": {
+        "pe": {
+          "current": 451.2637,
+          "avg5": 174.624
+        },
+        "pbv": {
+          "current": 18.1787,
+          "avg5": 14.8657
+        },
+        "de": {
+          "current": 0.1842,
+          "avg5": 0.1619
+        },
+        "roe": {
+          "current": 3.604,
+          "avg5": 16.6231
+        },
+        "roa": {
+          "current": 2.043,
+          "avg5": 9.486
+        },
+        "revenue": {
+          "current": 103570000000.0,
+          "avg5": 92688000000.0
+        },
+        "net_profit": {
+          "current": 3218000000.0,
+          "avg5": 9626500000.0
+        },
+        "fcf_yield": {
+          "current": 0.2031,
+          "avg5": 0.7845
+        },
+        "next_earnings": "2027-01-27",
+        "earnings_estimate": false,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null
+      }
+    },
+    {
       "symbol": "TMO",
       "name": "Thermo Fisher Scientific",
       "sector": "Health Care",
       "peak": 705.92,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 705.92,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26547,7 +26496,7 @@
       "name": "Travelers Companies (The)",
       "sector": "Financials",
       "peak": 407.72,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 407.72,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26598,7 +26547,7 @@
       "name": "Veralto",
       "sector": "Industrials",
       "peak": 120.33,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 120.33,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26649,7 +26598,7 @@
       "name": "Verisign",
       "sector": "Information Technology",
       "peak": 337.42,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 337.42,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26703,7 +26652,7 @@
       "name": "Visa Inc.",
       "sector": "Financials",
       "peak": 430.97,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 430.97,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26754,7 +26703,7 @@
       "name": "Vivmark Residential",
       "sector": "Real Estate",
       "peak": 66.39,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 66.39,
       "drawdown_pct": 0.0,
       "dilution_date": "2026-09-30",
@@ -26805,7 +26754,7 @@
       "name": "Waters Corporation",
       "sector": "Health Care",
       "peak": 486.44,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 486.44,
       "drawdown_pct": 0.0,
       "dilution_date": "2026-06-30",
@@ -26852,11 +26801,62 @@
       }
     },
     {
+      "symbol": "WEC",
+      "name": "WEC Energy Group",
+      "sector": "Utilities",
+      "peak": 119.32,
+      "peak_date": "2026-11-30",
+      "current": 119.32,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 21.6945,
+          "avg5": 20.6421
+        },
+        "pbv": {
+          "current": 2.6877,
+          "avg5": 2.4473
+        },
+        "de": {
+          "current": 1.5866,
+          "avg5": 1.5967
+        },
+        "roe": {
+          "current": 12.3971,
+          "avg5": 11.8546
+        },
+        "roa": {
+          "current": 3.3595,
+          "avg5": 3.1629
+        },
+        "revenue": {
+          "current": 10324000000.0,
+          "avg5": 9222600000.0
+        },
+        "net_profit": {
+          "current": 1810700000.0,
+          "avg5": 1457325000.0
+        },
+        "fcf_yield": {
+          "current": -2.3688,
+          "avg5": -0.0936
+        },
+        "next_earnings": "2027-02-02",
+        "earnings_estimate": false,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null
+      }
+    },
+    {
       "symbol": "WELL",
       "name": "Welltower",
       "sector": "Real Estate",
       "peak": 254.11,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 254.11,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26907,7 +26907,7 @@
       "name": "Yum! Brands",
       "sector": "Consumer Discretionary",
       "peak": 168.6,
-      "peak_date": "2026-12-04",
+      "peak_date": "2026-11-30",
       "current": 168.6,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -26957,7 +26957,7 @@
       }
     }
   ],
-  "previous_generated_at": "2026-12-03 22:07 UTC",
+  "previous_generated_at": "2026-12-04 22:06 UTC",
   "previous_matches": [
     "AIG",
     "SKYD",
@@ -26966,22 +26966,23 @@
     "ARE",
     "CHTR",
     "PYPL",
-    "LULU",
     "NKE",
+    "LULU",
     "C",
     "ALGN",
     "APTV",
     "COIN",
     "FISV",
     "WY",
-    "LVS",
-    "VTRS",
-    "KHC",
     "ALB",
-    "BAX",
-    "FICO",
+    "LVS",
+    "KHC",
     "CIEN",
+    "VTRS",
+    "FICO",
     "XYZ",
-    "KDP"
+    "BAX",
+    "KDP",
+    "NCLH"
   ]
 }

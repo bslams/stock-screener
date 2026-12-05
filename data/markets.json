@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 22:09 UTC",
+  "generated_at": "2026-12-05 22:09 UTC",
   "markets": [
     {
       "key": "th",
@@ -29,11 +29,11 @@
       "history_start": "2026-11-23",
       "saved_days": 10,
       "valuation": {
-        "pe": 14.35,
-        "pb": 1.59,
-        "div_yield": 2.91,
-        "source": "TDEX.BK",
-        "date": "2026-12-04"
+        "pe": 12.57,
+        "pb": 1.49,
+        "div_yield": 3.79,
+        "source": "THD",
+        "date": "2026-12-05"
       }
     },
     {
@@ -65,7 +65,7 @@
         "pb": 2.73,
         "div_yield": 1.23,
         "source": "1321.T",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -97,7 +97,7 @@
         "pb": 1.4,
         "div_yield": 1.4,
         "source": "EWY",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -129,7 +129,7 @@
         "pb": 6.7,
         "div_yield": 1.53,
         "source": "0050.TW",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -161,7 +161,7 @@
         "pb": 3.22,
         "div_yield": null,
         "source": "INDA",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -193,7 +193,7 @@
         "pb": 2.31,
         "div_yield": null,
         "source": "E1VFVN30.VN",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -225,7 +225,7 @@
         "pb": 1.22,
         "div_yield": 3.78,
         "source": "EIDO",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -257,7 +257,7 @@
         "pb": 1.49,
         "div_yield": 3.77,
         "source": "EWM",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -289,7 +289,7 @@
         "pb": 1.73,
         "div_yield": 3.27,
         "source": "ES3.SI",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -321,7 +321,7 @@
         "pb": 1.59,
         "div_yield": 2.44,
         "source": "ASHR",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -353,7 +353,7 @@
         "pb": 3.89,
         "div_yield": 0.22,
         "source": "CNXT",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -385,7 +385,7 @@
         "pb": 1.25,
         "div_yield": 3.25,
         "source": "2800.HK",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -417,7 +417,7 @@
         "pb": 2.35,
         "div_yield": 2.9,
         "source": "FEZ",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -449,7 +449,7 @@
         "pb": 4.89,
         "div_yield": 1.03,
         "source": "SPY",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -481,7 +481,7 @@
         "pb": 5.25,
         "div_yield": 1.41,
         "source": "DIA",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -513,7 +513,7 @@
         "pb": 7.51,
         "div_yield": 0.47,
         "source": "QQQ",
-        "date": "2026-12-04"
+        "date": "2026-12-05"
       }
     },
     {
@@ -527,19 +527,19 @@
       "group": "macro",
       "hint": "Weaker baht; foreigners usually selling Thai stocks",
       "date": "2026-12-04",
-      "close": 33.96,
-      "d1_pct": -0.15,
-      "wow_pct": -0.18,
-      "mom_pct": 0.62,
-      "yoy_pct": 6.49,
-      "ytd_pct": 7.98,
+      "close": 33.81,
+      "d1_pct": -0.58,
+      "wow_pct": -0.61,
+      "mom_pct": 0.19,
+      "yoy_pct": 6.03,
+      "ytd_pct": 7.52,
       "ath": 42.1,
       "ath_date": "2005-07-19",
-      "from_ath_pct": -19.33,
-      "from_52w_high_pct": -0.22,
-      "rsi": 56.9,
-      "vs_ema200_pct": 2.48,
-      "cdc_zone": "green",
+      "from_ath_pct": -19.67,
+      "from_52w_high_pct": -0.65,
+      "rsi": 49.7,
+      "vs_ema200_pct": 2.04,
+      "cdc_zone": "orange",
       "history_start": "2003-12-01",
       "valuation": null
     },
@@ -587,18 +587,18 @@
       "group": "macro",
       "hint": "Strong dollar; usually a headwind for Asian markets",
       "date": "2026-12-04",
-      "close": 104.94,
-      "d1_pct": -0.09,
-      "wow_pct": 0.9,
-      "mom_pct": 3.38,
-      "yoy_pct": 6.02,
-      "ytd_pct": 6.78,
+      "close": 104.9,
+      "d1_pct": -0.13,
+      "wow_pct": 0.86,
+      "mom_pct": 3.34,
+      "yoy_pct": 5.97,
+      "ytd_pct": 6.74,
       "ath": 164.72,
       "ath_date": "1985-02-25",
-      "from_ath_pct": -36.29,
-      "from_52w_high_pct": -0.09,
-      "rsi": 70.9,
-      "vs_ema200_pct": 4.06,
+      "from_ath_pct": -36.32,
+      "from_52w_high_pct": -0.13,
+      "rsi": 70.1,
+      "vs_ema200_pct": 4.01,
       "cdc_zone": "green",
       "history_start": "1976-12-06",
       "valuation": null
@@ -641,18 +641,18 @@
       "group": "macro",
       "hint": "Helps energy stocks (PTT), adds to inflation",
       "date": "2026-12-04",
-      "close": 91.47,
-      "d1_pct": -1.58,
-      "wow_pct": -4.16,
-      "mom_pct": -3.33,
-      "yoy_pct": 44.59,
-      "ytd_pct": 50.32,
+      "close": 91.63,
+      "d1_pct": -1.41,
+      "wow_pct": -3.99,
+      "mom_pct": -3.16,
+      "yoy_pct": 44.85,
+      "ytd_pct": 50.58,
       "ath": 146.08,
       "ath_date": "2008-07-03",
-      "from_ath_pct": -37.38,
-      "from_52w_high_pct": -22.71,
-      "rsi": 39.6,
-      "vs_ema200_pct": -1.26,
+      "from_ath_pct": -37.27,
+      "from_52w_high_pct": -22.58,
+      "rsi": 39.9,
+      "vs_ema200_pct": -1.09,
       "cdc_zone": "red",
       "history_start": "2007-07-30",
       "valuation": null
@@ -668,19 +668,19 @@
       "group": "macro",
       "hint": "Demand for safety, or a weaker dollar",
       "date": "2026-12-04",
-      "close": 3820.0,
-      "d1_pct": 1.3,
-      "wow_pct": 4.96,
-      "mom_pct": -6.21,
-      "yoy_pct": -9.97,
-      "ytd_pct": -12.0,
+      "close": 3783.3,
+      "d1_pct": 0.33,
+      "wow_pct": 3.95,
+      "mom_pct": -7.11,
+      "yoy_pct": -10.83,
+      "ytd_pct": -12.85,
       "ath": 5318.4,
       "ath_date": "2026-01-29",
-      "from_ath_pct": -28.17,
-      "from_52w_high_pct": -28.17,
-      "rsi": 49.9,
-      "vs_ema200_pct": -8.85,
-      "cdc_zone": "blue",
+      "from_ath_pct": -28.86,
+      "from_52w_high_pct": -28.86,
+      "rsi": 47.7,
+      "vs_ema200_pct": -9.72,
+      "cdc_zone": "aqua",
       "history_start": "2000-08-30",
       "valuation": null
     },
@@ -695,18 +695,18 @@
       "group": "macro",
       "hint": "Like gold (safety, weaker dollar) plus factory demand (solar, electronics); swings harder",
       "date": "2026-12-04",
-      "close": 46.51,
-      "d1_pct": 1.27,
-      "wow_pct": 7.74,
-      "mom_pct": -10.76,
-      "yoy_pct": -18.18,
-      "ytd_pct": -33.68,
+      "close": 45.68,
+      "d1_pct": -0.53,
+      "wow_pct": 5.83,
+      "mom_pct": -12.35,
+      "yoy_pct": -19.64,
+      "ytd_pct": -34.86,
       "ath": 115.08,
       "ath_date": "2026-01-26",
-      "from_ath_pct": -59.58,
-      "from_52w_high_pct": -59.58,
-      "rsi": 47.3,
-      "vs_ema200_pct": -22.41,
+      "from_ath_pct": -60.3,
+      "from_52w_high_pct": -60.3,
+      "rsi": 45.0,
+      "vs_ema200_pct": -23.78,
       "cdc_zone": "aqua",
       "history_start": "2000-08-30",
       "valuation": null
@@ -722,19 +722,19 @@
       "group": "macro",
       "hint": "Stronger factory demand (China, Asia); good for cyclical stocks",
       "date": "2026-12-04",
-      "close": 5.68,
-      "d1_pct": 1.04,
-      "wow_pct": 2.89,
-      "mom_pct": -11.35,
-      "yoy_pct": 7.28,
-      "ytd_pct": 0.83,
+      "close": 5.58,
+      "d1_pct": -0.71,
+      "wow_pct": 1.11,
+      "mom_pct": -12.88,
+      "yoy_pct": 5.41,
+      "ytd_pct": -0.92,
       "ath": 6.8,
       "ath_date": "2026-09-09",
-      "from_ath_pct": -16.57,
-      "from_52w_high_pct": -16.57,
-      "rsi": 41.8,
-      "vs_ema200_pct": -7.13,
-      "cdc_zone": "aqua",
+      "from_ath_pct": -18.01,
+      "from_52w_high_pct": -18.01,
+      "rsi": 37.8,
+      "vs_ema200_pct": -8.72,
+      "cdc_zone": "red",
       "history_start": "2000-08-30",
       "valuation": null
     },
@@ -759,7 +759,7 @@
       "wow_pct": null,
       "wow_bp": 2,
       "mom_pct": null,
-      "mom_bp": -6,
+      "mom_bp": -7,
       "yoy_pct": null,
       "yoy_bp": 31,
       "ytd_pct": null,
@@ -816,19 +816,19 @@
       "proxy": false,
       "group": "macro",
       "hint": "Risk appetite; tends to move with tech and growth stocks",
-      "date": "2026-12-04",
-      "close": 48529.57,
-      "d1_pct": -8.02,
-      "wow_pct": -18.94,
-      "mom_pct": -39.64,
-      "yoy_pct": -47.33,
-      "ytd_pct": -44.54,
+      "date": "2026-12-05",
+      "close": 43732.39,
+      "d1_pct": -3.58,
+      "wow_pct": -26.28,
+      "mom_pct": -42.41,
+      "yoy_pct": -51.08,
+      "ytd_pct": -50.03,
       "ath": 124752.53,
       "ath_date": "2025-10-06",
-      "from_ath_pct": -61.1,
-      "from_52w_high_pct": -49.93,
-      "rsi": 14.6,
-      "vs_ema200_pct": -33.69,
+      "from_ath_pct": -64.94,
+      "from_52w_high_pct": -54.88,
+      "rsi": 11.9,
+      "vs_ema200_pct": -39.98,
       "cdc_zone": "red",
       "history_start": "2014-09-17",
       "valuation": null
