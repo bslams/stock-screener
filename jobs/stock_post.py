@@ -18,11 +18,6 @@ Run by .github/workflows/stock_post.yml (workflow_dispatch, input "ticker").
   - draws a card image (jobs/post_card.stock_card: price chart, 52-week range,
     6 key numbers) and posts it with the text (Facebook: a photo post; Threads:
     the main post with the image, replies with the rest).
-  - Threads (the stock post, not the earnings preview): the company's story first,
-    4-6 chapters from its founding to today (company_history: the English Wikipedia
-    article's intro and History section, retold in Thai by Gemini; every sentence with
-    a number not in that article or with advice is dropped), then the summary
-    above. No article or no Gemini: the summary alone, as before.
 
 A stock is posted once per session: the job skips a platform where a recent post
 has the same date line ("🔎 เจาะหุ้น <TICKER> | ราคาปิด <date>"); --force posts again.
@@ -41,7 +36,6 @@ import argparse
 import re
 import shutil
 import sys
-import time
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple
 
@@ -108,54 +102,6 @@ BUSINESS SUMMARY:
 HEADLINES (last days, newest first):
 {headlines}
 """
-
-# --- the company's story (Threads): from Wikipedia, retold by Gemini -----------------
-_TH_STORY_MORE = "เรื่องราวของ {} {} ตอน ตั้งแต่ก่อตั้งจนถึงวันนี้ แล้วตามด้วยสรุป{} อยู่ในเธรดด้านล่าง"
-# "the story of <T> in <n> parts, from its founding to today, then the summary of <sections>, below"
-_TH_STORY_HOOK = "เรื่องราวของ {} ตั้งแต่ก่อตั้งจนถึงวันนี้"     # "<name>'s story from its founding to today"
-_TH_SUMMARY = "สรุปตัวเลขล่าสุด"                          # "the latest numbers"
-_TH_HISTORY_SRC = "ประวัติบริษัท Wikipedia"                # "company history: Wikipedia"
-_WIKI_API = "https://en.wikipedia.org/w/api.php"
-# Wikimedia's policy: automated clients say who they are, with a contact (STORY_CONTACT)
-_WIKI_UA = {"User-Agent": "StockScreenerBot/1.0 ({}) python-requests".format(
-    config.STORY_CONTACT or "no contact set")}
-_WIKI_MOST = 16000   # letters of the article given to the AI (its start and end when longer)
-# advice, not facts (narrower than _OPINION: a story may tell of an "opportunity" the founders
-# saw, and "เข้าซื้อกิจการ" is an acquisition)
-_ADVICE = re.compile(r"น่าซื้อ|ควรซื้อ|ควรขาย|จังหวะซื้อ|ช้อนซื้อ|ขายทำกำไร|แนะนำ|น่าลงทุน|ราคาเป้า|"
-                     r"\b(?:buy|sell|should)\b", re.I)
-# counts the article writes in words ("three engineers"), which the Thai text writes as digits
-_NUM_WORDS = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7",
-              "eight": "8", "nine": "9", "ten": "10", "eleven": "11", "twelve": "12", "dozen": "12",
-              "first": "1", "second": "2", "third": "3", "fourth": "4", "fifth": "5", "half": "50"}
-# a Buddhist year after "ปี", "พ.ศ." or a short Thai month: told as AD (as jobs/story_video.py)
-_BE_YEAR = re.compile(r"(ปี\s*|พ\.ศ\.\s*|[ก-ฮ]\.\s?[ก-ฮ]\.\s*)(2[45]\d\d)(?![\d.,%])")
-
-HISTORY_PROMPT = """You write for "ลงทุนยังไง" (How To Invest) on Threads, for Thai retail investors.
-Below is the history of {name} ({symbol}) from Wikipedia. Write the company's story as a Thai
-Threads thread that goes DEEP: how it began, the turning points, the crises and the big bets that
-shaped it, how the business changed, and how it became the company it is today. Not a list of
-dates: for each turning point explain the "why" (the problem, the decision, what it led to), with
-the facts as evidence.
-
-- "hook": 1-2 sentences, at most 160 characters: the most surprising fact of the story (a humble
-  start, a near-death moment, a bet that changed everything); no question.
-- "chapters": 4 to 6 items in time order, each {{"title": at most 50 characters: the era and its
-  point, e.g. "ปี 1993: เริ่มจากโต๊ะในร้านอาหาร", "body": 2 to 4 sentences, as a list of strings,
-  together at most 360 characters}}. The last chapter brings the story to the business of today.
-
-Rules: everything 100% true and in the SOURCE below; never invent names, quotes, events or
-numbers; numbers only as the SOURCE writes them (an amount like "$1.2 billion" as
-"1.2 พันล้านดอลลาร์"; years as AD years like 1993, never Buddhist years like 2536); numbers as
-digits; simple Thai with a space between phrases; keep company, product and people's names in
-English; nothing about the share price today, no opinion about the stock, no buy or sell advice,
-no forecast; no hashtags, links or emoji.
-
-SOURCE (Wikipedia: {title}):
-{text}
-
-Answer only with JSON:
-{{"hook": "...", "chapters": [{{"title": "...", "body": ["...", "..."]}}]}}"""
 
 # Opinion / advice words: an AI line with one is dropped (Thai and English).
 _OPINION = re.compile(
@@ -471,103 +417,6 @@ def _ask_ai(f: Dict, facts: Dict, heads: List[Dict], lead: Optional[List[str]] =
             "hashtags": raw.get("hashtags") or [], "hashtags_en": raw.get("hashtags_en") or [], "model": model}
 
 
-def _wiki(params: Dict) -> Dict:
-    """One Wikipedia API answer ({} when it fails; a busy answer is tried again)."""
-    import requests
-    for wait in (0, 5, 20):
-        time.sleep(wait)
-        try:
-            r = requests.get(_WIKI_API, headers=_WIKI_UA, timeout=20,
-                             params=dict(params, action="query", format="json"))
-            if r.status_code == 200:
-                return r.json()
-            print("[stock_post] Wikipedia: HTTP {}".format(r.status_code))
-        except (requests.RequestException, ValueError) as exc:
-            print("[stock_post] Wikipedia failed: {}".format(exc))
-    return {}
-
-
-def company_history(name: str) -> Tuple[str, str]:
-    """(article title, its intro and History section as plain text) of the company's
-    English Wikipedia article, or ("", "") when none is found."""
-    from .movers_post import _short_name
-    short = re.sub(r"\s+(?:Public Company Limited|Public Co\.?,? Ltd\.?|PCL|Limited|Ltd\.?)$", "",
-                   _short_name(name), flags=re.I).strip()
-    words = [w for w in re.findall(r"[a-z0-9]+", short.lower()) if len(w) >= 2][:2]
-    hits = ((_wiki({"list": "search", "srsearch": short + " company", "srlimit": 6}).get("query") or {})
-            .get("search") or [])
-    title = next((h["title"] for h in hits if not h["title"].lower().startswith("list of")
-                  and words and all(w in h["title"].lower() for w in words)), "")
-    if not title:
-        print("[stock_post] no Wikipedia article for {!r}".format(short))
-        return "", ""
-    pages = (_wiki({"titles": title, "prop": "extracts", "explaintext": 1, "redirects": 1})
-             .get("query") or {}).get("pages") or {}
-    text = next(iter(pages.values()), {}).get("extract") or ""
-    if "may refer to" in text[:400]:
-        return "", ""
-    parts = re.split(r"\n\n\n?== ?([^=\n]+?) ?==\n", "\n\n" + text)   # [intro, head, body, head, body...]
-    intro = parts[0].strip()
-    hist = [parts[i + 1] for i in range(1, len(parts) - 1, 2)
-            if re.search(r"history|background|origins", parts[i], re.I)]
-    text = "\n\n".join([intro] + [h.strip() for h in hist])
-    text = re.sub(r"\n{3,}", "\n\n", text)
-    if len(text) > _WIKI_MOST:      # the start (founding) and the end (recent years)
-        text = text[:_WIKI_MOST * 3 // 5] + "\n[...]\n" + text[-_WIKI_MOST * 2 // 5:]
-    if len(text) < 800:
-        print("[stock_post] Wikipedia {!r}: too little history ({} letters)".format(title, len(text)))
-        return "", ""
-    print("[stock_post] Wikipedia {!r}: {:,} letters of history".format(title, len(text)))
-    return title, text
-
-
-def _ad_years(text: str) -> str:
-    """Buddhist years as AD years (ปี 2536 -> ปี 1993, พ.ศ. 2536 -> ปี 1993)."""
-    return _BE_YEAR.sub(lambda m: ("ปี " if m.group(1).startswith("พ.ศ.") else m.group(1)) +
-                        str(int(m.group(2)) - 543), text)
-
-
-def write_history(f: Dict) -> Optional[Dict]:
-    """The company's story for Threads: {"hook", "chapters": [(title, body)], "source"},
-    from its Wikipedia article; a sentence with a number not in the article (or in the
-    post's data), with advice, or with stray letters is dropped. None when there is no
-    article, no Gemini or fewer than 3 chapters are left."""
-    key = config.GEMINI_API_KEY
-    if not key:
-        return None
-    title, text = company_history(f["name"])
-    if not text:
-        return None
-    out, model = ai._ask(key, HISTORY_PROMPT.format(name=f["name"], symbol=f["symbol"], title=title, text=text))
-    if not isinstance(out, dict):
-        print("[stock_post] history: no answer from Gemini")
-        return None
-    allowed = _numbers(text + " " + f["name"]) | {d for w, d in _NUM_WORDS.items()
-                                                  if re.search(r"\b{}\b".format(w), text, re.I)}
-
-    def ok(s) -> str:
-        s = _ad_years(ai._social_line(s))
-        if s and (_ADVICE.search(s) or not _numbers(s) <= allowed):
-            print("[stock_post] history sentence dropped (advice or a number not in the article): " + s[:90])
-            return ""
-        return s
-    chapters = []
-    for c in out.get("chapters") or []:
-        if not isinstance(c, dict):
-            continue
-        body = c.get("body")
-        body = " ".join(x for x in (ok(s) for s in (body if isinstance(body, list) else [body])) if x)
-        head = ok(c.get("title"))
-        if head and len(body) >= 60 and ai._lang_ok(body):
-            chapters.append((head, body))
-    if len(chapters) < 3:
-        print("[stock_post] history: only {} chapter(s) left; the post goes up without it".format(len(chapters)))
-        return None
-    hook = ok(out.get("hook")) or _TH_STORY_HOOK.format(f["symbol"])
-    print("[stock_post] history: {} chapters by {}".format(len(chapters), model))
-    return {"hook": hook, "chapters": chapters[:len(ai._NUM_EMOJI)], "source": title, "model": model}
-
-
 def date_line(f: Dict) -> str:
     return "{} {} {} | {} {}".format(_ICON, config.STOCK_SERIES, f["symbol"], _TH_CLOSE, ai.th_date(f["date"]))
 
@@ -679,11 +528,9 @@ def _th_and(items: List[str]) -> str:
     return items[0] if len(items) < 2 else " ".join(items[:-1]) + " และ" + items[-1]
 
 
-def build_post(symbol: str, with_ai: bool = True, with_card: bool = True, nxt: Optional[Dict] = None,
-               history: bool = False) -> Dict:
+def build_post(symbol: str, with_ai: bool = True, with_card: bool = True, nxt: Optional[Dict] = None) -> Dict:
     """The post. `nxt` (next_report's answer): an earnings preview instead, for a company
-    reporting soon (jobs/earnings_post.py): the report's section first, its own date line.
-    `history`: the Threads thread tells the company's story first (write_history)."""
+    reporting soon (jobs/earnings_post.py): the report's section first, its own date line."""
     f = gather(symbol)
     facts = fact_lines(f, beats=not nxt)
     heads = _headlines(f) if with_ai else []
@@ -754,27 +601,9 @@ def build_post(symbol: str, with_ai: bool = True, with_card: bool = True, nxt: O
     rest = first[len(sit):]
     if got.get("about") or rest:
         blocks.insert(0, "\n".join(([got["about"]] if got.get("about") else []) + rest))
-    story = write_history(f) if (history and with_ai and not nxt) else None
-    if story:   # Threads: the company's story first, then the summary above
-        sources += " · " + _TH_HISTORY_SRC
-        n = len(story["chapters"])
-        more = [short[t] for t, r in sections if r and t in short]
-        tail = ["", "\U0001f447 " + _TH_STORY_MORE.format(f["symbol"], n, _th_and(more))] + ([topic] if topic else [])
-        rest = "\n".join(["", line, company] + tail)
-        main = "\U0001f4dc " + ai._cut(story["hook"], ai._THREADS_MAX - ai._tlen(rest) - 3) + "\n" + rest
-        chapters = [ai._cut("{} {}\n{}".format(ai._NUM_EMOJI[i], t, b), ai._THREADS_MAX)
-                    for i, (t, b) in enumerate(story["chapters"])]
-        summary = ai._cut("\n".join([icon + " " + _TH_SUMMARY, hook]), ai._THREADS_MAX)
-        blocks = [summary] + ([got["about"]] if got.get("about") else []) + \
-            [ai._cut("\n".join([t] + r), ai._THREADS_MAX) for t, r in sections if r or t.startswith("\U0001f4c5")]
-        end = "\n".join(["\U0001f514 " + ai._TH_OUTRO, "⚠️ " + _TH_DISCLAIMER, sources])
-        blocks.append(ai.tag_line(ai._cut(end, ai._THREADS_MAX), ([topic] if topic else []) + tags))
-        threads = [main] + chapters + ai.pack_replies(blocks)
-    else:
-        end = "\n".join(["\U0001f514 " + ai._TH_OUTRO, "⚠️ " + _TH_DISCLAIMER, sources])
-        blocks.append(ai.tag_line(ai._cut(end, ai._THREADS_MAX), ([topic] if topic else []) + tags))
-        threads = [main] + ai.pack_replies(blocks)
-    return {"facebook": "\n".join(fb), "threads": threads, "line": line,
+    end = "\n".join(["\U0001f514 " + ai._TH_OUTRO, "⚠️ " + _TH_DISCLAIMER, sources])
+    blocks.append(ai.tag_line(ai._cut(end, ai._THREADS_MAX), ([topic] if topic else []) + tags))
+    return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks), "line": line,
             "model": got.get("model"), "image": _card(f, facts, nxt) if with_card else None}
 
 
@@ -792,7 +621,7 @@ def main(argv=None) -> int:
         print("[stock_post] not a ticker: {!r}".format(args.ticker))
         return 1
     try:
-        post = build_post(symbol, with_ai=not args.no_ai, history=True)
+        post = build_post(symbol, with_ai=not args.no_ai)
     except (RuntimeError, ValueError, KeyError) as exc:
         print("[stock_post] can't write the post: {}".format(exc))
         return 1

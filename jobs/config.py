@@ -196,9 +196,7 @@ STORY_MIN_LETTERS = _get_int("STORY_MIN_LETTERS", 8000)
 STORY_LETTERS_PER_SEC = _get_float("STORY_LETTERS_PER_SEC", 14.2)
 STORY_PRIVACY = _get("STORY_PRIVACY", "")                     # public / unlisted / private; empty = YOUTUBE_PRIVACY
 STORY_CATEGORY_ID = _get("STORY_CATEGORY_ID", "27")           # 27 Education
-# off (default) = no CC BY-SA pictures (public domain / CC0 / CC BY / Pixabay only): a ShareAlike
-# picture cropped and zoomed in a video may make the video an adaptation under BY-SA
-STORY_ALLOW_SA = _get("STORY_ALLOW_SA", "off")
+STORY_ALLOW_SA = _get("STORY_ALLOW_SA", "on")                 # off = no CC BY-SA pictures (public domain / CC0 / CC BY only)
 STORY_MUSIC_VOLUME = _get_float("STORY_MUSIC_VOLUME", 0.08)   # background music (jobs/assets/music/), under the voice
 # the "Enter key" click as each chapter title card moves on (0 = off; jobs/assets/sfx/enter.wav
 # replaces the built-in synthesized click when present)
