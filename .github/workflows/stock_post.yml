@@ -58,6 +58,8 @@ jobs:
           STOCK_SERIES: ${{ vars.STOCK_SERIES }}
           STOCK_TAGS: ${{ vars.STOCK_TAGS }}
           STOCK_THREADS_TOPIC: ${{ vars.STOCK_THREADS_TOPIC }}
+          # contact in the User-Agent of the Wikipedia request (the company's history on Threads)
+          STORY_CONTACT: ${{ vars.STORY_CONTACT }}
           TICKER: ${{ inputs.ticker }}
         # the ticker goes in through an env var, never pasted into the shell line
         run: >-

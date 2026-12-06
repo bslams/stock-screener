@@ -409,7 +409,10 @@ explain each financial term the first time it comes up. Male narrator: end some 
 with ครับ (not all). Thai writing: put a space between phrases every 5 to 15 words, never a
 long block without spaces. Write numbers as digits, percent as "เปอร์เซ็นต์", years in the
 Christian era as 4 digits (1997, never พ.ศ.). Never invent numbers, quotes, names or events
-that are not in the FACTS or widely known. No greeting, no channel name, no "subscribe"
+that are not in the FACTS. REAL PEOPLE: say a person or company did something wrong (fraud,
+lying, crime, cover-up, negligence) only as the FACTS put it: a charge, an admission, a
+settlement or a court's ruling, in those words; never call anyone a fraud, liar or criminal
+beyond that, and never guess at their motives or private life. No greeting, no channel name, no "subscribe"
 (the end card is added separately). No predictions, no buy or sell recommendations.
 
 {chart_rule}
@@ -1617,27 +1620,37 @@ def teaser_texts(got: Dict, yt_url: str = "", fb_url: str = "") -> Dict[str, str
 # ---------- the Threads thread (deep insight) ----------
 
 _TH_THREAD_MORE = "{} insight เชิงลึกจากเรื่องนี้"                         # "{} deep insights from this story"
+# "the full story in {} parts, then {} deep insights"
+_TH_THREAD_STORY = "เล่าเรื่องเต็ม {} ตอน แล้วตามด้วย {} insight เชิงลึก"
+_TH_INSIGHTS = "\U0001f9e0 {} insight เชิงลึกจากเรื่องนี้"                  # the insights' header
 THREAD_PROMPT = """You write for "ลงทุนยังไง" (How To Invest) on Threads. Below is the narration of our new
 documentary video about {name_en} ({name_th}), with its checked FACTS and CHART DATA.
 
-Write a Thai Threads thread that gives DEEP INSIGHT, not a summary of the video: the non-obvious
-"why" behind what happened, how the mechanism worked (debt, leverage, incentives, competition,
-technology, human behaviour), what most people get wrong about it, and what it means for
-investors today.
+Write a Thai Threads thread in two parts: first the HISTORY told in depth, then DEEP INSIGHT.
 
-- "hook": 1-2 sentences, at most 180 characters: a surprising insight or question that makes
+- "hook": 1-2 sentences, at most 180 characters: a surprising fact or question that makes
   people open the thread.
+- "history": 4 to 6 chapters in time order, each {{"title": at most 50 characters: the era and
+  what happened, e.g. "ปี 1985: จุดเริ่มต้นจากโรงงานเล็ก ๆ", "body": 3-4 sentences, at most 400
+  characters}}. Tell the story in depth like a documentary: the background and how things stood
+  before, the people and the decisions, how the events unfolded step by step, the turning point,
+  and what happened after, up to today. Concrete facts (names, places, years, numbers), not
+  general statements.
 - "insights": 5 to 7 items, each {{"title": at most 60 characters, "body": 2-4 sentences, at most
-  380 characters}}. Each one a different insight; together they tell the story's logic in order.
-  Do NOT retell the timeline: every insight explains a cause, a mechanism, a mistake or a lesson
-  (the "why" and "so what"), with the facts only as evidence. The title states the insight itself
-  (e.g. "ความสำเร็จทำให้ปรับตัวช้า"), not a topic or a date.
+  380 characters}}: the non-obvious "why" behind what happened, how the mechanism worked (debt,
+  leverage, incentives, competition, technology, human behaviour), what most people get wrong
+  about it, and what it means for investors today. Do NOT retell the history here: every insight
+  explains a cause, a mechanism, a mistake or a lesson (the "why" and "so what"), with the facts
+  only as evidence. The title states the insight itself (e.g. "ความสำเร็จทำให้ปรับตัวช้า"), not
+  a topic or a date.
 - "takeaway": one sentence, at most 200 characters: the single most important lesson.
 - "question": one question to the readers that invites replies, at most 120 characters.
 
 Rules: everything 100% true; numbers only from the FACTS or CHART DATA (years are fine, as AD years
 like 1997, never Buddhist years like 2540); never
-invent names, quotes, events or numbers; simple Thai with a space between phrases; numbers as
+invent names, quotes, events or numbers; wrongdoing by a real person or company (fraud, lying,
+crime, cover-up, negligence) only as the FACTS put it (a charge, an admission, a settlement or a
+court's ruling), never more, and no guesses at motives; simple Thai with a space between phrases; numbers as
 digits; dates in Thai words like "6 พ.ย. 2007", never "2007-11-06"; a fall as "ร่วง 95.9%"
 (no minus sign after a word that already says down); no buy or sell advice; no hashtags, no links,
 no emoji (they are added separately).
@@ -1650,7 +1663,8 @@ NARRATION OF THE VIDEO:
 {narration}
 
 Answer only with JSON:
-{{"hook": "...", "insights": [{{"title": "...", "body": "..."}}], "takeaway": "...", "question": "..."}}"""
+{{"hook": "...", "history": [{{"title": "...", "body": "..."}}], "insights": [{{"title": "...", "body": "..."}}],
+ "takeaway": "...", "question": "..."}}"""
 
 
 _ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
@@ -1665,8 +1679,10 @@ def _ad_years(text: str) -> str:
 
 
 def write_thread(story: Dict, data: Optional[Dict], scenes: List[Dict]) -> Optional[Dict]:
-    """The deep-insight thread from the AI ({"hook", "items": [(title, body)], "takeaway",
-    "question"}), its numbers checked like the narration's; None when there is none."""
+    """The thread from the AI ({"hook", "history": [(title, body)] (the story in time order),
+    "items": [(title, body)] (the insights), "takeaway", "question"}), its numbers checked
+    like the narration's; None when there is none. A thin history (under 3 chapters) is left
+    out; the insights alone still make the thread."""
     narration = "\n".join(s["say"] for s in scenes if s["type"] in ("say", "chart"))
     raw, model = _gemini(THREAD_PROMPT.format(
         name_en=story["name_en"], name_th=story["name_th"], facts="\n".join("- " + f for f in story["facts"]),
@@ -1674,36 +1690,48 @@ def write_thread(story: Dict, data: Optional[Dict], scenes: List[Dict]) -> Optio
     if not isinstance(raw, dict):
         _log("Threads: no thread from Gemini")
         return None
-    items = [(_clean(x.get("title")), _clean(x.get("body"))) for x in raw.get("insights") or [] if isinstance(x, dict)]
-    texts = [_clean(raw.get(k)) for k in ("hook", "takeaway", "question")] + [t for it in items for t in it]
+
+    def pairs(key):
+        return [(_clean(x.get("title")), _clean(x.get("body"))) for x in raw.get(key) or [] if isinstance(x, dict)]
+    hist, items = pairs("history"), pairs("insights")
+    texts = [_clean(raw.get(k)) for k in ("hook", "takeaway", "question")] + \
+        [t for it in hist + items for t in it]
     allowed = story_numbers(story, data)
     texts = [_ad_years(t) for t in texts]
     texts = [check_say(t, allowed) for t in repair_numbers(texts, story, data, allowed, spaced=False)]
     texts = [_ISO_DATE.sub(lambda m: th_date(date(*map(int, m.groups()))), t) for t in texts]
     hook, takeaway, question = texts[:3]
     rest = texts[3:]
-    items = [(rest[2 * i], rest[2 * i + 1]) for i in range(len(items))]
-    items = [(t, b) for t, b in items if t and _letters(b) >= 40]
+    got = [(rest[2 * i], rest[2 * i + 1]) for i in range(len(hist) + len(items))]
+    n = len(hist)
+    hist = [(t, b) for t, b in got[:n] if t and _letters(b) >= 60]
+    items = [(t, b) for t, b in got[n:] if t and _letters(b) >= 40]
+    if len(hist) < 3:
+        hist = []
     if not hook or len(items) < 3:
         _log("Threads: the thread came out too thin ({} insights); skipped".format(len(items)))
         return None
-    _log("Threads: {} insights by {}".format(len(items), model))
-    return {"hook": hook, "items": items, "takeaway": takeaway, "question": question}
+    _log("Threads: {} history chapters, {} insights by {}".format(len(hist), len(items), model))
+    return {"hook": hook, "history": hist, "items": items, "takeaway": takeaway, "question": question}
 
 
 def thread_posts(th: Dict, story: Dict, link: str, tags: List[str]) -> List[str]:
     """The thread as Threads posts (500 characters each): the main post (hook, the story,
-    the topic), one reply per insight, then the lesson, the question, the link to the full
-    video, the disclaimer and hashtags."""
+    the topic), one reply per history chapter (📜 1/5 ...), one per insight, then the lesson,
+    the question, the link to the full video, the disclaimer and hashtags."""
     most = ai._THREADS_MAX
     topic = ai.topic_tag(THREADS_TOPIC)
-    rest = ["", story["name_th"], "", "\U0001f447 " + _TH_THREAD_MORE.format(len(th["items"]))] + \
-        ([topic] if topic else [])
+    hist, items = th.get("history") or [], th["items"][:len(ai._NUM_EMOJI)]
+    more = _TH_THREAD_STORY.format(len(hist), len(items)) if hist else _TH_THREAD_MORE.format(len(items))
+    rest = ["", story["name_th"], "", "\U0001f447 " + more] + ([topic] if topic else [])
     tail = "\n".join(rest)
     main = "\U0001f9f5 " + ai._cut(th["hook"], most - ai._tlen(tail) - 3) + "\n" + tail
     posts = [main]
-    for n, (title, body) in enumerate(th["items"][:len(ai._NUM_EMOJI)]):
-        posts.append(ai._cut("{} {}\n{}".format(ai._NUM_EMOJI[n], title, body), most))
+    for n, (title, body) in enumerate(hist):
+        posts.append(ai._cut("\U0001f4dc {}/{} {}\n{}".format(n + 1, len(hist), title, body), most))
+    for n, (title, body) in enumerate(items):
+        head = (_TH_INSIGHTS.format(len(items)) + "\n\n") if (hist and n == 0) else ""
+        posts.append(ai._cut("{}{} {}\n{}".format(head, ai._NUM_EMOJI[n], title, body), most))
     end = ([("\U0001f4a1 " + th["takeaway"]) if th["takeaway"] else ""] +
            (["", "\U0001f4ac " + th["question"]] if th["question"] else []) +
            ["", _TH_FULL_AT.format(link) if link else _TH_FULL_CHANNEL, "⚠️ " + _TH_DISCLAIMER])
