@@ -821,8 +821,8 @@ def write_voice(scenes: List[Dict], path: Path, every_slide: bool = False) -> No
     if cards and loud > 0:
         click = mv.enter_click(RATE) * 32767 * min(1.0, loud)
         for s in cards:
-            # the key goes down just before the cut, so the next scene comes in on the click
-            at = max(0, int(round((s["start"] + s["len"] - 0.12) * RATE)))
+            # the key lands on the cut, so the next scene comes in on the click
+            at = max(0, int(round((s["start"] + s["len"] - 0.05) * RATE)))
             piece = click[:max(0, len(track) - at)]
             track[at:at + len(piece)] += piece
     with wave.open(str(path), "wb") as w:

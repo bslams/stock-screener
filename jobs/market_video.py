@@ -500,7 +500,7 @@ def enter_click(rate: int) -> np.ndarray:
         n = int(rate * ms / 1000)
         t = np.arange(n) / rate
         noise = rng.standard_normal(n)
-        noise = noise - np.convolve(noise, np.ones(4) / 4, "same")       # crisp: keep the highs
+        noise = np.convolve(noise, np.ones(6) / 6, "same")              # dull: no hiss (a spark)
         return loud * (0.6 * noise * np.exp(-t / 0.004) + np.sin(2 * np.pi * tone * t) * np.exp(-t / 0.018))
 
     out = np.zeros(int(rate * 0.2))
@@ -562,8 +562,8 @@ def _fx(voice: Path, times: List[float], folder: Path) -> Tuple[Path, Optional[P
         return smooth, None
     click = enter_click(rate) * 32767 * min(1.0, loud)
     track = np.zeros(int(round(sum(times) * rate)) + len(click))
-    for c in cuts:                                           # the key goes down just before the cut
-        at = max(0, int(round((c - 0.12) * rate)))
+    for c in cuts:                                           # the key lands on the cut
+        at = max(0, int(round((c - 0.05) * rate)))
         track[at:at + len(click)] += click
     clicks = folder / (voice.stem + "_clicks.wav")
     with wave.open(str(clicks), "wb") as w:
