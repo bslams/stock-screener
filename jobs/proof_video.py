@@ -254,33 +254,32 @@ def _drop(slides: List[Dict], clips: Optional[List[np.ndarray]]) -> bool:
 
 
 def voice(says: List[str], who: str = WHO) -> Tuple[Optional[List[np.ndarray]], Optional[str]]:
-    """(each slide's voice clip, model), or (None, None): one request per paragraph, all
-    by one model. When a model stops partway (its daily quota runs out: on Sunday morning
-    the Saturday 16:00 topic video has used 6 of its 10), the whole script is read again by
-    the next model, so the voice doesn't change in the middle of the video."""
+    """(each slide's voice clip, model), or (None, None): one request per paragraph, each
+    by the model that read the one before. When that model stops partway (its daily quota
+    runs out), the next model reads only the paragraphs still missing, as topic_video and
+    quote_video do. Reading the whole script again with each model, so the voice never
+    changed mid-video, used up every model's quota: Monday 7 Dec 2026, 17 paragraphs were
+    read for a 6-paragraph video and it still got no voice."""
     key = config.GEMINI_API_KEY
     if not key:
         print("[{}] GEMINI_API_KEY not set; silent video".format(who))
         return None, None
     gap = np.zeros(int(mv._RATE * mv._GAP), dtype="<i2")
-    models = list(mv.TTS_MODELS)
-    while models:
-        clips, used = [], None
-        for text in says:
-            pcm, model = mv._tts_one(key, text, [used] if used else models)
-            if pcm is None:
-                break
-            used = model
-            clips.append(np.concatenate([mv._trim(pcm), gap]))
-        if len(clips) == len(says):
-            return clips, used
-        if not used:   # no model gave a voice
-            break
-        print("[{}] {} stopped after {} of {} paragraphs; reading it all again with the next model".format(
-            who, used, len(clips), len(says)))
-        models = [m for m in models if m != used]
-    print("[{}] a paragraph got no voice (text-to-speech quota used up?)".format(who))
-    return None, None
+    clips, models, used = [], list(mv.TTS_MODELS), []
+    for i, text in enumerate(says):
+        pcm, model = mv._tts_one(key, text, models)
+        if pcm is None:
+            print("[{}] paragraph {} of {} got no voice (text-to-speech quota used up?)".format(
+                who, i + 1, len(says)))
+            return None, None
+        if used and model != used[-1]:
+            print("[{}] {} stopped after {} of {} paragraphs; {} reads the rest".format(
+                who, used[-1], i, len(says), model))
+        if model not in used:
+            used.append(model)
+        models = [model] + [m for m in models if m != model]   # the same voice while it lasts
+        clips.append(np.concatenate([mv._trim(pcm), gap]))
+    return clips, "+".join(used)
 
 
 def caption(st: Dict, hook: str, line: str) -> str:

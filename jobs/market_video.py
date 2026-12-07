@@ -180,7 +180,8 @@ def build_slides(parts: Dict) -> List[Dict]:
 
 def _tts_one(key: str, text: str, models: List[str]) -> Tuple[Optional[np.ndarray], Optional[str]]:
     """(16-bit samples at 24 kHz, model) of Gemini reading the text, or (None, None).
-    A busy model (429 / 5xx) gets one retry after a short wait, then the next model."""
+    A busy model (429 / 5xx) or a timed-out request gets one retry after a short wait,
+    then the next model."""
     body = {"contents": [{"parts": [{"text": text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                 "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": TTS_VOICE}}}}}
@@ -191,6 +192,11 @@ def _tts_one(key: str, text: str, models: List[str]) -> Tuple[Optional[np.ndarra
                                   headers={"x-goog-api-key": key}, json=body, timeout=240)
             except requests.RequestException as exc:
                 print("[market_video] TTS failed ({}): {}".format(model, exc))
+                # a hung or dropped request isn't a spent quota: one more try on this model
+                # (7 Dec 2026: one read timeout moved the voice off a model that still had quota)
+                if attempt == 1 and isinstance(exc, (requests.Timeout, requests.ConnectionError)):
+                    time.sleep(5)
+                    continue
                 break
             if r.status_code != 200:
                 print("[market_video] TTS error ({}): HTTP {} {}".format(
