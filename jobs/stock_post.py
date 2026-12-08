@@ -33,9 +33,16 @@ A stock is posted once per session: the job skips a platform where a recent post
 has the same date line ("🔎 เจาะหุ้น <TICKER> | ราคาปิด <date>"); --force posts again.
 
 build_post(..., nxt=next_report(ticker)) makes the earnings preview of
-jobs/earnings_post.py instead: the coming report first (its day, the analysts' EPS /
-revenue averages, EPS against the estimate in the last 4 quarters), its own date
-line ("📅 <EARNINGS_SERIES> <TICKER> | ประกาศงบ <date>") and card label.
+jobs/earnings_post.py instead: the coming report first (a US company's: before the
+open / after the close, in Thai time; the analysts' EPS / revenue averages against
+the same quarter a year ago, EPS against the estimate in the last 4 quarters), the
+forward P/E, its own date line ("📅 <EARNINGS_SERIES> <TICKER> | ประกาศงบ <date>")
+and card label; the card has an EPS chart (the last 4 quarters against their
+estimates, the coming one's estimate) next to a half-width price chart.
+build_post(..., rep={"date", "at", "quote"}) makes the results post of
+jobs/results_post.py: EPS against the estimate, the quarter's revenue and profit and
+the share price since the report first ("📢 <RESULTS_SERIES> <TICKER> | ไตรมาสสิ้นสุด
+<date>"), the same two charts on its card.
 
 Usage:
     python -m jobs.stock_post --ticker NVDA --dry-run        # only print it
@@ -163,7 +170,8 @@ def _th_short(d) -> str:
     return "{} {} {}".format(d.day, ai._TH_MONTHS[d.month - 1], d.year + 543)
 
 
-def _summary(symbol: str, modules: str = "price,assetProfile,summaryDetail,earnings,earningsHistory") -> Dict:
+def _summary(symbol: str,
+             modules: str = "price,assetProfile,summaryDetail,earnings,earningsHistory,earningsTrend") -> Dict:
     """Yahoo's quoteSummary modules this post needs ({} when Yahoo refuses)."""
     s, crumb = fundamentals._session_and_crumb()
     for host in ("query2", "query1"):
@@ -341,6 +349,21 @@ def gather(symbol: str) -> Dict:
         if isinstance(q, (int, float)) and a is not None and e is not None:
             eps_hist.append({"end": datetime.fromtimestamp(q, timezone.utc).date(), "actual": a, "estimate": e,
                              "surprise": _raw(h["surprisePercent"]) * 100})
+    # the end of the last quarter in Yahoo's earnings chart: its quarterly revenue is that
+    # quarter's once it matches the EPS record's (Yahoo updates the two apart)
+    chart_q = ((qs.get("earnings") or {}).get("earningsChart") or {}).get("quarterly") or []
+    fin_end = _raw(chart_q[-1].get("periodEndDate")) if chart_q else None
+    fin_end = datetime.fromtimestamp(fin_end, timezone.utc).date() if isinstance(fin_end, (int, float)) else None
+    # forward P/E: the price over the analysts' EPS average for the current fiscal year, only
+    # when price and EPS are in the same unit (no other reporting currency, ADR or pence)
+    fwd = None
+    trend = {t.get("period"): t for t in ((qs.get("earningsTrend") or {}).get("trend") or [])}
+    y0 = trend.get("0y") or {}
+    fy_eps = _raw((y0.get("earningsEstimate") or {}).get("avg"))
+    cur = pr.get("currency") or "USD"
+    if (isinstance(fy_eps, (int, float)) and fy_eps > 0 and (fund.get("report_currency") or cur) == cur
+            and not fund.get("share_ratio") and cur not in fundamentals._SUBUNIT):
+        fwd = {"pe": last / fy_eps, "eps": fy_eps, "year": str(y0.get("endDate") or "")[:4]}
 
     return {
         "symbol": re.sub(r"\.BK$", "", symbol.upper()),   # SET stocks shown as Thai readers know them
@@ -354,7 +377,9 @@ def gather(symbol: str) -> Dict:
         "from_hi": (last / hi52 - 1) * 100, "from_lo": (last / lo52 - 1) * 100,
         "sma50": float(sma50.iloc[-1]), "sma200": float(sma200.iloc[-1]) if len(close) >= 200 else None,
         "mcap": _raw(sd.get("marketCap")), "fund": fund, "growth": growth, "quarter": quarter, "beats": beats,
-        "eps_hist": eps_hist,
+        "eps_hist": eps_hist, "fin_end": fin_end, "fwd": fwd,
+        # Yahoo's last 4 quarters' revenue, oldest first (a year-ago comparison)
+        "quarters": [{"label": q.get("date"), "revenue": _raw(q.get("revenue")) or None} for q in quarterly],
         "chart": {"close": close.iloc[-252:].tolist(), "sma50": sma50.iloc[-252:].tolist(),
                   "sma200": sma200.iloc[-252:].tolist(), "dates": [d.date() for d in close.index[-252:]]},
     }
@@ -375,9 +400,11 @@ def currency_note(f: Dict) -> str:
     return ""
 
 
-def fact_lines(f: Dict, beats: bool = True) -> Dict[str, List[str]]:
+def fact_lines(f: Dict, beats: bool = True, fwd: bool = False, quarter: bool = True) -> Dict[str, List[str]]:
     """The post's numbers as Thai lines, by section (all written by code). `beats`: False leaves
-    out the EPS beat count (an earnings preview lists each quarter instead)."""
+    out the EPS beat count (an earnings preview lists each quarter instead); `fwd`: the
+    forward P/E too (the earnings posts); `quarter`: False leaves out the latest quarter
+    (a results post has it first)."""
     cur, fd = f["currency"], f["fund"]
     years = fd.get("years") or 5
     m = lambda v: _money(v, cur)  # noqa: E731
@@ -405,6 +432,10 @@ def fact_lines(f: Dict, beats: bool = True) -> Dict[str, List[str]]:
         s = avg(key, fmt, unit)
         if s:
             val.append("• {} {}".format(label, s))
+        if key == "pe" and fwd and f.get("fwd"):
+            # "P/E on the analysts' expected EPS for fiscal year <y>: <x> times (EPS <e>)"
+            val.append("• P/E จากกำไรที่นักวิเคราะห์คาดปีงบ {} {} เท่า (EPS คาด {})".format(
+                f["fwd"]["year"], _x(f["fwd"]["pe"]), _money(f["fwd"]["eps"], cur)))
     if fd.get("negative_equity"):
         val.append("• " + _TH_NEG_LINE)
     note = currency_note(f)
@@ -420,7 +451,7 @@ def fact_lines(f: Dict, beats: bool = True) -> Dict[str, List[str]]:
             " · กำไรสุทธิ {}{}".format(_big(g["earnings"], rc), " ({})".format(_pct(g["earn_pct"]))
                                        if g.get("earn_pct") is not None else "")
             if g.get("earnings") is not None else ""))
-    q = f["quarter"]
+    q = f["quarter"] if quarter else None
     if q and q.get("revenue"):   # no profit figure (Yahoo's missing): the revenue only
         fun.append("• ไตรมาสล่าสุด ({}): รายได้ {}{}".format(
             q["label"], _big(q["revenue"], rc),
@@ -544,50 +575,245 @@ def preview_line(f: Dict, nxt: Dict) -> str:
                                      ai.th_date(nxt["date"]))
 
 
+_TH_WATCH = "ตัวเลขที่ต้องจับตา"                              # "the numbers to watch"
+_TH_YEAR_AGO = "ไตรมาสเดียวกันปีก่อน"                         # "the same quarter a year ago"
+_TH_RESULTS = "ผลประกอบการ"                                  # "the results"
+_TH_SIDE = {"before": ("ก่อนตลาดหุ้นสหรัฐฯ เปิด", "ตลาดเปิด", "ก่อนตลาดเปิด"),   # (text, "market opens", card)
+            "after": ("หลังตลาดหุ้นสหรัฐฯ ปิด", "ตลาดปิด", "หลังตลาดปิด")}
+
+
+def _mark(surprise) -> str:
+    """✅ above the estimate, ❌ below, ➖ on it."""
+    return "✅" if surprise > 0 else "❌" if surprise < 0 else "➖"
+
+
+def _th_month(d) -> str:
+    """'ส.ค. 69' (a quarter's end, short)."""
+    return "{} {}".format(ai._TH_MONTHS[d.month - 1], (d.year + 543) % 100)
+
+
+def year_ago(f: Dict, nxt: Dict) -> Dict:
+    """The coming quarter against the same quarter a year ago: {"eps", "eps_pct", "rev",
+    "rev_pct"} (None when Yahoo has no such quarter; no % from a loss). Yahoo's last 4
+    quarters: the oldest is the year-ago one when they are 4 in a row."""
+    out = {"eps": None, "eps_pct": None, "rev": None, "rev_pct": None}
+    h = f.get("eps_hist") or []
+    if len(h) >= 4 and 250 <= (h[-1]["end"] - h[-4]["end"]).days <= 300:
+        out["eps"] = h[-4]["actual"]
+        if nxt.get("eps_avg") is not None and out["eps"] > 0:
+            out["eps_pct"] = (nxt["eps_avg"] / out["eps"] - 1) * 100
+    q = f.get("quarters") or []
+    if len(q) >= 4 and q[-4]["revenue"] and nxt.get("rev_avg"):
+        # Yahoo's labels ("4Q2025") must step one quarter each, and the change look like a
+        # quarter's (a wrong quarter or unit is left out)
+        if 0.5 <= nxt["rev_avg"] / q[-4]["revenue"] <= 2:
+            out["rev"] = q[-4]["revenue"]
+            out["rev_pct"] = (nxt["rev_avg"] / out["rev"] - 1) * 100
+    return out
+
+
+def report_when(f: Dict, nxt: Dict) -> Optional[Dict]:
+    """A US company's report before the market opens or after it closes, from Yahoo's
+    report time: {"side": "before" / "after", "th": that open / close in Thai time
+    ("21:30"), "th_day": its Thai date}. None for other markets, without a set time or
+    during the session. Yahoo's minute isn't always the real one, its side is."""
+    at = nxt.get("at")
+    if not at or f.get("currency") != "USD" or "." in f["symbol"]:
+        return None
+    import pandas as pd
+    et = pd.Timestamp(at).tz_convert("America/New_York")
+    day = et.normalize()
+    if et < day + pd.Timedelta(hours=9, minutes=30):
+        side, ref = "before", day + pd.Timedelta(hours=9, minutes=30)
+    elif et >= day + pd.Timedelta(hours=16):
+        side, ref = "after", day + pd.Timedelta(hours=16)
+    else:
+        return None
+    th = ref.tz_convert("Asia/Bangkok")
+    return {"side": side, "th": th.strftime("%H:%M"), "th_day": th.date()}
+
+
+def _when_line(f: Dict, nxt: Dict) -> Optional[str]:
+    """'• ประกาศงบก่อนตลาดหุ้นสหรัฐฯ เปิด (ตลาดเปิด 21:30 น. เวลาไทย)' (with Yahoo's
+    estimated day: '(วันที่คาดการณ์)')."""
+    w = report_when(f, nxt)
+    est = " ({})".format(_TH_DATE_EST) if nxt.get("estimate") else ""
+    if not w:
+        return "• {} {}{}".format(_TH_REPORT, ai.th_date(nxt["date"]), est) if est else None
+    text, ref, _ = _TH_SIDE[w["side"]]
+    morning = ""
+    if w["th_day"] != nxt["date"]:   # the US close is the next morning in Thailand
+        morning = " เช้าวัน{}".format(ai._TH_DAYS[w["th_day"].weekday()])   # "the morning of <day>"
+    return "• {}{}{} ({} {} น.{} เวลาไทย)".format(_TH_REPORT, text, est, ref, w["th"], morning)
+
+
 def preview_lines(f: Dict, nxt: Dict) -> Tuple[str, List[str]]:
-    """(section title, lines) of the coming report: the analysts' averages for the
-    quarter and EPS against the estimate in the last 4 reported quarters (in the
-    currency the company reports in)."""
+    """(section title, lines) of the coming report: when (US: before the open / after the
+    close), the analysts' averages for the quarter against the same quarter a year ago,
+    and EPS against the estimate in the last 4 reported quarters (in the currency the
+    company reports in). The date itself is in the date line above."""
     cur = f.get("report_currency") or f["currency"]
-    title = "{} {}{}".format(_TH_REPORT, ai.th_date(nxt["date"]),
-                             " ({})".format(_TH_DATE_EST) if nxt.get("estimate") else "")
     rows = []
+    w = _when_line(f, nxt)
+    if w:
+        rows.append(w)
+    ya = year_ago(f, nxt)
     if nxt.get("eps_avg") is not None:
         s = "• นักวิเคราะห์คาด EPS ไตรมาสนี้ {}".format(_money(nxt["eps_avg"], cur))   # "analysts expect EPS"
-        if nxt.get("eps_low") is not None and nxt.get("eps_high") is not None:
-            s += " (ช่วงคาดการณ์ {}–{})".format(_money(nxt["eps_low"], cur), _money(nxt["eps_high"], cur))
+        if ya["eps_pct"] is not None:
+            s += " ({} จาก {} ใน{})".format(_pct(ya["eps_pct"]), _money(ya["eps"], cur), _TH_YEAR_AGO)
+        elif ya["eps"] is not None:
+            s += " ({}: {})".format(_TH_YEAR_AGO, _money(ya["eps"], cur))
         rows.append(s)
+        if nxt.get("eps_low") is not None and nxt.get("eps_high") is not None:
+            rows.append("• ช่วงคาดการณ์ EPS {}–{}".format(_money(nxt["eps_low"], cur), _money(nxt["eps_high"], cur)))
     if nxt.get("rev_avg"):
-        rows.append("• นักวิเคราะห์คาดรายได้ไตรมาสนี้ {}".format(_big(nxt["rev_avg"], cur)))
-    for h in reversed(f.get("eps_hist", [])[-4:]):
-        rows.append("• ไตรมาสสิ้นสุด {}: EPS จริง {} · คาดการณ์ {} ({}คาด {})".format(  # "quarter ended: actual / estimate"
-            _th_short(h["end"]), _money(h["actual"], cur), _money(h["estimate"], cur),
-            "สูงกว่า" if h["surprise"] >= 0 else "ต่ำกว่า", _pct(h["surprise"])))     # "above / below the estimate"
-    return title, rows
+        s = "• นักวิเคราะห์คาดรายได้ไตรมาสนี้ {}".format(_big(nxt["rev_avg"], cur))
+        if ya["rev_pct"] is not None:
+            s += " ({} จาก {} ใน{})".format(_pct(ya["rev_pct"]), _big(ya["rev"], cur), _TH_YEAR_AGO)
+        rows.append(s)
+    rows += _record_lines(f)
+    return _TH_WATCH, rows
+
+
+def _record_lines(f: Dict) -> List[str]:
+    """'• EPS จริงเทียบกับตัวเลขคาดการณ์ 4 ไตรมาสล่าสุด' and one short line a quarter, newest
+    first: '✅ ไตรมาส ส.ค. 69: $56.05 · คาด $53.89 (+4.0%)'."""
+    cur = f.get("report_currency") or f["currency"]
+    hist = f.get("eps_hist", [])[-4:]
+    if not hist:
+        return []
+    rows = ["• EPS จริงเทียบกับตัวเลขคาดการณ์ {} ไตรมาสล่าสุด".format(len(hist))]  # "actual EPS vs the estimate"
+    for h in reversed(hist):
+        rows.append("{} ไตรมาส {}: {} · คาด {} ({})".format(
+            _mark(h["surprise"]), _th_month(h["end"]), _money(h["actual"], cur), _money(h["estimate"], cur),
+            _pct(h["surprise"])))
+    return rows
 
 
 def _preview_hook(f: Dict, nxt: Dict) -> str:
-    """The hook without the AI: the report day and the EPS record."""
-    b = f["beats"]
-    hook = "{} {} {}".format(f["symbol"], _TH_REPORT, ai.th_date(nxt["date"]))
-    if b and b["beat"]:
+    """The hook without the AI: tonight's report and the expected change from a year ago
+    (else the EPS record). The date is in the date line under it."""
+    b, ya = f["beats"], year_ago(f, nxt)
+    hook = "{} {}คืนนี้".format(f["symbol"], _TH_REPORT)   # "<T> reports tonight"
+    if ya["eps_pct"] is not None:
+        hook += ": นักวิเคราะห์คาด EPS {} จาก{}".format(_pct(ya["eps_pct"]), _TH_YEAR_AGO)
+    elif b and b["beat"]:
         hook += ": EPS สูงกว่าตัวเลขคาดการณ์ {} จาก {} ไตรมาสล่าสุด".format(b["beat"], b["of"])
     return hook
 
 
-def _card(f: Dict, facts: Dict, nxt: Optional[Dict] = None) -> Optional[object]:
+# --- results (jobs/results_post.py: a company that has just reported) -------------------
+_RESULTS_ICON = "\U0001f4e2"                                # loudspeaker: the results' date line
+
+
+def results_line(symbol: str, end) -> str:
+    """'📢 <series> <TICKER> | ไตรมาสสิ้นสุด <date>': one post per company and quarter."""
+    return "{} {} {} | ไตรมาสสิ้นสุด {}".format(_RESULTS_ICON, config.RESULTS_SERIES,
+                                              re.sub(r"\.BK$", "", symbol.upper()), _th_short(end))
+
+
+def reaction(f: Dict, rep: Dict) -> Optional[Dict]:
+    """The share price since the report: {"base" (the last close before it), "price",
+    "pct", "ext" (True: a pre / after-market price)}, None when there's no price after it
+    yet. rep: {"date", "at", "quote" (Yahoo's quote: its pre / post-market price)}."""
+    w = report_when(f, {"at": rep.get("at")})
+    dates, closes = f["chart"]["dates"], f["chart"]["close"]
+    # before the open: the close the day before is the last one without the news; after the
+    # close (or no set time): that day's own close
+    cut = rep["date"] if (w and w["side"] == "before") else rep["date"] + timedelta(days=1)
+    before = [(d, c) for d, c in zip(dates, closes) if d < cut and isinstance(c, (int, float))]
+    if not before:
+        return None
+    base_day, base = before[-1]
+    price, ext = (closes[-1], False) if dates[-1] > base_day else (None, False)
+    q, at = rep.get("quote") or {}, rep.get("at")
+    for p, t in (("postMarketPrice", "postMarketTime"), ("preMarketPrice", "preMarketTime")):
+        stamp = q.get(t)
+        if (isinstance(q.get(p), (int, float)) and isinstance(stamp, (int, float))
+                and stamp > (q.get("regularMarketTime") or 0)
+                and (at is None or datetime.fromtimestamp(stamp, timezone.utc) > at)):
+            price, ext = q[p], True
+            break
+    if price is None or not base:
+        return None
+    return {"base": base, "price": price, "pct": (price / base - 1) * 100, "ext": ext}
+
+
+def result_lines(f: Dict, rep: Dict) -> Tuple[str, List[str]]:
+    """(section title, lines) of a report that is out: EPS against the estimate, the
+    quarter's revenue and profit (when Yahoo's chart has that quarter), the share price
+    since the report and the EPS record."""
+    cur, rc = f["currency"], f.get("report_currency") or f["currency"]
+    h = f["eps_hist"][-1]
+    side = "สูงกว่า" if h["surprise"] > 0 else "ต่ำกว่า" if h["surprise"] < 0 else "เท่ากับ"   # above / below / on
+    rows = ["{} EPS จริง {} {}ตัวเลขคาดการณ์ {} ({})".format(
+        _mark(h["surprise"]), _money(h["actual"], rc), side, _money(h["estimate"], rc), _pct(h["surprise"]))]
+    q = f["quarter"]
+    if q and q.get("revenue") and f.get("fin_end") == h["end"]:
+        rows.append("• รายได้ไตรมาสนี้ {}{}".format(
+            _big(q["revenue"], rc), " · กำไรสุทธิ {} · อัตรากำไรสุทธิ {}%".format(_big(q["earnings"], rc), _x(q["margin"]))
+            if q.get("earnings") is not None else ""))
+    rx = reaction(f, rep)
+    if rx:
+        rows.append("• ราคาหุ้นหลังประกาศงบ {} ({} จากราคาปิดก่อนประกาศงบ {}){}".format(
+            _money(rx["price"], cur), _pct(rx["pct"]), _money(rx["base"], cur),
+            " · ราคาซื้อขายนอกเวลาทำการ" if rx["ext"] else ""))   # "pre / after-market price"
+    b = f["beats"]
+    if b:
+        rows.append("• EPS สูงกว่าตัวเลขคาดการณ์ {} จาก {} ไตรมาสล่าสุด".format(b["beat"], b["of"]))
+    rows += _record_lines(f)[1:]
+    return _TH_RESULTS, rows   # the quarter is in the date line above
+
+
+def _results_hook(f: Dict) -> str:
+    """The hook without the AI: EPS against the estimate."""
+    h = f["eps_hist"][-1]
+    rc = f.get("report_currency") or f["currency"]
+    return "{} ประกาศงบแล้ว: EPS {} {}ตัวเลขคาดการณ์ {}".format(
+        f["symbol"], _money(h["actual"], rc), "สูงกว่า" if h["surprise"] > 0 else "ต่ำกว่า" if h["surprise"] < 0
+        else "เท่ากับ", _pct(h["surprise"]))
+
+
+def eps_groups(f: Dict, nxt: Optional[Dict] = None) -> List[Dict]:
+    """The card's EPS chart: the last 4 quarters (actual, estimate, beat) oldest first,
+    then the coming quarter's estimate (a preview) -- or, after a report, the newest
+    quarter marked."""
+    hist = f.get("eps_hist", [])[-4:]
+    out = [{"label": _th_month(h["end"]), "actual": h["actual"], "estimate": h["estimate"],
+            "beat": h["surprise"] > 0 if h["surprise"] else None} for h in hist]
+    if nxt and nxt.get("eps_avg") is not None:
+        out.append({"label": "ไตรมาสนี้", "actual": None, "estimate": nxt["eps_avg"], "beat": None, "hot": True})
+    elif not nxt and out:
+        out[-1]["hot"] = True
+    return out
+
+
+def _card(f: Dict, facts: Dict, nxt: Optional[Dict] = None, rep: Optional[Dict] = None) -> Optional[object]:
+    """The post's card. `nxt`: an earnings preview's, `rep`: a results post's (both: the
+    price chart next to an EPS chart, the report's tiles first)."""
     cur, fd, c = f["currency"], f["fund"], f["chart"]
+    rc = f.get("report_currency") or cur
+    earn = bool(nxt or rep)
+    every = 3 if earn else 2   # a half-width chart: a month label every 3 months
     ticks, seen = [], set()
     for i, d in enumerate(c["dates"]):
         if (d.year, d.month) not in seen:
             seen.add((d.year, d.month))
-            if i > 8 and d.month % 2 == c["dates"][-1].month % 2:
+            if i > 8 and d.month % every == c["dates"][-1].month % every:
                 ticks.append((i, ai._TH_MONTHS[d.month - 1] + (" {}".format((d.year + 543) % 100) if d.month == 1 else "")))
     digits = 0 if f["close"] >= 100 else 2
+    sma = "{} วัน" if earn else _TH_SMA   # "50 วัน" in the half-width legend
     chart = {"series": [{"name": _TH_PRICE, "values": c["close"], "color": "#5b8def", "width": 5, "area": True},
-                        {"name": _TH_SMA.format(50), "values": c["sma50"], "color": "#e08020", "width": 3.5},
-                        {"name": _TH_SMA.format(200), "values": c["sma200"], "color": "#c25bd9", "width": 3.5}],
+                        {"name": sma.format(50), "values": c["sma50"], "color": "#e08020", "width": 3.5},
+                        {"name": sma.format(200), "values": c["sma200"], "color": "#c25bd9", "width": 3.5}],
              "ticks": ticks, "fmt": lambda v: _money(v, cur, digits)}
+    eps = None
+    groups = eps_groups(f, nxt) if earn else []
+    if len(groups) >= 2:
+        eps = {"groups": groups, "fmt": lambda v: _money(v, rc, 2 if abs(v) < 1000 else 0),
+               "legend": [("#34d399", "สูงกว่าคาด"), ("#fb7185", "ต่ำกว่าคาด")],   # "beat", "missed"
+               "est_label": "คาดการณ์"}                                              # "estimate"
     span = f["hi52"] - f["lo52"]
     rng = {"pos": (f["close"] - f["lo52"]) / span if span else 0.5, "low": _money(f["lo52"], cur),
            "high": _money(f["hi52"], cur), "lo_label": _TH_LOW52, "hi_label": _TH_HIGH52}
@@ -609,17 +835,33 @@ def _card(f: Dict, facts: Dict, nxt: Optional[Dict] = None) -> Optional[object]:
     rest = [tile("ROE", "roe", _x, "%"), tile("D/E", "de", lambda v: _x(v, 2), "x")]
     # a preview has two report tiles first and room for 6: revenue growth before ROE and
     # D/E there, so it is not the one cut
-    tiles = [t for t in (lead + [grow] + rest if nxt else lead + rest + [grow]) if t]
+    tiles = [t for t in (lead + [grow] + rest if earn else lead + rest + [grow]) if t]
     series, date_text = config.STOCK_SERIES, "{} {}".format(_TH_CLOSE, ai.th_date(f["date"]))
-    if nxt:   # an earnings preview: the report day on top, the EPS record first
-        series, date_text = config.EARNINGS_SERIES, "{} {}".format(_TH_REPORT, ai.th_date(nxt["date"]))
+    b = f["beats"]
+    marks = [h["surprise"] > 0 if h["surprise"] else None for h in f.get("eps_hist", [])[-4:]]
+    beat_tile = (("EPS สูงกว่าคาด", "{}/{}".format(b["beat"], b["of"]), "ไตรมาสล่าสุด", marks)   # "beat the estimate"
+                 if b else None)
+    if nxt:   # an earnings preview: the report day (and side of the session) on top, its tiles first
+        w = report_when(f, nxt)
+        series = config.EARNINGS_SERIES
+        date_text = "{} {}{}".format(_TH_REPORT, ai.th_date(nxt["date"]), " · " + _TH_SIDE[w["side"]][2] if w else "")
         first = []
         if nxt.get("eps_avg") is not None:
-            first.append(("คาด EPS ไตรมาสนี้", _money(nxt["eps_avg"], f.get("report_currency") or cur),
-                          "ค่าเฉลี่ยนักวิเคราะห์"))  # "analysts' average"
-        b = f["beats"]
-        if b:
-            first.append(("EPS สูงกว่าคาด", "{}/{}".format(b["beat"], b["of"]), "ไตรมาสล่าสุด"))  # "beat the estimate"
+            ya = year_ago(f, nxt)
+            first.append(("คาด EPS ไตรมาสนี้", _money(nxt["eps_avg"], rc),
+                          "{} จากปีก่อน".format(_pct(ya["eps_pct"])) if ya["eps_pct"] is not None   # "from a year ago"
+                          else "ค่าเฉลี่ยนักวิเคราะห์"))  # "analysts' average"
+        tiles = first + [t for t in (beat_tile,) if t] + tiles
+    elif rep:   # a report that is out: EPS against the estimate, the price since
+        h = f["eps_hist"][-1]
+        series, date_text = config.RESULTS_SERIES, "{} {}".format(_TH_REPORT, ai.th_date(rep["date"]))
+        first = [("EPS จริง", _money(h["actual"], rc), "คาด {} · {}".format(_money(h["estimate"], rc),
+                                                                         _pct(h["surprise"])))]
+        if beat_tile:
+            first.append(beat_tile)
+        rx = reaction(f, rep)
+        if rx:
+            first.append(("ราคาหลังประกาศงบ", _pct(rx["pct"]), "จากราคาปิดก่อนงบ"))   # "price since", "from the close before"
         tiles = first + tiles
     sector = _SECTOR_TH.get(f["sector"], f["sector"])
     name_line = " · ".join(x for x in (f["name"], sector) if x)
@@ -629,7 +871,7 @@ def _card(f: Dict, facts: Dict, nxt: Optional[Dict] = None) -> Optional[object]:
     return post_card.stock_card(series, date_text,
                                 f["symbol"], name_line, _money(f["close"], cur), f["day_pct"],
                                 "{:.2f}%".format(abs(f["day_pct"])) if f["day_pct"] is not None else "-",
-                                chart, rng, tiles, src)
+                                chart, rng, tiles, src, eps=eps)
 
 
 def _tags(items, most: int, tags: List[str]) -> None:
@@ -646,30 +888,45 @@ def _th_and(items: List[str]) -> str:
     return items[0] if len(items) < 2 else " ".join(items[:-1]) + " และ" + items[-1]
 
 
-def build_post(symbol: str, with_ai: bool = True, with_card: bool = True, nxt: Optional[Dict] = None) -> Dict:
+def build_post(symbol: str, with_ai: bool = True, with_card: bool = True, nxt: Optional[Dict] = None,
+               rep: Optional[Dict] = None) -> Dict:
     """The post. `nxt` (next_report's answer): an earnings preview instead, for a company
-    reporting soon (jobs/earnings_post.py): the report's section first, its own date line."""
+    reporting soon (jobs/earnings_post.py): the report's section first, its own date line.
+    `rep` ({"date", "at", "quote"}): a results post (jobs/results_post.py) for a company
+    whose report is out and in Yahoo's EPS record."""
     f = gather(symbol)
-    facts = fact_lines(f, beats=not nxt)
+    facts = fact_lines(f, beats=not (nxt or rep), fwd=bool(nxt or rep), quarter=not rep)
     heads = _headlines(f) if with_ai else []
     print("[stock_post] {} {} | {} headline(s)".format(f["symbol"], f["name"], len(heads)))
     icon, lead, got = _ICON, None, {}
     if nxt:
         icon, lead = _PREVIEW_ICON, preview_lines(f, nxt)
-        extra = ("This post goes up before {s} reports its quarterly results on {th}. The hook must say "
-                 "that {s} reports on that day (written as \"{th}\") and add the most notable fact of the EPS "
-                 "record or the analysts' estimate in DATA. The analysts' averages are facts to quote as "
-                 "numbers.").format(s=f["symbol"], th=ai.th_date(nxt["date"]))
+        extra = ("This post goes up before {s} reports its quarterly results tonight (Thai time). The date "
+                 "line under the hook already gives the day: the hook must NOT repeat the date or say the "
+                 "weekday. It says that {s} reports tonight and gives the most notable fact of the report "
+                 "section in DATA: the analysts' expected change from the same quarter a year ago, or the EPS "
+                 "record against the estimates. The analysts' averages are facts to quote as numbers.").format(
+                     s=f["symbol"])
+        if with_ai:
+            got = _ask_ai(f, facts, heads, [lead[0]] + lead[1], extra)
+    elif rep:
+        icon, lead = _RESULTS_ICON, result_lines(f, rep)
+        extra = ("This post goes up after {s} reported its quarterly results. The hook gives the result: "
+                 "EPS against the analysts' estimate (from DATA), or the share price move since the report. "
+                 "\"news\": the results, the company's outlook / guidance and what management said, from the "
+                 "headlines.").format(s=f["symbol"])
         if with_ai:
             got = _ask_ai(f, facts, heads, [lead[0]] + lead[1], extra)
     elif with_ai:
         got = _ask_ai(f, facts, heads)
     cur = f["currency"]
-    hook = got.get("hook") or (_preview_hook(f, nxt) if nxt else "{} {} {} จากจุดสูงสุดรอบ 52 สัปดาห์".format(
-        f["symbol"], _money(f["close"], cur), _pct(f["from_hi"])))   # "<T> <price> <x%> from its 52-week high"
+    hook = got.get("hook") or (_preview_hook(f, nxt) if nxt else _results_hook(f) if rep else
+                               "{} {} {} จากจุดสูงสุดรอบ 52 สัปดาห์".format(   # "<T> <price> <x%> from its 52-week high"
+                                   f["symbol"], _money(f["close"], cur), _pct(f["from_hi"])))
     sector = _SECTOR_TH.get(f["sector"], f["sector"])
     company = "\U0001f3e2 {}{}".format(f["name"], " · {} ({})".format(sector, f["industry"]) if sector else "")
-    line = preview_line(f, nxt) if nxt else date_line(f)
+    line = (preview_line(f, nxt) if nxt else results_line(f["symbol"], f["eps_hist"][-1]["end"]) if rep
+            else date_line(f))
     fd = f["fund"]
     src = "Yahoo Finance"
     if fd.get("statement_date"):
@@ -680,7 +937,7 @@ def build_post(symbol: str, with_ai: bool = True, with_card: bool = True, nxt: O
             pubs.append(h["publisher"])
     sources = "\U0001f4f0 {}: {}".format(ai._TH_SOURCES, src + (" · ข่าว " + ", ".join(pubs[:3])
                                                                  if got.get("news") and pubs else ""))
-    tags, own = [], (config.EARNINGS_TAGS if nxt else config.STOCK_TAGS).split()
+    tags, own = [], (config.EARNINGS_TAGS if nxt else config.RESULTS_TAGS if rep else config.STOCK_TAGS).split()
     _tags(own[:1], 1, tags)       # #ข่าวการลงทุน (a preview: #ประกาศงบ) first
     _tags([f["symbol"].split(".")[0]], 1, tags)
     _tags(got.get("hashtags"), 3, tags)
@@ -693,8 +950,8 @@ def build_post(symbol: str, with_ai: bool = True, with_card: bool = True, nxt: O
     if got.get("news"):
         sections.append(("\U0001f4f0 " + _TH_NEWS, ["• " + n for n in got["news"]]))
     short = dict(zip([t for t, _ in sections], [_TH_SHORT[k] for k in ("situation", "value", "fund", "news")]))
-    if lead:   # the coming report first (its lines open the Threads post)
-        sections.insert(0, ("\U0001f5d3️ " + lead[0], lead[1]))
+    if lead:   # the coming report (the results) first: its lines open the Threads post
+        sections.insert(0, (("\U0001f4cb " if rep else "\U0001f5d3️ ") + lead[0], lead[1]))
     elif fd.get("next_earnings"):
         d = datetime.strptime(fd["next_earnings"], "%Y-%m-%d").date()
         sections.append(("\U0001f4c5 {}: {}{}".format(_TH_NEXT, ai.th_date(d),
@@ -722,7 +979,7 @@ def build_post(symbol: str, with_ai: bool = True, with_card: bool = True, nxt: O
     end = "\n".join(["\U0001f514 " + ai._TH_OUTRO, "⚠️ " + _TH_DISCLAIMER, sources])
     blocks.append(ai.tag_line(ai._cut(end, ai._THREADS_MAX), ([topic] if topic else []) + tags))
     return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks), "line": line,
-            "model": got.get("model"), "image": _card(f, facts, nxt) if with_card else None}
+            "model": got.get("model"), "image": _card(f, facts, nxt, rep) if with_card else None}
 
 
 def main(argv=None) -> int:

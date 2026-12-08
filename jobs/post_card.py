@@ -134,6 +134,14 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
 .lg span{display:flex;align-items:center;gap:8px}
 .lg i{display:inline-block;width:30px;height:5px;border-radius:3px}
 .cht svg{display:block;margin-top:6px}
+.cht2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.cht2 .cht{margin-top:0;padding:14px 16px 6px;min-width:0}
+.cht2 .lg{gap:14px;font-size:20px;white-space:nowrap}
+.cht2 .lg span{gap:6px}
+.lg i.sq{width:18px;height:18px;border-radius:4px}
+.kp .mk{display:inline-flex;gap:7px;margin-left:14px;vertical-align:middle;position:relative;top:-3px}
+.kp .mk i{display:block;width:15px;height:15px;border-radius:50%;background:#9fb4e6}
+.kp .mk i.y{background:#34d399}.kp .mk i.n{background:#fb7185}
 .rg{margin-top:18px}
 .rg .k{display:flex;justify-content:space-between;font-size:22px;color:#9fb4e6}
 .rg .tr{position:relative;height:12px;border-radius:6px;margin:10px 0 8px;
@@ -519,10 +527,11 @@ def _nice_step(span: float, most: int = 5) -> float:
 
 
 def _line_svg(series: Sequence[Dict], ticks: Sequence[Tuple[int, str]], fmt, w: int = 1000,
-              h: int = 400) -> str:
+              h: int = 400, right: int = 118) -> str:
     """A price chart as inline SVG: series [{"values" (None = gap), "color", "width",
     "area" (fill under it)}] on one y-scale, round grid lines labelled on the right
-    with fmt(v), x labels at ticks [(index, text)], a dot at the first series' last value."""
+    (a `right`-wide margin) with fmt(v), x labels at ticks [(index, text)], a dot at the
+    first series' last value."""
     n = max(len(s["values"]) for s in series)
     vals = [v for s in series for v in s["values"] if isinstance(v, (int, float))]
     if n < 2 or not vals:
@@ -530,7 +539,7 @@ def _line_svg(series: Sequence[Dict], ticks: Sequence[Tuple[int, str]], fmt, w: 
     lo, hi = min(vals), max(vals)
     pad = (hi - lo) * 0.06 or abs(hi) * 0.05 or 1
     lo, hi = lo - pad, hi + pad
-    right, bottom, top = 118, 40, 12
+    bottom, top = 40, 12
     pw, ph = w - right, h - bottom - top
 
     def x(i):
@@ -578,21 +587,83 @@ def _line_svg(series: Sequence[Dict], ticks: Sequence[Tuple[int, str]], fmt, w: 
     return "".join(out) + "</svg>"
 
 
+_GREEN, _RED, _BLUE, _YELLOW = "#34d399", "#fb7185", "#5b8def", "#ffd43b"
+
+
+def _eps_svg(groups: Sequence[Dict], fmt, w: int, h: int) -> str:
+    """EPS a quarter as inline SVG bars: groups [{"label", "actual" (None: not reported
+    yet, a dashed bar at the estimate), "estimate" (a yellow mark across the bar), "beat"
+    (True green, False red, None blue), "hot" (label in yellow)}], each value above its bar."""
+    vals = [v for g in groups for v in (g.get("actual"), g.get("estimate")) if isinstance(v, (int, float))]
+    if len(groups) < 2 or not vals:
+        return ""
+    lo, hi = min(0.0, min(vals)), max(0.0, max(vals))
+    if hi == lo:
+        hi = lo + 1
+    top, bottom = 40, 40
+    ph = h - top - bottom
+    neg_room = 28 if lo < 0 else 0   # a label under a negative bar
+
+    def y(v):
+        return top + (hi - v) / (hi - lo) * (ph - neg_room)
+    slot = w / len(groups)
+    bw = min(58.0, slot * 0.5)
+    out = ['<svg width="{}" height="{}" viewBox="0 0 {} {}" xmlns="http://www.w3.org/2000/svg">'.format(w, h, w, h),
+           '<line x1="0" x2="{}" y1="{:.1f}" y2="{:.1f}" stroke="rgba(255,255,255,.3)" stroke-width="2"/>'.format(
+               w, y(0), y(0))]
+    for i, g in enumerate(groups):
+        cx, a, est = slot * (i + 0.5), g.get("actual"), g.get("estimate")
+        hot = g.get("hot")
+        if isinstance(a, (int, float)):
+            color = {True: _GREEN, False: _RED}.get(g.get("beat"), _BLUE)
+            out.append('<rect x="{:.1f}" y="{:.1f}" width="{:.1f}" height="{:.1f}" rx="6" fill="{}"/>'.format(
+                cx - bw / 2, min(y(a), y(0)), bw, max(abs(y(a) - y(0)), 2), color))
+            shown = a
+        else:   # not reported yet: the estimate as a dashed bar
+            out.append('<rect x="{:.1f}" y="{:.1f}" width="{:.1f}" height="{:.1f}" rx="6" fill="rgba(255,212,59,.16)" '
+                       'stroke="{}" stroke-width="3" stroke-dasharray="8 6"/>'.format(
+                           cx - bw / 2, min(y(est), y(0)), bw, max(abs(y(est) - y(0)), 2), _YELLOW))
+            shown = est
+        if isinstance(a, (int, float)) and isinstance(est, (int, float)):
+            out.append('<line x1="{:.1f}" x2="{:.1f}" y1="{:.1f}" y2="{:.1f}" stroke="{}" stroke-width="5" '
+                       'stroke-linecap="round"/>'.format(cx - bw / 2 - 9, cx + bw / 2 + 9, y(est), y(est), _YELLOW))
+        tops = [y(v) for v in (a, est) if isinstance(v, (int, float))] + [y(0)]
+        ty = min(tops) - 12 if shown >= 0 else max(tops) + 26
+        out.append('<text x="{:.1f}" y="{:.1f}" fill="{}" font-size="21" font-weight="600" font-family="K" '
+                   'text-anchor="middle">{}</text>'.format(cx, ty, _YELLOW if hot else "#eef3ff", html.escape(fmt(shown))))
+        out.append('<text x="{:.1f}" y="{}" fill="{}" font-size="20" font-family="K" text-anchor="middle">{}</text>'.format(
+            cx, h - 8, _YELLOW if hot else "#9fb4e6", html.escape(g["label"])))
+    return "".join(out) + "</svg>"
+
+
 def stock_card(label: str, date_text: str, symbol: str, name_line: str, price_text: str,
                change_value, change_text: str, chart: Dict, range52: Optional[Dict],
-               tiles: Sequence[Tuple[str, str, str]], source_note: str) -> Optional[Path]:
+               tiles: Sequence[Tuple], source_note: str, eps: Optional[Dict] = None) -> Optional[Path]:
     """The stock card: label pill, date, the ticker (name / sector under it) with
     its price and change, a 1-year price chart with its moving averages
     (chart: {"series": [{"name", "values", "color", "width", "area"}], "ticks",
     "fmt"}), the 52-week range with today's place in it (range52: {"pos" 0..1,
     "low", "high", "lo_label", "hi_label"}) and up to 6 tiles (name, value,
-    note: the stock's own average). None (logged) when it can't be made."""
+    note: the stock's own average[, marks: a dot each, True green / False red /
+    None grey]). `eps` ({"groups" (see _eps_svg), "fmt", "legend" [(colour, text)],
+    "est_label"}): an EPS chart next to the price chart, each half as wide. None
+    (logged) when it can't be made."""
     e = html.escape
-    svg = _line_svg(chart["series"], chart.get("ticks") or [], chart["fmt"], 950, 330)
+    half = bool(eps)
+    svg = _line_svg(chart["series"], chart.get("ticks") or [], chart["fmt"],
+                    *((434, 330, 96) if half else (950, 330)))
     if not svg:
         return None
     legend = "".join('<span><i style="background:{}"></i>{}</span>'.format(s["color"], e(s["name"]))
                      for s in chart["series"])
+    charts = '<div class="cht"><div class="lg">{}</div>{}</div>'.format(legend, svg)
+    if half:
+        bars = _eps_svg(eps["groups"], eps["fmt"], 434, 330)
+        keys = "".join('<span><i class="sq" style="background:{}"></i>{}</span>'.format(c, e(t))
+                       for c, t in eps.get("legend") or [])
+        keys += '<span><i style="background:{}"></i>{}</span>'.format(_YELLOW, e(eps.get("est_label") or ""))
+        charts = '<div class="cht2">{}<div class="cht"><div class="lg">{}</div>{}</div></div>'.format(
+            charts, keys, bars) if bars else charts
     rng = ""
     if range52:
         rng = ('<div class="rg"><div class="k"><span>{}</span><span>{}</span></div>'
@@ -600,14 +671,19 @@ def stock_card(label: str, date_text: str, symbol: str, name_line: str, price_te
                '<div class="v"><span>{}</span><span>{}</span></div></div>').format(
             e(range52["lo_label"]), e(range52["hi_label"]), max(0.0, min(1.0, range52["pos"])) * 100,
             e(range52["low"]), e(range52["high"]))
-    cells = "".join("<div><small>{}</small><b>{}</b><em>{}</em></div>".format(e(a), e(b), e(c))
-                    for a, b, c in tiles[:6])
+    def marks(t):
+        if len(t) < 4 or not t[3]:
+            return ""
+        return '<span class="mk">{}</span>'.format("".join(
+            '<i class="{}"></i>'.format({True: "y", False: "n"}.get(m, "")) for m in t[3]))
+    cells = "".join("<div><small>{}</small><b>{}{}</b><em>{}</em></div>".format(e(t[0]), e(t[1]), marks(t), e(t[2]))
+                    for t in tiles[:6])
     body = ('<div class="top"><div class="pill">{}</div><div class="date">{}</div></div>'
             '<div class="sk"><div><b class="tk">{}</b><span class="nm">{}</span></div>'
             '<div class="px"><b>{}</b>{}</div></div>'
-            '<div class="cht"><div class="lg">{}</div>{}</div>{}<div class="kp">{}</div>').format(
+            '{}{}<div class="kp">{}</div>').format(
         e(label), e(date_text), e(symbol), e(name_line), e(price_text), _move(change_value, change_text),
-        legend, svg, rng, cells)
+        charts, rng, cells)
     return _make(_page(body, source_note), "stock")
 
 

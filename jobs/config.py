@@ -336,6 +336,14 @@ EARNINGS_MAX = _get_int("EARNINGS_MAX", 7)          # previews a day at most (09
 EARNINGS_MIN_CAP = _get_int("EARNINGS_MIN_CAP", 50)  # market value, billion USD
 # "earnings report", "stock deep dive", "financial statements", "investment news"
 EARNINGS_TAGS = _get("EARNINGS_TAGS", "#ประกาศงบ #เจาะหุ้น #งบการเงิน #ข่าวการลงทุน")
+# Results posts (jobs/results_post.py; .github/workflows/results_post.yml, via QStash): each
+# company of the same list (worth EARNINGS_MIN_CAP+) that reported in the last RESULTS_HOURS
+# and is in Yahoo's EPS record, the largest first, one a run, at most RESULTS_MAX a report day.
+RESULTS_SERIES = _get("RESULTS_SERIES", "งบออกแล้ว")  # Thai for "results are out"
+RESULTS_MAX = _get_int("RESULTS_MAX", 5)            # companies a report day at most
+RESULTS_HOURS = _get_int("RESULTS_HOURS", 36)       # how far back a report counts
+# "results are out", "earnings report", "stock deep dive", "investment news"
+RESULTS_TAGS = _get("RESULTS_TAGS", "#งบออกแล้ว #ประกาศงบ #เจาะหุ้น #ข่าวการลงทุน")
 HEALTH_SERIES = _get("HEALTH_SERIES", "เช็กสุขภาพตลาดหุ้นสหรัฐฯ")  # Thai for "US stock market health check"
 HEALTH_TAGS = _get("HEALTH_TAGS", "#เช็กสุขภาพตลาด #หุ้นอเมริกา #SP500 #ความรู้การลงทุน #StockMarket")
 

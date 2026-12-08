@@ -1,0 +1,83 @@
+name: Earnings Results Post (Facebook + Threads)
+
+on:
+  # Scheduled externally by an Upstash QStash schedule (GitHub's own cron starts
+  # late by minutes to hours). QStash calls the workflow_dispatch API; suggested:
+  # Tuesday to Saturday morning (after-the-close reports of the night before, with
+  # their after-market price) and Monday to Friday late evening (before-the-open
+  # reports of that day, after the US session's first hour), Thailand time:
+  #   cron: CRON_TZ=Asia/Bangkok 0 6-8 * * 2-6
+  #   cron: CRON_TZ=Asia/Bangkok 30 22-23 * * 1-5
+  # To change the times, update the schedules in the Upstash console
+  # (QStash -> Schedules), not here.
+  # Each run posts the results of the next large company that reported in the last
+  # RESULTS_HOURS hours, is in Yahoo's EPS record and isn't up yet, the largest by
+  # market value first, at most RESULTS_MAX per report day (jobs/results_post.py).
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: "Post this company's results instead (it reported in the last 7 days), e.g. CRM"
+        type: string
+        required: false
+        default: ""
+      dry_run:
+        description: "Only print the post, don't publish it"
+        type: boolean
+        required: false
+        default: false
+      force:
+        description: "Post even if it is already up"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+# a second trigger waits for the first, then posts the next company
+concurrency:
+  group: results-post
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r jobs/requirements.txt
+
+      - name: Write the next results post and publish it
+        env:
+          # repository secret or variable (Settings -> Secrets and variables -> Actions)
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID || vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          STOCK_SERIES: ${{ vars.STOCK_SERIES }}
+          STOCK_TAGS: ${{ vars.STOCK_TAGS }}
+          STOCK_THREADS_TOPIC: ${{ vars.STOCK_THREADS_TOPIC }}
+          EARNINGS_MIN_CAP: ${{ vars.EARNINGS_MIN_CAP }}
+          RESULTS_SERIES: ${{ vars.RESULTS_SERIES }}
+          RESULTS_MAX: ${{ vars.RESULTS_MAX }}
+          RESULTS_HOURS: ${{ vars.RESULTS_HOURS }}
+          RESULTS_TAGS: ${{ vars.RESULTS_TAGS }}
+          # the input goes in through an env var, never pasted into the shell line
+          INPUT_TICKER: ${{ inputs.ticker }}
+        run: |
+          python -m jobs.results_post ${INPUT_TICKER:+--ticker "$INPUT_TICKER"} \
+            ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ inputs.force && '--force' || '' }}
