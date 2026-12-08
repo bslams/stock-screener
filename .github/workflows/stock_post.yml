@@ -5,8 +5,20 @@ on:
   # chart, valuation and fundamentals, facts only (jobs/stock_post.py).
   workflow_dispatch:
     inputs:
+      market:
+        description: "The stock's market (the ticker's Yahoo suffix is added for you)"
+        type: choice
+        options:
+          - US
+          - Thailand
+          - Japan
+          - Hong Kong
+          - China
+          - South Korea
+          - Taiwan
+        default: US
       ticker:
-        description: "Yahoo ticker: NVDA, BRK-B, PTT.BK, 7203.T (Japan), 005930.KS (Korea), 0700.HK (Hong Kong), 600519.SS (China) ..."
+        description: "Stock code only: NVDA, BRK.B (US) · PTT (Thailand) · 7203 (Japan) · 700 (Hong Kong) · 600519, 000001 (China) · 005930 (Korea) · 2330 (Taiwan)"
         type: string
         required: true
       dry_run:
@@ -59,8 +71,9 @@ jobs:
           STOCK_TAGS: ${{ vars.STOCK_TAGS }}
           STOCK_THREADS_TOPIC: ${{ vars.STOCK_THREADS_TOPIC }}
           TICKER: ${{ inputs.ticker }}
-        # the ticker goes in through an env var, never pasted into the shell line
+          MARKET: ${{ inputs.market }}
+        # the inputs go in through env vars, never pasted into the shell line
         run: >-
-          python -m jobs.stock_post --ticker "$TICKER"
+          python -m jobs.stock_post --ticker "$TICKER" --market "$MARKET"
           ${{ inputs.dry_run && '--dry-run' || '' }}
           ${{ inputs.force && '--force' || '' }}

@@ -1,7 +1,7 @@
 """On demand: a post about one stock (--ticker) for the Facebook Page and
 Threads: its price situation, valuation and fundamentals, facts only.
 
-Run by .github/workflows/stock_post.yml (workflow_dispatch, input "ticker").
+Run by .github/workflows/stock_post.yml (workflow_dispatch, inputs "market", "ticker").
   - Yahoo Finance: 2 years of daily prices (the card's 1-year chart, the 50 / 200
     day averages, the 52-week range), the company's name / sector / business
     summary, market cap, yearly and quarterly revenue and profit, the last 4
@@ -16,7 +16,9 @@ Run by .github/workflows/stock_post.yml (workflow_dispatch, input "ticker").
   - no opinion anywhere: valuation is compared only with the stock's own past
     ("P/E 19.0, its 4-year average 39.9"), never called cheap or expensive.
   - any market Yahoo has (its ticker suffix: 7203.T Tokyo, 005930.KS Korea, 0700.HK
-    Hong Kong, 600519.SS / 002594.SZ China). The price is in the currency the shares
+    Hong Kong, 600519.SS / 002594.SZ China); with --market (MARKETS: the workflow's
+    "market" list) the code alone is enough and the suffix is added (yahoo_ticker:
+    7203 + Japan -> 7203.T, 700 + Hong Kong -> 0700.HK, BRK.B + US -> BRK-B). The price is in the currency the shares
     trade in; revenue, profit and EPS in the one the company reports in (Tencent:
     HK$ price, CN¥ results). When they differ, jobs/fundamentals.py converts the
     statements for P/E, P/BV and FCF yield (and counts a US share of a foreign
@@ -47,7 +49,9 @@ the share price since the report first ("📢 <RESULTS_SERIES> <TICKER> | ไต
 Usage:
     python -m jobs.stock_post --ticker NVDA --dry-run        # only print it
     python -m jobs.stock_post --ticker NVDA --dry-run --out card.png
-    python -m jobs.stock_post --ticker PTT.BK                # Thai stocks: Yahoo's .BK ticker
+    python -m jobs.stock_post --ticker PTT --market th --dry-run     # = PTT.BK
+    python -m jobs.stock_post --ticker 700 --market "Hong Kong" --dry-run  # = 0700.HK
+    python -m jobs.stock_post --ticker PTT.BK --dry-run      # a Yahoo ticker works as typed
 """
 import argparse
 import math
@@ -982,19 +986,119 @@ def build_post(symbol: str, with_ai: bool = True, with_card: bool = True, nxt: O
             "model": got.get("model"), "image": _card(f, facts, nxt, rep) if with_card else None}
 
 
+# --market: the stock's market, so --ticker is the code the exchange shows (7203,
+# not 7203.T). key: (name in the workflow's list, Yahoo suffixes); with two
+# suffixes, the first one Yahoo has prices for (Korea: KOSPI .KS / KOSDAQ .KQ,
+# Taiwan: TWSE .TW / TPEx .TWO); China's comes from the code (see yahoo_ticker).
+MARKETS = {
+    "us": ("US", ()),
+    "th": ("Thailand", (".BK",)),
+    "jp": ("Japan", (".T",)),
+    "hk": ("Hong Kong", (".HK",)),
+    "cn": ("China", (".SS", ".SZ")),
+    "kr": ("South Korea", (".KS", ".KQ")),
+    "tw": ("Taiwan", (".TW", ".TWO")),
+}
+_SUFFIX = re.compile(r"\.(?:{})$".format("|".join(sorted(
+    {s[1:] for _, ss in MARKETS.values() for s in ss}, key=len, reverse=True))))
+
+
+def market_key(text: str) -> str:
+    """'Hong Kong', 'hk', 'HONGKONG' -> 'hk'. Raises ValueError for another."""
+    t = re.sub(r"[\s_-]", "", (text or "us").lower())
+    for key, (name, _) in MARKETS.items():
+        if t in (key, name.lower().replace(" ", "")):
+            return key
+    raise ValueError("unknown market {!r} (one of: {})".format(
+        text, ", ".join(n for n, _ in MARKETS.values())))
+
+
+def yahoo_ticker(text: str, market: str = "us") -> str:
+    """The Yahoo ticker of a code typed for a market: ('7203', 'jp') -> 7203.T,
+    ('700', 'hk') -> 0700.HK, ('600519', 'cn') -> 600519.SS, ('000001', 'cn') ->
+    000001.SZ, ('BRK.B', 'us') -> BRK-B, ('PTT', 'th') -> PTT.BK. A prefix is dropped
+    ('$NVDA', 'NASDAQ:NVDA', 'SET:PTT', 'SH600519'); a code that already ends in one
+    of MARKETS' suffixes (PTT.BK, 0700.HK) is used as typed, whatever the market.
+    Raises ValueError for a code the market's tickers can't be."""
+    key = market_key(market)
+    s = re.sub(r"\s+", "", text or "").upper().lstrip("$")
+    s = s.rsplit(":", 1)[-1]                     # NASDAQ:NVDA, SET:PTT, TYO:7203
+    if not s:
+        raise ValueError("no stock code")
+    if _SUFFIX.search(s):
+        return s
+    name, suffixes = MARKETS[key]
+
+    def digits(width: int, most: int) -> str:
+        if not s.isdigit() or len(s.lstrip("0")) > most:
+            raise ValueError("{} stock codes are numbers of up to {} digits: {!r}".format(name, most, text))
+        return s.lstrip("0").zfill(width)
+
+    if key == "us":
+        return re.sub(r"[./]", "-", s)            # BRK.B, BRK/B -> BRK-B
+    if key == "hk":
+        return digits(4, 5) + ".HK"               # 700, 00700 -> 0700.HK
+    if key == "cn":
+        m = re.fullmatch(r"(SH|SS|SZ)?(\d{6})", s)
+        if not m:
+            raise ValueError("China stock codes have 6 digits (600519, 000001): {!r}".format(text))
+        if m.group(1):
+            return m.group(2) + (".SZ" if m.group(1) == "SZ" else ".SS")
+        # Shanghai: 6xxxxx shares, 9xxxxx B shares, 5xxxxx funds; the rest Shenzhen
+        return m.group(2) + (".SS" if m.group(2)[0] in "659" else ".SZ")
+    if key == "kr":
+        s = digits(6, 6)                          # 5930 -> 005930
+    if key == "tw" and s.isdigit():
+        s = s.zfill(4)                            # 50 -> 0050; 2330, 00878 as typed
+    if len(suffixes) == 1:
+        return s + suffixes[0]
+    # Yahoo keeps an old copy under the other suffix of some stocks (EcoPro BM, a
+    # KOSDAQ stock, also as 247540.KS: last traded July 2024, a different price):
+    # the listing that traded last is the stock's
+    times = {suf: _last_trade(s + suf) for suf in suffixes}
+    best = max(suffixes, key=lambda suf: times[suf])
+    return s + (best if times[best] else suffixes[0])
+
+
+def _last_trade(symbol: str) -> int:
+    """Yahoo's time of the symbol's last trade (Unix seconds); 0 if it has none."""
+    try:
+        resp = fetch_data._get(fetch_data.CHART_URL.format(symbol=symbol),
+                               params={"range": "5d", "interval": "1d"},
+                               headers=fetch_data.HEADERS, timeout=30)
+        if resp.status_code != 200:
+            return 0
+        meta = ((resp.json().get("chart") or {}).get("result") or [{}])[0].get("meta") or {}
+        return int(meta.get("regularMarketTime") or 0)
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError, OSError):
+        return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--ticker", required=True, help="Yahoo ticker: NVDA, BRK-B, PTT.BK ...")
+    ap.add_argument("--ticker", required=True,
+                    help="the stock's code: NVDA, BRK.B, PTT, 7203, 700 ... (with --market), "
+                         "or a Yahoo ticker: PTT.BK, 0700.HK")
+    ap.add_argument("--market", default="us",
+                    help="the stock's market: " + ", ".join(
+                        "{} ({})".format(k, n) for k, (n, _) in MARKETS.items()) + "; default us")
     ap.add_argument("--dry-run", action="store_true", help="only print the post")
     ap.add_argument("--force", action="store_true", help="post even if this stock's post is already up")
     ap.add_argument("--no-ai", action="store_true", help="numbers only (no Gemini, no headlines)")
     ap.add_argument("--out", help="dry run: also save the card image here")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
-    symbol = args.ticker.strip().upper()
-    if not re.fullmatch(r"[A-Z0-9][A-Z0-9.\-=^]{0,14}", symbol):
+    try:
+        symbol = yahoo_ticker(args.ticker, args.market)
+    except ValueError as exc:
+        print("[stock_post] {}".format(exc))
+        return 1
+    if not re.fullmatch(r"[A-Z0-9][A-Z0-9.&\-=^]{0,14}", symbol):
         print("[stock_post] not a ticker: {!r}".format(args.ticker))
         return 1
+    if symbol != args.ticker.strip().upper():
+        print("[stock_post] {} ({}) -> Yahoo ticker {}".format(
+            args.ticker.strip(), MARKETS[market_key(args.market)][0], symbol))
     try:
         post = build_post(symbol, with_ai=not args.no_ai)
     except (RuntimeError, ValueError, KeyError) as exc:
