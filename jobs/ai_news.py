@@ -39,6 +39,16 @@ USER_AGENT = "news-digest-bot/1.0 (+personal daily news summary; respects robots
 FETCH_TIMEOUT = 8
 MAX_ARTICLE_WORDS = 1200      # per article sent to the AI
 MIN_ARTICLE_WORDS = 80        # less than this = not a real article body
+# Thai puts spaces only between phrases (a 2,000-character article has ~70 "words"),
+# so a Thai text is measured in characters
+MAX_THAI_CHARS = 7000
+MIN_THAI_CHARS = 500
+
+
+def is_thai(text: str) -> bool:
+    """The text is mostly Thai: more Thai letters than Latin ones (its first 1,000 characters)."""
+    head = (text or "")[:1000]
+    return len(re.findall("[ก-๛]", head)) > len(re.findall("[A-Za-z]", head))
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta"
 
 try:
@@ -135,13 +145,18 @@ def fetch_article(url: str) -> Dict:
         return {"text": "", "status": "not html"}
     text = re.sub(r"\s+", " ", _extract_text(r.text, r.url)).strip()
     words = text.split()
-    if len(words) < MIN_ARTICLE_WORDS:
+    thai = is_thai(text)
+    if (len(text) < MIN_THAI_CHARS) if thai else (len(words) < MIN_ARTICLE_WORDS):
         return {"text": "", "status": "too short (blocked or paywalled?)"}
+    if thai:   # cut at a space
+        text = text if len(text) <= MAX_THAI_CHARS else text[:MAX_THAI_CHARS].rsplit(" ", 1)[0]
+    else:
+        text = " ".join(words[:MAX_ARTICLE_WORDS])
     title = _meta(r.text, "og:title", "twitter:title")
     if not title:
         m = re.search(r"<title[^>]*>(.*?)</title>", r.text, re.I | re.S)
         title = html.unescape(re.sub(r"\s+", " ", m.group(1))).strip() if m else ""
-    return {"text": " ".join(words[:MAX_ARTICLE_WORDS]), "status": "ok",
+    return {"text": text, "status": "ok",
             "title": title, "site": _meta(r.text, "og:site_name", "application-name")}
 
 
@@ -287,6 +302,11 @@ written Thai, no jargon (or explain it in a few words).
 Social rules: calm, precise wording; the facts must not change (no "crash" for a small fall;
 nothing scarier or more certain than the story: "could hurt" stays "could", not "will smash");
 no time spans, numbers or causes the story text doesn't give;
+days and times: readers are in Thailand, but stories give them in the source's local time
+(US stories: US Eastern time, ET = Thai time minus 12 hours from November to mid-March, minus
+11 hours otherwise); when the story gives a clock time, convert the day and time to Thai time
+(e.g. "Sunday 8 p.m. ET" is "Monday 08:00 Thai time"); when it gives only a day for a US event,
+keep the day and say it is US time (e.g. "วันอาทิตย์ตามเวลาสหรัฐฯ");
 a point about a "basis: headline" story says no more than its headline; no emoji in the text
 (they are added); no engagement bait ("like / share / type 1 if...").
 """
@@ -471,12 +491,16 @@ def _points_wanted(region: Optional[str] = None) -> int:
 # Chinese, Korean): lighter models sometimes slip them into Thai words ("ภาคอستกษม").
 _FOREIGN_SCRIPT = re.compile("[Ͱ-ϿЀ-ӿ֐-ۿऀ-෿"
                              "က-႟぀-ヿ㐀-鿿가-힯]")
+# One or two Latin letters inside a Thai word ("ดีDดตัว"): English names and tickers
+# stand apart from Thai words, so this is a slip, not a name.
+_LATIN_IN_THAI = re.compile("[ก-๛][A-Za-z]{1,2}[ก-๛]")
 
 
 def _social_line(s) -> str:
     """_clean_line, or "" when a Thai line has stray letters of another script."""
     s = _clean_line(s)
-    if s and config.AI_SOCIAL_LANG.lower() == "thai" and _FOREIGN_SCRIPT.search(s):
+    if s and config.AI_SOCIAL_LANG.lower() == "thai" and (
+            _FOREIGN_SCRIPT.search(s) or _LATIN_IN_THAI.search(s)):
         print("[ai_news] social line dropped (garbled text): {}".format(s[:80]))
         return ""
     return s

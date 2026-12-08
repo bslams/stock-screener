@@ -1,10 +1,11 @@
 {
-  "_comment": "Weekly long video, investor series (python -m jobs.story_video --series investor): the life of one legendary investor a week (how they started, their method, the defining moment, the mistakes, the lessons), told in this order; each is told once (a mark in Upstash Redis). 'facts' are what the AI may state as numbers (with the chart's own numbers from Yahoo Finance); keep them checked. 'chart': a Yahoo symbol and a date range, or null; \"mode\": \"rise\" shows the biggest climb from a low to a later high (a green +%), otherwise the biggest fall from a peak to a later low. Prices on Yahoo are adjusted for later share splits: say so in a fact. 'thumb_badge' (optional): the thumbnail's badge instead of the chart's move. Add new stories at the end.",
+  "_comment": "Weekly long video, investor series (python -m jobs.story_video --series investor): the life of one legendary investor a week (how they started, their method, the defining moment, the mistakes, the lessons), told in this order; each is told once (a mark in Upstash Redis). 'facts' are what the AI may state as numbers (with the chart's own numbers from Yahoo Finance); keep them checked. 'chart': a Yahoo symbol and a date range, or null; \"mode\": \"rise\" shows the biggest climb from a low to a later high (a green +%), otherwise the biggest fall from a peak to a later low. Prices on Yahoo are adjusted for later share splits: say so in a fact. 'thumb_badge' (optional): the thumbnail's badge instead of the chart's move. 'person': the investor's English Wikipedia article title (their name when there is none): the video's photos of them come from their Wikimedia Commons category, a search for their name and the article's own picture. Add new stories at the end.",
   "stories": [
     {
       "id": "warren-buffett",
       "name_th": "วอร์เรน บัฟเฟตต์: จากเด็กขายหมากฝรั่ง สู่ปราชญ์แห่งโอมาฮา",
       "name_en": "Warren Buffett: the Oracle of Omaha",
+      "person": "Warren Buffett",
       "chart": {"symbol": "BRK-A", "start": "1980-03-17", "end": "2025-12-31", "mode": "rise",
                 "name_th": "ราคาหุ้น Berkshire Hathaway (BRK-A)"},
       "facts": [
@@ -23,8 +24,9 @@
     },
     {
       "id": "jesse-livermore",
-      "name_th": "เจสซี ลิเวอร์มอร์: เทรดเดอร์ผู้รวยและล้มละลายหลายครั้ง",
+      "name_th": "เจสซี ลิเวอร์มอร์: เทรดเดอร์ที่ขึ้นสุดและลงสุดหลายครั้ง",
       "name_en": "Jesse Livermore: the trader who made and lost fortunes",
+      "person": "Jesse Livermore",
       "chart": {"symbol": "^GSPC", "start": "1929-09-01", "end": "1932-07-31",
                 "name_th": "ดัชนี S&P 500 ช่วงวิกฤต 1929-1932"},
       "facts": [
@@ -42,6 +44,7 @@
       "id": "peter-lynch",
       "name_th": "ปีเตอร์ ลินช์: ผู้จัดการกองทุนที่ชนะตลาดด้วยการลงทุนในสิ่งที่รู้จัก",
       "name_en": "Peter Lynch: the fund manager who invested in what he knew",
+      "person": "Peter Lynch",
       "chart": null,
       "thumb_badge": "29%/ปี",
       "facts": [
@@ -59,6 +62,7 @@
       "id": "george-soros-1992",
       "name_th": "จอร์จ โซรอส: ชายผู้ทุบธนาคารกลางอังกฤษ 1992",
       "name_en": "George Soros: the man who broke the Bank of England in 1992",
+      "person": "George Soros",
       "chart": null,
       "facts": [
         "George Soros was born in 1930 in Budapest, Hungary, and survived the Nazi occupation of Hungary as a teenager.",
@@ -76,6 +80,7 @@
       "id": "michael-burry",
       "name_th": "ไมเคิล เบอร์รี: หมอผู้มองเห็นวิกฤตซับไพรม์ก่อนใคร",
       "name_en": "Michael Burry: the doctor who saw the subprime crisis coming",
+      "person": "Michael Burry",
       "chart": {"symbol": "^GSPC", "start": "2007-10-01", "end": "2009-06-30",
                 "name_th": "ดัชนี S&P 500 ช่วงวิกฤตซับไพรม์"},
       "facts": [
@@ -93,6 +98,7 @@
       "id": "charlie-munger",
       "name_th": "ชาร์ลี มังเกอร์: คู่หูผู้เปลี่ยนวิธีคิดของบัฟเฟตต์",
       "name_en": "Charlie Munger: the partner who changed how Buffett invests",
+      "person": "Charlie Munger",
       "chart": null,
       "facts": [
         "Charlie Munger was born in 1924 in Omaha, Nebraska, and died in November 2023, aged 99.",
@@ -110,6 +116,7 @@
       "id": "john-templeton",
       "name_th": "จอห์น เทมเปิลตัน: ซื้อหุ้นทุกตัวที่ต่ำกว่า 1 ดอลลาร์ ตอนสงครามโลก",
       "name_en": "John Templeton: buying at the point of maximum pessimism",
+      "person": "John Templeton",
       "chart": {"symbol": "^GSPC", "start": "1939-01-01", "end": "1946-05-31", "mode": "rise",
                 "name_th": "ดัชนี S&P 500 ช่วงสงครามโลกครั้งที่ 2"},
       "facts": [
@@ -127,6 +134,7 @@
       "id": "jim-simons",
       "name_th": "จิม ไซมอนส์: นักคณิตศาสตร์ผู้ไขความลับตลาด",
       "name_en": "Jim Simons: the mathematician who solved the market",
+      "person": "Jim Simons",
       "chart": null,
       "thumb_badge": "66%/ปี",
       "facts": [
@@ -144,6 +152,7 @@
       "id": "cathie-wood",
       "name_th": "แคธี วูด: เดิมพันนวัตกรรมพลิกโลก ขึ้นสุดและลงสุด",
       "name_en": "Cathie Wood: the big bet on disruptive innovation",
+      "person": "Cathie Wood",
       "chart": {"symbol": "ARKK", "start": "2020-01-01", "end": "2022-12-31",
                 "name_th": "ราคา ARK Innovation ETF (ARKK)"},
       "facts": [
@@ -160,6 +169,7 @@
       "id": "benjamin-graham",
       "name_th": "เบนจามิน เกรแฮม: บิดาแห่งการลงทุนแบบเน้นคุณค่า",
       "name_en": "Benjamin Graham: the father of value investing",
+      "person": "Benjamin Graham",
       "chart": {"symbol": "^GSPC", "start": "1929-09-01", "end": "1932-07-31",
                 "name_th": "ดัชนี S&P 500 ช่วงวิกฤต 1929-1932"},
       "facts": [
@@ -178,6 +188,7 @@
       "id": "ray-dalio",
       "name_th": "เรย์ ดาลิโอ: ทำนายผิดจนเกือบหมดตัว สู่เฮดจ์ฟันด์ใหญ่ที่สุดในโลก",
       "name_en": "Ray Dalio: from a ruinous wrong call to the world's largest hedge fund",
+      "person": "Ray Dalio",
       "chart": {"symbol": "^GSPC", "start": "1982-01-01", "end": "1987-08-31", "mode": "rise",
                 "name_th": "ดัชนี S&P 500 หลังคำทำนายปี 1982"},
       "facts": [
@@ -194,6 +205,7 @@
       "id": "john-bogle",
       "name_th": "จอห์น โบเกิล: ผู้ให้กำเนิดกองทุนดัชนี",
       "name_en": "John Bogle: the man who gave investors the index fund",
+      "person": "John C. Bogle",
       "chart": {"symbol": "^GSPC", "start": "1976-08-31", "end": "2018-12-31", "mode": "rise",
                 "name_th": "ดัชนี S&P 500 ตั้งแต่กองทุนดัชนีแรกเปิดตัว"},
       "facts": [
@@ -211,6 +223,7 @@
       "id": "stanley-druckenmiller",
       "name_th": "สแตนลีย์ ดรักเคนมิลเลอร์: 30 ปีไม่เคยขาดทุนรายปี",
       "name_en": "Stanley Druckenmiller: 30 years without a losing year",
+      "person": "Stanley Druckenmiller",
       "chart": {"symbol": "^IXIC", "start": "2000-01-01", "end": "2000-12-31",
                 "name_th": "ดัชนี Nasdaq ปี 2000"},
       "facts": [
@@ -227,6 +240,7 @@
       "id": "bill-ackman",
       "name_th": "บิล แอคแมน: แพ้หนัก 2 ครั้ง ก่อนพลิกเกมด้วยการป้องกันความเสี่ยงปี 2020",
       "name_en": "Bill Ackman: big losses, then a famous hedge in 2020",
+      "person": "Bill Ackman",
       "chart": {"symbol": "BHC", "start": "2015-01-01", "end": "2017-04-30",
                 "name_th": "ราคาหุ้น Valeant (ปัจจุบันคือ Bausch Health)"},
       "facts": [
@@ -242,8 +256,9 @@
       "id": "howard-marks",
       "name_th": "ฮาวเวิร์ด มาร์กส์: บันทึกที่บัฟเฟตต์ต้องอ่านเป็นอย่างแรก",
       "name_en": "Howard Marks: the memos Buffett reads first",
+      "person": "Howard Marks (investor)",
       "chart": {"symbol": "^GSPC", "start": "2008-09-01", "end": "2009-12-31",
-                "name_th": "ดัชนี S&P 500 หลังเลห์แมนล้ม"},
+                "name_th": "ดัชนี S&P 500 ช่วงวิกฤตเลห์แมน"},
       "facts": [
         "Howard Marks co-founded Oaktree Capital Management in 1995; it specialises in high-yield and distressed debt.",
         "Since 1990 he has written memos to his clients; Warren Buffett has said they are the first thing he opens when they arrive.",
@@ -258,6 +273,7 @@
       "id": "edward-thorp",
       "name_th": "เอ็ดเวิร์ด ธอร์ป: จากชนะคาสิโน สู่ผู้บุกเบิกเฮดจ์ฟันด์เชิงปริมาณ",
       "name_en": "Edward Thorp: from beating the casino to beating the market",
+      "person": "Edward O. Thorp",
       "chart": null,
       "facts": [
         "Edward Thorp is a mathematician who showed in his 1962 book Beat the Dealer that blackjack could be beaten by counting cards.",
@@ -273,6 +289,7 @@
       "id": "carl-icahn",
       "name_th": "คาร์ล ไอคาห์น: นักลงทุนนักเคลื่อนไหวผู้ดุดันที่สุดแห่งวอลล์สตรีท",
       "name_en": "Carl Icahn: Wall Street's toughest activist investor",
+      "person": "Carl Icahn",
       "chart": {"symbol": "IEP", "start": "2023-01-01", "end": "2023-12-31",
                 "name_th": "ราคาหุ้น Icahn Enterprises ปี 2023"},
       "facts": [
@@ -290,6 +307,7 @@
       "id": "paul-tudor-jones-1987",
       "name_th": "พอล ทิวดอร์ โจนส์: มองเห็น Black Monday 1987 ล่วงหน้า",
       "name_en": "Paul Tudor Jones: seeing Black Monday 1987 coming",
+      "person": "Paul Tudor Jones",
       "chart": {"symbol": "^GSPC", "start": "1987-07-01", "end": "1987-12-31",
                 "name_th": "ดัชนี S&P 500 ช่วง Black Monday 1987"},
       "facts": [
@@ -306,6 +324,7 @@
       "id": "julian-robertson",
       "name_th": "จูเลียน โรเบิร์ตสัน: เสือที่ไม่ยอมซื้อฟองสบู่ดอทคอม",
       "name_en": "Julian Robertson: the Tiger who would not buy the dot-com bubble",
+      "person": "Julian Robertson",
       "chart": {"symbol": "^IXIC", "start": "1998-01-01", "end": "2002-10-31",
                 "name_th": "ดัชนี Nasdaq ช่วงฟองสบู่ดอทคอม"},
       "facts": [
@@ -322,6 +341,7 @@
       "id": "masayoshi-son",
       "name_th": "มาซาโยชิ ซน: เดิมพันสุดตัว ได้อาลีบาบา เสีย WeWork",
       "name_en": "Masayoshi Son: Alibaba, WeWork and the biggest bets in tech",
+      "person": "Masayoshi Son",
       "chart": {"symbol": "9984.T", "start": "1999-06-01", "end": "2002-12-31",
                 "name_th": "ราคาหุ้น SoftBank ช่วงฟองสบู่ดอทคอม (เยน)"},
       "facts": [
@@ -339,6 +359,7 @@
       "id": "philip-fisher",
       "name_th": "ฟิลิป ฟิชเชอร์: ซื้อหุ้นเติบโตแล้วถือยาวเกือบ 50 ปี",
       "name_en": "Philip Fisher: buying great growth companies and holding for decades",
+      "person": "Philip Arthur Fisher",
       "chart": null,
       "facts": [
         "Philip Fisher started his investment firm, Fisher & Co., in San Francisco in 1931.",
@@ -354,6 +375,7 @@
       "id": "john-paulson",
       "name_th": "จอห์น พอลสัน: การเทรดที่ยิ่งใหญ่ที่สุดตลอดกาล แล้วพลาดกับทองคำ",
       "name_en": "John Paulson: the greatest trade ever, then the gold bet",
+      "person": "John Paulson",
       "chart": {"symbol": "GLD", "start": "2011-09-01", "end": "2013-12-31",
                 "name_th": "ราคากองทุนทองคำ GLD"},
       "facts": [
@@ -370,6 +392,7 @@
       "id": "john-neff",
       "name_th": "จอห์น เนฟฟ์: นักลงทุนหุ้น P/E ต่ำ ที่ชนะตลาด 31 ปี",
       "name_en": "John Neff: the low P/E investor who beat the market for 31 years",
+      "person": "John Neff (investor)",
       "chart": null,
       "thumb_badge": "13.7%/ปี",
       "facts": [
@@ -386,6 +409,7 @@
       "id": "joel-greenblatt",
       "name_th": "โจเอล กรีนแบลตต์: สูตรมหัศจรรย์ ซื้อบริษัทดีในราคาถูก",
       "name_en": "Joel Greenblatt: the magic formula of good companies at cheap prices",
+      "person": "Joel Greenblatt",
       "chart": null,
       "facts": [
         "Joel Greenblatt founded the investment firm Gotham Capital in 1985.",
@@ -401,6 +425,7 @@
       "id": "walter-schloss",
       "name_th": "วอลเตอร์ ชลอส: นักลงทุนไร้ปริญญา ผู้ถือหุ้นถูกนับร้อยตัว",
       "name_en": "Walter Schloss: the superinvestor with no degree and a hundred cheap stocks",
+      "person": "Walter Schloss",
       "chart": null,
       "facts": [
         "Walter Schloss started on Wall Street in 1934 at age 18 as a runner, without a college degree.",
@@ -414,8 +439,9 @@
     },
     {
       "id": "nassim-taleb",
-      "name_th": "นาสซิม ทาเลบ: หงส์ดำ และกองทุนที่กำไร 3,612% ตอนตลาดพัง",
+      "name_th": "นาสซิม ทาเลบ: หงส์ดำ และกองทุนที่กำไร 3,612% ตอนตลาดดิ่ง",
       "name_en": "Nassim Taleb: the Black Swan and profiting from crashes",
+      "person": "Nassim Nicholas Taleb",
       "chart": {"symbol": "^GSPC", "start": "2020-02-01", "end": "2020-04-30",
                 "name_th": "ดัชนี S&P 500 ช่วงโควิดปี 2020"},
       "facts": [
@@ -432,6 +458,7 @@
       "id": "li-lu",
       "name_th": "หลี่ลู่: จากผู้นำนักศึกษาเทียนอันเหมิน สู่บัฟเฟตต์แห่งจีน",
       "name_en": "Li Lu: from Tiananmen student leader to the Chinese Warren Buffett",
+      "person": "Li Lu",
       "chart": {"symbol": "1211.HK", "start": "2008-09-01", "end": "2009-12-31", "mode": "rise",
                 "name_th": "ราคาหุ้น BYD (ฮ่องกง) หลัง Berkshire เข้าลงทุน"},
       "facts": [
@@ -449,6 +476,7 @@
       "id": "ken-griffin",
       "name_th": "เคน กริฟฟิน: จากจานดาวเทียมบนหอพัก สู่กำไร 16,000 ล้านดอลลาร์ในปีเดียว",
       "name_en": "Ken Griffin: from a dorm-room satellite dish to Citadel",
+      "person": "Ken Griffin",
       "chart": null,
       "thumb_badge": "16,000 ล้าน$",
       "facts": [
@@ -465,6 +493,7 @@
       "id": "rakesh-jhunjhunwala",
       "name_th": "ราเกช จุนจุนวาลา: บิ๊กบูลแห่งอินเดีย จากเงิน 5,000 รูปี",
       "name_en": "Rakesh Jhunjhunwala: the Big Bull of India",
+      "person": "Rakesh Jhunjhunwala",
       "chart": {"symbol": "TITAN.NS", "start": "2003-01-01", "end": "2022-08-12", "mode": "rise",
                 "name_th": "ราคาหุ้น Titan (อินเดีย)"},
       "facts": [
@@ -481,6 +510,7 @@
       "id": "nicolas-darvas",
       "name_th": "นิโคลัส ดาร์วาส: นักเต้นที่ทำเงิน 2 ล้านดอลลาร์จากหุ้น",
       "name_en": "Nicolas Darvas: the dancer who made 2 million dollars in stocks",
+      "person": "Nicolas Darvas",
       "chart": null,
       "thumb_badge": "$2,000,000",
       "facts": [
@@ -496,6 +526,7 @@
       "id": "seth-klarman",
       "name_th": "เซธ คลาร์แมน: ผู้เขียนหนังสือหายากที่สุดของนักลงทุน",
       "name_en": "Seth Klarman: the Oracle of Boston and the rarest investing book",
+      "person": "Seth Klarman",
       "chart": null,
       "facts": [
         "Seth Klarman founded the Baupost Group in Boston in 1982 to manage money for a few wealthy families.",
@@ -511,6 +542,7 @@
       "id": "bill-miller",
       "name_th": "บิล มิลเลอร์: ชนะตลาด 15 ปีติด แล้วเจ็บหนักปี 2008",
       "name_en": "Bill Miller: 15 years beating the market, then 2008",
+      "person": "Bill Miller (investor)",
       "chart": null,
       "thumb_badge": "15 ปีติด",
       "facts": [
@@ -526,6 +558,7 @@
       "id": "takashi-kotegawa",
       "name_th": "BNF ทาคาชิ โคเทกาวะ: เทรดเดอร์ญี่ปุ่นกับออร์เดอร์ผิดพลาดหมื่นล้านเยน",
       "name_en": "Takashi Kotegawa (BNF): the Japanese day trader and the J-Com fat finger",
+      "person": "Takashi Kotegawa",
       "chart": null,
       "thumb_badge": "2,000 ล้านเยน",
       "facts": [
@@ -542,6 +575,7 @@
       "id": "jeremy-grantham",
       "name_th": "เจเรมี แกรนแธม: นักล่าฟองสบู่ที่ยอมเสียลูกค้า",
       "name_en": "Jeremy Grantham: the bubble hunter",
+      "person": "Jeremy Grantham",
       "chart": {"symbol": "^N225", "start": "1989-06-01", "end": "1992-08-31",
                 "name_th": "ดัชนี Nikkei 225 หลังฟองสบู่ญี่ปุ่นแตก"},
       "facts": [
@@ -558,6 +592,7 @@
       "id": "david-tepper",
       "name_th": "เดวิด เทปเปอร์: กล้าซื้อหุ้นธนาคารปี 2009 จนกำไร 7,000 ล้านดอลลาร์",
       "name_en": "David Tepper: buying the banks in 2009",
+      "person": "David Tepper",
       "chart": {"symbol": "BAC", "start": "2009-01-01", "end": "2009-12-31", "mode": "rise",
                 "name_th": "ราคาหุ้น Bank of America ปี 2009"},
       "facts": [
@@ -574,6 +609,7 @@
       "id": "hetty-green",
       "name_th": "เฮตตี กรีน: แม่มดแห่งวอลล์สตรีท หญิงที่รวยที่สุดในอเมริกา",
       "name_en": "Hetty Green: the Witch of Wall Street",
+      "person": "Hetty Green",
       "chart": null,
       "facts": [
         "Hetty Green was born in 1834 in New Bedford, Massachusetts, into a rich whaling family.",
@@ -588,6 +624,7 @@
       "id": "mohnish-pabrai",
       "name_th": "โมห์นิช ปาบราย: ก๊อปปี้นักลงทุนเก่ง และมื้อกลางวันกับบัฟเฟตต์",
       "name_en": "Mohnish Pabrai: the cloner who bought lunch with Buffett",
+      "person": "Mohnish Pabrai",
       "chart": null,
       "facts": [
         "Mohnish Pabrai was born in India in 1964 and moved to the United States to study at Clemson University.",
@@ -603,6 +640,7 @@
       "id": "steve-cohen",
       "name_th": "สตีฟ โคเฮน: เทรดเดอร์ระดับตำนาน กับคดีอินไซเดอร์ 1,800 ล้านดอลลาร์",
       "name_en": "Steve Cohen: the legendary trader and the insider trading case",
+      "person": "Steve Cohen (businessman)",
       "chart": null,
       "facts": [
         "Steve Cohen founded SAC Capital Advisors in 1992 with about 25 million dollars.",
@@ -617,6 +655,7 @@
       "id": "john-maynard-keynes",
       "name_th": "จอห์น เมย์นาร์ด เคนส์: นักเศรษฐศาสตร์ที่เกือบหมดตัวในตลาด",
       "name_en": "John Maynard Keynes: the economist who learned investing the hard way",
+      "person": "John Maynard Keynes",
       "chart": null,
       "facts": [
         "John Maynard Keynes was a British economist, famous for his 1936 book The General Theory of Employment, Interest and Money.",
@@ -633,6 +672,7 @@
       "id": "terry-smith",
       "name_th": "เทอร์รี สมิธ: ซื้อบริษัทดี อย่าจ่ายแพง แล้วไม่ต้องทำอะไร",
       "name_en": "Terry Smith: buy good companies, don't overpay, do nothing",
+      "person": "Terry Smith (businessman)",
       "chart": null,
       "facts": [
         "Terry Smith was born in London in 1953.",
@@ -648,6 +688,7 @@
       "id": "richard-dennis-turtles",
       "name_th": "ริชาร์ด เดนนิส: การทดลองเต่า ฝึกมือใหม่เป็นเทรดเดอร์",
       "name_en": "Richard Dennis and the Turtle traders",
+      "person": "Richard Dennis",
       "chart": null,
       "facts": [
         "Richard Dennis started trading commodity futures in Chicago in the early 1970s with a few thousand dollars and became known as the Prince of the Pit.",
@@ -663,6 +704,7 @@
       "id": "nick-sleep",
       "name_th": "นิค สลีป: กองทุนเล็กที่ถือ Amazon และ Costco ยาวนาน",
       "name_en": "Nick Sleep: Nomad, Amazon, Costco and scale economies shared",
+      "person": "Nick Sleep",
       "chart": {"symbol": "AMZN", "start": "2005-01-01", "end": "2014-02-28", "mode": "rise",
                 "name_th": "ราคาหุ้น Amazon ช่วงที่ Nomad ถือ"},
       "facts": [
@@ -679,6 +721,7 @@
       "id": "bill-gross",
       "name_th": "บิล กรอส: ราชาตราสารหนี้ ที่เริ่มจากนับไพ่แบล็กแจ็ก",
       "name_en": "Bill Gross: the Bond King who started by counting cards",
+      "person": "Bill H. Gross",
       "chart": {"symbol": "TLT", "start": "2011-01-01", "end": "2011-12-31", "mode": "rise",
                 "name_th": "ราคากองทุนพันธบัตรสหรัฐระยะยาว (TLT) ปี 2011"},
       "facts": [
@@ -694,6 +737,7 @@
       "id": "shelby-davis",
       "name_th": "เชลบี เดวิส: เริ่มลงทุนตอนอายุ 38 จนมีเงิน 900 ล้านดอลลาร์",
       "name_en": "Shelby Cullom Davis: starting at 38 and compounding to 900 million dollars",
+      "person": "Shelby Cullom Davis",
       "chart": null,
       "thumb_badge": "$900 ล้าน",
       "facts": [
@@ -709,6 +753,7 @@
       "id": "jim-rogers",
       "name_th": "จิม โรเจอร์ส: เกษียณตอนอายุ 37 แล้วขี่มอเตอร์ไซค์รอบโลก",
       "name_en": "Jim Rogers: retired at 37 and rode around the world",
+      "person": "Jim Rogers",
       "chart": null,
       "facts": [
         "Jim Rogers was born in 1942 and grew up in Demopolis, Alabama.",
@@ -724,6 +769,7 @@
       "id": "lou-simpson",
       "name_th": "ลู ซิมป์สัน: นักลงทุนเงียบที่บัฟเฟตต์ไว้ใจ",
       "name_en": "Lou Simpson: the quiet investor Buffett trusted",
+      "person": "Lou Simpson",
       "chart": null,
       "thumb_badge": "20.3%/ปี",
       "facts": [
@@ -739,6 +785,7 @@
       "id": "prem-watsa",
       "name_th": "เปรม วัตซา: บัฟเฟตต์แห่งแคนาดา",
       "name_en": "Prem Watsa: the Warren Buffett of Canada",
+      "person": "Prem Watsa",
       "chart": null,
       "facts": [
         "Prem Watsa was born in India in 1950 and moved to Canada in 1972.",
@@ -754,6 +801,7 @@
       "id": "anthony-bolton",
       "name_th": "แอนโธนี โบลตัน: ผู้จัดการกองทุนระดับตำนานของอังกฤษ ที่พลาดในจีน",
       "name_en": "Anthony Bolton: Britain's star fund manager and the China fund",
+      "person": "Anthony Bolton",
       "chart": {"symbol": "FCSS.L", "start": "2010-04-01", "end": "2014-03-31",
                 "name_th": "ราคาหุ้น Fidelity China Special Situations"},
       "facts": [
@@ -769,6 +817,7 @@
       "id": "bernard-baruch",
       "name_th": "เบอร์นาร์ด บารุค: เศรษฐีเก็งกำไรผู้รอดจากวิกฤต 1929",
       "name_en": "Bernard Baruch: the speculator who got out before 1929",
+      "person": "Bernard Baruch",
       "chart": {"symbol": "^GSPC", "start": "1928-01-01", "end": "1929-12-31",
                 "name_th": "ดัชนี S&P 500 ปี 1928-1929"},
       "facts": [
@@ -785,6 +834,7 @@
       "id": "irving-kahn",
       "name_th": "เออร์วิง คาห์น: นักลงทุนเน้นคุณค่าอายุ 109 ปี",
       "name_en": "Irving Kahn: the value investor who worked until 109",
+      "person": "Irving Kahn",
       "chart": null,
       "thumb_badge": "109 ปี",
       "facts": [
@@ -800,6 +850,7 @@
       "id": "peter-thiel",
       "name_th": "ปีเตอร์ ธีล: ลงทุน 500,000 ดอลลาร์ใน Facebook ปี 2004",
       "name_en": "Peter Thiel: the first outside investor in Facebook",
+      "person": "Peter Thiel",
       "chart": {"symbol": "META", "start": "2012-05-18", "end": "2012-12-31",
                 "name_th": "ราคาหุ้น Facebook หลัง IPO ปี 2012"},
       "facts": [
@@ -816,6 +867,7 @@
       "id": "joseph-kennedy",
       "name_th": "โจเซฟ เคนเนดี: นักเก็งกำไรที่กลายเป็นประธาน ก.ล.ต. คนแรกของสหรัฐ",
       "name_en": "Joseph Kennedy: from speculator to the first chairman of the SEC",
+      "person": "Joseph P. Kennedy Sr.",
       "chart": {"symbol": "^GSPC", "start": "1929-01-01", "end": "1930-06-30",
                 "name_th": "ดัชนี S&P 500 ช่วงวิกฤต 1929"},
       "facts": [
@@ -832,6 +884,7 @@
       "id": "mark-mobius",
       "name_th": "มาร์ก โมเบียส: ผู้บุกเบิกการลงทุนในตลาดเกิดใหม่",
       "name_en": "Mark Mobius: the pioneer of emerging markets investing",
+      "person": "Mark Mobius",
       "chart": null,
       "facts": [
         "Mark Mobius was born in New York in 1936 and earned a PhD from the Massachusetts Institute of Technology.",
@@ -846,6 +899,7 @@
       "id": "guy-spier",
       "name_th": "กาย สปายเออร์: นักลงทุนที่เปลี่ยนชีวิตเพราะบัฟเฟตต์",
       "name_en": "Guy Spier: how a value investor changed his life",
+      "person": "Guy Spier",
       "chart": null,
       "facts": [
         "Guy Spier studied at Oxford University and Harvard Business School.",
@@ -861,6 +915,7 @@
       "id": "bill-ruane",
       "name_th": "บิล รูเอน: ผู้จัดการกองทุนที่บัฟเฟตต์แนะนำให้ลูกค้าตัวเอง",
       "name_en": "Bill Ruane: the fund manager Buffett recommended to his own partners",
+      "person": "William J. Ruane",
       "chart": null,
       "facts": [
         "Bill Ruane met Warren Buffett in 1951 in Benjamin Graham's class at Columbia Business School.",
@@ -876,6 +931,7 @@
       "id": "niwes-hemvachiravarakorn",
       "name_th": "ดร.นิเวศน์ เหมวชิรวรากร: ตกงานในวิกฤตต้มยำกุ้ง สู่ตำนาน VI ของไทย",
       "name_en": "Dr. Niwes Hemvachiravarakorn: from losing his job in 1997 to Thailand's best-known value investor",
+      "person": "Niwes Hemvachiravarakorn",
       "chart": null,
       "thumb_badge": "VI ไทย",
       "facts": [

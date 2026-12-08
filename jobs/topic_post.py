@@ -39,13 +39,23 @@ then a recent topic) and is posted unless the same article is in a recent post.
   - --url: that article (robots.txt respected; a site that refuses bots or a
     paywall can't be read: then --topic, when given, else the words of the
     link's path are searched in the feeds' headlines). The feeds' headlines
-    about it add context.
+    about it add context. A Thai news site's article works too.
   - --topic: words (English, or Thai: then translated for the search) searched
     in the feeds' headlines of the last 48 hours or more; the best-covered
-    matching story with a readable text is posted.
+    matching story with a readable text is posted. Thai words that the English
+    feeds don't have are searched in Thai news (from_thai: Kaohoon, InfoQuest,
+    HoonSmart and Mitihoon's search, the latest Thairath Money and Prachachat
+    stories, Google News in Thai as context). Short words find more ("TISA").
+  - a Thai source (a Thai article or Thai news) isn't translated: the AI writes its
+    headline and opening again in its own words (every fact and number kept; a text
+    that mostly copies the source is refused), the rest of the post as usual.
   - --kind person: a story about a person (a death, illness, retirement, new CEO,
     arrest...). The analysis is their path and what they built, what comes next
     and the impact on investors (no upside / risk), in a respectful tone.
+  - --alert: a short breaking alert instead, labelled "🚨 ข่าวด่วน": the translated
+    headline and opening, the source and a card image, no key points, analysis or
+    video. Like any topic post it then counts as a recent topic, so a full post of
+    the same article later needs --force.
   - the workflow's "video" input also tells it as a video (jobs/topic_video.py
     --on-demand: Reel, Story, TikTok; its own repeat line, so the day's video
     still goes up).
@@ -58,6 +68,7 @@ Usage:
     python -m jobs.topic_post --url URL  # post this article now
     python -m jobs.topic_post --topic "Nvidia earnings"   # post the story about it now
     python -m jobs.topic_post --url URL --kind person     # a story about a person (path / next / impact)
+    python -m jobs.topic_post --url URL --alert           # a short breaking alert (translation only)
     python -m jobs.topic_post --save-parts F  # also save the post's facts for the video
                                               # (jobs/topic_video.py; the AI's view left out)
     python -m jobs.topic_post --output reel   # what the day's post is on Facebook (TOPIC_OUTPUT):
@@ -70,13 +81,15 @@ Story), "post" the post only (card image + text), "reel" / "story" / "reel_story
 since no text post on the Page tells it was posted). Threads always gets the text post.
 """
 import argparse
+import difflib
+import html
 import json
 import re
 import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Set
-from urllib.parse import urlparse
+from urllib.parse import quote_plus, urlencode, urlparse
 
 import requests
 
@@ -104,6 +117,9 @@ _TH_IMPACT = "ผลต่อนักลงทุน"                          
 _TH_DEEP = "เจาะข่าว"                                      # "the news, in depth"
 _TH_DEEP_VIEW = "บทวิเคราะห์"                              # "analysis"
 _TH_DEEP_MORE = "บทวิเคราะห์เชิงลึก อยู่ในเธรดด้านล่าง"             # "read the deep dive in the thread below"
+# --alert (on demand): a short breaking flash, the translation only (no analysis)
+_TH_ALERT = "ข่าวด่วน"                                      # "breaking news"
+_ALERT_ICON = "\U0001f6a8"                                  # rotating light
 _UP, _DOWN = "\U0001f7e2", "\U0001f534"                     # green / red circle
 _BULLET = "• "                                              # a key point's mark
 # --kind person (on demand): a story about a person (a death, retirement, new CEO...):
@@ -154,9 +170,7 @@ depth: it explains {about}; everything you know about it is below.
 Return JSON with only the "social" key, written in {lang} in the "social" style:
 {{"social": {{
   "headline": {headline_rule},
-  "what": "a faithful, complete translation of TO TRANSLATE / TEXT below, sentence by sentence:
-           every fact, name and number in it, nothing added, left out or summarised, in natural
-           news style",
+  "what": {what_rule},
   "points": ["4 to 6 key facts of the story for investors who want the details, from all the
               ARTICLES and HEADLINES below (not only TO TRANSLATE): one sentence each, max ~35
               words, in your own words (never copied sentences), with the names, numbers and
@@ -173,8 +187,7 @@ Return JSON with only the "social" key, written in {lang} in the "social" style:
   "hashtags_en": ["#1 to #3 English hashtags for this topic, no spaces, e.g. #Fed #Nvidia"]
 }}}}
 {view_rule}
-Numbers anywhere: only numbers written in the text below, written the same way (years as
-written, not Buddhist-era years).
+Numbers anywhere: only numbers written in the text below, written the same way ({year_rule}).
 When the articles and headlines disagree, follow the articles. When there is only headlines,
 say no more than they support.
 Write fully in {lang}; English only for names, tickers and well-known terms such as AI, Fed or
@@ -217,6 +230,18 @@ index levels. Companies, people, numbers and events only when they are in the te
 facts about this person in "legacy" excepted, without numbers). Balanced: no hype, no fear."""}
 _HEADLINE_TRANSLATE = ('"a faithful translation of TO TRANSLATE / HEADLINE below: its full meaning, '
                        'nothing added or left out (not a teaser, not a summary)"')
+_WHAT_TRANSLATE = '''"a faithful, complete translation of TO TRANSLATE / TEXT below, sentence by sentence:
+           every fact, name and number in it, nothing added, left out or summarised, in natural
+           news style"'''
+# a Thai source (a Thai news site): written again in the AI's own words, not copied
+_HEADLINE_REWRITE = ('"TO TRANSLATE / HEADLINE below is already in Thai: write it again in your own '
+                     'words (not copied), its full meaning, nothing added or left out (not a teaser, '
+                     'not a summary)"')
+_WHAT_REWRITE = '''"TO TRANSLATE / TEXT below is already in Thai: write it again in your own words,
+           sentence by sentence (never copy its sentences): every fact, name and number in it,
+           nothing added, left out or summarised, in natural news style"'''
+_YEARS_TRANSLATE = "years as written, not Buddhist-era years"
+_YEARS_REWRITE = "years as written: the Thai text's Buddhist-era years stay Buddhist-era"
 # a --topic story whose only text is in an article about several stories (a market wrap)
 _HEADLINE_OWN = ('"a short, factual news headline about ONLY the FOCUS story, from its facts below '
                  '(TO TRANSLATE / HEADLINE also covers other stories: do not translate it); not a teaser"')
@@ -525,7 +550,23 @@ def _focus(title: str, terms: List[str]) -> float:
     return _hits(title, terms) / max(1, len(words))
 
 
-def from_topic(query: str, heads: List[Dict]):
+def from_topic(query: str, heads: List[Dict], hours: int = PICK_HOURS):
+    """(topic, articles, source) of the searched story, or None: in the English
+    feeds' headlines (_from_feeds); for Thai search words that find nothing there,
+    in Thai news (from_thai)."""
+    got = _from_feeds(query, heads)
+    if got or not re.search("[฀-๿]", query):
+        return got
+    print("[topic_post] nothing in the English news; searching Thai news for: " + query)
+    return from_thai(query, hours)
+
+
+def _need(terms: List[str]) -> int:
+    """How many of the search terms a match has: all of 1-2, else half and at least 2."""
+    return len(terms) if len(terms) <= 2 else max(2, (len(terms) + 1) // 2)
+
+
+def _from_feeds(query: str, heads: List[Dict]):
     """(topic, articles, source) of the best-covered story whose headlines have the
     search words (all of 1-2 words, else half and at least 2) and a text about it
     to translate, or None. The text: the sentences about the story (the start of
@@ -537,7 +578,7 @@ def from_topic(query: str, heads: List[Dict]):
     if not terms:
         print("[topic_post] no search words in {!r}".format(query))
         return None
-    need = len(terms) if len(terms) <= 2 else max(2, (len(terms) + 1) // 2)
+    need = _need(terms)
     found = [h for h in heads if _matches(h["title"], terms, need)]
     print("[topic_post] search \"{}\": {} matching headlines".format(" ".join(terms), len(found)))
     if not found:   # what came closest, to fix the search words by
@@ -595,15 +636,18 @@ def _slug_words(url: str) -> str:
     return " ".join(words[:10])
 
 
-def from_url(url: str, heads: List[Dict], query: str = ""):
+def from_url(url: str, heads: List[Dict], query: str = "", hours: int = PICK_HOURS):
     """(topic, articles, source) of the article at url (the feeds' headlines
-    about it add context), or, when it can't be read, of a search (from_topic)
-    for `query` or else the link's words; None when neither works."""
+    about it add context; a Thai article is written again in the AI's words, not
+    translated), or, when it can't be read, of a search (from_topic) for `query`
+    or else the link's words; None when neither works."""
     got = ai.fetch_article(url)
     print("[topic_post] article {}: {}".format(url, got["status"]))
-    title = _page_title(got.get("title") or "", got.get("site") or "")
+    # the site's name without its tagline ("มิติหุ้น | ชี้ชัดทุกการลงทุน")
+    site = re.split(r"\s+[|–—]\s+", got.get("site") or "")[0].strip()
+    title = _page_title(got.get("title") or "", site)
     if got["status"] == "ok" and title:
-        publisher = got.get("site") or re.sub(r"^www\.", "", urlparse(url).netloc)
+        publisher = site or re.sub(r"^www\.", "", urlparse(url).netloc)
         lead = {"title": title, "publisher": publisher, "link": url, "time": datetime.now(timezone.utc),
                 "kws": _keywords(title), "desc": "", "google": False}
         related = [h for h in heads if h["link"] != url and h["title"].lower() != title.lower()
@@ -624,24 +668,177 @@ def from_url(url: str, heads: List[Dict], query: str = ""):
         print("[topic_post] the page has no headline")
     if query:
         print("[topic_post] can't use the article; searching the feeds for the topic: " + query)
-        return from_topic(query, heads)
+        return from_topic(query, heads, hours)
     words = _slug_words(url)
     if not words:
         print("[topic_post] can't read the article, and its link has no words to search; "
               "try --topic instead")
         return None
     print("[topic_post] can't use the article; searching the feeds for its link's words: " + words)
-    return from_topic(words, heads)
+    return from_topic(words, heads, hours)
+
+
+# --- On demand: Thai news (Thai search words that the English feeds don't have) ----
+# Thai sites' WordPress search feeds ({q}: the search words, searched in the whole
+# story): links to readable articles and their openings; robots.txt checked first
+THAI_SEARCH_FEEDS = [
+    ("Kaohoon", "https://www.kaohoon.com/?s={q}&feed=rss2"),
+    ("InfoQuest", "https://www.infoquest.co.th/?s={q}&feed=rss2"),
+    ("HoonSmart", "https://hoonsmart.com/?s={q}&feed=rss2"),
+    ("Mitihoon", "https://www.mitihoon.com/?s={q}&feed=rss2"),
+]
+# the latest Thai business news (a story counts when its headline and opening have the words)
+THAI_FEEDS = [
+    ("Thairath Money", "https://www.thairath.co.th/rss/money"),
+    ("Prachachat", "https://www.prachachat.net/feed"),
+]
+# Thai stories searched (at least): the sites' search finds older ones too, and a Thai
+# policy story (a tax scheme...) runs for days
+THAI_HOURS = 7 * 24
+_THAI_ARTICLES = 4   # read to pick the opening from (the AI is given _MAX_ARTICLES)
+# a WordPress feed's end of an opening: "[…] The post ... appeared first on ..."
+_WP_TAIL = re.compile(r"\s*(?:\[(?:…|\.\.\.)\]|\bThe post\b).*$", re.S)
+
+
+def _thai_terms(query: str) -> List[str]:
+    """A Thai search's words: its parts between spaces (Thai has no spaces between
+    words, so a part may be a phrase), lower case."""
+    return [w for w in dict.fromkeys(query.lower().split()) if len(w) > 1]
+
+
+def _thai_key(terms: List[str]) -> List[str]:
+    """The words a Thai search's story must have: its English ones (a name, ticker or
+    acronym: "TISA", "PTT") when it has any, else all its words. "เงื่อนไข TISA": a
+    story about TISA, the Thai words only rank the stories (Thai news words vary)."""
+    return [t for t in terms if re.match("[a-z0-9]", t)] or terms
+
+
+def _thai_hits(text: str, terms: List[str]) -> int:
+    """How many of the terms the text has: a Thai one anywhere, an English one as a word."""
+    t = text.lower()
+    return sum(bool(re.search(r"(?<![a-z0-9]){}(?![a-z0-9])".format(re.escape(w)), t))
+               if re.match("[a-z0-9]", w) else w in t for w in terms)
+
+
+def _feed_desc(entry) -> str:
+    """A feed story's opening as plain text; a Thai one without its last (likely cut) phrase."""
+    d = html.unescape(news._strip_html(entry.get("summary") or entry.get("description") or ""))
+    d = re.sub(r"\s+", " ", _WP_TAIL.sub("", d)).strip()
+    return d.rsplit(" ", 1)[0] if ai.is_thai(d) and " " in d else d
+
+
+def thai_headlines(query: str, hours: int, search: str = "") -> List[Dict]:
+    """Thai news of the last `hours` hours for the search words, newest first, no
+    repeats, in headlines()' form ("searched": found by a site's search of the whole
+    story): the Thai sites' search results for `search` (default: the words), their
+    latest stories and Google News in Thai for the words (its links are redirects:
+    headlines only, as context). No keywords: Thai headlines aren't grouped into
+    topics (no spaces between words)."""
+    since = datetime.now(timezone.utc) - timedelta(hours=hours)
+    google = "https://news.google.com/rss/search?" + urlencode(
+        {"q": "{} when:{}d".format(query, max(1, -(-hours // 24))), "hl": "th", "gl": "TH", "ceid": "TH:th"})
+    sources = ([(n, u.format(q=quote_plus(search or query)), True) for n, u in THAI_SEARCH_FEEDS]
+               + [(n, u, False) for n, u in THAI_FEEDS] + [("Google News", google, True)])
+    out, seen, older = [], set(), 0
+    for name, url, searched in sources:
+        is_google = name.startswith("Google")
+        if searched and not is_google and not ai._robots_allows(url):
+            print("[topic_post] {}: robots.txt disallows its search; skipped".format(name))
+            continue
+        # a search may rightly find nothing: read once
+        feed = news._parse_feed(url, retries=1 if searched else 3)
+        for e in feed.entries:
+            dt = news._entry_time(e)
+            raw = html.unescape(news._strip_html(e.get("title", ""))).strip()
+            if not raw or not dt:
+                continue
+            if dt < since:
+                older += searched
+                continue
+            title, publisher = raw, name
+            if is_google:
+                m = news._PUBLISHER_SUFFIX_RE.search(raw)
+                title = news._PUBLISHER_SUFFIX_RE.sub("", raw).strip()
+                publisher = (e.get("source") or {}).get("title") or (m.group(0).strip(" -") if m else name)
+            if title.lower() in seen:
+                continue
+            seen.add(title.lower())
+            out.append({"title": title, "publisher": publisher, "link": e.get("link", ""), "time": dt,
+                        "kws": set(), "desc": "" if is_google else _feed_desc(e)[:800],
+                        "google": is_google, "searched": searched})
+    if older:
+        print("[topic_post] {} older search results (over {}h) left out".format(older, hours))
+    out.sort(key=lambda h: h["time"], reverse=True)
+    return out
+
+
+def from_thai(query: str, hours: int):
+    """(topic, articles, source) of the searched story in Thai news, or None. The
+    story must have the search's key words (_thai_key: its English words, else all
+    of 1-2 words / half). Its headlines (thai_headlines: the sites' search results
+    for the key words, the latest stories whose headline and opening have them, and
+    Google News in Thai) make one topic; the post is written from the opening of a
+    readable article or feed story about them: a plain news headline, with the most
+    of all the words, first. The AI writes it again in its own words (_rewrite); a
+    headline without the key words (the story only mentions them) isn't used: the
+    AI writes one about them."""
+    terms = _thai_terms(query)
+    if not terms:
+        print("[topic_post] no search words in {!r}".format(query))
+        return None
+    key = _thai_key(terms)
+    need = _need(key)
+    hours = max(hours, THAI_HOURS)
+    heads = [h for h in thai_headlines(query, hours, search=" ".join(key) if key != terms else "")
+             if h["searched"] or _thai_hits(h["title"] + " " + h["desc"], key) >= need]
+    print("[topic_post] Thai news \"{}\" (must have: {}; last {} days): {} headlines".format(
+        " ".join(terms), " ".join(key), hours // 24, len(heads)))
+    if not heads:
+        return None
+    # the headlines with the key words and the most of all the words first, then the
+    # newest (their articles are read first)
+    heads.sort(key=lambda h: (_thai_hits(h["title"], key) >= need, _thai_hits(h["title"], terms),
+                              not h["google"], h["time"]), reverse=True)
+    topic = _topic(list(heads), heads[0])
+    articles = _articles({"lead": heads[0], "items": heads}, most=_THAI_ARTICLES)
+    of = {h["link"]: h for h in heads}
+    texts = [{"title": a["title"], "publisher": a["publisher"], "link": a["link"], "rank": 0,
+              "time": of.get(a["link"], heads[0])["time"], "searched": of.get(a["link"], {}).get("searched"),
+              "excerpt": _excerpt(_body(a))} for a in articles]
+    texts += [{"title": h["title"], "publisher": h["publisher"], "link": h["link"], "rank": 1,
+               "time": h["time"], "searched": h["searched"], "excerpt": _excerpt(h["desc"])}
+              for h in heads if not h["google"]]
+    for t in texts:
+        t["all"] = _thai_hits(t["title"] + " " + t["excerpt"], key) >= need
+        t["words"] = _thai_hits(t["title"] + " " + t["excerpt"], terms)
+    # an opening about it: it has a key word, and with its headline all of them (or
+    # a site's search found them all in the story)
+    texts = [t for t in texts if t["excerpt"] and _thai_hits(t["excerpt"], key) and (t["all"] or t["searched"])]
+    if not texts:
+        print("[topic_post] no Thai text about it (an article or opening with the words); closest headlines:")
+        for h in heads[:3]:
+            print("[topic_post]   {} ({})".format(h["title"][:100], h["publisher"]))
+        return None
+    for t in texts:
+        t["plain"] = not _NOT_NEWS.search(t["title"]) and not re.search(r"\?[\"”’]?$", t["excerpt"])
+    best = max(texts, key=lambda t: (t["plain"], t["all"], t["words"], -t["rank"], t["time"]))
+    source = {k: best[k] for k in ("title", "publisher", "excerpt", "link", "rank", "plain")}
+    source.update(focus=query, own_headline=not _thai_hits(best["title"], key))
+    if source["own_headline"]:
+        print("[topic_post] its headline is about another story; the AI writes one about \"{}\"".format(query))
+    # the source's article first, as many as the AI is given
+    articles = sorted(articles, key=lambda a: a["link"] != best["link"])[:_MAX_ARTICLES]
+    return topic, articles, source
 
 
 # --- The post ------------------------------------------------------------------
-def _articles(topic: Dict, have: Optional[List[Dict]] = None) -> List[Dict]:
-    """Up to _MAX_ARTICLES readable articles of the topic (the lead first), after
-    the ones already read (`have`)."""
+def _articles(topic: Dict, have: Optional[List[Dict]] = None, most: int = _MAX_ARTICLES) -> List[Dict]:
+    """Up to `most` readable articles of the topic (the lead first), after the ones
+    already read (`have`)."""
     order = [topic["lead"]] + [h for h in topic["items"] if h is not topic["lead"]]
     out, tried = list(have or []), 0
     for h in order:
-        if len(out) >= _MAX_ARTICLES or tried >= 5:
+        if len(out) >= most or tried >= most + 3:
             break
         if h["google"] or not h["link"] or any(a["link"] == h["link"] for a in out):
             continue  # Google News links are redirects, not articles
@@ -676,7 +873,10 @@ def _excerpt(text: str, starts=None, goes_on=None) -> str:
     ("NEW YORK, Nov 28 (Reuters) -") or a newsletter's greeting ("Hello, this is ...
     with today's edition of ..."); "" when it has no usable sentence. With
     `starts`: from the first sentence it accepts ("" when none), then only the
-    next sentences `goes_on` accepts (one story's part of a market wrap)."""
+    next sentences `goes_on` accepts (one story's part of a market wrap). A Thai
+    text: its opening by length (_thai_excerpt)."""
+    if ai.is_thai(text):
+        return _thai_excerpt(text)
     text = _DATELINE.sub("", re.sub(r"\s+", " ", text or "").strip())
     parts = []
     for p in _SENTENCE_END.split(text):
@@ -703,6 +903,37 @@ def _excerpt(text: str, starts=None, goes_on=None) -> str:
         out.append(p)
         words += n
     return " ".join(out) if words >= 12 else ""
+
+
+# Thai news: the site's name in front ("มิติหุ้น – ", "HoonSmart.com>>", "InfoQuest -")
+_THAI_LEAD = re.compile(r"^[^\s>–—-]{2,25}(?:\s*(?:>{1,2}|[–—])\s*|\s+-\s+)")
+# a Thai opening's characters: about the 50-80 words of an English one
+_THAI_MIN, _THAI_MAX, _THAI_SHORTEST, _THAI_LEAD_MIN = 250, 450, 100, 150
+_THAI_CHAR = re.compile("[ก-๛]")
+# words that start a Thai sentence: "ทั้งนี้", "โดย", "นอกจากนี้"..., and a person
+# named as the next sentence's speaker ("นายวินิจ ... เปิดเผยว่า"; not "นายกฯ", the PM).
+# Not "ส่วน" / "ด้าน" / "แต่": also "part" ("2 ส่วน"), "side", "but" inside a sentence.
+_THAI_STARTS = re.compile("(?:ทั้งนี้|โดย|นอกจากนี้|อย่างไรก็ตาม|ขณะเดียวกัน|อีกทั้ง|ล่าสุด|"
+                          "นาย(?!ก)|นาง|ดร\\.|รศ\\.|ผศ\\.|ศ\\.)")
+
+
+def _thai_excerpt(text: str) -> str:
+    """A Thai text's opening, up to about 450 characters, cut at a space. Thai has no
+    full stops and puts spaces between phrases and sentences (also around numbers and
+    English words), so the cut is before the last word past 150 characters that starts
+    a sentence (_THAI_STARTS), else at the last space between two Thai words past 250
+    characters, else the last space; "" when the text is under 100 characters."""
+    text = _THAI_LEAD.sub("", re.sub(r"\s+", " ", text or "").strip())
+    if len(text) <= _THAI_MAX:
+        return text if len(text) >= _THAI_SHORTEST else ""
+    head = text[:_THAI_MAX + 1]
+    cuts = [i for i, c in enumerate(head) if c == " " and i >= _THAI_SHORTEST]
+    if not cuts:
+        return ""
+    starts = [i for i in cuts if i >= _THAI_LEAD_MIN and not head[i - 1].isdigit()
+              and _THAI_STARTS.match(text, i + 1)]
+    thai = [i for i in cuts if i >= _THAI_MIN and _THAI_CHAR.match(head[i - 1]) and _THAI_CHAR.match(head[i + 1])]
+    return head[:(starts or thai or cuts)[-1]].rstrip()
 
 
 # Headlines that aren't a plain news report (stock lists, tips, questions, first
@@ -803,16 +1034,106 @@ exactly as written. Return JSON: {{"headline": "..."}}
 
 HEADLINE: {title}
 """
+HEADLINE_REWRITE_PROMPT = """Write this Thai news headline again in your own words, in {lang}: its
+full meaning, nothing added or left out, in natural news style, not copied. Keep company names,
+people's names, tickers and numbers exactly as written. Return JSON: {{"headline": "..."}}
+
+HEADLINE: {title}
+"""
+_MAX_COPY = 0.9   # a rewritten Thai opening this much the same as the source is a copy
 
 
-def _translate_headline(key: str, model: str, title: str) -> str:
-    """The source headline translated by one small request, or ""."""
+def _translate_headline(key: str, model: str, title: str, rewrite: bool = False) -> str:
+    """The source headline translated (`rewrite`: a Thai one written again) by one
+    small request, or ""."""
     try:
-        out = ai._generate(key, model, HEADLINE_PROMPT.format(lang=config.AI_SOCIAL_LANG, title=title))
+        out = ai._generate(key, model, (HEADLINE_REWRITE_PROMPT if rewrite else HEADLINE_PROMPT).format(
+            lang=config.AI_SOCIAL_LANG, title=title))
         return str(out.get("headline") or "") if isinstance(out, dict) else ""
     except Exception as exc:  # noqa: BLE001
         print("[topic_post] headline translation failed: {}".format(" ".join(str(exc).split())[:160]))
         return ""
+
+
+def _checked(v, name: str, allowed: Set[str]) -> str:
+    """An AI text, cleaned, or "" when it is garbled, not in the post's language or
+    has a number that isn't in the news."""
+    s = ai._social_line(v)
+    bad = _bad_numbers(s, allowed) if s else []
+    if bad:
+        print("[topic_post] {} dropped ({} not in the news): {}".format(name, ", ".join(bad), s[:80]))
+        return ""
+    return s if s and ai._lang_ok(s) else ""
+
+
+# a Thai short Buddhist-era year: "1 ม.ค. 70", "ปี'70", "ปี 69" (2570, 2569 written in full)
+_TH_YEAR = re.compile(r"(?:(?:ม\.ค|ก\.พ|มี\.ค|เม\.ย|พ\.ค|มิ\.ย|ก\.ค|ส\.ค|ก\.ย|ต\.ค|พ\.ย|ธ\.ค)\.|ปี)\s?['’]?(\d{2})(?!\d)")
+
+
+def _news_numbers(topic: Dict, articles: List[Dict], source: Dict):
+    """(the numbers the post may use, the numbers the translation must keep)."""
+    news = " ".join([h["title"] + " " + h["desc"] for h in topic["items"][:_MAX_HEADLINES]]
+                    + [a["title"] + " " + a["text"] for a in articles]
+                    + [source["title"], source["excerpt"]])
+    # clock times may be written another way (_clock_forms), so they aren't a must;
+    # a Thai short year may be written in full, a Thai amount in figures
+    return (_numbers(news) | _clock_forms(news) | {"25" + y for y in _TH_YEAR.findall(news)}
+            | _thai_amounts(news),
+            {n for n in _numbers(_CLOCK.sub(" ", source["excerpt"])) if len(n) > 1})
+
+
+# a Thai amount: "8 แสน" (800,000), "1.5 หมื่น" (15,000), "6 แสนล้าน", "1.41 ล้าน"
+_TH_AMOUNT = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s?(พัน|หมื่น|แสน)?(ล้าน)?")
+_TH_UNIT = {"พัน": 1000, "หมื่น": 10000, "แสน": 100000}
+
+
+def _thai_amounts(text: str) -> Set[str]:
+    """The Thai amounts of a text in figures, without commas: "8 แสน" -> "800000"."""
+    out = set()
+    for n, unit, million in _TH_AMOUNT.findall(text):
+        if unit or million:
+            v = round(float(n.replace(",", "")) * _TH_UNIT.get(unit, 1) * (1000000 if million else 1), 2)
+            out.add(str(int(v)) if v == int(v) else str(v))
+    return out
+
+
+def _left_out(must: Set[str], text: str) -> List[str]:
+    """The numbers of `must` the text doesn't have (a Thai short year "70" is there as 2570)."""
+    have = _numbers(text)
+    return sorted(n for n in must if n not in have and not (len(n) == 2 and "25" + n in have))
+
+
+def _rewrite(source: Dict) -> bool:
+    """The source is Thai and so is the post: written again in the AI's words, not translated."""
+    return ai.is_thai(source["excerpt"]) and "thai" in str(config.AI_SOCIAL_LANG).lower()
+
+
+def _rules(source: Dict) -> Dict[str, str]:
+    """The prompt's rules for this source: headline_rule, what_rule, year_rule."""
+    if _rewrite(source):
+        head, what, years = _HEADLINE_REWRITE, _WHAT_REWRITE, _YEARS_REWRITE
+    else:
+        head, what, years = _HEADLINE_TRANSLATE, _WHAT_TRANSLATE, _YEARS_TRANSLATE
+    return {"headline_rule": _HEADLINE_OWN if source.get("own_headline") else head,
+            "what_rule": what, "year_rule": years}
+
+
+def _what_ok(what: str, must: Set[str], source: Dict, headline: str = "") -> str:
+    """The translated (or, from Thai, rewritten) opening, or "" when it leaves out
+    one of the opening's numbers (one in the post's headline counts: a Thai opening
+    often starts with a line repeating the headline) or (from Thai) mostly copies
+    the source."""
+    left = _left_out(must, what + " " + headline) if what else []
+    if left:
+        print("[topic_post] translation leaves out {}: {}".format(", ".join(left), what[:80]))
+        return ""
+    if what and _rewrite(source):
+        same = difflib.SequenceMatcher(None, what, source["excerpt"], autojunk=False).ratio()
+        if same >= _MAX_COPY:
+            print("[topic_post] the Thai text is copied, not rewritten ({:.0%} the same): {}".format(
+                same, what[:80]))
+            return ""
+    return what
 
 
 def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = False,
@@ -824,19 +1145,13 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = Fals
         print("[topic_post] GEMINI_API_KEY not set")
         return None
     context = _context(topic, articles, source)
-    # the news text only (not the headlines' times)
-    news = " ".join([h["title"] + " " + h["desc"] for h in topic["items"][:_MAX_HEADLINES]]
-                    + [a["title"] + " " + a["text"] for a in articles]
-                    + [source["title"], source["excerpt"]])
-    allowed = _numbers(news) | _clock_forms(news)
-    # the translation keeps every number of the opening (nothing left out), except
-    # clock times, which it may write another way (_clock_forms)
-    must = {n for n in _numbers(_CLOCK.sub(" ", source["excerpt"])) if len(n) > 1}
+    # the news text only (not the headlines' times); the translation keeps every
+    # number of the opening (nothing left out)
+    allowed, must = _news_numbers(topic, articles, source)
     about = (_ABOUT_PICKED if picked else _ABOUT_TOP).format(hours=config.TOPIC_LOOKBACK_HOURS)
     focus = source.get("focus") or ""
     own_headline = bool(source.get("own_headline"))
-    prompt = TOPIC_PROMPT.format(about=about, lang=config.AI_SOCIAL_LANG, topic=context,
-                                 headline_rule=_HEADLINE_OWN if own_headline else _HEADLINE_TRANSLATE,
+    prompt = TOPIC_PROMPT.format(about=about, lang=config.AI_SOCIAL_LANG, topic=context, **_rules(source),
                                  focus=_FOCUS.format(query=focus) if focus else "",
                                  views=_VIEWS_PROMPT[kind],
                                  view_rule=_VIEW_RULE[kind].format(lang=config.AI_SOCIAL_LANG))
@@ -850,31 +1165,22 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = Fals
             continue
 
         def line(v, name):
-            s = ai._social_line(v)
-            bad = _bad_numbers(s, allowed) if s else []
-            if bad:
-                print("[topic_post] {} dropped ({} not in the news): {}".format(name, ", ".join(bad), s[:80]))
-                return ""
-            return s if s and ai._lang_ok(s) else ""
+            return _checked(v, name, allowed)
 
         def lines(name, most):
             vals = raw.get(name)
             vals = vals if isinstance(vals, list) else [vals]
             return [s for s in (line(v, name) for v in vals) if s][:most]
 
-        what = " ".join(lines("what", 6))
-        if what and must - _numbers(what):
-            print("[topic_post] translation leaves out {}: {}".format(
-                ", ".join(sorted(must - _numbers(what))), what[:80]))
-            what = ""
-        got = {"headline": line(raw.get("headline"), "headline"),
-               "what": what}
+        headline = line(raw.get("headline"), "headline")
+        got = {"headline": headline, "what": _what_ok(" ".join(lines("what", 6)), must, source, headline)}
         if not got["headline"] and not own_headline:
             # lighter models often leave the headline in English or drop it:
             # one small request translates just the headline
             print("[topic_post] headline unusable ({!r}); asking {} to translate it alone".format(
                 str(raw.get("headline") or "")[:80], model))
-            got["headline"] = line(_translate_headline(key, model, source["title"]), "headline")
+            got["headline"] = line(_translate_headline(key, model, source["title"], _rewrite(source)),
+                                   "headline")
         missing = [k for k, v in got.items() if not v]
         got.update({k: line(raw.get(k), k) for k in ("background",) + views + ("watch",)})
         got["points"] = lines("points", 6)
@@ -896,6 +1202,99 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = Fals
     if short:
         print("[topic_post] posting with {} key points".format(len(short["points"])))
     return short
+
+
+ALERT_PROMPT = """You write a breaking-news flash for Thai investors: a financial news story the
+Page's editor picked to post right now. Everything you know about it is below.
+Return JSON with only the "social" key, written in {lang} in the "social" style:
+{{"social": {{
+  "headline": {headline_rule},
+  "what": {what_rule},
+  "hashtags": ["#1 or #2 hashtags in {lang}, no spaces, for this story"],
+  "hashtags_en": ["#1 or #2 English hashtags for this story, no spaces, e.g. #Fed #Nvidia"]
+}}}}
+Facts only: no analysis, opinion, background, forecast or "what it means". For a death, illness
+or other misfortune, say it plainly and with respect.
+Numbers: only numbers written in the text below, written the same way ({year_rule}).
+Write fully in {lang}; English only for names, tickers and well-known terms such as AI, Fed or
+CPI. No emoji in the texts (they are added); no engagement bait; no "buy" / "sell", price targets
+or nudges to trade.
+{focus}
+{topic}
+"""
+
+
+def _ask_alert(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
+    """The breaking alert's translated headline and opening, checked, or None."""
+    key = config.GEMINI_API_KEY
+    if not key:
+        print("[topic_post] GEMINI_API_KEY not set")
+        return None
+    allowed, must = _news_numbers(topic, articles, source)
+    focus = source.get("focus") or ""
+    own_headline = bool(source.get("own_headline"))
+    prompt = ALERT_PROMPT.format(lang=config.AI_SOCIAL_LANG, topic=_context(topic, articles, source),
+                                 **_rules(source), focus=_FOCUS.format(query=focus) if focus else "")
+    for attempt in (1, 2):
+        out, model = ai._ask(key, prompt)
+        raw = ai._social_in_lang(key, model, out.get("social", out)) if isinstance(out, dict) else None
+        if not isinstance(raw, dict):
+            print("[topic_post] AI attempt {}: no answer".format(attempt))
+            continue
+        vals = raw.get("what")
+        headline = _checked(raw.get("headline"), "headline", allowed)
+        what = _what_ok(" ".join(s for s in (_checked(v, "what", allowed)
+                                             for v in (vals if isinstance(vals, list) else [vals])) if s),
+                        must, source, headline)
+        if not headline and not own_headline:
+            print("[topic_post] headline unusable ({!r}); asking {} to translate it alone".format(
+                str(raw.get("headline") or "")[:80], model))
+            headline = _checked(_translate_headline(key, model, source["title"], _rewrite(source)),
+                                "headline", allowed)
+        if not (headline and what):
+            print("[topic_post] AI attempt {}: no usable {}".format(
+                attempt, ", ".join(k for k, v in (("headline", headline), ("what", what)) if not v)))
+            continue
+        return {"headline": headline, "what": what, "hashtags": raw.get("hashtags") or [],
+                "hashtags_en": raw.get("hashtags_en") or [], "model": model, "kind": "alert"}
+    return None
+
+
+def build_alert(got: Dict, source: Dict) -> Dict:
+    """The breaking alert: the translated headline and opening, the source, no
+    analysis. Its "original news" line makes it a recent topic like any topic post."""
+    head = "{} {}: {}".format(_ALERT_ICON, _TH_ALERT, got["headline"])
+    original = "\U0001f4c4 {}: \"{}\" ({})".format(_TH_ORIGINAL, source["title"].replace('"', "'"),
+                                                   source["publisher"])
+    sources = [original] + (["\U0001f517 {}: {}".format(_TH_LINK, _clean_link(source["link"]))]
+                            if source.get("link") else [])
+    tags = []
+    _tags(got.get("hashtags"), 2, tags)
+    _tags(str(config.TOPIC_TAGS).split(), 3, tags)
+    _tags(got.get("hashtags_en"), 2, tags)
+    fb = [head, ai._SEP, got["what"], ai._SEP, "⚠️ " + _TH_DISCLAIMER] + sources
+    if tags:
+        fb += [ai._SEP, " ".join(tags)]
+
+    # Threads: the flash in the main post (the translation in a reply when it doesn't
+    # fit), the source in the last reply
+    topic_tag = ai.topic_tag(config.TOPIC_THREADS_TOPIC)
+    tail = [topic_tag] if topic_tag else tags[:1]
+    main = "\n".join([head, "", got["what"], ""] + tail)
+    replies = []
+    if ai._tlen(main) > ai._THREADS_MAX:
+        main = ai._cut("\n".join([head, ""] + tail), ai._THREADS_MAX)
+        replies += _pieces([got["what"]])
+    replies.append(ai.tag_line(ai._cut("\n".join(["⚠️ " + _TH_DISCLAIMER] + sources), ai._THREADS_MAX),
+                               ([topic_tag] if topic_tag else []) + tags))
+    return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(replies)}
+
+
+def alert_card(got: Dict, source: Dict):
+    """The alert's card image (the topic card with the alert label), or None."""
+    return post_card.topic_card(
+        "{} {}".format(_ALERT_ICON, _TH_ALERT), ai.th_date(datetime.now(timezone(timedelta(hours=7))).date()),
+        got["headline"], "", _TH_READ_ON, "{}: {}".format(_TH_ORIGINAL, source["publisher"]))
 
 
 def card(got: Dict, source: Dict, picked: bool = False):
@@ -1027,6 +1426,9 @@ def main(argv=None) -> int:
     ap.add_argument("--kind", choices=KINDS, default="news",
                     help="with --url / --topic: person = a story about a person (a death, retirement, "
                          "new CEO...): their path, what comes next and the impact instead of upside / risk")
+    ap.add_argument("--alert", action="store_true",
+                    help="with --url / --topic: a short breaking alert (the translated headline and "
+                         "opening, the source), no analysis and no video")
     ap.add_argument("--save-parts", metavar="FILE",
                     help="also save the post's facts (JSON) for the video (jobs/topic_video.py)")
     ap.add_argument("--output", choices=OUTPUTS, default=None,
@@ -1041,6 +1443,9 @@ def main(argv=None) -> int:
     on_demand = bool(url or query)
     if args.kind != "news" and not on_demand:
         print("[topic_post] --kind {} is for an on-demand post (--url / --topic)".format(args.kind))
+        return 1
+    if args.alert and not on_demand:
+        print("[topic_post] --alert needs the story: give --url or --topic")
         return 1
     try:
         output = output_mode(args.output)
@@ -1075,7 +1480,7 @@ def main(argv=None) -> int:
         _show_topics(topics(heads))
         return 0
     if on_demand:
-        picked = from_url(url, heads, query) if url else from_topic(query, heads)
+        picked = from_url(url, heads, query, hours) if url else from_topic(query, heads, hours)
         if not picked:
             print("[topic_post] no readable story found for {!r}; nothing posted".format(url or query))
             return 1
@@ -1092,21 +1497,28 @@ def main(argv=None) -> int:
     print("[topic_post] topic: {} ({} publishers, {} headlines)\n[topic_post] translating {}: {}".format(
         topic["lead"]["title"], len(topic["publishers"]), len(topic["items"]),
         source["publisher"], source["title"]))
-    print("[topic_post] text: " + source["excerpt"])
+    print("[topic_post] text{}: {}".format(" (Thai: written again, not translated)" if _rewrite(source) else "",
+                                          source["excerpt"]))
     if on_demand and not (args.dry_run or args.force) and \
             source["title"].replace('"', "'").lower() in [t.lower() for t in posted_titles()]:
         print("[topic_post] this article is already in a recent post; nothing posted. "
               "Use --force to post it again.")
         return 0
 
-    got = _ask_ai(topic, articles, source, picked=on_demand, kind=args.kind)
+    if args.alert:
+        got = _ask_alert(topic, articles, source)
+    else:
+        got = _ask_ai(topic, articles, source, picked=on_demand, kind=args.kind)
     if not got:
         print("[topic_post] the AI gave no usable post; nothing posted")
         return 1
-    post = build_post(got, source, picked=on_demand)
-    if args.save_parts:
-        save_parts(args.save_parts, got, source, on_demand)
-    image = card(got, source, picked=on_demand)
+    if args.alert:   # no video: its facts aren't saved
+        post, image = build_alert(got, source), alert_card(got, source)
+    else:
+        post = build_post(got, source, picked=on_demand)
+        if args.save_parts:
+            save_parts(args.save_parts, got, source, on_demand)
+        image = card(got, source, picked=on_demand)
     print("[topic_post] image: {}".format(image or "none (text only)"))
     if args.dry_run:
         fb_post.show("" if video_only else post["facebook"], post["threads"],

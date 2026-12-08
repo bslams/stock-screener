@@ -19,10 +19,10 @@
     },
     {
       "id": "apple-comeback",
-      "name_th": "Apple: จากเกือบล้มละลาย สู่บริษัทล้านล้านดอลลาร์",
+      "name_th": "Apple: จากวันที่เกือบไปไม่รอด สู่บริษัทล้านล้านดอลลาร์",
       "name_en": "Apple: from near bankruptcy to the first trillion-dollar company",
       "chart": {"symbol": "AAPL", "start": "1995-01-01", "end": "1998-12-31",
-                "name_th": "ราคาหุ้น Apple ช่วงเกือบล้มละลาย"},
+                "name_th": "ราคาหุ้น Apple ช่วงยากลำบาก"},
       "facts": [
         "Apple was founded in 1976 by Steve Jobs, Steve Wozniak and Ronald Wayne.",
         "Jobs was pushed out of Apple in 1985.",
@@ -36,7 +36,7 @@
     },
     {
       "id": "kodak",
-      "name_th": "Kodak: บริษัทที่คิดค้นกล้องดิจิทัล แต่ล้มเพราะกล้องดิจิทัล",
+      "name_th": "Kodak: ผู้คิดค้นกล้องดิจิทัล ที่ปรับตัวสู่ยุคดิจิทัลไม่ทัน",
       "name_en": "Kodak: the company that invented the digital camera and was ruined by it",
       "chart": null,
       "facts": [
@@ -80,7 +80,7 @@
     },
     {
       "id": "tesla",
-      "name_th": "Tesla: จากเกือบเจ๊ง สู่ค่ายรถมูลค่าสูงสุดในโลก",
+      "name_th": "Tesla: จากช่วงเวลาที่ยากที่สุด สู่ค่ายรถมูลค่าสูงสุดในโลก",
       "name_en": "Tesla: from near collapse to the world's most valuable carmaker",
       "chart": {"symbol": "TSLA", "start": "2021-09-01", "end": "2023-03-31",
                 "name_th": "ราคาหุ้น Tesla ช่วงปี 2021-2023"},
@@ -157,7 +157,7 @@
     },
     {
       "id": "toys-r-us",
-      "name_th": "Toys \"R\" Us: ร้านของเล่นที่ล้มเพราะหนี้",
+      "name_th": "Toys \"R\" Us: ร้านของเล่น กับภาระหนี้ที่หนักเกินไป",
       "name_en": "Toys \"R\" Us: the toy store sunk by debt",
       "chart": null,
       "facts": [
@@ -215,7 +215,7 @@
     },
     {
       "id": "wework",
-      "name_th": "WeWork: สตาร์ทอัพ 47,000 ล้านดอลลาร์ที่ล้มละลาย",
+      "name_th": "WeWork: เกิดอะไรขึ้นกับสตาร์ทอัพ 47,000 ล้านดอลลาร์",
       "name_en": "WeWork: from a 47 billion dollar valuation to bankruptcy",
       "chart": null,
       "facts": [
@@ -229,7 +229,7 @@
     },
     {
       "id": "sears",
-      "name_th": "Sears: ห้างที่ใหญ่ที่สุดในอเมริกา ที่ล้มละลาย",
+      "name_th": "Sears: ห้างที่ใหญ่ที่สุดในอเมริกา ที่ตามโลกไม่ทัน",
       "name_en": "Sears: the largest retailer in America that went bankrupt",
       "chart": null,
       "facts": [
@@ -285,7 +285,7 @@
     },
     {
       "id": "lego",
-      "name_th": "LEGO: จากเกือบล้มละลาย สู่ผู้ผลิตของเล่นอันดับ 1",
+      "name_th": "LEGO: จากวิกฤตครั้งใหญ่ สู่ผู้ผลิตของเล่นอันดับ 1",
       "name_en": "LEGO: from near bankruptcy to the world's biggest toy maker",
       "chart": null,
       "facts": [
@@ -300,7 +300,7 @@
     },
     {
       "id": "luckin-coffee",
-      "name_th": "Luckin Coffee: แต่งยอดขาย ล้ม แล้วลุกขึ้นแซง Starbucks",
+      "name_th": "Luckin Coffee: จากเรื่องอื้อฉาวยอดขาย สู่การแซง Starbucks",
       "name_en": "Luckin Coffee: fake sales, a collapse and a comeback",
       "chart": {"symbol": "LKNCY", "start": "2019-10-01", "end": "2020-12-31",
                 "name_th": "ราคาหุ้น Luckin Coffee ปี 2020"},
@@ -342,7 +342,7 @@
     },
     {
       "id": "toshiba",
-      "name_th": "Toshiba: ตำนานญี่ปุ่นที่ล้มเพราะแต่งบัญชีและนิวเคลียร์",
+      "name_th": "Toshiba: ตำนานญี่ปุ่น กับบทเรียนเรื่องบัญชีและนิวเคลียร์",
       "name_en": "Toshiba: accounting scandal, a nuclear disaster and a break-up",
       "chart": null,
       "facts": [
@@ -355,7 +355,7 @@
     },
     {
       "id": "polaroid",
-      "name_th": "Polaroid: ราชากล้องโพลารอยด์ที่ล้มละลาย 2 ครั้ง",
+      "name_th": "Polaroid: ราชากล้องโพลารอยด์ กับขาลงถึง 2 ครั้ง",
       "name_en": "Polaroid: the instant camera king that went bankrupt twice",
       "chart": null,
       "facts": [

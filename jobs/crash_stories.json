@@ -128,7 +128,7 @@
     },
     {
       "id": "ltcm-1998",
-      "name_th": "รัสเซียผิดนัดชำระหนี้และการล่มสลายของ LTCM 1998",
+      "name_th": "รัสเซียผิดนัดชำระหนี้ กับบทเรียนของ LTCM 1998",
       "name_en": "1998 Russian default and the collapse of LTCM",
       "chart": {"symbol": "^GSPC", "start": "1998-04-01", "end": "1999-01-31",
                 "name_th": "ดัชนี S&P 500 ช่วงวิกฤต LTCM"},
@@ -157,7 +157,7 @@
     },
     {
       "id": "bear-market-2022",
-      "name_th": "ตลาดหมี 2022: เงินเฟ้อ ดอกเบี้ย และคริปโตล่ม",
+      "name_th": "ตลาดหมี 2022: เงินเฟ้อ ดอกเบี้ย และขาลงของคริปโต",
       "name_en": "2022 bear market: inflation, rate hikes and the crypto crash",
       "chart": {"symbol": "^IXIC", "start": "2021-09-01", "end": "2023-03-31",
                 "name_th": "ดัชนี Nasdaq Composite ช่วงตลาดหมี 2022"},
@@ -197,7 +197,7 @@
     },
     {
       "id": "svb-2023",
-      "name_th": "ซิลิคอนวัลเลย์แบงก์ล่ม 2023",
+      "name_th": "วิกฤตซิลิคอนวัลเลย์แบงก์ 2023",
       "name_en": "Silicon Valley Bank collapse, 2023",
       "chart": {"symbol": "KRE", "start": "2023-01-01", "end": "2023-07-31",
                 "name_th": "กองทุน ETF หุ้นธนาคารภูมิภาคสหรัฐ (KRE) ช่วงวิกฤตแบงก์ 2023"},
@@ -214,7 +214,7 @@
     },
     {
       "id": "barings-1995",
-      "name_th": "นิค ลีสัน กับการล่มสลายของแบริ่งส์ 1995",
+      "name_th": "นิค ลีสัน กับบทเรียนราคาแพงของแบริ่งส์ 1995",
       "name_en": "Nick Leeson and the collapse of Barings Bank, 1995",
       "chart": {"symbol": "^N225", "start": "1994-10-01", "end": "1995-08-31",
                 "name_th": "ดัชนี Nikkei 225 ช่วงแผ่นดินไหวโกเบ"},
@@ -246,7 +246,7 @@
     },
     {
       "id": "gamestop-2021",
-      "name_th": "GameStop 2021: นักลงทุนรายย่อยถล่มเฮดจ์ฟันด์",
+      "name_th": "GameStop 2021: เมื่อนักลงทุนรายย่อยรวมพลังสู้เฮดจ์ฟันด์",
       "name_en": "GameStop short squeeze, 2021",
       "chart": {"symbol": "GME", "start": "2020-12-01", "end": "2021-03-31",
                 "name_th": "ราคาหุ้น GameStop (ปรับตามการแตกพาร์ปี 2022)"},
@@ -352,7 +352,7 @@
     },
     {
       "id": "iceland-2008",
-      "name_th": "ไอซ์แลนด์ล้มละลาย 2008",
+      "name_th": "วิกฤตธนาคารไอซ์แลนด์ 2008",
       "name_en": "Iceland's banking collapse, 2008",
       "chart": null,
       "facts": [
@@ -397,7 +397,7 @@
     },
     {
       "id": "terra-luna-2022",
-      "name_th": "Terra-Luna 2022: สเตเบิลคอยน์ที่พังในไม่กี่วัน",
+      "name_th": "Terra-Luna 2022: เกิดอะไรขึ้นกับสเตเบิลคอยน์ในไม่กี่วัน",
       "name_en": "The Terra-Luna crypto collapse, 2022",
       "chart": {"symbol": "LUNC-USD", "start": "2022-03-01", "end": "2022-06-30",
                 "name_th": "ราคาเหรียญ LUNA (ปัจจุบันชื่อ LUNC)"},
@@ -412,7 +412,7 @@
     },
     {
       "id": "argentina-2001",
-      "name_th": "อาร์เจนตินาล้มละลาย 2001",
+      "name_th": "วิกฤตหนี้อาร์เจนตินา 2001",
       "name_en": "Argentina's crisis and default, 2001-2002",
       "chart": null,
       "facts": [
@@ -486,7 +486,7 @@
     },
     {
       "id": "ftx-2022",
-      "name_th": "FTX 2022: กระดานคริปโตที่ล่มในหนึ่งสัปดาห์",
+      "name_th": "FTX 2022: หนึ่งสัปดาห์ที่เปลี่ยนวงการคริปโต",
       "name_en": "The collapse of FTX, November 2022",
       "chart": {"symbol": "FTT-USD", "start": "2022-09-01", "end": "2022-12-31",
                 "name_th": "ราคาเหรียญ FTT ของ FTX"},
@@ -789,7 +789,7 @@
     },
     {
       "id": "indonesia-1998",
-      "name_th": "วิกฤตอินโดนีเซีย 1998: ค่าเงินรูเปียห์พังและการล่มของซูฮาร์โต",
+      "name_th": "วิกฤตอินโดนีเซีย 1998: ค่าเงินรูเปียห์ดิ่ง และการลงจากอำนาจของซูฮาร์โต",
       "name_en": "Indonesia's financial crisis and the fall of Suharto, 1997-1998",
       "chart": {"symbol": "^JKSE", "start": "1997-01-01", "end": "1998-12-31",
                 "name_th": "ดัชนีตลาดหุ้นจาการ์ตา ช่วงวิกฤต 1997-1998"},
@@ -805,7 +805,7 @@
     },
     {
       "id": "volmageddon-2018",
-      "name_th": "Volmageddon 2018: วันที่กองทุนเดิมพันความสงบพังในคืนเดียว",
+      "name_th": "Volmageddon 2018: คืนเดียวที่ความผันผวนพุ่งทะยาน",
       "name_en": "Volmageddon: the volatility crash of February 2018",
       "chart": {"symbol": "SVXY", "start": "2017-10-01", "end": "2018-04-30",
                 "name_th": "ราคา SVXY กองทุนที่ได้กำไรเมื่อตลาดสงบ"},
@@ -929,7 +929,7 @@
     },
     {
       "id": "bond-massacre-1994",
-      "name_th": "Bond Massacre 1994 กับการล้มละลายของ Orange County",
+      "name_th": "ตลาดพันธบัตรปั่นป่วน 1994 กับบทเรียนของ Orange County",
       "name_en": "The great bond massacre of 1994 and Orange County's bankruptcy",
       "chart": null,
       "facts": [
@@ -997,7 +997,7 @@
     },
     {
       "id": "credit-suisse-2023",
-      "name_th": "จุดจบ Credit Suisse 2023: ธนาคารอายุ 167 ปี",
+      "name_th": "Credit Suisse 2023: วันสุดท้ายของธนาคารอายุ 167 ปี",
       "name_en": "The fall of Credit Suisse, 2023",
       "chart": null,
       "facts": [
@@ -1049,7 +1049,7 @@
     },
     {
       "id": "sri-lanka-2022",
-      "name_th": "ศรีลังกาล้มละลาย 2022",
+      "name_th": "วิกฤตเศรษฐกิจศรีลังกา 2022",
       "name_en": "Sri Lanka's economic crisis and default, 2022",
       "chart": null,
       "facts": [
