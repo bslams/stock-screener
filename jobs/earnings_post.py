@@ -35,7 +35,7 @@ import json
 import os
 import re
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
 
@@ -116,6 +116,58 @@ def report_of(sym: str, day: date) -> Optional[Dict]:
     return nxt
 
 
+# A headline that says the results are out ("earnings beat by $2.27", "Q1 EPS of $37.51
+# beats estimates", "sales rise 7.2% ... in first quarter", "rises premarket after Q1
+# beat"), and one still waiting for them ("set to report earnings Tuesday", "will it
+# beat estimates?", "what to expect"), which doesn't count.
+_MOVED = (r"(?:of|rises?|rose|falls?|fell|jumps?|jumped|climbs?|climbed|grows?|grew|surges?|surged|"
+          r"soars?|soared|drops?|dropped|slips?|slipped|sinks?|sank|declines?|declined|"
+          r"increases?|increased|up|down)\b")
+_OUT = re.compile(
+    r"\b(?:beats?|tops?|topped|miss(?:es|ed)?|exceed(?:s|ed)?|surpass(?:es|ed)?|falls? short of|in line with)\b"
+    r".{0,40}\b(?:estimates?|expectations|forecasts?|consensus|views?)\b|"
+    r"\b(?:earnings|eps|profit|revenue|sales|results?)\s+(?:beat|miss|top)|"
+    r"\b(?:beats?|tops?|miss(?:es|ed)?)\s+on\b|"
+    r"\b(?:reports?|reported|posts?|posted|delivers?|delivered)\b.{0,40}"
+    r"\b(?:results|earnings|profit|loss|revenue|sales|eps)\b|"
+    r"\bafter\s+(?:q[1-4]|quarterly|earnings|results)\b|"
+    # a quarter's figure that moved or has a value ("Q3 revenue falls 20%", "Q1 EPS of $37.51",
+    # "sales rise 7.2% ... in first quarter"), not "Q1 earnings this week"
+    r"\b(?:q[1-4]|(?:first|second|third|fourth)[ -]quarter)\b.{0,40}\b(?:eps|profit|earnings|revenue|sales)\s+"
+    + _MOVED + r"|"
+    r"\b(?:eps|profit|earnings|revenue|sales)\s+" + _MOVED
+    + r".{0,40}\b(?:q[1-4]|(?:first|second|third|fourth)[ -]quarter)\b",
+    re.I)
+_WAIT = re.compile(
+    r"\b(?:to report|set to|will|expected|expect|expects|preview|previews|ahead of|what to watch|"
+    r"what to expect|could|may|might|likely|on deck|scheduled|upcoming|due|before)\b|\?", re.I)
+DAYS_TO_REPORT = 75   # a quarter Yahoo lists ending this close to the report day is the reported one
+
+
+def results_out(sym: str, nxt: Dict, now: Optional[datetime] = None) -> Optional[str]:
+    """Why the company's results for this report are already out (a preview would come too
+    late), or None: Yahoo's report time has passed; Yahoo lists the quarter being reported;
+    or a headline since the day before the report says so (Yahoo updates its own two
+    hours or days after the results: AZO's came at 05:00 UTC, Yahoo's time 13:30)."""
+    now = now or datetime.now(timezone.utc)
+    if nxt.get("at") and now >= nxt["at"]:
+        return "Yahoo's report time {:%H:%M} UTC has passed".format(nxt["at"])
+    s = sp._summary(sym, "price,earningsHistory")
+    for h in (s.get("earningsHistory") or {}).get("history") or []:
+        q, actual = sp._raw(h.get("quarter")), sp._raw(h.get("epsActual"))
+        if isinstance(q, (int, float)) and actual is not None:
+            end = datetime.fromtimestamp(q, timezone.utc).date()
+            if (nxt["date"] - end).days <= DAYS_TO_REPORT:
+                return "Yahoo lists EPS for the quarter ending {}".format(end)
+    price = s.get("price") or {}
+    since = datetime.combine(nxt["date"], datetime.min.time(), timezone.utc) - timedelta(hours=12)
+    for h in sp._headlines({"symbol": sym, "name": price.get("longName") or price.get("shortName") or sym},
+                           most=40, every=True):
+        if h["time"] and h["time"] >= since and _OUT.search(h["title"]) and not _WAIT.search(h["title"]):
+            return "headline: {} ({})".format(h["title"], h["publisher"])
+    return None
+
+
 def _tell_video(sym: str) -> None:
     """The workflow's video step makes this company's video (GITHUB_OUTPUT)."""
     print("[{}] the day's first preview: {} gets the video".format(WHO, sym))
@@ -133,7 +185,6 @@ def post_next(syms: List[str], day: date, args) -> int:
         nxt = report_of(sym, day)
         if not nxt:
             continue
-        tried += 1
         line = sp.preview_line({"symbol": sym}, nxt)
         todo, failed = [], False
         if not args.dry_run:
@@ -144,6 +195,11 @@ def post_next(syms: List[str], day: date, args) -> int:
                     return 1
                 up += 1
                 continue
+        why = None if args.force else results_out(sym, nxt)
+        if why:   # a "before the report" post after the report: the next company
+            print("[{}] {}: its results are out ({}); too late for a preview, skipped".format(WHO, sym, why))
+            continue
+        tried += 1
         try:
             post = sp.build_post(sym, with_ai=not args.no_ai, nxt=nxt)
         except (RuntimeError, ValueError, KeyError) as exc:
@@ -173,7 +229,8 @@ def main(argv=None) -> int:
     ap.add_argument("--ticker", help="preview this company instead (it must report that day)")
     ap.add_argument("--date", help="the run's day (Thai date, YYYY-MM-DD); default: today")
     ap.add_argument("--dry-run", action="store_true", help="only print the post")
-    ap.add_argument("--force", action="store_true", help="post even if it is already up")
+    ap.add_argument("--force", action="store_true",
+                    help="post even if it is already up or its results are out")
     ap.add_argument("--no-ai", action="store_true", help="numbers only (no Gemini)")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")

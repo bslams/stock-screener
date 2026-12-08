@@ -182,14 +182,18 @@ def _summary(symbol: str, modules: str = "price,assetProfile,summaryDetail,earni
 def next_report(symbol: str) -> Optional[Dict]:
     """The company's next earnings report as Yahoo has it now: {"date", "estimate"
     (Yahoo's date is an estimate, or a window of days), "eps_avg", "eps_low",
-    "eps_high", "rev_avg" (analysts' averages for that quarter, None when missing)},
+    "eps_high", "rev_avg" (analysts' averages for that quarter, None when missing),
+    "at" (the report's time, UTC, when Yahoo gives a set day with a time, else None)},
     or None when Yahoo gives no date."""
     ev = ((_summary(symbol, "calendarEvents").get("calendarEvents") or {}).get("earnings") or {})
-    days = sorted({datetime.fromtimestamp(_raw(x), timezone.utc).date() for x in ev.get("earningsDate") or []
-                   if isinstance(_raw(x), (int, float))})
+    times = sorted({datetime.fromtimestamp(_raw(x), timezone.utc) for x in ev.get("earningsDate") or []
+                    if isinstance(_raw(x), (int, float))})
+    days = sorted({t.date() for t in times})
     if not days:
         return None
-    return {"date": days[0], "estimate": bool(ev.get("isEarningsDateEstimate")) or len(days) > 1,
+    estimate = bool(ev.get("isEarningsDateEstimate")) or len(days) > 1
+    at = times[0] if not estimate and len(times) == 1 and (times[0].hour, times[0].minute) != (0, 0) else None
+    return {"date": days[0], "estimate": estimate, "at": at,
             "eps_avg": _raw(ev.get("earningsAverage")), "eps_low": _raw(ev.get("earningsLow")),
             "eps_high": _raw(ev.get("earningsHigh")), "rev_avg": _raw(ev.get("revenueAverage"))}
 
@@ -448,9 +452,10 @@ _NEWSROOMS = ("reuters", "bloomberg", "cnbc", "associated press", "ap news", "wa
               "nikkei", "the information", "axios", "punchbowl", "bangkok post", "the standard")
 
 
-def _headlines(f: Dict, most: int = 12) -> List[Dict]:
+def _headlines(f: Dict, most: int = 12, every: bool = False) -> List[Dict]:
     """The last 7 days' news headlines about the company (Google News), newsrooms
-    first, then newest first; opinion pieces, filings and ads left out."""
+    first, then newest first; opinion pieces, filings and ads left out (`every`: kept,
+    for jobs/earnings_post.py's check whether the results are out)."""
     from urllib.parse import urlencode
     from . import news
     from .movers_post import _about, _short_name
@@ -470,7 +475,7 @@ def _headlines(f: Dict, most: int = 12) -> List[Dict]:
         title = news._PUBLISHER_SUFFIX_RE.sub("", news._strip_html(e.get("title", ""))).strip()
         key = title.lower()[:60]
         if (not title or (dt and dt < since) or key in seen or not _about(title, sym, name)
-                or _NOISE.search(title) or _OPINION.search(title)):
+                or (not every and (_NOISE.search(title) or _OPINION.search(title)))):
             continue
         seen.add(key)
         pub = (e.get("source") or {}).get("title") or ""
