@@ -15,6 +15,16 @@ Run by .github/workflows/stock_post.yml (workflow_dispatch, input "ticker").
     target...), is dropped. Without Gemini the post goes up with the numbers.
   - no opinion anywhere: valuation is compared only with the stock's own past
     ("P/E 19.0, its 4-year average 39.9"), never called cheap or expensive.
+  - any market Yahoo has (its ticker suffix: 7203.T Tokyo, 005930.KS Korea, 0700.HK
+    Hong Kong, 600519.SS / 002594.SZ China). The price is in the currency the shares
+    trade in; revenue, profit and EPS in the one the company reports in (Tencent:
+    HK$ price, CN¥ results). When they differ, jobs/fundamentals.py converts the
+    statements for P/E, P/BV and FCF yield (and counts a US share of a foreign
+    company, BABA's ADS = 8 shares, as such), and the post says at which rate.
+  - Yahoo's data is checked first: a revenue change of 2x or more (or to half) that
+    net income doesn't back (Toyota's +177% while profit fell) isn't shown, nor a
+    latest quarter with impossible figures, and a one-day price spike that comes
+    straight back (a bad tick) is left out of the chart and the 52-week range.
   - draws a card image (jobs/post_card.stock_card: price chart, 52-week range,
     6 key numbers) and posts it with the text (Facebook: a photo post; Threads:
     the main post with the image, replies with the rest).
@@ -33,6 +43,7 @@ Usage:
     python -m jobs.stock_post --ticker PTT.BK                # Thai stocks: Yahoo's .BK ticker
 """
 import argparse
+import math
 import re
 import shutil
 import sys
@@ -42,7 +53,8 @@ from typing import Dict, List, Optional, Tuple
 from . import ai_news as ai, config, fb_post, fetch_data, fundamentals, post_card
 
 _ICON = "\U0001f50e"                       # magnifier: the date line
-_CUR = {"USD": "$", "THB": "฿", "EUR": "€", "GBP": "£", "JPY": "¥", "HKD": "HK$", "CNY": "¥"}
+_CUR = {"USD": "$", "THB": "฿", "EUR": "€", "GBP": "£", "JPY": "¥", "HKD": "HK$", "CNY": "CN¥",
+        "KRW": "₩", "TWD": "NT$", "SGD": "S$", "INR": "₹", "AUD": "A$", "CAD": "C$"}
 _SECTOR_TH = {  # Yahoo's sector names in Thai
     "Technology": "เทคโนโลยี", "Healthcare": "สุขภาพ", "Financial Services": "การเงิน",
     "Consumer Cyclical": "สินค้าฟุ่มเฟือย", "Consumer Defensive": "สินค้าจำเป็น",
@@ -202,12 +214,52 @@ def _live_session(symbol: str, now: Optional[float] = None):
     return None
 
 
+def _drop_spikes(df, symbol: str = ""):
+    """Yahoo's daily bars without its bad ticks (some exchanges' data has them): a
+    close 25% or more above both the day before and the day after (or 20% below
+    both: the price comes straight back, so it was no move) is left out, and an
+    intraday high / low more than 30% beyond that day's open and close is cut to
+    them. They'd make the 52-week high / low and the chart wrong."""
+    c = df["Close"].astype(float)
+    up, down = c / c.shift(1), c / c.shift(-1)
+    bad = ((up >= 1.25) & (down >= 1.25)) | ((up <= 0.8) & (down <= 0.8))
+    if bad.any():
+        print("[stock_post] {}: bad price tick(s) left out: {}".format(
+            symbol, ", ".join("{} {:,.2f}".format(d.date(), v) for d, v in c[bad].items())))
+        df = df[~bad]
+    df = df.copy()
+    top, bottom = df[["Open", "Close"]].max(axis=1), df[["Open", "Close"]].min(axis=1)
+    high, low = df["High"] > top * 1.3, df["Low"] < bottom * 0.7
+    if high.any() or low.any():
+        print("[stock_post] {}: {} intraday high / low tick(s) cut to the open / close".format(
+            symbol, int(high.sum() + low.sum())))
+        df.loc[high, "High"], df.loc[low, "Low"] = top[high], bottom[low]
+    return df
+
+
+def _jump(new, old, ni_new, ni_old) -> bool:
+    """Revenue changed to 2x or more (or to half or less) and net income doesn't back
+    it: profit moved the other way or less than half as much (log scale). A real jump
+    comes with profit (NVDA FY2024: revenue +126%, profit +581%); Yahoo's wrong
+    figures don't (Toyota: 18.3T -> 50.7T yen, +177%, while profit fell 19%)."""
+    if not (new and old and new > 0 and old > 0):
+        return False
+    r = math.log(new / old)
+    if abs(r) < math.log(2):
+        return False
+    if not (ni_new and ni_old and ni_new > 0 and ni_old > 0):
+        return True
+    e = math.log(ni_new / ni_old)
+    return e * r <= 0 or abs(e) < abs(r) / 2
+
+
 def gather(symbol: str) -> Dict:
     """Every number of the post, computed from Yahoo's data. Raises when the
     ticker has no price history."""
     df = fetch_data.fetch_history(symbol, "1d", "2y")
     if df is None or len(df) < 60:
         raise RuntimeError("no price history for {} (is the ticker right? Thai stocks end in .BK)".format(symbol))
+    df = _drop_spikes(df, symbol)
     live = _live_session(symbol)
     if live is not None and df.index[-1] == live:
         # the session is still trading: its bar is a live price, not a close
@@ -216,7 +268,15 @@ def gather(symbol: str) -> Dict:
         df = df.iloc[:-1]
     qs = _summary(symbol)
     pr, ap, sd = qs.get("price") or {}, qs.get("assetProfile") or {}, qs.get("summaryDetail") or {}
-    fund = fundamentals.fetch_fundamentals(symbol, df)
+    # the averages need the price at each fiscal year end (4-5 years back): the 2
+    # daily years only reach 2, so weekly closes before them (the current price stays
+    # the last daily close, not a weekly bar's live price)
+    weekly = fetch_data.fetch_history(symbol, "1wk", "10y")
+    prices = df
+    if weekly is not None and len(weekly):
+        import pandas as pd
+        prices = pd.concat([weekly[weekly.index < df.index[0]], df])
+    fund = fundamentals.fetch_fundamentals(symbol, prices)
     close = df["Close"].astype(float)
     sma50, sma200 = close.rolling(50).mean(), close.rolling(200).mean()
     last, prev = float(close.iloc[-1]), float(close.iloc[-2])
@@ -237,17 +297,31 @@ def gather(symbol: str) -> Dict:
     growth = None
     if len(yearly) >= 2:
         a, b = yearly[-2], yearly[-1]
+        # a profit of exactly 0 is Yahoo's missing figure (BRK-B's quarters), not a result
         ra, rb, ea, eb = (_raw(a.get("revenue")), _raw(b.get("revenue")),
-                          _raw(a.get("earnings")), _raw(b.get("earnings")))
+                          _raw(a.get("earnings")) or None, _raw(b.get("earnings")) or None)
         growth = {"year": b.get("date"), "revenue": rb, "earnings": eb,
                   "rev_pct": (rb / ra - 1) * 100 if (ra and rb and ra > 0) else None,
                   "earn_pct": (eb / ea - 1) * 100 if (ea and eb and ea > 0) else None}
+        if _jump(rb, ra, eb, ea):
+            print("[stock_post] {}: revenue FY{} {:+.0f}% while net income {}: Yahoo's figures look "
+                  "wrong; the revenue change is left out".format(
+                      symbol, b.get("date"), growth["rev_pct"],
+                      "{:+.0f}%".format(growth["earn_pct"]) if growth["earn_pct"] is not None else "-"))
+            growth["rev_pct"] = None
     quarter = None
     if quarterly:
         q = quarterly[-1]
-        rq, eq = _raw(q.get("revenue")), _raw(q.get("earnings"))
+        rq, eq = _raw(q.get("revenue")), _raw(q.get("earnings")) or None   # 0: missing
         quarter = {"label": q.get("fiscalQuarter") or q.get("date"), "revenue": rq, "earnings": eq,
-                   "margin": eq / rq * 100 if (rq and eq is not None) else None}
+                   "margin": eq / rq * 100 if (rq and rq > 0 and eq is not None) else None}
+        p = quarterly[-2] if len(quarterly) > 1 else {}
+        bad = (not rq or rq <= 0 or (quarter["margin"] is not None and not -500 <= quarter["margin"] <= 100)
+               or _jump(rq, _raw(p.get("revenue")), eq, _raw(p.get("earnings")) or None))
+        if bad:
+            print("[stock_post] {}: the latest quarter's figures look wrong (revenue {}, net income {}, "
+                  "the quarter before {}); left out".format(symbol, rq, eq, _raw(p.get("revenue"))))
+            quarter = None
     hist = [h for h in ((qs.get("earningsHistory") or {}).get("history") or [])
             if _raw(h.get("surprisePercent")) is not None]
     beats = None
@@ -265,6 +339,8 @@ def gather(symbol: str) -> Dict:
         "symbol": re.sub(r"\.BK$", "", symbol.upper()),   # SET stocks shown as Thai readers know them
         "name": pr.get("longName") or pr.get("shortName") or symbol.upper(),
         "currency": pr.get("currency") or "USD", "sector": ap.get("sector") or "",
+        # the financial statements' (revenue, profit, EPS): Tencent's CNY, its price's HKD
+        "report_currency": fund.get("report_currency") or pr.get("currency") or "USD",
         "industry": ap.get("industry") or "", "business": (ap.get("longBusinessSummary") or "")[:900],
         "date": day, "close": last, "day_pct": chg(prev), "m1_pct": chg(ago(21)), "ytd_pct": chg(ytd_base),
         "y1_pct": chg(ago(252)), "hi52": hi52, "lo52": lo52,
@@ -275,6 +351,21 @@ def gather(symbol: str) -> Dict:
         "chart": {"close": close.iloc[-252:].tolist(), "sma50": sma50.iloc[-252:].tolist(),
                   "sma200": sma200.iloc[-252:].tolist(), "dates": [d.date() for d in close.index[-252:]]},
     }
+
+
+def currency_note(f: Dict) -> str:
+    """When the company reports in another currency than its shares trade in: how
+    the valuation was made ("งบการเงินเป็น CNY: P/E, P/BV, FCF Yield คำนวณหลังแปลงเป็น HKD
+    (1 CNY = 1.1732 HKD)"), or that it couldn't be; "" otherwise."""
+    fd = f["fund"]
+    fx = fd.get("fx")
+    if fx:
+        return "งบการเงินเป็น {}: P/E, P/BV, FCF Yield คำนวณหลังแปลงเป็น {} (1 {} = {:,.4f} {})".format(
+            fx["from"], fx["to"], fx["from"], fx["rate"], fx["to"])
+    if fd.get("fx_missing"):
+        return "งบการเงินเป็น {} ราคาหุ้นเป็น {}: ไม่มีอัตราแลกเปลี่ยน P/E และ P/BV จึงเป็นค่าจาก Yahoo".format(
+            fd.get("report_currency"), f["currency"])
+    return ""
 
 
 def fact_lines(f: Dict, beats: bool = True) -> Dict[str, List[str]]:
@@ -307,15 +398,25 @@ def fact_lines(f: Dict, beats: bool = True) -> Dict[str, List[str]]:
         s = avg(key, fmt, unit)
         if s:
             val.append("• {} {}".format(label, s))
+    note = currency_note(f)
+    if note:
+        val.append("• " + note)
     fun = []
+    rc = f.get("report_currency") or cur   # amounts as the company reports them
     g = f["growth"]
     if g and g.get("revenue"):
-        fun.append("• รายได้ปีงบ {} {} ({} จากปีก่อน) · กำไรสุทธิ {} ({})".format(
-            g["year"], _big(g["revenue"], cur), _pct(g["rev_pct"]), _big(g["earnings"], cur), _pct(g["earn_pct"])))
+        fun.append("• รายได้ปีงบ {} {}{}{}".format(
+            g["year"], _big(g["revenue"], rc),
+            " ({} จากปีก่อน)".format(_pct(g["rev_pct"])) if g.get("rev_pct") is not None else "",
+            " · กำไรสุทธิ {}{}".format(_big(g["earnings"], rc), " ({})".format(_pct(g["earn_pct"]))
+                                       if g.get("earn_pct") is not None else "")
+            if g.get("earnings") is not None else ""))
     q = f["quarter"]
-    if q and q.get("revenue"):
-        fun.append("• ไตรมาสล่าสุด ({}): รายได้ {} · กำไรสุทธิ {} · อัตรากำไรสุทธิ {}%".format(
-            q["label"], _big(q["revenue"], cur), _big(q["earnings"], cur), _x(q["margin"])))
+    if q and q.get("revenue"):   # no profit figure (Yahoo's missing): the revenue only
+        fun.append("• ไตรมาสล่าสุด ({}): รายได้ {}{}".format(
+            q["label"], _big(q["revenue"], rc),
+            " · กำไรสุทธิ {} · อัตรากำไรสุทธิ {}%".format(_big(q["earnings"], rc), _x(q["margin"]))
+            if q.get("earnings") is not None else ""))
     for label, key, fmt, unit in (("ROE", "roe", _x, "%"), ("D/E", "de", lambda v: _x(v, 2), " เท่า")):
         s = avg(key, fmt, unit)
         if s:
@@ -435,8 +536,9 @@ def preview_line(f: Dict, nxt: Dict) -> str:
 
 def preview_lines(f: Dict, nxt: Dict) -> Tuple[str, List[str]]:
     """(section title, lines) of the coming report: the analysts' averages for the
-    quarter and EPS against the estimate in the last 4 reported quarters."""
-    cur = f["currency"]
+    quarter and EPS against the estimate in the last 4 reported quarters (in the
+    currency the company reports in)."""
+    cur = f.get("report_currency") or f["currency"]
     title = "{} {}{}".format(_TH_REPORT, ai.th_date(nxt["date"]),
                              " ({})".format(_TH_DATE_EST) if nxt.get("estimate") else "")
     rows = []
@@ -498,7 +600,8 @@ def _card(f: Dict, facts: Dict, nxt: Optional[Dict] = None) -> Optional[object]:
         series, date_text = config.EARNINGS_SERIES, "{} {}".format(_TH_REPORT, ai.th_date(nxt["date"]))
         first = []
         if nxt.get("eps_avg") is not None:
-            first.append(("คาด EPS ไตรมาสนี้", _money(nxt["eps_avg"], cur), "ค่าเฉลี่ยนักวิเคราะห์"))  # "analysts' average"
+            first.append(("คาด EPS ไตรมาสนี้", _money(nxt["eps_avg"], f.get("report_currency") or cur),
+                          "ค่าเฉลี่ยนักวิเคราะห์"))  # "analysts' average"
         b = f["beats"]
         if b:
             first.append(("EPS สูงกว่าคาด", "{}/{}".format(b["beat"], b["of"]), "ไตรมาสล่าสุด"))  # "beat the estimate"

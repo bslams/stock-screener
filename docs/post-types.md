@@ -1,0 +1,227 @@
+# Post types
+
+Every kind of post the project publishes: what it says, where its facts come from, and where it goes.
+For exact times and the weekly calendar, see [post-schedule.md](post-schedule.md). All times are
+Thailand time.
+
+## How every post works
+
+- **Where it goes:** a Facebook Page post, plus a Threads post. Threads allows 500 characters, so a
+  long post goes up there as a thread: a main post with replies.
+- **Card image:** most posts carry a picture card (headline plus key numbers), drawn with headless
+  Chrome. Without Chrome the post goes up as text only.
+- **Numbers come from code, not AI:** prices, % changes and statistics are calculated by the code.
+  Gemini only writes the words (hook, explanations, question). Any AI line with a number that isn't
+  in the data is dropped. Most posts go up with numbers only if Gemini fails.
+- **No repeats:** each post has a series line (e.g. "🗞️ <series> | <date>"). A run that finds
+  today's post already up skips it, unless you tick **force**.
+- **Running by hand:** every workflow can be started from GitHub: Actions → workflow →
+  Run workflow. Tick **dry_run** to only print the post in the log.
+- **Short videos** (🎬): a vertical video of the post with a Gemini TTS voice-over, posted as a
+  Facebook Reel and Story, on TikTok and as a YouTube Short. Each destination is skipped while
+  its settings are empty. With no voice (TTS quota used up) the video isn't posted, and the next
+  run tries again.
+
+## Summary
+
+| Post | When | Video | Workflow | Code |
+|---|---|:---:|---|---|
+| [World news](#world-news) | Daily 07:30 | | `fb_post.yml` | `jobs/fb_post.py` |
+| [World market summary](#world-market-summary) | Daily 08:00 (once per US session) | 🎬 | `market_post.yml` | `jobs/market_post.py` |
+| [US market health check](#us-market-health-check) | Mon 08:00 | 🎬 | `health_post.yml` | `jobs/health_post.py` |
+| [S&P 500 movers](#sp-500-movers) | Daily 08:30 (once per US session) | | `movers_post.yml` | `jobs/movers_post.py` |
+| [Proof by numbers](#proof-by-numbers) | Sun 08:30 | 🎬 | `proof_post.yml` | `jobs/proof_post.py` |
+| [Earnings preview](#earnings-preview) | Mon–Fri, hourly 09:00–15:00 | 🎬 | `earnings_post.yml` | `jobs/earnings_post.py` |
+| [Thai stock market news](#thai-stock-market-news) | Mon–Fri 09:30 | | `th_post.yml` | `jobs/fb_post.py --region th` |
+| [Story videos](#story-videos) | Mon / Sat / Sun 11:30 | 🎬 long | `story_post.yml` | `jobs/story_video.py` |
+| [House view](#house-view) | Tue, Fri 11:45 | 🎬 | `house_view_post.yml` | `jobs/house_view_post.py` |
+| [Investor quote](#investor-quote) | Wed, Sat 11:45 | 🎬 | `quote_post.yml` | `jobs/quote_post.py` |
+| [Investing concept](#investing-concept) | Thu 11:45 | 🎬 | `concept_post.yml` | `jobs/concept_post.py` |
+| [Topic of the day](#topic-of-the-day) | Daily 16:00 | 🎬 | `topic_post.yml` | `jobs/topic_post.py` |
+| [Asia + Europe news](#asia--europe-news) | Daily 17:30 | | `asia_post.yml` | `jobs/fb_post.py --region asia` |
+| [Tonight watchlist](#tonight-watchlist) | Mon–Fri 19:00 | | `tonight_post.yml` | `jobs/tonight_post.py` |
+| [Week ahead](#week-ahead) | Sun 19:00 | | `outlook_post.yml` | `jobs/outlook_post.py` |
+| [One stock](#one-stock-on-demand) | On demand | | `stock_post.yml` | `jobs/stock_post.py` |
+| [Ask a question](#ask-a-question-on-demand) | On demand | | `ask_post.yml` | `jobs/ask_post.py` |
+
+---
+
+## News posts
+
+### World news
+**Daily 07:30.** The most important US market news from the last hours.
+- **Source:** many news feeds, ranked by how important and widely covered each story is.
+- **Content:** a hook, the date, numbered headlines, and the details of each story (in the
+  Threads replies).
+- **No repeats:** stories used in news posts in the last 48 hours are left out (remembered in
+  Upstash Redis).
+
+### Thai stock market news
+**Mon–Fri 09:30, before the SET opens.** The same layout as World news, from Thai market news feeds.
+On Monday it also covers the weekend. Skipped on SET holidays (`jobs/th_calendar.json`).
+
+### Asia + Europe news
+**Daily 17:30.** The same layout as World news, from Asian and European news feeds. It has its own
+series line, so it doesn't block the morning post.
+
+### Topic of the day
+**Daily 16:00. 🎬** The financial news topic that the most different publishers covered (Reuters,
+Bloomberg, CNBC and others), skipping topics posted recently.
+- **Content:** the article's headline and first 2–3 sentences translated into Thai (a short
+  excerpt with the source named), the key points, background, analysis (upside, risk, what it may
+  mean for investors), what to watch next, and a question.
+- **Rules:** no post without Gemini. A translation that leaves out a number from the original is
+  refused.
+- **On demand:** give a `url` or `topic` to post a story you pick, labelled "เจาะข่าว". It doesn't
+  replace the 16:00 post.
+
+---
+
+## Market posts
+
+### World market summary
+**Daily 08:00, one post per US session. 🎬**
+- **Source:** `data/markets.json`, saved by the 05:00 data run after the US close.
+- **Content:** stock indices, FX, rates, commodities and bitcoin by region, with one line per
+  region on why it moved (from recent headlines), a summary and a question.
+- **Weekly version:** Saturday's run posts 1-week changes instead of 1-day changes. Sunday and Monday
+  find the post already up and skip.
+- A market closed for a holiday is labelled "ปิด <date>".
+
+### S&P 500 movers
+**Daily 08:30, one post per US session.** The top gainers and losers of the S&P 500.
+- **Source:** `data/movers.json` (from the 05:00 run), plus each stock's recent headlines from
+  Google News.
+- **Content:** each stock's move, its 1-week and year-to-date change, and a one-line reason taken
+  only from its headlines.
+
+### US market health check
+**Monday 08:00. 🎬** How healthy the US market is going into the week.
+- **Breadth:** the share of S&P 500 stocks above their 200-day average (now, a week ago, a month
+  ago, 1-year range).
+- **The S&P 500:** the week's change, distance from its 52-week high and 200-day average, RSI,
+  VIX, P/E, P/BV and dividend yield.
+- **Single stocks:** how far each S&P 500 stock is below its own peak, by sector.
+- Not posted when the data is more than 4 days old.
+
+### Tonight watchlist
+**Mon–Fri 19:00.** What to watch from 19:00 tonight to 06:00 tomorrow.
+- **Content:** tonight's important economic data (Forex Factory), today's big US earnings
+  reports, and where US markets closed. One line per event on why it matters.
+- **No post** on a night with no economic data and no earnings.
+
+### Week ahead
+**Sunday 19:00.** The coming Monday to Friday.
+- **Content:** the week's important economic data, US / China / Japan market holidays, Thai events
+  (Bank of Thailand meetings, SET holidays), the big S&P 500 earnings reports, and where the main
+  markets stand.
+
+### Earnings preview
+**Mon–Fri, one post an hour from 09:00 to 15:00. 🎬 (first preview of the day only)**
+- **Which companies:** large S&P 500 companies that report tonight (at least `EARNINGS_MIN_CAP`
+  billion dollars), largest first, up to `EARNINGS_MAX` a day (default 7). A company whose report
+  date has moved is skipped.
+- **Content:** the report day, the analysts' EPS and revenue estimates, the last 4 quarters' EPS
+  against the estimate, then the One stock post (price, valuation, fundamentals, news).
+
+---
+
+## Education posts
+
+### Proof by numbers
+**Sunday 08:30. 🎬** One market belief tested with real history.
+- **Source:** Yahoo Finance history of the S&P 500 (from 1950), the S&P 500 Total Return index,
+  the VIX and the Nikkei 225. Every number is calculated by the code.
+- **Which study:**
+  1. **Something just happened:** for example a 10%, 20% or 30% fall, a big down day, the VIX
+     above 30, or the Fed's first rate cut. Then the study is about that event.
+  2. **The season:** a month's seasonality, the Santa Claus rally, the January barometer, Sell in May.
+  3. **Otherwise:** the next of 30 evergreen studies in turn.
+
+  A study posted in the last 8 weeks is skipped.
+
+### Investor quote
+**Wed, Sat 11:45. 🎬** One quote from a great investor, explained.
+- **Source:** quotes are always checked against the original, because AI misquotes. They come from:
+  - role models' own writing: Buffett's letters, Howard Marks's memos, John Bogle's speeches,
+    Prem Watsa's letters. The code posts a passage only when it finds it there word for word.
+  - the checked list in `jobs/quotes.json`.
+- No quote is posted twice (remembered in Upstash Redis).
+- **On demand:** pick a quote by id or search words, or a person (and year).
+
+### Investing concept
+**Thursday 11:45. 🎬** One investing concept (how a market mechanism works), explained with this
+week's real numbers.
+- **Which concept:** about 40 concepts (`jobs/concepts.json`). The one that best fits the week wins,
+  scored on:
+  - market moves (e.g. the 10-year yield moving 20 bp, the VIX above 25);
+  - this week's events (Fed decision, CPI, Bank of Thailand meeting);
+  - the season (earnings season, tax-saving funds in Nov–Dec);
+  - news keywords.
+
+  Concepts posted in the last 12 weeks are skipped.
+- **Content:** what it is, how it works, a worked example with real numbers, a common
+  misreading, and what it means for Thai investors. The post also says why this week ("📌 ทำไมสัปดาห์นี้").
+- **On demand:** pick a concept.
+
+### House view
+**Tue, Fri 11:45. 🎬** A big firm's new market outlook, summed up in Thai.
+- **Source:** the public outlooks of J.P. Morgan, BlackRock, Goldman Sachs, Morgan Stanley, Amundi,
+  PIMCO, Vanguard and Schwab (`jobs/house_views.json`): year-ahead, mid-year and quarterly outlooks.
+- **Content:** the main view, 4–6 calls (stocks, bonds, rates, regions), the risks, and what it
+  means for a Thai investor. Every call must match a sentence found word for word in the
+  document, so every number is the firm's own.
+- **Only when something is new:** most posts come mid-November to December and June to July.
+  Other weeks usually have nothing new, so nothing is posted.
+- **On demand:** pick a firm or give a document URL.
+
+### Story videos
+**11:30: Monday a legendary investor, Saturday a market crash, Sunday a company's rise and fall.**
+- **Content:** an 8–10 minute documentary video of the next story in the series:
+  - investors: `jobs/investor_stories.json`;
+  - crashes: `jobs/crash_stories.json`;
+  - companies: `jobs/company_stories.json`.
+- **Facts:** every number comes from the story's checked facts and price data.
+- **Wording:** titles use gentle words, never harsh ones like ล่มสลาย or เจ๊ง.
+- **Pictures:** free-licensed photos matched to each scene. The investor series also shows the
+  investor's own photos: in the opening, in the scenes about them, and on the thumbnail.
+- **Where it goes:**
+  - the full video on YouTube and as a Facebook Page video;
+  - a deep-insight thread on Threads (the story, 5–7 insights, a link to the video);
+  - a vertical teaser of up to 88 seconds as a YouTube Short, a Reel and on TikTok.
+- **Voice:** edge-tts, not Gemini TTS.
+- **Settings:** set `STORY_CONTACT` so Wikimedia allows the photo downloads. The schedules are made with
+  `scripts/qstash_story_schedule.ps1 -Series investor|crash|company`.
+
+---
+
+## On demand only
+
+### One stock (on demand)
+**Actions → Stock Post → Run workflow**, with a ticker.
+- **Content:** price situation (1-year chart, 50 / 200-day averages, 52-week range), what the
+  company does, market cap, revenue and profit, EPS against estimates, P/E, P/BV, FCF yield, ROE
+  and D/E next to the stock's own multi-year average, and up to 3 facts from recent headlines.
+- **No opinion:** never "cheap", "expensive", "buy" or "sell". Valuation is compared only with the
+  stock's own past.
+
+### Ask a question (on demand)
+**Actions → Ask Post → Run workflow**, with an investor question in Thai or English.
+- **How:** Gemini turns the question into one of 4 analyses, and the code calculates it from
+  Yahoo Finance history:
+  - **correlation:** how 2 assets move together;
+  - **compare:** return, risk and worst fall of 2–5 assets;
+  - **drawdown:** how often and how deep one asset fell, and how long it took to recover;
+  - **seasonality:** which months are usually up or down.
+- **Can't answer:** "why" questions, news or predictions. Nothing is posted, and the log says why.
+- One question post a day. Tick **force** for a second.
+
+---
+
+## Jobs that don't post
+
+| Job | When | What | Workflow |
+|---|---|---|---|
+| Screener data refresh | Daily 05:00 | Downloads prices and fundamentals and saves `data/*.json`, which the market, movers, health, tonight and week-ahead posts read | `daily.yml` |
+| eToro bot | Tue–Sat 05:00 | Trading bot | `etoro_bot.yml` |
+| Weekly movers email | Sun 07:00 | An email summary of the week | `weekly.yml` |

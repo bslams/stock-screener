@@ -5,6 +5,12 @@ free-cash-flow yield, plus the next earnings date. For each we return the
 current (trailing) value and a backward N-year average (default 5) computed
 from annual financial statements.
 
+Statements in another currency than the price (Tencent: HKD price, CNY results;
+BABA: USD, CNY) are converted into the price's currency before any ratio with the
+price, and Yahoo's share count is put in traded shares where it counts another unit
+(a foreign company's US share, BABA's ADS = 8 ordinary shares; BRK-B, counted in
+Class A shares = 1,500 B shares; see "currencies" below).
+
 Yahoo's quoteSummary / fundamentals-timeseries endpoints require a cookie +
 crumb. Everything degrades gracefully to ``None`` if a value can't be fetched,
 so the screener never fails because of missing fundamentals.
@@ -156,6 +162,7 @@ def _timeseries(symbol: str, years: int) -> Dict[str, List[Tuple[str, float]]]:
     latest quarterly / trailing-twelve-month lines."""
     return _fetch_series(symbol, [
         "annualNetIncome",
+        "annualNetIncomeCommonStockholders",
         "annualTotalRevenue",
         "annualStockholdersEquity",
         "annualTotalAssets",
@@ -216,6 +223,115 @@ def apply_split(ts: Dict[str, List[Tuple[str, float]]], split: Optional[Dict]) -
     for key in _SHARE_COUNT_KEYS:
         if key in ts:
             ts[key] = [(d, v * r if d < date else v) for d, v in ts[key]]
+
+
+# --- currencies ----------------------------------------------------------------
+# A company may report in another currency than its shares trade in: Tencent
+# (0700.HK) trades in HKD and reports in CNY, Alibaba's US shares (BABA) trade in
+# USD and report in CNY, TSMC's (TSM) report in TWD. Price / EPS would then divide
+# HKD by CNY, so the statement figures are converted into the trading currency
+# first: the latest ones (quarterly / TTM: the current values) at today's rate,
+# each fiscal year's (the averages) at the rate of its year end. A price quoted in
+# a subunit (London's GBp pence) is scaled to the unit (GBP) for the ratios.
+_SUBUNIT = {"GBp": ("GBP", 0.01), "GBX": ("GBP", 0.01), "ZAc": ("ZAR", 0.01), "ILA": ("ILS", 0.01)}
+
+
+@lru_cache(maxsize=16)
+def fx_history(frm: str, to: str) -> Tuple[Tuple[str, float], ...]:
+    """Weekly rates of 1 `frm` in `to` for the last ~10 years, oldest first, ending
+    with today's rate: ((date, rate), ...); () when Yahoo has none."""
+    s, _ = _session_and_crumb()
+    try:
+        r = _get(s, "https://query1.finance.yahoo.com/v8/finance/chart/{}{}=X".format(frm, to),
+                 params={"range": "10y", "interval": "1wk"})
+        res = r.json()["chart"]["result"][0]
+        out = [(datetime.fromtimestamp(t, tz=timezone.utc).strftime("%Y-%m-%d"), float(c))
+               for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]) if c]
+        live = _raw(res["meta"].get("regularMarketPrice"))
+        if live:
+            out.append((datetime.now(timezone.utc).strftime("%Y-%m-%d"), live))
+        return tuple(out)
+    except Exception:  # noqa: BLE001
+        return ()
+
+
+def _rate_on(hist: Tuple[Tuple[str, float], ...], date: str) -> float:
+    """The rate at or just before `date` (the first one for an earlier date)."""
+    before = [v for d, v in hist if d <= date]
+    return before[-1] if before else hist[0][1]
+
+
+def currencies(qs: Dict) -> Dict:
+    """{"quoted": the price's currency as Yahoo quotes it ("GBp"), "unit": its unit
+    ("GBP"), "scale": price x scale = the price in the unit, "report": the currency
+    of the financial statements}; "" where Yahoo doesn't say."""
+    sd, fd = qs.get("summaryDetail", {}) or {}, qs.get("financialData", {}) or {}
+    quoted = str(sd.get("currency") or "")
+    unit, scale = _SUBUNIT.get(quoted, (quoted, 1.0))
+    return {"quoted": quoted, "unit": unit, "scale": scale,
+            "report": str(fd.get("financialCurrency") or unit)}
+
+
+def convert_statements(ts: Dict[str, List[Tuple[str, float]]], frm: str, to: str) -> Optional[Dict]:
+    """Convert the statement figures (not the share counts) from `frm` into `to` in
+    place: the annual ones at the rate of their date, the quarterly / trailing ones
+    at today's. {"from", "to", "rate" (today's), "date"}, or None (ts unchanged)
+    when Yahoo has no rate."""
+    hist = fx_history(frm, to)
+    if not hist:
+        return None
+    day, now = hist[-1]
+    for key, series in ts.items():
+        if key in _SHARE_COUNT_KEYS:
+            continue
+        if key.startswith("annual"):
+            ts[key] = [(d, v * _rate_on(hist, d)) for d, v in series]
+        else:
+            ts[key] = [(d, v * now) for d, v in series]
+    return {"from": frm, "to": to, "rate": now, "date": day}
+
+
+def share_ratio(ts: Dict[str, List[Tuple[str, float]]], price: Optional[float],
+                mcap: Optional[float]) -> Optional[float]:
+    """How many of Yahoo's counted shares one traded share stands for, when the two
+    differ by a whole factor of 2 or more, else None. Yahoo's market cap is right, so
+    price x counted shares / market cap gives it (about 1 for nearly every stock,
+    dual-class ones too: GOOGL, BF-B, HEI-A):
+      - a foreign company's US share (ADS) stands for several ordinary shares,
+        which Yahoo counts: BABA 8, TSM 5, PDD 4, JD 2;
+      - Yahoo counts Berkshire in Class A shares, and a BRK-B share is 1/1500 of
+        one: BRK-B 1/1500 (its book value per share would be an A share's).
+    A ratio that isn't near a whole number (FOXA 0.74) is left alone."""
+    shares = [v for key in ("quarterlyOrdinarySharesNumber", "quarterlyShareIssued",
+                            "annualOrdinarySharesNumber", "annualShareIssued")
+              for _, v in sorted(ts.get(key, []))[-1:]]
+    if not (price and mcap and shares and shares[0]):
+        return None
+    k = price * shares[0] / mcap
+    for x, inverse in ((k, False), (1 / k, True)):
+        n = round(x)
+        if n >= 2 and abs(x - n) / n < 0.1:
+            return 1.0 / n if inverse else float(n)
+    return None
+
+
+def apply_share_ratio(ts: Dict[str, List[Tuple[str, float]]], n: float) -> None:
+    """Count the shares in traded shares (counted / n); EPS too when Yahoo gives it
+    per counted share (EPS x shares about net income / n), so price / EPS and price /
+    book per share compare like with like."""
+    for key in _SHARE_COUNT_KEYS:
+        if key in ts:
+            ts[key] = [(d, v / n) for d, v in ts[key]]
+    ni = _by_date(ts.get("annualNetIncome", []))
+    sh = _by_date(ts.get("annualOrdinarySharesNumber", []) or ts.get("annualShareIssued", []))
+    eps = _by_date(ts.get("annualDilutedEPS", []))
+    both = sorted(d for d in eps if ni.get(d) and sh.get(d) and eps[d])
+    if both:
+        d = both[-1]
+        if abs(eps[d] * sh[d] / ni[d] - 1 / n) < 0.25 / n:   # per ordinary share
+            for key in _PER_SHARE_KEYS:
+                if key in ts:
+                    ts[key] = [(x, v * n) for x, v in ts[key]]
 
 
 def next_earnings(qs: Dict, today: Optional[str] = None) -> Dict:
@@ -362,6 +478,17 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
     ts = _timeseries(symbol, years)
     split = pending_split(ts, ks)
     apply_split(ts, split)
+    # statements in another currency than the price: converted into the price's
+    # (_SUBUNIT: its unit); without a rate no ratio with the price is made
+    cur = currencies(qs)
+    money_cur, fx, no_fx = cur["unit"] or cur["report"], None, False
+    if cur["unit"] and cur["report"] and cur["report"] != cur["unit"]:
+        fx = convert_statements(ts, cur["report"], cur["unit"])
+        if fx is None:
+            no_fx, money_cur = True, cur["report"]
+            print("  [fundamentals] {}: no {}/{} rate; P/E, P/BV and FCF yield left out".format(
+                symbol, cur["report"], cur["unit"]))
+    scale = cur["scale"]
 
     # --- Current values: latest quarterly statement + latest price ---------
     # Same definitions as the annual averages below (ROE = net income /
@@ -375,7 +502,14 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
             price = float(price_df["Close"].iloc[-1])
     except Exception:  # noqa: BLE001
         price = None
-    price = price or _raw(fd.get("currentPrice"))
+    # Yahoo's share count in other units than the traded share (a US ADS: BABA 8
+    # ordinary shares; BRK-B: counted in A shares, 1/1500): per-share figures made
+    # per traded share. Needs the currencies converted first (price x shares vs cap).
+    ratio = share_ratio(ts, (price or _raw(fd.get("currentPrice")) or 0) * scale or None,
+                        (_raw(sd.get("marketCap")) or 0) * scale or None)
+    if ratio:
+        apply_share_ratio(ts, ratio)
+    price = (price or _raw(fd.get("currentPrice")) or 0) * scale or None   # in the unit (GBp -> GBP)
     st = latest_statement(ts, ks)
     q_eq, q_sh = st.get("equity"), st.get("shares")
     q_ni, q_eps = st.get("net_income_ttm"), st.get("eps_ttm")
@@ -431,6 +565,14 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
     shares = _by_date(ts.get("annualOrdinarySharesNumber", []))
     if not shares:
         shares = _by_date(ts.get("annualShareIssued", []))
+    # Yahoo's free timeseries no longer has any EPS series (annual, quarterly or
+    # trailing all come back empty), which left the P/E average empty: a year
+    # without one gets its net income to common shareholders / its year-end shares
+    # (in today's units after a split or share-ratio fix, in the price's currency).
+    common = _by_date(ts.get("annualNetIncomeCommonStockholders", []))
+    for d, n in ni.items():
+        if eps.get(d) is None and shares.get(d):
+            eps[d] = (common.get(d) if common.get(d) is not None else n) / shares[d]
 
     dates = sorted(ni.keys())[-years:] if ni else []
 
@@ -458,7 +600,7 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
             rev_hist.append(r)
         if debt is not None and e and e > 0:
             de_hist.append(debt / e)
-        price = _price_on(price_df, d)
+        price = (_price_on(price_df, d) or 0) * scale or None
         if ep and ep > 0 and price:
             pe_hist.append(price / ep)
         if price and sh and fcf.get(d) is not None:
@@ -472,6 +614,10 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
         de_cur = roe_cur = pbv_cur = None
     if pe_cur is not None and pe_cur <= 0:
         pe_cur = None
+    if no_fx:   # price and statements in different currencies: only Yahoo's own ratios
+        pe_cur = _raw(sd.get("trailingPE")) or _raw(ks.get("trailingPE"))
+        pbv_cur = None if negative_equity else _raw(ks.get("priceToBook"))
+        fcfy_cur, pe_hist, pbv_hist, fcfy_hist = None, [], [], []
 
     def pack(cur, avg):
         return {
@@ -509,6 +655,16 @@ def fetch_fundamentals(symbol: str, price_df=None, years: int = 5) -> Dict:
         # Set while Yahoo's per-share figures predate the latest split; the
         # website's chart applies the same restatement to its EPS / book value.
         "split": split,
+        # the currency of revenue / net_profit (the price's unit when the
+        # statements were converted), the statements' own, and the conversion
+        # ({"from", "to", "rate", "date"}; None: same currency or no rate)
+        "currency": money_cur,
+        "report_currency": cur["report"] or money_cur,
+        "fx": fx,
+        "fx_missing": no_fx,
+        # Yahoo's counted shares per traded share (a US ADS: BABA 8; BRK-B 1/1500),
+        # None when they are the same
+        "share_ratio": ratio,
     }
 
 

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       ticker:
-        description: "Yahoo ticker: NVDA, BRK-B, PTT.BK ..."
+        description: "Yahoo ticker: NVDA, BRK-B, PTT.BK, 7203.T (Japan), 005930.KS (Korea), 0700.HK (Hong Kong), 600519.SS (China) ..."
         type: string
         required: true
       dry_run:
