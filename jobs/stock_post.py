@@ -69,6 +69,9 @@ _TH_AVG = "เฉลี่ย {} ปี {}"                             # "{n}-y
 _TH_TIMES = "เท่า"                                     # "times" (x)
 _TH_SITUATION = "สถานการณ์ราคา"                        # "price situation"
 _TH_VALUE = "มูลค่า (เทียบกับค่าเฉลี่ยของหุ้นตัวนี้เอง {} ปี)"  # "valuation (vs this stock's own n-year average)"
+# "shareholders' equity is negative, so P/BV, ROE and D/E are not shown"
+_TH_NEG_LINE = "ส่วนผู้ถือหุ้นติดลบ จึงไม่แสดง P/BV, ROE และ D/E"
+_TH_NEG_TILE = ("ส่วนผู้ถือหุ้น", "ติดลบ", "ไม่มี P/BV · ROE · D/E")   # "equity", "negative", "no ..."
 _TH_FUND = "พื้นฐาน"                                    # "fundamentals"
 _TH_NEWS = "ข่าวล่าสุด"                                 # "latest news"
 _TH_NEXT = "ประกาศงบครั้งถัดไป"                          # "next earnings report"
@@ -398,6 +401,8 @@ def fact_lines(f: Dict, beats: bool = True) -> Dict[str, List[str]]:
         s = avg(key, fmt, unit)
         if s:
             val.append("• {} {}".format(label, s))
+    if fd.get("negative_equity"):
+        val.append("• " + _TH_NEG_LINE)
     note = currency_note(f)
     if note:
         val.append("• " + note)
@@ -589,12 +594,17 @@ def _card(f: Dict, facts: Dict, nxt: Optional[Dict] = None) -> Optional[object]:
             return None
         a = p.get("avg5")
         return (name, fmt(p["current"]) + unit, _TH_AVG.format(years, fmt(a) + unit) if a is not None else "")
-    tiles = [t for t in (tile("P/E", "pe", _x, "x"), tile("P/BV", "pbv", _x, "x"),
-                         tile("FCF Yield", "fcf_yield", _x, "%"), tile("ROE", "roe", _x, "%"),
-                         tile("D/E", "de", lambda v: _x(v, 2), "x")) if t]
+    # Negative equity: one tile saying so where P/BV would be, instead of P/BV, ROE and
+    # D/E silently missing (they mean nothing then).
+    neg = (_TH_NEG_TILE if fd.get("negative_equity") else None)
     g = f["growth"]
-    if g and g.get("rev_pct") is not None:
-        tiles.append(("รายได้ปีงบ {}".format(g["year"]), _pct(g["rev_pct"]), "เทียบกับปีก่อน"))  # "revenue FY", "vs the year before"
+    grow = (("รายได้ปีงบ {}".format(g["year"]), _pct(g["rev_pct"]), "เทียบกับปีก่อน")   # "revenue FY", "vs the year before"
+            if g and g.get("rev_pct") is not None else None)
+    lead = [tile("P/E", "pe", _x, "x"), tile("P/BV", "pbv", _x, "x") or neg, tile("FCF Yield", "fcf_yield", _x, "%")]
+    rest = [tile("ROE", "roe", _x, "%"), tile("D/E", "de", lambda v: _x(v, 2), "x")]
+    # a preview has two report tiles first and room for 6: revenue growth before ROE and
+    # D/E there, so it is not the one cut
+    tiles = [t for t in (lead + [grow] + rest if nxt else lead + rest + [grow]) if t]
     series, date_text = config.STOCK_SERIES, "{} {}".format(_TH_CLOSE, ai.th_date(f["date"]))
     if nxt:   # an earnings preview: the report day on top, the EPS record first
         series, date_text = config.EARNINGS_SERIES, "{} {}".format(_TH_REPORT, ai.th_date(nxt["date"]))
