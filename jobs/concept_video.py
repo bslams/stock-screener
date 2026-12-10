@@ -49,8 +49,8 @@ from .movers_post import _tags
 
 WHO = "concept_video"
 _ICON = "\U0001f3ac"                                                  # clapper board
-_TH_HEAD = {"what": "คืออะไร", "how": "ทำงานอย่างไร",                 # "what it is", "how it works"
-            "data": "ตัวเลขล่าสุด", "for_us": "สำคัญอย่างไรกับนักลงทุนไทย",  # "the latest numbers", "for Thai investors"
+_TH_HEAD = {"what": "นิยามและสาระสำคัญ", "how": "กลไกการทำงาน",       # "definition and essentials", "how it works"
+            "data": "ข้อมูลตลาดล่าสุด", "for_us": "นัยต่อนักลงทุนไทย",     # "the latest market data", "for Thai investors"
             "compare": "เทียบกันด้วยตัวเลขล่าสุด",                         # "compared, with the latest numbers"
             "worked": "ตัวอย่างการคำนวณ"}                                  # "a worked example" (made-up numbers)
 _TH_WHY = "ทำไมสัปดาห์นี้"                                             # "why this week"

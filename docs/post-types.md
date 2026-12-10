@@ -160,8 +160,23 @@ week's real numbers.
   - news keywords.
 
   Concepts posted in the last 12 weeks are skipped.
-- **Content:** what it is, how it works, a worked example with real numbers, a common
-  misreading, and what it means for Thai investors. The post also says why this week ("📌 ทำไมสัปดาห์นี้").
+- **Content**, in the depth of a research note:
+  - what it is;
+  - how it works (4 steps of cause and effect);
+  - this week's real numbers;
+  - how the numbers relate and what they signify;
+  - a common misreading;
+  - what it means for Thai investors;
+  - the points to watch ("🧭 ประเด็นที่ควรติดตาม").
+
+  The post also says why this week ("📌 ทำไมสัปดาห์นี้").
+- **The relations** are worked out by the code from Yahoo history, never by the AI:
+  - where each market stands in its 10-year range;
+  - how closely two markets moved together over the last 52 weeks (correlation and same-direction weeks);
+  - whether this week followed or broke that pattern.
+
+  The AI then interprets them, as tendencies and never as causes.
+- **Video:** uses a condensed version of each part, so it stays under 60 seconds.
 - **On demand:** pick a concept.
 
 ### House view

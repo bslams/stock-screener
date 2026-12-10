@@ -26,9 +26,20 @@ year's change), the P/E, P/BV and dividend yield of its indexes (data/markets_va
 (jobs/concept_compare.py: earnings yield vs bonds, P/E and P/BV of two markets, dividends, a bond's price move,
 the yield curve, a foreign return in baht, the VIX's range, fees) the code works out the comparison that is the
 point of the example; the post shows only its steps, and the AI walks through them (the other numbers are its
-background). Gemini explains the concept (what it
-is, how it works, a worked example with these numbers, a common misreading, what it means for Thai investors)
-in the tone of a professional research note; a line with a number that isn't in the data is dropped. No
+background).
+
+The relations (worked out by the code from Yahoo Finance's daily history, shown in "🔗 ความสัมพันธ์และนัยสำคัญ
+ของตัวเลข"): where each of the concept's markets stands in its 10-year range (the share of the sessions that
+closed below today's level; near the top or bottom flagged), and for up to 3 pairs of its markets how closely
+they moved together week by week over the last 52 weeks (the correlation, the weeks they moved the same way)
+and whether this week's moves were in line with that. The SET has no daily history on Yahoo: its chart
+stand-in (a SET50 ETF) gives its weekly moves, never its place in the range.
+
+Gemini explains the concept in the tone of a professional research note, with the depth of one: what it is,
+how it works (4 steps of cause and effect), the analyst's reading of the numbers and the relations (how
+significant, in line with or against the usual relation, possible explanations), a common misreading, what it
+means for Thai investors, and the points to watch ("🧭 ประเด็นที่ควรติดตาม"). It also writes a condensed
+version of each part for the 60-second video. A line with a number that isn't in the data is dropped. No
 advice, no single stocks or funds. Without Gemini nothing is posted.
 
 Memory (Upstash Redis, concept_post:posted): the concepts posted, with the day. Without Redis nothing is
@@ -67,17 +78,33 @@ _TH_NAME = {"us": "S&P 500", "ndx": "Nasdaq 100", "dji": "Dow Jones", "th": "ด
 "copper": "ทองแดง (ดอลลาร์ต่อปอนด์)",
             "curve": "ส่วนต่างผลตอบแทนพันธบัตรสหรัฐฯ 10 ปี กับ 3 เดือน",
             "breadth": "สัดส่วนหุ้นใน S&P 500 ที่อยู่เหนือเส้นค่าเฉลี่ย 200 วัน", "btc": "Bitcoin"}
+# shorter names for the relation lines (two names in one line)
+_TH_SHORT = {"us10y": "บอนด์ยีลด์สหรัฐฯ 10 ปี", "usdthb": "USD/THB", "dxy": "ดัชนีดอลลาร์ (DXY)",
+             "vix": "VIX", "brent": "น้ำมัน Brent", "gold": "ทองคำ", "silver": "แร่เงิน", "copper": "ทองแดง",
+             "th": "SET", "cn": "เซี่ยงไฮ้", "sz": "เซินเจิ้น", "btc": "Bitcoin"}
+_NO_HISTORY = ("curve", "breadth")   # not one Yahoo symbol: no daily history
 _TH_WEEK, _TH_YEAR, _TH_10Y = "รอบสัปดาห์", "รอบ 1 ปี", "ย้อนหลัง 10 ปี"
 _TH_AVG, _TH_LOW, _TH_HIGH = "เฉลี่ย", "ต่ำสุด", "สูงสุด"
 _TH_WHY = "\U0001f4cc ทำไมสัปดาห์นี้"                     # "why this week"
-_TH_WHAT = "\U0001f50e คืออะไร"                           # "what it is"
-_TH_HOW = "⚙️ ทำงานอย่างไร"                           # "how it works"
-_TH_DATA = "\U0001f4ca ตัวอย่างจากตัวเลขล่าสุด"            # "an example with the latest numbers"
+_TH_WHAT = "\U0001f50e นิยามและสาระสำคัญ"                 # "definition and essentials"
+_TH_HOW = "⚙️ กลไกการทำงาน"                           # "how it works"
+_TH_DATA = "\U0001f4ca ข้อมูลตลาดล่าสุด"                    # "the latest market data"
 _TH_WORKED = "\U0001f4ca ตัวอย่างการคำนวณ"                  # "a worked example" (made-up numbers)
-_TH_MISREAD = "\U0001f9d0 เข้าใจผิดบ่อย"                  # "a common misreading"
-_TH_FOR_US = "\U0001f4a1 สำคัญอย่างไรกับนักลงทุนไทย"        # "why it matters for Thai investors"
+_TH_READ = "\U0001f517 ความสัมพันธ์และนัยสำคัญของตัวเลข"      # "how the numbers relate and what they signify"
+_TH_MISREAD = "\U0001f9d0 ความเข้าใจคลาดเคลื่อนและข้อจำกัด"  # "common misreadings and limits"
+_TH_FOR_US = "\U0001f4a1 นัยต่อนักลงทุนไทย"                  # "what it means for Thai investors"
+_TH_WATCH = "\U0001f9ed ประเด็นที่ควรติดตาม"                 # "points to watch"
+# the relation lines (worked out by the code from Yahoo Finance history)
+_TH_POS = "ระดับล่าสุดสูงกว่ากี่ % ของวันทำการในรอบ 10 ปี: {}"
+_TH_POS_HIGH, _TH_POS_LOW = " (ใกล้ขอบบนของช่วง)", " (ใกล้ขอบล่างของช่วง)"
+_TH_PAIR = "{} กับ {}: {} (ขยับไปทางเดียวกัน {} จาก {} สัปดาห์ล่าสุด, ค่าสหสัมพันธ์ {:+.2f})"
+_TH_THIS_WEEK = "สัปดาห์นี้{}ความสัมพันธ์ปกติ: {} และ {}"
+_TH_ALONG, _TH_AGAINST = "เป็นไปตาม", "ผิดไปจาก"
+_TH_UP, _TH_DOWN = "ขึ้น", "ลง"
+_TH_BAHT_WEAK, _TH_BAHT_STRONG = " (เงินบาทอ่อนค่า)", " (เงินบาทแข็งค่า)"
+_REL_WEEKS = 52
 _TH_FOLLOW = "ติดตามเพจไว้ ทุกสัปดาห์เราอธิบายกลไกการลงทุนหนึ่งเรื่องด้วยตัวเลขจริง"
-_TH_MORE = "กลไกการทำงาน ตัวอย่างจากตัวเลขจริง และความหมายต่อนักลงทุนไทย อยู่ในเธรดด้านล่าง"
+_TH_MORE = "กลไกการทำงาน ข้อมูลตลาดล่าสุด และนัยต่อนักลงทุนไทย อยู่ในเธรดด้านล่าง"
 _TH_SRC = "ข้อมูลตลาด Yahoo Finance"                       # "market data: Yahoo Finance"
 _TH_EARNINGS = "ฤดูประกาศงบ: บริษัทใน S&P 500 จำนวน {} แห่งประกาศงบใน {} วันข้างหน้า"
 _TH_NEWS = "ข่าวเรื่อง \"{}\" จาก {} สำนักข่าวในช่วง 3 วัน"
@@ -85,31 +112,49 @@ _TH_NEWS = "ข่าวเรื่อง \"{}\" จาก {} สำนัก�
 CONCEPT_PROMPT = """You write a social media post for Thai investors who want to understand how markets work:
 one investing concept explained, in the tone of a professional research note by the strategy team of a Thai
 securities firm: precise, measured, with cause and effect made explicit. It teaches; it never advises.
-It must be understood at first reading by an investor who has never met the concept: short sentences, one idea
-per sentence, each technical term explained in plain words the first time, no chains of jargon. Everything in
-the post serves one point: what the concept shows this week, with this week's numbers.
+It must be understood at first reading by an investor who has never met the concept: clear sentences, one idea
+per sentence, each technical term explained in plain words the first time, no chains of jargon. It must also
+have the depth of a research note: the full chain of cause and effect, an analyst's reading of what this week's
+numbers mean (not only what they are), how they relate to each other, how significant they are, and the points
+of concern. Everything in the post serves one point: what the concept shows this week, with this week's numbers.
 CONCEPT: {en} ({th})
 WHAT TO EXPLAIN: {about}
 WHY THIS WEEK: {why}
 DATA (this week's real numbers, background):
 {data}
-{compare}Return JSON only:
+{relations}{compare}Return JSON only:
 {{"headline": "a Thai headline of at most 90 characters that states this week's finding (with its key number
                when there is a COMPARISON) and makes the reader want to understand the concept",
-  "what": "2 short Thai sentences: what it is, defined precisely in plain words (with its formula, if it has one)",
+  "what": "3-4 Thai sentences: what it is, defined precisely in plain words (with its formula, if it has one),
+           who sets or measures it and how, and what it tells an investor",
   "how": ["{how}"],
   "example": "{example}",
-  "misread": "1-2 Thai sentences: a common misreading or a limit of the concept",
-  "for_us": "2-3 Thai sentences: why it matters to an investor in Thailand (the baht, Thai rates and markets,
-             foreign investment funds); no buy or sell advice, no named stocks or funds, no market timing",
+  "misread": "2-3 Thai sentences: a common misreading or a limit of the concept, and why it misleads",
+  "for_us": "3-4 Thai sentences: why it matters to an investor in Thailand (the baht, Thai rates and markets,
+             foreign investment funds), through which channel and with what effect; a number only where it shows
+             that channel at work (never a level restated for its own sake); no buy or sell advice, no named
+             stocks or funds, no market timing",
+  "watch": ["2 or 3 points, each 1-2 Thai sentences: a concern this week's numbers raise and why it matters: a
+            level near its 10-year high or low, a relation that broke this week, an upcoming event of WHY THIS
+            WEEK, a risk to the usual mechanism; what an investor should keep an eye on, without forecasts or
+            advice"],
+  "short": {{"what": "1-2 short Thai sentences: 'what' condensed, for a 60-second video",
+             "how": ["3 points, each 1 short Thai sentence: 'how' condensed"],
+             "example": "2 short Thai sentences: the main finding of 'example', with its key numbers",
+             "for_us": "1-2 short Thai sentences: 'for_us' condensed"}},
   "card": ["3 or 4 key takeaways for the image, each at most 55 characters of Thai; with a COMPARISON, the first
            one states it with its numbers"],
-  "question": "one Thai question for discussion, answerable in a few words, about the reader's own understanding",
+  "question": "one Thai question for discussion, answerable in a few words, about the reader's own understanding
+               of the mechanism (how or why), never a fact to look up (a date, a level)",
   "hashtags": ["1 or 2 Thai hashtags, no spaces"],
   "hashtags_en": ["1 or 2 English hashtags, no spaces"]}}
 Numbers: use only numbers that appear in DATA, COMPARISON or WHY THIS WEEK, copied exactly (same rounding, same
 sign), or round example numbers in "example" when DATA is empty; never compute a number of your own; no
-forecasts, no targets. Never name a single company,
+forecasts, no targets. Never write a date as YYYY-MM-DD (the DATA's dates only show how fresh it is). Read
+directions correctly: a higher USD/THB means a weaker baht; a higher yield means a lower bond price; a place in
+the 10-year range under 100% is near the top, never "the highest" ("สูงสุดในรอบ 10 ปี"). The numbers
+show moves, not their causes: never say that one number made another move this week; relations are tendencies
+("มักจะ", "สอดคล้องกับ", "สวนทางกับ"), and a correlation is not proof of cause. Never name a single company,
 stock, fund or fund manager; index names (S&P 500, SET) and central banks are fine. No "buy", "sell", "should
 invest". Thai style: formal written Thai of a professional research note, complete and well-linked sentences,
 standard Thai financial terms, English terms in brackets the first time where Thai investors use them (P/E,
@@ -124,16 +169,29 @@ _COMPARE_BLOCK = """COMPARISON (worked out from the DATA, step by step, in the p
 The same in English, for its meaning only (never copy its English words into the Thai text):
 {}
 """
-_EXAMPLE_COMPARE = ("3-4 short Thai sentences walking the reader through COMPARISON step by step, in its order, "
-                    "saying in plain words what each result means for the reader this week, up to its last step; "
-                    "COMPARISON's numbers only, copied exactly")
-_HOW_COMPARE = ("3 points, each 1 short Thai sentence: the mechanism behind COMPARISON, in cause and effect (why "
-                "the two numbers are compared, what makes the result bigger or smaller, how prices or returns "
-                "adjust), each about a different aspect")
-_HOW_PLAIN = ("3 points, each 1 short Thai sentence: how it works, the mechanism and cause and effect, each about a "
-              "different aspect")
-_EXAMPLE_PLAIN = ("2-3 Thai sentences: read this week's DATA through the concept, a worked example using the DATA "
-                  "numbers (only those); if DATA is empty, a simple worked example with round numbers (100 บาท, 1%)")
+_RELATIONS_BLOCK = """RELATIONS (worked out by the code from Yahoo Finance history: where each market stands in
+its 10-year range, and how closely two markets moved together week by week over the last year; tendencies only):
+{}
+"""
+_SIGNIFY = ("Then interpret, as an analyst, what the numbers signify (don't recite every number: pick the 2 or 3 "
+            "that carry the story): how significant a level is (its place in the 10-year range of RELATIONS); "
+            "whether the markets moved this week in line with or against their usual relation and what that may "
+            "signal; where a usual relation broke, the possible explanations, as possibilities only. A weak "
+            "relation (correlation between -0.2 and +0.2) means the two don't move reliably together: never call "
+            "it in line or against")
+_EXAMPLE_COMPARE = ("4-6 Thai sentences: walk the reader through COMPARISON step by step, in its order, saying in "
+                    "plain words what each result means for the reader this week, up to its last step. " + _SIGNIFY
+                    + " (only when RELATIONS is given). Numbers of COMPARISON and RELATIONS only, copied exactly")
+_HOW_COMPARE = ("4 points, each 1-2 Thai sentences: the mechanism behind COMPARISON as a chain of cause and effect "
+                "(why the two numbers are compared, what makes the result bigger or smaller, how prices or returns "
+                "adjust, what breaks the link), each about a different aspect, each saying why")
+_HOW_PLAIN = ("4 points, each 1-2 Thai sentences: how it works as a chain of cause and effect, step by step (what "
+              "moves first, how it passes on to the next market, how long it takes, what can weaken the link), "
+              "each about a different aspect, each saying why")
+_EXAMPLE_PLAIN = ("4-6 Thai sentences, the analyst's reading of this week's DATA through the concept: what each "
+                  "number's level and move says, and how they connect through the mechanism of 'how'. " + _SIGNIFY
+                  + " (only when RELATIONS is given). DATA and RELATIONS numbers only; if DATA is empty, a simple "
+                  "worked example with round numbers (100 บาท, 1%)")
 
 
 # --- the concepts ----------------------------------------------------------------------
@@ -349,13 +407,8 @@ def data_lines(c: Dict, rows: Dict[str, Dict], day: date) -> Tuple[List[str], Li
             en.append("{} valuation on {}: P/E {}, P/BV {}, dividend yield {}%".format(
                 name, v.get("date"), _num(v["pe"]), _num(v.get("pb") or 0), _num(v.get("div_yield") or 0)))
     for k in c.get("history") or []:
-        r = rows.get(k)
-        if not r or not r.get("symbol"):
-            continue
-        try:
-            s = pp.closes(r["symbol"], day)
-        except (requests.RequestException, RuntimeError, ValueError, KeyError) as exc:
-            print("[{}] {} history: {}".format(WHO, k, exc))
+        r, s = rows.get(k), _closes(k, rows, day)
+        if not r or s is None:
             continue
         s = s[s.index >= s.index[-1] - pd.DateOffset(years=10)]
         u, name = _unit(r), _TH_NAME.get(k, r.get("name") or k)
@@ -365,6 +418,113 @@ def data_lines(c: Dict, rows: Dict[str, Dict], day: date) -> Tuple[List[str], Li
             _num(s.max(), u), hi.year))
         en.append("{} over the last 10 years: average {}, low {} ({}), high {} ({})".format(
             r.get("name") or k, _num(s.mean(), u), _num(s.min(), u), lo.date(), _num(s.max(), u), hi.date()))
+    return th, en
+
+
+_CLOSES: Dict[str, Optional[pd.Series]] = {}
+_PROXY: Dict[str, Optional[pd.Series]] = {}
+
+
+def _yahoo(k: str, sym: str, day: date) -> Optional[pd.Series]:
+    try:
+        return pp.closes(sym, day)
+    except (requests.RequestException, RuntimeError, ValueError, KeyError) as exc:
+        print("[{}] {} history ({}): {}".format(WHO, k, sym, exc))
+        return None
+
+
+def _closes(k: str, rows: Dict[str, Dict], day: date) -> Optional[pd.Series]:
+    """A market's daily closes (Yahoo Finance, fetched once a run), or None (no symbol, or Yahoo fails)."""
+    if k not in _CLOSES:
+        sym = (rows.get(k) or {}).get("symbol")
+        _CLOSES[k] = _yahoo(k, sym, day) if sym and k not in _NO_HISTORY else None
+    return _CLOSES[k]
+
+
+def _moves(k: str, rows: Dict[str, Dict], day: date) -> Optional[pd.Series]:
+    """The closes to measure week-by-week moves with: the market's own, or its chart stand-in (data/markets.json
+    "chart_symbol": the SET's is a SET50 ETF, as Yahoo has no daily SET history). A stand-in moves with the
+    market week by week, but its level isn't the market's: never used for the place in the 10-year range."""
+    s = _closes(k, rows, day)
+    if s is not None:
+        return s
+    if k not in _PROXY:
+        sym = (rows.get(k) or {}).get("chart_symbol")
+        _PROXY[k] = _yahoo(k, sym, day) if sym else None
+    return _PROXY[k]
+
+
+def _weekly(k: str, rows: Dict[str, Dict], day: date) -> Optional[pd.Series]:
+    """The week-on-week changes of the complete weeks (Friday to Friday): in points for a yield, else in %."""
+    s = _moves(k, rows, day)
+    if s is None:
+        return None
+    w = s.resample("W-FRI").last()
+    w = w[w.index <= s.index[-1]]   # the week still going left out
+    return w.diff() if rows[k].get("change_unit") == "bp" else w.pct_change()
+
+
+def _tie_th(r: float) -> str:
+    """A correlation in Thai words."""
+    if abs(r) < 0.2:
+        return "แทบไม่สัมพันธ์กัน"
+    way = "ไปทางเดียวกัน" if r > 0 else "สวนทางกัน"
+    return "มักเคลื่อนไหว{}อย่างชัดเจน".format(way) if abs(r) >= 0.5 else "มีแนวโน้ม{}แต่ไม่สม่ำเสมอ".format(way)
+
+
+def _move_th(k: str, row: Dict) -> str:
+    """This week's move in Thai words ("" when flat or unknown): "USD/THB ปรับลง (เงินบาทแข็งค่า)"."""
+    v = row.get("wow_bp") if row.get("change_unit") == "bp" else row.get("wow_pct")
+    if not isinstance(v, (int, float)) or not v:
+        return ""
+    baht = (_TH_BAHT_WEAK if v > 0 else _TH_BAHT_STRONG) if k == "usdthb" else ""
+    return "{} {}{}".format(_TH_SHORT.get(k, _TH_NAME.get(k, k)), _TH_UP if v > 0 else _TH_DOWN, baht)
+
+
+def relations(c: Dict, rows: Dict[str, Dict], day: date) -> Tuple[List[str], List[str]]:
+    """(Thai lines, English lines): where each of the concept's markets stands in its 10-year range (the share
+    of the sessions it closed below today's level), and, for up to 3 pairs, how closely they moved together
+    week by week over the last 52 weeks and whether this week's moves were in line with that."""
+    keys = [k for k in c.get("data") or [] if rows.get(k) and _moves(k, rows, day) is not None]
+    th, en, pos_th, pos_en = [], [], [], []
+    for k in keys:
+        s = _closes(k, rows, day)
+        s = None if s is None else s[s.index >= s.index[-1] - pd.DateOffset(years=10)]
+        if s is None or len(s) < 1000:
+            continue
+        p = int(round((s < s.iloc[-1]).mean() * 100))
+        name = _TH_SHORT.get(k, _TH_NAME.get(k, k))
+        pos_th.append("{} {}%{}".format(name, p, _TH_POS_HIGH if p >= 90 else _TH_POS_LOW if p <= 10 else ""))
+        pos_en.append("{} {}%{}".format(rows[k].get("name") or k, p, " (near the top of the range, not its "
+                                        "highest)" if 90 <= p < 100 else " (near the bottom)" if p <= 10 else ""))
+    if pos_th:
+        th.append(_TH_POS.format(", ".join(pos_th)))
+        en.append("Place in the 10-year range (share of the sessions of the last 10 years that closed below "
+                  "today's level): " + ", ".join(pos_en))
+    pairs = [(a, b) for i, a in enumerate(keys) for b in keys[i + 1:]][:3]
+    for a, b in pairs:
+        got = pd.concat([_weekly(a, rows, day), _weekly(b, rows, day)], axis=1, join="inner").dropna()
+        got = got.iloc[-_REL_WEEKS:]
+        if len(got) < 40:
+            continue
+        x, y = got.iloc[:, 0], got.iloc[:, 1]
+        r = float(x.corr(y))
+        if pd.isna(r):   # a flat series
+            continue
+        same, n = int(((x > 0) & (y > 0) | (x < 0) & (y < 0)).sum()), len(got)
+        na, nb = (_TH_SHORT.get(k, _TH_NAME.get(k, k)) for k in (a, b))
+        line = _TH_PAIR.format(na, nb, _tie_th(r), same, n, r)
+        eline = "{} and {}, weekly changes over the last {} weeks: correlation {:+.2f}; moved the same way in {} " \
+                "of {} weeks".format(rows[a].get("name") or a, rows[b].get("name") or b, n, r, same, n)
+        ma, mb = _move_th(a, rows[a]), _move_th(b, rows[b])
+        if abs(r) >= 0.2 and ma and mb:
+            va = rows[a].get("wow_bp") if rows[a].get("change_unit") == "bp" else rows[a].get("wow_pct")
+            vb = rows[b].get("wow_bp") if rows[b].get("change_unit") == "bp" else rows[b].get("wow_pct")
+            along = (va > 0) == (vb > 0) if r > 0 else (va > 0) != (vb > 0)
+            line += "; " + _TH_THIS_WEEK.format(_TH_ALONG if along else _TH_AGAINST, ma, mb)
+            eline += "; this week {} the usual relation".format("in line with" if along else "against")
+        th.append(line)
+        en.append(eline)
     return th, en
 
 
@@ -386,21 +546,31 @@ def _line(s, allowed: set, what: str) -> str:
     return s
 
 
-def ask_ai(c: Dict, why: List[str], th: List[str], en: List[str], cmp: Optional[Dict] = None) -> Optional[Dict]:
+def _lines(xs, allowed: set, what: str, most: int) -> List[str]:
+    return [x for x in (_line(p, allowed, "{} {}".format(what, i)) for i, p in enumerate(xs or [], 1)
+                        if isinstance(p, str)) if x][:most]
+
+
+def ask_ai(c: Dict, why: List[str], th: List[str], en: List[str], cmp: Optional[Dict] = None,
+           rel: Optional[Tuple[List[str], List[str]]] = None) -> Optional[Dict]:
     """The AI's explanation, every line checked, or None (no key / no usable answer in 2 attempts). `cmp`: the
     comparison (jobs/concept_compare.py), which the worked example must walk through: given in Thai (the post's
-    own wording, so the AI doesn't copy English phrases into Thai text), with the English as a reference."""
+    own wording, so the AI doesn't copy English phrases into Thai text), with the English as a reference.
+    `rel`: the relation lines (relations()), the Thai and the English."""
     key = config.GEMINI_API_KEY
     if not key:
         print("[{}] GEMINI_API_KEY not set".format(WHO))
         return None
     cmp_th, cmp_en = (cmp or {}).get("th") or [], (cmp or {}).get("en") or []
+    rel_th, rel_en = rel or ([], [])
     why_text = "; ".join(why) or "(a concept of the regular rotation)"
-    allowed = hv._numbers(" ".join(th + en + cmp_th + cmp_en + why))
+    allowed = hv._numbers(" ".join(th + en + cmp_th + cmp_en + rel_th + rel_en + why))
     block = _COMPARE_BLOCK.format("\n".join("- " + x for x in cmp_th),
                                   "\n".join("- " + x for x in cmp_en)) if cmp_th else ""
+    rel_block = _RELATIONS_BLOCK.format("\n".join("- " + x for x in rel_en)) if rel_en else ""
     prompt = CONCEPT_PROMPT.format(en=c["en"], th=c["th"], about=c["about"], why=why_text,
                                    data="\n".join("- " + x for x in en) or "(none)", compare=block,
+                                   relations=rel_block,
                                    example=_EXAMPLE_COMPARE if cmp_th else _EXAMPLE_PLAIN,
                                    how=_HOW_COMPARE if cmp_th else _HOW_PLAIN)
     # with no data, the worked example may use round numbers of its own; the comparison may be told per 100
@@ -412,16 +582,21 @@ def ask_ai(c: Dict, why: List[str], th: List[str], en: List[str], cmp: Optional[
         if not isinstance(out, dict):
             print("[{}] AI attempt {}: no answer".format(WHO, attempt))
             continue
-        how = [x for x in (_line(p, allowed, "how {}".format(i)) for i, p in enumerate(out.get("how") or [], 1)
-                           if isinstance(p, str)) if x]
+        how = _lines(out.get("how"), allowed, "how", 5)
+        short = out.get("short") if isinstance(out.get("short"), dict) else {}
         got = {"headline": _line(out.get("headline"), allowed, "headline"),
                "what": _line(out.get("what"), allowed, "what"), "how": how[:4],
                "example": _line(out.get("example"), loose, "example"),
                "misread": _line(out.get("misread"), allowed, "misread"),
                "for_us": _line(out.get("for_us"), allowed, "for Thai investors"),
-               "card": [x for x in (_line(p, allowed, "card") for p in out.get("card") or [] if isinstance(p, str))
-                        if x][:4],
+               "watch": _lines(out.get("watch"), allowed, "watch", 3),
+               "card": _lines(out.get("card"), allowed, "card", 4),
                "question": _line(out.get("question"), allowed, "question"),
+               # the same, condensed for the 60-second video
+               "short": {"what": _line(short.get("what"), allowed, "short what"),
+                         "how": _lines(short.get("how"), allowed, "short how", 3),
+                         "example": _line(short.get("example"), loose, "short example"),
+                         "for_us": _line(short.get("for_us"), allowed, "short for Thai investors")},
                "hashtags": out.get("hashtags") or [], "hashtags_en": out.get("hashtags_en") or [], "model": model}
         if not (got["headline"] and got["what"] and len(how) >= 2):
             print("[{}] AI attempt {}: no usable headline, definition or mechanism".format(WHO, attempt))
@@ -438,19 +613,29 @@ def series_line() -> str:
     return "{} {}".format(_ICON, config.CONCEPT_SERIES)
 
 
-def build_post(c: Dict, why: List[str], th: List[str], got: Dict, day: date, live: Optional[bool] = None) -> Dict:
-    """`live`: the numbers are this week's market data (the source line); default: any data lines."""
+def build_post(c: Dict, why: List[str], th: List[str], got: Dict, day: date, live: Optional[bool] = None,
+               rel: Optional[List[str]] = None) -> Dict:
+    """`live`: the numbers are this week's market data (the source line); default: any data lines. `rel`: the
+    Thai relation lines (relations()): with them, the AI's reading of the numbers follows them in a section of
+    its own."""
     live = bool(th) if live is None else live
     line, bullets = series_line(), lambda xs: ["• " + x for x in xs]  # noqa: E731
     name = "\U0001f4da {} ({})".format(c["th"], c["en"])
     head = [got["headline"], name] + (["{}: {}".format(_TH_WHY, why[0])] if why else [])
     parts = [[_TH_WHAT, got["what"]], [_TH_HOW] + bullets(got["how"])]
-    if th or got.get("example"):
-        parts.append([_TH_DATA if live else _TH_WORKED] + bullets(th) + ([got["example"]] if got.get("example") else []))
+    example = [got["example"]] if got.get("example") else []
+    if rel:   # the numbers, then how they relate and the reading
+        if th:
+            parts.append([_TH_DATA if live else _TH_WORKED] + bullets(th))
+        parts.append([_TH_READ] + bullets(rel) + example)
+    elif th or example:
+        parts.append([_TH_DATA if live else _TH_WORKED] + bullets(th) + example)
     if got.get("misread"):
         parts.append([_TH_MISREAD, got["misread"]])
     if got.get("for_us"):
         parts.append([_TH_FOR_US, got["for_us"]])
+    if got.get("watch"):
+        parts.append([_TH_WATCH] + bullets(got["watch"]))
     src = "{}: {} ({})".format(ai._TH_SOURCES, _TH_SRC, ai.th_date(day))
     end = [_TH_FOLLOW, "⚠️ " + op._TH_DISCLAIMER] + ([src] if live else [])
     tags = []
@@ -487,11 +672,14 @@ def show_card(day: date, c: Dict, got: Dict):
 def save_parts(path: str, day: date, c: Dict, why: List[str], th: List[str], got: Dict,
                cmp: Optional[Dict] = None) -> None:
     """The post's pieces for its video (jobs/concept_video.py)."""
+    short = got.get("short") or {}   # the video is under 60 seconds: the condensed wording where the AI gave it
     parts = {"day": day.isoformat(), "model": got.get("model"),
              "concept": {k: c[k] for k in ("id", "th", "en")}, "why": why[:1], "data": th, "compare": cmp,
-             **{k: got.get(k) or ("" if k not in ("how", "card", "hashtags", "hashtags_en") else [])
+             **{k: short.get(k) or got.get(k) or ("" if k not in ("how", "card", "hashtags", "hashtags_en") else [])
                 for k in ("headline", "what", "how", "example", "misread", "for_us", "card", "hashtags",
                           "hashtags_en")}}
+    if len(short.get("how") or []) < 2:   # too few condensed points: the post's own
+        parts["how"] = got.get("how") or []
     try:
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(parts, fh, ensure_ascii=False)
@@ -545,11 +733,12 @@ def main(argv=None) -> int:
     cmp = cc.compare(c.get("compare"), w["markets"], _valuations(), lambda k: _TH_NAME.get(k, k))
     if cmp:   # the post shows the comparison only (the point); the other numbers are the AI's background
         th = cmp["th"]
-    got = ask_ai(c, why, th, en, cmp)
+    rel = relations(c, w["markets"], day)
+    got = ask_ai(c, why, th, en, cmp, rel)
     if not got:
         print("[{}] the AI gave no usable explanation; nothing posted".format(WHO))
         return 1
-    post = build_post(c, why, th, got, day, live=bool(th) and (not cmp or cmp["live"]))
+    post = build_post(c, why, th, got, day, live=bool(th) and (not cmp or cmp["live"]), rel=rel[0])
     print("[{}] written by {}".format(WHO, post["model"]))
     if args.save_parts:
         save_parts(args.save_parts, day, c, why, th, got, cmp)
