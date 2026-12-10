@@ -39,6 +39,7 @@ from typing import Dict, List, Optional
 import requests
 
 from . import ai_news as ai, config, fb_post, post_card
+from . import hashtags as ht
 from .movers_post import _short_name
 
 TH_TZ = timezone(timedelta(hours=7))
@@ -169,8 +170,8 @@ in the week of {week}. Return JSON with only the "social" key, written in {lang}
                        usually moves; general knowledge only, no forecast of the result"}}],
   "question": "one specific question that is easy to answer in a few words, asking which event
                readers watch or what they expect; not about buying or selling",
-  "hashtags": ["#1 or #2 hashtags in {lang}, no spaces"],
-  "hashtags_en": ["#1 or #2 English hashtags, no spaces, e.g. #CPI #Fed"]
+  "hashtags": ["2 or 3 hashtags in {lang} that people search or follow for this post's subject: the name of the person, central bank, asset, index, market or event in it (e.g. #ธนาคารกลางสหรัฐ #อัตราดอกเบี้ย #ทองคำ #วอร์เรนบัฟเฟตต์ #หุ้นอเมริกา), never a made-up phrase; no spaces"],
+  "hashtags_en": ["1 or 2 English hashtags of the same subject, the names people search (e.g. #Fed #Gold #WarrenBuffett #SP500); no spaces"]
 }}}}
 "events": every event listed below (holidays too: "why" is "" for a holiday), same ids.
 Don't invent numbers: the only numbers allowed are the forecast / previous values given below
@@ -521,10 +522,7 @@ def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str
     if any(x["estimate"] for x in earn):
         earn_lines.append("* " + _TH_EST)
 
-    tags = []
-    _tags(str(config.OUTLOOK_TAGS).split(), 6, tags)  # the series tags first (#ข่าวการลงทุน leads)
-    _tags(got.get("hashtags"), 1, tags)
-    _tags(got.get("hashtags_en"), 1, tags)
+    tags = ht.pick(config.OUTLOOK_TAGS, got.get("hashtags"), got.get("hashtags_en"))
     line = date_line(monday)
     cal_title = "{} ({})".format(_TH_CAL, _TH_TIME)
     src = "{}: {}".format(ai._TH_SOURCES, " · ".join(
@@ -548,7 +546,7 @@ def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str
 
     # Threads: hook + the top events in the main post, the full calendar in the replies
     topic = ai.topic_tag(config.OUTLOOK_THREADS_TOPIC)
-    tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
+    tail = ["", "\U0001f447 " + _TH_MORE] + ht.lead(got.get("hashtags"), topic, tags)
     head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
     top = ["{} {} · {}".format(_FLAG.get(events[i - 1]["country"], ""), _th_day(events[i - 1]["day"]),
                                short_name(events[i - 1], names.get(i) or "")).strip()

@@ -44,8 +44,8 @@ from typing import Dict, List, Optional
 import numpy as np
 
 from . import ai_news as ai, config, market_video as mv, video_post as vp
+from . import hashtags as ht
 from . import quote_video as qv
-from .movers_post import _tags
 
 WHO = "house_view_video"
 _ICON = "\U0001f3ac"                                                 # clapper board
@@ -200,10 +200,7 @@ def caption(parts: Dict, line: str) -> str:
     """The Reel / TikTok description: the headline, the date line, the firm and period, the key forecasts,
     the firm's-view note, disclaimer, source, hashtags (max 2,200 characters, TikTok's limit)."""
     firm = parts["firm"]
-    tags = []
-    _tags(str(config.HOUSE_TAGS).split(), 6, tags)
-    _tags(parts.get("hashtags"), 1, tags)
-    _tags(parts.get("hashtags_en"), 1, tags)
+    tags = ht.pick(config.HOUSE_TAGS, parts.get("hashtags"), parts.get("hashtags_en"))
     lines = [parts["headline"], line, "", "\U0001f3e6 {} · {}".format(firm["name"], parts["label"])]
     lines += ["• " + x for x in (parts.get("figures") or [])[:_MAX_FIGURES]]
     lines += ["", "\U0001f4dd " + _TH_VIEW_OF.format(firm["short"]), "⚠️ " + _TH_DISCLAIMER,

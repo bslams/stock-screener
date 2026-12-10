@@ -51,6 +51,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from . import ai_news as ai, config, fb_post, post_card
+from . import hashtags as ht
 from . import outlook_post as op
 from . import proof_post as pp
 from . import quote_source as qs
@@ -171,8 +172,8 @@ Return JSON with only the "social" key, written in {lang} in the "social" style:
             advice, no named stocks, no market timing",
   "question": "one specific question that is easy to answer in a few words, about the reader's own experience
                with this idea; not about buying or selling",
-  "hashtags": ["#1 or #2 hashtags in {lang}, no spaces"],
-  "hashtags_en": ["#1 or #2 English hashtags, no spaces"]
+  "hashtags": ["2 or 3 hashtags in {lang} that people search or follow for this post's subject: the name of the person, central bank, asset, index, market or event in it (e.g. #ธนาคารกลางสหรัฐ #อัตราดอกเบี้ย #ทองคำ #วอร์เรนบัฟเฟตต์ #หุ้นอเมริกา), never a made-up phrase; no spaces"],
+  "hashtags_en": ["1 or 2 English hashtags of the same subject, the names people search (e.g. #Fed #Gold #WarrenBuffett #SP500); no spaces"]
 }}}}
 The post shows the quote (in Thai and the original) and who said it already: don't repeat the quote word for word.
 Facts: only the facts below and well-known facts about the person; don't invent events, places, dates, books or
@@ -275,10 +276,7 @@ def build_post(q: Dict, st: Optional[Dict], got: Dict) -> Dict:
         data = ([_TH_DATA, "❓ " + st["question"], "✅ " + st["answer"]] + bullets(st["results"][:3])
                 + ([got["data"]] if got.get("data") else []))
     src = source_line(q, st)
-    tags = []
-    op._tags(str(config.QUOTE_TAGS).split(), 6, tags)
-    op._tags(got.get("hashtags"), 1, tags)
-    op._tags(got.get("hashtags_en"), 1, tags)
+    tags = ht.pick(config.QUOTE_TAGS, got.get("hashtags"), got.get("hashtags_en"))
     parts = [[_TH_MEANING, got["meaning"]]]
     if got.get("context"):
         parts.append([_TH_CONTEXT, got["context"]])
@@ -303,7 +301,7 @@ def build_post(q: Dict, st: Optional[Dict], got: Dict) -> Dict:
     # Threads: the series line and the quote in the main post, the rest in the replies
     topic = ai.topic_tag(config.QUOTE_THREADS_TOPIC)
     head = [line, ""]
-    tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
+    tail = ["", "\U0001f447 " + _TH_MORE] + ht.lead(got.get("hashtags"), topic, tags)
     main = "\n".join(head + ["❝ {} ❞".format(q["th"]), "— " + q["by_th"]] + tail)
     if ai._tlen(main) > ai._THREADS_MAX:
         main = ai._cut("\n".join(head + tail), ai._THREADS_MAX)

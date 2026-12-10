@@ -47,8 +47,8 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 from . import ai_news as ai, config, market_video as mv
+from . import hashtags as ht
 from . import outlook_post as op, proof_post as pp, topic_video as tv, video_post as vp
-from .movers_post import _tags
 
 WHO = "proof_video"
 _ICON = "\U0001f3ac"                                              # clapper board
@@ -285,8 +285,7 @@ def voice(says: List[str], who: str = WHO) -> Tuple[Optional[List[np.ndarray]], 
 def caption(st: Dict, hook: str, line: str) -> str:
     """The Reel / TikTok description: hook, date line (how a repeat is spotted), the
     question and short answer, disclaimer, source, hashtags (max 2,200 characters)."""
-    tags = []
-    _tags(str(config.PROOF_TAGS).split(), 7, tags)
+    tags = ht.pick(config.PROOF_TAGS)
     lines = [hook, line, ""]
     if st["question"] not in hook:
         lines.append("❓ " + st["question"])

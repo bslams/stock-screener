@@ -36,8 +36,8 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from . import ai_news as ai, config, health_post as hp, short_video as sv
+from . import hashtags as ht
 from . import outlook_post as op, proof_post as pp, video_post as vp
-from .movers_post import _tags
 
 WHO = "health_video"
 _ICON = "\U0001f3ac"                                              # clapper board
@@ -147,8 +147,7 @@ def script(h: Dict, with_ai: bool = True) -> Tuple[List[Dict], Optional[str]]:
 def caption(h: Dict, hook: str, line: str) -> str:
     """The Reel / TikTok description: hook, date line (how a repeat is spotted), the
     breadth and index lines, disclaimer, source, hashtags (max 2,200 characters)."""
-    tags = []
-    _tags(str(config.HEALTH_TAGS).split(), 6, tags)
+    tags = ht.pick(config.HEALTH_TAGS)
     lines = hp.health_lines(h)
     text = [hook, line, "", hp._TH_BREADTH] + lines["breadth"] + ["", hp._TH_INDEX] + lines["index"] + [
         "", "⚠️ " + op._TH_DISCLAIMER,

@@ -53,6 +53,7 @@ from urllib.parse import urljoin, urlsplit
 import requests
 
 from . import ai_news as ai, config, fb_post, fetch_data, post_card, redis_store
+from . import hashtags as ht
 from . import outlook_post as op
 from . import proof_post as pp
 from . import quote_source as qs
@@ -134,8 +135,8 @@ facts and figures, with cause and effect made clear. Return JSON only:
   "sp500": "the firm's target level for the S&P 500 index exactly as written in the text (e.g. 8,700), or an
             empty string when the text gives none",
   "question": "one thoughtful Thai question for discussion about the view, answerable in a few words",
-  "hashtags": ["1 or 2 Thai hashtags, no spaces"],
-  "hashtags_en": ["1 or 2 English hashtags, no spaces"]}}
+  "hashtags": ["2 or 3 hashtags in Thai that people search or follow for this post's subject: the name of the person, central bank, asset, index, market or event in it (e.g. #ธนาคารกลางสหรัฐ #อัตราดอกเบี้ย #ทองคำ #วอร์เรนบัฟเฟตต์ #หุ้นอเมริกา), never a made-up phrase; no spaces"],
+  "hashtags_en": ["1 or 2 English hashtags of the same subject, the names people search (e.g. #Fed #Gold #WarrenBuffett #SP500); no spaces"]}}
 Figures: {figures} of the document's key forecasts stated as numbers (growth, inflation, rates, index targets,
 earnings, commodities), most important first; none the text doesn't give. Calls: {least} to {most}, each about
 something different (stocks, bonds, rates, inflation, growth, regions, sectors, currencies, commodities),
@@ -672,10 +673,7 @@ def build_post(f: Dict, d: Dict, per: Dict, got: Dict) -> Dict:
         parts.append([_TH_FOR_US, got["for_us"]])
     note = "\U0001f4dd " + _TH_NOTE.format(f["short"])
     end = [note, _TH_FOLLOW, "⚠️ " + op._TH_DISCLAIMER, source_line(f, d, got)]
-    tags = []
-    op._tags(str(config.HOUSE_TAGS).split(), 6, tags)
-    op._tags(got.get("hashtags"), 1, tags)
-    op._tags(got.get("hashtags_en"), 1, tags)
+    tags = ht.pick(config.HOUSE_TAGS, got.get("hashtags"), got.get("hashtags_en"))
 
     fb = [when, ai._SEP, quote or got["headline"]]
     for p in parts:
@@ -689,7 +687,7 @@ def build_post(f: Dict, d: Dict, per: Dict, got: Dict) -> Dict:
     # Threads: the same highlight in the main post, the rest in the replies (a quote too long for the main
     # post goes to the first reply, and the headline opens instead)
     topic = ai.topic_tag(config.HOUSE_THREADS_TOPIC)
-    foot = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
+    foot = ["", "\U0001f447 " + _TH_MORE] + ht.lead(got.get("hashtags"), topic, tags)
     main, rest = "\n".join([when, "", quote or got["headline"]] + foot), []
     if quote and ai._tlen(main) > ai._THREADS_MAX:
         main, rest = "\n".join([when, "", got["headline"]] + foot), [quote]

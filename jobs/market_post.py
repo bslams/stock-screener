@@ -40,6 +40,7 @@ from typing import Dict, List, Optional
 from urllib.parse import urlencode
 
 from . import ai_news as ai, config, fb_post, post_card
+from . import hashtags as ht
 
 _UP, _DOWN, _FLAT = "\U0001f7e2", "\U0001f534", "⚪"  # green / red / white circle
 _ICON = "\U0001f310"                    # globe: only in the date line (how a repeat is spotted)
@@ -400,10 +401,7 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
             publishers.append(h["publisher"])
     sources = "{}: {}".format(ai._TH_SOURCES, _TH_PRICES + (
         " · {} {}".format(_TH_NEWS, ", ".join(publishers[:4])) if publishers else ""))
-    tags = []
-    _tags(str(config.MARKETS_TAGS).split(), 6, tags)  # the series tags first (#ข่าวการลงทุน leads)
-    _tags(got.get("hashtags"), 1, tags)
-    _tags(got.get("hashtags_en"), 1, tags)
+    tags = ht.pick(config.MARKETS_TAGS, got.get("hashtags"), got.get("hashtags_en"))
     line = date_line(mode, as_of)
 
     # Facebook: blocks split by "." lines (Facebook drops plain empty lines)
@@ -423,7 +421,7 @@ def build_post(markets: Dict, mode: str, with_news: bool = True) -> Dict:
 
     # Threads: the main markets in the main post, each region in the replies
     topic = ai.topic_tag(config.MARKETS_THREADS_TOPIC)
-    tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
+    tail = ["", "\U0001f447 " + _TH_MORE] + ht.lead(got.get("hashtags"), topic, tags)
     head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
     quick = ["{} {} {}".format(_LABEL[k], _dot(_change(rows[k], mode)[0]), _change(rows[k], mode)[1])
              + (" · " + closed_note(rows[k], as_of, mode) if closed_note(rows[k], as_of, mode) else "")

@@ -668,8 +668,8 @@ Return JSON with only the "social" key, written in {lang} in the "social" style:
                expectations); no buy / sell or market-timing advice",
   "question": "one specific question that is easy to answer in a few words, about this finding or the
                reader's own experience; not about buying or selling",
-  "hashtags": ["#1 or #2 hashtags in {lang}, no spaces"],
-  "hashtags_en": ["#1 or #2 English hashtags, no spaces"]
+  "hashtags": ["2 or 3 hashtags in {lang} that people search or follow for this post's subject: the name of the person, central bank, asset, index, market or event in it (e.g. #ธนาคารกลางสหรัฐ #อัตราดอกเบี้ย #ทองคำ #วอร์เรนบัฟเฟตต์ #หุ้นอเมริกา), never a made-up phrase; no spaces"],
+  "hashtags_en": ["1 or 2 English hashtags of the same subject, the names people search (e.g. #Fed #Gold #WarrenBuffett #SP500); no spaces"]
 }}}}
 "insights": 4 or 5, each about something different, the deepest first: e.g. how stable the result is over
 time, the gap between the average and the typical case, the exceptions, the risk side, what would change it.

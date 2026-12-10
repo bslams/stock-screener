@@ -46,8 +46,8 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 from . import ai_news as ai, config, market_video as mv, video_post as vp
+from . import hashtags as ht
 from . import quote_post as qp
-from .movers_post import _tags
 
 WHO = "quote_video"
 _ICON = "\U0001f3ac"                                       # clapper board
@@ -211,10 +211,7 @@ def caption(parts: Dict, line: str) -> str:
     """The Reel / TikTok description: the Thai quote, the date line, who said it where,
     the English, disclaimer, hashtags (max 2,200 characters, TikTok's limit)."""
     q = parts["quote"]
-    tags = []
-    _tags(str(config.QUOTE_TAGS).split(), 6, tags)
-    _tags(parts.get("hashtags"), 1, tags)
-    _tags(parts.get("hashtags_en"), 1, tags)
+    tags = ht.pick(config.QUOTE_TAGS, parts.get("hashtags"), parts.get("hashtags_en"))
     lines = ["❝ {} ❞".format(q["th"]), line, "", qp.by_line(q), "\"{}\"".format(q["en"]),
              "", "⚠️ " + _TH_DISCLAIMER, " ".join(tags[:9])]
     return "\n".join(lines)[:2200]

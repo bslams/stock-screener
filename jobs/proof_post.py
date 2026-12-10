@@ -55,6 +55,7 @@ import pandas as pd
 import requests
 
 from . import ai_news as ai, config, fb_post, fetch_data, post_card
+from . import hashtags as ht
 from . import outlook_post as op
 
 WHO = "proof_post"
@@ -105,8 +106,8 @@ Return JSON with only the "social" key, written in {lang} in the "social" style:
                or market-timing advice",
   "question": "one specific question that is easy to answer in a few words, about this finding or the
                reader's own experience; not about buying or selling",
-  "hashtags": ["#1 or #2 hashtags in {lang}, no spaces"],
-  "hashtags_en": ["#1 or #2 English hashtags, no spaces"]
+  "hashtags": ["2 or 3 hashtags in {lang} that people search or follow for this post's subject: the name of the person, central bank, asset, index, market or event in it (e.g. #ธนาคารกลางสหรัฐ #อัตราดอกเบี้ย #ทองคำ #วอร์เรนบัฟเฟตต์ #หุ้นอเมริกา), never a made-up phrase; no spaces"],
+  "hashtags_en": ["1 or 2 English hashtags of the same subject, the names people search (e.g. #Fed #Gold #WarrenBuffett #SP500); no spaces"]
 }}}}
 "insights": 4 or 5, each about something different, the deepest first: e.g. average vs median, how
 many cases the result rests on, how it changed over time, the risk side, what would change the result.
@@ -3135,10 +3136,7 @@ def build_post(day: date, st: Dict, look: Optional[Dict] = None) -> Dict:
     line = look["line"]
     bullets = lambda xs: ["• " + x for x in xs]  # noqa: E731
     src = "{}: {}".format(ai._TH_SOURCES, st["source"])
-    tags = []
-    op._tags(str(look["tags"]).split(), 6, tags)
-    op._tags(got.get("hashtags"), 1, tags)
-    op._tags(got.get("hashtags_en"), 1, tags)
+    tags = ht.pick(look["tags"], got.get("hashtags"), got.get("hashtags_en"))
 
     deep = []
     for i, (t, b) in enumerate(insights):
@@ -3165,7 +3163,7 @@ def build_post(day: date, st: Dict, look: Optional[Dict] = None) -> Dict:
 
     # Threads: the hook and the short answer in the main post, the rest in the replies
     topic = ai.topic_tag(look["topic"])
-    tail = ["", "\U0001f447 " + look["more"]] + ([topic] if topic else tags[:1])
+    tail = ["", "\U0001f447 " + look["more"]] + ht.lead(got.get("hashtags"), topic, tags)
     head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
     main = "\n".join(head + ["✅ " + st["answer"]] + tail)
     if ai._tlen(main) > ai._THREADS_MAX:

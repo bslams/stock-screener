@@ -59,6 +59,7 @@ import pandas as pd
 import requests
 
 from . import ai_news as ai, config, fb_post, post_card, redis_store
+from . import hashtags as ht
 from . import concept_compare as cc
 from . import house_view_post as hv
 from . import outlook_post as op
@@ -146,8 +147,8 @@ DATA (this week's real numbers, background):
            one states it with its numbers"],
   "question": "one Thai question for discussion, answerable in a few words, about the reader's own understanding
                of the mechanism (how or why), never a fact to look up (a date, a level)",
-  "hashtags": ["1 or 2 Thai hashtags, no spaces"],
-  "hashtags_en": ["1 or 2 English hashtags, no spaces"]}}
+  "hashtags": ["2 or 3 hashtags in Thai that people search or follow for this post's subject: the name of the person, central bank, asset, index, market or event in it (e.g. #ธนาคารกลางสหรัฐ #อัตราดอกเบี้ย #ทองคำ #วอร์เรนบัฟเฟตต์ #หุ้นอเมริกา), never a made-up phrase; no spaces"],
+  "hashtags_en": ["1 or 2 English hashtags of the same subject, the names people search (e.g. #Fed #Gold #WarrenBuffett #SP500); no spaces"]}}
 Numbers: use only numbers that appear in DATA, COMPARISON or WHY THIS WEEK, copied exactly (same rounding, same
 sign), or round example numbers in "example" when DATA is empty; never compute a number of your own; no
 forecasts, no targets. Never write a date as YYYY-MM-DD (the DATA's dates only show how fresh it is). Read
@@ -638,10 +639,7 @@ def build_post(c: Dict, why: List[str], th: List[str], got: Dict, day: date, liv
         parts.append([_TH_WATCH] + bullets(got["watch"]))
     src = "{}: {} ({})".format(ai._TH_SOURCES, _TH_SRC, ai.th_date(day))
     end = [_TH_FOLLOW, "⚠️ " + op._TH_DISCLAIMER] + ([src] if live else [])
-    tags = []
-    op._tags(str(config.CONCEPT_TAGS).split(), 6, tags)
-    op._tags(got.get("hashtags"), 1, tags)
-    op._tags(got.get("hashtags_en"), 1, tags)
+    tags = ht.pick(config.CONCEPT_TAGS, got.get("hashtags"), got.get("hashtags_en"))
 
     fb = [line, ai._SEP] + head
     for p in parts:
@@ -653,7 +651,7 @@ def build_post(c: Dict, why: List[str], th: List[str], got: Dict, day: date, liv
         fb += [ai._SEP, " ".join(tags)]
 
     topic = ai.topic_tag(config.CONCEPT_THREADS_TOPIC)
-    main = ai._cut("\n".join([line, ""] + head + ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])),
+    main = ai._cut("\n".join([line, ""] + head + ["", "\U0001f447 " + _TH_MORE] + ht.lead(got.get("hashtags"), topic, tags)),
                    ai._THREADS_MAX)
     blocks = hv._fill([x for p in parts for x in p])
     last = "\n".join((["\U0001f4ac " + got["question"], ""] if got.get("question") else []) + end)

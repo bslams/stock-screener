@@ -155,6 +155,9 @@ THREADS_USER_ID = _get("THREADS_USER_ID", "me")
 THREADS_ACCESS_TOKEN = _get("THREADS_ACCESS_TOKEN", "")
 # Topic tag of every Threads post (Threads turns one hashtag into a topic; Thai for "investment news")
 THREADS_TOPIC = _get("THREADS_TOPIC", "ข่าวการลงทุน")
+# Broad investing hashtags with a large audience, after the post's own subject tags and before the
+# series' (jobs/hashtags.py). Each series' *_TAGS: its own 2 (only the first 2 are used).
+BROAD_TAGS = _get("BROAD_TAGS", "#หุ้น #การลงทุน")
 # TikTok posting of the market video (jobs/tiktok_post.py, used by jobs/video_post.py).
 # The app's key / secret, and the first token pair of the account (from its one-time
 # authorization); later tokens are refreshed and kept in Upstash Redis. Unset = skipped.
@@ -228,20 +231,20 @@ MOVERS_THREADS_TOPIC = _get("MOVERS_THREADS_TOPIC", "หุ้นอเมริ
 # Thai time via QStash): data/markets.json, daily (1D) and after Friday weekly (1W).
 MARKETS_SERIES = _get("MARKETS_SERIES", "สรุปตลาดโลก")  # Thai for "world market summary"
 MARKETS_WEEKLY_SERIES = _get("MARKETS_WEEKLY_SERIES", "สรุปตลาดโลกประจำสัปดาห์")  # "... of the week"
-MARKETS_TAGS = _get("MARKETS_TAGS", "#ข่าวการลงทุน #ตลาดหุ้นโลก #หุ้น #SP500 #GlobalMarkets #Investment")
+MARKETS_TAGS = _get("MARKETS_TAGS", "#ข่าวการลงทุน #ตลาดหุ้นโลก")
 MARKETS_THREADS_TOPIC = _get("MARKETS_THREADS_TOPIC", "ตลาดหุ้นโลก")  # Thai for "world stock markets"
 # Week-ahead outlook post (jobs/outlook_post.py; .github/workflows/outlook_post.yml, Sunday 19:00
 # Thai time via QStash): next week's economic calendar (Forex Factory + jobs/th_calendar.json),
 # big S&P 500 earnings (screener.json) and where the main markets stand (markets.json).
 OUTLOOK_SERIES = _get("OUTLOOK_SERIES", "จับตาสัปดาห์หน้า")  # Thai for "watch next week"
-OUTLOOK_TAGS = _get("OUTLOOK_TAGS", "#ข่าวการลงทุน #ปฏิทินเศรษฐกิจ #ตลาดหุ้นโลก #หุ้น #EconomicCalendar #Investment")
+OUTLOOK_TAGS = _get("OUTLOOK_TAGS", "#ข่าวการลงทุน #ปฏิทินเศรษฐกิจ")
 OUTLOOK_THREADS_TOPIC = _get("OUTLOOK_THREADS_TOPIC", "ปฏิทินเศรษฐกิจ")  # Thai for "economic calendar"
 OUTLOOK_EVENTS = _get_int("OUTLOOK_EVENTS", 8)      # economic events at most (holidays not counted)
 OUTLOOK_EARNINGS = _get_int("OUTLOOK_EARNINGS", 8)  # companies at most (largest revenue first)
 FOREX_FACTORY_URL = _get("FOREX_FACTORY_URL", "https://nfs.faireconomy.media/ff_calendar_thisweek.json")
 TH_CALENDAR_JSON = REPO_ROOT / "jobs" / "th_calendar.json"
 TONIGHT_SERIES = _get("TONIGHT_SERIES", "ปัจจัยที่ต้องติดตามคืนนี้")  # Thai for "what to watch tonight"
-TONIGHT_TAGS = _get("TONIGHT_TAGS", "#ข่าวการลงทุน #ปฏิทินเศรษฐกิจ #หุ้นอเมริกา #หุ้น #EconomicCalendar #USStocks")
+TONIGHT_TAGS = _get("TONIGHT_TAGS", "#ข่าวการลงทุน #หุ้นอเมริกา")
 TONIGHT_THREADS_TOPIC = _get("TONIGHT_THREADS_TOPIC", "หุ้นอเมริกา")  # Thai for "US stocks"
 TONIGHT_EVENTS = _get_int("TONIGHT_EVENTS", 6)      # economic events at most (a US holiday not counted)
 TONIGHT_EARNINGS = _get_int("TONIGHT_EARNINGS", 6)  # companies at most (largest revenue first)
@@ -345,23 +348,23 @@ RESULTS_HOURS = _get_int("RESULTS_HOURS", 36)       # how far back a report coun
 # "results are out", "earnings report", "stock deep dive", "investment news"
 RESULTS_TAGS = _get("RESULTS_TAGS", "#งบออกแล้ว #ประกาศงบ #เจาะหุ้น #ข่าวการลงทุน")
 HEALTH_SERIES = _get("HEALTH_SERIES", "เช็กสุขภาพตลาดหุ้นสหรัฐฯ")  # Thai for "US stock market health check"
-HEALTH_TAGS = _get("HEALTH_TAGS", "#เช็กสุขภาพตลาด #หุ้นอเมริกา #SP500 #ความรู้การลงทุน #StockMarket")
+HEALTH_TAGS = _get("HEALTH_TAGS", "#หุ้นอเมริกา #SP500")
 
 # Weekly "proof by numbers" post (jobs/proof_post.py; .github/workflows/proof_post.yml, Sunday
 # 08:30 Thai time via QStash): one market belief tested with Yahoo Finance history. Right
 # after the post, the same run tells that study as a short video (jobs/proof_video.py).
 PROOF_SERIES = _get("PROOF_SERIES", "บทเรียนจากสถิติในตลาดหุ้นที่ผ่านมา")  # Thai for "lessons from past market statistics"
-PROOF_TAGS = _get("PROOF_TAGS", "#บทเรียนจากสถิติ #ความรู้การลงทุน #หุ้นอเมริกา #SP500 #Investing #MarketHistory")
+PROOF_TAGS = _get("PROOF_TAGS", "#ความรู้การลงทุน #หุ้นอเมริกา")
 PROOF_THREADS_TOPIC = _get("PROOF_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
 # On-demand question post (jobs/ask_post.py; .github/workflows/ask_post.yml, run by hand with the
 # question): an investor question answered with Yahoo Finance history.
 ASK_SERIES = _get("ASK_SERIES", "ไขข้อสงสัยการลงทุนด้วยข้อมูลจริง")  # Thai for "investing questions answered with real data"
-ASK_TAGS = _get("ASK_TAGS", "#ไขข้อสงสัยการลงทุน #ความรู้การลงทุน #วิเคราะห์ด้วยข้อมูล #Investing #MarketData")
+ASK_TAGS = _get("ASK_TAGS", "#ความรู้การลงทุน #ไขข้อสงสัยการลงทุน")
 ASK_THREADS_TOPIC = _get("ASK_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
 # Investor quote post (jobs/quote_post.py; .github/workflows/quote_post.yml, Wednesday and Saturday 11:45 Thai time
 # via QStash, or run by hand with a quote): one investor quote explained (role models' writing, or jobs/quotes.json).
 QUOTE_SERIES = _get("QUOTE_SERIES", "คำคมนักลงทุน")  # Thai for "investor quotes"
-QUOTE_TAGS = _get("QUOTE_TAGS", "#คำคมนักลงทุน #แนวคิดการลงทุน #ความรู้การลงทุน #Investing #InvestorQuotes")
+QUOTE_TAGS = _get("QUOTE_TAGS", "#คำคมนักลงทุน #แนวคิดการลงทุน")
 QUOTE_THREADS_TOPIC = _get("QUOTE_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
 # the quote post's video (jobs/quote_video.py): its voice speed (empty: VIDEO_TTS_SPEED, default 1.5)
 QUOTE_VIDEO_SPEED = _get("QUOTE_VIDEO_SPEED", "")
@@ -370,7 +373,7 @@ QUOTE_PEOPLE_JSON = REPO_ROOT / "jobs" / "quote_people.json"  # role models quot
 # Big firms' market outlooks summed up in Thai (jobs/house_view_post.py; .github/workflows/house_view_post.yml,
 # Tuesday and Friday via QStash): a new year-ahead / mid-year / quarterly outlook of jobs/house_views.json.
 HOUSE_SERIES = _get("HOUSE_SERIES", "มุมมองตลาดจากสถาบันการเงินระดับโลก")  # Thai for "market views of global financial firms"
-HOUSE_TAGS = _get("HOUSE_TAGS", "#มุมมองตลาด #สรุปบทวิเคราะห์ #ตลาดหุ้นโลก #MarketOutlook #Investing")
+HOUSE_TAGS = _get("HOUSE_TAGS", "#มุมมองตลาด #ตลาดหุ้นโลก")
 HOUSE_THREADS_TOPIC = _get("HOUSE_THREADS_TOPIC", "มุมมองการลงทุน")  # Thai for "investment views"
 HOUSE_VIEWS_JSON = REPO_ROOT / "jobs" / "house_views.json"
 # the house view post's video (jobs/house_view_video.py): its voice speed (empty: VIDEO_TTS_SPEED, default 1.5)
@@ -378,7 +381,7 @@ HOUSE_VIDEO_SPEED = _get("HOUSE_VIDEO_SPEED", "")
 # Investing concept of the week (jobs/concept_post.py; .github/workflows/concept_post.yml, Thursday 11:45 via
 # QStash): how one market mechanism works, picked by the week's market moves, calendar and news (jobs/concepts.json).
 CONCEPT_SERIES = _get("CONCEPT_SERIES", "ความรู้การลงทุนประจำสัปดาห์")  # Thai for "investing knowledge of the week"
-CONCEPT_TAGS = _get("CONCEPT_TAGS", "#ความรู้การลงทุน #กลไกตลาด #เศรษฐกิจการเงิน #InvestingBasics #Investing")
+CONCEPT_TAGS = _get("CONCEPT_TAGS", "#ความรู้การลงทุน #ความรู้การเงิน")
 CONCEPT_THREADS_TOPIC = _get("CONCEPT_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
 CONCEPT_VIDEO_SPEED = _get("CONCEPT_VIDEO_SPEED", "")  # empty: VIDEO_TTS_SPEED, default 1.5
 CONCEPTS_JSON = REPO_ROOT / "jobs" / "concepts.json"

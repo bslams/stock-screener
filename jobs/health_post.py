@@ -32,6 +32,7 @@ from datetime import date, datetime, timedelta
 from typing import Dict, List, Optional
 
 from . import ai_news as ai, config, fb_post, post_card
+from . import hashtags as ht
 from . import outlook_post as op, stock_post as sp
 from .proof_post import _NUM, _bars, _numbers_ok
 
@@ -66,8 +67,8 @@ by code and are correct. Return JSON with only the "social" key, written in {lan
               1-year range). Describe only: higher / lower, more / fewer, wider / narrower."],
   "question": "one specific question that is easy to answer in a few words, about the reader's own
                view or experience; not about buying or selling",
-  "hashtags": ["#1 or #2 hashtags in {lang}, no spaces"],
-  "hashtags_en": ["#1 or #2 English hashtags, no spaces"]
+  "hashtags": ["2 or 3 hashtags in {lang} that people search or follow for this post's subject: the name of the person, central bank, asset, index, market or event in it (e.g. #ธนาคารกลางสหรัฐ #อัตราดอกเบี้ย #ทองคำ #วอร์เรนบัฟเฟตต์ #หุ้นอเมริกา), never a made-up phrase; no spaces"],
+  "hashtags_en": ["1 or 2 English hashtags of the same subject, the names people search (e.g. #Fed #Gold #WarrenBuffett #SP500); no spaces"]
 }}}}
 Facts only: no forecast of what happens next, no buy / sell / hold, no advice, no "opportunity",
 no "should", no "strong" / "weak" judgements of the market. Numbers: only ones below, written the
@@ -243,10 +244,7 @@ def build_health(day: date, h: Dict, with_ai: bool = True) -> Dict:
     b = h["breadth"]
     hook = got.get("hook") or "หุ้นใน S&P 500 {} อยู่เหนือเส้นเฉลี่ย 200 วัน".format(_pc(b["now"]["pct"], sign=False))
     line = health_line(day)
-    tags = []
-    op._tags(str(config.HEALTH_TAGS).split(), 5, tags)
-    op._tags(got.get("hashtags"), 1, tags)
-    op._tags(got.get("hashtags_en"), 1, tags)
+    tags = ht.pick(config.HEALTH_TAGS, got.get("hashtags"), got.get("hashtags_en"))
     sections = [(_TH_BREADTH, lines["breadth"]), (_TH_INDEX, lines["index"]), (_TH_STOCKS, lines["stocks"])]
     if got.get("points"):
         sections.append((_TH_POINTS, ["{} {}".format(ai._NUM_EMOJI[i], p) for i, p in enumerate(got["points"])]))
@@ -264,7 +262,7 @@ def build_health(day: date, h: Dict, with_ai: bool = True) -> Dict:
 
     topic = ai.topic_tag(config.PROOF_THREADS_TOPIC)   # "investing knowledge"
     head = [_ICON + " " + hook] + ([got["subhook"]] if got.get("subhook") else []) + ["", line, ""]
-    tail = ["", "\U0001f447 " + (_TH_MORE_AI if got.get("points") else _TH_MORE)] + ([topic] if topic else [])
+    tail = ["", "\U0001f447 " + (_TH_MORE_AI if got.get("points") else _TH_MORE)] + ht.lead(got.get("hashtags"), topic, tags)
     first = list(lines["breadth"])
     while first and ai._tlen("\n".join(head + first + tail)) > ai._THREADS_MAX:
         first.pop()

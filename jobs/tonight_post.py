@@ -37,6 +37,7 @@ from datetime import date, datetime, timedelta
 from typing import Dict, List, Optional
 
 from . import ai_news as ai, config, fb_post
+from . import hashtags as ht
 from . import market_post as mp
 from . import outlook_post as op
 from .movers_post import _short_name
@@ -72,8 +73,8 @@ reporting today. Return JSON with only the "social" key, written in {lang} in th
                        usually moves; general knowledge only, no forecast of the result"}}],
   "question": "one specific question that is easy to answer in a few words, asking which event or
                company readers watch tonight or what they expect; not about buying or selling",
-  "hashtags": ["#1 or #2 hashtags in {lang}, no spaces"],
-  "hashtags_en": ["#1 or #2 English hashtags, no spaces, e.g. #CPI #Fed #Earnings"]
+  "hashtags": ["2 or 3 hashtags in {lang} that people search or follow for this post's subject: the name of the person, central bank, asset, index, market or event in it (e.g. #ธนาคารกลางสหรัฐ #อัตราดอกเบี้ย #ทองคำ #วอร์เรนบัฟเฟตต์ #หุ้นอเมริกา), never a made-up phrase; no spaces"],
+  "hashtags_en": ["1 or 2 English hashtags of the same subject, the names people search (e.g. #Fed #Gold #WarrenBuffett #SP500); no spaces"]
 }}}}
 "events": every event listed below (holidays too: "why" is "" for a holiday), same ids.
 Don't invent numbers: the only numbers allowed are the forecast / previous values given below
@@ -182,10 +183,7 @@ def build_post(day: date, events: List[Dict], earn: List[Dict], us: List[str],
         ["* " + op._TH_EST] if any(x["estimate"] for x in earn) else [])
     us_title = _TH_US + (" ({})".format(op._th_day(session)) if session else "")
 
-    tags = []
-    op._tags(str(config.TONIGHT_TAGS).split(), 6, tags)  # the series tags first (#ข่าวการลงทุน leads)
-    op._tags(got.get("hashtags"), 1, tags)
-    op._tags(got.get("hashtags_en"), 1, tags)
+    tags = ht.pick(config.TONIGHT_TAGS, got.get("hashtags"), got.get("hashtags_en"))
     line = date_line(day)
     src = "{}: {}".format(ai._TH_SOURCES, " · ".join(
         ([op._TH_SRC_CAL] if events else []) + ([op._TH_SRC_EARN] if earn else [])
@@ -206,7 +204,7 @@ def build_post(day: date, events: List[Dict], earn: List[Dict], us: List[str],
 
     # Threads: hook + the top events (and earnings) in the main post, the details in the replies
     topic = ai.topic_tag(config.TONIGHT_THREADS_TOPIC)
-    tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
+    tail = ["", "\U0001f447 " + _TH_MORE] + ht.lead(got.get("hashtags"), topic, tags)
     head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
     ranked = sorted(ev_short, key=lambda x: (op._key(x[0]), x[0]["impact"] != "High",
                                              x[0]["country"] != "USD", x[0]["sort"]))[:4]
