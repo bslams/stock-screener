@@ -116,6 +116,7 @@ Return JSON:
 - "say" is read aloud: natural spoken {lang}, linking words between the parts so it sounds like
   one story. Numbers as digits, but units as words: "เปอร์เซ็นต์" not "%", "ดอลลาร์" not "$".
 - "screen" is that part's line on screen: max ~45 letters, its key fact or number, no full stop.
+- The hook's "screen" is shown big in the video's first 2 seconds: max ~30 letters, built around its most striking number (e.g. "Bitcoin กลับเหนือ 48,000 ดอลลาร์"), a fact, not a question.
 - All "say" texts together: about {letters} letters.
 - company / ticker: when the story is mainly about one listed company, its name as written in
   FACTS and its Yahoo Finance ticker (e.g. NVDA, 7203.T, PTT.BK); else empty strings.
@@ -310,11 +311,8 @@ def _page(slide: Dict, parts: Dict, i: int, n: int) -> str:
                 '<div class="outro">{}<div class="t">{}</div><div class="s">{}</div></div>'
                 '</body></html>').format(css, logo, _TH_FOLLOW, _TH_FOLLOW_SUB)
     src = "{}: {}".format(_TH_SOURCE, parts["source"]["publisher"])
-    if slide["kind"] == "hook":
-        body = ('<div class="pill">{}</div><div class="date">{}</div><div class="hook">{}</div>'
-                '<div class="sub">{}</div><div class="src">{}</div>').format(
-            e(series(parts)), e(ai.th_date(parts["date"])), e(slide["say"]),
-            e(parts["headline"]) if parts["headline"] != slide["say"] else "", e(src))
+    if slide["kind"] == "hook":   # the first 2 seconds: the key fact big (the source is on the end slide)
+        body = mv.hook_html(series(parts), slide.get("screen"), slide["say"])
     elif slide["kind"] == "end":
         body = '<div class="end">{}</div><div class="small">{}<br>{}</div>'.format(
             e(_TH_FOLLOW_SUB), e(_TH_DISCLAIMER), e(src))

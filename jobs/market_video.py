@@ -368,7 +368,44 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
 .wrap.mid{justify-content:center}
 .cta{margin-top:70px;font-size:40px;font-weight:600}
 .small{font-size:28px;color:#9fb4e6;margin-top:14px;line-height:1.4}
+.num{color:#ffd43b}
+.hk{font-weight:700;line-height:1.16;margin-top:40px;text-wrap:balance}
+.hk-say{font-size:44px;line-height:1.4;color:#c6d3f5;margin-top:36px}
+.hk-small{font-size:32px;line-height:1.35;color:#9fb4e6;margin-top:30px}
 """
+
+
+# a number as the eye should catch it: "48,000", "-3.2%", "$1.5" (not "S&P 500", "Q4")
+_HOOK_NUM = re.compile(r"(?<![A-Za-z\d])[+\-−]?\$?\d[\d,]*(?:\.\d+)?(?:\s?(?:%|เปอร์เซ็นต์|เท่า))?")
+
+
+def mark_numbers(text: str) -> str:
+    """`text` as HTML with its numbers in the highlight colour (class "num")."""
+    out, last = [], 0
+    for m in _HOOK_NUM.finditer(text or ""):
+        if re.search(r"S&P\s?$", text[max(0, m.start() - 5):m.start()]):
+            continue   # "S&P 500" is a name, not a number
+        out += [html.escape(text[last:m.start()]), '<span class="num">{}</span>'.format(html.escape(m.group()))]
+        last = m.end()
+    return "".join(out) + html.escape((text or "")[last:])
+
+
+def hook_html(pill: str, screen: str, say: str, small: str = "") -> str:
+    """The first slide of a short video, made to be caught in its first 2 seconds: the
+    series pill, the short screen line big with its numbers highlighted, then the spoken
+    sentence smaller (without a screen line, the spoken sentence is the big line) and an
+    optional small line. Nothing else (date, source: the end slide shows the source)."""
+    screen, say = (screen or "").strip(), (say or "").strip()
+    big = screen or say
+    n = len(re.sub(r"\s", "", big))
+    size = ("128px" if n <= 20 else "112px" if n <= 32 else "100px" if n <= 45 else "88px" if n <= 70 else "76px")
+    out = '<div class="pill">{}</div><div class="hk" style="font-size:{}">{}</div>'.format(
+        html.escape(pill), size, mark_numbers(big))
+    if screen and say:
+        out += '<div class="hk-say">{}</div>'.format(html.escape(say))
+    if small:
+        out += '<div class="hk-small">{}</div>'.format(html.escape(small))
+    return out
 
 
 def _chg_html(r: Dict, mode: str) -> str:
@@ -394,7 +431,7 @@ def _page(slide: Dict, parts: Dict, i: int, n: int) -> str:
         series = config.MARKETS_WEEKLY_SERIES if mode == "weekly" else config.MARKETS_SERIES
         body = ('<div class="pill">{}</div><div class="date">{}</div><div class="hook">{}</div>'
                 '{}<div class="tiles">{}</div>').format(
-            e(series), e(parts["date_line"].split("|", 1)[-1].strip()), e(slide["hook"]),
+            e(series), e(parts["date_line"].split("|", 1)[-1].strip()), mark_numbers(slide["hook"]),
             '<div class="sub">{}</div>'.format(e(slide["subhook"])) if slide["subhook"] else "", tiles)
     elif slide["kind"] == "region":
         reg = slide["region"]

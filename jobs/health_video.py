@@ -29,7 +29,6 @@ Usage:
     python -m jobs.health_video --no-voice --no-ai --dry-run
 """
 import argparse
-import html
 import sys
 from datetime import date, datetime
 from pathlib import Path
@@ -74,6 +73,7 @@ correct; everything you may say is in them. Return JSON:
 - "say" is read aloud: natural spoken {lang}, linking words between the parts so it sounds like
   one story. Numbers as digits, but units as words: "เปอร์เซ็นต์" not "%".
 - "screen" is that part's line on screen: max ~45 letters, its key fact or number, no full stop.
+- The hook's "screen" is shown big in the video's first 2 seconds: max ~30 letters, built around its most striking number (e.g. "Bitcoin กลับเหนือ 48,000 ดอลลาร์"), a fact, not a question.
 - All "say" texts together: about {letters} letters.
 Only numbers written below, written the same way (same rounding). Facts only: no forecast of what
 happens next, no buy / sell / hold, no advice, no "strong" / "weak" judgements of the market.
@@ -104,7 +104,9 @@ def _own(h: Dict) -> Dict[str, Tuple[str, str]]:
     past = [("สัปดาห์ก่อน", b["week"]), ("เดือนก่อน", b["month"])]          # "a week / a month ago"
     br = " ".join("{} {}".format(t, _say_pc(p["pct"])) for t, p in past if p)
     br += " ส่วนช่วง 1 ปีที่ผ่านมา ต่ำสุด {} สูงสุด {}".format(_say_pc(b["lo"]["pct"]), _say_pc(b["hi"]["pct"]))
-    out = {"hook": (hook, ""), "breadth": (br.strip(), "เหนือเส้นเฉลี่ย 200 วัน {}".format(hp._pc(now, sign=False)))}
+    # the hook's screen line: the level, big ("<x> of S&P 500 stocks above the 200-day line")
+    hook_screen = "{} ของหุ้น S&P 500 อยู่เหนือเส้น 200 วัน".format(hp._pc(now, sign=False))
+    out = {"hook": (hook, hook_screen), "breadth": (br.strip(), "เหนือเส้นเฉลี่ย 200 วัน {}".format(hp._pc(now, sign=False)))}
     ix, ix_screen = [], ""
     if isinstance(us.get("close"), (int, float)):
         ix.append("ดัชนี S&P 500 ปิดที่ {:,.2f} จุด".format(us["close"]))
@@ -168,11 +170,9 @@ def make(day: date, h: Dict, out: Path, with_voice: bool = True, with_ai: bool =
             next((b for b in parts if b["kind"] != "hook"), None)
         if target:
             target["card"] = card
-    e = html.escape
     src = "{}: {}".format(ai._TH_SOURCES, hp._TH_SRC)
-    hook_body = ('<div class="pill">{}</div><div class="date">{}</div><div class="hook">{}</div>'
-                 '<div class="sub">{}</div><div class="src">{}</div>').format(
-        e(config.HEALTH_SERIES), e(ai.th_date(day)), e(parts[0]["say"]), e(hp._TH_HEADLINE), e(src))
+    # the first 2 seconds: the key level big (the source is on the end slide)
+    hook_body = sv.mv.hook_html(config.HEALTH_SERIES, parts[0].get("screen"), parts[0]["say"])
     got = sv.make(parts, _TH_END_SAY, _DROP,
                   lambda s, i, n: sv.page(s, i, n, _TH_HEAD, hook_body, _TH_FOLLOW_SUB, src),
                   out, WHO, MAX_LETTERS, with_voice, keep_slides)

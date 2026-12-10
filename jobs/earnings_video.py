@@ -31,7 +31,6 @@ Usage:
     python -m jobs.earnings_video --date 2026-12-09 --no-voice --no-ai --dry-run
 """
 import argparse
-import html
 import sys
 from datetime import date, datetime
 from pathlib import Path
@@ -78,6 +77,7 @@ everything you may say is in it. Return JSON:
   one story. Numbers as digits, but units as words: "เปอร์เซ็นต์" not "%", "ดอลลาร์" not "$",
   "พันล้านดอลลาร์" not "B". Dates with the month's full Thai name.
 - "screen" is that part's line on screen: max ~45 letters, its key fact or number, no full stop.
+- The hook's "screen" is shown big in the video's first 2 seconds: max ~30 letters, built around its most striking number (e.g. "Bitcoin กลับเหนือ 48,000 ดอลลาร์"), a fact, not a question.
 - All "say" texts together: about {letters} letters.
 Only numbers written in the data, written the same way (same rounding). No forecast, no buy /
 sell, no advice, no price target. Keep tickers and "EPS" / "P/E" in English. No emoji, hashtags,
@@ -215,13 +215,11 @@ def make(f: Dict, nxt: Dict, out: Path, with_voice: bool = True, with_ai: bool =
             next((b for b in parts if b["kind"] != "hook"), None)
         if target:
             target["card"] = card
-    e = html.escape
     sector = sp._SECTOR_TH.get(f["sector"], f["sector"])
     src = "{}: Yahoo Finance".format(ai._TH_SOURCES)
-    hook_body = ('<div class="pill">{}</div><div class="date">{}</div><div class="hook">{}</div>'
-                 '<div class="sub">{}</div><div class="src">{}</div>').format(
-        e(config.EARNINGS_SERIES), e("{} {}".format(sp._TH_REPORT, ai.th_date(nxt["date"]))),
-        e(parts[0]["say"]), e(" · ".join(x for x in (f["name"], sector) if x)), e(src))
+    # the first 2 seconds: the key fact big, the report day small (the source is on the end slide)
+    hook_body = sv.mv.hook_html(config.EARNINGS_SERIES, parts[0].get("screen"), parts[0]["say"], " · ".join(
+        x for x in ("{} {}".format(sp._TH_REPORT, ai.th_date(nxt["date"])), f["name"], sector) if x))
     got = sv.make(parts, _TH_END_SAY, _DROP,
                   lambda s, i, n: sv.page(s, i, n, _TH_HEAD, hook_body, _TH_FOLLOW_SUB, src),
                   out, WHO, MAX_LETTERS, with_voice, keep_slides)

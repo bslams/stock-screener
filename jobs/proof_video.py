@@ -87,6 +87,7 @@ is in it. Return JSON:
 - "say" is read aloud: natural spoken {lang}, linking words between the parts so it sounds like
   one story. Numbers as digits, but units as words: "เปอร์เซ็นต์" not "%".
 - "screen" is that part's line on screen: max ~45 letters, its key fact or number, no full stop.
+- The hook's "screen" is shown big in the video's first 2 seconds: max ~30 letters, built around its most striking number (e.g. "Bitcoin กลับเหนือ 48,000 ดอลลาร์"), a fact, not a question.
 - All "say" texts together: about {letters} letters.
 Only numbers written in the study, written the same way (same rounding); the years shown may be
 used too. Past results in the past tense. No forecast, no buy / sell, no advice, no market timing.
@@ -216,11 +217,10 @@ def _page(slide: Dict, st: Dict, i: int, n: int) -> str:
                 '</body></html>').format(css, logo, mv._TH_FOLLOW, _TH_FOLLOW_SUB)
     src = "{}: {}".format(ai._TH_SOURCES, st["source"])
     mid = True
-    if slide["kind"] == "hook":
-        body = ('<div class="pill">{}</div><div class="date">{}</div><div class="hook">{}</div>'
-                '<div class="sub">{}</div><div class="src">{}</div>').format(
-            e(_TH_PILL), e(config.PROOF_SERIES), e(slide["say"]),
-            e(st["question"]) if st["question"] not in slide["say"] else "", e(src))
+    if slide["kind"] == "hook":   # the first 2 seconds: the finding big (the source is on the end slide)
+        shown = "{} {}".format(slide.get("screen") or "", slide["say"])
+        body = mv.hook_html(_TH_PILL, slide.get("screen"), slide["say"],
+                            st["question"] if st["question"] not in shown else "")
     elif slide["kind"] == "end":
         body = '<div class="end">{}</div><div class="small">{}<br>{}</div>'.format(
             e(_TH_FOLLOW_SUB), e(op._TH_DISCLAIMER), e(src))
