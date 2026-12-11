@@ -125,7 +125,9 @@ A **Vercel deploy hook** redeploys the site after the data refreshes.
 ## Configuration and secrets
 
 - **Local runs:** `.env`, auto-loaded by `jobs/config.py`. See `.env.example` for the template.
-- **CI:** GitHub Actions secrets, including `GEMINI_API_KEY`, `FACEBOOK_*`, `THREADS_*`, `YOUTUBE_*`, `TIKTOK_*`, `UPSTASH_REDIS_*`, `SMTP_*`, `ETORO_*`, `PIXABAY_API_KEY`, and `VERCEL_DEPLOY_HOOK`.
+- **CI:** GitHub Actions secrets, including `GEMINI_API_KEY` (and the optional backup
+  `GEMINI_API_KEY_2`, from a second Google account: a request the first key's quota refuses
+  goes again with it), `FACEBOOK_*`, `THREADS_*`, `YOUTUBE_*`, `TIKTOK_*`, `UPSTASH_REDIS_*`, `SMTP_*`, `ETORO_*`, `PIXABAY_API_KEY`, and `VERCEL_DEPLOY_HOOK`.
 
 ## Dev tooling
 

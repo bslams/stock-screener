@@ -162,6 +162,34 @@ def fetch_article(url: str) -> Dict:
 
 # ---- Gemini ------------------------------------------------------------------
 
+# per model, the keys whose day's quota ran out in this run (HTTP 429 per day): not asked again
+_SPENT_KEYS: Dict[str, set] = {}
+
+
+def gemini_post(key: str, model: str, body: Dict, timeout: int) -> requests.Response:
+    """POST `body` to `model`'s generateContent with `key`; when that key's quota refuses it
+    (HTTP 429), the same request with the backup key (config.GEMINI_API_KEY_2: a second
+    Google account's project, its own quota). A key whose day's quota ran out for this
+    model is skipped for the rest of the run. The last answer (a 429 when every key is
+    refused); a network error raises, as requests does."""
+    keys = list(dict.fromkeys(k for k in (key, config.GEMINI_API_KEY_2) if k))
+    spent = _SPENT_KEYS.setdefault(model, set())
+    todo = [k for k in keys if k not in spent] or keys[-1:]
+    r = None
+    for n, k in enumerate(todo):
+        r = requests.post("{}/models/{}:generateContent".format(GEMINI_URL, model),
+                          headers={"x-goog-api-key": k, "Content-Type": "application/json"},
+                          json=body, timeout=timeout)
+        if r.status_code != 429:
+            return r
+        if "PerDay" in r.text:
+            spent.add(k)
+        if n + 1 < len(todo):
+            print("[gemini] {}: key {} refused (quota); trying key {}".format(
+                model, keys.index(k) + 1, keys.index(todo[n + 1]) + 1))
+    return r
+
+
 def _pick_model(key: str) -> Optional[str]:
     """Newest general 'flash' model this key can use (when the configured one
     has been retired)."""
@@ -207,9 +235,7 @@ def _generate(key: str, model: str, prompt: str) -> Dict:
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
     }
-    r = requests.post("{}/models/{}:generateContent".format(GEMINI_URL, model),
-                      headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-                      json=body, timeout=120)
+    r = gemini_post(key, model, body, 120)
     if r.status_code != 200:
         raise RuntimeError("HTTP {}: {}".format(r.status_code, r.text[:300]))
     cand = (r.json().get("candidates") or [{}])[0]

@@ -372,11 +372,30 @@ def bad_numbers(text: str, allowed: set) -> List[str]:
     return bad
 
 
+_THAI = re.compile("[\u0e00-\u0e7f]")
+
+
+def _phrases(say: str) -> List[str]:
+    """The narration's space-separated phrases, a word without Thai letters (a number, an
+    English name: Thai sets them off with spaces inside a clause) joined with the words on
+    both sides ("ยาวนานเกือบ 40 ปี", "ดัชนี S&P 500 ขึ้นมา 23 เปอร์เซ็นต์"): leaving one
+    out then leaves no "เกือบ ปี" or a stray "ดัชนี"."""
+    out, glue = [], False
+    for tok in say.split(" "):
+        bare = bool(tok) and not _THAI.search(tok)
+        if out and (glue or bare):
+            out[-1] += " " + tok
+        else:
+            out.append(tok)
+        glue = bare
+    return out
+
+
 def check_say(say: str, allowed: set) -> str:
-    """The narration without the phrases (space-separated) that have a number not
-    in the facts or data."""
+    """The narration without the phrases (space-separated; a number or English word goes
+    with its neighbours, _phrases) that have a number not in the facts or data."""
     keep = []
-    for phrase in say.split(" "):
+    for phrase in _phrases(say):
         bad = bad_numbers(phrase, allowed)
         if bad:
             _log("left out (number {} not in the facts): {}".format(", ".join(bad), phrase[:80]))
@@ -460,9 +479,7 @@ def _gemini(prompt: str) -> Tuple[Optional[Dict], Optional[str]]:
     for model in ai._model_chain(key):
         for attempt in range(2):
             try:
-                r = requests.post("{}/models/{}:generateContent".format(ai.GEMINI_URL, model),
-                                  headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-                                  json=body, timeout=300)
+                r = ai.gemini_post(key, model, body, 300)   # the backup key when the first is out
                 if r.status_code != 200:
                     raise RuntimeError("HTTP {}: {}".format(r.status_code, " ".join(r.text.split())[:200]))
                 cand = (r.json().get("candidates") or [{}])[0]
@@ -1378,9 +1395,56 @@ def bg_chart(data: Dict) -> str:
         "font-family:K;paint-order:stroke;stroke:#050d22;stroke-width:10px}")
 
 
+# Where a subtitle's lines break. Chrome's own line breaking cuts wherever its dictionary ends
+# a word, also inside compounds ("พื้น|ฐาน", "ผล|ตอบแทน", "ธนาคาร|กลาง"). _SUB_JS lays the lines
+# out itself: each place between the dictionary's words costs something (a space nothing,
+# before one of _SUB_BREAKS a little, unless it makes a pair of _SUB_PAIRS; any other word
+# boundary a lot; a space right after a number, before its unit, more; inside "S&P" /
+# "+14.38", or before ฯ / ๆ, never), and the cheapest layout
+# wins, measured in the subtitle's font: few lines, even lengths, breaks at the right places.
+# More lines than the frame has room for (_sub's `most`): the fewest lines, breaking where it must.
+_SUB_BREAKS = ("ที่", "และ", "แต่", "ซึ่ง", "เพราะ", "เพื่อ", "โดย", "หรือ", "ก็", "เป็น", "จน", "จนกระทั่ง",
+               "จาก", "ของ", "ให้", "ทำให้", "กับ", "ใน", "ว่า", "คือ", "เมื่อ", "หาก", "ถ้า", "จึง", "การ",
+               "ความ", "ตาม", "ด้วย", "ต่อ", "ยัง", "อาจ", "จะ", "ได้", "ด้าน")
+_SUB_PAIRS = {"ที่": ["อยู่"], "ให้": ["ทำ"], "ได้": ["ไม่", "ทำ"], "จะ": ["ก็"], "การ": ["ต้อง"]}
+_SUB_JS = r"""<script>(function(){var B=new Set(%s),P=%s,G=new Intl.Segmenter('th',{granularity:'word'});
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function th(t){return /[\u0e00-\u0e7f]/.test(t)}
+document.fonts.ready.then(function(){document.querySelectorAll('.sub span').forEach(function(el){
+var cs=getComputedStyle(el),cx=document.createElement('canvas').getContext('2d');
+cx.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+var W=(el.parentNode.getBoundingClientRect().width-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))*0.96;
+var k=Array.from(G.segment(el.textContent)).map(function(g){return g.segment}),n=k.length;
+function sp(t){return /^\s+$/.test(t)}
+function cost(i){var t=k[i],p=k[i-1];
+if(sp(t)||sp(p)){var a=sp(p)?k[i-2]:p,b=sp(t)?k[i+1]:t;
+return a&&b&&/\d%%?$/.test(a)&&th(b)?6:0}
+if(/^[\u0e2f\u0e46]/.test(t)||(!th(t)&&!th(p)))return 1e9;
+if(B.has(t)&&!(P[t]&&P[t].indexOf(p)>=0))return 1;
+if(!th(t)||!th(p))return 2;
+return 9}
+function lay(per){var best=[0],from=[0];
+for(var j=1;j<=n;j++){best[j]=1e18;
+for(var i=j-1;i>=0;i--){var w=cx.measureText(k.slice(i,j).join('').trim()).width;
+if(w>W&&j-i>1)break;
+var c=best[i]+(i?cost(i):0)+per+4*Math.pow(Math.max(0,W-w)/W,2);
+if(c<best[j]){best[j]=c;from[j]=i}}}
+var out=[];for(var j=n;j>0;j=from[j])out.unshift(k.slice(from[j],j).join('').trim());return out}
+var lines=lay(5);if(lines.length>(+el.parentNode.dataset.most||3))lines=lay(60);
+el.innerHTML=lines.filter(function(x){return x}).map(esc).join('<br>');el.style.whiteSpace='nowrap'})})})()</script>""" % (
+    json.dumps(list(_SUB_BREAKS), ensure_ascii=False), json.dumps(_SUB_PAIRS, ensure_ascii=False))
+
+
+def _sub(text: str, most: int) -> str:
+    """The subtitle's markup (a .sub div; empty without text), with its line breaks (_SUB_JS);
+    `most`: the lines it has room for before it breaks words to fit."""
+    return '<div class="sub" data-most="{}"><span>{}</span></div>{}'.format(
+        most, html.escape(text), _SUB_JS) if text else ""
+
+
 def overlay(heading: str, text: str, credit: str) -> str:
     """What sits still over the moving picture: the chapter, the brand, the subtitle, the credit."""
-    sub = '<div class="sub"><span>{}</span></div>'.format(html.escape(text)) if text else ""
+    sub = _sub(text, 2)                  # grows up over the picture: 2 lines
     cr = '<div class="cr">{}</div>'.format(html.escape(credit)) if credit else ""
     return _page('<div class="ch">{}</div><div class="br">{}</div>{}{}'.format(
         html.escape(heading), html.escape(_TH_BRAND), sub, cr),
@@ -1473,10 +1537,23 @@ def _split_long(phrase: str, most: int) -> List[str]:
     return _split_long(phrase[:at], most) + _split_long(phrase[at:], most)
 
 
+def _units(say: str) -> List[str]:
+    """The narration's space-separated phrases, a number kept with the Thai word after it
+    ("15 ปีขึ้นไป"): a subtitle doesn't end on the number and start on its unit."""
+    out: List[str] = []
+    for ph in say.split(" "):
+        if out and re.search(r"\d%?$", out[-1]) and re.match("[\u0e00-\u0e7f]", ph):
+            out[-1] += " " + ph
+        else:
+            out.append(ph)
+    return out
+
+
 def chunks(say: str, most: int = 90) -> List[str]:
-    """The narration in subtitle pieces of at most ~`most` letters, cut at spaces."""
+    """The narration in subtitle pieces of at most ~`most` letters, cut at spaces (not
+    between a number and its unit, _units)."""
     out, cur = [], ""
-    for phrase in (p for ph in say.split(" ") for p in _split_long(ph, most)):
+    for phrase in (p for ph in _units(say) for p in _split_long(ph, most)):
         if cur and _letters(cur + phrase) > most:
             out.append(cur.strip())
             cur = ""
@@ -1710,7 +1787,7 @@ def v_end(minutes: int) -> str:
 def v_overlay(title: str, text: str, credit: str) -> str:
     """Over the tall frame: the brand and the story's name on top, the subtitle under the
     picture (clear of the apps' buttons on the right and captions at the bottom)."""
-    sub = '<div class="sub"><span>{}</span></div>'.format(html.escape(text)) if text else ""
+    sub = _sub(text, 3)                  # room under the picture for 3 lines
     cr = '<div class="cr">{}</div>'.format(html.escape(credit)) if credit else ""
     return _page('<div class="br">{}</div><div class="t">{}</div>{}{}'.format(
         html.escape(_TH_BRAND), html.escape(title), sub, cr),

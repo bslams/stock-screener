@@ -135,7 +135,10 @@ There are 4 free TTS models (`TTS_MODELS` in `jobs/market_video.py`), so 40 requ
 quota day. Each spoken slide is one request; the silent logo card at the end is free. The
 quota resets at midnight Pacific: 15:00 Thailand time in winter, 14:00 in summer. So a
 video after the reset counts toward the next day's quota: the daily 16:00 Topic video and
-Sunday's 19:00 Week ahead video. Story videos use edge-tts and don't count.
+Sunday's 19:00 Week ahead video. Story videos use edge-tts and don't count. With the
+backup key `GEMINI_API_KEY_2` (a second Google account's project) set, a request the first
+key's quota refuses goes again with it: up to 40 more a day, as spare; the plan below still
+fits the first key alone.
 
 | Quota day ends | Videos (requests) | Total / 40 |
 |---|---|---|

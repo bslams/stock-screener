@@ -92,7 +92,7 @@
      "data": ["us10y", "us"],
      "triggers": {"news": ["balance sheet", "quantitative easing", "quantitative tightening", "QT"]}},
     {"id": "bot-rate", "th": "ดอกเบี้ยนโยบายไทยและ กนง. ทำงานอย่างไร", "en": "Thailand's policy rate and the MPC",
-     "about": "The Bank of Thailand's Monetary Policy Committee, its inflation target (1-3%), how the policy rate passes to deposit and loan rates, bonds and the baht",
+     "about": "The Bank of Thailand's Monetary Policy Committee, its headline inflation target (1-3%, agreed each year with the Finance Minister), how the policy rate passes to deposit and loan rates, bonds and the baht",
      "data": ["th", "usdthb"],
      "triggers": {"events": ["^THB .*กนง"], "news": ["Bank of Thailand"]}},
     {"id": "cpi", "th": "CPI วัดอะไร และทำไมตลาดจับตา", "en": "What CPI measures",

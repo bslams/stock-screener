@@ -80,13 +80,24 @@ def _mark(date_line: str, video_id: str) -> None:
                          ex=40 * 86400)
 
 
+def _hint(reasons: str) -> str:
+    """What to do about a refusal that isn't the video's fault."""
+    if "quotaExceeded" in reasons:
+        return (" (the day's API quota, 10,000 units at 1,600 an upload, is used up; it resets at midnight "
+                "Pacific time, 15:00 in Thailand: a rerun after that posts only where the video isn't up)")
+    if "uploadLimitExceeded" in reasons:
+        return " (the channel's own daily upload limit; try again tomorrow)"
+    return ""
+
+
 def _error(r: requests.Response) -> str:
     try:
         body = r.json()
         err = body.get("error")
         if isinstance(err, dict):
             reasons = ",".join(e.get("reason", "") for e in err.get("errors") or [])
-            return "HTTP {}: {} {}".format(r.status_code, reasons or err.get("status"), err.get("message", ""))
+            return "HTTP {}: {} {}{}".format(r.status_code, reasons or err.get("status"), err.get("message", ""),
+                                             _hint(reasons))
         return "HTTP {}: {} {}".format(r.status_code, err, body.get("error_description", ""))
     except ValueError:
         return "HTTP {}: {}".format(r.status_code, r.text[:200])

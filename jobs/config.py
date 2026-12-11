@@ -111,6 +111,11 @@ SUMMARY_MAX_WORDS = _get_int("SUMMARY_MAX_WORDS", 100)
 # AI news summaries (jobs/ai_news.py, Google Gemini free tier). Without the key
 # the email / site keep the plain headline list.
 GEMINI_API_KEY = _get("GEMINI_API_KEY", "")
+# A backup key from a second Google account (another Google Cloud project, so its own free
+# quota: a second key in the same project shares the first one's). A request the first key's
+# quota refuses (HTTP 429) goes again with this one: the scripts, the posts and the TTS voice
+# (ai_news.gemini_post). Optional.
+GEMINI_API_KEY_2 = _get("GEMINI_API_KEY_2", "")
 # "-latest" follows Google's current Flash; when busy or retired, ai_news falls
 # back to the newest Flash, then Flash-Lite.
 GEMINI_MODEL = _get("GEMINI_MODEL", "gemini-flash-latest")

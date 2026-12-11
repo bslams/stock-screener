@@ -188,8 +188,7 @@ def _tts_one(key: str, text: str, models: List[str]) -> Tuple[Optional[np.ndarra
     for model in [m for m in models if m not in _SPENT]:
         for attempt in (1, 2):
             try:
-                r = requests.post("{}/models/{}:generateContent".format(ai.GEMINI_URL, model),
-                                  headers={"x-goog-api-key": key}, json=body, timeout=240)
+                r = ai.gemini_post(key, model, body, 240)   # the backup key when the first is out
             except requests.RequestException as exc:
                 print("[market_video] TTS failed ({}): {}".format(model, exc))
                 # a hung or dropped request isn't a spent quota: one more try on this model
