@@ -414,6 +414,19 @@ CONCEPT_TAGS = _get("CONCEPT_TAGS", "#ความรู้การลงทุ
 CONCEPT_THREADS_TOPIC = _get("CONCEPT_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
 CONCEPT_VIDEO_SPEED = _get("CONCEPT_VIDEO_SPEED", "")  # empty: VIDEO_TTS_SPEED, default 1.5
 CONCEPTS_JSON = REPO_ROOT / "jobs" / "concepts.json"
+# Investing concept, long version (jobs/concept_long_video.py; the last step of
+# .github/workflows/concept_post.yml, Thursday 11:45): the week's concept post told as a 5-10 minute 1920x1080
+# explainer on YouTube (Videos tab, category Education) and as a Facebook Page video, then a Threads post with
+# its link (DESTINATIONS: youtube, facebook, threads). No vertical teaser: the post's short video went out just
+# before. The voice is edge-tts (STORY_VOICE), not Gemini TTS. SERIES: on the date line of its texts.
+CONCEPT_LONG_SERIES = _get("CONCEPT_LONG_SERIES", "อธิบายกลไกการลงทุน ฉบับเต็ม")   # "investing mechanisms explained, full"
+CONCEPT_LONG_DESTINATIONS = _get("CONCEPT_LONG_DESTINATIONS", "youtube,facebook,threads")
+CONCEPT_LONG_MIN_SECONDS = _get_int("CONCEPT_LONG_MIN_SECONDS", 240)
+CONCEPT_LONG_MAX_SECONDS = _get_int("CONCEPT_LONG_MAX_SECONDS", 600)
+CONCEPT_LONG_LETTERS = _get_int("CONCEPT_LONG_LETTERS", 5000)
+CONCEPT_LONG_PRIVACY = _get("CONCEPT_LONG_PRIVACY", "")      # public / unlisted / private; empty = YOUTUBE_PRIVACY
+CONCEPT_LONG_TAGS = _get("CONCEPT_LONG_TAGS", "ความรู้การลงทุน,ความรู้การเงิน,การลงทุนสำหรับมือใหม่,"
+                     "เศรษฐศาสตร์การลงทุน,ลงทุนยังไง,investing explained,finance basics")
 # Shopee affiliate link commented on every Facebook Reel right after it goes up (jobs/affiliate.py,
 # used by jobs/video_post.py): a random enabled product of jobs/shopee_links.json. "off" turns it off.
 SHOPEE_COMMENTS = _get("SHOPEE_COMMENTS", "on")

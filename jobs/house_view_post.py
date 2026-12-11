@@ -31,7 +31,8 @@ not in its sentence is dropped, so every number posted is the firm's own. The po
 of the firm's view (not the page's) and links the document.
 
 Memory (Upstash Redis): house_view:posted, each document posted or found unusable (not an outlook, too
-old), with its S&P 500 target when it gives one (for a later roundup of the season's targets);
+old), with its S&P 500 target when it gives one; house_view:summaries, the checked summary of each outlook
+posted (the last 40), for the roundup video (jobs/house_view_roundup.py);
 house_view:seen, when each document on the firms' pages was first found (a fixed page: each version, by
 its title). Without Redis nothing is posted (it would post the same outlook again); a dry run works.
 
@@ -61,6 +62,8 @@ from . import quote_source as qs
 WHO = "house_view_post"
 POSTED_KEY = "house_view:posted"
 SEEN_KEY = "house_view:seen"  # when each document was first found: {firm: {document: "YYYY-MM-DD"}}
+SUMMARIES_KEY = "house_view:summaries"  # the checked summaries of the outlooks posted (the roundup video's source)
+_KEEP_SUMMARIES = 40
 _KEEP = 300               # documents remembered
 _READS = 10               # documents read at most in one run
 _REST_DAYS = 10           # a firm posted this recently goes after the others
@@ -258,6 +261,42 @@ def remember(entry: Dict) -> None:
                                                  else "(posted)"))
     except (redis_store.RedisError, requests.RequestException, ValueError) as exc:
         print("[{}] Redis: {}; this document isn't remembered".format(WHO, exc))
+
+
+def summary_of(f: Dict, d: Dict, per: Dict, got: Dict, day: date) -> Dict:
+    """The checked summary of a posted outlook, as the monthly roundup (jobs/house_view_roundup.py) reads it:
+    every line here passed the post's checks (each number is the firm's own)."""
+    return {"key": qs._doc_key(d["url"]), "firm": f["id"], "name": f["name"], "short": f["short"],
+            "url": d["url"], "title": _title(d, got), "label": per["label"], "period_key": per["key"],
+            "day": day.isoformat(), "headline": got.get("headline") or "", "view": got.get("view") or "",
+            "shift": got.get("shift") or "", "figures": [x["line"] for x in got.get("figures") or []],
+            "calls": [{k: c.get(k) or "" for k in ("topic", "short", "th")} for c in got.get("calls") or []],
+            "position": [x["th"] for x in got.get("position") or []],
+            "risks": [x["th"] for x in got.get("risks") or []], "for_us": got.get("for_us") or "",
+            "sp500": (got.get("sp500") or {}).get("target") or ""}
+
+
+def summaries() -> List[Dict]:
+    """The summaries kept (oldest first); [] without the memory."""
+    if not redis_store.is_configured():
+        return []
+    try:
+        got = redis_store.get_json(SUMMARIES_KEY)
+    except (redis_store.RedisError, requests.RequestException, ValueError) as exc:
+        print("[{}] Redis: {}; no summaries".format(WHO, exc))
+        return []
+    return got if isinstance(got, list) else []
+
+
+def keep_summary(s: Dict) -> None:
+    """Keep a posted outlook's summary (the same document again replaces it); logged when it can't be saved."""
+    if not redis_store.is_configured():
+        return
+    try:
+        got = [x for x in summaries() if x.get("key") != s["key"]] + [s]
+        redis_store.set_json(SUMMARIES_KEY, got[-_KEEP_SUMMARIES:])
+    except (redis_store.RedisError, requests.RequestException, ValueError) as exc:
+        print("[{}] Redis: {}; the summary isn't kept for the roundup".format(WHO, exc))
 
 
 def guess_horizon(*texts) -> str:
@@ -829,6 +868,7 @@ def main(argv=None) -> int:
     bad = fb_post.publish(todo, post["facebook"], post["threads"], post["model"], image=image, done=up)
     if up:  # up on at least one platform: never picked again
         remember(_entry(f, d, st, per, day, got=got))
+        keep_summary(summary_of(f, d, per, got, day))
     return 1 if bad or failed else 0
 
 

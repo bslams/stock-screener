@@ -41,7 +41,7 @@ Thailand time.
 | [Story videos](#story-videos) | Mon / Wed / Sat 11:30 | 🎬 | 📺 | `story_post.yml` | `jobs/story_video.py` |
 | [House view](#house-view) | Tue, Fri 11:45 | 🎬 | | `house_view_post.yml` | `jobs/house_view_post.py` |
 | [Investor quote](#investor-quote) | Wed, Sat 11:45 | 🎬 | | `quote_post.yml` | `jobs/quote_post.py` |
-| [Investing concept](#investing-concept) | Thu 11:45 | 🎬 | | `concept_post.yml` | `jobs/concept_post.py` |
+| [Investing concept](#investing-concept) | Thu 11:45 | 🎬 | 📺 | `concept_post.yml` | `jobs/concept_post.py` |
 | [Weekly recap video](#weekly-recap-video) | Sun 12:15 | 🎬 | 📺 | `weekly_video.yml` | `jobs/weekly_video.py` |
 | [Topic of the day](#topic-of-the-day) | Daily 16:00 | 🎬 | | `topic_post.yml` | `jobs/topic_post.py` |
 | [Asia + Europe news](#asia--europe-news) | Daily 17:30 | | | `asia_post.yml` | `jobs/fb_post.py --region asia` |
@@ -232,6 +232,21 @@ week's real numbers.
 
   The AI then interprets them, as tendencies and never as causes.
 - **Video:** uses a condensed version of each part, so it stays under 60 seconds.
+- **Long video (📺)**, right after the short one in the same workflow (`jobs/concept_long_video.py`):
+  "อธิบายกลไกการลงทุน ฉบับเต็ม", a 5–10 minute explainer (1920×1080) on YouTube (Videos tab, category
+  Education) and as a Facebook Page video, then a Threads post with its link.
+  - Chapters: this week's finding and why now, what it is, how it works step by step (the step
+    being explained highlighted), a worked example with made-up round numbers ("ตัวอย่างสมมติ"),
+    this week's real numbers, how they relate, a common misreading (myth and fact side by side),
+    what it means for Thai investors, the points to watch, and a question.
+  - One Gemini request writes the narration from the post's pieces (`--save-parts`), going deeper
+    than the post. A phrase with a real number that isn't in the data, or an advice word, is dropped;
+    the made-up example may use round numbers, never next to a real market's name.
+  - Voice: edge-tts (`STORY_VOICE`), so no Gemini TTS quota. No teaser (the short video is one).
+    Thursday's YouTube quota up to 15:00 comes to 8,000 units with it.
+  - Settings: `CONCEPT_LONG_DESTINATIONS` (youtube, facebook, threads), `CONCEPT_LONG_MIN_SECONDS` /
+    `CONCEPT_LONG_MAX_SECONDS` (240 / 600), `CONCEPT_LONG_LETTERS` (5000), `CONCEPT_LONG_PRIVACY`,
+    `CONCEPT_LONG_TAGS`, `CONCEPT_LONG_SERIES`; the workflow's `long_video` input turns it off.
 - **On demand:** pick a concept.
 
 ### House view

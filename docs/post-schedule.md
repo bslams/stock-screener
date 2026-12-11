@@ -36,6 +36,7 @@ Every video has a Gemini TTS voice-over.
 | 11:45       | Tue, Fri            | House view (big firm outlook) ⁴ | ✅ | ✅   | ✅    | ✅     | ✅      | `house_view_post.yml` |
 | 11:45       | Wed, Sat            | Investor quote, explained     | ✅   | ✅   | ✅    | ✅     | ✅      | `quote_post.yml`      |
 | 11:45       | Thu                 | Investing concept of the week | ✅   | ✅   | ✅    | ✅     | ✅      | `concept_post.yml`    |
+| 11:45       | Thu                 | Investing concept, long video ⁹ |    |      |       |        | ✅      | `concept_post.yml`    |
 | 12:15       | Sun                 | Weekly recap video ⁷          |      | ✅   |       | ✅     | ✅      | `weekly_video.yml`    |
 | 16:00       | Every day           | Topic of the day (news story) | ✅   | ✅   | ✅    | ✅     | ✅      | `topic_post.yml`      |
 | 17:30       | Every day           | Asia + Europe news            | ✅   |      |       |        |         | `asia_post.yml`       |
@@ -76,6 +77,11 @@ Every video has a Gemini TTS voice-over.
    video (no schedule of its own).
    YouTube quota from Saturday 15:00 to Sunday 15:00: Saturday's topic Short, the proof Short,
    this video, and the weekly recap video and its Short: 8,000 units.
+9. **Investing concept, long video:** the concept post as a 5-10 minute explainer on YouTube and
+   as a Facebook Page video, with a Threads post and its link; no teaser (the short video is one).
+   The voice is edge-tts. The last step of `concept_post.yml`, after the post and the short video.
+   YouTube quota from Wednesday 15:00 to Thursday 15:00: Wednesday's topic Short, Thursday's
+   market, earnings and concept Shorts, and this video: 8,000 units.
 
 ## Week at a glance
 
@@ -87,7 +93,7 @@ Every video has a Gemini TTS voice-over.
 | 09:00–15:00 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | – | – |
 | 09:30       | Thai news | Thai news | Thai news | Thai news | Thai news | – | – |
 | 11:30       | Investor story 🎬 | – | Company story 🎬 | – | – | Crash story 🎬 | – |
-| 11:45       | – | House view 🎬 | Quote 🎬 | Concept 🎬 | House view 🎬 | Quote 🎬 | – |
+| 11:45       | – | House view 🎬 | Quote 🎬 | Concept 🎬 + long 📺 | House view 🎬 | Quote 🎬 | – |
 | 12:15       | – | – | – | – | – | – | Weekly recap 🎬 |
 | 16:00       | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 |
 | 17:30       | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news |

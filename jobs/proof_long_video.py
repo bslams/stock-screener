@@ -253,9 +253,10 @@ _CSS = (
 
 
 def _page(body: str, tall: bool = False, q: str = "80px", fs: str = "36px", gap: str = "18px", n: int = 1,
-          vf: str = "30px", lf: str = "28px", mid: bool = False) -> str:
+          vf: str = "30px", lf: str = "28px", mid: bool = False, css: str = "") -> str:
+    """A 1920x1080 slide in this video's look; `css`: more rules (jobs/concept_long_video.py's)."""
     css = (_CSS.replace("VAR_Q", q).replace("VAR_FS", fs).replace("VAR_GAP", gap).replace("VAR_N", str(n))
-           .replace("VAR_VF", vf).replace("VAR_LF", lf))
+           .replace("VAR_VF", vf).replace("VAR_LF", lf)) + css
     return sv._page('<div class="w{}{}">{}</div>'.format(" tall" if tall else "", " mid" if mid else "", body), css)
 
 

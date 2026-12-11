@@ -149,8 +149,8 @@ DATA (this week's real numbers, background):
                of the mechanism (how or why), never a fact to look up (a date, a level)",
   "hashtags": ["2 or 3 hashtags in Thai that people search or follow for this post's subject: the name of the person, central bank, asset, index, market or event in it (e.g. #ธนาคารกลางสหรัฐ #อัตราดอกเบี้ย #ทองคำ #วอร์เรนบัฟเฟตต์ #หุ้นอเมริกา), never a made-up phrase; no spaces"],
   "hashtags_en": ["1 or 2 English hashtags of the same subject, the names people search (e.g. #Fed #Gold #WarrenBuffett #SP500); no spaces"]}}
-Numbers: use only numbers that appear in DATA, COMPARISON or WHY THIS WEEK, copied exactly (same rounding, same
-sign), or round example numbers in "example" when DATA is empty; never compute a number of your own; no
+Numbers: use only numbers that appear in DATA, COMPARISON, WHY THIS WEEK or WHAT TO EXPLAIN, copied exactly (same
+rounding, same sign), or round example numbers in "example" when DATA is empty; never compute a number of your own; no
 forecasts, no targets. Never write a date as YYYY-MM-DD (the DATA's dates only show how fresh it is). Read
 directions correctly: a higher USD/THB means a weaker baht; a higher yield means a lower bond price; a place in
 the 10-year range under 100% is near the top, never "the highest" ("สูงสุดในรอบ 10 ปี"). The numbers
@@ -565,7 +565,9 @@ def ask_ai(c: Dict, why: List[str], th: List[str], en: List[str], cmp: Optional[
     cmp_th, cmp_en = (cmp or {}).get("th") or [], (cmp or {}).get("en") or []
     rel_th, rel_en = rel or ([], [])
     why_text = "; ".join(why) or "(a concept of the regular rotation)"
-    allowed = hv._numbers(" ".join(th + en + cmp_th + cmp_en + rel_th + rel_en + why))
+    # the numbers of `about` are fixed facts of the definition (the VIX's 30 days, the PMI's 50): without them
+    # every definition that names one was dropped, and the post with it (the VIX concept, 11 Dec 2026)
+    allowed = hv._numbers(" ".join(th + en + cmp_th + cmp_en + rel_th + rel_en + why + [c["about"]]))
     block = _COMPARE_BLOCK.format("\n".join("- " + x for x in cmp_th),
                                   "\n".join("- " + x for x in cmp_en)) if cmp_th else ""
     rel_block = _RELATIONS_BLOCK.format("\n".join("- " + x for x in rel_en)) if rel_en else ""
@@ -668,11 +670,16 @@ def show_card(day: date, c: Dict, got: Dict):
 
 
 def save_parts(path: str, day: date, c: Dict, why: List[str], th: List[str], got: Dict,
-               cmp: Optional[Dict] = None) -> None:
-    """The post's pieces for its video (jobs/concept_video.py)."""
+               cmp: Optional[Dict] = None, rel: Optional[List[str]] = None) -> None:
+    """The post's pieces for its videos: the short one (jobs/concept_video.py) reads the condensed wording,
+    the long one (jobs/concept_long_video.py) "full" (the post's own parts), "relations" and the concept's
+    "about"."""
     short = got.get("short") or {}   # the video is under 60 seconds: the condensed wording where the AI gave it
     parts = {"day": day.isoformat(), "model": got.get("model"),
-             "concept": {k: c[k] for k in ("id", "th", "en")}, "why": why[:1], "data": th, "compare": cmp,
+             "concept": {k: c.get(k, "") for k in ("id", "th", "en", "about")}, "why": why[:1], "data": th,
+             "compare": cmp, "relations": rel or [],
+             "full": {k: got.get(k) or ([] if k in ("how", "watch") else "")
+                      for k in ("headline", "what", "how", "example", "misread", "for_us", "watch", "question")},
              **{k: short.get(k) or got.get(k) or ("" if k not in ("how", "card", "hashtags", "hashtags_en") else [])
                 for k in ("headline", "what", "how", "example", "misread", "for_us", "card", "hashtags",
                           "hashtags_en")}}
@@ -739,7 +746,7 @@ def main(argv=None) -> int:
     post = build_post(c, why, th, got, day, live=bool(th) and (not cmp or cmp["live"]), rel=rel[0])
     print("[{}] written by {}".format(WHO, post["model"]))
     if args.save_parts:
-        save_parts(args.save_parts, day, c, why, th, got, cmp)
+        save_parts(args.save_parts, day, c, why, th, got, cmp, rel[0])
     image = show_card(day, c, got)
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")
