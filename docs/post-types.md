@@ -21,8 +21,10 @@ Thailand time.
   Facebook Reel and Story, on TikTok and as a YouTube Short. Each destination is skipped while
   its settings are empty. With no voice (TTS quota used up) the video isn't posted, and the next
   run tries again.
-- **Long videos** (📺): an 8–10 minute horizontal video on YouTube and as a Facebook Page video,
-  with a short vertical teaser (🎬) that points to it.
+- **Long videos** (📺): an 8–10 minute horizontal video (1920x1080) with chapters and a
+  thumbnail, on YouTube's main Videos tab (not Shorts) and as a normal Facebook Page video. A
+  vertical teaser of up to 88 seconds (🎬) points to it. Only the [story videos](#story-videos)
+  have one. Their voice is edge-tts, so they don't use the Gemini TTS quota.
 
 ## Summary
 
@@ -39,6 +41,7 @@ Thailand time.
 | [House view](#house-view) | Tue, Fri 11:45 | 🎬 | | `house_view_post.yml` | `jobs/house_view_post.py` |
 | [Investor quote](#investor-quote) | Wed, Sat 11:45 | 🎬 | | `quote_post.yml` | `jobs/quote_post.py` |
 | [Investing concept](#investing-concept) | Thu 11:45 | 🎬 | | `concept_post.yml` | `jobs/concept_post.py` |
+| [Weekly recap video](#weekly-recap-video) | Sun 13:00 | 🎬 | 📺 | `weekly_video.yml` | `jobs/weekly_video.py` |
 | [Topic of the day](#topic-of-the-day) | Daily 16:00 | 🎬 | | `topic_post.yml` | `jobs/topic_post.py` |
 | [Asia + Europe news](#asia--europe-news) | Daily 17:30 | | | `asia_post.yml` | `jobs/fb_post.py --region asia` |
 | [Tonight watchlist](#tonight-watchlist) | Mon–Fri 19:00 | | | `tonight_post.yml` | `jobs/tonight_post.py` |
@@ -89,6 +92,28 @@ Bloomberg, CNBC and others), skipping topics posted recently.
 - **Weekly version:** Saturday's run posts 1-week changes instead of 1-day changes. Sunday and Monday
   find the post already up and skip.
 - A market closed for a holiday is labelled "ปิด <date>".
+
+### Weekly recap video
+**Sunday 13:00. 📺 🎬** "สรุปตลาดหุ้นโลกประจำสัปดาห์": the week in review as a 5–10 minute video
+(1920×1080) on YouTube (Videos tab) and as a Facebook Page video, with chapter timestamps.
+- **Pointing people to it:** a Threads post with the link and the thumbnail, and a vertical teaser
+  (up to 59 seconds: the opening over the week's tiles, then "ดูคลิปเต็ม N นาที") as a YouTube Short,
+  a Reel and on TikTok, with the link in its text.
+- **Thumbnail:** the week, its main story, the S&P 500's line of the week with its change, and tiles of
+  Nasdaq, SET, gold and bitcoin.
+- **Chapters:** the week at a glance, US stocks, Europe and Asia, Thailand and ASEAN, FX / rates /
+  commodities, the week's 3–5 main news stories, the S&P 500's biggest gainers and losers, the week
+  ahead (economic calendar and big earnings), and a wrap-up question.
+- **Sources:** `data/markets.json` (1-week changes), the weekly movers price data (Redis, else Yahoo),
+  Google News headlines of the week, the Forex Factory calendar and `data/screener.json` earnings dates.
+- **Script:** one Gemini text request; a phrase with a number that isn't in the data is dropped.
+  The slides (tables, bars, news cards, calendar) are drawn by the code from the data.
+- **Voice:** edge-tts (`STORY_VOICE`), so no Gemini TTS quota. Music from `jobs/assets/music/`.
+- **Why Sunday 13:00:** the calendar feed only shows the coming week from Sunday (New York time).
+- **Settings:** `WEEKLY_VIDEO_DESTINATIONS` (youtube, facebook, threads, short, reel, tiktok),
+  `WEEKLY_TEASER_SECONDS`, `WEEKLY_VIDEO_SERIES`, `WEEKLY_VIDEO_PRIVACY`, `WEEKLY_VIDEO_MIN_SECONDS` /
+  `WEEKLY_VIDEO_MAX_SECONDS`, `WEEKLY_VIDEO_LETTERS`, `WEEKLY_VIDEO_TAGS`. Each week goes up once
+  (a mark in Redis); a rerun posts only where it isn't up yet.
 
 ### S&P 500 movers
 **Daily 08:30, one post per US session.** The top gainers and losers of the S&P 500.
@@ -202,15 +227,30 @@ week's real numbers.
   - investors: `jobs/investor_stories.json`;
   - crashes: `jobs/crash_stories.json`;
   - companies: `jobs/company_stories.json`.
-- **Facts:** every number comes from the story's checked facts and price data.
+- **Script:** Gemini writes it chapter by chapter, scene by scene. A script that comes out short
+  gets more scenes that explain the same facts and financial terms more deeply, so every video
+  is 8–10 minutes (`STORY_MIN_SECONDS` / `STORY_MAX_SECONDS`).
+- **Facts:** every number comes from the story's checked facts and price data. A phrase with any
+  other number is left out. The chart uses real daily closes from Yahoo Finance.
 - **Wording:** titles use gentle words, never harsh ones like ล่มสลาย or เจ๊ง.
-- **Pictures:** free-licensed photos matched to each scene. The investor series also shows the
-  investor's own photos: in the opening, in the scenes about them, and on the thumbnail.
+- **Pictures:** free-licensed photos matched to each scene, from Wikimedia Commons, Openverse and
+  Pixabay (optional `PIXABAY_API_KEY`), each credited on screen. Never images from a web search.
+  The investor series also shows the investor's own photos: in the opening, in the scenes about
+  them, and on the thumbnail. The photos move slowly (Ken Burns), with optional quiet music from
+  `jobs/assets/music/` (`STORY_MUSIC_VOLUME`).
 - **Where it goes:**
-  - the full video on YouTube and as a Facebook Page video;
+  - the full video on YouTube (chapters as timestamps in the description, category Education)
+    and as a Facebook Page video;
   - a deep-insight thread on Threads (the story, 5–7 insights, a link to the video);
-  - a vertical teaser of up to 88 seconds as a YouTube Short, a Reel and on TikTok.
-- **Voice:** edge-tts, not Gemini TTS.
+  - a vertical teaser of up to 88 seconds (`STORY_TEASER_SECONDS`; the opening, the chart, "watch
+    the full story") as a YouTube Short, a Reel and on TikTok.
+  - `STORY_DESTINATIONS` picks them (default: all of `youtube,facebook,threads,short,reel,tiktok`).
+- **No repeats:** each run tells the next story not up yet. A mark in Upstash Redis keeps every
+  destination a story reached, so a rerun with `story` posts only the missing ones.
+- **Voice:** edge-tts (`STORY_VOICE`, default `th-TH-NiwatNeural`), not Gemini TTS.
+- **YouTube quota:** 10,000 units a day (reset 15:00 Thailand time), 1,600 per upload. A story's 2
+  uploads (the video and the Short) are why the series runs on Mon / Sat / Sun only (see
+  [post-schedule.md](post-schedule.md)).
 - **Settings:** set `STORY_CONTACT` so Wikimedia allows the photo downloads. The schedules are made with
   `scripts/qstash_story_schedule.ps1 -Series investor|crash|company`.
 

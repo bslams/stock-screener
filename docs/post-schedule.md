@@ -11,33 +11,34 @@ are comments only, so to change a time, edit the schedule in the Upstash console
 - **Reel**: a Facebook Reel.
 - **Story**: a Facebook Story.
 - **TikTok**: the same video posted to TikTok.
+- **YouTube**: the same video as a YouTube Short (story videos: also the full video).
 
 Every video has a Gemini TTS voice-over.
 
 ## Daily timeline
 
-| Time        | Days                | What                          | Post | Reel | Story | TikTok | Workflow              |
-|-------------|---------------------|-------------------------------|:----:|:----:|:-----:|:------:|-----------------------|
-| 05:00       | Every day           | Screener data refresh (no post) |    |      |       |        | `daily.yml`           |
-| 05:00       | Tue–Sat             | eToro bot (no post)           |      |      |       |        | `etoro_bot.yml`       |
-| 07:00       | Sun                 | Weekly movers email (no post) |      |      |       |        | `weekly.yml`          |
-| 07:30       | Every day           | World news post               | ✅   |      |       |        | `fb_post.yml`         |
-| 08:00       | Every day ¹         | World market summary          | ✅   | ✅   | ✅    | ✅     | `market_post.yml`     |
-| 08:00       | Mon                 | US market health check        | ✅   | ✅   | ✅    | ✅     | `health_post.yml`     |
-| 08:30       | Every day ¹         | S&P 500 top gainers / losers  | ✅   |      |       |        | `movers_post.yml`     |
-| 08:30       | Sun                 | Proof by numbers study        | ✅   | ✅   | ✅    | ✅     | `proof_post.yml`      |
-| 09:00–15:00 | Mon–Fri, every hour | Earnings preview ²            | ✅   | ✅   | ✅    | ✅     | `earnings_post.yml`   |
-| 09:30       | Mon–Fri ³           | Thai stock market news        | ✅   |      |       |        | `th_post.yml`         |
-| 11:30       | Mon                 | Legendary investor video ⁶    |      | ✅   |       | ✅     | `story_post.yml`      |
-| 11:30       | Sat                 | Market crash story video ⁶    |      | ✅   |       | ✅     | `story_post.yml`      |
-| 11:30       | Sun                 | Company rise and fall video ⁶ |      | ✅   |       | ✅     | `story_post.yml`      |
-| 11:45       | Tue, Fri            | House view (big firm outlook) ⁴ | ✅ | ✅   | ✅    | ✅     | `house_view_post.yml` |
-| 11:45       | Wed, Sat            | Investor quote, explained     | ✅   | ✅   | ✅    | ✅     | `quote_post.yml`      |
-| 11:45       | Thu                 | Investing concept of the week | ✅   | ✅   | ✅    | ✅     | `concept_post.yml`    |
-| 16:00       | Every day           | Topic of the day (news story) | ✅   | ✅   | ✅    | ✅     | `topic_post.yml`      |
-| 17:30       | Every day           | Asia + Europe news            | ✅   |      |       |        | `asia_post.yml`       |
-| 19:00       | Mon–Fri ⁵           | Tonight watchlist             | ✅   |      |       |        | `tonight_post.yml`    |
-| 19:00       | Sun                 | Week ahead outlook            | ✅   | ✅   | ✅    | ✅     | `outlook_post.yml`    |
+| Time        | Days                | What                          | Post | Reel | Story | TikTok | YouTube | Workflow              |
+|-------------|---------------------|-------------------------------|:----:|:----:|:-----:|:------:|:-------:|-----------------------|
+| 05:00       | Every day           | Screener data refresh (no post) |    |      |       |        |         | `daily.yml`           |
+| 05:00       | Tue–Sat             | eToro bot (no post)           |      |      |       |        |         | `etoro_bot.yml`       |
+| 07:00       | Sun                 | Weekly movers email (no post) |      |      |       |        |         | `weekly.yml`          |
+| 07:30       | Every day           | World news post               | ✅   |      |       |        |         | `fb_post.yml`         |
+| 08:00       | Every day ¹         | World market summary          | ✅   | ✅   | ✅    | ✅     | ✅      | `market_post.yml`     |
+| 08:00       | Mon                 | US market health check        | ✅   | ✅   | ✅    | ✅     | ✅      | `health_post.yml`     |
+| 08:30       | Every day ¹         | S&P 500 top gainers / losers  | ✅   |      |       |        |         | `movers_post.yml`     |
+| 08:30       | Sun                 | Proof by numbers study        | ✅   | ✅   | ✅    | ✅     | ✅      | `proof_post.yml`      |
+| 09:00–15:00 | Mon–Fri, every hour | Earnings preview ²            | ✅   | ✅   | ✅    | ✅     | ✅      | `earnings_post.yml`   |
+| 09:30       | Mon–Fri ³           | Thai stock market news        | ✅   |      |       |        |         | `th_post.yml`         |
+| 11:30       | Mon                 | Legendary investor video ⁶    |      | ✅   |       | ✅     | ✅      | `story_post.yml`      |
+| 11:30       | Sat                 | Market crash story video ⁶    |      | ✅   |       | ✅     | ✅      | `story_post.yml`      |
+| 11:30       | Sun                 | Company rise and fall video ⁶ |      | ✅   |       | ✅     | ✅      | `story_post.yml`      |
+| 11:45       | Tue, Fri            | House view (big firm outlook) ⁴ | ✅ | ✅   | ✅    | ✅     | ✅      | `house_view_post.yml` |
+| 11:45       | Wed, Sat            | Investor quote, explained     | ✅   | ✅   | ✅    | ✅     | ✅      | `quote_post.yml`      |
+| 11:45       | Thu                 | Investing concept of the week | ✅   | ✅   | ✅    | ✅     | ✅      | `concept_post.yml`    |
+| 16:00       | Every day           | Topic of the day (news story) | ✅   | ✅   | ✅    | ✅     | ✅      | `topic_post.yml`      |
+| 17:30       | Every day           | Asia + Europe news            | ✅   |      |       |        |         | `asia_post.yml`       |
+| 19:00       | Mon–Fri ⁵           | Tonight watchlist             | ✅   |      |       |        |         | `tonight_post.yml`    |
+| 19:00       | Sun                 | Week ahead outlook            | ✅   | ✅   | ✅    | ✅     | ✅      | `outlook_post.yml`    |
 
 1. **Market summary and movers:** each job runs every day but posts once per US session.
    - Tue–Fri: the daily post, with 1-day changes.
@@ -77,7 +78,7 @@ Every video has a Gemini TTS voice-over.
 | 17:30       | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news |
 | 19:00       | Tonight | Tonight | Tonight | Tonight | Tonight | – | Week ahead 🎬 |
 
-🎬 = also posted as video (Reel + Story + TikTok)
+🎬 = also posted as video (Reel + Story + TikTok + YouTube Short)
 
 ## On demand only (no schedule)
 

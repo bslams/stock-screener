@@ -233,6 +233,21 @@ MARKETS_SERIES = _get("MARKETS_SERIES", "สรุปตลาดโลก")  # 
 MARKETS_WEEKLY_SERIES = _get("MARKETS_WEEKLY_SERIES", "สรุปตลาดโลกประจำสัปดาห์")  # "... of the week"
 MARKETS_TAGS = _get("MARKETS_TAGS", "#ข่าวการลงทุน #ตลาดหุ้นโลก")
 MARKETS_THREADS_TOPIC = _get("MARKETS_THREADS_TOPIC", "ตลาดหุ้นโลก")  # Thai for "world stock markets"
+# Weekly recap long video (jobs/weekly_video.py; .github/workflows/weekly_video.yml, Sunday 13:00
+# Thai time via QStash): the week's markets, news, S&P 500 movers and the week ahead, 1920x1080,
+# on YouTube (Videos tab) and as a Facebook Page video. The voice is edge-tts (STORY_VOICE,
+# STORY_TTS_RATE), not Gemini TTS. LETTERS: how much narration Gemini is asked for (~14 a second).
+# Then a Threads post with its link, and a vertical teaser (Short, Reel, TikTok) pointing to it.
+# SERIES: on the date line of its texts (the stats report sorts them by it).
+WEEKLY_VIDEO_SERIES = _get("WEEKLY_VIDEO_SERIES", "สรุปตลาดหุ้นโลกรายสัปดาห์")   # "world markets, weekly"
+WEEKLY_VIDEO_DESTINATIONS = _get("WEEKLY_VIDEO_DESTINATIONS", "youtube,facebook,threads,short,reel,tiktok")
+WEEKLY_TEASER_SECONDS = _get_int("WEEKLY_TEASER_SECONDS", 59)
+WEEKLY_VIDEO_MIN_SECONDS = _get_int("WEEKLY_VIDEO_MIN_SECONDS", 240)
+WEEKLY_VIDEO_MAX_SECONDS = _get_int("WEEKLY_VIDEO_MAX_SECONDS", 600)
+WEEKLY_VIDEO_LETTERS = _get_int("WEEKLY_VIDEO_LETTERS", 5500)
+WEEKLY_VIDEO_PRIVACY = _get("WEEKLY_VIDEO_PRIVACY", "")      # public / unlisted / private; empty = YOUTUBE_PRIVACY
+WEEKLY_VIDEO_TAGS = _get("WEEKLY_VIDEO_TAGS", "สรุปตลาดหุ้น,สรุปตลาดหุ้นโลก,ตลาดหุ้นสัปดาห์นี้,หุ้นสหรัฐ,"
+                     "หุ้นไทย,การลงทุน,ข่าวการลงทุน,ลงทุนยังไง,stock market weekly,market recap")
 # Week-ahead outlook post (jobs/outlook_post.py; .github/workflows/outlook_post.yml, Sunday 19:00
 # Thai time via QStash): next week's economic calendar (Forex Factory + jobs/th_calendar.json),
 # big S&P 500 earnings (screener.json) and where the main markets stand (markets.json).

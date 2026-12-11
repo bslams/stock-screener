@@ -79,5 +79,6 @@ jobs:
           QUOTE_SERIES: ${{ vars.QUOTE_SERIES }}
           HOUSE_SERIES: ${{ vars.HOUSE_SERIES }}
           CONCEPT_SERIES: ${{ vars.CONCEPT_SERIES }}
+          WEEKLY_VIDEO_SERIES: ${{ vars.WEEKLY_VIDEO_SERIES }}
         run: |
           python -m jobs.stats_report --days "${{ inputs.days || '7' }}"
