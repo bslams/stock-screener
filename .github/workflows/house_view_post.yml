@@ -197,6 +197,13 @@ jobs:
           HOUSE_ROUNDUP_LETTERS: ${{ vars.HOUSE_ROUNDUP_LETTERS }}
           HOUSE_ROUNDUP_PRIVACY: ${{ vars.HOUSE_ROUNDUP_PRIVACY }}
           HOUSE_ROUNDUP_TAGS: ${{ vars.HOUSE_ROUNDUP_TAGS }}
+          # the teaser (Short, Reel, TikTok; short / reel / tiktok in the destinations)
+          LONG_TEASER_SECONDS: ${{ vars.LONG_TEASER_SECONDS }}
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL }}
           STORY_VOICE: ${{ vars.STORY_VOICE }}
           STORY_TTS_RATE: ${{ vars.STORY_TTS_RATE }}
           STORY_MUSIC_VOLUME: ${{ vars.STORY_MUSIC_VOLUME }}

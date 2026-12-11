@@ -1,8 +1,9 @@
 """Proof by numbers, the long version: the week's "proof by numbers" study (jobs/proof_post.py,
 posted on Sunday 08:30) told as a 4-8 minute video in Thai (1920x1080), posted to YouTube's
 main Videos tab (not Shorts) and as a normal video of the Facebook Page, then a Threads post
-with its link and the thumbnail. PROOF_LONG_DESTINATIONS picks them. No vertical teaser: the
-study's own short video (jobs/proof_video.py) went out that morning already.
+with its link and the thumbnail, and a vertical teaser (Short, Reel, TikTok: the opening, then "watch the
+full clip"). PROOF_LONG_DESTINATIONS picks them (all by default; leave out short / reel / tiktok for no
+teaser).
 
 Run by .github/workflows/proof_post.yml on Sunday 08:30 Thai time, after the proof post and its
 short video (output "long" runs it alone). The study is the one
@@ -31,6 +32,7 @@ Usage:
     python -m jobs.proof_long_video --dry-run --study vix      # another study
     python -m jobs.proof_long_video --dry-run --max-scenes 5   # quick test: a short cut of it
     python -m jobs.proof_long_video --only youtube --force     # given destinations, even if up
+    python -m jobs.proof_long_video --dry-run --teaser         # with the vertical teaser
 """
 import argparse
 import html
@@ -51,7 +53,9 @@ from . import weekly_video as wv, youtube_post as yt
 
 WHO = "proof_long_video"
 POSTED_KEY = "stock-screener:proof-long-posted:"   # + the study's Sunday (YYYY-MM-DD)
-DESTS = ["youtube", "facebook", "threads"]
+DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok"]
+TEASER_DESTS = wv.TEASER_DESTS
+_TIKTOK_PREFIX = "proof-long:"   # + the day: TikTok's repeat mark
 W, H = sv.W, sv.H
 _ICON = "\U0001f3ac"                                 # clapper: the date line of the video's texts
 _EDUCATION = "27"                                    # YouTube category: Education
@@ -68,6 +72,7 @@ SECTIONS = [
     ("close", "สรุปและข้อคิด"),                           # "summary and takeaway"
 ]
 _HEAD = dict(SECTIONS)
+_CHAPTER = {k: i for i, (k, _) in enumerate(SECTIONS)}
 _TH_PILL = pv._TH_PILL                                         # "proof by numbers"
 _TH_BELIEF = "ความเชื่อ"                                       # "the belief"
 _TH_TESTED = "ทดสอบด้วยข้อมูลจริง"                              # "tested with real data"
@@ -78,6 +83,7 @@ _TH_ASK = "ชวนคุย"                                             # "le
 _TH_FOLLOW_SUB = "พิสูจน์ความเชื่อเรื่องตลาดหุ้นด้วยข้อมูลจริง ทุกสัปดาห์"
 _TH_END_SAY = ("ทั้งหมดนี้คือการพิสูจน์ความเชื่อด้วยตัวเลขของสัปดาห์นี้ ผลในอดีตไม่ได้รับประกันผลในอนาคต "
                "ถ้าชอบคลิปแบบนี้ กดติดตามช่องลงทุนยังไงไว้ได้เลยครับ แล้วพบกันใหม่สัปดาห์หน้าครับ")
+_TH_TEASER_SAY = ("ผลการทดสอบทั้งหมด กรณีจริง และข้อจำกัดของการทดสอบ ดูคลิปเต็มได้ที่ช่องลงทุนยังไงครับ")   # "all results, real cases, limits: the full clip on ลงทุนยังไง"
 _TH_INSIDE = "ความเชื่อ · วิธีทดสอบ · ผลการทดสอบ · กรณีจริง · ข้อจำกัด"   # what is in the video
 _TH_WATCH_FULL = wv._TH_WATCH_FULL                              # "watch the full clip, {} minutes"
 _TH_CONTENTS = wv._TH_CONTENTS
@@ -294,6 +300,15 @@ def list_slide(heading: str, lines: List[str], on: Optional[List[int]] = None) -
                  fs=_fs(lines, True), gap="14px" if len(lines) > 6 else "20px")
 
 
+# the slides at phone width (the teaser's, wv.tall_page): the chart's columns are narrower
+_TALL_CSS = ".cl em{font-size:22px!important}.cl span{font-size:22px!important}"
+
+# the result rows of results_slide with the card, for the teaser's zoom (x, y, w, h): the
+# card (4:5) is as tall as .w.tall (1080 - 110 - 250 = 720), so 576 wide; the rows start
+# 54 after it (120 + 576 + 54 = 750) and end at 1920 - 120; a little margin around them
+_RES_ZOOM = (730, 100, 1090, 740)
+
+
 def results_slide(st: Dict, on: List[int], card: Optional[Path]) -> str:
     """The result lines (`on` highlighted), with the post's card on the left when given."""
     if not card:
@@ -372,10 +387,12 @@ def build_scenes(raw: Dict, st: Dict, card: Optional[Path]) -> List[Dict]:
              "limits": list_slide(_HEAD["limits"], st["limits"]), "close": close_slide(st, question)}
     scenes: List[Dict] = []
 
-    def add(ci: int, heading: str, say, slide: str) -> None:
+    def add(ci: int, heading: str, say, slide: str, zoom=None) -> None:
         say = _no_advice(sv.check_say(sv._clean(say), allowed))
         if sv._letters(say) >= 20:
             scenes.append({"type": "say", "chapter": ci, "heading": heading, "say": say, "slide": slide})
+            if zoom:
+                scenes[-1]["zoom"] = zoom     # the teaser shows only this part (wv.v_slide)
 
     for ci, (key, heading) in enumerate(SECTIONS):
         first = len(scenes)
@@ -383,11 +400,13 @@ def build_scenes(raw: Dict, st: Dict, card: Optional[Path]) -> List[Dict]:
             items = [x for x in _list(raw.get("results")) if isinstance(x, dict)][:4]
             for k, x in enumerate(items):
                 on = _rows(x.get("rows"), len(results))
+                zoom = None
                 if k == 1 and chart:
                     slide = chart
                 else:
                     slide = results_slide(st, on, card if k == 0 else None)
-                add(ci, heading, x.get("say"), slide)
+                    zoom = _RES_ZOOM if k == 0 and card else None
+                add(ci, heading, x.get("say"), slide, zoom)
         elif key == "cases":
             seen, items = set(), []
             for x in _list(raw.get("cases")):
@@ -537,9 +556,10 @@ def thumbnail(raw: Dict, st: Dict, allowed: set, png: Path, jpg: Path) -> None:
 
 # ---------- the job ----------
 
-def make(day: date, st: Dict, out: Path, max_scenes: int = 0) -> Optional[Dict]:
-    """Write the video, its thumbnail (.jpg) and texts (.txt) next to `out`; {"title",
-    "description", "summary", "tags", "thumb", "seconds"} or None when the script failed."""
+def make(day: date, st: Dict, out: Path, max_scenes: int = 0, teaser: bool = False) -> Optional[Dict]:
+    """Write the video, its thumbnail (.jpg) and texts (.txt) next to `out`, and the vertical teaser
+    (<out>_teaser.mp4) when `teaser`; {"title", "description", "summary", "tags", "thumb", "seconds",
+    "teaser", "teaser_seconds"} or None when the script failed."""
     raw = write_script(st, config.PROOF_LONG_LETTERS)
     if not raw:
         _log("no script from Gemini; nothing made")
@@ -553,12 +573,17 @@ def make(day: date, st: Dict, out: Path, max_scenes: int = 0) -> Optional[Dict]:
         raw.get("model"), len(scenes), sum(sv._letters(s["say"]) for s in scenes)))
     thumb = out.with_suffix(".jpg")
     out.parent.mkdir(parents=True, exist_ok=True)
+    short, short_len = None, 0.0
     with tempfile.TemporaryDirectory(prefix="proof_long_") as tmp:
         folder = Path(tmp)
         sv.voice(scenes, folder)
         if not max_scenes:     # a test cut is short on purpose
             wv.fit_length(scenes, config.PROOF_LONG_MIN_SECONDS, config.PROOF_LONG_MAX_SECONDS)
         seconds = wv.encode(scenes, folder, out, _TH_FOLLOW_SUB)
+        if teaser:
+            short = out.with_name(out.stem + "_teaser.mp4")
+            short_len = wv.slide_teaser(scenes, folder, short, st["question"], _TH_TEASER_SAY,
+                                        max(1, round(seconds / 60)), _TH_INSIDE, _CHAPTER["results"], _TALL_CSS)
         thumbnail(raw, st, allowed, folder / "thumb.png", thumb)
     question = sv._clean(raw.get("question"))
     if question and sv.bad_numbers(question, allowed):
@@ -566,12 +591,18 @@ def make(day: date, st: Dict, out: Path, max_scenes: int = 0) -> Optional[Dict]:
     tags = video_tags(raw)
     got = {"title": video_title(raw, st, allowed), "summary": sv._clean(raw.get("summary")), "tags": tags,
            "description": description(raw, scenes, st, day, tags, question), "thumb": thumb, "seconds": seconds}
-    out.with_suffix(".txt").write_text("{}\n\n{}\n\nTAGS: {}\n\n--- script ({}) ---\n{}\n\n--- Threads ---\n{}\n".format(
+    got.update(teaser=short, teaser_seconds=short_len)
+    clips = wv.clip_texts(got, date_line(day), "https://www.youtube.com/watch?v=...")
+    out.with_suffix(".txt").write_text("{}\n\n{}\n\nTAGS: {}\n\n--- script ({}) ---\n{}\n\n--- Threads ---\n{}\n{}".format(
         got["title"], got["description"], ", ".join(tags), raw.get("model"), "\n\n".join(
             "[{} {} | {}] {}".format(sv._stamp(s["start"]), s["type"], s["heading"], s["say"]) for s in scenes),
-        threads_text(got, day, "https://www.youtube.com/watch?v=...")), encoding="utf-8")
+        threads_text(got, day, "https://www.youtube.com/watch?v=..."),
+        "\n--- teaser texts ---\n" + "\n\n".join("[{}]\n{}".format(k, v) for k, v in clips.items())
+        if short else ""), encoding="utf-8")
     _log("video {} ({}), thumbnail {}, texts {}".format(out, sv._stamp(seconds), thumb.name,
                                                       out.with_suffix(".txt").name))
+    if short:
+        _log("teaser {} ({})".format(short, sv._stamp(short_len)))
     return got
 
 
@@ -595,6 +626,7 @@ def main(argv=None) -> int:
     ap.add_argument("--only", help="comma-separated destinations: " + ",".join(DESTS))
     ap.add_argument("--privacy", choices=["public", "unlisted", "private"], help="YouTube privacy for this run")
     ap.add_argument("--max-scenes", type=int, default=0, help="a short test cut: the first N scenes + the end")
+    ap.add_argument("--teaser", action="store_true", help="also the vertical teaser (short, reel, tiktok)")
     ap.add_argument("--study", choices=sorted(pp.STUDIES), help="this study instead of the week's pick")
     ap.add_argument("--date", help="the run's day (Thai date, YYYY-MM-DD); default: today. "
                                    "The video tells the study of the latest Sunday")
@@ -606,6 +638,8 @@ def main(argv=None) -> int:
     day = pv.post_day(today)
     sunday = day.isoformat()
     want = [d.strip() for d in (args.only or config.PROOF_LONG_DESTINATIONS).split(",") if d.strip() in DESTS]
+    if args.teaser:
+        want += [d for d in TEASER_DESTS if d not in want]
     todo, up = [], {}
     if not args.dry_run:   # before the slow study and video
         try:
@@ -624,6 +658,7 @@ def main(argv=None) -> int:
         if not todo:
             _log("nothing to post")
             return 0
+    clip = any(d in TEASER_DESTS for d in (want if args.dry_run else todo))
 
     mk = pp.Market(day)
     key, why = (args.study, "--study") if args.study else pp.pick(day, mk)
@@ -634,7 +669,7 @@ def main(argv=None) -> int:
         return 1
     out = Path(args.out)
     try:
-        got = make(day, st, out, args.max_scenes)
+        got = make(day, st, out, args.max_scenes, teaser=clip)
     except RuntimeError as exc:
         _log(str(exc))
         return 1
@@ -680,7 +715,8 @@ def main(argv=None) -> int:
         url = fbp._th_post([threads_text(got, day, link)], fbp._image_link(got["thumb"], {}))
         return url.rstrip("/").rsplit("/", 1)[-1], url
 
-    for dest, fn in (("youtube", youtube), ("facebook", facebook), ("threads", threads)):
+    clips = wv.teaser_posts(got, date_line(day), links, privacy, _TIKTOK_PREFIX + sunday, _EDUCATION)
+    for dest, fn in [("youtube", youtube), ("facebook", facebook), ("threads", threads)] + list(clips.items()):
         if dest in todo:
             post(dest, fn)
     if failed:

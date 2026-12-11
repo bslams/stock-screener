@@ -342,9 +342,14 @@ _TH_MORE = "ข่าวทั้ง {} เรื่องพร้อมคำ�
 _THREADS_MAX = 500  # characters per Threads post
 
 
+_HTML_TAG = re.compile(r"</?(?:b|i|u|s|em|strong|mark|span|font|sup|sub|small|br|p)\b[^<>]*>", re.I)
+
+
 def _clean_line(s) -> str:
-    """One line of AI text: no list markers / leading emoji, single spaces."""
-    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    """One line of AI text: no HTML tags (the AI's "<b>(rotation)</b>"), no list markers / leading emoji,
+    single spaces."""
+    s = _HTML_TAG.sub(lambda m: " " if re.match(r"</?(?:br|p)\b", m.group(0), re.I) else "", str(s or ""))
+    s = re.sub(r"\s+", " ", s).strip()
     return re.sub(r"^(?:\d+[.)]\s|\d️?⃣|[-*•]|[\U0001F000-\U0001FAFF☀-➿️⃣])+\s*",
                   "", s).strip()
 

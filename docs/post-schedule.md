@@ -27,17 +27,17 @@ Every video has a Gemini TTS voice-over.
 | 08:00       | Mon                 | US market health check        | ✅   | ✅   | ✅    | ✅     | ✅      | `health_post.yml`     |
 | 08:30       | Every day ¹         | S&P 500 top gainers / losers  | ✅   |      |       |        |         | `movers_post.yml`     |
 | 08:30       | Sun                 | Proof by numbers study        | ✅   | ✅   | ✅    | ✅     | ✅      | `proof_post.yml`      |
-| 08:30       | Sun                 | Proof by numbers, long video ⁸ |     |      |       |        | ✅      | `proof_post.yml`      |
+| 08:30       | Sun                 | Proof by numbers, long video ⁸ | ✅  | ✅   |       | ✅     | ✅      | `proof_post.yml`      |
 | 09:00–15:00 | Mon–Fri, every hour | Earnings preview ²            | ✅   | ✅   | ✅    | ✅     | ✅      | `earnings_post.yml`   |
 | 09:30       | Mon–Fri ³           | Thai stock market news        | ✅   |      |       |        |         | `th_post.yml`         |
 | 11:30       | Mon                 | Legendary investor video ⁶    |      | ✅   |       | ✅     | ✅      | `story_post.yml`      |
 | 11:30       | Wed                 | Company rise and fall video ⁶ |      | ✅   |       | ✅     | ✅      | `story_post.yml`      |
 | 11:30       | Sat                 | Market crash story video ⁶    |      | ✅   |       | ✅     | ✅      | `story_post.yml`      |
 | 11:45       | Tue, Fri            | House view (big firm outlook) ⁴ | ✅ | ✅   | ✅    | ✅     | ✅      | `house_view_post.yml` |
-| 11:45       | Fri, about monthly  | House view roundup, long video ¹⁰ |  |      |       |        | ✅      | `house_view_post.yml` |
+| 11:45       | Fri, about monthly  | House view roundup, long video ¹⁰ | ✅ | ✅   |       | ✅     | ✅      | `house_view_post.yml` |
 | 11:45       | Wed, Sat            | Investor quote, explained     | ✅   | ✅   | ✅    | ✅     | ✅      | `quote_post.yml`      |
 | 11:45       | Thu                 | Investing concept of the week | ✅   | ✅   | ✅    | ✅     | ✅      | `concept_post.yml`    |
-| 11:45       | Thu                 | Investing concept, long video ⁹ |    |      |       |        | ✅      | `concept_post.yml`    |
+| 11:45       | Thu                 | Investing concept, long video ⁹ | ✅ | ✅   |       | ✅     | ✅      | `concept_post.yml`    |
 | 12:15       | Sun                 | Weekly recap video ⁷          |      | ✅   |       | ✅     | ✅      | `weekly_video.yml`    |
 | 16:00       | Every day           | Topic of the day (news story) | ✅   | ✅   | ✅    | ✅     | ✅      | `topic_post.yml`      |
 | 17:30       | Every day           | Asia + Europe news            | ✅   |      |       |        |         | `asia_post.yml`       |
@@ -73,22 +73,30 @@ Every video has a Gemini TTS voice-over.
    calendar shows next week all year (it switches at Sunday 00:00 New York time: 12:00 Thailand
    time in winter, 11:00 in summer).
 8. **Proof by numbers, long video:** the Sunday study as a 4-8 minute video on YouTube and as a
-   Facebook Page video, with a Threads post and its link; no teaser (the 08:30 proof video is
-   one). The voice is edge-tts. The last step of `proof_post.yml`, after the post and the short
-   video (no schedule of its own).
+   Facebook Page video, with a Threads post and its link, and a vertical teaser of up to 59
+   seconds as a YouTube Short, a Reel and on TikTok (on by default: `short,reel,tiktok` in
+   `PROOF_LONG_DESTINATIONS`). The voice is edge-tts. The last step of `proof_post.yml`, after the
+   post and the short video (no schedule of its own).
    YouTube quota from Saturday 15:00 to Sunday 15:00: Saturday's topic Short, the proof Short,
-   this video, and the weekly recap video and its Short: 8,000 units.
+   this video and its teaser, and the weekly recap video and its Short: 9,600 units, no room for a
+   rerun.
 9. **Investing concept, long video:** the concept post as a 5-10 minute explainer on YouTube and
-   as a Facebook Page video, with a Threads post and its link; no teaser (the short video is one).
-   The voice is edge-tts. The last step of `concept_post.yml`, after the post and the short video.
+   as a Facebook Page video, with a Threads post and its link, and a vertical teaser of up to 59
+   seconds as a YouTube Short, a Reel and on TikTok (on by default: `short,reel,tiktok` in
+   `CONCEPT_LONG_DESTINATIONS`). The voice is edge-tts. The last step of `concept_post.yml`, after
+   the post and the short video.
    YouTube quota from Wednesday 15:00 to Thursday 15:00: Wednesday's topic Short, Thursday's
-   market, earnings and concept Shorts, and this video: 8,000 units.
+   market, earnings and concept Shorts, and this video and its teaser: 9,600 units, no room for a
+   rerun.
 10. **House view roundup, long video:** the outlooks posted lately in one 5-10 minute video on
-    YouTube and as a Facebook Page video, with a Threads post and its link; no teaser. The last
+    YouTube and as a Facebook Page video, with a Threads post and its link, and a vertical teaser of
+    up to 59 seconds as a YouTube Short, a Reel and on TikTok (on by default: `short,reel,tiktok` in
+    `HOUSE_ROUNDUP_DESTINATIONS`). The last
     step of `house_view_post.yml`; it makes one only on a Friday at least 25 days after the last
     roundup with at least 3 outlooks posted since (about monthly from late November to January and
     in July). The voice is edge-tts. YouTube quota from Thursday 15:00 to Friday 15:00: Thursday's
-    topic Short, Friday's market, earnings and house view Shorts, and this video: 8,000 units.
+    topic Short, Friday's market, earnings and house view Shorts, and this video and its teaser:
+    9,600 units, no room for a rerun.
 
 ## Week at a glance
 

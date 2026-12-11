@@ -2,7 +2,9 @@
 Tuesday and Friday) brought together in one 5-10 minute video in Thai (1920x1080): where the firms agree,
 each firm's main view and forecasts, their S&P 500 targets side by side, where they differ, the risks they
 share and what it means for Thai investors. Posted to YouTube's main Videos tab (not Shorts) and as a normal
-video of the Facebook Page, then a Threads post with its link. HOUSE_ROUNDUP_DESTINATIONS picks them.
+video of the Facebook Page, then a Threads post with its link, and a vertical teaser (Short, Reel, TikTok:
+the opening, then "watch the full clip"). HOUSE_ROUNDUP_DESTINATIONS picks them (all by default; leave out
+short / reel / tiktok for no teaser).
 
 Run by .github/workflows/house_view_post.yml after the Friday post. It makes a roundup only when one is due:
 on a Friday, HOUSE_ROUNDUP_GAP_DAYS (25) after the last roundup, with at least HOUSE_ROUNDUP_MIN (3)
@@ -46,7 +48,9 @@ from . import weekly_video as wv, youtube_post as yt
 
 WHO = "house_view_roundup"
 MARK_KEY = "stock-screener:house-roundup"   # {"day", "keys", "done": {dest: {"id", "url", "at"}}}
-DESTS = ["youtube", "facebook", "threads"]
+DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok"]
+TEASER_DESTS = wv.TEASER_DESTS
+_TIKTOK_PREFIX = "house-roundup:"   # + the day: TikTok's repeat mark
 _ICON = "\U0001f3ac"                         # clapper: the date line of the video's texts
 _FRIDAY = 4
 _MAX_FIRMS = 8
@@ -72,6 +76,8 @@ _TH_NOTE = "สรุปจากรายงานของแต่ละส�
 _TH_ASK = "ชวนคุย"
 _TH_SUM = "สรุปสั้น ๆ"
 _TH_FOLLOW_SUB = "สรุปมุมมองตลาดจากสถาบันการเงินชั้นนำของโลกเป็นภาษาไทย"
+_TH_TEASER_SAY = ("มุมมองของแต่ละสถาบัน จุดที่เห็นต่าง และความเสี่ยงที่ต้องระวัง "
+                  "ดูคลิปเต็มได้ที่ช่องลงทุนยังไงครับ")   # "each firm, where they differ, the risks: the full clip"
 _TH_END_SAY = ("ทั้งหมดนี้คือสรุปมุมมองตลาดจากสถาบันการเงินระดับโลก ซึ่งเป็นมุมมองของแต่ละสถาบัน ไม่ใช่คำแนะนำการลงทุน "
                "ถ้าชอบคลิปแบบนี้ กดติดตามช่องลงทุนยังไงไว้ได้เลยครับ แล้วพบกันใหม่ครับ")
 
@@ -278,6 +284,10 @@ _CSS = (
     ".tr .b{height:34px;border-radius:17px;background:rgba(255,255,255,.08);overflow:hidden}"
     ".tr .b i{display:block;height:100%;border-radius:17px;background:linear-gradient(90deg,#2563eb,#60a5fa)}"
 )
+
+
+# the slides at phone width (the teaser's, wv.tall_page): a narrower firm column of the targets
+_TALL_CSS = ".tr{grid-template-columns:330px 1fr 190px!important;column-gap:22px!important;font-size:40px!important}"
 
 
 def _page(body: str, fs: str = "36px") -> str:
@@ -526,7 +536,10 @@ def thumbnail(raw: Dict, firms: List[Dict], allowed: set, png: Path, jpg: Path) 
 
 # ---------- the job ----------
 
-def make(firms: List[Dict], day: date, out: Path, max_scenes: int = 0) -> Optional[Dict]:
+def make(firms: List[Dict], day: date, out: Path, max_scenes: int = 0, teaser: bool = False) -> Optional[Dict]:
+    """Write the video, its thumbnail (.jpg) and texts (.txt) next to `out`, and the vertical teaser
+    (<out>_teaser.mp4) when `teaser`; {"title", "description", "summary", "tags", "thumb", "seconds",
+    "inside", "teaser", "teaser_seconds"} or None when the script failed."""
     raw = write_script(firms, config.HOUSE_ROUNDUP_LETTERS)
     if not raw:
         _log("no script from Gemini; nothing made")
@@ -539,12 +552,19 @@ def make(firms: List[Dict], day: date, out: Path, max_scenes: int = 0) -> Option
         raw.get("model"), len(scenes), sum(sv._letters(s["say"]) for s in scenes)))
     thumb = out.with_suffix(".jpg")
     out.parent.mkdir(parents=True, exist_ok=True)
+    short, short_len = None, 0.0
     with tempfile.TemporaryDirectory(prefix="house_roundup_") as tmp:
         folder = Path(tmp)
         sv.voice(scenes, folder)
         if not max_scenes:
             wv.fit_length(scenes, config.HOUSE_ROUNDUP_MIN_SECONDS, config.HOUSE_ROUNDUP_MAX_SECONDS)
         seconds = wv.encode(scenes, folder, out, _TH_FOLLOW_SUB)
+        if teaser:
+            short = out.with_name(out.stem + "_teaser.mp4")
+            head = " ".join(x for x in (_TH_PILL, period_text(firms)) if x)
+            short_len = wv.slide_teaser(scenes, folder, short, head, _TH_TEASER_SAY, max(1, round(seconds / 60)),
+                                        " · ".join(h for _, h in sv.chapters(scenes)[1:5]),
+                                        [k for k, _ in SECTIONS].index("agree"), _TALL_CSS)
         thumbnail(raw, firms, allowed, folder / "thumb.png", thumb)
     question = sv._clean(raw.get("question"))
     question = "" if question and sv.bad_numbers(question, allowed) else question
@@ -554,12 +574,18 @@ def make(firms: List[Dict], day: date, out: Path, max_scenes: int = 0) -> Option
     got = {"title": video_title(raw, firms, allowed), "summary": summary, "tags": tags, "thumb": thumb,
            "description": description(raw, scenes, firms, day, tags, question, summary), "seconds": seconds,
            "inside": " · ".join(h for _, h in sv.chapters(scenes)[1:-1])}
-    out.with_suffix(".txt").write_text("{}\n\n{}\n\nTAGS: {}\n\n--- script ({}) ---\n{}\n\n--- Threads ---\n{}\n".format(
+    got.update(teaser=short, teaser_seconds=short_len)
+    clips = wv.clip_texts(got, date_line(day), "https://www.youtube.com/watch?v=...")
+    out.with_suffix(".txt").write_text("{}\n\n{}\n\nTAGS: {}\n\n--- script ({}) ---\n{}\n\n--- Threads ---\n{}\n{}".format(
         got["title"], got["description"], ", ".join(tags), raw.get("model"), "\n\n".join(
             "[{} {} | {}] {}".format(sv._stamp(s["start"]), s["type"], s["heading"], s["say"]) for s in scenes),
-        threads_text(got, day, "https://www.youtube.com/watch?v=...")), encoding="utf-8")
+        threads_text(got, day, "https://www.youtube.com/watch?v=..."),
+        "\n--- teaser texts ---\n" + "\n\n".join("[{}]\n{}".format(k, v) for k, v in clips.items())
+        if short else ""), encoding="utf-8")
     _log("video {} ({}), thumbnail {}, texts {}".format(out, sv._stamp(seconds), thumb.name,
                                                       out.with_suffix(".txt").name))
+    if short:
+        _log("teaser {} ({})".format(short, sv._stamp(short_len)))
     return got
 
 
@@ -580,6 +606,7 @@ def main(argv=None) -> int:
     ap.add_argument("--only", help="comma-separated destinations: " + ",".join(DESTS))
     ap.add_argument("--privacy", choices=["public", "unlisted", "private"], help="YouTube privacy for this run")
     ap.add_argument("--max-scenes", type=int, default=0, help="a short test cut: the first N scenes + the end")
+    ap.add_argument("--teaser", action="store_true", help="also the vertical teaser (short, reel, tiktok)")
     ap.add_argument("--date", help="the day (Thai date, YYYY-MM-DD); default: today")
     ap.add_argument("--list", action="store_true", help="show the outlooks a roundup would take, and if one is due")
     args = ap.parse_args(argv)
@@ -606,6 +633,8 @@ def main(argv=None) -> int:
         _log("{} outlook(s) to bring together; a roundup needs at least 2".format(len(outlooks)))
         return 0
     want = [d.strip() for d in (args.only or config.HOUSE_ROUNDUP_DESTINATIONS).split(",") if d.strip() in DESTS]
+    if args.teaser:
+        want += [d for d in TEASER_DESTS if d not in want]
     up = (m.get("done") or {}) if m.get("day") == day.isoformat() else {}
     todo = []
     if not args.dry_run:
@@ -620,11 +649,12 @@ def main(argv=None) -> int:
         if not todo:
             _log("nothing to post")
             return 0
+    clip = any(d in TEASER_DESTS for d in (want if args.dry_run else todo))
     firms = gather(outlooks)
     _log("{} outlooks: {}".format(len(firms), ", ".join(s["short"] for s in firms)))
     out = Path(args.out)
     try:
-        got = make(firms, day, out, args.max_scenes)
+        got = make(firms, day, out, args.max_scenes, teaser=clip)
     except RuntimeError as exc:
         _log(str(exc))
         return 1
@@ -670,7 +700,8 @@ def main(argv=None) -> int:
         url = fbp._th_post([threads_text(got, day, link)], fbp._image_link(got["thumb"], {}))
         return url.rstrip("/").rsplit("/", 1)[-1], url
 
-    for dest, fn in (("youtube", youtube), ("facebook", facebook), ("threads", threads)):
+    clips = wv.teaser_posts(got, date_line(day), links, privacy, _TIKTOK_PREFIX + day.isoformat(), None)
+    for dest, fn in [("youtube", youtube), ("facebook", facebook), ("threads", threads)] + list(clips.items()):
         if dest in todo:
             post(dest, fn)
     if failed:

@@ -557,16 +557,7 @@ def description(raw: Dict, scenes: List[Dict], f: Dict, tags: List[str]) -> str:
 def teaser_texts(got: Dict, f: Dict, yt_url: str = "", fb_url: str = "") -> Dict[str, str]:
     """The teaser's texts: "short_title" / "short" (YouTube Short), "reel", "tiktok"; each
     points to the full video (its link where the platform shows links)."""
-    tags = sv.hashtags(got["tags"])
-    warn = "⚠️ " + _TH_DISCLAIMER
-    line = date_line(f)
-    full_yt = sv._TH_FULL_AT.format(yt_url) if yt_url else sv._TH_FULL_CHANNEL
-    full_fb = sv._TH_FULL_AT.format(fb_url or yt_url) if (fb_url or yt_url) else sv._TH_FULL_CHANNEL
-    suffix = " #Shorts"
-    return {"short_title": got["title"][:100 - len(suffix)].rstrip() + suffix,
-            "short": "\n\n".join([got["summary"], full_yt, line, warn, tags]),
-            "reel": "\n\n".join([got["title"], got["summary"], full_fb, line, warn, tags]),
-            "tiktok": "\n\n".join([got["title"], got["summary"], sv._TH_FULL_CHANNEL, line, warn, tags])}
+    return clip_texts(got, date_line(f), yt_url, fb_url)
 
 
 def threads_text(got: Dict, f: Dict, link: str) -> str:
@@ -704,12 +695,12 @@ def v_glance(f: Dict) -> str:
                     ".up{color:#34d399}.down{color:#fb7185}.flat{color:#c6d3f5}", TW, TH)
 
 
-def v_end(minutes: int) -> str:
+def v_end(minutes: int, inside: str = _TH_INSIDE) -> str:
     logo = '<img src="{}">'.format(mv._LOGO.as_uri()) if mv._LOGO.exists() else ""
     return sv._page('<div class="w">{}<div class="t">{}</div><div class="s">{}</div><div class="c">{}</div>'
                     '<div class="b">{}</div><div class="d">{}</div></div>'.format(
                         logo, html.escape(_TH_WATCH_FULL.format(minutes)), html.escape(sv._TH_WHERE),
-                        html.escape(_TH_INSIDE), html.escape(sv._TH_BRAND), html.escape(_TH_DISCLAIMER)),
+                        html.escape(inside), html.escape(sv._TH_BRAND), html.escape(_TH_DISCLAIMER)),
                     "body{" + sv._GRADIENT + "}.w{position:absolute;left:0;right:0;top:300px;display:flex;"
                     "flex-direction:column;align-items:center;text-align:center;padding:0 80px}"
                     "img{width:300px;height:300px;filter:drop-shadow(0 0 60px rgba(255,190,60,.35))}"
@@ -751,6 +742,146 @@ def make_teaser(scenes: List[Dict], f: Dict, folder: Path, out: Path, minutes: i
     sv.shoot(shots)
     sv._join(plan, folder, total, out)
     return total
+
+
+# ---------- the teaser of another long video (proof, concept, house view roundup) ----------
+
+# the teaser's slide box: under its title (sv.v_overlay: to 540), over its subtitles (from 1430)
+_MID_TOP, _MID_H = 540, 870
+_TALL_K = 0.9                        # a slide redrawn at phone width (tall_page): its px to the frame's
+_TALL_CSS = ("html,body{{width:{}px!important;height:{}px!important}}body{{position:relative!important}}"
+             ".w,.w.tall,.w.mid{{left:56px!important;right:56px!important;top:44px!important;bottom:44px!important}}")
+# what doesn't fit at phone width (a long list wraps to more lines): the whole page smaller, a
+# step at a time (to 60% at least), once the fonts are in
+_TALL_FIT = ("<script>document.fonts.ready.then(function(){{var d=document.documentElement,b=document.body,"
+             "w=document.querySelector('.w'),k=1;function over(){{if(w.scrollHeight>w.clientHeight+1)return true;"
+             "var l=w.querySelectorAll('.list');for(var i=0;i<l.length;i++)"
+             "if(l[i].scrollHeight>l[i].clientHeight+1)return true;return false}}"
+             "while(k>0.62&&over()){{k-=0.04;d.style.zoom=k;[d,b].forEach(function(e){{"
+             "e.style.setProperty('width',{}/k+'px','important');e.style.setProperty('height',{}/k+'px','important')}})}}}})"
+             "</script>")
+
+
+def tall_page(slide: str, css: str = "") -> Optional[Tuple[str, int, int]]:
+    """A long video's slide page (jobs/proof_long_video.py's look: its content in .w) redrawn
+    at phone width, to fill the teaser's slide box when drawn at _TALL_K: (page, width,
+    height), or None when it isn't such a page; smaller where it doesn't fit (_TALL_FIT).
+    `css`: more rules for that width (a two-column grid as one, say)."""
+    w, h = round(TW / _TALL_K), round(_MID_H / _TALL_K)
+    if "</style>" not in slide or 'class="w' not in slide or "</body>" not in slide:
+        return None
+    page = slide.replace("</style>", _TALL_CSS.format(w, h) + css + "</style>", 1)
+    return page.replace("</body>", _TALL_FIT.format(w, h) + "</body>", 1), w, h
+
+
+def v_slide(png: Path, zoom=None, tall: Optional[Path] = None) -> str:
+    """A long video's slide (drawn wide) across the middle of a tall frame, on a blurred
+    copy of itself. `zoom`: (x, y, w, h), the part of the slide (in its W x H pixels) to show
+    instead, as wide as the frame (a list's rows, big enough to read on a phone). `tall`:
+    the slide redrawn at phone width (tall_page) to show instead, filling the slide box."""
+    mid_y = _MID_TOP + _MID_H / 2
+    if tall:
+        src, top, h, left, itop, iw, ih = tall, _MID_TOP, _MID_H, 0, 0, TW, _MID_H
+    else:
+        x, y, w, hh = zoom or (0, 0, W, H)
+        k = TW / w
+        src, top, h, left, itop, iw, ih = png, mid_y - hh * k / 2, hh * k, -x * k, -y * k, W * k, H * k
+    mid = (".mid{{position:absolute;left:0;top:{:.0f}px;width:{}px;height:{:.0f}px;overflow:hidden;"
+           "box-shadow:0 0 80px rgba(0,0,0,.6)}}"
+           ".mid img{{position:absolute;left:{:.0f}px;top:{:.0f}px;width:{:.0f}px;height:{:.0f}px}}").format(
+               top, TW, h, left, itop, iw, ih)
+    return sv._page('<img class="blur" src="{}"><div class="mid"><img src="{}"></div>'.format(png.as_uri(), src.as_uri()),
+                    "body{" + sv._GRADIENT + "}.blur{position:absolute;inset:-60px;width:calc(100% + 120px);"
+                    "height:calc(100% + 120px);object-fit:cover;filter:blur(40px) brightness(.35)}" + mid, TW, TH)
+
+
+def slide_teaser(scenes: List[Dict], folder: Path, out: Path, title: str, say: str, minutes: int,
+                 inside: str, more: int = -1, tall_css: str = "") -> float:
+    """The vertical teaser (at most LONG_TEASER_SECONDS) of a long video that encode() made in
+    `folder` (its slides are bg<i>.png there): the opening's first scene (the question and the
+    headline finding), then chapter `more`'s scenes (the findings) while they fit; without
+    `more`, the opening chapter. With the long video's voice and slides, then the "watch the
+    full clip" card voicing
+    `say`, with `inside` (what the full video covers) on it. `title`: on top of the frame (short: a few
+    words). Each slide redrawn at phone width (tall_page, with `tall_css`); a scene's "zoom"
+    (x, y, w, h): only that part of its wide slide instead (v_slide). Its length."""
+    most = config.LONG_TEASER_SECONDS
+    said = [(i, s) for i, s in enumerate(scenes) if s["type"] == "say"]
+    opening = [x for x in said if x[1]["chapter"] == 0]
+    found = [x for x in said if x[1]["chapter"] == more]
+    picks = opening[:1] + found if found else opening
+    hook, t = [], 0.0
+    for i, s in picks:                   # in order, until one doesn't fit
+        if hook and t + s["len"] > most - _TEASER_END:
+            break
+        hook.append(dict(s, bg=folder / "bg{}.png".format(i)))
+        t += s["len"]
+    tscenes = hook + [{"type": "end", "chapter": 0, "heading": "", "say": say}]
+    sv.voice(tscenes, folder)            # only its end card: the rest has the long video's voice
+    while sv.timeline(tscenes) > most and sum(s["type"] == "say" for s in tscenes) > 1:
+        tscenes.pop(max(i for i, s in enumerate(tscenes) if s["type"] == "say"))
+    folder = folder / "teaser"
+    folder.mkdir(parents=True, exist_ok=True)
+    total = sv.timeline(tscenes)
+    sv.write_voice(tscenes, folder / "voice.wav", every_slide=True)
+    shots, plan, talls = [], [], []
+    for i, s in enumerate(tscenes):
+        bg = folder / "bg{}.png".format(i)
+        tall = None if s["type"] == "end" or s.get("zoom") else tall_page(s.get("slide") or "", tall_css)
+        if s["type"] == "end":
+            page = v_end(minutes, inside)
+        elif tall:
+            talls.append((tall[0], folder / "tall{}.png".format(i), tall[1], tall[2], _TALL_K, False))
+            page = v_slide(s["bg"], tall=talls[-1][1])
+        else:
+            page = v_slide(s["bg"], s.get("zoom"))
+        shots.append((page, bg, TW, TH, sv.SCALE, False))
+        ovs = sv._subtitles(s, i, folder, shots, lambda text, credit: sv.v_overlay(title, text, credit), (TW, TH), 60)
+        a, b = int(round(s["start"] * sv.FPS)), int(round((s["start"] + s["len"]) * sv.FPS))
+        plan.append((bg, ovs, max(1, b - a), sv._STILL, folder / "seg{:03d}.mp4".format(i), (TW, TH)))
+    _log("teaser: drawing {} frames, encoding {} scenes ({:.0f}s)".format(len(shots), len(plan), total))
+    sv.shoot(talls)                      # first: the frames show them
+    sv.shoot(shots)
+    sv._join(plan, folder, total, out)
+    return total
+
+
+def clip_texts(got: Dict, line: str, yt_url: str = "", fb_url: str = "") -> Dict[str, str]:
+    """A teaser's texts: "short_title" / "short" (YouTube Short), "reel", "tiktok"; each points
+    to the full video (its link where the platform shows links). `line`: the date line."""
+    tags = sv.hashtags(got["tags"])
+    warn = "⚠️ " + _TH_DISCLAIMER
+    full_yt = sv._TH_FULL_AT.format(yt_url) if yt_url else sv._TH_FULL_CHANNEL
+    full_fb = sv._TH_FULL_AT.format(fb_url or yt_url) if (fb_url or yt_url) else sv._TH_FULL_CHANNEL
+    suffix = " #Shorts"
+    return {"short_title": got["title"][:100 - len(suffix)].rstrip() + suffix,
+            "short": "\n\n".join(x for x in (got["summary"], full_yt, line, warn, tags) if x),
+            "reel": "\n\n".join(x for x in (got["title"], got["summary"], full_fb, line, warn, tags) if x),
+            "tiktok": "\n\n".join(x for x in (got["title"], got["summary"], sv._TH_FULL_CHANNEL, line, warn, tags)
+                                  if x)}
+
+
+def teaser_posts(got: Dict, line: str, links: Dict[str, str], privacy: Optional[str],
+                 tiktok_mark: str, category: Optional[str] = None) -> Dict:
+    """The teaser's destinations for a long video's main(): {"short" | "reel" | "tiktok":
+    fn() -> (id, url)}. `links`: the full video's "youtube" / "facebook" links, read when
+    each is called (so this run's uploads count); `tiktok_mark`: TikTok's repeat mark."""
+    def short():
+        texts = clip_texts(got, line, links.get("youtube", ""), links.get("facebook", ""))
+        vid = yt.upload_video(got["teaser"], texts["short_title"], texts["short"], got["tags"],
+                              privacy=privacy, category=category)
+        return vid, "https://youtube.com/shorts/" + vid
+
+    def reel():
+        url = vp.post_reel(got["teaser"], clip_texts(got, line, links.get("youtube", ""),
+                                                     links.get("facebook", ""))["reel"], comment=False)
+        return url.rstrip("/").rsplit("/", 1)[-1], url
+
+    def tiktok():
+        pid = tt.publish(got["teaser"], clip_texts(got, line)["tiktok"], tiktok_mark)
+        return pid, "tiktok publish id " + pid
+
+    return {"short": short, "reel": reel, "tiktok": tiktok}
 
 
 # ---------- the job ----------
@@ -911,22 +1042,8 @@ def main(argv=None) -> int:
         url = fbp._th_post([threads_text(got, f, link)], fbp._image_link(got["thumb"], {}))
         return url.rstrip("/").rsplit("/", 1)[-1], url
 
-    def short():
-        texts = teaser_texts(got, f, links["youtube"], links["facebook"])
-        vid = yt.upload_video(got["teaser"], texts["short_title"], texts["short"], got["tags"], privacy=privacy)
-        return vid, "https://youtube.com/shorts/" + vid
-
-    def reel():
-        url = vp.post_reel(got["teaser"], teaser_texts(got, f, links["youtube"], links["facebook"])["reel"],
-                           comment=False)
-        return url.rstrip("/").rsplit("/", 1)[-1], url
-
-    def tiktok():
-        pid = tt.publish(got["teaser"], teaser_texts(got, f)["tiktok"], _TIKTOK_PREFIX + week)
-        return pid, "tiktok publish id " + pid
-
-    for dest, fn in (("youtube", youtube), ("facebook", facebook), ("threads", threads),
-                     ("short", short), ("reel", reel), ("tiktok", tiktok)):
+    clips = teaser_posts(got, date_line(f), links, privacy, _TIKTOK_PREFIX + week)
+    for dest, fn in [("youtube", youtube), ("facebook", facebook), ("threads", threads)] + list(clips.items()):
         if dest in todo:
             post(dest, fn)
     if failed:

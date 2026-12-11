@@ -24,7 +24,12 @@ Thailand time.
 - **Long videos** (📺): a 4–10 minute horizontal video (1920x1080) with chapters and a
   thumbnail, on YouTube's main Videos tab (not Shorts) and as a normal Facebook Page video. The
   [story videos](#story-videos) and the [weekly recap](#weekly-recap-video) also get a vertical
-  teaser (🎬) that points to it. Their voice is edge-tts, so they don't use the Gemini TTS quota.
+  teaser (🎬) that points to it, and so do the [proof](#proof-by-numbers-long-version),
+  [concept](#investing-concept) and [house view roundup](#house-view-roundup) videos (leave
+  `short,reel,tiktok` out of their `*_DESTINATIONS` for no teaser). Theirs is the opening scenes
+  over the long video's slides, then a "watch the full clip" card, up to `LONG_TEASER_SECONDS` (59), as a YouTube
+  Short, a Reel and on TikTok, adding 1,600 YouTube units that day. Their voice is edge-tts, so they
+  don't use the Gemini TTS quota.
 
 ## Summary
 
@@ -188,10 +193,11 @@ chapter timestamps, then a Threads post with the link and the thumbnail.
   advice word, is dropped.
 - **Thumbnail:** the belief or finding, the study's headline numbers and its chart.
 - **Voice:** edge-tts (`STORY_VOICE`), so no Gemini TTS quota.
-- **No teaser:** the study's short video went out at 08:30 already. This keeps Saturday 15:00 to
-  Sunday 15:00 at 8,000 YouTube units: Saturday's topic Short, the proof Short, this video, and
-  the weekly recap video with its Short.
-- **Settings:** `PROOF_LONG_DESTINATIONS` (youtube, facebook, threads), `PROOF_LONG_MIN_SECONDS`
+- **Teaser:** up to 59 seconds as a YouTube Short, a Reel and on TikTok, every time. Saturday
+  15:00 to Sunday 15:00 comes to 9,600 YouTube units: Saturday's topic Short, the proof Short, this
+  video and its teaser, and the weekly recap video with its Short. That leaves no room for a rerun;
+  a `PROOF_LONG_DESTINATIONS` variable without `short` takes the Short out.
+- **Settings:** `PROOF_LONG_DESTINATIONS` (youtube, facebook, threads, short, reel, tiktok), `PROOF_LONG_MIN_SECONDS`
   / `PROOF_LONG_MAX_SECONDS` (180 / 540), `PROOF_LONG_LETTERS` (4000), `PROOF_LONG_PRIVACY`,
   `PROOF_LONG_TAGS`, `PROOF_LONG_SERIES`. No schedule of its own: `proof_post.yml` runs it; its
   `output` input `long` makes only the long video.
@@ -243,11 +249,13 @@ week's real numbers.
   - One Gemini request writes the narration from the post's pieces (`--save-parts`), going deeper
     than the post. A phrase with a real number that isn't in the data, or an advice word, is dropped;
     the made-up example may use round numbers, never next to a real market's name.
-  - Voice: edge-tts (`STORY_VOICE`), so no Gemini TTS quota. No teaser (the short video is one).
-    Thursday's YouTube quota up to 15:00 comes to 8,000 units with it.
-  - Settings: `CONCEPT_LONG_DESTINATIONS` (youtube, facebook, threads), `CONCEPT_LONG_MIN_SECONDS` /
-    `CONCEPT_LONG_MAX_SECONDS` (240 / 600), `CONCEPT_LONG_LETTERS` (5000), `CONCEPT_LONG_PRIVACY`,
-    `CONCEPT_LONG_TAGS`, `CONCEPT_LONG_SERIES`; the workflow's `long_video` input turns it off.
+  - Voice: edge-tts (`STORY_VOICE`), so no Gemini TTS quota.
+  - Teaser: up to 59 seconds as a YouTube Short, a Reel and on TikTok, every time. Thursday's
+    YouTube quota up to 15:00 comes to 9,600 units with the video and its teaser, no room for a
+    rerun; a `CONCEPT_LONG_DESTINATIONS` variable without `short` takes the Short out.
+  - Settings: `CONCEPT_LONG_DESTINATIONS` (youtube, facebook, threads, short, reel, tiktok),
+    `CONCEPT_LONG_MIN_SECONDS` / `CONCEPT_LONG_MAX_SECONDS` (240 / 600), `CONCEPT_LONG_LETTERS` (5000),
+    `CONCEPT_LONG_PRIVACY`, `CONCEPT_LONG_TAGS`, `CONCEPT_LONG_SERIES`; the workflow's `long_video` input turns it off.
 - **On demand:** pick a concept.
 
 ### House view
@@ -280,9 +288,11 @@ Threads post with its link.
   channel's; the AI may not compute numbers of its own (no averages of targets). A phrase with a
   number that isn't in the summaries, or an advice word, is dropped.
 - **Description:** chapter timestamps and each firm's document link.
-- **Voice:** edge-tts (`STORY_VOICE`), so no Gemini TTS quota. No teaser. Friday's YouTube quota up
-  to 15:00 comes to 8,000 units with it.
-- **Settings:** `HOUSE_ROUNDUP_DESTINATIONS` (youtube, facebook, threads), `HOUSE_ROUNDUP_MIN` /
+- **Voice:** edge-tts (`STORY_VOICE`), so no Gemini TTS quota.
+- **Teaser:** up to 59 seconds as a YouTube Short, a Reel and on TikTok, every time. Friday's
+  YouTube quota up to 15:00 comes to 9,600 units with the video and its teaser, no room for a rerun;
+  a `HOUSE_ROUNDUP_DESTINATIONS` variable without `short` takes the Short out.
+- **Settings:** `HOUSE_ROUNDUP_DESTINATIONS` (youtube, facebook, threads, short, reel, tiktok), `HOUSE_ROUNDUP_MIN` /
   `HOUSE_ROUNDUP_DAYS` / `HOUSE_ROUNDUP_GAP_DAYS`, `HOUSE_ROUNDUP_MIN_SECONDS` /
   `HOUSE_ROUNDUP_MAX_SECONDS` (240 / 600), `HOUSE_ROUNDUP_LETTERS` (5000), `HOUSE_ROUNDUP_PRIVACY`,
   `HOUSE_ROUNDUP_TAGS`, `HOUSE_ROUNDUP_SERIES`.

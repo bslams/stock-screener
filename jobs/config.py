@@ -248,14 +248,18 @@ WEEKLY_VIDEO_LETTERS = _get_int("WEEKLY_VIDEO_LETTERS", 5500)
 WEEKLY_VIDEO_PRIVACY = _get("WEEKLY_VIDEO_PRIVACY", "")      # public / unlisted / private; empty = YOUTUBE_PRIVACY
 WEEKLY_VIDEO_TAGS = _get("WEEKLY_VIDEO_TAGS", "สรุปตลาดหุ้น,สรุปตลาดหุ้นโลก,ตลาดหุ้นสัปดาห์นี้,หุ้นสหรัฐ,"
                      "หุ้นไทย,การลงทุน,ข่าวการลงทุน,ลงทุนยังไง,stock market weekly,market recap")
+# The vertical teaser of the proof, concept and house view roundup long videos (Short, Reel, TikTok: their
+# opening scenes, then "watch the full clip"): made when "short", "reel" or "tiktok" is in their
+# DESTINATIONS (the default), or with --teaser.
+LONG_TEASER_SECONDS = _get_int("LONG_TEASER_SECONDS", 59)
 # Proof by numbers, long version (jobs/proof_long_video.py; the last step of
 # .github/workflows/proof_post.yml, Sunday 08:30): the Sunday proof study told as a 4-8 minute 1920x1080 video
 # on YouTube (Videos tab, category Education) and as a Facebook Page video, then a Threads post
-# with its link (DESTINATIONS: youtube, facebook, threads). No vertical teaser: the study's short
-# video went out at 08:30. The voice is edge-tts (STORY_VOICE), not Gemini TTS.
+# with its link, and a vertical teaser (DESTINATIONS: youtube, facebook, threads, short, reel, tiktok;
+# leave out short / reel / tiktok for no teaser). The voice is edge-tts (STORY_VOICE), not Gemini TTS.
 # SERIES: on the date line of its texts (the stats report sorts them by it).
 PROOF_LONG_SERIES = _get("PROOF_LONG_SERIES", "พิสูจน์ด้วยตัวเลข ฉบับเต็ม")   # "proof by numbers, full version"
-PROOF_LONG_DESTINATIONS = _get("PROOF_LONG_DESTINATIONS", "youtube,facebook,threads")
+PROOF_LONG_DESTINATIONS = _get("PROOF_LONG_DESTINATIONS", "youtube,facebook,threads,short,reel,tiktok")
 PROOF_LONG_MIN_SECONDS = _get_int("PROOF_LONG_MIN_SECONDS", 180)
 PROOF_LONG_MAX_SECONDS = _get_int("PROOF_LONG_MAX_SECONDS", 540)
 PROOF_LONG_LETTERS = _get_int("PROOF_LONG_LETTERS", 4000)
@@ -409,9 +413,10 @@ HOUSE_VIEWS_JSON = REPO_ROOT / "jobs" / "house_views.json"
 HOUSE_VIDEO_SPEED = _get("HOUSE_VIDEO_SPEED", "")
 # House view roundup, a long video (jobs/house_view_roundup.py, the last step of house_view_post.yml): the outlooks
 # posted lately in one 5-10 minute video, on a Friday at least HOUSE_ROUNDUP_GAP_DAYS after the last one, with at
-# least HOUSE_ROUNDUP_MIN outlooks posted since then (within HOUSE_ROUNDUP_DAYS).
+# least HOUSE_ROUNDUP_MIN outlooks posted since then (within HOUSE_ROUNDUP_DAYS). DESTINATIONS: youtube, facebook,
+# threads, and the vertical teaser's short, reel, tiktok (leave those out for no teaser).
 HOUSE_ROUNDUP_SERIES = _get("HOUSE_ROUNDUP_SERIES", "สรุปมุมมองสถาบันการเงินโลก")   # "global firms' views, summed up"
-HOUSE_ROUNDUP_DESTINATIONS = _get("HOUSE_ROUNDUP_DESTINATIONS", "youtube,facebook,threads")
+HOUSE_ROUNDUP_DESTINATIONS = _get("HOUSE_ROUNDUP_DESTINATIONS", "youtube,facebook,threads,short,reel,tiktok")
 HOUSE_ROUNDUP_MIN = _get_int("HOUSE_ROUNDUP_MIN", 3)
 HOUSE_ROUNDUP_DAYS = _get_int("HOUSE_ROUNDUP_DAYS", 40)
 HOUSE_ROUNDUP_GAP_DAYS = _get_int("HOUSE_ROUNDUP_GAP_DAYS", 25)
@@ -431,10 +436,11 @@ CONCEPTS_JSON = REPO_ROOT / "jobs" / "concepts.json"
 # Investing concept, long version (jobs/concept_long_video.py; the last step of
 # .github/workflows/concept_post.yml, Thursday 11:45): the week's concept post told as a 5-10 minute 1920x1080
 # explainer on YouTube (Videos tab, category Education) and as a Facebook Page video, then a Threads post with
-# its link (DESTINATIONS: youtube, facebook, threads). No vertical teaser: the post's short video went out just
-# before. The voice is edge-tts (STORY_VOICE), not Gemini TTS. SERIES: on the date line of its texts.
+# its link, and a vertical teaser (DESTINATIONS: youtube, facebook, threads, short, reel, tiktok; leave out
+# short / reel / tiktok for no teaser). The voice is edge-tts (STORY_VOICE), not Gemini TTS. SERIES: on the
+# date line of its texts.
 CONCEPT_LONG_SERIES = _get("CONCEPT_LONG_SERIES", "อธิบายกลไกการลงทุน ฉบับเต็ม")   # "investing mechanisms explained, full"
-CONCEPT_LONG_DESTINATIONS = _get("CONCEPT_LONG_DESTINATIONS", "youtube,facebook,threads")
+CONCEPT_LONG_DESTINATIONS = _get("CONCEPT_LONG_DESTINATIONS", "youtube,facebook,threads,short,reel,tiktok")
 CONCEPT_LONG_MIN_SECONDS = _get_int("CONCEPT_LONG_MIN_SECONDS", 240)
 CONCEPT_LONG_MAX_SECONDS = _get_int("CONCEPT_LONG_MAX_SECONDS", 600)
 CONCEPT_LONG_LETTERS = _get_int("CONCEPT_LONG_LETTERS", 5000)

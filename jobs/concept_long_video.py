@@ -1,7 +1,8 @@
 """Investing concept, the long version: the week's concept post (jobs/concept_post.py, Thursday 11:45) told as
 a 5-10 minute explainer video in Thai (1920x1080), posted to YouTube's main Videos tab (not Shorts) and as a
-normal video of the Facebook Page, then a Threads post with its link and the thumbnail.
-CONCEPT_LONG_DESTINATIONS picks them. No vertical teaser: the post's short video went out right before.
+normal video of the Facebook Page, then a Threads post with its link and the thumbnail, and a vertical teaser
+(Short, Reel, TikTok: the opening, then "watch the full clip"). CONCEPT_LONG_DESTINATIONS picks them (all by
+default; leave out short / reel / tiktok for no teaser).
 
 Run by .github/workflows/concept_post.yml after the post and its short video, from the pieces the post saved
 (python -m jobs.concept_post --save-parts FILE: the concept, why it is timely, this week's numbers, the
@@ -49,7 +50,9 @@ from . import weekly_video as wv, youtube_post as yt
 
 WHO = "concept_long_video"
 POSTED_KEY = "stock-screener:concept-long-posted:"   # + the post's day (YYYY-MM-DD)
-DESTS = ["youtube", "facebook", "threads"]
+DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok"]
+TEASER_DESTS = wv.TEASER_DESTS
+_TIKTOK_PREFIX = "concept-long:"   # + the day: TikTok's repeat mark
 _ICON = "\U0001f3ac"                                  # clapper: the date line of the video's texts
 _EDUCATION = "27"                                     # YouTube category: Education
 
@@ -74,6 +77,7 @@ _TH_MYTH, _TH_FACT = "ความเข้าใจผิด", "ความจ
 _TH_SUM = "สรุปสั้น ๆ"                                       # "in short"
 _TH_ASK = "ชวนคุย"                                          # "let's talk"
 _TH_FOLLOW_SUB = cv._TH_FOLLOW_SUB                          # "investing mechanisms explained every week"
+_TH_TEASER_SAY = "กลไกเต็ม ๆ พร้อมตัวเลขจริงของสัปดาห์นี้ ดูคลิปเต็มได้ที่ช่องลงทุนยังไงครับ"   # "the whole mechanism with this week's numbers: the full clip on ลงทุนยังไง"
 _TH_END_SAY = ("ทั้งหมดนี้คือคำอธิบายกลไกการลงทุนประจำสัปดาห์ ข้อมูลนี้เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน "
                "ถ้าชอบคลิปแบบนี้ กดติดตามช่องลงทุนยังไงไว้ได้เลยครับ แล้วพบกันใหม่สัปดาห์หน้าครับ")
 _TH_INSIDE = "นิยาม · กลไก · ตัวอย่าง · ตัวเลขจริง · นัยต่อนักลงทุนไทย"   # what is in the video
@@ -215,6 +219,10 @@ def _txt(text: str) -> str:
     return "36px" if n > 380 else "40px" if n > 260 else "46px"
 
 
+# the slides at phone width (the teaser's, wv.tall_page): the myth and the fact one above the other
+_TALL_CSS = ".mf{grid-template-columns:1fr!important;gap:26px!important}"
+
+
 def _page(body: str, mid: bool = True, text: str = "") -> str:
     return pl._page(body, mid=mid, css=_CSS.replace("VAR_TXT", _txt(text)))
 
@@ -335,10 +343,21 @@ def date_line(p: Dict) -> str:
     return "{} {} | {}".format(_ICON, config.CONCEPT_LONG_SERIES, ai.th_date(date.fromisoformat(p["day"])))
 
 
+_TH_QUESTION = ("อะไร", "อย่างไร", "ทำไม", "แค่ไหน", "ไหม")   # a concept name that already asks
+
+
+def what_is(th: str) -> str:
+    """"<concept> คืออะไร" ("what is ..."), or the name itself when it already asks a
+    question ("CPI วัดอะไร และทำไมตลาดจับตา")."""
+    return th if any(w in th for w in _TH_QUESTION) else "{} คืออะไร".format(th)
+
+
 def video_title(raw: Dict, p: Dict, allowed: set) -> str:
     t = sv._clean(raw.get("title"))
     if not t or len(t) > 100 or sv.bad_numbers(t, allowed):
-        t = "{} ({}) คืออะไร | {}".format(p["concept"]["th"], p["concept"]["en"], _TH_PILL)
+        th = p["concept"]["th"]
+        t = "{} ({}) | {}".format(th, p["concept"]["en"], _TH_PILL) if what_is(th) == th \
+            else "{} ({}) คืออะไร | {}".format(th, p["concept"]["en"], _TH_PILL)
     return t
 
 
@@ -426,16 +445,17 @@ def thumbnail_page(text: str, p: Dict) -> str:
 def thumbnail(raw: Dict, p: Dict, allowed: set, png: Path, jpg: Path) -> None:
     text = sv._clean(raw.get("thumb"))
     if not text or sv.bad_numbers(text, allowed):
-        text = "{} คืออะไร".format(p["concept"]["th"])
+        text = what_is(p["concept"]["th"])
     sv._shoot((thumbnail_page(text, p), png, 1280, 720, 1, False))
     subprocess.run([mv._ffmpeg(), "-y", "-v", "error", "-i", str(png), "-q:v", "3", str(jpg)], check=True)
 
 
 # ---------- the job ----------
 
-def make(p: Dict, out: Path, max_scenes: int = 0) -> Optional[Dict]:
-    """Write the video, its thumbnail (.jpg) and texts (.txt) next to `out`; {"title", "description",
-    "summary", "tags", "thumb", "seconds"} or None when the script failed."""
+def make(p: Dict, out: Path, max_scenes: int = 0, teaser: bool = False) -> Optional[Dict]:
+    """Write the video, its thumbnail (.jpg) and texts (.txt) next to `out`, and the vertical teaser
+    (<out>_teaser.mp4) when `teaser`; {"title", "description", "summary", "tags", "thumb", "seconds",
+    "teaser", "teaser_seconds"} or None when the script failed."""
     raw = write_script(p, config.CONCEPT_LONG_LETTERS)
     if not raw:
         _log("no script from Gemini; nothing made")
@@ -448,12 +468,18 @@ def make(p: Dict, out: Path, max_scenes: int = 0) -> Optional[Dict]:
         raw.get("model"), len(scenes), sum(sv._letters(s["say"]) for s in scenes)))
     thumb = out.with_suffix(".jpg")
     out.parent.mkdir(parents=True, exist_ok=True)
+    short, short_len = None, 0.0
     with tempfile.TemporaryDirectory(prefix="concept_long_") as tmp:
         folder = Path(tmp)
         sv.voice(scenes, folder)
         if not max_scenes:     # a test cut is short on purpose
             wv.fit_length(scenes, config.CONCEPT_LONG_MIN_SECONDS, config.CONCEPT_LONG_MAX_SECONDS)
         seconds = wv.encode(scenes, folder, out, _TH_FOLLOW_SUB)
+        if teaser:
+            short = out.with_name(out.stem + "_teaser.mp4")
+            head = what_is(p["concept"]["th"])
+            short_len = wv.slide_teaser(scenes, folder, short, head, _TH_TEASER_SAY, max(1, round(seconds / 60)),
+                                        _TH_INSIDE, [k for k, _ in SECTIONS].index("how"), _TALL_CSS)
         thumbnail(raw, p, allowed, folder / "thumb.png", thumb)
     question = sv._clean(raw.get("question"))
     if question and sv.bad_numbers(question, allowed):
@@ -461,12 +487,18 @@ def make(p: Dict, out: Path, max_scenes: int = 0) -> Optional[Dict]:
     tags = video_tags(raw)
     got = {"title": video_title(raw, p, allowed), "summary": sv._clean(raw.get("summary")), "tags": tags,
            "description": description(raw, scenes, p, tags, question), "thumb": thumb, "seconds": seconds}
-    out.with_suffix(".txt").write_text("{}\n\n{}\n\nTAGS: {}\n\n--- script ({}) ---\n{}\n\n--- Threads ---\n{}\n".format(
+    got.update(teaser=short, teaser_seconds=short_len)
+    clips = wv.clip_texts(got, date_line(p), "https://www.youtube.com/watch?v=...")
+    out.with_suffix(".txt").write_text("{}\n\n{}\n\nTAGS: {}\n\n--- script ({}) ---\n{}\n\n--- Threads ---\n{}\n{}".format(
         got["title"], got["description"], ", ".join(tags), raw.get("model"), "\n\n".join(
             "[{} {} | {}] {}".format(sv._stamp(s["start"]), s["type"], s["heading"], s["say"]) for s in scenes),
-        threads_text(got, p, "https://www.youtube.com/watch?v=...")), encoding="utf-8")
+        threads_text(got, p, "https://www.youtube.com/watch?v=..."),
+        "\n--- teaser texts ---\n" + "\n\n".join("[{}]\n{}".format(k, v) for k, v in clips.items())
+        if short else ""), encoding="utf-8")
     _log("video {} ({}), thumbnail {}, texts {}".format(out, sv._stamp(seconds), thumb.name,
                                                       out.with_suffix(".txt").name))
+    if short:
+        _log("teaser {} ({})".format(short, sv._stamp(short_len)))
     return got
 
 
@@ -491,6 +523,7 @@ def main(argv=None) -> int:
     ap.add_argument("--only", help="comma-separated destinations: " + ",".join(DESTS))
     ap.add_argument("--privacy", choices=["public", "unlisted", "private"], help="YouTube privacy for this run")
     ap.add_argument("--max-scenes", type=int, default=0, help="a short test cut: the first N scenes + the end")
+    ap.add_argument("--teaser", action="store_true", help="also the vertical teaser (short, reel, tiktok)")
     args = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -504,6 +537,8 @@ def main(argv=None) -> int:
     day = p["day"]
     _log("{}: {} ({})".format(day, p["concept"]["id"], p["concept"]["en"]))
     want = [d.strip() for d in (args.only or config.CONCEPT_LONG_DESTINATIONS).split(",") if d.strip() in DESTS]
+    if args.teaser:
+        want += [d for d in TEASER_DESTS if d not in want]
     todo, up = [], {}
     if not args.dry_run:
         try:
@@ -522,9 +557,10 @@ def main(argv=None) -> int:
         if not todo:
             _log("nothing to post")
             return 0
+    clip = any(d in TEASER_DESTS for d in (want if args.dry_run else todo))
     out = Path(args.out)
     try:
-        got = make(p, out, args.max_scenes)
+        got = make(p, out, args.max_scenes, teaser=clip)
     except RuntimeError as exc:
         _log(str(exc))
         return 1
@@ -570,7 +606,8 @@ def main(argv=None) -> int:
         url = fbp._th_post([threads_text(got, p, link)], fbp._image_link(got["thumb"], {}))
         return url.rstrip("/").rsplit("/", 1)[-1], url
 
-    for dest, fn in (("youtube", youtube), ("facebook", facebook), ("threads", threads)):
+    clips = wv.teaser_posts(got, date_line(p), links, privacy, _TIKTOK_PREFIX + day, _EDUCATION)
+    for dest, fn in [("youtube", youtube), ("facebook", facebook), ("threads", threads)] + list(clips.items()):
         if dest in todo:
             post(dest, fn)
     if failed:
