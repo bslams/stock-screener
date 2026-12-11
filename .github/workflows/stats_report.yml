@@ -80,5 +80,6 @@ jobs:
           HOUSE_SERIES: ${{ vars.HOUSE_SERIES }}
           CONCEPT_SERIES: ${{ vars.CONCEPT_SERIES }}
           WEEKLY_VIDEO_SERIES: ${{ vars.WEEKLY_VIDEO_SERIES }}
+          PROOF_LONG_SERIES: ${{ vars.PROOF_LONG_SERIES }}
         run: |
           python -m jobs.stats_report --days "${{ inputs.days || '7' }}"

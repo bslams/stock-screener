@@ -406,10 +406,11 @@ def card_page(n: int, total: int, heading: str) -> str:
         ".b{position:absolute;bottom:70px;font-size:30px;color:#9fb4e6}")
 
 
-def end_page() -> str:
+def end_page(sub: str = "") -> str:
+    """The closing card: logo, follow line, `sub` (default: this series' line), disclaimer."""
     logo = '<img src="{}">'.format(mv._LOGO.as_uri()) if mv._LOGO.exists() else ""
     return sv._page('<div class="w2">{}<div class="t">{}</div><div class="s">{}</div><div class="d">{}</div></div>'.format(
-        logo, html.escape(_TH_FOLLOW), html.escape(_TH_FOLLOW_SUB), html.escape(_TH_DISCLAIMER)),
+        logo, html.escape(_TH_FOLLOW), html.escape(sub or _TH_FOLLOW_SUB), html.escape(_TH_DISCLAIMER)),
         "body{" + sv._GRADIENT + "}.w2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;"
         "justify-content:center}img{width:360px;height:360px;filter:drop-shadow(0 0 60px rgba(255,190,60,.35))}"
         ".t{font-size:80px;font-weight:700;margin-top:40px}.s{font-size:40px;color:#c6d3f5;margin-top:10px}"
@@ -460,11 +461,12 @@ def build_scenes(raw: Dict, f: Dict) -> List[Dict]:
     return scenes
 
 
-def fit_length(scenes: List[Dict]) -> float:
-    """At most WEEKLY_VIDEO_MAX_SECONDS: the last scene of the chapter with the most
-    scenes is left out until it fits (a chapter keeps its first scene). The length;
-    raises when it is under WEEKLY_VIDEO_MIN_SECONDS (a thin script: no video this run)."""
-    lo, hi = config.WEEKLY_VIDEO_MIN_SECONDS, config.WEEKLY_VIDEO_MAX_SECONDS
+def fit_length(scenes: List[Dict], lo: int = 0, hi: int = 0) -> float:
+    """At most `hi` seconds (default WEEKLY_VIDEO_MAX_SECONDS): the last scene of the
+    chapter with the most scenes is left out until it fits (a chapter keeps its first
+    scene). The length; raises when it is under `lo` (default WEEKLY_VIDEO_MIN_SECONDS:
+    a thin script, no video this run)."""
+    lo, hi = lo or config.WEEKLY_VIDEO_MIN_SECONDS, hi or config.WEEKLY_VIDEO_MAX_SECONDS
     total = sv.timeline(scenes)
     while total > hi:
         count: Dict[int, List[int]] = {}
@@ -485,8 +487,9 @@ def fit_length(scenes: List[Dict]) -> float:
     return total
 
 
-def encode(scenes: List[Dict], folder: Path, out: Path) -> float:
-    """Draw every slide and subtitle, join them with the voice (and music); the length."""
+def encode(scenes: List[Dict], folder: Path, out: Path, end_sub: str = "") -> float:
+    """Draw every slide and subtitle, join them with the voice (and music); the length.
+    Each "say" scene has its "slide" page; `end_sub`: the end card's line (end_page)."""
     total = sv.timeline(scenes)
     sv.write_voice(scenes, folder / "voice.wav")
     chapters = sorted({s["chapter"] for s in scenes if s["type"] == "card"} | {0})
@@ -496,7 +499,7 @@ def encode(scenes: List[Dict], folder: Path, out: Path) -> float:
         if s["type"] == "card":
             page = card_page(chapters.index(s["chapter"]) + 1, len(chapters), s["heading"])
         elif s["type"] == "end":
-            page = end_page()
+            page = end_page(end_sub)
         else:
             page = s["slide"]
         shots.append((page, bg, W, H, sv.SCALE, False))

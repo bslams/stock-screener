@@ -7,10 +7,10 @@ name: Weekly Recap Long Video (YouTube + Facebook)
 
 on:
   # Scheduled externally by an Upstash QStash schedule (GitHub's own cron starts late
-  # by minutes to hours). QStash calls the workflow_dispatch API every Sunday at 13:00
-  # Thailand time (the economic calendar feed shows the coming week from Sunday,
-  # New York time):
-  #   cron: CRON_TZ=Asia/Bangkok 0 13 * * 0
+  # by minutes to hours). QStash calls the workflow_dispatch API every Sunday at 12:15
+  # Thailand time (the economic calendar feed shows the coming week from Sunday 00:00
+  # New York time: 12:00 Thailand time in winter, 11:00 in summer):
+  #   cron: CRON_TZ=Asia/Bangkok 15 12 * * 0
   # To change the time, update the schedule in the Upstash console
   # (QStash -> Schedules), not here.
   workflow_dispatch:

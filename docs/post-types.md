@@ -35,13 +35,14 @@ Thailand time.
 | [US market health check](#us-market-health-check) | Mon 08:00 | 🎬 | | `health_post.yml` | `jobs/health_post.py` |
 | [S&P 500 movers](#sp-500-movers) | Daily 08:30 (once per US session) | | | `movers_post.yml` | `jobs/movers_post.py` |
 | [Proof by numbers](#proof-by-numbers) | Sun 08:30 | 🎬 | | `proof_post.yml` | `jobs/proof_post.py` |
+| [Proof by numbers, long version](#proof-by-numbers-long-version) | Sun 08:30, after the post | | 📺 | `proof_post.yml` | `jobs/proof_long_video.py` |
 | [Earnings preview](#earnings-preview) | Mon–Fri, hourly 09:00–15:00 | 🎬 | | `earnings_post.yml` | `jobs/earnings_post.py` |
 | [Thai stock market news](#thai-stock-market-news) | Mon–Fri 09:30 | | | `th_post.yml` | `jobs/fb_post.py --region th` |
-| [Story videos](#story-videos) | Mon / Sat / Sun 11:30 | 🎬 | 📺 | `story_post.yml` | `jobs/story_video.py` |
+| [Story videos](#story-videos) | Mon / Wed / Sat 11:30 | 🎬 | 📺 | `story_post.yml` | `jobs/story_video.py` |
 | [House view](#house-view) | Tue, Fri 11:45 | 🎬 | | `house_view_post.yml` | `jobs/house_view_post.py` |
 | [Investor quote](#investor-quote) | Wed, Sat 11:45 | 🎬 | | `quote_post.yml` | `jobs/quote_post.py` |
 | [Investing concept](#investing-concept) | Thu 11:45 | 🎬 | | `concept_post.yml` | `jobs/concept_post.py` |
-| [Weekly recap video](#weekly-recap-video) | Sun 13:00 | 🎬 | 📺 | `weekly_video.yml` | `jobs/weekly_video.py` |
+| [Weekly recap video](#weekly-recap-video) | Sun 12:15 | 🎬 | 📺 | `weekly_video.yml` | `jobs/weekly_video.py` |
 | [Topic of the day](#topic-of-the-day) | Daily 16:00 | 🎬 | | `topic_post.yml` | `jobs/topic_post.py` |
 | [Asia + Europe news](#asia--europe-news) | Daily 17:30 | | | `asia_post.yml` | `jobs/fb_post.py --region asia` |
 | [Tonight watchlist](#tonight-watchlist) | Mon–Fri 19:00 | | | `tonight_post.yml` | `jobs/tonight_post.py` |
@@ -94,7 +95,7 @@ Bloomberg, CNBC and others), skipping topics posted recently.
 - A market closed for a holiday is labelled "ปิด <date>".
 
 ### Weekly recap video
-**Sunday 13:00. 📺 🎬** "สรุปตลาดหุ้นโลกประจำสัปดาห์": the week in review as a 5–10 minute video
+**Sunday 12:15. 📺 🎬** "สรุปตลาดหุ้นโลกประจำสัปดาห์": the week in review as a 5–10 minute video
 (1920×1080) on YouTube (Videos tab) and as a Facebook Page video, with chapter timestamps.
 - **Pointing people to it:** a Threads post with the link and the thumbnail, and a vertical teaser
   (up to 59 seconds: the opening over the week's tiles, then "ดูคลิปเต็ม N นาที") as a YouTube Short,
@@ -109,7 +110,9 @@ Bloomberg, CNBC and others), skipping topics posted recently.
 - **Script:** one Gemini text request; a phrase with a number that isn't in the data is dropped.
   The slides (tables, bars, news cards, calendar) are drawn by the code from the data.
 - **Voice:** edge-tts (`STORY_VOICE`), so no Gemini TTS quota. Music from `jobs/assets/music/`.
-- **Why Sunday 13:00:** the calendar feed only shows the coming week from Sunday (New York time).
+- **Week ahead chapter:** the calendar feed only shows the coming week from Sunday 00:00 New York
+  time (12:00 Thailand time in winter, 11:00 in summer), so 12:15 is the earliest time with next
+  week's economic events all year. It is still before the 15:00 YouTube quota reset.
 - **Settings:** `WEEKLY_VIDEO_DESTINATIONS` (youtube, facebook, threads, short, reel, tiktok),
   `WEEKLY_TEASER_SECONDS`, `WEEKLY_VIDEO_SERIES`, `WEEKLY_VIDEO_PRIVACY`, `WEEKLY_VIDEO_MIN_SECONDS` /
   `WEEKLY_VIDEO_MAX_SECONDS`, `WEEKLY_VIDEO_LETTERS`, `WEEKLY_VIDEO_TAGS`. Each week goes up once
@@ -171,6 +174,27 @@ Bloomberg, CNBC and others), skipping topics posted recently.
 
   A study posted in the last 8 weeks is skipped.
 
+### Proof by numbers, long version
+**Sunday 08:30, right after the proof post and its short video (same workflow). 📺** "พิสูจน์ด้วยตัวเลข ฉบับเต็ม": the same Sunday study as a 4–8 minute video
+(1920×1080) on YouTube (Videos tab, category Education) and as a Facebook Page video, with
+chapter timestamps, then a Threads post with the link and the thumbnail.
+- **Chapters:** the belief and its most striking finding, where the belief comes from, how it
+  was tested, the results, the real cases, a closer look (3–4 insights that read the results
+  together), the limits, and the short answer with a question.
+- **Slides:** drawn by the code from the study: the result lines (the ones the narration is
+  talking about highlighted), the post's card, its chart drawn wide, one slide per real case.
+- **Script:** one Gemini text request; a phrase with a number that isn't in the study, or an
+  advice word, is dropped.
+- **Thumbnail:** the belief or finding, the study's headline numbers and its chart.
+- **Voice:** edge-tts (`STORY_VOICE`), so no Gemini TTS quota.
+- **No teaser:** the study's short video went out at 08:30 already. This keeps Saturday 15:00 to
+  Sunday 15:00 at 8,000 YouTube units: Saturday's topic Short, the proof Short, this video, and
+  the weekly recap video with its Short.
+- **Settings:** `PROOF_LONG_DESTINATIONS` (youtube, facebook, threads), `PROOF_LONG_MIN_SECONDS`
+  / `PROOF_LONG_MAX_SECONDS` (180 / 540), `PROOF_LONG_LETTERS` (4000), `PROOF_LONG_PRIVACY`,
+  `PROOF_LONG_TAGS`, `PROOF_LONG_SERIES`. No schedule of its own: `proof_post.yml` runs it; its
+  `output` input `long` makes only the long video.
+
 ### Investor quote
 **Wed, Sat 11:45. 🎬** One quote from a great investor, explained.
 - **Source:** quotes are always checked against the original, because AI misquotes. They come from:
@@ -222,7 +246,7 @@ week's real numbers.
 - **On demand:** pick a firm or give a document URL.
 
 ### Story videos
-**11:30: Monday a legendary investor, Saturday a market crash, Sunday a company's rise and fall.**
+**11:30: Monday a legendary investor, Wednesday a company's rise and fall, Saturday a market crash.**
 - **Content:** an 8–10 minute documentary video of the next story in the series:
   - investors: `jobs/investor_stories.json`;
   - crashes: `jobs/crash_stories.json`;
@@ -249,7 +273,7 @@ week's real numbers.
   destination a story reached, so a rerun with `story` posts only the missing ones.
 - **Voice:** edge-tts (`STORY_VOICE`, default `th-TH-NiwatNeural`), not Gemini TTS.
 - **YouTube quota:** 10,000 units a day (reset 15:00 Thailand time), 1,600 per upload. A story's 2
-  uploads (the video and the Short) are why the series runs on Mon / Sat / Sun only (see
+  uploads (the video and the Short) are why the series runs on Mon / Wed / Sat only (see
   [post-schedule.md](post-schedule.md)).
 - **Settings:** set `STORY_CONTACT` so Wikimedia allows the photo downloads. The schedules are made with
   `scripts/qstash_story_schedule.ps1 -Series investor|crash|company`.

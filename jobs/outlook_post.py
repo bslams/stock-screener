@@ -574,7 +574,8 @@ def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str
 
     # Threads: hook + the top events in the main post, the full calendar in the replies
     topic = ai.topic_tag(config.OUTLOOK_THREADS_TOPIC)
-    tail = ["", "\U0001f447 " + _TH_MORE] + ht.lead(got.get("hashtags"), topic, tags)
+    # the fixed topic, not the AI's subject tag (that one is often #อัตราดอกเบี้ย)
+    tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else ht.lead(got.get("hashtags"), topic, tags))
     head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
     top = ["{} {} · {}".format(_FLAG.get(events[i - 1]["country"], ""), _th_day(events[i - 1]["day"]),
                                short_name(events[i - 1], names.get(i) or "")).strip()

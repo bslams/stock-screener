@@ -3,13 +3,13 @@
 # workflow_dispatch API. QStash US region. One schedule per series:
 #   investor (legendary investors):    every Monday at 11:30 Thailand time
 #   crash   (market crash stories):     every Saturday at 11:30 Thailand time
-#   company (company rise and fall):    every Sunday at 11:30 Thailand time
+#   company (company rise and fall):    every Wednesday at 11:30 Thailand time
 #
 # Run from PowerShell:
 #   .\scripts\qstash_story_schedule.ps1                    # the crash series (Saturday 11:30)
-#   .\scripts\qstash_story_schedule.ps1 -Series company    # the company series (Sunday 11:30)
+#   .\scripts\qstash_story_schedule.ps1 -Series company    # the company series (Wednesday 11:30)
 #   .\scripts\qstash_story_schedule.ps1 -Series investor   # the investor series (Monday 11:30)
-#   .\scripts\qstash_story_schedule.ps1 -Series company -Cron "CRON_TZ=Asia/Bangkok 0 10 * * 0"   # another time
+#   .\scripts\qstash_story_schedule.ps1 -Series company -Cron "CRON_TZ=Asia/Bangkok 0 10 * * 3"   # another time
 # It asks for two tokens (nothing is saved):
 #   - QStash token: Upstash console -> QStash -> (US region) -> QSTASH_TOKEN
 #   - GitHub token: a fine-grained personal access token for bslams/stock-screener
@@ -33,7 +33,7 @@ $ErrorActionPreference = "Stop"
 
 $defaults = @{
     crash   = @{ Cron = "CRON_TZ=Asia/Bangkok 30 11 * * 6"; Id = "story-post-weekly" }     # Saturday 11:30
-    company = @{ Cron = "CRON_TZ=Asia/Bangkok 30 11 * * 0"; Id = "company-story-weekly" }  # Sunday 11:30
+    company = @{ Cron = "CRON_TZ=Asia/Bangkok 30 11 * * 3"; Id = "company-story-weekly" }  # Wednesday 11:30
     investor = @{ Cron = "CRON_TZ=Asia/Bangkok 30 11 * * 1"; Id = "investor-story-weekly" } # Monday 11:30
 }
 if (-not $Cron) { $Cron = $defaults[$Series].Cron }

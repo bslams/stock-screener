@@ -233,7 +233,7 @@ MARKETS_SERIES = _get("MARKETS_SERIES", "สรุปตลาดโลก")  # 
 MARKETS_WEEKLY_SERIES = _get("MARKETS_WEEKLY_SERIES", "สรุปตลาดโลกประจำสัปดาห์")  # "... of the week"
 MARKETS_TAGS = _get("MARKETS_TAGS", "#ข่าวการลงทุน #ตลาดหุ้นโลก")
 MARKETS_THREADS_TOPIC = _get("MARKETS_THREADS_TOPIC", "ตลาดหุ้นโลก")  # Thai for "world stock markets"
-# Weekly recap long video (jobs/weekly_video.py; .github/workflows/weekly_video.yml, Sunday 13:00
+# Weekly recap long video (jobs/weekly_video.py; .github/workflows/weekly_video.yml, Sunday 12:15
 # Thai time via QStash): the week's markets, news, S&P 500 movers and the week ahead, 1920x1080,
 # on YouTube (Videos tab) and as a Facebook Page video. The voice is edge-tts (STORY_VOICE,
 # STORY_TTS_RATE), not Gemini TTS. LETTERS: how much narration Gemini is asked for (~14 a second).
@@ -248,12 +248,26 @@ WEEKLY_VIDEO_LETTERS = _get_int("WEEKLY_VIDEO_LETTERS", 5500)
 WEEKLY_VIDEO_PRIVACY = _get("WEEKLY_VIDEO_PRIVACY", "")      # public / unlisted / private; empty = YOUTUBE_PRIVACY
 WEEKLY_VIDEO_TAGS = _get("WEEKLY_VIDEO_TAGS", "สรุปตลาดหุ้น,สรุปตลาดหุ้นโลก,ตลาดหุ้นสัปดาห์นี้,หุ้นสหรัฐ,"
                      "หุ้นไทย,การลงทุน,ข่าวการลงทุน,ลงทุนยังไง,stock market weekly,market recap")
+# Proof by numbers, long version (jobs/proof_long_video.py; the last step of
+# .github/workflows/proof_post.yml, Sunday 08:30): the Sunday proof study told as a 4-8 minute 1920x1080 video
+# on YouTube (Videos tab, category Education) and as a Facebook Page video, then a Threads post
+# with its link (DESTINATIONS: youtube, facebook, threads). No vertical teaser: the study's short
+# video went out at 08:30. The voice is edge-tts (STORY_VOICE), not Gemini TTS.
+# SERIES: on the date line of its texts (the stats report sorts them by it).
+PROOF_LONG_SERIES = _get("PROOF_LONG_SERIES", "พิสูจน์ด้วยตัวเลข ฉบับเต็ม")   # "proof by numbers, full version"
+PROOF_LONG_DESTINATIONS = _get("PROOF_LONG_DESTINATIONS", "youtube,facebook,threads")
+PROOF_LONG_MIN_SECONDS = _get_int("PROOF_LONG_MIN_SECONDS", 180)
+PROOF_LONG_MAX_SECONDS = _get_int("PROOF_LONG_MAX_SECONDS", 540)
+PROOF_LONG_LETTERS = _get_int("PROOF_LONG_LETTERS", 4000)
+PROOF_LONG_PRIVACY = _get("PROOF_LONG_PRIVACY", "")      # public / unlisted / private; empty = YOUTUBE_PRIVACY
+PROOF_LONG_TAGS = _get("PROOF_LONG_TAGS", "สถิติตลาดหุ้น,ความรู้การลงทุน,หุ้นอเมริกา,การลงทุนระยะยาว,"
+                   "ลงทุนยังไง,SP500,stock market history,investing myths")
 # Week-ahead outlook post (jobs/outlook_post.py; .github/workflows/outlook_post.yml, Sunday 19:00
 # Thai time via QStash): next week's economic calendar (Forex Factory + jobs/th_calendar.json),
 # big S&P 500 earnings (screener.json) and where the main markets stand (markets.json).
 OUTLOOK_SERIES = _get("OUTLOOK_SERIES", "จับตาสัปดาห์หน้า")  # Thai for "watch next week"
 OUTLOOK_TAGS = _get("OUTLOOK_TAGS", "#ข่าวการลงทุน #ปฏิทินเศรษฐกิจ")
-OUTLOOK_THREADS_TOPIC = _get("OUTLOOK_THREADS_TOPIC", "ปฏิทินเศรษฐกิจ")  # Thai for "economic calendar"
+OUTLOOK_THREADS_TOPIC = _get("OUTLOOK_THREADS_TOPIC", "การลงทุน")  # Thai for "investing"; always the Threads topic
 OUTLOOK_EVENTS = _get_int("OUTLOOK_EVENTS", 8)      # economic events at most (holidays not counted)
 OUTLOOK_EARNINGS = _get_int("OUTLOOK_EARNINGS", 8)  # companies at most (largest revenue first)
 FOREX_FACTORY_URL = _get("FOREX_FACTORY_URL", "https://nfs.faireconomy.media/ff_calendar_thisweek.json")

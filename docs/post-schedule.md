@@ -27,14 +27,16 @@ Every video has a Gemini TTS voice-over.
 | 08:00       | Mon                 | US market health check        | ✅   | ✅   | ✅    | ✅     | ✅      | `health_post.yml`     |
 | 08:30       | Every day ¹         | S&P 500 top gainers / losers  | ✅   |      |       |        |         | `movers_post.yml`     |
 | 08:30       | Sun                 | Proof by numbers study        | ✅   | ✅   | ✅    | ✅     | ✅      | `proof_post.yml`      |
+| 08:30       | Sun                 | Proof by numbers, long video ⁸ |     |      |       |        | ✅      | `proof_post.yml`      |
 | 09:00–15:00 | Mon–Fri, every hour | Earnings preview ²            | ✅   | ✅   | ✅    | ✅     | ✅      | `earnings_post.yml`   |
 | 09:30       | Mon–Fri ³           | Thai stock market news        | ✅   |      |       |        |         | `th_post.yml`         |
 | 11:30       | Mon                 | Legendary investor video ⁶    |      | ✅   |       | ✅     | ✅      | `story_post.yml`      |
+| 11:30       | Wed                 | Company rise and fall video ⁶ |      | ✅   |       | ✅     | ✅      | `story_post.yml`      |
 | 11:30       | Sat                 | Market crash story video ⁶    |      | ✅   |       | ✅     | ✅      | `story_post.yml`      |
-| 11:30       | Sun                 | Company rise and fall video ⁶ |      | ✅   |       | ✅     | ✅      | `story_post.yml`      |
 | 11:45       | Tue, Fri            | House view (big firm outlook) ⁴ | ✅ | ✅   | ✅    | ✅     | ✅      | `house_view_post.yml` |
 | 11:45       | Wed, Sat            | Investor quote, explained     | ✅   | ✅   | ✅    | ✅     | ✅      | `quote_post.yml`      |
 | 11:45       | Thu                 | Investing concept of the week | ✅   | ✅   | ✅    | ✅     | ✅      | `concept_post.yml`    |
+| 12:15       | Sun                 | Weekly recap video ⁷          |      | ✅   |       | ✅     | ✅      | `weekly_video.yml`    |
 | 16:00       | Every day           | Topic of the day (news story) | ✅   | ✅   | ✅    | ✅     | ✅      | `topic_post.yml`      |
 | 17:30       | Every day           | Asia + Europe news            | ✅   |      |       |        |         | `asia_post.yml`       |
 | 19:00       | Mon–Fri ⁵           | Tonight watchlist             | ✅   |      |       |        |         | `tonight_post.yml`    |
@@ -54,14 +56,26 @@ Every video has a Gemini TTS voice-over.
    December and from June to July. Otherwise nothing is posted.
 5. **Tonight watchlist:** no post on a night with no economic data and no earnings.
 6. **Story videos:** an 8-10 minute video of the next story of the series: Monday a legendary
-   investor (`jobs/investor_stories.json`), Saturday a market crash (`jobs/crash_stories.json`),
-   Sunday a company's rise and fall (`jobs/company_stories.json`). Each is posted to YouTube and as a normal Facebook Page video, with a deep-insight thread
+   investor (`jobs/investor_stories.json`), Wednesday a company's rise and fall
+   (`jobs/company_stories.json`), Saturday a market crash (`jobs/crash_stories.json`). Each is posted to YouTube and as a normal Facebook Page video, with a deep-insight thread
    on Threads (5-7 insights and a link to the full video). A vertical teaser of up to 88
    seconds goes out as a YouTube Short, a Reel and on TikTok. The voice is edge-tts, not
    Gemini TTS. Schedules: `scripts/qstash_story_schedule.ps1` (`-Series crash` / `-Series company` / `-Series investor`).
-   Monday is the only weekday with room in the YouTube quota (10,000 units a day, reset at
-   15:00 Thailand time; 1,600 per upload): the story's 2 uploads bring Sunday 15:00 to Monday
-   15:00 to 8,000, the same as Saturday. Other days would reach 9,600 or more.
+   YouTube quota: 10,000 units a day, reset at 15:00 Thailand time, 1,600 per upload. With the
+   story's 2 uploads (the video and the Short), the day up to 15:00 comes to at most 9,600 on
+   Monday and Wednesday and 8,000 on Saturday. Monday and Wednesday have no room for a rerun.
+7. **Weekly recap video:** the week's markets, news, S&P 500 movers and the week ahead as a
+   5-10 minute video on YouTube and as a Facebook Page video, with a Threads post and a teaser of
+   up to 59 seconds as a YouTube Short, a Reel and on TikTok. The voice is edge-tts. Schedule:
+   `scripts/qstash_weekly_schedule.ps1 -Job video`. 12:15 is the earliest time the economic
+   calendar shows next week all year (it switches at Sunday 00:00 New York time: 12:00 Thailand
+   time in winter, 11:00 in summer).
+8. **Proof by numbers, long video:** the Sunday study as a 4-8 minute video on YouTube and as a
+   Facebook Page video, with a Threads post and its link; no teaser (the 08:30 proof video is
+   one). The voice is edge-tts. The last step of `proof_post.yml`, after the post and the short
+   video (no schedule of its own).
+   YouTube quota from Saturday 15:00 to Sunday 15:00: Saturday's topic Short, the proof Short,
+   this video, and the weekly recap video and its Short: 8,000 units.
 
 ## Week at a glance
 
@@ -69,16 +83,18 @@ Every video has a Gemini TTS voice-over.
 |-------------|-----|-----|-----|-----|-----|-----|-----|
 | 07:30       | News | News | News | News | News | News | News |
 | 08:00       | Health 🎬 | Market 🎬 | Market 🎬 | Market 🎬 | Market 🎬 | Market weekly 🎬 | – |
-| 08:30       | – | Movers | Movers | Movers | Movers | Movers | Proof 🎬 |
+| 08:30       | – | Movers | Movers | Movers | Movers | Movers | Proof 🎬 + long 📺 |
 | 09:00–15:00 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | – | – |
 | 09:30       | Thai news | Thai news | Thai news | Thai news | Thai news | – | – |
-| 11:30       | Investor story 🎬 | – | – | – | – | Crash story 🎬 | Company story 🎬 |
+| 11:30       | Investor story 🎬 | – | Company story 🎬 | – | – | Crash story 🎬 | – |
 | 11:45       | – | House view 🎬 | Quote 🎬 | Concept 🎬 | House view 🎬 | Quote 🎬 | – |
+| 12:15       | – | – | – | – | – | – | Weekly recap 🎬 |
 | 16:00       | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 |
 | 17:30       | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news |
 | 19:00       | Tonight | Tonight | Tonight | Tonight | Tonight | – | Week ahead 🎬 |
 
 🎬 = also posted as video (Reel + Story + TikTok + YouTube Short)
+📺 = a long video only (YouTube Videos tab + Facebook Page video)
 
 ## On demand only (no schedule)
 

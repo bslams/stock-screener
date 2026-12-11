@@ -6,7 +6,7 @@ on:
   # three schedules (scripts/qstash_story_schedule.ps1 -Series ...), Thailand time:
   #   investor series: Monday 11:30  cron: CRON_TZ=Asia/Bangkok 30 11 * * 1   inputs: series=investor
   #   crash series:   Saturday 11:30  cron: CRON_TZ=Asia/Bangkok 30 11 * * 6   inputs: series=crash
-  #   company series: Sunday 11:30    cron: CRON_TZ=Asia/Bangkok 30 11 * * 0   inputs: series=company
+  #   company series: Wednesday 11:30 cron: CRON_TZ=Asia/Bangkok 30 11 * * 3   inputs: series=company
   # To change the time, update the schedule in the Upstash console
   # (QStash -> Schedules), not here.
   # Tells the next story of the series that isn't up yet (jobs/crash_stories.json:
