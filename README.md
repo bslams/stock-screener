@@ -14,7 +14,7 @@ Everything runs on free tiers: **GitHub Actions** (scheduled jobs) +
 
 ```
 jobs/        Python pipeline (fetch -> screen -> performance -> news -> email)
-  fetch_data.py   S&P 500 tickers (Wikipedia) + weekly OHLCV (yfinance)
+  fetch_data.py   S&P 500 tickers (Wikipedia) + weekly OHLCV (Yahoo chart API)
   indicators.py   EMA / MACD / RSI / VPVR (used for local/offline analysis;
                   not called by the daily job -- see frontend/api/chart.js)
   screener.py     drawdown-from-peak filter + fundamentals -> data/screener.json
@@ -120,7 +120,7 @@ python -m jobs.run_all
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `DRAWDOWN_THRESHOLD` | `70` | Min % drop from peak to flag |
-| `INTERVAL` | `1wk` | yfinance candle interval |
+| `INTERVAL` | `1wk` | Yahoo chart API candle interval |
 | `HISTORY_PERIOD` | `max` | History window |
 | `EMA_FAST` / `EMA_SLOW` | `50` / `200` | EMA lengths |
 | `VPVR_ROWS` | `100` | Volume-profile bins |

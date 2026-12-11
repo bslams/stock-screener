@@ -21,28 +21,30 @@ Thailand time.
   Facebook Reel and Story, on TikTok and as a YouTube Short. Each destination is skipped while
   its settings are empty. With no voice (TTS quota used up) the video isn't posted, and the next
   run tries again.
+- **Long videos** (📺): an 8–10 minute horizontal video on YouTube and as a Facebook Page video,
+  with a short vertical teaser (🎬) that points to it.
 
 ## Summary
 
-| Post | When | Video | Workflow | Code |
-|---|---|:---:|---|---|
-| [World news](#world-news) | Daily 07:30 | | `fb_post.yml` | `jobs/fb_post.py` |
-| [World market summary](#world-market-summary) | Daily 08:00 (once per US session) | 🎬 | `market_post.yml` | `jobs/market_post.py` |
-| [US market health check](#us-market-health-check) | Mon 08:00 | 🎬 | `health_post.yml` | `jobs/health_post.py` |
-| [S&P 500 movers](#sp-500-movers) | Daily 08:30 (once per US session) | | `movers_post.yml` | `jobs/movers_post.py` |
-| [Proof by numbers](#proof-by-numbers) | Sun 08:30 | 🎬 | `proof_post.yml` | `jobs/proof_post.py` |
-| [Earnings preview](#earnings-preview) | Mon–Fri, hourly 09:00–15:00 | 🎬 | `earnings_post.yml` | `jobs/earnings_post.py` |
-| [Thai stock market news](#thai-stock-market-news) | Mon–Fri 09:30 | | `th_post.yml` | `jobs/fb_post.py --region th` |
-| [Story videos](#story-videos) | Mon / Sat / Sun 11:30 | 🎬 long | `story_post.yml` | `jobs/story_video.py` |
-| [House view](#house-view) | Tue, Fri 11:45 | 🎬 | `house_view_post.yml` | `jobs/house_view_post.py` |
-| [Investor quote](#investor-quote) | Wed, Sat 11:45 | 🎬 | `quote_post.yml` | `jobs/quote_post.py` |
-| [Investing concept](#investing-concept) | Thu 11:45 | 🎬 | `concept_post.yml` | `jobs/concept_post.py` |
-| [Topic of the day](#topic-of-the-day) | Daily 16:00 | 🎬 | `topic_post.yml` | `jobs/topic_post.py` |
-| [Asia + Europe news](#asia--europe-news) | Daily 17:30 | | `asia_post.yml` | `jobs/fb_post.py --region asia` |
-| [Tonight watchlist](#tonight-watchlist) | Mon–Fri 19:00 | | `tonight_post.yml` | `jobs/tonight_post.py` |
-| [Week ahead](#week-ahead) | Sun 19:00 | | `outlook_post.yml` | `jobs/outlook_post.py` |
-| [One stock](#one-stock-on-demand) | On demand | | `stock_post.yml` | `jobs/stock_post.py` |
-| [Ask a question](#ask-a-question-on-demand) | On demand | | `ask_post.yml` | `jobs/ask_post.py` |
+| Post | When | Video | Long video | Workflow | Code |
+|---|---|:---:|:---:|---|---|
+| [World news](#world-news) | Daily 07:30 | | | `fb_post.yml` | `jobs/fb_post.py` |
+| [World market summary](#world-market-summary) | Daily 08:00 (once per US session) | 🎬 | | `market_post.yml` | `jobs/market_post.py` |
+| [US market health check](#us-market-health-check) | Mon 08:00 | 🎬 | | `health_post.yml` | `jobs/health_post.py` |
+| [S&P 500 movers](#sp-500-movers) | Daily 08:30 (once per US session) | | | `movers_post.yml` | `jobs/movers_post.py` |
+| [Proof by numbers](#proof-by-numbers) | Sun 08:30 | 🎬 | | `proof_post.yml` | `jobs/proof_post.py` |
+| [Earnings preview](#earnings-preview) | Mon–Fri, hourly 09:00–15:00 | 🎬 | | `earnings_post.yml` | `jobs/earnings_post.py` |
+| [Thai stock market news](#thai-stock-market-news) | Mon–Fri 09:30 | | | `th_post.yml` | `jobs/fb_post.py --region th` |
+| [Story videos](#story-videos) | Mon / Sat / Sun 11:30 | 🎬 | 📺 | `story_post.yml` | `jobs/story_video.py` |
+| [House view](#house-view) | Tue, Fri 11:45 | 🎬 | | `house_view_post.yml` | `jobs/house_view_post.py` |
+| [Investor quote](#investor-quote) | Wed, Sat 11:45 | 🎬 | | `quote_post.yml` | `jobs/quote_post.py` |
+| [Investing concept](#investing-concept) | Thu 11:45 | 🎬 | | `concept_post.yml` | `jobs/concept_post.py` |
+| [Topic of the day](#topic-of-the-day) | Daily 16:00 | 🎬 | | `topic_post.yml` | `jobs/topic_post.py` |
+| [Asia + Europe news](#asia--europe-news) | Daily 17:30 | | | `asia_post.yml` | `jobs/fb_post.py --region asia` |
+| [Tonight watchlist](#tonight-watchlist) | Mon–Fri 19:00 | | | `tonight_post.yml` | `jobs/tonight_post.py` |
+| [Week ahead](#week-ahead) | Sun 19:00 | 🎬 | | `outlook_post.yml` | `jobs/outlook_post.py` |
+| [One stock](#one-stock-on-demand) | On demand | | | `stock_post.yml` | `jobs/stock_post.py` |
+| [Ask a question](#ask-a-question-on-demand) | On demand | | | `ask_post.yml` | `jobs/ask_post.py` |
 
 ---
 
@@ -111,10 +113,14 @@ Bloomberg, CNBC and others), skipping topics posted recently.
 - **No post** on a night with no economic data and no earnings.
 
 ### Week ahead
-**Sunday 19:00.** The coming Monday to Friday.
+**Sunday 19:00. 🎬** The coming Monday to Friday.
 - **Content:** the week's important economic data, US / China / Japan market holidays, Thai events
   (Bank of Thailand meetings, SET holidays), the big S&P 500 earnings reports, and where the main
   markets stand.
+- **Video** (`jobs/outlook_video.py`): the week's key event, the 2–3 most important events with
+  their day and Thai time, the biggest companies reporting, and where the markets stand. The
+  earnings slide shows the post's card. Uses the Forex Factory feed the post just fetched (the
+  feed refuses repeated requests).
 
 ### Earnings preview
 **Mon–Fri, one post an hour from 09:00 to 15:00. 🎬 (first preview of the day only)**

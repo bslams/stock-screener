@@ -37,7 +37,7 @@ Every video has a Gemini TTS voice-over.
 | 16:00       | Every day           | Topic of the day (news story) | ✅   | ✅   | ✅    | ✅     | `topic_post.yml`      |
 | 17:30       | Every day           | Asia + Europe news            | ✅   |      |       |        | `asia_post.yml`       |
 | 19:00       | Mon–Fri ⁵           | Tonight watchlist             | ✅   |      |       |        | `tonight_post.yml`    |
-| 19:00       | Sun                 | Week ahead outlook            | ✅   |      |       |        | `outlook_post.yml`    |
+| 19:00       | Sun                 | Week ahead outlook            | ✅   | ✅   | ✅    | ✅     | `outlook_post.yml`    |
 
 1. **Market summary and movers:** each job runs every day but posts once per US session.
    - Tue–Fri: the daily post, with 1-day changes.
@@ -75,7 +75,7 @@ Every video has a Gemini TTS voice-over.
 | 11:45       | – | House view 🎬 | Quote 🎬 | Concept 🎬 | House view 🎬 | Quote 🎬 | – |
 | 16:00       | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 |
 | 17:30       | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news |
-| 19:00       | Tonight | Tonight | Tonight | Tonight | Tonight | – | Week ahead |
+| 19:00       | Tonight | Tonight | Tonight | Tonight | Tonight | – | Week ahead 🎬 |
 
 🎬 = also posted as video (Reel + Story + TikTok)
 
@@ -100,7 +100,7 @@ The scheduled posts can also be run by hand. Each skips a post that is already u
 | Tue, Fri | + House view (up to 7) |
 | Wed, Sat | + Quote (about 6) |
 | Thu | + Concept (up to 6) |
-| Sun | + Proof |
+| Sun | + Proof; Week ahead (about 5, at 19:00: counts toward Monday's quota, which resets at 15:00) |
 
 If the quota runs out, the video is not posted (unless `VIDEO_ALLOW_SILENT=on`), and the
 next run tries again.

@@ -211,15 +211,43 @@ def coming_monday(today: Optional[date] = None) -> date:
 
 
 # --- data ------------------------------------------------------------------
-def ff_fetch(who: str = "outlook_post") -> Optional[List[Dict]]:
-    """The Forex Factory feed's events, or None when it fails."""
+_FF_COPY = config.CACHE_DIR / "ff_calendar_thisweek.json"
+_FF_FRESH, _FF_STALE = timedelta(minutes=30), timedelta(hours=12)
+
+
+def _ff_copy(most: timedelta) -> Optional[list]:
+    """The feed as last fetched, when it is younger than `most`."""
     try:
-        r = requests.get(config.FOREX_FACTORY_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
-        r.raise_for_status()
-        feed = r.json()
-    except (requests.RequestException, ValueError) as exc:
-        print("[{}] Forex Factory feed failed: {}".format(who, exc))
+        if datetime.now().timestamp() - _FF_COPY.stat().st_mtime > most.total_seconds():
+            return None
+        feed = json.loads(_FF_COPY.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
         return None
+    return feed if isinstance(feed, list) else None
+
+
+def ff_fetch(who: str = "outlook_post") -> Optional[List[Dict]]:
+    """The Forex Factory feed's events, or None when it fails. The feed refuses
+    repeated requests (429), so a copy is kept (jobs/.cache): used for 30 minutes (the
+    week-ahead video right after the post), and for 12 hours when the feed fails."""
+    feed = _ff_copy(_FF_FRESH)
+    if feed is None:
+        try:
+            r = requests.get(config.FOREX_FACTORY_URL, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+            r.raise_for_status()
+            feed = r.json()
+        except (requests.RequestException, ValueError) as exc:
+            feed = _ff_copy(_FF_STALE)
+            print("[{}] Forex Factory feed failed: {}{}".format(
+                who, exc, "; using the copy from earlier" if feed is not None else ""))
+            if feed is None:
+                return None
+        else:
+            try:
+                _FF_COPY.parent.mkdir(parents=True, exist_ok=True)
+                _FF_COPY.write_text(json.dumps(feed), encoding="utf-8")
+            except OSError:
+                pass
     return [e for e in feed if isinstance(e, dict)] if isinstance(feed, list) else None
 
 
@@ -568,6 +596,17 @@ def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str
     last = "\n".join((["\U0001f4ac " + question, ""] if question else []) + [
         ai._TH_OUTRO, "⚠️ " + _TH_DISCLAIMER, src])
     blocks.append(ai.tag_line(ai._cut(last, ai._THREADS_MAX), ([topic] if topic else []) + tags))
+    card = make_card(monday, events, earn, now, names, got.get("hook") or _TH_HOOK)
+    return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks), "model": got.get("model"),
+            "card": card}
+
+
+def make_card(monday: date, events: List[Dict], earn: List[Dict], now: List[str], names: Dict[int, str],
+              hook: str) -> Dict:
+    """The card's content (show_card draws it): the week's most important events by
+    day and time (the key one yellow), and the reporting tickers. `names`: the AI's
+    Thai event names by id (1-based)."""
+    order = ranked(events)
     rows, last_day = [], None
     for i in sorted(order[:CARD_EVENTS], key=lambda i: (events[i - 1]["sort"], _key(events[i - 1]))):
         e = events[i - 1]
@@ -575,12 +614,10 @@ def build_post(monday: date, events: List[Dict], earn: List[Dict], now: List[str
                      "sub": e["time"] + " น." if e["time"] else "", "code": CODE.get(e["country"], ""),
                      "hot": i == order[0], "text": short_name(e, names.get(i) or "")})
         last_day = e["day"]
-    card = {"hook": got.get("hook") or _TH_HOOK, "date": week_span(monday),
+    return {"hook": hook, "date": week_span(monday),
             "source": card_source(any(not e.get("thai") for e in events), bool(earn or now)),
             "sections": [{"title": strip_icon(_TH_CAL), "note": _TH_TIME, "rows": rows},
                          earn_section(strip_icon(_TH_EARN), earn)]}
-    return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks), "model": got.get("model"),
-            "card": card}
 
 
 def card_source(calendar: bool, yahoo: bool) -> str:
@@ -622,6 +659,17 @@ def _fresh(path, days: int = 4) -> Optional[Dict]:
     return d
 
 
+def week_data(monday: date) -> Dict:
+    """The week's data: {"ff" (the Forex Factory events, None when the feed failed),
+    "events" (with the Thai ones, by time), "earn", "now" (market lines), "markets"}."""
+    ff = ff_events(monday)
+    events = sorted((ff or []) + th_events(monday), key=lambda x: x["sort"])
+    screener = _fresh(config.SCREENER_JSON) or {}
+    markets = _fresh(config.MARKETS_JSON) or {}
+    return {"ff": ff, "events": events, "earn": earnings(screener, monday), "now": market_lines(markets),
+            "markets": markets}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true", help="only print the post")
@@ -644,12 +692,8 @@ def main(argv=None) -> int:
             print("[outlook_post] nothing to post")
             return 1 if failed else 0
 
-    ff = ff_events(monday)
-    events = sorted((ff or []) + th_events(monday), key=lambda x: x["sort"])
-    screener = _fresh(config.SCREENER_JSON) or {}
-    markets = _fresh(config.MARKETS_JSON) or {}
-    earn = earnings(screener, monday)
-    now = market_lines(markets)
+    w = week_data(monday)
+    ff, events, earn, now = w["ff"], w["events"], w["earn"], w["now"]
     print("[outlook_post] {} events ({} from Forex Factory), {} earnings, {} market lines".format(
         len(events), len(ff or []), len(earn), len(now)))
     try:
