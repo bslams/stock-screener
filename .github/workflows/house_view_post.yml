@@ -16,6 +16,11 @@ on:
   # text-to-speech requests). With no new outlook, nothing is posted (most posts
   # come mid-November to December and June to July). Each document posted is
   # remembered in Upstash Redis (needed: without it nothing is posted).
+  # About once a month in the outlook seasons, the Friday run ends with a long
+  # roundup video of the outlooks posted lately (jobs/house_view_roundup.py:
+  # YouTube Videos tab, the Facebook Page, a Threads post with its link;
+  # edge-tts voice): when HOUSE_ROUNDUP_GAP_DAYS (25) have passed since the
+  # last one and at least HOUSE_ROUNDUP_MIN (3) outlooks were posted since.
   # On demand: Actions -> House View Post -> Run workflow, optionally with a firm
   # (e.g. goldman) or a document's address.
   workflow_dispatch:
@@ -45,6 +50,16 @@ on:
         type: boolean
         required: false
         default: true
+      roundup:
+        description: "Make the monthly roundup video when one is due (Fridays; YouTube, Facebook, Threads)"
+        type: boolean
+        required: false
+        default: true
+      roundup_now:
+        description: "Make the roundup video now, even when none is due (any day)"
+        type: boolean
+        required: false
+        default: false
       allow_silent:
         description: "Post the video even without its voice-over (text-to-speech quota used up)"
         type: boolean
@@ -62,7 +77,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -147,3 +162,71 @@ jobs:
             ${{ (inputs.allow_silent || vars.VIDEO_ALLOW_SILENT == 'on') && '--allow-silent' || '' }} \
             ${{ inputs.dry_run && '--dry-run' || '' }} \
             ${{ inputs.force && '--force' || '' }}
+
+      # The monthly roundup (jobs/house_view_roundup.py): the outlooks posted lately in one long video.
+      # Usually nothing to do: it makes one only when due (see the top). Runs even when the steps above
+      # failed; skips where today's roundup is up (a mark in Upstash Redis). A scheduled run (no inputs)
+      # always checks; on demand, the "roundup" input (default on), "roundup_now" to make one anyway.
+      - name: Make the roundup video when one is due (YouTube, Facebook, Threads)
+        if: ${{ !cancelled() && (github.event.inputs.roundup == '' || inputs.roundup || inputs.roundup_now) }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
+          YOUTUBE_SYNTHETIC: ${{ vars.YOUTUBE_SYNTHETIC }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN || vars.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          THREADS_USER_ID: ${{ secrets.THREADS_USER_ID || vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          HOUSE_THREADS_TOPIC: ${{ vars.HOUSE_THREADS_TOPIC }}
+          # the outlooks posted and their summaries; the roundup's mark
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+          # optional: when, destinations, length, privacy, tags; the voice and music as the story videos'
+          HOUSE_ROUNDUP_SERIES: ${{ vars.HOUSE_ROUNDUP_SERIES }}
+          HOUSE_ROUNDUP_DESTINATIONS: ${{ vars.HOUSE_ROUNDUP_DESTINATIONS }}
+          HOUSE_ROUNDUP_MIN: ${{ vars.HOUSE_ROUNDUP_MIN }}
+          HOUSE_ROUNDUP_DAYS: ${{ vars.HOUSE_ROUNDUP_DAYS }}
+          HOUSE_ROUNDUP_GAP_DAYS: ${{ vars.HOUSE_ROUNDUP_GAP_DAYS }}
+          HOUSE_ROUNDUP_MIN_SECONDS: ${{ vars.HOUSE_ROUNDUP_MIN_SECONDS }}
+          HOUSE_ROUNDUP_MAX_SECONDS: ${{ vars.HOUSE_ROUNDUP_MAX_SECONDS }}
+          HOUSE_ROUNDUP_LETTERS: ${{ vars.HOUSE_ROUNDUP_LETTERS }}
+          HOUSE_ROUNDUP_PRIVACY: ${{ vars.HOUSE_ROUNDUP_PRIVACY }}
+          HOUSE_ROUNDUP_TAGS: ${{ vars.HOUSE_ROUNDUP_TAGS }}
+          STORY_VOICE: ${{ vars.STORY_VOICE }}
+          STORY_TTS_RATE: ${{ vars.STORY_TTS_RATE }}
+          STORY_MUSIC_VOLUME: ${{ vars.STORY_MUSIC_VOLUME }}
+          STORY_CARD_CLICK: ${{ vars.STORY_CARD_CLICK }}
+        run: |
+          command -v ffmpeg >/dev/null || pip install imageio-ffmpeg
+          python -m jobs.house_view_roundup \
+            --out "$RUNNER_TEMP/house_roundup/house_roundup.mp4" \
+            ${{ inputs.roundup_now && '--now' || '' }} \
+            ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ inputs.force && '--force' || '' }}
+
+      # the roundup's thumbnail and texts (small): set the thumbnail by hand in YouTube Studio while the
+      # channel can't use custom thumbnails yet
+      - name: Keep the roundup's thumbnail for 30 days
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: house-roundup-thumbnail
+          path: |
+            ${{ runner.temp }}/house_roundup/*.jpg
+            ${{ runner.temp }}/house_roundup/*.txt
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Keep the roundup video for 7 days
+        if: ${{ inputs.dry_run || failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: house-roundup-video
+          path: ${{ runner.temp }}/house_roundup/
+          retention-days: 7
+          if-no-files-found: ignore

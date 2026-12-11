@@ -407,6 +407,20 @@ HOUSE_THREADS_TOPIC = _get("HOUSE_THREADS_TOPIC", "มุมมองการ�
 HOUSE_VIEWS_JSON = REPO_ROOT / "jobs" / "house_views.json"
 # the house view post's video (jobs/house_view_video.py): its voice speed (empty: VIDEO_TTS_SPEED, default 1.5)
 HOUSE_VIDEO_SPEED = _get("HOUSE_VIDEO_SPEED", "")
+# House view roundup, a long video (jobs/house_view_roundup.py, the last step of house_view_post.yml): the outlooks
+# posted lately in one 5-10 minute video, on a Friday at least HOUSE_ROUNDUP_GAP_DAYS after the last one, with at
+# least HOUSE_ROUNDUP_MIN outlooks posted since then (within HOUSE_ROUNDUP_DAYS).
+HOUSE_ROUNDUP_SERIES = _get("HOUSE_ROUNDUP_SERIES", "สรุปมุมมองสถาบันการเงินโลก")   # "global firms' views, summed up"
+HOUSE_ROUNDUP_DESTINATIONS = _get("HOUSE_ROUNDUP_DESTINATIONS", "youtube,facebook,threads")
+HOUSE_ROUNDUP_MIN = _get_int("HOUSE_ROUNDUP_MIN", 3)
+HOUSE_ROUNDUP_DAYS = _get_int("HOUSE_ROUNDUP_DAYS", 40)
+HOUSE_ROUNDUP_GAP_DAYS = _get_int("HOUSE_ROUNDUP_GAP_DAYS", 25)
+HOUSE_ROUNDUP_MIN_SECONDS = _get_int("HOUSE_ROUNDUP_MIN_SECONDS", 240)
+HOUSE_ROUNDUP_MAX_SECONDS = _get_int("HOUSE_ROUNDUP_MAX_SECONDS", 600)
+HOUSE_ROUNDUP_LETTERS = _get_int("HOUSE_ROUNDUP_LETTERS", 5000)
+HOUSE_ROUNDUP_PRIVACY = _get("HOUSE_ROUNDUP_PRIVACY", "")      # public / unlisted / private; empty = YOUTUBE_PRIVACY
+HOUSE_ROUNDUP_TAGS = _get("HOUSE_ROUNDUP_TAGS", "มุมมองตลาด,ตลาดหุ้นโลก,แนวโน้มเศรษฐกิจ,Market Outlook,"
+                          "S&P 500,ลงทุนต่างประเทศ")
 # Investing concept of the week (jobs/concept_post.py; .github/workflows/concept_post.yml, Thursday 11:45 via
 # QStash): how one market mechanism works, picked by the week's market moves, calendar and news (jobs/concepts.json).
 CONCEPT_SERIES = _get("CONCEPT_SERIES", "ความรู้การลงทุนประจำสัปดาห์")  # Thai for "investing knowledge of the week"

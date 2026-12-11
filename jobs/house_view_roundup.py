@@ -30,7 +30,6 @@ Usage:
 """
 import argparse
 import html
-import re
 import subprocess
 import sys
 import tempfile
@@ -67,6 +66,7 @@ _HEAD = dict(SECTIONS)
 _TH_PILL = "สรุปมุมมองสถาบันการเงินโลก"                      # "global firms' views, summed up"
 _TH_FROM = "จาก {} สถาบันการเงินระดับโลก"                     # "from N global firms"
 _TH_FIRM_N = "สถาบันที่ {} จาก {}"                            # "firm {} of {}"
+_TH_RISK = "ความเสี่ยง: "                                       # "risk: "
 _TH_TARGETS = "เป้าหมาย S&P 500 ตามรายงานของแต่ละสถาบัน"       # "each firm's S&P 500 target"
 _TH_NOTE = "สรุปจากรายงานของแต่ละสถาบัน เป็นมุมมองของสถาบันนั้น ไม่ใช่ความเห็นของช่อง"  # "their views, not the channel's"
 _TH_ASK = "ชวนคุย"
@@ -74,7 +74,6 @@ _TH_SUM = "สรุปสั้น ๆ"
 _TH_FOLLOW_SUB = "สรุปมุมมองตลาดจากสถาบันการเงินชั้นนำของโลกเป็นภาษาไทย"
 _TH_END_SAY = ("ทั้งหมดนี้คือสรุปมุมมองตลาดจากสถาบันการเงินระดับโลก ซึ่งเป็นมุมมองของแต่ละสถาบัน ไม่ใช่คำแนะนำการลงทุน "
                "ถ้าชอบคลิปแบบนี้ กดติดตามช่องลงทุนยังไงไว้ได้เลยครับ แล้วพบกันใหม่ครับ")
-_TH_INSIDE = "ประเด็นที่เห็นตรงกัน · มุมมองรายสถาบัน · เป้า S&P 500 · ความเสี่ยง"
 
 
 def _log(msg: str) -> None:
@@ -143,6 +142,8 @@ def gather(outlooks: List[Dict]) -> List[Dict]:
         f = firms.get(e.get("firm"))
         if not s and f:
             s = resummarize(f, e)
+        if s and not s.get("sp500") and (e.get("sp500") or {}).get("target"):
+            s = dict(s, sp500=e["sp500"]["target"])   # checked when the post went out
         if not s:
             name = (f or {}).get("name") or e.get("firm") or ""
             s = {"key": key, "firm": e.get("firm"), "name": name, "short": (f or {}).get("short") or name,
@@ -164,14 +165,15 @@ def resummarize(f: Dict, e: Dict) -> Optional[Dict]:
     except (requests.RequestException, RuntimeError, ValueError) as exc:
         _log("{}: can't be read again ({})".format(f["short"], exc))
         return None
-    year = e.get("year") or hv.outlook_year(date.fromisoformat(e["day"]))
-    base = {str(year), str(year + 1), str(year - 1)}
+    when = date.fromisoformat(e["day"])
+    want = hv.outlook_year(when)
+    year = e.get("year") or want
+    base = {str(want), str(want + 1), str(year)}   # the years the post allowed (house_view_post.main)
     _log("{}: summing up again ({} characters)".format(f["short"], len(text)))
     got, why = hv.summarize(f, {"url": url, "title": e.get("title") or ""}, text, base)
     if not got:
         _log("{}: no usable summary ({})".format(f["short"], why or "no answer"))
         return None
-    when = date.fromisoformat(e["day"])
     per = hv.period_of(e.get("horizon") or "year", year, when)
     s = hv.summary_of(f, {"url": url, "title": e.get("title") or ""}, per, got, when)
     hv.keep_summary(s)
@@ -222,20 +224,22 @@ Return JSON:
   "summary": "2-3 Thai sentences for the description",
   "open": ["the firms' shared big theme in one striking sentence with a key forecast of one firm (named)", "which firms this video covers and what it compares"],
   "agree": {{"lines": ["3-5 short lines for the screen, max 45 letters each: the themes most firms share"], "say": ["1-2 scenes"]}},
-  "firms": [{{"id": 1, "say": "..."}}, ...],
+  "firms": [{{"id": 1, "view": "...", "calls": "..."}}, ...],
   "targets": ["one scene comparing the S&P 500 targets, only when two or more firms give one; else an empty list"],
   "differ": {{"lines": ["2-4 short lines, max 45 letters each: where the firms' views differ, each naming the firms"], "say": ["1-2 scenes"]}},
   "risks": {{"lines": ["3-4 short lines, max 45 letters each: the risks several firms name"], "say": ["1 scene"]}},
-  "for_us": ["1-2 scenes"],
+  "for_us": {{"lines": ["2-3 short lines, max 45 letters each: what Thai investors can take from them"], "say": ["1-2 scenes"]}},
   "close": ["the big picture in two sentences, then one open question for the comments"],
   "question": "that question alone",
   "tags": ["5-8 Thai or English YouTube tags about these outlooks"]}}
 
 Rules:
-- Each "say", and each string of open / targets / for_us / close, is one scene read aloud: 150-450 letters of
-  natural spoken Thai, with linking words between scenes so the whole video flows like one story.
-- firms: one scene per OUTLOOK ("id" = its number), in the order given: the firm's central view, its key
-  forecasts and calls, with its numbers.
+- Each "say", each "view" and "calls", and each string of open / targets / close, is one scene read aloud:
+  150-450 letters of natural spoken Thai, with linking words between scenes so the whole video flows like one
+  story.
+- firms: one entry per OUTLOOK ("id" = its number), in the order given; "view": the firm's central view and
+  its key forecasts with their numbers; "calls": its calls and positioning, and the risks it names. Name the
+  firm, never read the report's English title aloud.
 - Every forecast, call and number is the firm's view: always name the firm ("Goldman Sachs คาดว่า...",
   "ตามมุมมองของ BlackRock"); never state a forecast as fact or as the channel's view. Write the firms' names
   in English as given.
@@ -296,17 +300,28 @@ def lines_slide(heading: str, lines: List[str]) -> str:
     return pl.list_slide(heading, lines)
 
 
-def firm_slide(k: int, n: int, s: Dict) -> str:
+def firm_slide(k: int, n: int, s: Dict, part: int = 0) -> str:
+    """Part 0: the firm's headline and forecasts; part 1: its calls and the risks it names."""
     e = html.escape
-    rows = list(s.get("figures") or [])
-    if len(rows) < 3:
-        rows += ["{}: {}".format(c["topic"], c["short"] or c["th"]) for c in s.get("calls") or []]
-    rows = [pl._nb(x) for x in rows[:4]]
-    items = "".join('<div class="li on">{}</div>'.format(e(x)) for x in rows)
-    return _page('<div class="pill">{}</div><div class="fn">{}</div><div class="lb">{}</div>{}'
+    calls = []
+    for c in s.get("calls") or []:
+        text, topic = c.get("short") or c.get("th") or "", c.get("topic") or ""
+        if text:   # "topic: call", unless the call names its topic already
+            calls.append(text if not topic or topic.lower() in text.lower() else "{}: {}".format(topic, text))
+    figures = list(s.get("figures") or [])
+    if part == 0:
+        head = s.get("headline") or s.get("view") or ""
+        rows = (figures or calls)[:3]
+    else:
+        head = ""
+        rows = (calls or s.get("position") or figures)[:3] + [_TH_RISK + x for x in (s.get("risks") or [])[:2]]
+        rows = rows[:4]
+    items = "".join('<div class="li{}">{}</div>'.format(" on" if part == 0 or not x.startswith(_TH_RISK) else "",
+                                                      e(pl._nb(x))) for x in rows)
+    return _page('<div class="fn">{}</div><div class="lb">{}</div>{}'
                  '<div class="list" style="flex:none;margin-top:30px">{}</div>'.format(
-                     e(_TH_FIRM_N.format(k, n)), e(s["short"]), e(s.get("label") or s.get("title") or ""),
-                     '<div class="hd">{}</div>'.format(e(pl._nb(s["headline"]))) if s.get("headline") else "", items),
+                     e(s["short"]), e(" · ".join(x for x in (_TH_FIRM_N.format(k, n), s.get("label")) if x)),
+                     '<div class="hd">{}</div>'.format(e(pl._nb(head))) if head else "", items),
                  fs="32px")
 
 
@@ -330,6 +345,18 @@ def close_slide(firms: List[Dict], summary: str, question: str) -> str:
 
 # ---------- the scenes ----------
 
+def _ungarbled(say: str) -> str:
+    """The narration without the phrases (space-separated) that have letters of another script or stray Latin
+    letters inside a Thai word ("ข้างונ"): lighter models slip them in."""
+    keep = []
+    for phrase in say.split(" "):
+        if ai._FOREIGN_SCRIPT.search(phrase) or ai._LATIN_IN_THAI.search(phrase):
+            _log("left out (garbled): " + phrase)
+        else:
+            keep.append(phrase)
+    return " ".join(keep)
+
+
 def build_scenes(raw: Dict, firms: List[Dict]) -> List[Dict]:
     allowed = sv.allowed_numbers(facts_text(firms))
     ts = targets(firms)
@@ -342,7 +369,7 @@ def build_scenes(raw: Dict, firms: List[Dict]) -> List[Dict]:
     scenes: List[Dict] = []
 
     def add(ci: int, say, slide: str) -> None:
-        say = pl._no_advice(sv.check_say(sv._clean(say), allowed))
+        say = pl._no_advice(sv.check_say(_ungarbled(sv._clean(say)), allowed))
         if sv._letters(say) >= 20:
             scenes.append({"type": "say", "chapter": ci, "heading": SECTIONS[ci][1], "say": say, "slide": slide})
 
@@ -356,7 +383,7 @@ def build_scenes(raw: Dict, firms: List[Dict]) -> List[Dict]:
         if key == "open":
             for say in pl._list(raw.get("open"))[:2]:
                 add(ci, say, open_slide(firms))
-        elif key in ("agree", "differ", "risks"):
+        elif key in ("agree", "differ", "risks", "for_us"):
             lines, says = screen(raw.get(key))
             if lines:
                 for say in says[:1 if key == "risks" else 2]:
@@ -370,15 +397,11 @@ def build_scenes(raw: Dict, firms: List[Dict]) -> List[Dict]:
                     i = 0
                 if 1 <= i <= len(firms) and i not in seen:
                     seen.add(i)
-                    add(ci, x.get("say"), firm_slide(len(seen), len(firms), firms[i - 1]))
+                    add(ci, x.get("view") or x.get("say"), firm_slide(len(seen), len(firms), firms[i - 1], 0))
+                    add(ci, x.get("calls"), firm_slide(len(seen), len(firms), firms[i - 1], 1))
         elif key == "targets" and len(ts) >= 2:
             for say in pl._list(raw.get("targets"))[:1]:
                 add(ci, say, targets_slide(ts))
-        elif key == "for_us":
-            lines = [x for s in firms for x in ([s["for_us"]] if s.get("for_us") else [])][:1]
-            slide = pl.list_slide(heading, lines) if lines else lines_slide(heading, [_TH_NOTE])
-            for say in pl._list(raw.get("for_us"))[:2]:
-                add(ci, say, slide)
         elif key == "close":
             for say in pl._list(raw.get("close"))[:2]:
                 add(ci, say, close_slide(firms, summary, question))
@@ -434,7 +457,7 @@ def description(raw: Dict, scenes: List[Dict], firms: List[Dict], day: date, tag
 def threads_text(got: Dict, day: date, link: str) -> str:
     watch = "▶️ {} {}".format(wv._TH_WATCH_FULL.format(max(1, round(got["seconds"] / 60))), link) if link else ""
     body = "\n\n".join(x for x in ("\U0001f3ac " + got["title"], got["summary"], watch,
-                                   "\U0001f4d1 " + _TH_INSIDE, date_line(day)) if x)
+                                   "\U0001f4d1 " + got["inside"], date_line(day)) if x)
     topic = ai.topic_tag(config.HOUSE_THREADS_TOPIC)
     tags = [x for x in ("#" + pl._TAG_DROP.sub("", t) for t in got["tags"][:4]) if len(x) > 1]
     keep = "\n\n".join(x for x in (watch, date_line(day)) if x)
@@ -446,34 +469,50 @@ def threads_text(got: Dict, day: date, link: str) -> str:
 
 # ---------- the thumbnail ----------
 
+def _firm_row(s: Dict) -> str:
+    """A firm in the thumbnail's box: its name and first forecast's value, the forecast's label below."""
+    e = html.escape
+    label, _, value = (s.get("figures") or [""])[0].rpartition(": ")
+    if not label or len(value) > 14:
+        return '<div class="r"><span>{}</span></div>'.format(e(s["short"]))
+    return '<div class="r f"><div class="nv"><span>{}</span><b>{}</b></div><em>{}</em></div>'.format(
+        e(s["short"]), e(value), e(pl._nb(label)))
+
+
 def thumbnail_page(text: str, firms: List[Dict]) -> str:
     """1280x720: the series pill and the shared theme big on the left; the firms (and their S&P 500 targets,
     when two or more give one) in a box on the right."""
     e = html.escape
     ts = targets(firms)
     n = sv._letters(text)
-    size = 64 if n > 40 else 76 if n > 26 else 88
+    size = 72 if n > 40 else 88 if n > 26 else 104
     if len(ts) >= 2:
         rows = "".join('<div class="r"><span>{}</span><b>{}</b></div>'.format(e(f), e(t))
                        for f, t, _ in sorted(ts, key=lambda x: -x[2])[:5])
         box = '<div class="k">เป้า S&amp;P 500</div>{}'.format(rows)
     else:
         box = '<div class="k">{}</div>{}'.format(e(_TH_FROM.format(len(firms))), "".join(
-            '<div class="r"><span>{}</span></div>'.format(e(s["short"])) for s in firms[:6]))
+            _firm_row(s) for s in firms[:5]))
     return sv._page(
         '<div class="p">{}</div><div class="t" style="font-size:{}px">{}</div><div class="bx">{}</div>'
         '<div class="br">{}</div>'.format(e(_TH_PILL), size, e(pl._nb(text)), box, e(sv._TH_BRAND)),
         "body{" + sv._GRADIENT + "}"
         ".p{position:absolute;left:48px;top:44px;font-size:34px;font-weight:700;color:#081633;background:#ffd43b;"
         "border-radius:14px;padding:0 20px}"
-        ".t{position:absolute;left:48px;top:130px;width:680px;font-weight:700;line-height:1.16;color:#fff;"
+        ".t{position:absolute;left:48px;top:150px;width:620px;font-weight:700;line-height:1.16;color:#fff;"
         "text-shadow:0 6px 24px rgba(0,0,0,.6)}"
-        ".bx{position:absolute;right:40px;top:44px;width:470px;background:rgba(255,255,255,.06);"
+        ".bx{position:absolute;right:40px;top:44px;width:500px;background:rgba(255,255,255,.06);"
         "border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:24px 30px}"
         ".bx .k{font-size:30px;color:#c6d3f5;margin-bottom:10px}"
         ".bx .r{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;"
-        "border-bottom:1px solid rgba(255,255,255,.1);font-size:32px;font-weight:600}"
+        "border-bottom:1px solid rgba(255,255,255,.1);font-size:30px;font-weight:600}"
         ".bx .r b{font-size:44px;color:#ffd43b}"
+        ".bx .r.f{flex-direction:column;align-items:stretch;gap:0}"
+        ".bx .nv{display:flex;justify-content:space-between;align-items:baseline;gap:16px}"
+        ".bx .nv span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}"
+        ".bx .nv b{font-size:40px;color:#ffd43b;white-space:nowrap}"
+        ".bx .r.f em{font-style:normal;font-size:22px;font-weight:400;color:#c6d3f5;white-space:nowrap;"
+        "overflow:hidden;text-overflow:ellipsis}"
         ".br{position:absolute;left:48px;bottom:26px;font-size:26px;color:#9fb4e6}", w=1280, h=720)
 
 
@@ -513,7 +552,8 @@ def make(firms: List[Dict], day: date, out: Path, max_scenes: int = 0) -> Option
     summary = "" if summary and sv.bad_numbers(summary, allowed) else summary
     tags = video_tags(raw)
     got = {"title": video_title(raw, firms, allowed), "summary": summary, "tags": tags, "thumb": thumb,
-           "description": description(raw, scenes, firms, day, tags, question, summary), "seconds": seconds}
+           "description": description(raw, scenes, firms, day, tags, question, summary), "seconds": seconds,
+           "inside": " · ".join(h for _, h in sv.chapters(scenes)[1:-1])}
     out.with_suffix(".txt").write_text("{}\n\n{}\n\nTAGS: {}\n\n--- script ({}) ---\n{}\n\n--- Threads ---\n{}\n".format(
         got["title"], got["description"], ", ".join(tags), raw.get("model"), "\n\n".join(
             "[{} {} | {}] {}".format(sv._stamp(s["start"]), s["type"], s["heading"], s["say"]) for s in scenes),

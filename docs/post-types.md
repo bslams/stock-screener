@@ -21,10 +21,10 @@ Thailand time.
   Facebook Reel and Story, on TikTok and as a YouTube Short. Each destination is skipped while
   its settings are empty. With no voice (TTS quota used up) the video isn't posted, and the next
   run tries again.
-- **Long videos** (📺): an 8–10 minute horizontal video (1920x1080) with chapters and a
-  thumbnail, on YouTube's main Videos tab (not Shorts) and as a normal Facebook Page video. A
-  vertical teaser of up to 88 seconds (🎬) points to it. Only the [story videos](#story-videos)
-  have one. Their voice is edge-tts, so they don't use the Gemini TTS quota.
+- **Long videos** (📺): a 4–10 minute horizontal video (1920x1080) with chapters and a
+  thumbnail, on YouTube's main Videos tab (not Shorts) and as a normal Facebook Page video. The
+  [story videos](#story-videos) and the [weekly recap](#weekly-recap-video) also get a vertical
+  teaser (🎬) that points to it. Their voice is edge-tts, so they don't use the Gemini TTS quota.
 
 ## Summary
 
@@ -40,6 +40,7 @@ Thailand time.
 | [Thai stock market news](#thai-stock-market-news) | Mon–Fri 09:30 | | | `th_post.yml` | `jobs/fb_post.py --region th` |
 | [Story videos](#story-videos) | Mon / Wed / Sat 11:30 | 🎬 | 📺 | `story_post.yml` | `jobs/story_video.py` |
 | [House view](#house-view) | Tue, Fri 11:45 | 🎬 | | `house_view_post.yml` | `jobs/house_view_post.py` |
+| [House view roundup](#house-view-roundup) | Fri 11:45, after the post, about monthly | | 📺 | `house_view_post.yml` | `jobs/house_view_roundup.py` |
 | [Investor quote](#investor-quote) | Wed, Sat 11:45 | 🎬 | | `quote_post.yml` | `jobs/quote_post.py` |
 | [Investing concept](#investing-concept) | Thu 11:45 | 🎬 | 📺 | `concept_post.yml` | `jobs/concept_post.py` |
 | [Weekly recap video](#weekly-recap-video) | Sun 12:15 | 🎬 | 📺 | `weekly_video.yml` | `jobs/weekly_video.py` |
@@ -259,6 +260,35 @@ week's real numbers.
 - **Only when something is new:** most posts come mid-November to December and June to July.
   Other weeks usually have nothing new, so nothing is posted.
 - **On demand:** pick a firm or give a document URL.
+
+### House view roundup
+**Friday 11:45, after the house view post (same workflow), about once a month in the outlook
+seasons. 📺** "สรุปมุมมองสถาบันการเงินโลก": the outlooks posted lately in one 5–10 minute video
+(1920×1080) on YouTube (Videos tab, category Education) and as a Facebook Page video, then a
+Threads post with its link.
+- **When:** on a Friday, at least `HOUSE_ROUNDUP_GAP_DAYS` (25) days after the last roundup, with
+  at least `HOUSE_ROUNDUP_MIN` (3) outlooks posted since then (within `HOUSE_ROUNDUP_DAYS`, 40), up
+  to 8 firms. Otherwise the step logs why and does nothing. So it comes about monthly from late
+  November to January and in July, and skips the quiet months.
+- **Source:** each post keeps its checked summary in Upstash Redis (`house_view:summaries`, the last
+  40). Every line passed the post's checks, so every number is the firm's own. An outlook posted
+  before the summaries were kept is read and summed up again with the same checks.
+- **Chapters:** the firms covered, where they agree, firm by firm (headline and forecasts on
+  screen), their S&P 500 targets as bars (when two or more give one), where they differ, the
+  risks they share, what it means for Thai investors, and a question.
+- **Script:** one Gemini text request. Every forecast is named as its firm's view, never the
+  channel's; the AI may not compute numbers of its own (no averages of targets). A phrase with a
+  number that isn't in the summaries, or an advice word, is dropped.
+- **Description:** chapter timestamps and each firm's document link.
+- **Voice:** edge-tts (`STORY_VOICE`), so no Gemini TTS quota. No teaser. Friday's YouTube quota up
+  to 15:00 comes to 8,000 units with it.
+- **Settings:** `HOUSE_ROUNDUP_DESTINATIONS` (youtube, facebook, threads), `HOUSE_ROUNDUP_MIN` /
+  `HOUSE_ROUNDUP_DAYS` / `HOUSE_ROUNDUP_GAP_DAYS`, `HOUSE_ROUNDUP_MIN_SECONDS` /
+  `HOUSE_ROUNDUP_MAX_SECONDS` (240 / 600), `HOUSE_ROUNDUP_LETTERS` (5000), `HOUSE_ROUNDUP_PRIVACY`,
+  `HOUSE_ROUNDUP_TAGS`, `HOUSE_ROUNDUP_SERIES`.
+- **On demand:** House View Post with `roundup_now` makes one any day (`dry_run` to only render
+  it); `roundup` off skips the check. Locally: `python -m jobs.house_view_roundup --list` shows the
+  outlooks it would take and whether one is due.
 
 ### Story videos
 **11:30: Monday a legendary investor, Wednesday a company's rise and fall, Saturday a market crash.**
