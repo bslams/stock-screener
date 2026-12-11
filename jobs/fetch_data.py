@@ -1,4 +1,4 @@
-"""Fetch S&P 500 constituents and weekly OHLCV data via yfinance.
+"""Fetch S&P 500 constituents and weekly OHLCV data from Yahoo's chart API.
 
 Usage:
     python -m jobs.fetch_data            # fetch all S&P 500 tickers

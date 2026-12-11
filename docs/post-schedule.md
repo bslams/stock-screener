@@ -93,14 +93,26 @@ The scheduled posts can also be run by hand. Each skips a post that is already u
 
 ## Video TTS budget (Gemini free tier: 10 requests a day per TTS model)
 
-| Day | Videos that use TTS |
-|---|---|
-| Every day | Market (about 7) and Topic (about 6), plus the first earnings video on weekdays |
-| Mon | + Health |
-| Tue, Fri | + House view (up to 7) |
-| Wed, Sat | + Quote (about 6) |
-| Thu | + Concept (up to 6) |
-| Sun | + Proof; Week ahead (about 5, at 19:00: counts toward Monday's quota, which resets at 15:00) |
+There are 4 free TTS models (`TTS_MODELS` in `jobs/market_video.py`), so 40 requests per
+quota day. Each spoken slide is one request; the silent logo card at the end is free. The
+quota resets at midnight Pacific: 15:00 Thailand time in winter, 14:00 in summer. So a
+video after the reset counts toward the next day's quota: the daily 16:00 Topic video and
+Sunday's 19:00 Week ahead video. Story videos use edge-tts and don't count.
+
+| Quota day ends | Videos (requests) | Total / 40 |
+|---|---|---|
+| Mon | Topic Sun (6), Week ahead Sun (5), Health (6), Earnings (6) | 23 |
+| Tue | Topic Mon (6), Market (7), Earnings (6), House view (up to 7) | 26 |
+| Wed | Topic Tue (6), Market (7), Earnings (6), Quote (6) | 25 |
+| Thu | Topic Wed (6), Market (7), Earnings (6), Concept (up to 6) | 25 |
+| Fri | Topic Thu (6), Market (7), Earnings (6), House view (up to 7) | 26 |
+| Sat | Topic Fri (6), Market weekly (7), Quote (6) | 19 |
+| Sun | Topic Sat (6), Proof (6) | 12 |
+
+Earnings is only the day's first preview video, and House view only runs on days a firm has
+a new outlook. The spare requests also cover clips the code rejects (it then retries on the
+next model, and the rejected request still counts), the market video's fallback of reading
+the whole script in one more request, and manual re-runs.
 
 If the quota runs out, the video is not posted (unless `VIDEO_ALLOW_SILENT=on`), and the
 next run tries again.
