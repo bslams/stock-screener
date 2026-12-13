@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12 22:08 UTC",
+  "generated_at": "2026-12-13 22:08 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -22,7 +22,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.1138,
+          "current": 12.735,
           "avg5": 10.7049
         },
         "pbv": {
@@ -414,7 +414,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.9209,
+          "current": 10.4951,
           "avg5": 11.607
         },
         "pbv": {
@@ -582,7 +582,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.011,
+          "current": 10.1508,
           "avg5": 41.3067
         },
         "pbv": {
@@ -918,7 +918,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.0536,
+          "current": 18.9422,
           "avg5": 10.1111
         },
         "pbv": {
@@ -1486,7 +1486,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.1138,
+          "current": 12.735,
           "avg5": 10.7049
         },
         "pbv": {
@@ -1878,7 +1878,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.9209,
+          "current": 10.4951,
           "avg5": 11.607
         },
         "pbv": {
@@ -2046,7 +2046,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.011,
+          "current": 10.1508,
           "avg5": 41.3067
         },
         "pbv": {
@@ -2382,7 +2382,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.0536,
+          "current": 18.9422,
           "avg5": 10.1111
         },
         "pbv": {
@@ -3060,7 +3060,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 5.2477,
+          "current": 5.547,
           "avg5": 22.2837
         },
         "pbv": {
@@ -3458,7 +3458,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.9266,
+          "current": 23.7921,
           "avg5": 23.6045
         },
         "pbv": {
@@ -4189,7 +4189,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.4992,
+          "current": 22.0261,
           "avg5": 1161.8453
         },
         "pbv": {
@@ -4357,7 +4357,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 37.1111,
+          "current": 36.4364,
           "avg5": 70.4361
         },
         "pbv": {
@@ -4525,7 +4525,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.113,
+          "current": 18.5485,
           "avg5": 69.4769
         },
         "pbv": {
@@ -5200,7 +5200,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 40.5896,
+          "current": 41.247,
           "avg5": 48.3911
         },
         "pbv": {
@@ -5483,7 +5483,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.325,
+          "current": 25.5072,
           "avg5": 15.4951
         },
         "pbv": {
@@ -5931,7 +5931,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.3939,
+          "current": 20.9207,
           "avg5": 57.9112
         },
         "pbv": {
@@ -6046,7 +6046,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.9416,
+          "current": 15.7789,
           "avg5": 16.5668
         },
         "pbv": {
@@ -6158,7 +6158,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.9175,
+          "current": 14.1472,
           "avg5": 23.0252
         },
         "pbv": {
@@ -6329,7 +6329,7 @@
       "dilution_date": "2026-06-30",
       "fundamentals": {
         "pe": {
-          "current": 4.7015,
+          "current": 4.5527,
           "avg5": 24.514
         },
         "pbv": {
@@ -7060,7 +7060,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 38.4157,
+          "current": 37.7337,
           "avg5": 58.3924
         },
         "pbv": {
@@ -7340,7 +7340,7 @@
       "dilution_date": "2025-12-31",
       "fundamentals": {
         "pe": {
-          "current": 99.9659,
+          "current": 106.6303,
           "avg5": null
         },
         "pbv": {
@@ -7396,7 +7396,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.7025,
+          "current": 14.9732,
           "avg5": 12.9617
         },
         "pbv": {
@@ -7508,7 +7508,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.5652,
+          "current": 21.6699,
           "avg5": 31.8461
         },
         "pbv": {
@@ -7564,7 +7564,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.8875,
+          "current": 16.218,
           "avg5": 23.1095
         },
         "pbv": {
@@ -7900,7 +7900,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.7404,
+          "current": 23.7251,
           "avg5": 26.1213
         },
         "pbv": {
@@ -8404,7 +8404,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.2111,
+          "current": 17.6202,
           "avg5": 23.4353
         },
         "pbv": {
@@ -8516,7 +8516,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.4712,
+          "current": 15.5931,
           "avg5": 32.9921
         },
         "pbv": {
@@ -8796,7 +8796,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 44.7368,
+          "current": 43.1159,
           "avg5": 114.9998
         },
         "pbv": {
@@ -8908,7 +8908,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 45.8952,
+          "current": 46.2886,
           "avg5": null
         },
         "pbv": {
@@ -9247,7 +9247,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 36.3675,
+          "current": 35.5118,
           "avg5": 32.8123
         },
         "pbv": {
@@ -9751,7 +9751,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.488,
+          "current": 21.1489,
           "avg5": 27.1875
         },
         "pbv": {
@@ -9863,7 +9863,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.9244,
+          "current": 21.2902,
           "avg5": 20.4938
         },
         "pbv": {
@@ -9919,7 +9919,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 39.4907,
+          "current": 42.492,
           "avg5": 25.7248
         },
         "pbv": {
@@ -10087,7 +10087,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.8438,
+          "current": 21.306,
           "avg5": 42.0967
         },
         "pbv": {
@@ -10199,7 +10199,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.3219,
+          "current": 18.2436,
           "avg5": 23.9076
         },
         "pbv": {
@@ -10591,7 +10591,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.3141,
+          "current": 20.4472,
           "avg5": 26.0454
         },
         "pbv": {
@@ -10610,7 +10610,7 @@
           "note": "neg. equity"
         },
         "roa": {
-          "current": 36.042,
+          "current": 33.8295,
           "avg5": 31.9767
         },
         "revenue": {
@@ -10618,18 +10618,18 @@
           "avg5": null
         },
         "net_profit": {
-          "current": null,
+          "current": 596523000.0,
           "avg5": 539313750.0
         },
         "fcf_yield": {
-          "current": null,
+          "current": 5.3575,
           "avg5": 3.6647
         },
         "next_earnings": "2027-02-22",
         "earnings_estimate": true,
         "years": 4,
         "negative_equity": true,
-        "statement_date": "2026-03-31",
+        "statement_date": "2026-06-30",
         "avg_period": "2022-12-31..2025-12-31",
         "split": null,
         "currency": "USD",
@@ -10706,7 +10706,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.5594,
+          "current": 19.5823,
           "avg5": 21.7266
         },
         "pbv": {
@@ -10933,7 +10933,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.927,
+          "current": 16.7855,
           "avg5": 23.7108
         },
         "pbv": {
@@ -10989,7 +10989,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.8466,
+          "current": 20.2027,
           "avg5": 40.2363
         },
         "pbv": {
@@ -11101,7 +11101,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.6632,
+          "current": 21.3366,
           "avg5": 40.5336
         },
         "pbv": {
@@ -11157,7 +11157,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.5067,
+          "current": 15.6977,
           "avg5": 16.7529
         },
         "pbv": {
@@ -11213,7 +11213,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 6.9872,
+          "current": 6.9455,
           "avg5": 7.0696
         },
         "pbv": {
@@ -11269,7 +11269,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.5377,
+          "current": 32.868,
           "avg5": 16.8625
         },
         "pbv": {
@@ -11437,7 +11437,7 @@
       "dilution_date": "2025-12-31",
       "fundamentals": {
         "pe": {
-          "current": null,
+          "current": 33.8034,
           "avg5": 36.9511
         },
         "pbv": {
@@ -11605,7 +11605,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.1506,
+          "current": 12.1323,
           "avg5": 12.2894
         },
         "pbv": {
@@ -11723,7 +11723,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.5019,
+          "current": 11.208,
           "avg5": 16.1854
         },
         "pbv": {
@@ -12003,7 +12003,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 49.651,
+          "current": 48.6904,
           "avg5": null
         },
         "pbv": {
@@ -12059,7 +12059,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.563,
+          "current": 18.4265,
           "avg5": 17.6077
         },
         "pbv": {
@@ -12286,7 +12286,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.5451,
+          "current": 10.3964,
           "avg5": 25.6131
         },
         "pbv": {
@@ -12622,7 +12622,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.0301,
+          "current": 17.2248,
           "avg5": 15.9442
         },
         "pbv": {
@@ -12678,7 +12678,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 3.3597,
+          "current": 3.3277,
           "avg5": 0.5586
         },
         "pbv": {
@@ -12734,7 +12734,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 6.4421,
+          "current": 6.4558,
           "avg5": 22.9585
         },
         "pbv": {
@@ -13129,7 +13129,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.0386,
+          "current": 32.3012,
           "avg5": 32.7864
         },
         "pbv": {
@@ -13297,7 +13297,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.1103,
+          "current": 10.8445,
           "avg5": 12.077
         },
         "pbv": {
@@ -13353,7 +13353,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.9553,
+          "current": 18.2096,
           "avg5": 23.612
         },
         "pbv": {
@@ -13748,7 +13748,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.258,
+          "current": 12.6524,
           "avg5": 31.5721
         },
         "pbv": {
@@ -13860,7 +13860,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.1684,
+          "current": 18.2164,
           "avg5": 20.5926
         },
         "pbv": {
@@ -14535,7 +14535,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.1735,
+          "current": 11.0606,
           "avg5": 12.4164
         },
         "pbv": {
@@ -14591,7 +14591,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 67.0773,
+          "current": 66.473,
           "avg5": 36.7396
         },
         "pbv": {
@@ -14647,7 +14647,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 40.5448,
+          "current": 40.2671,
           "avg5": 51.0723
         },
         "pbv": {
@@ -15095,7 +15095,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.0138,
+          "current": 32.8536,
           "avg5": 40.5816
         },
         "pbv": {
@@ -15151,7 +15151,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.3176,
+          "current": 13.5661,
           "avg5": 16.512
         },
         "pbv": {
@@ -15487,7 +15487,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 36.8162,
+          "current": 39.0808,
           "avg5": 37.1398
         },
         "pbv": {
@@ -15599,7 +15599,7 @@
       "dilution_date": "2026-06-30",
       "fundamentals": {
         "pe": {
-          "current": 10.0667,
+          "current": 10.1418,
           "avg5": 16.7465
         },
         "pbv": {
@@ -15655,7 +15655,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.2948,
+          "current": 30.8167,
           "avg5": 27.2629
         },
         "pbv": {
@@ -16047,7 +16047,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.3164,
+          "current": 20.4318,
           "avg5": 21.0589
         },
         "pbv": {
@@ -16103,7 +16103,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 66.9673,
+          "current": 65.6795,
           "avg5": 119.884
         },
         "pbv": {
@@ -16162,7 +16162,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 52.3327,
+          "current": 54.0898,
           "avg5": 50.2189
         },
         "pbv": {
@@ -16610,7 +16610,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.2956,
+          "current": 19.8269,
           "avg5": 21.1699
         },
         "pbv": {
@@ -16666,7 +16666,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 7.548,
+          "current": 7.6232,
           "avg5": 8.8982
         },
         "pbv": {
@@ -16722,7 +16722,7 @@
       "dilution_date": "2026-06-30",
       "fundamentals": {
         "pe": {
-          "current": 9.5808,
+          "current": 9.6033,
           "avg5": 7.7298
         },
         "pbv": {
@@ -16834,7 +16834,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.8264,
+          "current": 16.9307,
           "avg5": 19.1075
         },
         "pbv": {
@@ -16890,7 +16890,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.6709,
+          "current": 17.6032,
           "avg5": 23.787
         },
         "pbv": {
@@ -16946,7 +16946,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 28.5455,
+          "current": 28.9122,
           "avg5": 31.9437
         },
         "pbv": {
@@ -17229,7 +17229,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 9.8826,
+          "current": 9.8628,
           "avg5": 10.7432
         },
         "pbv": {
@@ -17341,7 +17341,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.0185,
+          "current": 12.494,
           "avg5": 11.9095
         },
         "pbv": {
@@ -17453,7 +17453,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 34.2207,
+          "current": 35.7826,
           "avg5": 39.1139
         },
         "pbv": {
@@ -17624,7 +17624,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.7631,
+          "current": 22.8856,
           "avg5": 13.8462
         },
         "pbv": {
@@ -17848,7 +17848,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 29.4351,
+          "current": 28.563,
           "avg5": 91.3122
         },
         "pbv": {
@@ -18184,7 +18184,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.0987,
+          "current": 12.1082,
           "avg5": 14.1307
         },
         "pbv": {
@@ -18240,7 +18240,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 45.6667,
+          "current": 45.1387,
           "avg5": 39.9915
         },
         "pbv": {
@@ -18272,6 +18272,62 @@
           "avg5": 2.5547
         },
         "next_earnings": "2027-02-18",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "DLR",
+      "name": "Digital Realty",
+      "sector": "Real Estate",
+      "peak": 200.15,
+      "peak_date": "2026-08-10",
+      "current": 162.65,
+      "drawdown_pct": 18.74,
+      "dilution_date": "2026-06-30",
+      "fundamentals": {
+        "pe": {
+          "current": 66.9342,
+          "avg5": 70.9333
+        },
+        "pbv": {
+          "current": 2.169,
+          "avg5": 2.261
+        },
+        "de": {
+          "current": 0.7359,
+          "avg5": 0.9302
+        },
+        "roe": {
+          "current": 3.2959,
+          "avg5": 3.9106
+        },
+        "roa": {
+          "current": 1.6392,
+          "avg5": 1.7601
+        },
+        "revenue": {
+          "current": 7080731136.0,
+          "avg5": null
+        },
+        "net_profit": {
+          "current": 926556000.0,
+          "avg5": 809400250.0
+        },
+        "fcf_yield": {
+          "current": 4.4222,
+          "avg5": 4.4519
+        },
+        "next_earnings": "2027-02-11",
         "earnings_estimate": true,
         "years": 4,
         "negative_equity": false,
@@ -18635,7 +18691,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 9.6397,
+          "current": 9.6837,
           "avg5": 14.0109
         },
         "pbv": {
@@ -18748,11 +18804,11 @@
       "fundamentals": {
         "pe": {
           "current": 22.9598,
-          "avg5": 32.6952
+          "avg5": 32.6941
         },
         "pbv": {
           "current": 6.944,
-          "avg5": 10.5006
+          "avg5": 10.5003
         },
         "de": {
           "current": 0.1216,
@@ -18776,7 +18832,7 @@
         },
         "fcf_yield": {
           "current": 1.8351,
-          "avg5": 2.2049
+          "avg5": 2.205
         },
         "next_earnings": "2027-01-27",
         "earnings_estimate": true,
@@ -18803,7 +18859,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 28.7786,
+          "current": 27.8186,
           "avg5": 28.1977
         },
         "pbv": {
@@ -18859,7 +18915,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.5,
+          "current": 14.4216,
           "avg5": 25.7724
         },
         "pbv": {
@@ -18971,7 +19027,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.7953,
+          "current": 17.9247,
           "avg5": 15.7751
         },
         "pbv": {
@@ -19083,7 +19139,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.865,
+          "current": 30.9264,
           "avg5": 27.3728
         },
         "pbv": {
@@ -19195,7 +19251,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.7887,
+          "current": 13.2436,
           "avg5": 7.5
         },
         "pbv": {
@@ -19534,7 +19590,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.7114,
+          "current": 18.6269,
           "avg5": 22.1575
         },
         "pbv": {
@@ -19926,7 +19982,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.5506,
+          "current": 14.572,
           "avg5": 15.6139
         },
         "pbv": {
@@ -20265,7 +20321,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 29.2353,
+          "current": 28.0732,
           "avg5": 25.5337
         },
         "pbv": {
@@ -20548,7 +20604,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.3667,
+          "current": 20.1494,
           "avg5": 18.81
         },
         "pbv": {
@@ -20660,7 +20716,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.7846,
+          "current": 20.9517,
           "avg5": 20.5993
         },
         "pbv": {
@@ -20716,7 +20772,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 26.1985,
+          "current": 27.1498,
           "avg5": 21.2891
         },
         "pbv": {
@@ -20775,7 +20831,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 118.3092,
+          "current": 120.6913,
           "avg5": 277.1004
         },
         "pbv": {
@@ -20943,7 +20999,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.4477,
+          "current": 11.5974,
           "avg5": 19.0188
         },
         "pbv": {
@@ -20999,7 +21055,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.5648,
+          "current": 19.3804,
           "avg5": 20.0694
         },
         "pbv": {
@@ -21055,7 +21111,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.0611,
+          "current": 24.5628,
           "avg5": 14.0299
         },
         "pbv": {
@@ -21111,7 +21167,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.1974,
+          "current": 22.4666,
           "avg5": 19.648
         },
         "pbv": {
@@ -21167,7 +21223,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.2275,
+          "current": 25.1974,
           "avg5": 24.6256
         },
         "pbv": {
@@ -21559,7 +21615,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.1304,
+          "current": 26.7082,
           "avg5": 23.1033
         },
         "pbv": {
@@ -21615,7 +21671,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.0961,
+          "current": 23.4507,
           "avg5": 22.133
         },
         "pbv": {
@@ -21839,7 +21895,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 33.2691,
+          "current": 34.0959,
           "avg5": 36.3252
         },
         "pbv": {
@@ -22007,7 +22063,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 28.5966,
+          "current": 30.6445,
           "avg5": 39.8759
         },
         "pbv": {
@@ -22399,7 +22455,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 54.2665,
+          "current": 56.5719,
           "avg5": 39.3669
         },
         "pbv": {
@@ -22511,7 +22567,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 59.2078,
+          "current": 60.0737,
           "avg5": 83.6929
         },
         "pbv": {
@@ -22567,7 +22623,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.292,
+          "current": 11.2197,
           "avg5": 13.1823
         },
         "pbv": {
@@ -22623,7 +22679,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 24.1491,
+          "current": 23.4898,
           "avg5": 39.4654
         },
         "pbv": {
@@ -23074,7 +23130,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 335.15,
+          "current": 319.1905,
           "avg5": null
         },
         "pbv": {
@@ -23162,62 +23218,6 @@
           "avg5": 3.7351
         },
         "next_earnings": "2027-02-02",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
-      "symbol": "DLR",
-      "name": "Digital Realty",
-      "sector": "Real Estate",
-      "peak": 180.7,
-      "peak_date": "2026-10-26",
-      "current": 162.65,
-      "drawdown_pct": 9.99,
-      "dilution_date": "2026-09-30",
-      "fundamentals": {
-        "pe": {
-          "current": 66.9342,
-          "avg5": 70.9333
-        },
-        "pbv": {
-          "current": 2.169,
-          "avg5": 2.261
-        },
-        "de": {
-          "current": 0.7359,
-          "avg5": 0.9302
-        },
-        "roe": {
-          "current": 3.2959,
-          "avg5": 3.9106
-        },
-        "roa": {
-          "current": 1.6392,
-          "avg5": 1.7601
-        },
-        "revenue": {
-          "current": 7080731136.0,
-          "avg5": null
-        },
-        "net_profit": {
-          "current": 926556000.0,
-          "avg5": 809400250.0
-        },
-        "fcf_yield": {
-          "current": 4.4222,
-          "avg5": 4.4519
-        },
-        "next_earnings": "2027-02-11",
         "earnings_estimate": true,
         "years": 4,
         "negative_equity": false,
@@ -23578,7 +23578,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.1927,
+          "current": 24.8051,
           "avg5": 18.7816
         },
         "pbv": {
@@ -24194,7 +24194,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.1782,
+          "current": 16.0338,
           "avg5": 12.3585
         },
         "pbv": {
@@ -24810,7 +24810,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 33.1787,
+          "current": 33.4481,
           "avg5": 33.2711
         },
         "pbv": {
@@ -24978,7 +24978,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.3557,
+          "current": 23.0943,
           "avg5": 20.3688
         },
         "pbv": {
@@ -25146,7 +25146,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 9.9837,
+          "current": 9.989,
           "avg5": 12.7665
         },
         "pbv": {
@@ -25314,7 +25314,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.4862,
+          "current": 12.6998,
           "avg5": 12.7711
         },
         "pbv": {
@@ -25706,7 +25706,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.9094,
+          "current": 21.6544,
           "avg5": 20.5991
         },
         "pbv": {
@@ -26328,7 +26328,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.5308,
+          "current": 18.4092,
           "avg5": 9.9514
         },
         "pbv": {
@@ -26496,7 +26496,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.9936,
+          "current": 14.7427,
           "avg5": 12.3502
         },
         "pbv": {
@@ -26552,7 +26552,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.6185,
+          "current": 23.7479,
           "avg5": 21.8571
         },
         "pbv": {
@@ -26664,7 +26664,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 29.2847,
+          "current": 30.049,
           "avg5": 25.1565
         },
         "pbv": {
@@ -26832,7 +26832,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.4447,
+          "current": 13.1646,
           "avg5": 11.3679
         },
         "pbv": {
@@ -27056,7 +27056,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.9397,
+          "current": 22.5165,
           "avg5": 20.1961
         },
         "pbv": {
@@ -27112,7 +27112,7 @@
       "dilution_date": "2026-02-28",
       "fundamentals": {
         "pe": {
-          "current": 12.9211,
+          "current": 12.978,
           "avg5": 14.813
         },
         "pbv": {
@@ -27448,7 +27448,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 36.2381,
+          "current": 35.8953,
           "avg5": 33.2233
         },
         "pbv": {
@@ -27560,7 +27560,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.2496,
+          "current": 17.7124,
           "avg5": 30.99
         },
         "pbv": {
@@ -28014,7 +28014,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.2713,
+          "current": 29.5427,
           "avg5": 23.9219
         },
         "pbv": {
@@ -28126,7 +28126,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.153,
+          "current": 23.4446,
           "avg5": 20.2523
         },
         "pbv": {
@@ -28182,7 +28182,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.3871,
+          "current": 16.3283,
           "avg5": 18.894
         },
         "pbv": {
@@ -28350,7 +28350,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.518,
+          "current": 27.9052,
           "avg5": 21.2802
         },
         "pbv": {
@@ -28689,7 +28689,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 44.3519,
+          "current": 44.002,
           "avg5": 41.3116
         },
         "pbv": {
@@ -29087,7 +29087,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 42.7219,
+          "current": 41.657,
           "avg5": 26.242
         },
         "pbv": {
@@ -29258,7 +29258,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 34.4982,
+          "current": 34.6065,
           "avg5": 34.9217
         },
         "pbv": {
@@ -29482,7 +29482,7 @@
       "dilution_date": "2026-06-30",
       "fundamentals": {
         "pe": {
-          "current": 37.4856,
+          "current": 36.6056,
           "avg5": 55.4433
         },
         "pbv": {
@@ -29594,7 +29594,7 @@
       "dilution_date": "2026-09-30",
       "fundamentals": {
         "pe": {
-          "current": 42.1805,
+          "current": 41.8657,
           "avg5": 25.0188
         },
         "pbv": {
@@ -29706,7 +29706,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.6285,
+          "current": 13.6176,
           "avg5": 25.4534
         },
         "pbv": {
@@ -29755,7 +29755,7 @@
       }
     }
   ],
-  "previous_generated_at": "2026-12-11 22:08 UTC",
+  "previous_generated_at": "2026-12-12 22:08 UTC",
   "previous_matches": [
     "AIG",
     "SKYD",
