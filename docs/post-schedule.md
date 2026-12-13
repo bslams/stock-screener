@@ -74,8 +74,8 @@ Every video has a Gemini TTS voice-over.
    time in winter, 11:00 in summer).
 8. **Proof by numbers, long video:** the Sunday study as a 4-8 minute video on YouTube and as a
    Facebook Page video, with a Threads post and its link, and a vertical teaser of up to 59
-   seconds as a YouTube Short, a Reel and on TikTok (on by default: `short,reel,tiktok` in
-   `PROOF_LONG_DESTINATIONS`). The voice is edge-tts. The last step of `proof_post.yml`, after the
+   seconds as a YouTube Short, a Reel and on TikTok (off by default: `PROOF_LONG_DESTINATIONS` is
+   `youtube,facebook`; add `threads`, `short`, `reel`, `tiktok` to turn them on). The voice is edge-tts. The last step of `proof_post.yml`, after the
    post and the short video (no schedule of its own).
    YouTube quota from Saturday 15:00 to Sunday 15:00: Saturday's topic Short, the proof Short,
    this video and its teaser, and the weekly recap video and its Short: 9,600 units, no room for a

@@ -2,8 +2,8 @@
 posted on Sunday 08:30) told as a 4-8 minute video in Thai (1920x1080), posted to YouTube's
 main Videos tab (not Shorts) and as a normal video of the Facebook Page, then a Threads post
 with its link and the thumbnail, and a vertical teaser (Short, Reel, TikTok: the opening, then "watch the
-full clip"). PROOF_LONG_DESTINATIONS picks them (all by default; leave out short / reel / tiktok for no
-teaser).
+full clip"). PROOF_LONG_DESTINATIONS picks them (youtube,facebook by default; add threads / short /
+reel / tiktok for the Threads post and the teaser).
 
 Run by .github/workflows/proof_post.yml on Sunday 08:30 Thai time, after the proof post and its
 short video (output "long" runs it alone). The study is the one

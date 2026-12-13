@@ -261,10 +261,10 @@ LONG_TEASER_SECONDS = _get_int("LONG_TEASER_SECONDS", 59)
 # .github/workflows/proof_post.yml, Sunday 08:30): the Sunday proof study told as a 4-8 minute 1920x1080 video
 # on YouTube (Videos tab, category Education) and as a Facebook Page video, then a Threads post
 # with its link, and a vertical teaser (DESTINATIONS: youtube, facebook, threads, short, reel, tiktok;
-# leave out short / reel / tiktok for no teaser). The voice is edge-tts (STORY_VOICE), not Gemini TTS.
+# default youtube,facebook: no Threads post and no teaser). The voice is edge-tts (STORY_VOICE), not Gemini TTS.
 # SERIES: on the date line of its texts (the stats report sorts them by it).
 PROOF_LONG_SERIES = _get("PROOF_LONG_SERIES", "พิสูจน์ด้วยตัวเลข ฉบับเต็ม")   # "proof by numbers, full version"
-PROOF_LONG_DESTINATIONS = _get("PROOF_LONG_DESTINATIONS", "youtube,facebook,threads,short,reel,tiktok")
+PROOF_LONG_DESTINATIONS = _get("PROOF_LONG_DESTINATIONS", "youtube,facebook")
 PROOF_LONG_MIN_SECONDS = _get_int("PROOF_LONG_MIN_SECONDS", 180)
 PROOF_LONG_MAX_SECONDS = _get_int("PROOF_LONG_MAX_SECONDS", 540)
 PROOF_LONG_LETTERS = _get_int("PROOF_LONG_LETTERS", 4000)

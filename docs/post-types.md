@@ -203,7 +203,7 @@ chapter timestamps, then a Threads post with the link and the thumbnail.
   Saturday's topic Short, the proof Short, this video and its teaser, and the weekly recap video
   with its Short. That leaves no room for a rerun; a `PROOF_LONG_DESTINATIONS` variable without
   `short` takes the Short out.
-- **Settings:** `PROOF_LONG_DESTINATIONS` (youtube, facebook, threads, short, reel, tiktok), `PROOF_LONG_MIN_SECONDS`
+- **Settings:** `PROOF_LONG_DESTINATIONS` (youtube, facebook; also threads, short, reel, tiktok), `PROOF_LONG_MIN_SECONDS`
   / `PROOF_LONG_MAX_SECONDS` (180 / 540), `PROOF_LONG_LETTERS` (4000), `PROOF_LONG_PRIVACY`,
   `PROOF_LONG_TAGS`, `PROOF_LONG_SERIES`. No schedule of its own: `proof_post.yml` runs it; its
   `output` input `long` makes only the long video.
