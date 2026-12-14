@@ -37,28 +37,33 @@ Thailand time.
 
 ## Summary
 
-| Post | When | Video | Long video | Workflow | Code |
-|---|---|:---:|:---:|---|---|
-| [World news](#world-news) | Daily 07:30 | | | `fb_post.yml` | `jobs/fb_post.py` |
-| [World market summary](#world-market-summary) | Daily 08:00 (once per US session) | 🎬 | | `market_post.yml` | `jobs/market_post.py` |
-| [US market health check](#us-market-health-check) | Mon 08:00 | 🎬 | | `health_post.yml` | `jobs/health_post.py` |
-| [S&P 500 movers](#sp-500-movers) | Daily 08:30 (once per US session) | | | `movers_post.yml` | `jobs/movers_post.py` |
-| [Proof by numbers](#proof-by-numbers) | Sun 08:30 | 🎬 | | `proof_post.yml` | `jobs/proof_post.py` |
-| [Proof by numbers, long version](#proof-by-numbers-long-version) | Sun 08:30, after the post | | 📺 | `proof_post.yml` | `jobs/proof_long_video.py` |
-| [Earnings preview](#earnings-preview) | Mon–Fri, hourly 09:00–15:00 | 🎬 | | `earnings_post.yml` | `jobs/earnings_post.py` |
-| [Thai stock market news](#thai-stock-market-news) | Mon–Fri 09:30 | | | `th_post.yml` | `jobs/fb_post.py --region th` |
-| [Story videos](#story-videos) | Mon / Wed / Sat 11:30 | 🎬 | 📺 | `story_post.yml` | `jobs/story_video.py` |
-| [House view](#house-view) | Tue, Fri 11:45 | 🎬 | | `house_view_post.yml` | `jobs/house_view_post.py` |
-| [House view roundup](#house-view-roundup) | Fri 11:45, after the post, about monthly | | 📺 | `house_view_post.yml` | `jobs/house_view_roundup.py` |
-| [Investor quote](#investor-quote) | Wed, Sat 11:45 | 🎬 | | `quote_post.yml` | `jobs/quote_post.py` |
-| [Investing concept](#investing-concept) | Thu 11:45 | 🎬 | 📺 | `concept_post.yml` | `jobs/concept_post.py` |
-| [Weekly recap video](#weekly-recap-video) | Sun 12:15 | 🎬 | 📺 | `weekly_video.yml` | `jobs/weekly_video.py` |
-| [Topic of the day](#topic-of-the-day) | Daily 16:00 | 🎬 | | `topic_post.yml` | `jobs/topic_post.py` |
-| [Asia + Europe news](#asia--europe-news) | Daily 17:30 | | | `asia_post.yml` | `jobs/fb_post.py --region asia` |
-| [Tonight watchlist](#tonight-watchlist) | Mon–Fri 19:00 | | | `tonight_post.yml` | `jobs/tonight_post.py` |
-| [Week ahead](#week-ahead) | Sun 19:00 | 🎬 | | `outlook_post.yml` | `jobs/outlook_post.py` |
-| [One stock](#one-stock-on-demand) | On demand | | | `stock_post.yml` | `jobs/stock_post.py` |
-| [Ask a question](#ask-a-question-on-demand) | On demand | | | `ask_post.yml` | `jobs/ask_post.py` |
+**Text post:** *FB + Threads* is a written post on the Facebook Page (with its card) and a thread
+on Threads. *Threads only* means no written post on the Page, only the video (its description is
+the text); Threads gets the insight thread (*thread*) or one post with the video's link and
+thumbnail (*link*).
+
+| Post | When | Text post | Video | Long video | Workflow | Code |
+|---|---|---|:---:|:---:|---|---|
+| [World news](#world-news) | Daily 07:30 | FB + Threads | | | `fb_post.yml` | `jobs/fb_post.py` |
+| [World market summary](#world-market-summary) | Daily 08:00 (once per US session) | FB + Threads | 🎬 | | `market_post.yml` | `jobs/market_post.py` |
+| [US market health check](#us-market-health-check) | Mon 08:00 | FB + Threads | 🎬 | | `health_post.yml` | `jobs/health_post.py` |
+| [S&P 500 movers](#sp-500-movers) | Daily 08:30 (once per US session) | FB + Threads | | | `movers_post.yml` | `jobs/movers_post.py` |
+| [Proof by numbers](#proof-by-numbers) | Sun 08:30 | FB + Threads | 🎬 | | `proof_post.yml` | `jobs/proof_post.py` |
+| [Proof by numbers, long version](#proof-by-numbers-long-version) | Sun 08:30, after the post | Threads only (link) | | 📺 | `proof_post.yml` | `jobs/proof_long_video.py` |
+| [Earnings preview](#earnings-preview) | Mon–Fri, hourly 09:00–15:00 | FB + Threads | 🎬 | | `earnings_post.yml` | `jobs/earnings_post.py` |
+| [Thai stock market news](#thai-stock-market-news) | Mon–Fri 09:30 | FB + Threads | | | `th_post.yml` | `jobs/fb_post.py --region th` |
+| [Story videos](#story-videos) | Mon / Wed / Sat 11:30 | Threads only (thread) | 🎬 | 📺 | `story_post.yml` | `jobs/story_video.py` |
+| [House view](#house-view) | Tue, Fri 11:45 | FB + Threads | 🎬 | | `house_view_post.yml` | `jobs/house_view_post.py` |
+| [House view roundup](#house-view-roundup) | Fri 11:45, after the post, about monthly | Threads only (link) | | 📺 | `house_view_post.yml` | `jobs/house_view_roundup.py` |
+| [Investor quote](#investor-quote) | Wed, Sat 11:45 | FB + Threads | 🎬 | | `quote_post.yml` | `jobs/quote_post.py` |
+| [Investing concept](#investing-concept) | Thu 11:45 | FB + Threads | 🎬 | 📺 | `concept_post.yml` | `jobs/concept_post.py` |
+| [Weekly recap video](#weekly-recap-video) | Sun 12:15 | Threads only (link) | 🎬 | 📺 | `weekly_video.yml` | `jobs/weekly_video.py` |
+| [Topic of the day](#topic-of-the-day) | Daily 16:00 | FB + Threads | 🎬 | | `topic_post.yml` | `jobs/topic_post.py` |
+| [Asia + Europe news](#asia--europe-news) | Daily 17:30 | FB + Threads | | | `asia_post.yml` | `jobs/fb_post.py --region asia` |
+| [Tonight watchlist](#tonight-watchlist) | Mon–Fri 19:00 | FB + Threads | | | `tonight_post.yml` | `jobs/tonight_post.py` |
+| [Week ahead](#week-ahead) | Sun 19:00 | FB + Threads | 🎬 | | `outlook_post.yml` | `jobs/outlook_post.py` |
+| [One stock](#one-stock-on-demand) | On demand | FB + Threads | | | `stock_post.yml` | `jobs/stock_post.py` |
+| [Ask a question](#ask-a-question-on-demand) | On demand | FB + Threads | | | `ask_post.yml` | `jobs/ask_post.py` |
 
 ---
 
