@@ -1083,7 +1083,7 @@ def _news_numbers(topic: Dict, articles: List[Dict], source: Dict):
     # a Thai short year may be written in full, a Thai amount in figures
     return (_numbers(news) | _clock_forms(news) | {"25" + y for y in _TH_YEAR.findall(news)}
             | _thai_amounts(news),
-            {n for n in _numbers(_CLOCK.sub(" ", source["excerpt"])) if len(n) > 1})
+            {n for n in _numbers(_CLOCK.sub(" ", source.get("must_from") or source["excerpt"])) if len(n) > 1})
 
 
 # a Thai amount: "8 แสน" (800,000), "1.5 หมื่น" (15,000), "6 แสนล้าน", "1.41 ล้าน"
@@ -1271,6 +1271,8 @@ def _full_source(source: Dict, articles: List[Dict]) -> None:
         return
     full = _TICKER.sub("", _body(art)).strip()
     if len(full) > len(source["excerpt"]):
+        # a whole page may carry stray numbers (tickers, sidebars): only the opening's are a must
+        source["must_from"] = source["excerpt"]
         source["excerpt"] = full
         print("[topic_post] alert: translating the whole article ({} words)".format(len(full.split())))
 
