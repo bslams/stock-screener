@@ -868,6 +868,10 @@ _OPENER = re.compile(
     r"\b(?:newsletter|sign up|subscribe)\b)")
 
 
+# a price-ticker widget scraped with the text: "(BTCBTC-6.73%)", "(AAPL+1.2%)"
+_TICKER = re.compile(r"\s*\(\s*[A-Z]{2,12}\s*[+\-\u2212\u25b2\u25bc]?\s*\d[\d.,]*%\s*\)")
+
+
 def _excerpt(text: str, starts=None, goes_on=None) -> str:
     """The text's first 2-3 whole sentences (about 50-80 words), without a dateline
     ("NEW YORK, Nov 28 (Reuters) -") or a newsletter's greeting ("Hello, this is ...
@@ -877,7 +881,7 @@ def _excerpt(text: str, starts=None, goes_on=None) -> str:
     text: its opening by length (_thai_excerpt)."""
     if ai.is_thai(text):
         return _thai_excerpt(text)
-    text = _DATELINE.sub("", re.sub(r"\s+", " ", text or "").strip())
+    text = _DATELINE.sub("", _TICKER.sub("", re.sub(r"\s+", " ", text or "")).strip())
     parts = []
     for p in _SENTENCE_END.split(text):
         if parts and _ABBREV.search(parts[-1]):  # "U.S." / "Nov." doesn't end a sentence
