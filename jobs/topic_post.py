@@ -52,8 +52,8 @@ then a recent topic) and is posted unless the same article is in a recent post.
   - --kind person: a story about a person (a death, illness, retirement, new CEO,
     arrest...). The analysis is their path and what they built, what comes next
     and the impact on investors (no upside / risk), in a respectful tone.
-  - --alert: a short breaking alert instead, labelled "🚨 ข่าวด่วน": the translated
-    headline and opening, the source and a card image, no key points, analysis or
+  - --alert: a breaking alert instead, labelled "🚨 ข่าวด่วน": the translated
+    headline and, with --url, the whole article (with --topic its opening), the source and a card image, no key points, analysis or
     video. Like any topic post it then counts as a recent topic, so a full post of
     the same article later needs --force.
   - the workflow's "video" input also tells it as a video (jobs/topic_video.py
@@ -1264,6 +1264,17 @@ def _ask_alert(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict
     return None
 
 
+def _full_source(source: Dict, articles: List[Dict]) -> None:
+    """With a link, the alert translates the whole article, not only its opening."""
+    art = next((a for a in articles if source.get("plain") and a["link"] == source.get("link")), None)
+    if not art:
+        return
+    full = _TICKER.sub("", _body(art)).strip()
+    if len(full) > len(source["excerpt"]):
+        source["excerpt"] = full
+        print("[topic_post] alert: translating the whole article ({} words)".format(len(full.split())))
+
+
 def build_alert(got: Dict, source: Dict) -> Dict:
     """The breaking alert: the translated headline and opening, the source, no
     analysis. Its "original news" line makes it a recent topic like any topic post."""
@@ -1510,6 +1521,7 @@ def main(argv=None) -> int:
         return 0
 
     if args.alert:
+        _full_source(source, articles)
         got = _ask_alert(topic, articles, source)
     else:
         got = _ask_ai(topic, articles, source, picked=on_demand, kind=args.kind)

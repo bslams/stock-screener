@@ -17,8 +17,8 @@ on:
   # post: the 16:00 post still goes up (about another topic). "kind" person suits a
   # story about a person (their path / what comes next / impact instead of upside /
   # risk); "video" also tells it as a video (its own repeat line: the day's video
-  # still goes up); "alert" posts a short breaking alert instead (🚨 ข่าวด่วน: the
-  # translated headline and opening, the source; no analysis, no video).
+  # still goes up); "alert" posts a breaking alert instead (🚨 ข่าวด่วน: the
+  # translated headline and, with a url, the whole article; the source; no analysis, no video).
   # The day's post (an on-demand one with "video") is then told as a ~60 s story video, facts
   # only (jobs/topic_video.py): a Facebook Reel and Story, and TikTok. What goes on
   # Facebook: the "output" input, else the repository variable TOPIC_OUTPUT (all /
@@ -52,7 +52,7 @@ on:
         required: false
         default: news
       alert:
-        description: "On demand: a short breaking alert (🚨 ข่าวด่วน: the translated headline and opening, the source), no analysis and no video"
+        description: "On demand: a breaking alert (🚨 ข่าวด่วน: the translated headline and, with a url, the whole article; the source), no analysis and no video"
         type: boolean
         required: false
         default: false
