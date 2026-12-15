@@ -1542,8 +1542,10 @@ def main(argv=None) -> int:
     if not got:
         print("[topic_post] the AI gave no usable post; nothing posted")
         return 1
-    if args.alert:   # no video: its facts aren't saved
+    if args.alert:   # the video (with "video" ticked) tells the headline and what happened
         post, image = build_alert(got, source), alert_card(got, source)
+        if args.save_parts:
+            save_parts(args.save_parts, got, source, on_demand)
     else:
         post = build_post(got, source, picked=on_demand)
         if args.save_parts:

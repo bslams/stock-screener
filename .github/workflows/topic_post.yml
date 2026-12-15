@@ -52,7 +52,7 @@ on:
         required: false
         default: news
       alert:
-        description: "On demand: a breaking alert (🚨 ข่าวด่วน: the translated headline and, with a url, the whole article; the source), no analysis and no video"
+        description: "On demand: a breaking alert (🚨 ข่าวด่วน: the translated headline and, with a url, the whole article; the source), no analysis; a video only with \"video\" ticked"
         type: boolean
         required: false
         default: false
@@ -138,7 +138,7 @@ jobs:
       # the "video" input (then always the Reel, Story and TikTok). Where the day's video
       # goes follows the output (post: no video).
       - name: Make the story video and post it (Reel, Story, TikTok, YouTube)
-        if: ${{ !cancelled() && !inputs.alert && ((inputs.url == '' && inputs.topic == '') || inputs.video) }}
+        if: ${{ !cancelled() && (inputs.video || (!inputs.alert && inputs.url == '' && inputs.topic == '')) }}
         env:
           TOPIC_OUTPUT: ${{ (inputs.output && inputs.output != 'default') && inputs.output || vars.TOPIC_OUTPUT }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
