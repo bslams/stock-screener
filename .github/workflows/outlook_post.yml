@@ -81,7 +81,8 @@ jobs:
           AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
           OUTLOOK_SERIES: ${{ vars.OUTLOOK_SERIES }}
           OUTLOOK_TAGS: ${{ vars.OUTLOOK_TAGS }}
-          OUTLOOK_THREADS_TOPIC: ${{ vars.OUTLOOK_THREADS_TOPIC }}
+          # Threads topic tag: always "investing", not the house/series name
+          OUTLOOK_THREADS_TOPIC: การลงทุน
           OUTLOOK_EVENTS: ${{ vars.OUTLOOK_EVENTS }}
           OUTLOOK_EARNINGS: ${{ vars.OUTLOOK_EARNINGS }}
           # passed through the environment, not pasted into the command
