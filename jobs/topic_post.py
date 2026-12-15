@@ -361,8 +361,8 @@ def topics(heads: List[Dict]) -> List[Dict]:
     return out
 
 
-OUTPUTS = ("all", "post", "reel", "story", "reel_story", "reel_story_tiktok_youtube")   # what the day's post is
-VIDEO_ONLY = ("reel", "story", "reel_story", "reel_story_tiktok_youtube")                 # ... without the text post
+OUTPUTS = ("all", "post", "reel", "story", "reel_story")   # what the day's post is on Facebook
+VIDEO_ONLY = ("reel", "story", "reel_story")                 # ... without the text post
 RECENT_KEY = "stock-screener:topic-recent"   # the original headlines of recent video-only topics
 
 
