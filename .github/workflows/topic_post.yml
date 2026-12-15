@@ -62,9 +62,9 @@ on:
         required: false
         default: false
       output:
-        description: "The day's post on Facebook: all = post + Reel + Story, post = the post only (card image + text), reel / story / reel_story = the video only, reel_story_youtube = Reel + Story + YouTube only (no TikTok; on-demand videos too) (default: the TOPIC_OUTPUT variable, else all). Threads always gets the post."
+        description: "The day's post on Facebook: all = post + Reel + Story, post = the post only (card image + text), reel / story / reel_story = the video only, reel_story_tiktok_youtube = Reel + Story + TikTok + YouTube only (on-demand videos too) (default: the TOPIC_OUTPUT variable, else all). Threads always gets the post."
         type: choice
-        options: [default, all, post, reel, story, reel_story, reel_story_youtube]
+        options: [default, all, post, reel, story, reel_story, reel_story_tiktok_youtube]
         required: false
         default: default
       allow_silent:
@@ -179,7 +179,7 @@ jobs:
           python -m jobs.topic_video \
             --parts "$RUNNER_TEMP/topic_parts.json" \
             --out "$RUNNER_TEMP/video/topic.mp4" \
-            ${{ inputs.output == 'reel_story_youtube' && '--output reel_story_youtube' || '' }} \
+            ${{ inputs.output == 'reel_story_tiktok_youtube' && '--output reel_story_tiktok_youtube' || '' }} \
             ${{ (inputs.url != '' || inputs.topic != '') && '--on-demand' || '' }} \
             ${{ (inputs.allow_silent || vars.VIDEO_ALLOW_SILENT == 'on') && '--allow-silent' || '' }} \
             ${{ inputs.dry_run && '--dry-run' || '' }} \
