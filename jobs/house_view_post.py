@@ -144,7 +144,8 @@ Figures: {figures} of the document's key forecasts stated as numbers (growth, in
 earnings, commodities), most important first; none the text doesn't give. Calls: {least} to {most}, each about
 something different (stocks, bonds, rates, inflation, growth, regions, sectors, currencies, commodities),
 most important first; only the firm's own views, not those of others it quotes. Positioning: 0 to {position},
-only when the firm gives allocation views. Risks: 2 to {risks}.
+only when the firm gives allocation views. Risks: 2 to {risks}. Wording: write "downside risks" as
+"ความเสี่ยงด้านลบ" (or "ความเสี่ยงที่จะแย่กว่าคาด") and "upside risks" as "ความเสี่ยงด้านบวก", never "ความเสี่ยงด้านต่ำ".
 Copy "quote" and every "evidence" character for character from the text: they are checked against it, and
 a changed, added or missing word drops the item. Numbers: in the Thai texts use only numbers that are in
 the evidence sentences, copied exactly (same rounding, same sign); years as the text writes them (e.g. 2027),
