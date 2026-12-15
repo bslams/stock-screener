@@ -24,6 +24,7 @@ Usage:
     python -m jobs.results_post --ticker CRM --dry-run    # this company (it reported in the last 7 days)
 """
 import argparse
+import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -73,6 +74,30 @@ def day_list(now: datetime, hours: int) -> Optional[List[Dict]]:
         WHO, len(out), "y" if len(out) == 1 else "ies", config.EARNINGS_MIN_CAP, hours,
         ", ".join("{} ({})".format(r["symbol"], r["date"]) for r in out) or "none"))
     return out
+
+
+def ticker_row(ticker: str, now: datetime) -> Optional[Dict]:
+    """A day_list row of this company when it reported in the last TICKER_DAYS days, else None."""
+    sym = ticker.strip().upper()
+    if not re.fullmatch(r"[A-Z0-9][A-Z0-9.\-=^]{0,14}", sym):
+        print("[{}] not a ticker: {!r}".format(WHO, ticker))
+        return None
+    q = ep._quotes([sym]).get(sym) or {}
+    ts = q.get("earningsTimestamp")
+    at = datetime.fromtimestamp(ts, timezone.utc) if isinstance(ts, (int, float)) else None
+    if not at or not now - timedelta(days=TICKER_DAYS) <= at <= now:
+        print("[{}] {}: no report in the last {} days (Yahoo: {})".format(WHO, sym, TICKER_DAYS, at))
+        return None
+    return {"symbol": sym, "name": q.get("longName") or sym, "cap": q.get("marketCap") or 0,
+            "at": at, "date": _us_day(at), "quote": q}
+
+
+def _tell_video(sym: str) -> None:
+    """The workflow's video step makes this company's video (GITHUB_OUTPUT)."""
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write("video={}\n".format(sym))
 
 
 def reported_quarter(sym: str, day) -> Optional[object]:
@@ -126,9 +151,11 @@ def post_next(rows: List[Dict], args) -> int:
         print("[{}] {} written by {} | image: {}".format(WHO, sym, post["model"] or "no AI", post["image"] or "none"))
         if args.dry_run:
             fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")
+            _tell_video(sym)
             return 0
-        return 1 if fb_post.publish(todo, post["facebook"], post["threads"], post["model"],
-                                    image=post["image"]) or failed else 0
+        bad = fb_post.publish(todo, post["facebook"], post["threads"], post["model"], image=post["image"])
+        _tell_video(sym)
+        return 1 if bad or failed else 0
     print("[{}] nothing to post ({} up, {} not in Yahoo's record yet)".format(WHO, up, waiting))
     return 1 if tried else 0   # 1: a company was ready, but no post could be made
 
@@ -144,18 +171,10 @@ def main(argv=None) -> int:
 
     now = datetime.now(timezone.utc)
     if args.ticker:
-        sym = args.ticker.strip().upper()
-        if not re.fullmatch(r"[A-Z0-9][A-Z0-9.\-=^]{0,14}", sym):
-            print("[{}] not a ticker: {!r}".format(WHO, args.ticker))
+        row = ticker_row(args.ticker, now)
+        if not row:
             return 1
-        q = ep._quotes([sym]).get(sym) or {}
-        ts = q.get("earningsTimestamp")
-        at = datetime.fromtimestamp(ts, timezone.utc) if isinstance(ts, (int, float)) else None
-        if not at or not now - timedelta(days=TICKER_DAYS) <= at <= now:
-            print("[{}] {}: no report in the last {} days (Yahoo: {})".format(WHO, sym, TICKER_DAYS, at))
-            return 1
-        rows = [{"symbol": sym, "name": q.get("longName") or sym, "cap": q.get("marketCap") or 0,
-                 "at": at, "date": _us_day(at), "quote": q}]
+        rows = [row]
     else:
         rows = day_list(now, config.RESULTS_HOURS)
         if rows is None:
