@@ -1208,6 +1208,12 @@ def _ask_ai(topic: Dict, articles: List[Dict], source: Dict, picked: bool = Fals
     return short
 
 
+_PARA_MAX = 350   # characters of a paragraph of a whole-article alert (a fallback cut)
+# a whole article (an alert with a link): a list of short paragraphs, easy to read on Facebook
+_WHAT_PARAGRAPHS = '''["a list of short paragraphs (2-3 sentences each, one idea each; a subheading
+           of the text is its own short item) that together are: {}"]'''
+
+
 ALERT_PROMPT = """You write a breaking-news flash for Thai investors: a financial news story the
 Page's editor picked to post right now. Everything you know about it is below.
 Return JSON with only the "social" key, written in {lang} in the "social" style:
@@ -1237,8 +1243,12 @@ def _ask_alert(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict
     allowed, must = _news_numbers(topic, articles, source)
     focus = source.get("focus") or ""
     own_headline = bool(source.get("own_headline"))
+    full = bool(source.get("must_from"))   # the whole article (_full_source): in paragraphs
+    rules = _rules(source)
+    if full:
+        rules["what_rule"] = _WHAT_PARAGRAPHS.format(rules["what_rule"].strip().strip('"'))
     prompt = ALERT_PROMPT.format(lang=config.AI_SOCIAL_LANG, topic=_context(topic, articles, source),
-                                 **_rules(source), focus=_FOCUS.format(query=focus) if focus else "")
+                                 **rules, focus=_FOCUS.format(query=focus) if focus else "")
     for attempt in (1, 2):
         out, model = ai._ask(key, prompt)
         raw = ai._social_in_lang(key, model, out.get("social", out)) if isinstance(out, dict) else None
@@ -1247,9 +1257,11 @@ def _ask_alert(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict
             continue
         vals = raw.get("what")
         headline = _checked(raw.get("headline"), "headline", allowed)
-        what = _what_ok(" ".join(s for s in (_checked(v, "what", allowed)
-                                             for v in (vals if isinstance(vals, list) else [vals])) if s),
-                        must, source, headline)
+        paras = [s for s in (_checked(v, "what", allowed)
+                             for v in (vals if isinstance(vals, list) else [vals])) if s]
+        if full and len(paras) == 1 and ai._tlen(paras[0]) > _PARA_MAX * 3 // 2:
+            paras = _split(paras[0], _PARA_MAX)   # one block anyway: cut at spaces
+        what = _what_ok(("\n\n" if full else " ").join(paras), must, source, headline)
         if not headline and not own_headline:
             print("[topic_post] headline unusable ({!r}); asking {} to translate it alone".format(
                 str(raw.get("headline") or "")[:80], model))
@@ -1301,7 +1313,7 @@ def build_alert(got: Dict, source: Dict) -> Dict:
     replies = []
     if ai._tlen(main) > ai._THREADS_MAX:
         main = ai._cut("\n".join([head, ""] + tail), ai._THREADS_MAX)
-        replies += _pieces([got["what"]])
+        replies += _pieces(got["what"].split("\n\n"))
     replies.append(ai.tag_line(ai._cut("\n".join(["⚠️ " + _TH_DISCLAIMER] + sources), ai._THREADS_MAX),
                                ([topic_tag] if topic_tag else []) + tags))
     return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(replies)}
