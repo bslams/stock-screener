@@ -83,7 +83,8 @@ _TH_DISCLAIMER = "ข้อมูลเพื่อการศึกษา ไ�
 _TH_END_SAY = "ติดตามเพจลงทุนยังไงไว้ ทุกวันเราเล่าข่าวการลงทุนสำคัญให้ฟัง ข้อมูลนี้ไม่ใช่คำแนะนำการลงทุนครับ"
 
 _WANT = {"all": ["reel", "story", "tiktok", "youtube"], "reel_story": ["reel", "story", "tiktok", "youtube"],
-         "reel": ["reel", "tiktok", "youtube"], "story": ["story", "tiktok", "youtube"], "post": []}
+         "reel": ["reel", "tiktok", "youtube"], "story": ["story", "tiktok", "youtube"], "post": [],
+         "reel_story_youtube": ["reel", "story", "youtube"]}
 STORY_KEY = "stock-screener:topic-story-posted:"   # + date line: a Story posted without its Reel
 _PARTS = ["hook", "what", "detail", "background", "watch"]
 _DROP = ["watch", "detail", "background"]   # left out in this order when the video is too long
@@ -536,8 +537,8 @@ def main(argv=None) -> int:
     if picked and not args.on_demand:
         print("[topic_video] an on-demand post; its video only with --on-demand")
         return 0
-    if picked:
-        output = "all"   # the output setting is the day's post's
+    if picked and args.output != "reel_story_youtube":
+        output = "all"   # the output setting is the day's post's (unless chosen for this run)
     if output == "post" and not args.only:
         print("[topic_video] output post: the day's post is the post only; no video")
         return 0
