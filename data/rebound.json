@@ -1,13 +1,230 @@
 {
-  "generated_at": "2026-12-15 22:11 UTC",
-  "as_of": "2026-12-15",
+  "generated_at": "2026-12-16 22:08 UTC",
+  "as_of": "2026-12-16",
   "stocks_scanned": 503,
-  "count_bottoming": 0,
-  "count_alerts": 0,
+  "count_bottoming": 3,
+  "count_alerts": 3,
   "plan": {
     "take_profit_pct": 30,
     "stop_loss_pct": 35,
     "max_hold_days": 250
   },
-  "signals": []
+  "signals": [
+    {
+      "symbol": "NVDA",
+      "name": "Nvidia",
+      "sector": "Information Technology",
+      "tier": "Strong",
+      "date": "2026-12-16",
+      "close": 123.28,
+      "drawdown_pct": 48.5,
+      "rsi": 33.0,
+      "triggers": [
+        "rsi_cross",
+        "divergence"
+      ],
+      "points": [
+        "market_washout",
+        "long_term_winner",
+        "divergence"
+      ],
+      "point_labels": [
+        "Market selloff",
+        "Above 3y-ago price",
+        "Divergence"
+      ],
+      "fund_score": 6,
+      "fund_available": 6,
+      "take_profit": 160.26,
+      "stop_loss": 80.13,
+      "fundamentals": {
+        "pe": {
+          "current": 15.4337,
+          "avg5": 63.2303
+        },
+        "pbv": {
+          "current": 13.0002,
+          "avg5": 32.014
+        },
+        "de": {
+          "current": 0.1675,
+          "avg5": 0.2494
+        },
+        "roe": {
+          "current": 84.2325,
+          "avg5": 64.3037
+        },
+        "roa": {
+          "current": 60.2235,
+          "avg5": 44.8117
+        },
+        "revenue": {
+          "current": 361808003072.0,
+          "avg5": null
+        },
+        "net_profit": {
+          "current": 192879000000.0,
+          "avg5": 56768750000.0
+        },
+        "fcf_yield": {
+          "current": 4.2665,
+          "avg5": 1.6353
+        },
+        "next_earnings": "2027-02-24",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-07-31",
+        "avg_period": "2023-01-31..2026-01-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "ADBE",
+      "name": "Adobe Inc.",
+      "sector": "Information Technology",
+      "tier": "Good",
+      "date": "2026-12-16",
+      "close": 201.28,
+      "drawdown_pct": 43.7,
+      "rsi": 33.4,
+      "triggers": [
+        "rsi_cross"
+      ],
+      "points": [
+        "market_washout",
+        "selling_climax"
+      ],
+      "point_labels": [
+        "Market selloff",
+        "Selling climax"
+      ],
+      "fund_score": 5,
+      "fund_available": 6,
+      "take_profit": 261.66,
+      "stop_loss": 130.83,
+      "fundamentals": {
+        "pe": {
+          "current": 10.8046,
+          "avg5": 35.9954
+        },
+        "pbv": {
+          "current": 6.6899,
+          "avg5": 13.9016
+        },
+        "de": {
+          "current": 0.5748,
+          "avg5": 0.3945
+        },
+        "roe": {
+          "current": 61.9177,
+          "avg5": 41.8679
+        },
+        "roa": {
+          "current": 24.2954,
+          "avg5": 19.5751
+        },
+        "revenue": {
+          "current": 26641999872.0,
+          "avg5": null
+        },
+        "net_profit": {
+          "current": 7284000000.0,
+          "avg5": 5718500000.0
+        },
+        "fcf_yield": {
+          "current": 13.4586,
+          "avg5": 4.5226
+        },
+        "next_earnings": "2027-03-11",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-08-31",
+        "avg_period": "2022-11-30..2025-11-30",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "BA",
+      "name": "Boeing",
+      "sector": "Industrials",
+      "tier": "Good",
+      "date": "2026-12-16",
+      "close": 150.52,
+      "drawdown_pct": 40.3,
+      "rsi": 29.6,
+      "triggers": [
+        "divergence"
+      ],
+      "points": [
+        "market_washout",
+        "divergence"
+      ],
+      "point_labels": [
+        "Market selloff",
+        "Divergence"
+      ],
+      "fund_score": 6,
+      "fund_available": 6,
+      "take_profit": 195.68,
+      "stop_loss": 97.84,
+      "fundamentals": {
+        "pe": {
+          "current": 15.6303,
+          "avg5": 94.6166
+        },
+        "pbv": {
+          "current": 18.2062,
+          "avg5": 32.7706
+        },
+        "de": {
+          "current": 7.0139,
+          "avg5": 9.9804
+        },
+        "roe": {
+          "current": 116.9391,
+          "avg5": 40.9791
+        },
+        "roa": {
+          "current": 4.484,
+          "avg5": -2.8626
+        },
+        "revenue": {
+          "current": 94913003520.0,
+          "avg5": null
+        },
+        "net_profit": {
+          "current": 7656000000.0,
+          "avg5": -4184750000.0
+        },
+        "fcf_yield": {
+          "current": 0.0059,
+          "avg5": -1.8911
+        },
+        "next_earnings": "2027-01-26",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    }
+  ]
 }
