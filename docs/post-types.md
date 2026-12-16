@@ -59,6 +59,7 @@ thumbnail (*link*).
 | [Investing concept](#investing-concept) | Thu 11:45 | FB + Threads | 🎬 | 📺 | `concept_post.yml` | `jobs/concept_post.py` |
 | [Weekly recap video](#weekly-recap-video) | Sun 12:15 | Threads only (link) | 🎬 | 📺 | `weekly_video.yml` | `jobs/weekly_video.py` |
 | [Topic of the day](#topic-of-the-day) | Daily 16:00 | FB + Threads | 🎬 | | `topic_post.yml` | `jobs/topic_post.py` |
+| [SET movers](#set-movers) | Mon–Fri 17:10 (once per SET session) | FB + Threads | 🎬 | | `set_movers_post.yml` | `jobs/set_movers_post.py` |
 | [Asia + Europe news](#asia--europe-news) | Daily 17:30 | FB + Threads | | | `asia_post.yml` | `jobs/fb_post.py --region asia` |
 | [Tonight watchlist](#tonight-watchlist) | Mon–Fri 19:00 | FB + Threads | | | `tonight_post.yml` | `jobs/tonight_post.py` |
 | [Week ahead](#week-ahead) | Sun 19:00 | FB + Threads | 🎬 | | `outlook_post.yml` | `jobs/outlook_post.py` |
@@ -139,6 +140,19 @@ Bloomberg, CNBC and others), skipping topics posted recently.
   Google News.
 - **Content:** each stock's move, its 1-week and year-to-date change, and a one-line reason taken
   only from its headlines.
+
+### SET movers
+**Mon–Fri 17:10, one post per SET session. 🎬** The top 5 gainers and top 5 losers of the SET
+(Thai stocks) after the 16:30 close.
+- **Source:** Yahoo Finance's screener, SET stocks of at least `SET_MOVERS_MIN_CAP` baht market
+  cap (default 10 billion, about 150 stocks; NVDRs, DRs and warrants left out), plus each stock's
+  recent Thai headlines from Google News.
+- **Content:** each stock's move, closing price, 1-week and year-to-date change, and a one-line
+  reason taken only from its headlines. The card shows prices in baht.
+- **Video** (`jobs/set_movers_video.py`): the hook, the gainers and the losers (each with its
+  card) and what the day's moves show, using the post's numbers and reasons.
+- Skipped on SET holidays (`jobs/th_calendar.json`); not posted when the prices were read before
+  the close (16:40) or are more than 5 days old.
 
 ### US market health check
 **Monday 08:00. 🎬** How healthy the US market is going into the week.

@@ -242,15 +242,17 @@ def _change(v) -> str:
     return _move(v, "{:.2f}%".format(abs(v)) if isinstance(v, (int, float)) else "-")
 
 
-def _price(v) -> str:
-    return "${:,.2f}".format(v) if isinstance(v, (int, float)) else ""
+def _price(v, fmt: str = "${:,.2f}") -> str:
+    return fmt.format(v) if isinstance(v, (int, float)) else ""
 
 
 def movers_card(series: str, date_text: str, headline: str,
-                groups: Sequence[Tuple[str, List[Dict]]], prices_note: str) -> Optional[Path]:
+                groups: Sequence[Tuple[str, List[Dict]]], prices_note: str,
+                price_fmt: str = "${:,.2f}") -> Optional[Path]:
     """The movers card: series pill, session date, headline, then a column per
-    group (title, rows of {"symbol", "price", "change_pct"}). None (logged)
-    when it can't be made; the post then goes up without an image."""
+    group (title, rows of {"symbol", "price", "change_pct"}; prices written with
+    `price_fmt`). None (logged) when it can't be made; the post then goes up
+    without an image."""
     e = html.escape
     most = max((len(rows) for _, rows in groups), default=0)
     if not most:
@@ -259,7 +261,7 @@ def movers_card(series: str, date_text: str, headline: str,
     for title, rows in groups:
         side = "up" if (rows[0].get("change_pct") or 0) > 0 else "down"
         cells = "".join('<div class="row"><span class="n">{}<span class="p">{}</span></span>{}</div>'.format(
-            e(r["symbol"]), e(_price(r.get("price"))), _change(r.get("change_pct"))) for r in rows)
+            e(r["symbol"]), e(_price(r.get("price"), price_fmt)), _change(r.get("change_pct"))) for r in rows)
         cols.append('<div class="col"><div class="k {0}"><span class="tri {0}"></span>{1}</div>'
                     '<div class="rows">{2}</div></div>'.format(side, e(title), cells))
     body = ('<div class="pill">{}</div><div class="date">{}</div><div class="h">{}</div>'
@@ -268,6 +270,8 @@ def movers_card(series: str, date_text: str, headline: str,
     gap, sym, price = next(s for n, s in ((5, ("14px", "38px", "24px")), (7, ("10px", "32px", "21px")),
                                           (99, ("8px", "28px", "19px"))) if most <= n)
     page = _page(body, prices_note).replace("VAR_GAP", gap).replace("VAR_SYM", sym).replace("VAR_PRICE", price)
+    if len(groups) == 1:   # one group (a video slide of the gainers or the losers): full width
+        page = page.replace(".cols{display:grid;grid-template-columns:1fr 1fr;", ".cols{display:grid;grid-template-columns:1fr;")
     return _make(page, "movers")
 
 

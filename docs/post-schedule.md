@@ -41,6 +41,7 @@ Every video has a Gemini TTS voice-over.
 | 11:45       | Thu                 | Investing concept, long video ⁹ | ✅  | ✅       | ✅   |       | ✅     | ✅      | `concept_post.yml`    |
 | 12:15       | Sun                 | Weekly recap video ⁷          | ✅  | ✅       | ✅   |       | ✅     | ✅      | `weekly_video.yml`    |
 | 16:00       | Every day           | Topic of the day (news story) | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `topic_post.yml`      |
+| 17:10       | Mon–Fri ³           | SET top gainers / losers      | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `set_movers_post.yml` |
 | 17:30       | Every day           | Asia + Europe news            | ✅  | ✅       |      |       |        |         | `asia_post.yml`       |
 | 19:00       | Mon–Fri ⁵           | Tonight watchlist             | ✅  | ✅       |      |       |        |         | `tonight_post.yml`    |
 | 19:00       | Sun                 | Week ahead outlook            | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `outlook_post.yml`    |
@@ -54,7 +55,7 @@ Every video has a Gemini TTS voice-over.
 2. **Earnings preview:** each hourly run posts the next large company that reports tonight,
    largest first, up to `EARNINGS_MAX` a day (default 7). Only the day's first preview also
    gets the video.
-3. **Thai news:** skipped on SET holidays (`jobs/th_calendar.json`).
+3. **Thai news and SET movers:** skipped on SET holidays (`jobs/th_calendar.json`).
 4. **House view:** posts only when a firm has a new outlook. Most come from mid-November to
    December and from June to July. Otherwise nothing is posted.
 5. **Tonight watchlist:** no post on a night with no economic data and no earnings.
@@ -112,6 +113,7 @@ Every video has a Gemini TTS voice-over.
 | 11:45       | – | House view 🎬 | Quote 🎬 | Concept 🎬 + long 📺 | House view 🎬 (+ roundup 📺 monthly) | Quote 🎬 | – |
 | 12:15       | – | – | – | – | – | – | Weekly recap 🎬 |
 | 16:00       | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 |
+| 17:10       | SET movers 🎬 | SET movers 🎬 | SET movers 🎬 | SET movers 🎬 | SET movers 🎬 | – | – |
 | 17:30       | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news |
 | 19:00       | Tonight | Tonight | Tonight | Tonight | Tonight | – | Week ahead 🎬 |
 

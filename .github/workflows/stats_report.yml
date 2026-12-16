@@ -64,6 +64,7 @@ jobs:
           ASIA_SERIES: ${{ vars.ASIA_SERIES }}
           TH_SERIES: ${{ vars.TH_SERIES }}
           MOVERS_SERIES: ${{ vars.MOVERS_SERIES }}
+          SET_MOVERS_SERIES: ${{ vars.SET_MOVERS_SERIES }}
           MARKETS_SERIES: ${{ vars.MARKETS_SERIES }}
           MARKETS_WEEKLY_SERIES: ${{ vars.MARKETS_WEEKLY_SERIES }}
           OUTLOOK_SERIES: ${{ vars.OUTLOOK_SERIES }}

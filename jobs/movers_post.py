@@ -170,24 +170,28 @@ def _allowed(rows: List[Dict]) -> set:
     return out
 
 
-def _ask_ai(groups, as_of: date):
-    """The AI's pieces ({"hook", "subhook", "why": {symbol: text}, ...}) or None."""
+def _ask_ai(groups, as_of: date, prompt_text: str = MOVERS_PROMPT, sectors: Optional[Dict[str, str]] = None,
+            who: str = "movers_post"):
+    """The AI's pieces ({"hook", "subhook", "why": {symbol: text}, ...}) or None.
+    `prompt_text` / `sectors` / `who`: another market's prompt, sector names and log name
+    (jobs/set_movers_post.py)."""
+    sectors = _SECTOR_TH if sectors is None else sectors
     key = config.GEMINI_API_KEY
     if not key:
-        print("[movers_post] GEMINI_API_KEY not set; numbers only")
+        print("[{}] GEMINI_API_KEY not set; numbers only".format(who))
         return None
     parts = []
     for title, rows in groups:
         parts.append(title.upper() + ":")
         for r in rows:
             parts.append("### {} | {} | sector: {} | 1 day: {} | 1 week: {} | YTD: {}".format(
-                r["symbol"], r["name"], _SECTOR_TH.get(r["sector"], r["sector"]) or "-", _pct(r.get("change_pct")),
+                r["symbol"], r["name"], sectors.get(r["sector"], r["sector"]) or "-", _pct(r.get("change_pct")),
                 _pct(r.get("wow_pct")), _pct(r.get("ytd_pct"))))
             parts += ["- [{}{}] {}".format(h["time"].strftime("%b %d %H:%M UTC") if h["time"] else "no date",
                                            ", " + h["publisher"] if h["publisher"] else "", h["title"])
                       for h in r["headlines"]] or ["(no headlines found)"]
         parts.append("")
-    prompt = MOVERS_PROMPT.format(
+    prompt = prompt_text.format(
         date=as_of.strftime("%A %d %B %Y"), lang=config.AI_SOCIAL_LANG,
         icons=", ".join(ai._ICONS), stocks="\n".join(parts))
     rows = [r for _, g in groups for r in g]
@@ -196,18 +200,18 @@ def _ask_ai(groups, as_of: date):
         out, model = ai._ask(key, prompt)
         raw = ai._social_in_lang(key, model, out.get("social", out)) if isinstance(out, dict) else None
         if not isinstance(raw, dict):
-            print("[movers_post] AI attempt {}: no answer".format(attempt))
+            print("[{}] AI attempt {}: no answer".format(who, attempt))
             continue
 
         def line(k):
             s = ai._social_line(raw.get(k))
             if s and not _numbers_ok(s, allowed):
-                print("[movers_post] {} dropped (a % not in the data): {}".format(k, s[:80]))
+                print("[{}] {} dropped (a % not in the data): {}".format(who, k, s[:80]))
                 return ""
             return s
         hook = line("hook")
         if not hook or not ai._lang_ok(hook):
-            print("[movers_post] AI attempt {}: no usable hook".format(attempt))
+            print("[{}] AI attempt {}: no usable hook".format(who, attempt))
             continue
         why = {}
         syms = {r["symbol"] for r in rows if r["headlines"]}  # a reason needs headlines

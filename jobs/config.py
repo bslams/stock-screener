@@ -232,6 +232,17 @@ MOVERS_POST_TOP = _get_int("MOVERS_POST_TOP", 5)  # gainers and losers each (max
 MOVERS_SERIES = _get("MOVERS_SERIES", "หุ้นเด่น S&P 500")  # Thai for "S&P 500 standout stocks"
 MOVERS_TAGS = _get("MOVERS_TAGS", "#หุ้นอเมริกา #หุ้นUS #SP500 #USStocks #Stocks #Investment")
 MOVERS_THREADS_TOPIC = _get("MOVERS_THREADS_TOPIC", "หุ้นอเมริกา")  # Thai for "US stocks"
+# Daily SET movers post and video (jobs/set_movers_post.py, jobs/set_movers_video.py;
+# .github/workflows/set_movers_post.yml, Mon-Fri 17:10 Thai time via QStash): the SET's top
+# gainers / losers of the day (Yahoo's screener, after the 16:30 close), with a reason from
+# each stock's Thai headlines, then a short video (Reel, Story, TikTok, YouTube Short).
+SET_MOVERS_TOP = _get_int("SET_MOVERS_TOP", 5)  # gainers and losers each (max 10)
+# only SET stocks of at least this market cap (THB): leaves out the small, thinly traded ones
+# (10 billion: about 150 stocks; 20 billion: about the SET100)
+SET_MOVERS_MIN_CAP = _get_float("SET_MOVERS_MIN_CAP", 10e9)
+SET_MOVERS_SERIES = _get("SET_MOVERS_SERIES", "หุ้นเด่น SET")  # Thai for "SET standout stocks"
+SET_MOVERS_TAGS = _get("SET_MOVERS_TAGS", "#หุ้นไทย #SET #ตลาดหุ้นไทย #ThaiStocks #Stocks #Investment")
+SET_MOVERS_THREADS_TOPIC = _get("SET_MOVERS_THREADS_TOPIC", "หุ้นไทย")  # Thai for "Thai stocks"
 # World market summary post (jobs/market_post.py; .github/workflows/market_post.yml, 08:00
 # Thai time via QStash): data/markets.json, daily (1D) and after Friday weekly (1W).
 MARKETS_SERIES = _get("MARKETS_SERIES", "สรุปตลาดโลก")  # Thai for "world market summary"
