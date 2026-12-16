@@ -403,7 +403,7 @@ ASK_THREADS_TOPIC = _get("ASK_THREADS_TOPIC", "ความรู้การล
 # via QStash, or run by hand with a quote): one investor quote explained (role models' writing, or jobs/quotes.json).
 QUOTE_SERIES = _get("QUOTE_SERIES", "คำคมนักลงทุน")  # Thai for "investor quotes"
 QUOTE_TAGS = _get("QUOTE_TAGS", "#คำคมนักลงทุน #แนวคิดการลงทุน")
-QUOTE_THREADS_TOPIC = _get("QUOTE_THREADS_TOPIC", "ความรู้การลงทุน")  # Thai for "investing knowledge"
+QUOTE_THREADS_TOPIC = _get("QUOTE_THREADS_TOPIC", "คำคมนักลงทุน")  # Thai for "investor quotes"
 # the quote post's video (jobs/quote_video.py): its voice speed (empty: VIDEO_TTS_SPEED, default 1.5)
 QUOTE_VIDEO_SPEED = _get("QUOTE_VIDEO_SPEED", "")
 QUOTES_JSON = REPO_ROOT / "jobs" / "quotes.json"

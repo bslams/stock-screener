@@ -301,7 +301,7 @@ def build_post(q: Dict, st: Optional[Dict], got: Dict) -> Dict:
     # Threads: the series line and the quote in the main post, the rest in the replies
     topic = ai.topic_tag(config.QUOTE_THREADS_TOPIC)
     head = [line, ""]
-    tail = ["", "\U0001f447 " + _TH_MORE] + ht.lead(got.get("hashtags"), topic, tags)
+    tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else ht.lead(got.get("hashtags"), topic, tags))
     main = "\n".join(head + ["❝ {} ❞".format(q["th"]), "— " + q["by_th"]] + tail)
     if ai._tlen(main) > ai._THREADS_MAX:
         main = ai._cut("\n".join(head + tail), ai._THREADS_MAX)
