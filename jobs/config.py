@@ -190,7 +190,7 @@ YOUTUBE_SYNTHETIC = _get("YOUTUBE_SYNTHETIC", "off")
 # (the thumbnail, 5-7 insights, the lesson, a link to the full video); short / reel / tiktok = a vertical teaser of it (up to
 # STORY_TEASER_SECONDS: the opening and the chart, then "watch the full story") as a YouTube
 # Short, a Facebook Reel and on TikTok. One without its settings (keys, tokens) is skipped.
-STORY_DESTINATIONS = _get("STORY_DESTINATIONS", "youtube,facebook,threads,short,reel,tiktok")
+STORY_DESTINATIONS = _get("STORY_DESTINATIONS", "youtube,facebook,threads")
 STORY_TEASER_SECONDS = _get_int("STORY_TEASER_SECONDS", 88)   # Facebook Reels: at most 90 seconds
 STORY_VOICE = _get("STORY_VOICE", "th-TH-NiwatNeural")        # edge-tts voice (male); th-TH-PremwadeeNeural: female
 STORY_TTS_RATE = _get("STORY_TTS_RATE", "+0%")                # speaking speed, e.g. +10% / -5%
@@ -256,7 +256,7 @@ MARKETS_THREADS_TOPIC = _get("MARKETS_THREADS_TOPIC", "ตลาดหุ้น�
 # Then a Threads post with its link, and a vertical teaser (Short, Reel, TikTok) pointing to it.
 # SERIES: on the date line of its texts (the stats report sorts them by it).
 WEEKLY_VIDEO_SERIES = _get("WEEKLY_VIDEO_SERIES", "สรุปตลาดหุ้นโลกรายสัปดาห์")   # "world markets, weekly"
-WEEKLY_VIDEO_DESTINATIONS = _get("WEEKLY_VIDEO_DESTINATIONS", "youtube,facebook,threads,short,reel,tiktok")
+WEEKLY_VIDEO_DESTINATIONS = _get("WEEKLY_VIDEO_DESTINATIONS", "youtube,facebook,threads")
 WEEKLY_TEASER_SECONDS = _get_int("WEEKLY_TEASER_SECONDS", 59)
 WEEKLY_VIDEO_MIN_SECONDS = _get_int("WEEKLY_VIDEO_MIN_SECONDS", 240)
 WEEKLY_VIDEO_MAX_SECONDS = _get_int("WEEKLY_VIDEO_MAX_SECONDS", 600)
@@ -432,7 +432,7 @@ HOUSE_VIDEO_SPEED = _get("HOUSE_VIDEO_SPEED", "")
 # least HOUSE_ROUNDUP_MIN outlooks posted since then (within HOUSE_ROUNDUP_DAYS). DESTINATIONS: youtube, facebook,
 # threads, and the vertical teaser's short, reel, tiktok (leave those out for no teaser).
 HOUSE_ROUNDUP_SERIES = _get("HOUSE_ROUNDUP_SERIES", "สรุปมุมมองสถาบันการเงินโลก")   # "global firms' views, summed up"
-HOUSE_ROUNDUP_DESTINATIONS = _get("HOUSE_ROUNDUP_DESTINATIONS", "youtube,facebook,threads,short,reel,tiktok")
+HOUSE_ROUNDUP_DESTINATIONS = _get("HOUSE_ROUNDUP_DESTINATIONS", "youtube,facebook,threads")
 HOUSE_ROUNDUP_MIN = _get_int("HOUSE_ROUNDUP_MIN", 3)
 HOUSE_ROUNDUP_DAYS = _get_int("HOUSE_ROUNDUP_DAYS", 40)
 HOUSE_ROUNDUP_GAP_DAYS = _get_int("HOUSE_ROUNDUP_GAP_DAYS", 25)

@@ -62,15 +62,15 @@ Every video has a Gemini TTS voice-over.
 6. **Story videos:** an 8-10 minute video of the next story of the series: Monday a legendary
    investor (`jobs/investor_stories.json`), Wednesday a company's rise and fall
    (`jobs/company_stories.json`), Saturday a market crash (`jobs/crash_stories.json`). Each is posted to YouTube and as a normal Facebook Page video, with a deep-insight thread
-   on Threads (5-7 insights and a link to the full video). A vertical teaser of up to 88
-   seconds goes out as a YouTube Short, a Reel and on TikTok. The voice is edge-tts, not
+   on Threads (5-7 insights and a link to the full video). No vertical teaser by default (add
+   `short,reel,tiktok` to `STORY_DESTINATIONS` for one of up to 88 seconds). The voice is edge-tts, not
    Gemini TTS. Schedules: `scripts/qstash_story_schedule.ps1` (`-Series crash` / `-Series company` / `-Series investor`).
    YouTube quota: 10,000 units a day, reset at 15:00 Thailand time, 1,600 per upload. With the
    story's 2 uploads (the video and the Short), the day up to 15:00 comes to at most 9,600 on
    Monday and Wednesday and 8,000 on Saturday. Monday and Wednesday have no room for a rerun.
 7. **Weekly recap video:** the week's markets, news, S&P 500 movers and the week ahead as a
-   5-10 minute video on YouTube and as a Facebook Page video, with a Threads post and a teaser of
-   up to 59 seconds as a YouTube Short, a Reel and on TikTok. The voice is edge-tts. Schedule:
+   5-10 minute video on YouTube and as a Facebook Page video, with a Threads post. No teaser by
+   default (add `short,reel,tiktok` to `WEEKLY_VIDEO_DESTINATIONS` for one of up to 59 seconds). The voice is edge-tts. Schedule:
    `scripts/qstash_weekly_schedule.ps1 -Job video`. 12:15 is the earliest time the economic
    calendar shows next week all year (it switches at Sunday 00:00 New York time: 12:00 Thailand
    time in winter, 11:00 in summer).
@@ -89,9 +89,8 @@ Every video has a Gemini TTS voice-over.
    YouTube quota from Wednesday 15:00 to Thursday 15:00: Wednesday's topic Short, Thursday's
    market, earnings and concept Shorts, and this video: 8,000 units.
 10. **House view roundup, long video:** the outlooks posted lately in one 5-10 minute video on
-    YouTube and as a Facebook Page video, with a Threads post and its link, and a vertical teaser of
-    up to 59 seconds as a YouTube Short, a Reel and on TikTok (on by default: `short,reel,tiktok` in
-    `HOUSE_ROUNDUP_DESTINATIONS`). The last
+    YouTube and as a Facebook Page video, with a Threads post and its link. No vertical teaser by default
+    (add `short,reel,tiktok` to `HOUSE_ROUNDUP_DESTINATIONS` for one of up to 59 seconds). The last
     step of `house_view_post.yml`; it makes one only on a Friday at least 25 days after the last
     roundup with at least 3 outlooks posted since (about monthly from late November to January and
     in July). The voice is edge-tts. YouTube quota from Thursday 15:00 to Friday 15:00: Thursday's
