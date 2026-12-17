@@ -210,8 +210,9 @@ def fetch_movers(top: int) -> Dict:
     return out
 
 
-def check(movers: Dict) -> Optional[str]:
-    """Why the movers can't be posted, or None."""
+def check(movers: Dict, latest_ok: bool = False) -> Optional[str]:
+    """Why the movers can't be posted, or None. The session must be the day the prices were
+    read, unless `latest_ok` (--force: post the latest session, e.g. a missed one)."""
     if not movers.get("as_of") or not (movers.get("gainers") or movers.get("losers")):
         return "no SET gainers or losers"
     as_of = date.fromisoformat(movers["as_of"])
@@ -224,6 +225,10 @@ def check(movers: Dict) -> Optional[str]:
             as_of, movers["generated_at"])
     if made.date() - as_of > timedelta(days=5):
         return "the latest SET prices are from {}; has Yahoo stopped updating them?".format(as_of)
+    if not latest_ok and as_of != made.date():
+        # the post speaks of "today": an older session means the SET didn't trade today
+        # (a holiday missing from jobs/th_calendar.json) or Yahoo has no prices yet
+        return "the latest SET session is {}, not today ({}): no trading today?".format(as_of, made.date())
     return None
 
 
@@ -401,7 +406,7 @@ def main(argv=None) -> int:
     except (RuntimeError, ValueError, KeyError, requests.RequestException) as exc:
         print("[{}] can't read the SET movers: {}".format(WHO, exc))
         return 1
-    problem = check(movers)
+    problem = check(movers, args.force)
     if problem and not args.dry_run:
         print("[{}] {}; nothing posted".format(WHO, problem))
         return 1

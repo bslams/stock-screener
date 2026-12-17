@@ -222,7 +222,7 @@ def main(argv=None) -> int:
     except (RuntimeError, ValueError, KeyError, requests.RequestException) as exc:
         print("[{}] can't read the SET movers: {}".format(WHO, exc))
         return 1
-    problem = smp.check(movers)
+    problem = smp.check(movers, args.force)
     if problem and not args.dry_run:
         print("[{}] {}; no video".format(WHO, problem))
         return 1

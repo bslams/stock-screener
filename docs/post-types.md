@@ -152,7 +152,8 @@ Bloomberg, CNBC and others), skipping topics posted recently.
 - **Video** (`jobs/set_movers_video.py`): the hook, the gainers and the losers (each with its
   card) and what the day's moves show, using the post's numbers and reasons.
 - Skipped on SET holidays (`jobs/th_calendar.json`); not posted when the prices were read before
-  the close (16:40) or are more than 5 days old.
+  the close (16:40), are not today's session (no trading today, or Yahoo not updated yet;
+  `force` posts the latest session) or are more than 5 days old.
 
 ### US market health check
 **Monday 08:00. 🎬** How healthy the US market is going into the week.
