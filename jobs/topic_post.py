@@ -1389,7 +1389,13 @@ def build_post(got: Dict, source: Dict, picked: bool = False) -> Dict:
     sources = [original] + ([link] if link else [])
 
     # Facebook: blocks split by "." lines (Facebook drops plain empty lines)
-    blocks = [b for b in ([headline], what.split("\n"), points, background, view, watch) if b]
+    def _spaced(block):  # a "." line between a block's items (its heading stays on top)
+        out = block[:2]
+        for ln in block[2:]:
+            out += [ai._SEP, ln]
+        return out
+    blocks = [b for b in ([headline], what.split("\n"), _spaced(points), background,
+                          _spaced(view), watch) if b]
     if question:
         blocks.append([question])
     blocks.append(["\U0001f514 " + _TH_FOLLOW, "⚠️ " + _TH_DISCLAIMER] + sources)
