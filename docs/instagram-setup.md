@@ -1,12 +1,29 @@
-# Instagram Reels setup (story teaser)
+# Instagram setup (posts, Reels, Stories)
 
-Goal: three values for `jobs/ig_post.py`:
+## What goes to Instagram
+
+Once `INSTAGRAM_USER_ID` is set, every job that posts to Facebook also posts to Instagram:
+
+| Facebook output | Instagram output | Code |
+|---|---|---|
+| Text post **with a card image** (news, market, movers, quote, concept, proof, ...) | Photo post (same caption) + photo **Story** | `fb_post.publish` |
+| Text post **without** an image | Skipped. Instagram has no text-only posts | `fb_post.publish` |
+| Reel + Story (market / topic / quote / concept / results ... videos) | **Reel** (`ig_reel`) + **Story** (`ig_story`) | `video_post.publish` |
+| Long video teaser (story, weekly, proof-long, concept-long, house roundup) | Teaser as a **Reel** (`instagram`) | `weekly_video.teaser_posts`, `story_video` |
+
+Repeat check: each Instagram post leaves a mark in Upstash Redis (`stock-screener:ig-posted:<kind>:<date line>`), so a rerun skips what is already up. `--force` posts again.
+If `INSTAGRAM_USER_ID` is empty, Instagram is skipped with a log line and nothing fails.
+
+## Setup
+
+Goal: two values for `jobs/ig_post.py`:
 
 | Value | Looks like | Where it goes |
 |---|---|---|
 | `INSTAGRAM_USER_ID` | `17841400000000000` | GitHub secret + `.env` |
 | `INSTAGRAM_ACCESS_TOKEN` | `EAAG...` (Page token that never expires) | GitHub secret + `.env` |
-| `STORY_DESTINATIONS` | `...,instagram` | GitHub variable |
+
+`instagram` is already in the default `*_DESTINATIONS` of the long-video jobs. If you set one of those GitHub variables yourself, add `instagram` to it.
 
 Time needed: about 20 minutes. Do it on a computer, except Part A, which is done in the phone app.
 
@@ -60,7 +77,11 @@ Use the same app that made your current `FACEBOOK_PAGE_ACCESS_TOKEN`.
    - `business_management`
 
    `pages_manage_posts` should already be there from the Facebook posting.
-6. Leave **App mode = Development**. In Development mode these permissions work for anyone with a role on the app, and you are the admin. You don't need App Review.
+6. Keep the app in **Development mode**. You don't need to change anything; this is just how to check it:
+   - **New dashboard**: the status next to the app name at the top says **Unpublished**, and the left menu has a **Publish** item you have **not** clicked. Unpublished means Development mode.
+   - **Old dashboard**: the top bar has an **App Mode** switch showing **Development** (the other option is **Live**).
+
+   In Development mode these permissions work for anyone with a role on the app, and you are the admin. You don't need App Review. **Don't publish the app or switch it to Live**, because that would require App Review for the Instagram permissions.
 
 > If your personal FB account isn't an admin of the app, add it under **App roles**, then **Roles**, then **Add people**, as an **Administrator**.
 
@@ -136,10 +157,9 @@ If it reports errors, see Troubleshooting below.
 2. On the **Secrets** tab, click **New repository secret** and add:
    - `INSTAGRAM_USER_ID` = the `1784...` id
    - `INSTAGRAM_ACCESS_TOKEN` = the Page token from Part E
-3. On the **Variables** tab, edit `STORY_DESTINATIONS` (create it if it doesn't exist) and add `instagram`, for example:
-   `youtube,facebook,threads,reel,tiktok,instagram`
+3. Variables: you don't need to change anything. `instagram` is in the defaults. If you have set `STORY_DESTINATIONS`, `WEEKLY_VIDEO_DESTINATIONS`, `PROOF_LONG_DESTINATIONS`, `CONCEPT_LONG_DESTINATIONS` or `HOUSE_ROUNDUP_DESTINATIONS` yourself on the **Variables** tab, add `instagram` to each of them.
 
-`.github/workflows/story_post.yml` already passes both values to the job.
+Every posting workflow in `.github/workflows/` already passes both values to its job.
 
 > Optional: the new Page token also works for Facebook. You can replace `FACEBOOK_PAGE_ACCESS_TOKEN` with it and leave `INSTAGRAM_ACCESS_TOKEN` empty, because the code falls back to the FB token.
 

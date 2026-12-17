@@ -50,13 +50,13 @@ import requests
 
 from . import ai_news as ai, config, fb_post as fbp, fetch_data as fd, market_video as mv, redis_store
 from . import market_post as mp, outlook_post as op, story_video as sv, tiktok_post as tt
-from . import video_post as vp, youtube_post as yt
+from . import ig_post as ig, video_post as vp, youtube_post as yt
 
 WHO = "weekly_video"
 TH_TZ = timezone(timedelta(hours=7))
 POSTED_KEY = "stock-screener:weekly-video-posted:"   # + the week's last US session (YYYY-MM-DD)
-DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok"]
-TEASER_DESTS = ("short", "reel", "tiktok")
+DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok", "instagram"]
+TEASER_DESTS = ("short", "reel", "tiktok", "instagram")
 _TIKTOK_PREFIX = "weekly-video:"                      # + the week: TikTok's repeat mark
 W, H = sv.W, sv.H
 _VIDEO_ICON = "\U0001f3ac"                            # clapper: the date line of the video's texts
@@ -858,7 +858,9 @@ def clip_texts(got: Dict, line: str, yt_url: str = "", fb_url: str = "") -> Dict
             "short": "\n\n".join(x for x in (got["summary"], full_yt, line, warn, tags) if x),
             "reel": "\n\n".join(x for x in (got["title"], got["summary"], full_fb, line, warn, tags) if x),
             "tiktok": "\n\n".join(x for x in (got["title"], got["summary"], sv._TH_FULL_CHANNEL, line, warn, tags)
-                                  if x)}
+                                  if x),
+            "instagram": "\n\n".join(x for x in (got["title"], got["summary"], sv._TH_FULL_CHANNEL, line, warn,
+                                                 tags) if x)}
 
 
 def teaser_posts(got: Dict, line: str, links: Dict[str, str], privacy: Optional[str],
@@ -881,7 +883,10 @@ def teaser_posts(got: Dict, line: str, links: Dict[str, str], privacy: Optional[
         pid = tt.publish(got["teaser"], clip_texts(got, line)["tiktok"], tiktok_mark)
         return pid, "tiktok publish id " + pid
 
-    return {"short": short, "reel": reel, "tiktok": tiktok}
+    def instagram():
+        return ig.post_reel(got["teaser"], clip_texts(got, line)["instagram"])
+
+    return {"short": short, "reel": reel, "tiktok": tiktok, "instagram": instagram}
 
 
 # ---------- the job ----------
@@ -947,6 +952,8 @@ def _ready(dest: str) -> Optional[str]:
         return None if config.THREADS_ACCESS_TOKEN else "THREADS_ACCESS_TOKEN empty"
     if dest == "tiktok":
         return tt.ready()
+    if dest == "instagram":
+        return ig.ready()
     if config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN:
         return None
     return "FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN empty"

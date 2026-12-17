@@ -14,9 +14,11 @@ numbered headlines); without Chrome it goes up as text only.
 
 Each platform is skipped (with a log line) when:
   - its settings are not set (FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN,
-    THREADS_ACCESS_TOKEN),
+    THREADS_ACCESS_TOKEN, INSTAGRAM_USER_ID),
   - today's post is already up there (its "🗞️ <series> | <Thai date>" line;
-    e.g. the workflow was triggered twice), unless --force.
+    e.g. the workflow was triggered twice; Instagram: a mark in Redis), unless --force.
+Instagram (jobs/ig_post.py) gets the card image as a photo post with the caption plus
+a photo Story; it has no text-only posts, so a post without an image skips it.
 A job may add an image (jobs/post_card.py) with publish(..., image=): Facebook
 gets a photo post; Threads only takes an image link, so it gets the Facebook
 photo's link (or a hidden Page photo's). When the image is refused the post goes
@@ -248,6 +250,43 @@ def _th_post(texts: List[str], image_url: Optional[str] = None) -> str:
     return link
 
 
+# --- Instagram ---------------------------------------------------------------
+def _ig_todays_post(date_line: str, day=None, limit: int = 10) -> Optional[str]:
+    """The Instagram post of date_line (its mark in Redis, jobs/ig_post.py), else None."""
+    from . import ig_post
+    got = ig_post.posted("post", date_line)
+    return (got or {}).get("url") or (got or {}).get("id")
+
+
+def _ig_post(message: str, image: Optional[Path], photo: dict, date_line: str) -> str:
+    """The card image as an Instagram photo post (the caption) and a photo Story; the
+    post's link. Instagram has no text-only posts: no image -> RuntimeError."""
+    from . import ig_post
+    if not image:
+        raise RuntimeError("no card image (Instagram has no text-only posts); skipped")
+    url = _image_link(image, photo)
+    if not url:
+        raise RuntimeError("no public link for the image; skipped")
+    media, link = ig_post.post_image(url, message)
+    ig_post.mark("post", date_line, media, link)
+    try:
+        sid, slink = ig_post.post_image_story(url)
+        ig_post.mark("story", date_line, sid, slink)
+        print("[fb_post] Instagram: Story posted")
+    except (RuntimeError, requests.RequestException) as exc:
+        print("[fb_post] Instagram: the post is up, the Story failed ({})".format(exc))
+    return link
+
+
+def _date_line(message: str) -> str:
+    """The post's first non-empty line: the Instagram mark key when platforms() wasn't called."""
+    return next((ln.strip() for ln in message.splitlines() if ln.strip()), message[:80])[:200]
+
+
+# the date line platforms() checked Instagram with; publish() marks the post under it
+_IG_LINE = {"line": ""}
+
+
 # --- Job -------------------------------------------------------------------
 def platforms(force: bool, date_line: str, day=None, limit: int = 10):
     """(platforms to post to, whether a check failed). A platform is left out
@@ -258,9 +297,17 @@ def platforms(force: bool, date_line: str, day=None, limit: int = 10):
                      [k for k in ("FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_ACCESS_TOKEN")
                       if not getattr(config, k)], _fb_todays_post),
         "Threads": (bool(config.THREADS_ACCESS_TOKEN), ["THREADS_ACCESS_TOKEN"], _th_todays_post),
+        "Instagram": (bool(config.INSTAGRAM_USER_ID and (config.INSTAGRAM_ACCESS_TOKEN or
+                                                         config.FACEBOOK_PAGE_ACCESS_TOKEN)),
+                      ["INSTAGRAM_USER_ID"], _ig_todays_post),
     }
     todo, failed = [], False
+    _IG_LINE["line"] = date_line
+    only = {p.strip().lower() for p in config.POST_PLATFORMS.split(",") if p.strip()}
     for name, (ready, keys, todays) in checks.items():
+        if only and name.lower() not in only:
+            print("[fb_post] {}: not in POST_PLATFORMS; skipped".format(name))
+            continue
         if not ready:
             print("[fb_post] {}: {} empty; skipped. Add it as a repository secret under "
                   "Settings -> Secrets and variables -> Actions (not as an environment "
@@ -443,12 +490,17 @@ def publish(todo: List[str], message: str, thread: List[str], model=None,
     with the image when given; True when one of them failed (the others are
     still posted). The platforms posted to are added to `done`."""
     failed, photo = False, {}
+    ig_line = _IG_LINE["line"]
     posts = {"Facebook": lambda: _fb_with_image(message, image, photo) if image else _fb_post(message),
-             "Threads": lambda: _th_post(thread, _image_link(image, photo) if image else None)}
+             "Threads": lambda: _th_post(thread, _image_link(image, photo) if image else None),
+             "Instagram": lambda: _ig_post(message, image, photo, ig_line or _date_line(message))}
     for name in todo:
         if name == "Threads" and not thread:
             print("[fb_post] Threads: no thread in the post; skipped")
             failed = True
+            continue
+        if name == "Instagram" and not image:
+            print("[fb_post] Instagram: no card image (Instagram has no text-only posts); skipped")
             continue
         try:
             link = posts[name]()

@@ -50,7 +50,7 @@ from . import weekly_video as wv, youtube_post as yt
 
 WHO = "concept_long_video"
 POSTED_KEY = "stock-screener:concept-long-posted:"   # + the post's day (YYYY-MM-DD)
-DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok"]
+DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok", "instagram"]
 TEASER_DESTS = wv.TEASER_DESTS
 _TIKTOK_PREFIX = "concept-long:"   # + the day: TikTok's repeat mark
 _ICON = "\U0001f3ac"                                  # clapper: the date line of the video's texts

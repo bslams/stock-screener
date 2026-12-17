@@ -28,7 +28,8 @@ from .movers_post import _tags
 
 WHO = "results_video"
 _ICON = "\U0001f3ac"                                              # clapper board
-DESTINATIONS = {"story": "story", "reel": "reel", "short": "youtube"}
+DESTINATIONS = {"story": "story", "reel": "reel", "short": "youtube",
+                "ig_reel": "ig_reel", "ig_story": "ig_story"}
 _TH_HEAD = {"eps": "EPS เทียบคาดการณ์", "revenue": "รายได้และกำไร",      # "EPS vs the estimate", "revenue and profit"
             "price": "ราคาหลังประกาศงบ", "record": "ย้อนดู 4 ไตรมาส"}    # "price since the report", "last 4 quarters"
 _TH_FOLLOW_SUB = "สรุปงบหุ้นใหญ่หลังประกาศ ทุกวันจันทร์ถึงศุกร์"          # "big stocks' results, Mon to Fri"
@@ -179,8 +180,8 @@ def pick(ticker: Optional[str]) -> Optional[Dict]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--ticker", help="this company (it reported in the last {} days)".format(rp.TICKER_DAYS))
-    ap.add_argument("--only", default="story,reel,short",
-                    help="comma-separated: story,reel,short (default: all three)")
+    ap.add_argument("--only", default="story,reel,short,ig_reel,ig_story",
+                    help="comma-separated: story,reel,short,ig_reel,ig_story (default: all)")
     ap.add_argument("--out", default="out/video/results.mp4", help="where to write the video")
     ap.add_argument("--dry-run", action="store_true", help="only make the video")
     ap.add_argument("--force", action="store_true", help="post even where it is already up")
@@ -194,7 +195,7 @@ def main(argv=None) -> int:
     names = [s.strip().lower() for s in args.only.split(",") if s.strip()]
     bad = [s for s in names if s not in DESTINATIONS]
     if bad or not names:
-        print("[{}] --only: {} (choose from story, reel, short)".format(WHO, ", ".join(bad) or "empty"))
+        print("[{}] --only: {} (choose from story, reel, short, ig_reel, ig_story)".format(WHO, ", ".join(bad) or "empty"))
         return 1
     want = [d for d in vp.DESTINATIONS if d in {DESTINATIONS[s] for s in names}]   # the Reel before its Story
 

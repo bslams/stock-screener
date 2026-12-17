@@ -48,7 +48,7 @@ from . import weekly_video as wv, youtube_post as yt
 
 WHO = "house_view_roundup"
 MARK_KEY = "stock-screener:house-roundup"   # {"day", "keys", "done": {dest: {"id", "url", "at"}}}
-DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok"]
+DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok", "instagram"]
 TEASER_DESTS = wv.TEASER_DESTS
 _TIKTOK_PREFIX = "house-roundup:"   # + the day: TikTok's repeat mark
 _ICON = "\U0001f3ac"                         # clapper: the date line of the video's texts

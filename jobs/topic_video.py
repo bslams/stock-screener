@@ -82,9 +82,11 @@ _TH_DISCLAIMER = "ข้อมูลเพื่อการศึกษา ไ�
 # This is not investment advice."
 _TH_END_SAY = "ติดตามเพจลงทุนยังไงไว้ ทุกวันเราเล่าข่าวการลงทุนสำคัญให้ฟัง ข้อมูลนี้ไม่ใช่คำแนะนำการลงทุนครับ"
 
-_WANT = {"all": ["reel", "story", "tiktok", "youtube"], "reel_story": ["reel", "story", "tiktok", "youtube"],
-         "reel": ["reel", "tiktok", "youtube"], "story": ["story", "tiktok", "youtube"], "post": [],
-         "reel_story_tiktok_youtube": ["reel", "story", "tiktok", "youtube"]}
+_WANT = {"all": ["reel", "story", "tiktok", "youtube", "ig_reel", "ig_story"],
+         "reel_story": ["reel", "story", "tiktok", "youtube", "ig_reel", "ig_story"],
+         "reel": ["reel", "tiktok", "youtube", "ig_reel"], "story": ["story", "tiktok", "youtube", "ig_story"],
+         "post": [],
+         "reel_story_tiktok_youtube": ["reel", "story", "tiktok", "youtube", "ig_reel", "ig_story"]}
 STORY_KEY = "stock-screener:topic-story-posted:"   # + date line: a Story posted without its Reel
 _PARTS = ["hook", "what", "detail", "background", "watch"]
 _DROP = ["watch", "detail", "background"]   # left out in this order when the video is too long

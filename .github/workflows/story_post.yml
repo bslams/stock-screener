@@ -37,7 +37,7 @@ on:
         required: false
         default: false
       only:
-        description: "Only these destinations, comma-separated: youtube,facebook,threads,short,reel,tiktok (empty: STORY_DESTINATIONS)"
+        description: "Only these destinations, comma-separated: youtube,facebook,threads,short,reel,tiktok,instagram (empty: STORY_DESTINATIONS)"
         type: string
         required: false
         default: ""

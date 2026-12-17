@@ -53,7 +53,7 @@ from . import weekly_video as wv, youtube_post as yt
 
 WHO = "proof_long_video"
 POSTED_KEY = "stock-screener:proof-long-posted:"   # + the study's Sunday (YYYY-MM-DD)
-DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok"]
+DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok", "instagram"]
 TEASER_DESTS = wv.TEASER_DESTS
 _TIKTOK_PREFIX = "proof-long:"   # + the day: TikTok's repeat mark
 W, H = sv.W, sv.H

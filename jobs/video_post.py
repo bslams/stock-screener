@@ -1,5 +1,6 @@
 """Post the world market video (jobs/market_video.py) to the Facebook Page as a
-Reel and a Story, to TikTok and to YouTube (a Short).
+Reel and a Story, to TikTok, to YouTube (a Short) and to Instagram (a Reel and a
+Story: ig_reel / ig_story, jobs/ig_post.py; repeat marks in Redis).
 
 Run by .github/workflows/market_post.yml right after the 08:00 post: it uses the
 pieces that post saved (--parts), so it makes no second AI request for the text.
@@ -26,7 +27,7 @@ Usage:
     python -m jobs.video_post --dry-run           # only make the video (out/video/)
     python -m jobs.video_post --parts FILE        # the pieces market_post --save-parts wrote
     python -m jobs.video_post --force             # post even where it is already up
-    python -m jobs.video_post --only youtube      # reel / story / tiktok / youtube: just one of them
+    python -m jobs.video_post --only youtube      # reel / story / tiktok / youtube / ig_reel / ig_story: just one
     python -m jobs.video_post --mode weekly       # daily / weekly instead of by the day
 """
 import argparse
@@ -39,12 +40,13 @@ from typing import List, Optional, Tuple
 import requests
 
 from . import affiliate, config, market_post as mp, market_video as mv, redis_store, tiktok_post as tt
-from . import youtube_post as yt
+from . import ig_post as ig, youtube_post as yt
 from .fb_post import GRAPH_URL, _error
 
 RUPLOAD_URL = "https://rupload.facebook.com/video-upload/" + GRAPH_URL.rsplit("/", 1)[-1]
-_NAMES = {"reel": "Reel", "story": "Story", "tiktok": "TikTok", "youtube": "YouTube"}
-DESTINATIONS = ["reel", "story", "tiktok", "youtube"]
+_NAMES = {"reel": "Reel", "story": "Story", "tiktok": "TikTok", "youtube": "YouTube",
+          "ig_reel": "Instagram Reel", "ig_story": "Instagram Story"}
+DESTINATIONS = ["reel", "story", "tiktok", "youtube", "ig_reel", "ig_story"]
 
 
 def _token() -> str:
@@ -237,6 +239,27 @@ def destinations(want: List[str], line: str, force: bool) -> Tuple[List[str], bo
                       "skipped. Use --force to post again.".format(mark.get("video_id")))
             elif mark is None:
                 todo.append("youtube")
+    for dest, kind in (("ig_reel", "reel"), ("ig_story", "story")):
+        if dest not in want:
+            continue
+        why = ig.ready()
+        if why:
+            print("[video_post] {}: {}; skipped".format(_NAMES[dest], why))
+            continue
+        if force:
+            todo.append(dest)
+            continue
+        try:
+            mark = ig.posted(kind, line)
+        except (redis_store.RedisError, requests.RequestException) as exc:
+            print("[video_post] {}: can't read the repeat mark ({}); skipped".format(_NAMES[dest], exc))
+            failed = True
+            continue
+        if mark:
+            print("[video_post] {}: this video is already up ({}); skipped. "
+                  "Use --force to post again.".format(_NAMES[dest], mark.get("url")))
+        else:
+            todo.append(dest)
     return todo, failed
 
 
@@ -309,17 +332,27 @@ def publish(todo: List[str], got: dict, line: str, done: Optional[List[str]] = N
     `done` (when given) gets the names of the ones posted."""
     failed = False
     done = [] if done is None else done
+    def ig_step(kind: str, fn):
+        media, link = fn()
+        ig.mark(kind, line, media, link)
+        return link
+
     steps = {"reel": lambda: post_reel(got["video"], got["caption"]),
              "story": lambda: post_story(got["story"]),
              "tiktok": lambda: tt.publish(got["video"], got["caption"], line),
-             "youtube": lambda: yt.publish(got["video"], got["caption"], line)}
+             "youtube": lambda: yt.publish(got["video"], got["caption"], line),
+             "ig_reel": lambda: ig_step("reel", lambda: ig.post_reel(got["video"], got["caption"])),
+             "ig_story": lambda: ig_step("story", lambda: ig.post_story(got["story"]))}
     for name in todo:
         if name == "story" and "reel" in todo and "reel" not in done:
             # a Story without its Reel would go up again with the next run's Reel
             print("[video_post] Story: skipped (the Reel didn't go up)")
             continue
-        if name == "story" and not got["story"]:
-            print("[video_post] Story: no version short enough (max 60s); skipped")
+        if name == "ig_story" and "ig_reel" in todo and "ig_reel" not in done:
+            print("[video_post] Instagram Story: skipped (the Instagram Reel didn't go up)")
+            continue
+        if name in ("story", "ig_story") and not got.get("story"):
+            print("[video_post] {}: no version short enough (max 60s); skipped".format(_NAMES[name]))
             failed = True
             continue
         try:

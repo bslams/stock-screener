@@ -178,6 +178,9 @@ TIKTOK_PRIVACY_LEVEL = _get("TIKTOK_PRIVACY_LEVEL", "")
 # The token defaults to FACEBOOK_PAGE_ACCESS_TOKEN (needs instagram_content_publish). Unset = skipped.
 INSTAGRAM_USER_ID = _get("INSTAGRAM_USER_ID", "")
 INSTAGRAM_ACCESS_TOKEN = _get("INSTAGRAM_ACCESS_TOKEN", "")
+# Text/image posts (jobs/fb_post.platforms) only to these, comma-separated: Facebook, Threads,
+# Instagram (e.g. POST_PLATFORMS=Instagram for a test run). Empty = all.
+POST_PLATFORMS = _get("POST_PLATFORMS", "")
 # YouTube Shorts posting of every video (jobs/youtube_post.py, used by jobs/video_post.py).
 # A Google Cloud OAuth client (Desktop app) and the channel's refresh token (from
 # python -m jobs.youtube_post --authorize). Unset = skipped.
@@ -195,7 +198,7 @@ YOUTUBE_SYNTHETIC = _get("YOUTUBE_SYNTHETIC", "off")
 # (the thumbnail, 5-7 insights, the lesson, a link to the full video); short / reel / tiktok / instagram = a vertical teaser of it (up to
 # STORY_TEASER_SECONDS: the opening and the chart, then "watch the full story") as a YouTube
 # Short, a Facebook Reel, on TikTok and an Instagram Reel. One without its settings (keys, tokens) is skipped.
-STORY_DESTINATIONS = _get("STORY_DESTINATIONS", "youtube,facebook,threads")
+STORY_DESTINATIONS = _get("STORY_DESTINATIONS", "youtube,facebook,threads,instagram")
 STORY_TEASER_SECONDS = _get_int("STORY_TEASER_SECONDS", 88)   # Facebook Reels: at most 90 seconds
 STORY_VOICE = _get("STORY_VOICE", "th-TH-NiwatNeural")        # edge-tts voice (male); th-TH-PremwadeeNeural: female
 STORY_TTS_RATE = _get("STORY_TTS_RATE", "+0%")                # speaking speed, e.g. +10% / -5%
@@ -261,7 +264,7 @@ MARKETS_THREADS_TOPIC = _get("MARKETS_THREADS_TOPIC", "ตลาดหุ้น�
 # Then a Threads post with its link, and a vertical teaser (Short, Reel, TikTok) pointing to it.
 # SERIES: on the date line of its texts (the stats report sorts them by it).
 WEEKLY_VIDEO_SERIES = _get("WEEKLY_VIDEO_SERIES", "สรุปตลาดหุ้นโลกรายสัปดาห์")   # "world markets, weekly"
-WEEKLY_VIDEO_DESTINATIONS = _get("WEEKLY_VIDEO_DESTINATIONS", "youtube,facebook,threads")
+WEEKLY_VIDEO_DESTINATIONS = _get("WEEKLY_VIDEO_DESTINATIONS", "youtube,facebook,threads,instagram")
 WEEKLY_TEASER_SECONDS = _get_int("WEEKLY_TEASER_SECONDS", 59)
 WEEKLY_VIDEO_MIN_SECONDS = _get_int("WEEKLY_VIDEO_MIN_SECONDS", 240)
 WEEKLY_VIDEO_MAX_SECONDS = _get_int("WEEKLY_VIDEO_MAX_SECONDS", 600)
@@ -280,7 +283,7 @@ LONG_TEASER_SECONDS = _get_int("LONG_TEASER_SECONDS", 59)
 # default youtube,facebook: no Threads post and no teaser). The voice is edge-tts (STORY_VOICE), not Gemini TTS.
 # SERIES: on the date line of its texts (the stats report sorts them by it).
 PROOF_LONG_SERIES = _get("PROOF_LONG_SERIES", "พิสูจน์ด้วยตัวเลข ฉบับเต็ม")   # "proof by numbers, full version"
-PROOF_LONG_DESTINATIONS = _get("PROOF_LONG_DESTINATIONS", "youtube,facebook")
+PROOF_LONG_DESTINATIONS = _get("PROOF_LONG_DESTINATIONS", "youtube,facebook,instagram")
 PROOF_LONG_MIN_SECONDS = _get_int("PROOF_LONG_MIN_SECONDS", 180)
 PROOF_LONG_MAX_SECONDS = _get_int("PROOF_LONG_MAX_SECONDS", 540)
 PROOF_LONG_LETTERS = _get_int("PROOF_LONG_LETTERS", 4000)
@@ -437,7 +440,7 @@ HOUSE_VIDEO_SPEED = _get("HOUSE_VIDEO_SPEED", "")
 # least HOUSE_ROUNDUP_MIN outlooks posted since then (within HOUSE_ROUNDUP_DAYS). DESTINATIONS: youtube, facebook,
 # threads, and the vertical teaser's short, reel, tiktok (leave those out for no teaser).
 HOUSE_ROUNDUP_SERIES = _get("HOUSE_ROUNDUP_SERIES", "สรุปมุมมองสถาบันการเงินโลก")   # "global firms' views, summed up"
-HOUSE_ROUNDUP_DESTINATIONS = _get("HOUSE_ROUNDUP_DESTINATIONS", "youtube,facebook,threads")
+HOUSE_ROUNDUP_DESTINATIONS = _get("HOUSE_ROUNDUP_DESTINATIONS", "youtube,facebook,threads,instagram")
 HOUSE_ROUNDUP_MIN = _get_int("HOUSE_ROUNDUP_MIN", 3)
 HOUSE_ROUNDUP_DAYS = _get_int("HOUSE_ROUNDUP_DAYS", 40)
 HOUSE_ROUNDUP_GAP_DAYS = _get_int("HOUSE_ROUNDUP_GAP_DAYS", 25)
@@ -461,7 +464,7 @@ CONCEPTS_JSON = REPO_ROOT / "jobs" / "concepts.json"
 # short / reel / tiktok for no teaser). The voice is edge-tts (STORY_VOICE), not Gemini TTS. SERIES: on the
 # date line of its texts.
 CONCEPT_LONG_SERIES = _get("CONCEPT_LONG_SERIES", "อธิบายกลไกการลงทุน ฉบับเต็ม")   # "investing mechanisms explained, full"
-CONCEPT_LONG_DESTINATIONS = _get("CONCEPT_LONG_DESTINATIONS", "youtube,facebook,threads")
+CONCEPT_LONG_DESTINATIONS = _get("CONCEPT_LONG_DESTINATIONS", "youtube,facebook,threads,instagram")
 CONCEPT_LONG_MIN_SECONDS = _get_int("CONCEPT_LONG_MIN_SECONDS", 240)
 CONCEPT_LONG_MAX_SECONDS = _get_int("CONCEPT_LONG_MAX_SECONDS", 600)
 CONCEPT_LONG_LETTERS = _get_int("CONCEPT_LONG_LETTERS", 5000)

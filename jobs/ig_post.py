@@ -1,24 +1,29 @@
-"""Post a vertical video to Instagram as a Reel (Instagram Graph API, resumable upload).
-Used by jobs/story_video.py for the story teaser.
+"""Post to Instagram (Instagram Graph API, Business / Creator account linked to the Page):
+Reels and Stories (video, resumable upload from the file) and photo posts / photo
+Stories (from a public JPEG link; jobs/fb_post.py hosts the card image on the Page).
 
-Setup (once): the Instagram account is a Business / Creator account linked to the
-Facebook Page; the Meta app has instagram_basic + instagram_content_publish. The id is
-the Page's instagram_business_account (GET /{page-id}?fields=instagram_business_account).
-The token defaults to FACEBOOK_PAGE_ACCESS_TOKEN.
+Used by jobs/fb_post.py (text posts with a card: a photo post + a photo Story),
+jobs/video_post.py (destinations ig_reel / ig_story) and the long-video jobs
+(destination instagram: the teaser as a Reel). Setup: docs/instagram-setup.md;
+python -m jobs.ig_post --setup prints the ids and a never-expiring token.
 
-Flow: create a REELS container (upload_type=resumable), upload the file to
-rupload.facebook.com, wait until the container is FINISHED, publish it, read the permalink.
+Repeat check: Instagram's API can't search captions cheaply, so each post leaves a
+mark in Upstash Redis (POSTED_KEY + kind + date line), written once it is published.
+
+Flow: create a container, (video) upload the file to rupload.facebook.com, wait
+until it is FINISHED, publish it, read the permalink.
 """
 import time
 from pathlib import Path
-from typing import Optional, Tuple
+from typing import Dict, Optional, Tuple
 
 import requests
 
-from . import config
+from . import config, redis_store
 from .fb_post import GRAPH_URL, _error
 
 RUPLOAD_URL = "https://rupload.facebook.com/ig-api-upload/" + GRAPH_URL.rsplit("/", 1)[-1]
+POSTED_KEY = "stock-screener:ig-posted:"
 
 
 def _token() -> str:
@@ -32,6 +37,24 @@ def ready() -> Optional[str]:
     if not _token():
         return "INSTAGRAM_ACCESS_TOKEN / FACEBOOK_PAGE_ACCESS_TOKEN empty"
     return None
+
+
+def posted(kind: str, line: str) -> Optional[Dict]:
+    """The mark of this kind (post / story / reel) and date line, or None (also without Redis)."""
+    if not redis_store.is_configured():
+        return None
+    return redis_store.get_json(POSTED_KEY + kind + ":" + line)
+
+
+def mark(kind: str, line: str, media: str, link: str) -> None:
+    """Remember the post (40 days); a failed mark is only logged."""
+    if not redis_store.is_configured():
+        return
+    try:
+        redis_store.set_json(POSTED_KEY + kind + ":" + line,
+                             {"id": media, "url": link, "at": int(time.time())}, ex=40 * 86400)
+    except (redis_store.RedisError, requests.RequestException) as exc:
+        print("[ig_post] {} is up but its mark failed ({})".format(kind, exc))
 
 
 def caption(text: str) -> str:
@@ -49,35 +72,37 @@ def caption(text: str) -> str:
 def _wait(container: str, token: str, most: int = 600) -> None:
     end, status = time.time() + most, ""
     while time.time() < end:
-        time.sleep(10)
         try:
             r = requests.get("{}/{}".format(GRAPH_URL, container), timeout=30,
                              params={"fields": "status_code,status", "access_token": token})
             got = r.json() if r.status_code == 200 else {}
         except (requests.RequestException, ValueError):
-            continue
+            got = {}
         status = got.get("status_code") or status
         if status == "FINISHED":
             return
         if status in ("ERROR", "EXPIRED"):
-            raise RuntimeError("Instagram couldn't process the video: {}".format(got.get("status")))
+            raise RuntimeError("Instagram couldn't process the media: {}".format(got.get("status")))
+        time.sleep(5)
     raise RuntimeError("Instagram still processing after {}s ({})".format(most, status or "?"))
 
 
-def post_reel(video: Path, text: str, share_to_feed: bool = True) -> Tuple[str, str]:
-    """Post the video as a Reel with the caption; (media id, permalink). Raises when it fails."""
+def _post(params: Dict, video: Optional[Path] = None) -> Tuple[str, str]:
+    """Container with `params` (+ the video file) -> published; (media id, permalink)."""
     token, user = _token(), config.INSTAGRAM_USER_ID
-    r = requests.post("{}/{}/media".format(GRAPH_URL, user), timeout=60, data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": caption(text),
-        "share_to_feed": "true" if share_to_feed else "false", "access_token": token})
+    data = dict(params, access_token=token)
+    if video is not None:
+        data["upload_type"] = "resumable"
+    r = requests.post("{}/{}/media".format(GRAPH_URL, user), timeout=60, data=data)
     if r.status_code != 200 or not r.json().get("id"):
         raise RuntimeError("Instagram refused the container: " + _error(r))
     container = r.json()["id"]
-    data = Path(video).read_bytes()
-    up = requests.post("{}/{}".format(RUPLOAD_URL, container), data=data, timeout=600, headers={
-        "Authorization": "OAuth " + token, "offset": "0", "file_size": str(len(data))})
-    if up.status_code != 200:
-        raise RuntimeError("the Instagram upload failed: " + _error(up))
+    if video is not None:
+        body = Path(video).read_bytes()
+        up = requests.post("{}/{}".format(RUPLOAD_URL, container), data=body, timeout=600, headers={
+            "Authorization": "OAuth " + token, "offset": "0", "file_size": str(len(body))})
+        if up.status_code != 200:
+            raise RuntimeError("the Instagram upload failed: " + _error(up))
     _wait(container, token)
     r = requests.post("{}/{}/media_publish".format(GRAPH_URL, user), timeout=60,
                       data={"creation_id": container, "access_token": token})
@@ -93,6 +118,26 @@ def post_reel(video: Path, text: str, share_to_feed: bool = True) -> Tuple[str, 
         pass
     return media, link
 
+
+def post_reel(video: Path, text: str, share_to_feed: bool = True) -> Tuple[str, str]:
+    """The video as a Reel with the caption; (media id, permalink). Raises when it fails."""
+    return _post({"media_type": "REELS", "caption": caption(text),
+                  "share_to_feed": "true" if share_to_feed else "false"}, video)
+
+
+def post_story(video: Path) -> Tuple[str, str]:
+    """The video as a Story (at most 60 seconds); (media id, link). Raises when it fails."""
+    return _post({"media_type": "STORIES"}, video)
+
+
+def post_image(image_url: str, text: str) -> Tuple[str, str]:
+    """A photo post from a public JPEG link with the caption; (media id, permalink)."""
+    return _post({"image_url": image_url, "caption": caption(text)})
+
+
+def post_image_story(image_url: str) -> Tuple[str, str]:
+    """A photo Story from a public JPEG link; (media id, link)."""
+    return _post({"media_type": "STORIES", "image_url": image_url})
 
 def setup(app_id: str, app_secret: str, short_token: str) -> int:
     """Short-lived user token (Graph API Explorer) -> the never-expiring Page token,
