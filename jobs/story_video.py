@@ -646,6 +646,7 @@ _VOICED = [0]   # voice files made so far: each file gets a new name
 # words edge-tts says wrong, respelled the way Thai people say them (the audio only, not the texts)
 _RESPELL = {
     "กลไก": "กนไก",   # edge-tts says "กน-ไก๋"
+    "DXY": "ดี, เอ็กซ์, วาย",   # letter by letter, with a short pause between them
 }
 
 
