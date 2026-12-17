@@ -139,6 +139,26 @@ def post_image_story(image_url: str) -> Tuple[str, str]:
     """A photo Story from a public JPEG link; (media id, link)."""
     return _post({"media_type": "STORIES", "image_url": image_url})
 
+def story_frame(image: Path) -> Path:
+    """The card in the middle of a 1080x1920 (9:16) JPEG on a blurred, darkened copy of
+    itself, so a Story shows all of it (Instagram crops a 4:5 image to fill the screen)."""
+    from PIL import Image, ImageEnhance, ImageFilter
+    W, H = 1080, 1920
+    card = Image.open(image).convert("RGB")
+    card = card.resize((W, round(card.height * W / card.width)), Image.LANCZOS)
+    if card.height > H:
+        card = card.resize((round(card.width * H / card.height), H), Image.LANCZOS)
+    scale = max(W / card.width, H / card.height)
+    bg = card.resize((round(card.width * scale) + 1, round(card.height * scale) + 1), Image.LANCZOS)
+    left, top = (bg.width - W) // 2, (bg.height - H) // 2
+    bg = bg.crop((left, top, left + W, top + H)).filter(ImageFilter.GaussianBlur(40))
+    bg = ImageEnhance.Brightness(bg).enhance(0.45)
+    bg.paste(card, ((W - card.width) // 2, (H - card.height) // 2))
+    out = Path(image).with_name(Path(image).stem + "_story.jpg")
+    bg.save(out, "JPEG", quality=92)
+    return out
+
+
 def setup(app_id: str, app_secret: str, short_token: str) -> int:
     """Short-lived user token (Graph API Explorer) -> the never-expiring Page token,
     the Instagram user id and a permission check. Prints the values for the secrets."""

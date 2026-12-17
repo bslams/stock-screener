@@ -270,10 +270,11 @@ def _ig_post(message: str, image: Optional[Path], photo: dict, date_line: str) -
     media, link = ig_post.post_image(url, message)
     ig_post.mark("post", date_line, media, link)
     try:
-        sid, slink = ig_post.post_image_story(url)
+        story_url = _fb_image_url(_fb_photo(ig_post.story_frame(image), published=False)["id"])
+        sid, slink = ig_post.post_image_story(story_url)
         ig_post.mark("story", date_line, sid, slink)
         print("[fb_post] Instagram: Story posted")
-    except (RuntimeError, requests.RequestException) as exc:
+    except (RuntimeError, OSError, requests.RequestException) as exc:
         print("[fb_post] Instagram: the post is up, the Story failed ({})".format(exc))
     return link
 
