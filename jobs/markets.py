@@ -162,13 +162,23 @@ def fetch_quotes(session, crumb, symbols: List[str]) -> Dict[str, Dict]:
     """symbol -> Yahoo v7 quote dict (empty if unavailable)."""
     if not session or not symbols:
         return {}
-    try:
-        r = session.get(QUOTE_URL, timeout=20,
-                        params={"symbols": ",".join(symbols), "crumb": crumb})
-        return {q["symbol"]: q for q in r.json()["quoteResponse"]["result"]}
-    except (requests.RequestException, ValueError, KeyError) as exc:
-        print("[markets] quotes failed: {}".format(exc))
-        return {}
+    # Yahoo sometimes answers with {"finance": {"error": ...}} (e.g. "Invalid
+    # Crumb" from CI runner IPs) instead of quoteResponse: try the other host
+    # and back off a little before giving up.
+    params = {"symbols": ",".join(symbols), "crumb": crumb}
+    for attempt, host in enumerate(("query2", "query1", "query2", "query1")):
+        if attempt:
+            time.sleep(2 * attempt)
+        try:
+            r = session.get(QUOTE_URL.replace("query2", host, 1), timeout=20, params=params)
+            data = r.json()
+            if "quoteResponse" in data:
+                return {q["symbol"]: q for q in data["quoteResponse"].get("result") or []}
+            err = (data.get("finance") or {}).get("error") or data
+            print("[markets] quotes failed ({} HTTP {}): {}".format(host, r.status_code, err))
+        except (requests.RequestException, ValueError, AttributeError) as exc:
+            print("[markets] quotes failed ({}): {}".format(host, exc))
+    return {}
 
 
 # --- valuation ---------------------------------------------------------------
