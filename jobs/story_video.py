@@ -643,6 +643,17 @@ def _rate(extra: int = 0) -> str:
 
 _VOICED = [0]   # voice files made so far: each file gets a new name
 
+# words edge-tts says wrong, respelled the way Thai people say them (the audio only, not the texts)
+_RESPELL = {
+    "กลไก": "กนไก",   # edge-tts says "กน-ไก๋"
+}
+
+
+def _for_voice(text: str) -> str:
+    for word, said in _RESPELL.items():
+        text = text.replace(word, said)
+    return text
+
 
 def voice(scenes: List[Dict], folder: Path, rate: Optional[str] = None, again: bool = False) -> None:
     """Each scene's narration (edge-tts) as PCM in scene["pcm"]: the scenes that have none
@@ -655,7 +666,7 @@ def voice(scenes: List[Dict], folder: Path, rate: Optional[str] = None, again: b
     rate = rate or _rate()
 
     async def one(text: str, path: Path) -> None:
-        await edge_tts.Communicate(text, config.STORY_VOICE, rate=rate).save(str(path))
+        await edge_tts.Communicate(_for_voice(text), config.STORY_VOICE, rate=rate).save(str(path))
 
     todo = [(i, s) for i, s in enumerate(scenes) if s["say"] and (again or "pcm" not in s)]
     for n, (i, s) in enumerate(todo):
