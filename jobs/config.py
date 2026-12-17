@@ -302,7 +302,7 @@ FOREX_FACTORY_URL = _get("FOREX_FACTORY_URL", "https://nfs.faireconomy.media/ff_
 TH_CALENDAR_JSON = REPO_ROOT / "jobs" / "th_calendar.json"
 TONIGHT_SERIES = _get("TONIGHT_SERIES", "ปัจจัยที่ต้องติดตามคืนนี้")  # Thai for "what to watch tonight"
 TONIGHT_TAGS = _get("TONIGHT_TAGS", "#ข่าวการลงทุน #หุ้นอเมริกา")
-TONIGHT_THREADS_TOPIC = _get("TONIGHT_THREADS_TOPIC", "หุ้นอเมริกา")  # Thai for "US stocks"
+TONIGHT_THREADS_TOPIC = _get("TONIGHT_THREADS_TOPIC", "การลงทุน")  # Thai for "investing"
 TONIGHT_EVENTS = _get_int("TONIGHT_EVENTS", 6)      # economic events at most (a US holiday not counted)
 TONIGHT_EARNINGS = _get_int("TONIGHT_EARNINGS", 6)  # companies at most (largest revenue first)
 # Topic of the day post (jobs/topic_post.py; .github/workflows/topic_post.yml, every day

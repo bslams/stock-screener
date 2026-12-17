@@ -204,7 +204,8 @@ def build_post(day: date, events: List[Dict], earn: List[Dict], us: List[str],
 
     # Threads: hook + the top events (and earnings) in the main post, the details in the replies
     topic = ai.topic_tag(config.TONIGHT_THREADS_TOPIC)
-    tail = ["", "\U0001f447 " + _TH_MORE] + ht.lead(got.get("hashtags"), topic, tags)
+    # the series topic always (not the AI's subject tag, e.g. #ยอดค้าปลีก "retail sales")
+    tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else ht.lead(got.get("hashtags"), topic, tags))
     head = [hook] + ([subhook] if subhook else []) + ["", line, ""]
     ranked = sorted(ev_short, key=lambda x: (op._key(x[0]), x[0]["impact"] != "High",
                                              x[0]["country"] != "USD", x[0]["sort"]))[:4]
