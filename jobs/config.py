@@ -456,7 +456,7 @@ CONCEPTS_JSON = REPO_ROOT / "jobs" / "concepts.json"
 # short / reel / tiktok for no teaser). The voice is edge-tts (STORY_VOICE), not Gemini TTS. SERIES: on the
 # date line of its texts.
 CONCEPT_LONG_SERIES = _get("CONCEPT_LONG_SERIES", "อธิบายกลไกการลงทุน ฉบับเต็ม")   # "investing mechanisms explained, full"
-CONCEPT_LONG_DESTINATIONS = _get("CONCEPT_LONG_DESTINATIONS", "youtube,facebook,threads,short,reel,tiktok")
+CONCEPT_LONG_DESTINATIONS = _get("CONCEPT_LONG_DESTINATIONS", "youtube,facebook,threads")
 CONCEPT_LONG_MIN_SECONDS = _get_int("CONCEPT_LONG_MIN_SECONDS", 240)
 CONCEPT_LONG_MAX_SECONDS = _get_int("CONCEPT_LONG_MAX_SECONDS", 600)
 CONCEPT_LONG_LETTERS = _get_int("CONCEPT_LONG_LETTERS", 5000)

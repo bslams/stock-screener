@@ -41,7 +41,7 @@ Every video has a Gemini TTS voice-over.
 | 11:45       | Thu                 | Investing concept, long video ⁹ | ✅  | ✅       | ✅   |       | ✅     | ✅      | `concept_post.yml`    |
 | 12:15       | Sun                 | Weekly recap video ⁷          | ✅  | ✅       | ✅   |       | ✅     | ✅      | `weekly_video.yml`    |
 | 16:00       | Every day           | Topic of the day (news story) | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `topic_post.yml`      |
-| 17:10       | Mon–Fri ³           | SET top gainers / losers      | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `set_movers_post.yml` |
+| 17:00       | Mon–Fri ³           | SET top gainers / losers      | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `set_movers_post.yml` |
 | 17:30       | Every day           | Asia + Europe news            | ✅  | ✅       |      |       |        |         | `asia_post.yml`       |
 | 19:00       | Mon–Fri ⁵           | Tonight watchlist             | ✅  | ✅       |      |       |        |         | `tonight_post.yml`    |
 | 19:00       | Sun                 | Week ahead outlook            | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `outlook_post.yml`    |
@@ -83,13 +83,11 @@ Every video has a Gemini TTS voice-over.
    this video and its teaser, and the weekly recap video and its Short: 9,600 units, no room for a
    rerun.
 9. **Investing concept, long video:** the concept post as a 5-10 minute explainer on YouTube and
-   as a Facebook Page video, with a Threads post and its link, and a vertical teaser of up to 59
-   seconds as a YouTube Short, a Reel and on TikTok (on by default: `short,reel,tiktok` in
-   `CONCEPT_LONG_DESTINATIONS`). The voice is edge-tts. The last step of `concept_post.yml`, after
-   the post and the short video.
+   as a Facebook Page video, with a Threads post and its link. No vertical teaser by default (add
+   `short,reel,tiktok` to `CONCEPT_LONG_DESTINATIONS` for one of up to 59 seconds). The voice is
+   edge-tts. The last step of `concept_post.yml`, after the post and the short video.
    YouTube quota from Wednesday 15:00 to Thursday 15:00: Wednesday's topic Short, Thursday's
-   market, earnings and concept Shorts, and this video and its teaser: 9,600 units, no room for a
-   rerun.
+   market, earnings and concept Shorts, and this video: 8,000 units.
 10. **House view roundup, long video:** the outlooks posted lately in one 5-10 minute video on
     YouTube and as a Facebook Page video, with a Threads post and its link, and a vertical teaser of
     up to 59 seconds as a YouTube Short, a Reel and on TikTok (on by default: `short,reel,tiktok` in
@@ -113,7 +111,6 @@ Every video has a Gemini TTS voice-over.
 | 11:45       | – | House view 🎬 | Quote 🎬 | Concept 🎬 + long 📺 | House view 🎬 (+ roundup 📺 monthly) | Quote 🎬 | – |
 | 12:15       | – | – | – | – | – | – | Weekly recap 🎬 |
 | 16:00       | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 |
-| 17:10       | SET movers 🎬 | SET movers 🎬 | SET movers 🎬 | SET movers 🎬 | SET movers 🎬 | – | – |
 | 17:30       | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news | Asia news |
 | 19:00       | Tonight | Tonight | Tonight | Tonight | Tonight | – | Week ahead 🎬 |
 

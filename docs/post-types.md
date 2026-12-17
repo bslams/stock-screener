@@ -276,11 +276,10 @@ week's real numbers.
     than the post. A phrase with a real number that isn't in the data, or an advice word, is dropped;
     the made-up example may use round numbers, never next to a real market's name.
   - Voice: edge-tts (`STORY_VOICE`), so no Gemini TTS quota.
-  - Teaser: up to 59 seconds as a YouTube Short, a Reel and on TikTok, every time: the concept,
-    then how it works. Thursday's
-    YouTube quota up to 15:00 comes to 9,600 units with the video and its teaser, no room for a
-    rerun; a `CONCEPT_LONG_DESTINATIONS` variable without `short` takes the Short out.
-  - Settings: `CONCEPT_LONG_DESTINATIONS` (youtube, facebook, threads, short, reel, tiktok),
+  - Teaser: off by default; adding `short,reel,tiktok` to `CONCEPT_LONG_DESTINATIONS` brings back a
+    vertical teaser of up to 59 seconds (the concept, then how it works) as a YouTube Short, a Reel
+    and on TikTok.
+  - Settings: `CONCEPT_LONG_DESTINATIONS` (youtube, facebook, threads),
     `CONCEPT_LONG_MIN_SECONDS` / `CONCEPT_LONG_MAX_SECONDS` (240 / 600), `CONCEPT_LONG_LETTERS` (5000),
     `CONCEPT_LONG_PRIVACY`, `CONCEPT_LONG_TAGS`, `CONCEPT_LONG_SERIES`; the workflow's `long_video` input turns it off.
 - **On demand:** pick a concept.
