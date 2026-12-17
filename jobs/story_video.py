@@ -2,7 +2,7 @@
 minutes, 1920x1080), posted to YouTube's main Videos tab (not Shorts) and as a
 normal video of the Facebook Page; plus a vertical teaser of it (1080x1920, up to
 STORY_TEASER_SECONDS: the opening, the chart, "watch the full story") as a
-YouTube Short, a Facebook Reel and on TikTok. STORY_DESTINATIONS picks them.
+YouTube Short, a Facebook Reel, on TikTok and an Instagram Reel. STORY_DESTINATIONS picks them.
 
 Run by .github/workflows/story_post.yml once a week. Each run tells the next
 story of jobs/crash_stories.json that isn't up yet (a mark in Upstash Redis, with
@@ -58,7 +58,7 @@ import numpy as np
 import requests
 
 from . import ai_news as ai, config, fetch_data as fd, market_video as mv, redis_store
-from . import fb_post as fbp, tiktok_post as tt, video_post as vp, youtube_post as yt
+from . import fb_post as fbp, ig_post as ig, tiktok_post as tt, video_post as vp, youtube_post as yt
 
 WHO = "story_video"
 MUSIC_DIR = Path(__file__).resolve().parent / "assets" / "music"
@@ -1906,7 +1906,7 @@ def video_title(raw: Dict, story: Dict) -> str:
 
 
 def teaser_texts(got: Dict, yt_url: str = "", fb_url: str = "") -> Dict[str, str]:
-    """The teaser's texts: "short_title" / "short" (YouTube Short), "reel", "tiktok"; each
+    """The teaser's texts: "short_title" / "short" (YouTube Short), "reel", "tiktok", "instagram"; each
     points to the full video (its link where the platform shows links)."""
     tags = hashtags(got["tags"])
     warn = "⚠️ " + _TH_DISCLAIMER
@@ -1917,7 +1917,8 @@ def teaser_texts(got: Dict, yt_url: str = "", fb_url: str = "") -> Dict[str, str
             "short": "\n\n".join([got["summary"], _TH_FULL_AT.format(yt_url) if yt_url else channel,
                                   warn, tags]),
             "reel": "\n\n".join([got["title"], got["summary"], full, warn, tags]),
-            "tiktok": "\n\n".join([got["title"], got["summary"], channel, warn, tags])}
+            "tiktok": "\n\n".join([got["title"], got["summary"], channel, warn, tags]),
+            "instagram": "\n\n".join([got["title"], got["summary"], channel, warn, tags])}
 
 
 # ---------- the Threads thread (deep insight) ----------
@@ -2106,8 +2107,8 @@ def make(story: Dict, out: Path, max_scenes: int = 0, teaser: bool = True,
     return got
 
 
-DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok"]
-TEASER_DESTS = ("short", "reel", "tiktok")
+DESTS = ["youtube", "facebook", "threads", "short", "reel", "tiktok", "instagram"]
+TEASER_DESTS = ("short", "reel", "tiktok", "instagram")
 
 
 def done(mark: Optional[Dict]) -> Dict[str, Dict]:
@@ -2140,6 +2141,8 @@ def _dest_ready(dest: str) -> Optional[str]:
         return "FACEBOOK_PAGE_ID / FACEBOOK_PAGE_ACCESS_TOKEN empty"
     if dest == "threads":
         return None if config.THREADS_ACCESS_TOKEN else "THREADS_ACCESS_TOKEN empty"
+    if dest == "instagram":
+        return ig.ready()
     return tt.ready()
 
 
@@ -2290,7 +2293,10 @@ def main(argv=None) -> int:
             pid = tt.publish(teaser, texts["tiktok"], TIKTOK_PREFIX + story["id"])
             return pid, "tiktok publish id " + pid
 
-        for dest, fn in (("short", short), ("reel", reel), ("tiktok", tiktok)):
+        def instagram():
+            return ig.post_reel(teaser, texts["instagram"])
+
+        for dest, fn in (("short", short), ("reel", reel), ("tiktok", tiktok), ("instagram", instagram)):
             if dest in todo:
                 post(dest, fn)
     if failed:

@@ -173,6 +173,11 @@ TIKTOK_REFRESH_TOKEN = _get("TIKTOK_REFRESH_TOKEN", "")
 # PUBLIC_TO_EVERYONE / MUTUAL_FOLLOW_FRIENDS / FOLLOWER_OF_CREATOR / SELF_ONLY (private);
 # empty = public when the account allows it. An app not yet audited by TikTok can only post SELF_ONLY.
 TIKTOK_PRIVACY_LEVEL = _get("TIKTOK_PRIVACY_LEVEL", "")
+# Instagram Reels posting (jobs/ig_post.py, used by jobs/story_video.py). The account is a
+# Business / Creator account linked to the Page; the id is the Page's instagram_business_account.
+# The token defaults to FACEBOOK_PAGE_ACCESS_TOKEN (needs instagram_content_publish). Unset = skipped.
+INSTAGRAM_USER_ID = _get("INSTAGRAM_USER_ID", "")
+INSTAGRAM_ACCESS_TOKEN = _get("INSTAGRAM_ACCESS_TOKEN", "")
 # YouTube Shorts posting of every video (jobs/youtube_post.py, used by jobs/video_post.py).
 # A Google Cloud OAuth client (Desktop app) and the channel's refresh token (from
 # python -m jobs.youtube_post --authorize). Unset = skipped.
@@ -187,9 +192,9 @@ YOUTUBE_SYNTHETIC = _get("YOUTUBE_SYNTHETIC", "off")
 # story of jobs/crash_stories.json, 8-10 minutes, to YouTube's main Videos tab.
 # STORY_DESTINATIONS: youtube = the long video on YouTube; facebook = the same video as a
 # normal (long) video of the Page; threads = a deep-insight thread about the story on Threads
-# (the thumbnail, 5-7 insights, the lesson, a link to the full video); short / reel / tiktok = a vertical teaser of it (up to
+# (the thumbnail, 5-7 insights, the lesson, a link to the full video); short / reel / tiktok / instagram = a vertical teaser of it (up to
 # STORY_TEASER_SECONDS: the opening and the chart, then "watch the full story") as a YouTube
-# Short, a Facebook Reel and on TikTok. One without its settings (keys, tokens) is skipped.
+# Short, a Facebook Reel, on TikTok and an Instagram Reel. One without its settings (keys, tokens) is skipped.
 STORY_DESTINATIONS = _get("STORY_DESTINATIONS", "youtube,facebook,threads")
 STORY_TEASER_SECONDS = _get_int("STORY_TEASER_SECONDS", 88)   # Facebook Reels: at most 90 seconds
 STORY_VOICE = _get("STORY_VOICE", "th-TH-NiwatNeural")        # edge-tts voice (male); th-TH-PremwadeeNeural: female
