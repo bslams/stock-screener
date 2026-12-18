@@ -85,7 +85,7 @@ _TH_END_SAY = "ติดตามเพจลงทุนยังไงไว�
 _WANT = {"all": ["reel", "story", "tiktok", "youtube", "ig_reel", "ig_story"],
          "reel_story": ["reel", "story", "tiktok", "youtube", "ig_reel", "ig_story"],
          "reel": ["reel", "tiktok", "youtube", "ig_reel"], "story": ["story", "tiktok", "youtube", "ig_story"],
-         "post": [],
+         "post": [], "ig_post": [],
          "reel_story_tiktok_youtube": ["reel", "story", "tiktok", "youtube", "ig_reel", "ig_story"]}
 STORY_KEY = "stock-screener:topic-story-posted:"   # + date line: a Story posted without its Reel
 _PARTS = ["hook", "what", "detail", "background", "watch"]
@@ -538,6 +538,9 @@ def main(argv=None) -> int:
     picked = bool(parts.get("picked"))
     if picked and not args.on_demand:
         print("[topic_video] an on-demand post; its video only with --on-demand")
+        return 0
+    if output == "ig_post" and not args.only:
+        print("[topic_video] output ig_post: the Instagram post only; no video")
         return 0
     if picked and args.output != "reel_story_tiktok_youtube":
         output = "all"   # the output setting is the day's post's (unless chosen for this run)

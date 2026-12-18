@@ -79,6 +79,8 @@ post is always the text post): "all" (default) the text post and the video (Reel
 Story), "post" the post only (card image + text), "reel" / "story" / "reel_story" the video only
 (jobs/topic_video.py posts it, and then keeps the topic in Upstash Redis, RECENT_KEY,
 since no text post on the Page tells it was posted). Threads always gets the text post.
+"ig_post" (an on-demand post too): the Instagram post only (card image + caption), no
+Facebook, no Threads, no video.
 """
 import argparse
 import difflib
@@ -361,7 +363,7 @@ def topics(heads: List[Dict]) -> List[Dict]:
     return out
 
 
-OUTPUTS = ("all", "post", "reel", "story", "reel_story", "reel_story_tiktok_youtube")   # what the day's post is
+OUTPUTS = ("all", "post", "reel", "story", "reel_story", "reel_story_tiktok_youtube", "ig_post")   # what the day's post is
 VIDEO_ONLY = ("reel", "story", "reel_story", "reel_story_tiktok_youtube")                 # ... without the text post
 RECENT_KEY = "stock-screener:topic-recent"   # the original headlines of recent video-only topics
 
@@ -1513,7 +1515,8 @@ def main(argv=None) -> int:
                     help="also save the post's facts (JSON) for the video (jobs/topic_video.py)")
     ap.add_argument("--output", choices=OUTPUTS, default=None,
                     help="the day's post on Facebook: all / post (with the post) or reel / story / "
-                         "reel_story (the video only); default TOPIC_OUTPUT, else all")
+                         "reel_story (the video only); ig_post = the Instagram post only (on-demand "
+                         "too: no Facebook, Threads or video); default TOPIC_OUTPUT, else all")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     url, query = args.url.strip(), args.topic.strip()
@@ -1547,6 +1550,11 @@ def main(argv=None) -> int:
                                          day=datetime.now(timezone(timedelta(hours=7))).date())
         if video_only:
             todo = [t for t in todo if t != "Facebook"]
+        if output == "ig_post":
+            todo = [t for t in todo if t == "Instagram"]
+            if not todo:
+                print("[topic_post] output ig_post: Instagram isn't set or the post is already up")
+                return 1 if failed else 0
         # video only: on even with no text post to publish, for the video's facts
         # (the video has its own repeat check)
         if not todo and not video_only:
@@ -1604,7 +1612,9 @@ def main(argv=None) -> int:
         image = card(got, source, picked=on_demand)
     print("[topic_post] image: {}".format(image or "none (text only)"))
     if args.dry_run:
-        fb_post.show("" if video_only else post["facebook"], post["threads"],
+        if output == "ig_post":
+            print("[topic_post] output ig_post: only Instagram would get this (card image + caption)")
+        fb_post.show("" if video_only else post["facebook"], [] if output == "ig_post" else post["threads"],
                      "dry run ({}); this would be posted".format(got["model"]))
         return 0
     if not todo:   # video only, Threads already up or not set

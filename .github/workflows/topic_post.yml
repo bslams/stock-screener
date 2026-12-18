@@ -62,9 +62,9 @@ on:
         required: false
         default: false
       output:
-        description: "The day's post on Facebook: all = post + Reel + Story, post = the post only (card image + text), reel / story / reel_story = the video only, reel_story_tiktok_youtube = Reel + Story + TikTok + YouTube only (on-demand videos too) (default: the TOPIC_OUTPUT variable, else all). Threads always gets the post."
+        description: "The day's post on Facebook: all = post + Reel + Story, post = the post only (card image + text), reel / story / reel_story = the video only, reel_story_tiktok_youtube = Reel + Story + TikTok + YouTube only (on-demand videos too), ig_post = the Instagram post only (card + caption; on-demand too; no Facebook, Threads or video) (default: the TOPIC_OUTPUT variable, else all). Threads always gets the post."
         type: choice
-        options: [default, all, post, reel, story, reel_story, reel_story_tiktok_youtube]
+        options: [default, all, post, reel, story, reel_story, reel_story_tiktok_youtube, ig_post]
         required: false
         default: default
       allow_silent:
@@ -142,7 +142,7 @@ jobs:
       # the "video" input (then always the Reel, Story and TikTok). Where the day's video
       # goes follows the output (post: no video).
       - name: Make the story video and post it (Reel, Story, TikTok, YouTube)
-        if: ${{ !cancelled() && (inputs.video || (!inputs.alert && inputs.url == '' && inputs.topic == '')) }}
+        if: ${{ !cancelled() && inputs.output != 'ig_post' && (inputs.video || (!inputs.alert && inputs.url == '' && inputs.topic == '')) }}
         env:
           TOPIC_OUTPUT: ${{ (inputs.output && inputs.output != 'default') && inputs.output || vars.TOPIC_OUTPUT }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
