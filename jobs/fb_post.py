@@ -67,9 +67,16 @@ THREADS_URL = "https://graph.threads.net/v1.0"
 
 def _error(r: requests.Response) -> str:
     try:
-        err = r.json().get("error") or {}
+        body = r.json()
+        err = body.get("error") or {}
+        if not err and isinstance(body.get("debug_info"), dict):  # rupload.facebook.com replies
+            dbg = body["debug_info"]
+            return "HTTP {}: {} ({}, retriable {})".format(
+                r.status_code, dbg.get("message"), dbg.get("type"), dbg.get("retriable"))
+        if not err:
+            return "HTTP {}: {}".format(r.status_code, r.text[:300])
         return "HTTP {}: {} (code {})".format(r.status_code, err.get("message"), err.get("code"))
-    except ValueError:
+    except (ValueError, AttributeError):
         return "HTTP {}: {}".format(r.status_code, r.text[:200])
 
 
