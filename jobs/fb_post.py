@@ -311,7 +311,8 @@ def platforms(force: bool, date_line: str, day=None, limit: int = 10):
     }
     todo, failed = [], False
     _IG_LINE["line"] = date_line
-    only = {p.strip().lower() for p in config.POST_PLATFORMS.split(",") if p.strip()}
+    only = {{"ig": "instagram", "fb": "facebook"}.get(p, p)
+            for p in (p.strip().lower() for p in config.POST_PLATFORMS.split(",")) if p}
     for name, (ready, keys, todays) in checks.items():
         if only and name.lower() not in only:
             print("[fb_post] {}: not in POST_PLATFORMS; skipped".format(name))

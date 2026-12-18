@@ -27,7 +27,8 @@ Usage:
     python -m jobs.video_post --dry-run           # only make the video (out/video/)
     python -m jobs.video_post --parts FILE        # the pieces market_post --save-parts wrote
     python -m jobs.video_post --force             # post even where it is already up
-    python -m jobs.video_post --only youtube      # reel / story / tiktok / youtube / ig_reel / ig_story: just one
+    python -m jobs.video_post --only instagram    # a comma list of reel / story / tiktok / youtube /
+                                                  # ig_reel / ig_story or platforms (facebook, instagram, ...)
     python -m jobs.video_post --mode weekly       # daily / weekly instead of by the day
 """
 import argparse
@@ -47,6 +48,26 @@ RUPLOAD_URL = "https://rupload.facebook.com/video-upload/" + GRAPH_URL.rsplit("/
 _NAMES = {"reel": "Reel", "story": "Story", "tiktok": "TikTok", "youtube": "YouTube",
           "ig_reel": "Instagram Reel", "ig_story": "Instagram Story"}
 DESTINATIONS = ["reel", "story", "tiktok", "youtube", "ig_reel", "ig_story"]
+# platform name (as in POST_PLATFORMS) -> its video destinations; Threads has no video post
+_PLATFORMS = {"facebook": ["reel", "story"], "instagram": ["ig_reel", "ig_story"], "ig": ["ig_reel", "ig_story"],
+              "tiktok": ["tiktok"], "youtube": ["youtube"], "threads": []}
+
+
+def pick(only: Optional[str]) -> List[str]:
+    """The destinations of a comma list of destinations / platforms (empty: all of them)."""
+    names = [n.strip().lower() for n in (only or "").split(",") if n.strip()]
+    if not names:
+        return list(DESTINATIONS)
+    got = set()
+    for n in names:
+        if n in DESTINATIONS:
+            got.add(n)
+        elif n in _PLATFORMS:
+            got.update(_PLATFORMS[n])
+        else:
+            raise ValueError("unknown destination \"{}\" (use {} or {})".format(
+                n, ", ".join(DESTINATIONS), ", ".join(_PLATFORMS)))
+    return [d for d in DESTINATIONS if d in got]
 
 
 def _token() -> str:
@@ -267,7 +288,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dry-run", action="store_true", help="only make the video")
     ap.add_argument("--force", action="store_true", help="post even where it is already up")
-    ap.add_argument("--only", choices=DESTINATIONS, help="post to just one of them")
+    ap.add_argument("--only", metavar="LIST",
+                    help="comma list of destinations ({}) or platforms ({}); empty: all".format(
+                        ", ".join(DESTINATIONS), ", ".join(_PLATFORMS)))
     ap.add_argument("--mode", choices=["auto", "daily", "weekly"], default="auto")
     ap.add_argument("--parts", metavar="FILE", help="the pieces market_post --save-parts wrote")
     ap.add_argument("--out", default="out/video/market.mp4", help="where to write the video")
@@ -287,7 +310,14 @@ def main(argv=None) -> int:
         print("[video_post] {}; nothing posted".format(problem))
         return 1
     as_of, mode, line = mv.session(markets, args.mode)
-    want = [args.only] if args.only else list(DESTINATIONS)
+    try:
+        want = pick(args.only)
+    except ValueError as exc:
+        print("[video_post] {}".format(exc))
+        return 1
+    if not want:
+        print("[video_post] no video destination in --only \"{}\"; nothing posted".format(args.only))
+        return 0
     print("[video_post] {} video, US session {} (\"{}\")".format(mode, as_of, line))
 
     todo, failed = (want, False) if args.dry_run else destinations(want, line, args.force)

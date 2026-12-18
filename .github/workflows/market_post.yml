@@ -34,6 +34,11 @@ on:
         type: boolean
         required: false
         default: true
+      platforms:
+        description: "Only these platforms, comma list (e.g. instagram or instagram,tiktok): facebook, threads, instagram, tiktok, youtube. Empty = all"
+        type: string
+        required: false
+        default: ""
       allow_silent:
         description: "Post the video even without a voice-over (voice quota used up)"
         type: boolean
@@ -83,6 +88,7 @@ jobs:
           MARKETS_WEEKLY_SERIES: ${{ vars.MARKETS_WEEKLY_SERIES }}
           MARKETS_TAGS: ${{ vars.MARKETS_TAGS }}
           MARKETS_THREADS_TOPIC: ${{ vars.MARKETS_THREADS_TOPIC }}
+          POST_PLATFORMS: ${{ inputs.platforms }}
         run: >-
           python -m jobs.market_post
           --mode ${{ inputs.mode || 'auto' }}
@@ -130,6 +136,7 @@ jobs:
           YOUTUBE_SYNTHETIC: ${{ vars.YOUTUBE_SYNTHETIC }}
           UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+          ONLY: ${{ inputs.platforms }}
         run: |
           # the runner has Google Chrome; ffmpeg from pip when the image has none
           command -v ffmpeg >/dev/null || pip install imageio-ffmpeg
@@ -137,6 +144,7 @@ jobs:
             --mode ${{ inputs.mode || 'auto' }} \
             --parts "$RUNNER_TEMP/market_parts.json" \
             --out "$RUNNER_TEMP/video/market.mp4" \
+            --only "$ONLY" \
             ${{ (inputs.allow_silent || vars.VIDEO_ALLOW_SILENT == 'on') && '--allow-silent' || '' }} \
             ${{ inputs.dry_run && '--dry-run' || '' }} \
             ${{ inputs.force && '--force' || '' }}
