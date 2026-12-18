@@ -498,7 +498,7 @@ def publish(todo: List[str], message: str, thread: List[str], model=None,
     """Post to each platform in todo (Facebook: message, Threads: the thread),
     with the image when given; True when one of them failed (the others are
     still posted). The platforms posted to are added to `done`."""
-    failed, photo = False, {}
+    failed, photo, ok = False, {}, []
     ig_line = _IG_LINE["line"]
     posts = {"Facebook": lambda: _fb_with_image(message, image, photo) if image else _fb_post(message),
              "Threads": lambda: _th_post(thread, _image_link(image, photo) if image else None),
@@ -523,10 +523,11 @@ def publish(todo: List[str], message: str, thread: List[str], model=None,
             failed = True
             continue
         print("[fb_post] {}: posted{}: {}".format(name, " ({})".format(model) if model else "", link))
+        ok.append(name)
         if done is not None:
             done.append(name)
     show(message if "Facebook" in todo else "",
-         thread if "Threads" in todo else [], "posted to " + (", ".join(todo) or "nothing"))
+         thread if "Threads" in todo else [], "posted to " + (", ".join(ok) or "nothing"))
     return failed
 
 
