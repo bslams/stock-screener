@@ -148,10 +148,9 @@ def post_reel(path: Path, description: str, comment: bool = True) -> str:
 GRAPH_VIDEO_URL = GRAPH_URL.replace("//graph.", "//graph-video.")
 
 
-def post_page_video(path: Path, title: str, description: str, thumb: Optional[Path] = None) -> str:
-    """A normal (long, not Reel) video on the Page, uploaded in chunks (Facebook's
-    resumable upload), with a custom thumbnail when given (a failed thumbnail is only
-    logged); its link. Raises when the video fails."""
+def _page_video_upload(path: Path, **finish) -> str:
+    """Upload `path` as a Page video in chunks (Facebook's resumable upload) and finish
+    it with `finish` (title, description, published...); the video id. Raises when it fails."""
     url = "{}/{}/videos".format(GRAPH_VIDEO_URL, config.FACEBOOK_PAGE_ID)
     r = requests.post(url, data={"upload_phase": "start", "file_size": path.stat().st_size,
                                  "access_token": _token()}, timeout=60)
@@ -179,11 +178,17 @@ def post_page_video(path: Path, title: str, description: str, thumb: Optional[Pa
                 time.sleep(5 * (attempt + 1))
             got = r.json()
             start, end = int(got["start_offset"]), int(got["end_offset"])
-    r = requests.post(url, timeout=120, data={
-        "upload_phase": "finish", "upload_session_id": session, "title": title[:250],
-        "description": description, "published": "true", "access_token": _token()})
+    r = requests.post(url, timeout=120, data=dict(
+        finish, upload_phase="finish", upload_session_id=session, access_token=_token()))
     if r.status_code != 200 or not (r.json() or {}).get("success"):
         raise RuntimeError("Facebook refused to publish the video: " + _error(r))
+    return video_id
+
+
+def post_page_video(path: Path, title: str, description: str, thumb: Optional[Path] = None) -> str:
+    """A normal (long, not Reel) video on the Page, uploaded in chunks, with a custom
+    thumbnail when given (a failed thumbnail is only logged); its link. Raises when the video fails."""
+    video_id = _page_video_upload(path, title=title[:250], description=description, published="true")
     _wait(video_id, "Page video", most=900)
     if thumb:
         try:

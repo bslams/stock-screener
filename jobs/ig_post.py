@@ -1,5 +1,5 @@
 """Post to Instagram (Instagram Graph API, Business / Creator account linked to the Page):
-Reels and Stories (video, resumable upload from the file) and photo posts / photo
+Reels and Stories (video, from a public link to the file) and photo posts / photo
 Stories (from a public JPEG link; jobs/fb_post.py hosts the card image on the Page).
 
 Used by jobs/fb_post.py (text posts with a card: a photo post + a photo Story),
@@ -10,8 +10,8 @@ python -m jobs.ig_post --setup prints the ids and a never-expiring token.
 Repeat check: Instagram's API can't search captions cheaply, so each post leaves a
 mark in Upstash Redis (POSTED_KEY + kind + date line), written once it is published.
 
-Flow: create a container, (video) upload the file to rupload.facebook.com, wait
-until it is FINISHED, publish it, read the permalink.
+Flow: (video) host the file at a public link (jobs/gh_host.py), create a container
+from it, wait until it is FINISHED, publish it, read the permalink, delete the file.
 """
 import time
 from pathlib import Path
@@ -88,21 +88,49 @@ def _wait(container: str, token: str, most: int = 600) -> None:
 
 
 def _post(params: Dict, video: Optional[Path] = None) -> Tuple[str, str]:
-    """Container with `params` (+ the video file) -> published; (media id, permalink)."""
+    """Container with `params` (+ the video file) -> published; (media id, permalink).
+    A video goes up from a public link (jobs/gh_host.py: a GitHub release asset, deleted
+    once Instagram has it): Instagram's own file upload (rupload) fails at random with
+    "ProcessingFailedError". Without GITHUB_TOKEN (a local run) that upload is used, retried."""
+    if video is None:
+        return _publish(params)
+    from . import gh_host
+    if not gh_host.ready():
+        print("[ig_post] GITHUB_TOKEN / GITHUB_REPOSITORY empty; uploading the file directly")
+        return _publish(params, Path(video))
+    asset, url = gh_host.host(Path(video))
+    try:
+        return _publish(dict(params, video_url=url))
+    finally:
+        gh_host.drop(asset)
+
+
+def _rupload(container: Dict, body: bytes, token: str) -> requests.Response:
+    return requests.post(container.get("uri") or "{}/{}".format(RUPLOAD_URL, container["id"]),
+                         data=body, timeout=600, headers={
+                             "Authorization": "OAuth " + token, "offset": "0", "file_size": str(len(body))})
+
+
+def _publish(params: Dict, video: Optional[Path] = None) -> Tuple[str, str]:
+    """Container -> (the file, uploaded; retried with a new container) -> published."""
     token, user = _token(), config.INSTAGRAM_USER_ID
-    data = dict(params, access_token=token)
-    if video is not None:
-        data["upload_type"] = "resumable"
-    r = requests.post("{}/{}/media".format(GRAPH_URL, user), timeout=60, data=data)
-    if r.status_code != 200 or not r.json().get("id"):
-        raise RuntimeError("Instagram refused the container: " + _error(r))
-    container = r.json()["id"]
-    if video is not None:
-        body = Path(video).read_bytes()
-        up = requests.post("{}/{}".format(RUPLOAD_URL, container), data=body, timeout=600, headers={
-            "Authorization": "OAuth " + token, "offset": "0", "file_size": str(len(body))})
-        if up.status_code != 200:
-            raise RuntimeError("the Instagram upload failed: " + _error(up))
+    data = dict(params, access_token=token, **({"upload_type": "resumable"} if video else {}))
+    body = video.read_bytes() if video else None
+    tries = 6 if video else 1
+    for attempt in range(1, tries + 1):
+        r = requests.post("{}/{}/media".format(GRAPH_URL, user), timeout=60, data=data)
+        if r.status_code != 200 or not r.json().get("id"):
+            raise RuntimeError("Instagram refused the container: " + _error(r))
+        container = r.json()["id"]
+        if body is None:
+            break
+        up = _rupload(r.json(), body, token)
+        if up.status_code == 200:
+            break
+        if attempt == tries:
+            raise RuntimeError("the Instagram upload failed ({} tries): {}".format(tries, _error(up)))
+        print("[ig_post] upload try {} failed ({}); trying again".format(attempt, _error(up)))
+        time.sleep(10 * attempt)
     _wait(container, token)
     r = requests.post("{}/{}/media_publish".format(GRAPH_URL, user), timeout=60,
                       data={"creation_id": container, "access_token": token})
