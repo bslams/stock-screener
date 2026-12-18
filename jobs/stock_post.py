@@ -146,6 +146,23 @@ def _money(v, cur: str, digits: int = 2) -> str:
     return _CUR[cur] + s if cur in _CUR else "{} {}".format(s, cur)
 
 
+def _eps_digits(a, e) -> int:
+    """Decimals for an EPS pair: 2, more when actual and estimate differ but round alike
+    (Yahoo's estimate 0.3734 vs 0.37 would read "$0.37 vs $0.37 (-0.9%)")."""
+    if not (isinstance(a, (int, float)) and isinstance(e, (int, float))):
+        return 2
+    for d in (2, 3, 4):
+        if round(a, d) != round(e, d):
+            return d
+    return 2
+
+
+def _eps_pair(a, e, cur: str) -> Tuple[str, str]:
+    """(actual, estimate) as money, with enough decimals to tell them apart."""
+    d = _eps_digits(a, e)
+    return _money(a, cur, d), _money(e, cur, d)
+
+
 def _big(v, cur: str) -> str:
     """A large amount: $3.63T, $215.9B, $812.0M."""
     if not isinstance(v, (int, float)):
@@ -690,7 +707,7 @@ def _record_lines(f: Dict) -> List[str]:
     rows = ["• EPS จริงเทียบกับตัวเลขคาดการณ์ {} ไตรมาสล่าสุด".format(len(hist))]  # "actual EPS vs the estimate"
     for h in reversed(hist):
         rows.append("{} ไตรมาส {}: {} · คาด {} ({})".format(
-            _mark(h["surprise"]), _th_month(h["end"]), _money(h["actual"], cur), _money(h["estimate"], cur),
+            _mark(h["surprise"]), _th_month(h["end"]), *_eps_pair(h["actual"], h["estimate"], cur),
             _pct(h["surprise"])))
     return rows
 
@@ -751,8 +768,9 @@ def result_lines(f: Dict, rep: Dict) -> Tuple[str, List[str]]:
     cur, rc = f["currency"], f.get("report_currency") or f["currency"]
     h = f["eps_hist"][-1]
     side = "สูงกว่า" if h["surprise"] > 0 else "ต่ำกว่า" if h["surprise"] < 0 else "เท่ากับ"   # above / below / on
+    a_s, e_s = _eps_pair(h["actual"], h["estimate"], rc)
     rows = ["{} EPS จริง {} {}ตัวเลขคาดการณ์ {} ({})".format(
-        _mark(h["surprise"]), _money(h["actual"], rc), side, _money(h["estimate"], rc), _pct(h["surprise"]))]
+        _mark(h["surprise"]), a_s, side, e_s, _pct(h["surprise"]))]
     q = f["quarter"]
     if q and q.get("revenue") and f.get("fin_end") == h["end"]:
         rows.append("• รายได้ไตรมาสนี้ {}{}".format(
@@ -859,8 +877,8 @@ def _card(f: Dict, facts: Dict, nxt: Optional[Dict] = None, rep: Optional[Dict] 
     elif rep:   # a report that is out: EPS against the estimate, the price since
         h = f["eps_hist"][-1]
         series, date_text = config.RESULTS_SERIES, "{} {}".format(_TH_REPORT, ai.th_date(rep["date"]))
-        first = [("EPS จริง", _money(h["actual"], rc), "คาด {} · {}".format(_money(h["estimate"], rc),
-                                                                         _pct(h["surprise"])))]
+        a_s, e_s = _eps_pair(h["actual"], h["estimate"], rc)
+        first = [("EPS จริง", a_s, "คาด {} · {}".format(e_s, _pct(h["surprise"])))]
         if beat_tile:
             first.append(beat_tile)
         rx = reaction(f, rep)

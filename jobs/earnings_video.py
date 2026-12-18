@@ -146,9 +146,10 @@ def _own(f: Dict, nxt: Dict) -> Dict[str, Tuple[str, str]]:
         beat = sum(1 for h in hist if h["surprise"] >= 0)
         rec = ("EPS จริงสูงกว่าตัวเลขคาดการณ์ครบทั้ง {} ไตรมาสล่าสุด".format(n) if beat == n else
                "EPS จริงสูงกว่าตัวเลขคาดการณ์ {} จาก {} ไตรมาสล่าสุด".format(beat, n))
-        rec += " ไตรมาสล่าสุดที่สิ้นสุดเดือน{} {} EPS {} เทียบกับคาดการณ์ {} {}คาด {}".format(
-            pp._TH_MONTH[last["end"].month - 1], last["end"].year + 543, _say_usd(last["actual"]),
-            _say_usd(last["estimate"]), "สูงกว่า" if last["surprise"] >= 0 else "ต่ำกว่า", _say_pct(last["surprise"]))
+        a_s, e_s = sp._eps_pair(last["actual"], last["estimate"], "USD")
+        rec += " ไตรมาสล่าสุดที่สิ้นสุดเดือน{} {} EPS {} ดอลลาร์ เทียบกับคาดการณ์ {} ดอลลาร์ {}คาด {}".format(
+            pp._TH_MONTH[last["end"].month - 1], last["end"].year + 543, a_s.lstrip("$"),
+            e_s.lstrip("$"), "สูงกว่า" if last["surprise"] >= 0 else "ต่ำกว่า", _say_pct(last["surprise"]))
         rec_screen = "EPS สูงกว่าคาด {} จาก {} ไตรมาส".format(beat, n)
     price = "ราคาหุ้นล่าสุด {} {}จุดสูงสุด 52 สัปดาห์ {}".format(
         _say_usd(f["close"]), "ต่ำกว่า" if f["from_hi"] < 0 else "สูงกว่า", _say_pct(f["from_hi"]))

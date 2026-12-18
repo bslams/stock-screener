@@ -86,9 +86,10 @@ def _own(f: Dict, rep: Dict) -> Dict[str, Tuple[str, str]]:
     sym, h = f["symbol"], f["eps_hist"][-1]
     hook = "{} ประกาศงบแล้ว EPS {}ตัวเลขคาดการณ์ {}".format(sym, _side(h["surprise"]), ev._say_pct(h["surprise"]))
     hook_screen = "EPS {}คาด {}".format(_side(h["surprise"]), sp._pct(h["surprise"]))
-    eps = "EPS จริง {} {}ตัวเลขคาดการณ์ {}".format(
-        ev._say_usd(h["actual"]), _side(h["surprise"]), ev._say_usd(h["estimate"]))
-    eps_screen = "EPS {} · คาด {}".format(sp._money(h["actual"], "USD"), sp._money(h["estimate"], "USD"))
+    a_s, e_s = sp._eps_pair(h["actual"], h["estimate"], "USD")
+    eps = "EPS จริง {} ดอลลาร์ {}ตัวเลขคาดการณ์ {} ดอลลาร์".format(
+        a_s.lstrip("$"), _side(h["surprise"]), e_s.lstrip("$"))
+    eps_screen = "EPS {} · คาด {}".format(a_s, e_s)
     rev = rev_screen = ""
     q = f.get("quarter")
     if q and q.get("revenue") and f.get("fin_end") == h["end"]:
