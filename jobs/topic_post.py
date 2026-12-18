@@ -1082,7 +1082,7 @@ def _news_numbers(topic: Dict, articles: List[Dict], source: Dict):
     # clock times may be written another way (_clock_forms), so they aren't a must;
     # a Thai short year may be written in full, a Thai amount in figures
     return (_numbers(news) | _clock_forms(news) | {"25" + y for y in _TH_YEAR.findall(news)}
-            | _thai_amounts(news),
+            | _thai_amounts(news) | _english_amounts(news),
             {n for n in _numbers(_CLOCK.sub(" ", source.get("must_from") or source["excerpt"])) if len(n) > 1})
 
 
@@ -1101,10 +1101,42 @@ def _thai_amounts(text: str) -> Set[str]:
     return out
 
 
+# an English amount: "$100B", "$10 billion", "1.2 trillion", "350 million", "5k"
+_EN_AMOUNT = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s?(trillion|tn|billion|bn|b|million|mn|m|thousand|k)\b", re.I)
+_EN_UNIT = {"trillion": 10 ** 12, "tn": 10 ** 12, "billion": 10 ** 9, "bn": 10 ** 9, "b": 10 ** 9,
+            "million": 10 ** 6, "mn": 10 ** 6, "m": 10 ** 6, "thousand": 1000, "k": 1000}
+
+
+def _figure(v: float) -> str:
+    v = round(v, 2)
+    return str(int(v)) if v == int(v) else str(v)
+
+
+def _english_amounts(text: str) -> Set[str]:
+    """The English amounts of a text as Thai writes them, without commas: in full and
+    in millions (ล้าน), "$100B" -> "100000000000", "100000"; "$10 billion" -> "10000"."""
+    out = set()
+    for n, unit in _EN_AMOUNT.findall(text):
+        v = float(n.replace(",", "")) * _EN_UNIT[unit.lower()]
+        out.add(_figure(v))
+        if v >= 10 ** 6:
+            out.add(_figure(v / 10 ** 6))
+            if v >= 10 ** 12:  # "1.2 ล้านล้าน"
+                out.add(_figure(v / 10 ** 12))
+    return out
+
+
 def _left_out(must: Set[str], text: str) -> List[str]:
-    """The numbers of `must` the text doesn't have (a Thai short year "70" is there as 2570)."""
-    have = _numbers(text)
-    return sorted(n for n in must if n not in have and not (len(n) == 2 and "25" + n in have))
+    """The numbers of `must` the text doesn't have (a Thai short year "70" is there as 2570;
+    "10" of "$10 billion" is there as 10,000 ล้าน or 1 หมื่นล้าน)."""
+    have = _numbers(text) | _thai_amounts(text)
+
+    def there(n: str) -> bool:
+        if n in have or (len(n) == 2 and "25" + n in have):
+            return True
+        v = float(n)
+        return any(_figure(v * k) in have for k in (1000, 10 ** 6, 10 ** 9, 10 ** 12))
+    return sorted(n for n in must if not there(n))
 
 
 def _rewrite(source: Dict) -> bool:
