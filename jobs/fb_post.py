@@ -224,13 +224,61 @@ def _th_publish(text: str, reply_to: Optional[str] = None, image_url: Optional[s
         if status.get("status") in ("ERROR", "EXPIRED"):
             raise RuntimeError("Threads post {}: {}".format(
                 status["status"], status.get("error_message") or "unknown"))
-    r = requests.post("{}/{}/threads_publish".format(THREADS_URL, config.THREADS_USER_ID),
-                      data={"creation_id": container,
-                            "access_token": config.THREADS_ACCESS_TOKEN}, timeout=60)
-    post_id = (r.json() if r.status_code == 200 else {}).get("id")
-    if not post_id:
-        raise RuntimeError("Threads refused the post: " + _error(r))
-    return post_id
+    return _th_publish_container(container, text, reply_to)
+
+
+class PublishUnknown(RuntimeError):
+    """Publishing answered an error and whether the post is up can't be read: posting
+    it again (e.g. as text only) might post it twice."""
+
+
+def _th_published_id(container: str, text: str, reply: bool) -> Optional[str]:
+    """The post's id when the container is already published, else None.
+    PublishUnknown when its status can't be read."""
+    try:
+        status = _th_get(container, fields="status").get("status")
+    except (RuntimeError, requests.RequestException, ValueError):
+        status = None
+    if status is None:
+        raise PublishUnknown("Threads publish failed and its status can't be read; "
+                             "check the profile before running again")
+    if status != "PUBLISHED":
+        return None
+    # the container doesn't name its post: find it among the newest by its text
+    want = text.strip()[:100]
+    try:
+        got = _th_get("{}/{}".format(config.THREADS_USER_ID, "replies" if reply else "threads"),
+                      fields="id,text", limit=10)
+        for p in got.get("data") or []:
+            if (p.get("text") or "").strip()[:100] == want:
+                return p["id"]
+    except (RuntimeError, requests.RequestException, ValueError):
+        pass
+    # up but not found: its replies can't go under it, and posting it again would repeat it
+    raise PublishUnknown("the Threads post is up but wasn't found among the newest")
+
+
+def _th_publish_container(container: str, text: str, reply_to: Optional[str]) -> str:
+    """Publish the container; the post id. Threads (like Instagram) sometimes answers an
+    error although the post went up: then the container reads PUBLISHED and the post is
+    looked up, so the replies still go under it. Not up: tried again (a container
+    publishes once, so a retry never posts twice)."""
+    err = ""
+    for attempt in range(1, 4):
+        r = requests.post("{}/{}/threads_publish".format(THREADS_URL, config.THREADS_USER_ID),
+                          data={"creation_id": container,
+                                "access_token": config.THREADS_ACCESS_TOKEN}, timeout=60)
+        post_id = (r.json() if r.status_code == 200 else {}).get("id")
+        if post_id:
+            return post_id
+        err = _error(r)
+        time.sleep(15 * attempt)
+        post_id = _th_published_id(container, text, bool(reply_to))
+        if post_id:
+            print("[fb_post] Threads: threads_publish answered {}, but the post is up".format(err))
+            return post_id
+        print("[fb_post] Threads: publish try {} failed ({}); trying again".format(attempt, err))
+    raise RuntimeError("Threads refused the post: " + err)
 
 
 def _th_post(texts: List[str], image_url: Optional[str] = None) -> str:
@@ -240,6 +288,8 @@ def _th_post(texts: List[str], image_url: Optional[str] = None) -> str:
     if image_url:
         try:
             main = _th_publish(texts[0], image_url=image_url)
+        except PublishUnknown:   # it may be up: posting the text too could repeat it
+            raise
         except RuntimeError as exc:  # refused: nothing is up, so post it as text
             print("[fb_post] Threads: the image post failed ({}); posting text only".format(exc))
     main = main or _th_publish(texts[0])
