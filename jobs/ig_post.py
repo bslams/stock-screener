@@ -293,7 +293,8 @@ def setup(app_id: str, app_secret: str, short_token: str) -> int:
             "input_token": p["access_token"], "access_token": "{}|{}".format(app_id, app_secret)})
         info = (d.json() or {}).get("data") or {}
         scopes = info.get("scopes") or []
-        need = [s for s in ("instagram_basic", "instagram_content_publish", "pages_show_list")
+        need = [s for s in ("instagram_basic", "instagram_content_publish", "instagram_manage_comments",
+                                  "pages_show_list")
                 if s not in scopes]
         print("   Instagram: @{} (id {})".format(ig_acc.get("username"), ig_acc.get("id")))
         print("   token expires: {}".format("never" if not info.get("expires_at") else info["expires_at"]))
