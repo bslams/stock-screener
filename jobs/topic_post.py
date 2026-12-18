@@ -1333,7 +1333,9 @@ def build_alert(got: Dict, source: Dict) -> Dict:
     _tags(got.get("hashtags"), 2, tags)
     _tags(str(config.TOPIC_TAGS).split(), 3, tags)
     _tags(got.get("hashtags_en"), 2, tags)
-    fb = [head, ai._SEP, got["what"], ai._SEP, "⚠️ " + _TH_DISCLAIMER] + sources
+    # each paragraph (one line or split by empty lines) with a "." line between them
+    paras = [p.strip() for p in got["what"].split("\n") if p.strip()]
+    fb = [head, ai._SEP, ("\n" + ai._SEP + "\n").join(paras), ai._SEP, "⚠️ " + _TH_DISCLAIMER] + sources
     if tags:
         fb += [ai._SEP, " ".join(tags)]
 
@@ -1348,7 +1350,7 @@ def build_alert(got: Dict, source: Dict) -> Dict:
         replies += _pieces(got["what"].split("\n\n"))
     replies.append(ai.tag_line(ai._cut("\n".join(["⚠️ " + _TH_DISCLAIMER] + sources), ai._THREADS_MAX),
                                ([topic_tag] if topic_tag else []) + tags))
-    return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(replies)}
+    return {"facebook": _fb_text(fb), "threads": [main] + ai.pack_replies(replies)}
 
 
 def alert_card(got: Dict, source: Dict):
@@ -1366,6 +1368,17 @@ def card(got: Dict, source: Dict, picked: bool = False):
         _TH_DEEP if picked else _TH_VIEW, ai.th_date(datetime.now(timezone(timedelta(hours=7))).date()),
         got["headline"], " · ".join(covers), _TH_READ_ON,
         "{}: {}".format(_TH_ORIGINAL, source["publisher"]))
+
+
+def _fb_text(lines: List[str]) -> str:
+    """The Facebook (and Instagram) text: each empty line (between the translation's
+    paragraphs) a "." line, as Facebook drops empty lines; never two "." lines in a row."""
+    out = []
+    for ln in "\n".join(lines).split("\n"):
+        ln = ai._SEP if not ln.strip() else ln
+        if not (ln == ai._SEP and out and out[-1] == ai._SEP):
+            out.append(ln)
+    return "\n".join(out)
 
 
 def _split(text: str, most: int) -> List[str]:
@@ -1455,7 +1468,7 @@ def build_post(got: Dict, source: Dict, picked: bool = False) -> Dict:
     end = ([question, ""] if question else []) + ["\U0001f514 " + _TH_OUTRO, "⚠️ " + _TH_DISCLAIMER] + sources
     replies.append(ai.tag_line(ai._cut("\n".join(end), ai._THREADS_MAX),
                                ([topic_tag] if topic_tag else []) + tags))
-    return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(replies)}
+    return {"facebook": _fb_text(fb), "threads": [main] + ai.pack_replies(replies)}
 
 
 def save_parts(path: str, got: Dict, source: Dict, picked: bool) -> None:
