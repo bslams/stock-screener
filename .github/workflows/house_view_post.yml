@@ -109,7 +109,8 @@ jobs:
           AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
           HOUSE_SERIES: ${{ vars.HOUSE_SERIES }}
           HOUSE_TAGS: ${{ vars.HOUSE_TAGS }}
-          HOUSE_THREADS_TOPIC: ${{ vars.HOUSE_THREADS_TOPIC }}
+          # Threads topic tag: always "investing", not the firm's name
+          HOUSE_THREADS_TOPIC: การลงทุน
           # the outlooks posted before (none is posted twice)
           UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
@@ -195,7 +196,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID || vars.THREADS_USER_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          HOUSE_THREADS_TOPIC: ${{ vars.HOUSE_THREADS_TOPIC }}
+          # Threads topic tag: always "investing", not the firm's name
+          HOUSE_THREADS_TOPIC: การลงทุน
           # the outlooks posted and their summaries; the roundup's mark
           UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}

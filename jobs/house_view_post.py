@@ -727,7 +727,8 @@ def build_post(f: Dict, d: Dict, per: Dict, got: Dict) -> Dict:
     # Threads: the same highlight in the main post, the rest in the replies (a quote too long for the main
     # post goes to the first reply, and the headline opens instead)
     topic = ai.topic_tag(config.HOUSE_THREADS_TOPIC)
-    foot = ["", "\U0001f447 " + _TH_MORE] + ht.lead(got.get("hashtags"), topic, tags)
+    # the fixed topic, not the AI's subject tag (that one is often the firm, e.g. #MorganStanley)
+    foot = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else ht.lead(got.get("hashtags"), topic, tags))
     main, rest = "\n".join([when, "", quote or got["headline"]] + foot), []
     if quote and ai._tlen(main) > ai._THREADS_MAX:
         main, rest = "\n".join([when, "", got["headline"]] + foot), [quote]
