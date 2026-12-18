@@ -57,8 +57,37 @@ def mark(kind: str, line: str, media: str, link: str) -> None:
         print("[ig_post] {} is up but its mark failed ({})".format(kind, exc))
 
 
-def caption(text: str) -> str:
-    """Instagram: at most 2200 characters and 30 hashtags; links aren't clickable."""
+_MAX = 2200   # characters in a caption or a comment
+_MORE = "\U0001f447 อ่านต่อในคอมเมนต์"
+
+
+def _ilen(s: str) -> int:
+    """Length on the safe side (an emoji counts as 2)."""
+    return len(s.encode("utf-16-le")) // 2
+
+
+def _fit_lines(lines, most: int):
+    """Whole lines that fit in `most` characters (a longer line split at a space), and the rest."""
+    out = []
+    for i, ln in enumerate(lines):
+        if _ilen("\n".join(out + [ln])) <= most:
+            out.append(ln)
+            continue
+        room = most - _ilen("\n".join(out + [""]))
+        cut = ln[:max(room, 0)].rfind(" ") if room > 0 else -1
+        if not out and cut <= 0:   # one line with no space: a hard cut is all there is
+            cut = room
+        if cut > 0:
+            out.append(ln[:cut].rstrip())
+            return out, [ln[cut:].lstrip()] + list(lines[i + 1:])
+        return out, list(lines[i:])
+    return out, []
+
+
+def split_caption(text: str):
+    """(caption, [comments]): the caption at most 2200 characters and 30 hashtags, cut
+    between lines (never inside a word); what doesn't fit goes to comments of the same size.
+    The hashtag line stays in the caption."""
     out, tags = [], 0
     for word in text.split(" "):
         if word.startswith("#"):
@@ -66,7 +95,49 @@ def caption(text: str) -> str:
             if tags > 30:
                 continue
         out.append(word)
-    return " ".join(out)[:2200]
+    text = " ".join(out)
+    if _ilen(text) <= _MAX:
+        return text, []
+    lines = text.split("\n")
+    tag_line = lines.pop() if lines and lines[-1].lstrip().startswith("#") else ""
+    tail = ["", _MORE] + (["", tag_line] if tag_line else [])
+    head, rest = _fit_lines(lines, _MAX - _ilen("\n".join([""] + tail)))
+    while head and head[-1].strip() in ("", "."):   # no dangling separator line
+        head.pop()
+    while rest and rest[0].strip() in ("", "."):
+        rest.pop(0)
+    comments = []
+    while rest:
+        part, rest = _fit_lines(rest, _MAX)
+        if not part:   # cannot happen (a hard cut always fits), but never loop forever
+            break
+        while part and part[-1].strip() in ("", "."):
+            part.pop()
+        comments.append("\n".join(part).strip())
+    return "\n".join(head + tail), [c for c in comments if c]
+
+
+def caption(text: str) -> str:
+    """Instagram: at most 2200 characters and 30 hashtags; links aren't clickable."""
+    return split_caption(text)[0]
+
+
+def _comment(media: str, text: str) -> None:
+    """A comment under the post (needs instagram_manage_comments); a failure is only logged."""
+    try:
+        r = requests.post("{}/{}/comments".format(GRAPH_URL, media), timeout=60,
+                          data={"message": text, "access_token": _token()})
+        if r.status_code != 200:
+            print("[ig_post] the rest of the caption as a comment failed: " + _error(r))
+    except requests.RequestException as exc:
+        print("[ig_post] the rest of the caption as a comment failed: {}".format(exc))
+
+
+def _comments(media: str, rest) -> None:
+    for i, c in enumerate(rest):
+        if i:
+            time.sleep(2)   # in order
+        _comment(media, c)
 
 
 def _wait(container: str, token: str, most: int = 600) -> None:
@@ -149,8 +220,11 @@ def _publish(params: Dict, video: Optional[Path] = None) -> Tuple[str, str]:
 
 def post_reel(video: Path, text: str, share_to_feed: bool = True) -> Tuple[str, str]:
     """The video as a Reel with the caption; (media id, permalink). Raises when it fails."""
-    return _post({"media_type": "REELS", "caption": caption(text),
-                  "share_to_feed": "true" if share_to_feed else "false"}, video)
+    cap, rest = split_caption(text)
+    media, link = _post({"media_type": "REELS", "caption": cap,
+                         "share_to_feed": "true" if share_to_feed else "false"}, video)
+    _comments(media, rest)
+    return media, link
 
 
 def post_story(video: Path) -> Tuple[str, str]:
@@ -160,7 +234,10 @@ def post_story(video: Path) -> Tuple[str, str]:
 
 def post_image(image_url: str, text: str) -> Tuple[str, str]:
     """A photo post from a public JPEG link with the caption; (media id, permalink)."""
-    return _post({"image_url": image_url, "caption": caption(text)})
+    cap, rest = split_caption(text)
+    media, link = _post({"image_url": image_url, "caption": cap})
+    _comments(media, rest)
+    return media, link
 
 
 def post_image_story(image_url: str) -> Tuple[str, str]:
