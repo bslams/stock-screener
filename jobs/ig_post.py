@@ -14,6 +14,7 @@ Flow: (video) host the file at a public link (jobs/gh_host.py), create a contain
 from it, wait until it is FINISHED, publish it, read the permalink, delete the file.
 """
 import time
+from datetime import datetime
 from pathlib import Path
 from typing import Dict, Optional, Tuple
 
@@ -182,55 +183,88 @@ def _rupload(container: Dict, body: bytes, token: str) -> requests.Response:
                              "Authorization": "OAuth " + token, "offset": "0", "file_size": str(len(body))})
 
 
-def _published_id(container: str, params: Dict, token: str) -> Optional[str]:
-    """The media id when the container is already published, else None. RuntimeError
-    when its status can't be read (then nobody knows whether the post is up)."""
+def _ts(s: str) -> float:
+    """An Instagram timestamp ("2026-12-19T00:31:05+0000") as epoch seconds; 0 if unreadable."""
+    try:
+        return datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z").timestamp()
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _find_post(params: Dict, token: str, since: float) -> Optional[str]:
+    """The id of the post made from `params`: among the account's newest, one created
+    after `since` (when the container was made) with the same caption start; else None."""
+    edge = "stories" if params.get("media_type") == "STORIES" else "media"
+    want = (params.get("caption") or "").strip()[:100]
+    try:
+        r = requests.get("{}/{}/{}".format(GRAPH_URL, config.INSTAGRAM_USER_ID, edge), timeout=30,
+                         params={"fields": "id,caption,timestamp", "limit": 5, "access_token": token})
+        for m in (r.json().get("data") or []) if r.status_code == 200 else []:
+            if _ts(m.get("timestamp")) < since - 120:   # older than this run (clock slack)
+                continue
+            if not want or (m.get("caption") or "").strip()[:100] == want:
+                return m["id"]
+    except (requests.RequestException, ValueError):
+        pass
+    return None
+
+
+def _published_id(container: str, params: Dict, token: str, since: float) -> Optional[str]:
+    """The media id when the container is already published, else None. The post itself
+    is looked for too: the container can read FINISHED for a while after it went up.
+    RuntimeError when neither can be read (then nobody knows whether the post is up)."""
     try:
         r = requests.get("{}/{}".format(GRAPH_URL, container), timeout=30,
                          params={"fields": "status_code", "access_token": token})
         status = r.json().get("status_code") if r.status_code == 200 else None
     except (requests.RequestException, ValueError):
         status = None
+    # the container doesn't name its post: find it among the newest by its caption
+    media = _find_post(params, token, since)
+    if media:
+        return media
     if status is None:
         raise RuntimeError("Instagram publish failed and its status can't be read; "
                            "check the account before running again")
     if status != "PUBLISHED":
         return None
-    # the container doesn't name its post: find it among the newest by its caption
-    edge = "stories" if params.get("media_type") == "STORIES" else "media"
-    want = (params.get("caption") or "").strip()[:100]
-    try:
-        r = requests.get("{}/{}/{}".format(GRAPH_URL, config.INSTAGRAM_USER_ID, edge), timeout=30,
-                         params={"fields": "id,caption", "limit": 5, "access_token": token})
-        for m in (r.json().get("data") or []) if r.status_code == 200 else []:
-            if not want or (m.get("caption") or "").strip()[:100] == want:
-                return m["id"]
-    except (requests.RequestException, ValueError):
-        pass
     print("[ig_post] the post is up but wasn't found among the newest; its comments will fail")
     return container
 
 
-def _media_publish(container: str, params: Dict, token: str) -> str:
+def _media_publish(container: str, params: Dict, token: str, since: float) -> str:
     """Publish the container; the media id. Instagram sometimes answers an error
-    (e.g. HTTP 403 "Application request limit reached") although the post went up:
-    then the container reads PUBLISHED and the post is looked up, so the comments with
-    the rest of the caption still go up. Not up: tried again (a container publishes once,
-    so a retry never posts twice)."""
+    (e.g. HTTP 403 "Application request limit reached") although the post went up, and
+    publishing that container again answers "Fatal" (code -1): after each error the post
+    is looked up, so the comments with the rest of the caption still go up. Not up: tried
+    again (a container publishes once, so a retry never posts twice)."""
     err = ""
-    for attempt in range(1, 4):
-        r = requests.post("{}/{}/media_publish".format(GRAPH_URL, config.INSTAGRAM_USER_ID),
-                          timeout=60, data={"creation_id": container, "access_token": token})
-        if r.status_code == 200 and r.json().get("id"):
-            return r.json()["id"]
-        err = _error(r)
+    # 3 tries, then a last look: the post can show up in the account's list a while after the error
+    for attempt in range(1, 5):
+        if attempt < 4:
+            media, err = _publish_once(container, token)
+            if media:
+                return media
         time.sleep(15 * attempt)
-        media = _published_id(container, params, token)
+        media = _published_id(container, params, token, since)
         if media:
             print("[ig_post] media_publish answered {}, but the post is up".format(err))
             return media
-        print("[ig_post] publish try {} failed ({}); trying again".format(attempt, err))
+        if attempt < 3:
+            print("[ig_post] publish try {} failed ({}); trying again".format(attempt, err))
     raise RuntimeError("Instagram publish failed: " + err)
+
+
+def _publish_once(container: str, token: str) -> Tuple[Optional[str], str]:
+    """One media_publish call: (media id, "") or (None, the error)."""
+    r = requests.post("{}/{}/media_publish".format(GRAPH_URL, config.INSTAGRAM_USER_ID),
+                      timeout=60, data={"creation_id": container, "access_token": token})
+    try:
+        if r.status_code == 200 and r.json().get("id"):
+            return r.json()["id"], ""
+    except ValueError:
+        pass
+    return None, _error(r)
 
 
 def _publish(params: Dict, video: Optional[Path] = None) -> Tuple[str, str]:
@@ -239,6 +273,7 @@ def _publish(params: Dict, video: Optional[Path] = None) -> Tuple[str, str]:
     data = dict(params, access_token=token, **({"upload_type": "resumable"} if video else {}))
     body = video.read_bytes() if video else None
     tries = 6 if video else 1
+    since = time.time()
     for attempt in range(1, tries + 1):
         r = requests.post("{}/{}/media".format(GRAPH_URL, user), timeout=60, data=data)
         if r.status_code != 200 or not r.json().get("id"):
@@ -254,7 +289,7 @@ def _publish(params: Dict, video: Optional[Path] = None) -> Tuple[str, str]:
         print("[ig_post] upload try {} failed ({}); trying again".format(attempt, _error(up)))
         time.sleep(10 * attempt)
     _wait(container, token)
-    media = _media_publish(container, params, token)
+    media = _media_publish(container, params, token, since)
     link = "https://www.instagram.com/"
     try:
         p = requests.get("{}/{}".format(GRAPH_URL, media), timeout=30,
