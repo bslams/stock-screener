@@ -198,7 +198,7 @@ YOUTUBE_SYNTHETIC = _get("YOUTUBE_SYNTHETIC", "off")
 # (the thumbnail, 5-7 insights, the lesson, a link to the full video); short / reel / tiktok / instagram = a vertical teaser of it (up to
 # STORY_TEASER_SECONDS: the opening and the chart, then "watch the full story") as a YouTube
 # Short, a Facebook Reel, on TikTok and an Instagram Reel. One without its settings (keys, tokens) is skipped.
-STORY_DESTINATIONS = _get("STORY_DESTINATIONS", "youtube,facebook,threads,instagram")
+STORY_DESTINATIONS = _get("STORY_DESTINATIONS", "youtube,facebook,threads,short,reel,tiktok,instagram")
 STORY_TEASER_SECONDS = _get_int("STORY_TEASER_SECONDS", 88)   # Facebook Reels: at most 90 seconds
 STORY_VOICE = _get("STORY_VOICE", "th-TH-NiwatNeural")        # edge-tts voice (male); th-TH-PremwadeeNeural: female
 STORY_TTS_RATE = _get("STORY_TTS_RATE", "+0%")                # speaking speed, e.g. +10% / -5%

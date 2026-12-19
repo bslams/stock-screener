@@ -62,8 +62,8 @@ Every video has a Gemini TTS voice-over.
 6. **Story videos:** an 8-10 minute video of the next story of the series: Monday a legendary
    investor (`jobs/investor_stories.json`), Wednesday a company's rise and fall
    (`jobs/company_stories.json`), Saturday a market crash (`jobs/crash_stories.json`). Each is posted to YouTube and as a normal Facebook Page video, with a deep-insight thread
-   on Threads (5-7 insights and a link to the full video). No vertical teaser by default (add
-   `short,reel,tiktok` to `STORY_DESTINATIONS` for one of up to 88 seconds). The voice is edge-tts, not
+   on Threads (5-7 insights and a link to the full video). A vertical teaser of up to 88
+   seconds goes out as a YouTube Short, a Facebook Reel, on TikTok and as an Instagram Reel. The voice is edge-tts, not
    Gemini TTS. Schedules: `scripts/qstash_story_schedule.ps1` (`-Series crash` / `-Series company` / `-Series investor`).
    YouTube quota: 10,000 units a day, reset at 15:00 Thailand time, 1,600 per upload. With the
    story's 2 uploads (the video and the Short), the day up to 15:00 comes to at most 9,600 on

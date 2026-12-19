@@ -349,8 +349,8 @@ Threads post with its link.
     and as a Facebook Page video;
   - a deep-insight thread on Threads (the story, 5–7 insights, a link to the video);
   - a vertical teaser of up to 88 seconds (`STORY_TEASER_SECONDS`; the opening, the chart, "watch
-    the full story") as a YouTube Short, a Reel and on TikTok.
-  - `STORY_DESTINATIONS` picks them (default: all of `youtube,facebook,threads,short,reel,tiktok`).
+    the full story") as a YouTube Short, a Facebook Reel, on TikTok and as an Instagram Reel.
+  - `STORY_DESTINATIONS` picks them (default: all of `youtube,facebook,threads,short,reel,tiktok,instagram`).
 - **No repeats:** each run tells the next story not up yet. A mark in Upstash Redis keeps every
   destination a story reached, so a rerun with `story` posts only the missing ones.
 - **Voice:** edge-tts (`STORY_VOICE`, default `th-TH-NiwatNeural`), not Gemini TTS.
