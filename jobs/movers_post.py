@@ -21,16 +21,21 @@ daily run failed (movers.json still has the session already posted) the job find
 that post and skips. It refuses a movers.json saved before the US close or older
 than 5 days (exit 1).
 
+--save writes the movers (with names and sectors) and the AI's pieces for
+jobs/movers_video.py, so the video tells the post's numbers and reasons.
+
 Usage:
     python -m jobs.movers_post            # write the post and publish it
     python -m jobs.movers_post --dry-run  # only print it
     python -m jobs.movers_post --force    # publish even if this session's post is up
+    python -m jobs.movers_post --dry-run --save out/movers.json
 """
 import argparse
 import json
 import re
 import sys
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import urlencode
 
@@ -244,12 +249,14 @@ def date_line(as_of: date) -> str:
 
 def build_post(movers: Dict, screener: Dict, with_news: bool = True, with_card: bool = True) -> Dict:
     """{"facebook": text, "threads": [parts], "model": ..., "image": card PNG or
-    None} for movers.json."""
+    None, "sides": {"gainers" / "losers": the rows posted, with name and sector},
+    "pieces": the AI's hook / reasons / takeaway / question / hashtags for the video}
+    for movers.json."""
     top = max(1, min(len(ai._NUM_EMOJI), config.MOVERS_POST_TOP))
     info = {r.get("symbol"): r for r in screener.get("all", [])}
     as_of = date.fromisoformat(movers["as_of"])
     since = datetime(as_of.year, as_of.month, as_of.day, tzinfo=timezone.utc) - timedelta(days=1)
-    groups = []
+    groups, sides = [], {}
     for title, key in ((_TH_UP, "gainers"), (_TH_DOWN, "losers")):
         rows = []
         for r in (movers.get(key) or [])[:top]:
@@ -261,6 +268,7 @@ def build_post(movers: Dict, screener: Dict, with_news: bool = True, with_card: 
             rows.append(dict(r, name=name, sector=meta.get("sector") or "", headlines=heads))
         if rows:
             groups.append((title.format(len(rows)), rows))
+            sides[key] = [{k: v for k, v in r.items() if k != "headlines"} for r in rows]
     if not groups:
         raise RuntimeError("movers.json has no gainers or losers")
     rows = [r for _, g in groups for r in g]
@@ -336,8 +344,20 @@ def build_post(movers: Dict, screener: Dict, with_news: bool = True, with_card: 
     blocks.append(ai.tag_line(ai._cut(last, ai._THREADS_MAX), ([topic] if topic else []) + tags))
     card = post_card.movers_card(config.MOVERS_SERIES, "{} {}".format(_TH_CLOSE, ai.th_date(as_of)),
                                  hook_text, groups, _TH_PRICES) if with_card else None
+    pieces = {"hook": hook_text, "subhook": subhook, "why": why, "takeaway": takeaway, "question": question,
+              "hashtags": got.get("hashtags") or [], "hashtags_en": got.get("hashtags_en") or [],
+              "model": got.get("model")}
     return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks),
-            "model": got.get("model"), "reasons": len(why), "image": card}
+            "model": got.get("model"), "reasons": len(why), "image": card, "sides": sides, "pieces": pieces}
+
+
+def save(path: str, movers: Dict, post: Dict) -> None:
+    """Write movers.json's session with the posted rows (names, sectors) and the AI's
+    pieces, for jobs/movers_video.py."""
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(dict(movers, **post["sides"], post=post["pieces"]), ensure_ascii=False,
+                                      indent=2), encoding="utf-8")
+    print("[movers_post] saved the movers to {}".format(path))
 
 
 def _check(movers: Dict) -> Optional[str]:
@@ -363,6 +383,7 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="only print the post")
     ap.add_argument("--force", action="store_true",
                     help="post even if this session's post is already up")
+    ap.add_argument("--save", metavar="FILE", help="write the movers and the AI's pieces (for the video)")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -395,6 +416,8 @@ def main(argv=None) -> int:
     print("[movers_post] {} reasons from the news ({})".format(
         post["reasons"], post["model"] or "no AI: numbers only"))
     print("[movers_post] image: {}".format(post["image"] or "none (text only)"))
+    if args.save:
+        save(args.save, movers, post)
     if args.dry_run:
         fb_post.show(post["facebook"], post["threads"], "dry run; this would be posted")
         return 0

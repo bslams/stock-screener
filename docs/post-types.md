@@ -50,7 +50,7 @@ thumbnail (*link*).
 | [World news](#world-news) | Daily 07:30 | FB + Threads | 📱 | | `fb_post.yml` | `jobs/fb_post.py`, `jobs/news_video.py` |
 | [World market summary](#world-market-summary) | Daily 08:00 (once per US session) | FB + Threads | 🎬 | | `market_post.yml` | `jobs/market_post.py` |
 | [US market health check](#us-market-health-check) | Mon 08:00 | FB + Threads | 🎬 | | `health_post.yml` | `jobs/health_post.py` |
-| [S&P 500 movers](#sp-500-movers) | Daily 08:30 (once per US session) | FB + Threads | | | `movers_post.yml` | `jobs/movers_post.py` |
+| [S&P 500 movers](#sp-500-movers) | Daily 08:30 (once per US session) | FB + Threads | 📱 | | `movers_post.yml` | `jobs/movers_post.py`, `jobs/movers_video.py` |
 | [Proof by numbers](#proof-by-numbers) | Sun 08:30 | FB + Threads | 🎬 | | `proof_post.yml` | `jobs/proof_post.py` |
 | [Proof by numbers, long version](#proof-by-numbers-long-version) | Sun 08:30, after the post | Threads only (link) | | 📺 | `proof_post.yml` | `jobs/proof_long_video.py` |
 | [Earnings preview](#earnings-preview) | Mon–Fri, hourly 09:00–15:00 | FB + Threads | 🎬 | | `earnings_post.yml` | `jobs/earnings_post.py` |
@@ -154,6 +154,16 @@ Bloomberg, CNBC and others), skipping topics posted recently.
   Google News.
 - **Content:** each stock's move, its 1-week and year-to-date change, and a one-line reason taken
   only from its headlines.
+- **Short video (📱, TikTok and YouTube Shorts only):** the hook, the gainers and the losers (each
+  with its card) and what the session's moves show, as a vertical video under 60 seconds
+  (`jobs/movers_video.py`), using the post's numbers and reasons (saved by `movers_post --save`).
+  No Facebook Reel or Story and no Instagram (the Page has the post). One Gemini request for the
+  script, 5 Gemini TTS requests. Reasons with buy / sell / hold advice are not used, and a script
+  line with a number not in the data or an advice word is replaced by one written by code.
+  Settings: `MOVERS_VIDEO_DESTINATIONS` (default `tiktok,youtube`); `MOVERS_VIDEO=off` turns it
+  off. When the post was already up (or with the workflow's `video_only` input: no new post), the
+  video is made from `data/movers.json` and the reasons are asked for again. Each session's video
+  goes up once (a mark in Upstash Redis).
 
 ### SET movers
 **Mon–Fri 17:10, one post per SET session. 🎬** The top 5 gainers and top 5 losers of the SET

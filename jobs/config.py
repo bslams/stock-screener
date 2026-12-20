@@ -248,6 +248,9 @@ MOVERS_POST_TOP = _get_int("MOVERS_POST_TOP", 5)  # gainers and losers each (max
 MOVERS_SERIES = _get("MOVERS_SERIES", "หุ้นเด่น S&P 500")  # Thai for "S&P 500 standout stocks"
 MOVERS_TAGS = _get("MOVERS_TAGS", "#หุ้นอเมริกา #หุ้นUS #SP500 #USStocks #Stocks #Investment")
 MOVERS_THREADS_TOPIC = _get("MOVERS_THREADS_TOPIC", "หุ้นอเมริกา")  # Thai for "US stocks"
+# The movers as a short video (jobs/movers_video.py): TikTok and YouTube Shorts only
+# (comma-separated; each skipped while its settings are empty). 5 TTS requests.
+MOVERS_VIDEO_DESTINATIONS = _get("MOVERS_VIDEO_DESTINATIONS", "tiktok,youtube")
 # Daily SET movers post and video (jobs/set_movers_post.py, jobs/set_movers_video.py;
 # .github/workflows/set_movers_post.yml, Mon-Fri 17:10 Thai time via QStash): the SET's top
 # gainers / losers of the day (Yahoo's screener, after the 16:30 close), with a reason from

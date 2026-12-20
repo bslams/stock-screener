@@ -26,7 +26,7 @@ Every video has a Gemini TTS voice-over.
 | 07:30       | Every day           | World news post ¹¹            | ✅  | ✅       |      |       | ✅     | ✅      | `fb_post.yml`         |
 | 08:00       | Every day ¹         | World market summary          | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `market_post.yml`     |
 | 08:00       | Mon                 | US market health check        | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `health_post.yml`     |
-| 08:30       | Every day ¹         | S&P 500 top gainers / losers  | ✅  | ✅       |      |       |        |         | `movers_post.yml`     |
+| 08:30       | Every day ¹         | S&P 500 top gainers / losers ¹² | ✅  | ✅       |      |       | ✅     | ✅      | `movers_post.yml`     |
 | 08:30       | Sun                 | Proof by numbers study        | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `proof_post.yml`      |
 | 08:30       | Sun                 | Proof by numbers, long video ⁸ | ✅  |         | ✅   |       | ✅     | ✅      | `proof_post.yml`      |
 | 09:00–15:00 | Mon–Fri, every hour | Earnings preview ²            | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `earnings_post.yml`   |
@@ -91,6 +91,10 @@ Every video has a Gemini TTS voice-over.
     to TikTok and YouTube Shorts only (no Reel, Story or Instagram). YouTube on
     `NEWS_VIDEO_YOUTUBE_DAYS`, default `all` (every day); set Thai weekdays such as
     `tue,thu,sat` to limit it.
+12. **S&P 500 movers video:** the gainers and losers (each with its card) as a short video
+    (`jobs/movers_video.py`), to TikTok and YouTube Shorts only (no Reel, Story or Instagram).
+    Once per US session, like the post (Tue–Sat). Set `MOVERS_VIDEO_DESTINATIONS` to change where
+    it goes, or `MOVERS_VIDEO=off` to turn it off.
 
 ## Week at a glance
 
@@ -98,7 +102,7 @@ Every video has a Gemini TTS voice-over.
 |-------------|-----|-----|-----|-----|-----|-----|-----|
 | 07:30       | News 📱▶ | News 📱▶ | News 📱▶ | News 📱▶ | News 📱▶ | News 📱▶ | News 📱▶ |
 | 08:00       | Health 🎬 | Market 🎬 | Market 🎬 | Market 🎬 | Market 🎬 | Market weekly 🎬 | – |
-| 08:30       | – | Movers | Movers | Movers | Movers | Movers | Proof 🎬 + long 📺 |
+| 08:30       | – | Movers 📱▶ | Movers 📱▶ | Movers 📱▶ | Movers 📱▶ | Movers 📱▶ | Proof 🎬 + long 📺 |
 | 09:00–15:00 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | – | – |
 | 09:30       | Thai news | Thai news | Thai news | Thai news | Thai news | – | – |
 | 11:30       | Investor story 🎬 | – | Company story 🎬 | – | – | Crash story 🎬 | – |
@@ -139,11 +143,11 @@ Uploads per quota day (winter; defaults, so no long-video teasers):
 | Quota day ends | Uploads | Total |
 |---|---|---|
 | Mon | Topic Sun, Week ahead Sun, News, Health, Earnings, Investor story + Short | 7 |
-| Tue | Topic Mon, SET movers Mon, News, Market, Earnings, House view | 6 |
-| Wed | Topic Tue, SET movers Tue, News, Market, Earnings, Company story + Short, Quote | 8 |
-| Thu | Topic Wed, SET movers Wed, News, Market, Earnings, Concept, Concept long | 7 |
-| Fri | Topic Thu, SET movers Thu, News, Market, Earnings, House view (+ roundup monthly) | 6-7 |
-| Sat | Topic Fri, SET movers Fri, News, Market weekly, Crash story + Short, Quote | 8 |
+| Tue | Topic Mon, SET movers Mon, News, Market, Movers, Earnings, House view | 7 |
+| Wed | Topic Tue, SET movers Tue, News, Market, Movers, Earnings, Company story + Short, Quote | 9 |
+| Thu | Topic Wed, SET movers Wed, News, Market, Movers, Earnings, Concept, Concept long | 8 |
+| Fri | Topic Thu, SET movers Thu, News, Market, Movers, Earnings, House view (+ roundup monthly) | 7-8 |
+| Sat | Topic Fri, SET movers Fri, News, Market weekly, Movers, Crash story + Short, Quote | 9 |
 | Sun | Topic Sat, News, Proof, Proof long, Weekly recap | 5 |
 
 House view only posts when a firm has a new outlook, and SET movers only on SET trading days.
@@ -164,11 +168,11 @@ fits the first key alone.
 | Quota day ends | Videos (requests) | Total / 40 |
 |---|---|---|
 | Mon | Topic Sun (6), Week ahead Sun (5), News (5), Health (6), Earnings (6) | 28 |
-| Tue | Topic Mon (6), News (5), Market (7), Earnings (6), House view (up to 7) | 31 |
-| Wed | Topic Tue (6), News (5), Market (7), Earnings (6), Quote (6) | 30 |
-| Thu | Topic Wed (6), News (5), Market (7), Earnings (6), Concept (up to 6) | 30 |
-| Fri | Topic Thu (6), News (5), Market (7), Earnings (6), House view (up to 7) | 31 |
-| Sat | Topic Fri (6), News (5), Market weekly (7), Quote (6) | 24 |
+| Tue | Topic Mon (6), News (5), Market (7), Movers (5), Earnings (6), House view (up to 7) | 36 |
+| Wed | Topic Tue (6), News (5), Market (7), Movers (5), Earnings (6), Quote (6) | 35 |
+| Thu | Topic Wed (6), News (5), Market (7), Movers (5), Earnings (6), Concept (up to 6) | 35 |
+| Fri | Topic Thu (6), News (5), Market (7), Movers (5), Earnings (6), House view (up to 7) | 36 |
+| Sat | Topic Fri (6), News (5), Market weekly (7), Movers (5), Quote (6) | 29 |
 | Sun | Topic Sat (6), News (5), Proof (6) | 17 |
 
 Earnings is only the day's first preview video, and House view only runs on days a firm has
