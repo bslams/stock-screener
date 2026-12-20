@@ -64,7 +64,7 @@ thumbnail (*link*).
 | [Topic of the day](#topic-of-the-day) | Daily 16:00 | FB + Threads | 🎬 | | `topic_post.yml` | `jobs/topic_post.py` |
 | [SET movers](#set-movers) | Mon–Fri 17:10 (once per SET session) | FB + Threads | 🎬 | | `set_movers_post.yml` | `jobs/set_movers_post.py` |
 | [Asia + Europe news](#asia--europe-news) | Daily 17:30 | FB + Threads | 📱 | | `asia_post.yml` | `jobs/fb_post.py --region asia`, `jobs/news_video.py --region asia` |
-| [Tonight watchlist](#tonight-watchlist) | Mon–Fri 19:00 | FB + Threads | | | `tonight_post.yml` | `jobs/tonight_post.py` |
+| [Tonight watchlist](#tonight-watchlist) | Mon–Fri 19:00 | FB + Threads | 📱 | | `tonight_post.yml` | `jobs/tonight_post.py`, `jobs/tonight_video.py` |
 | [Week ahead](#week-ahead) | Sun 19:00 | FB + Threads | 🎬 | | `outlook_post.yml` | `jobs/outlook_post.py` |
 | [One stock](#one-stock-on-demand) | On demand | FB + Threads | | | `stock_post.yml` | `jobs/stock_post.py` |
 | [Ask a question](#ask-a-question-on-demand) | On demand | FB + Threads | | | `ask_post.yml` | `jobs/ask_post.py` |
@@ -203,6 +203,14 @@ Bloomberg, CNBC and others), skipping topics posted recently.
 - **Content:** tonight's important economic data (Forex Factory), today's big US earnings
   reports, and where US markets closed. One line per event on why it matters.
 - **No post** on a night with no economic data and no earnings.
+- **Short video (📱, TikTok and YouTube Shorts only)** (`jobs/tonight_video.py`): tonight's key
+  event with its Thai time, the 2–3 most important events (the key one's forecast and previous
+  value), the big companies reporting today (the earnings slide shows the post's card) and where
+  US markets last closed. No Facebook Reel or Story and no Instagram. Tonight's data is read again
+  from the same sources; one Gemini request writes the script, checked against the data (a part
+  with a number not in the data, an advice word or no Thai is replaced by one written by code);
+  5 Gemini TTS requests. Settings: `TONIGHT_VIDEO_DESTINATIONS` (default `tiktok,youtube`);
+  `TONIGHT_VIDEO=off` turns it off. The workflow's `video_only` input makes only the video.
 
 ### Week ahead
 **Sunday 19:00. 🎬** The coming Monday to Friday.

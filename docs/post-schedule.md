@@ -43,7 +43,7 @@ Every video has a Gemini TTS voice-over.
 | 16:00       | Every day           | Topic of the day (news story) | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `topic_post.yml`      |
 | 17:00       | Mon–Fri ³           | SET top gainers / losers      | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `set_movers_post.yml` |
 | 17:30       | Every day           | Asia + Europe news ¹⁴         | ✅  | ✅       |      |       | ✅     | ✅      | `asia_post.yml`       |
-| 19:00       | Mon–Fri ⁵           | Tonight watchlist             | ✅  | ✅       |      |       |        |         | `tonight_post.yml`    |
+| 19:00       | Mon–Fri ⁵           | Tonight watchlist ¹⁵          | ✅  | ✅       |      |       | ✅     | ✅      | `tonight_post.yml`    |
 | 19:00       | Sun                 | Week ahead outlook            | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `outlook_post.yml`    |
 
 1. **Market summary and movers:** each job runs every day but posts once per US session.
@@ -101,6 +101,10 @@ Every video has a Gemini TTS voice-over.
     `NEWS_VIDEO_YOUTUBE_DAYS`). Set `TH_VIDEO=off` to turn it off.
 14. **Asia + Europe news video:** the same, from the 17:30 post (`jobs/news_video.py --region
     asia`), to TikTok and YouTube Shorts only, every day. Set `ASIA_VIDEO=off` to turn it off.
+15. **Tonight watchlist video:** tonight's key events, the companies reporting and where US
+    markets closed as a short video (`jobs/tonight_video.py`), to TikTok and YouTube Shorts only
+    (no Reel, Story or Instagram). Set `TONIGHT_VIDEO_DESTINATIONS` to change where it goes, or
+    `TONIGHT_VIDEO=off` to turn it off.
 
 ## Week at a glance
 
@@ -116,7 +120,7 @@ Every video has a Gemini TTS voice-over.
 | 12:15       | – | – | – | – | – | – | Weekly recap 🎬 |
 | 16:00       | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 |
 | 17:30       | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ |
-| 19:00       | Tonight | Tonight | Tonight | Tonight | Tonight | – | Week ahead 🎬 |
+| 19:00       | Tonight 📱▶ | Tonight 📱▶ | Tonight 📱▶ | Tonight 📱▶ | Tonight 📱▶ | – | Week ahead 🎬 |
 
 🎬 = also posted as video (Reel + Story + TikTok + YouTube Short)
 📱▶ = a short video on TikTok and as a YouTube Short (no Reel or Story)
@@ -149,11 +153,11 @@ Uploads per quota day (winter; defaults, so no long-video teasers):
 | Quota day ends | Uploads | Total |
 |---|---|---|
 | Mon | Topic Sun, Week ahead Sun, Asia news Sun, News, Health, Earnings, Thai news, Investor story + Short | 9 |
-| Tue | Topic Mon, SET movers Mon, Asia news Mon, News, Market, Movers, Earnings, Thai news, House view | 9 |
-| Wed | Topic Tue, SET movers Tue, Asia news Tue, News, Market, Movers, Earnings, Thai news, Company story + Short, Quote | 11 |
-| Thu | Topic Wed, SET movers Wed, Asia news Wed, News, Market, Movers, Earnings, Thai news, Concept, Concept long | 10 |
-| Fri | Topic Thu, SET movers Thu, Asia news Thu, News, Market, Movers, Earnings, Thai news, House view (+ roundup monthly) | 9-10 |
-| Sat | Topic Fri, SET movers Fri, Asia news Fri, News, Market weekly, Movers, Crash story + Short, Quote | 10 |
+| Tue | Topic Mon, SET movers Mon, Asia news Mon, Tonight Mon, News, Market, Movers, Earnings, Thai news, House view | 10 |
+| Wed | Topic Tue, SET movers Tue, Asia news Tue, Tonight Tue, News, Market, Movers, Earnings, Thai news, Company story + Short, Quote | 12 |
+| Thu | Topic Wed, SET movers Wed, Asia news Wed, Tonight Wed, News, Market, Movers, Earnings, Thai news, Concept, Concept long | 11 |
+| Fri | Topic Thu, SET movers Thu, Asia news Thu, Tonight Thu, News, Market, Movers, Earnings, Thai news, House view (+ roundup monthly) | 10-11 |
+| Sat | Topic Fri, SET movers Fri, Asia news Fri, Tonight Fri, News, Market weekly, Movers, Crash story + Short, Quote | 11 |
 | Sun | Topic Sat, Asia news Sat, News, Proof, Proof long, Weekly recap | 6 |
 
 House view only posts when a firm has a new outlook, and SET movers and Thai news only on SET
@@ -167,25 +171,26 @@ There are 4 free TTS models (`TTS_MODELS` in `jobs/market_video.py`), so 40 requ
 quota day. Each spoken slide is one request; the silent logo card at the end is free. The
 quota resets at midnight Pacific: 15:00 Thailand time in winter, 14:00 in summer. So a
 video after the reset counts toward the next day's quota: the daily 16:00 Topic video, the
-17:10 SET movers video, the daily 17:30 Asia news video and Sunday's 19:00 Week ahead video. Story videos use edge-tts and don't count. With the
+17:10 SET movers video, the daily 17:30 Asia news video, the weekday 19:00 Tonight video and
+Sunday's 19:00 Week ahead video. Story videos use edge-tts and don't count. With the
 backup key `GEMINI_API_KEY_2` (a second Google account's project) set, a request the first
 key's quota refuses goes again with it: up to 40 more a day. The plan below no longer fits the
-first key alone on weekdays (up to 51 of 40), so the backup key is needed Tue–Fri; together
-the two keys give 80.
+first key alone (up to 56 of 40), so the backup key is needed Tue–Sat; together the two keys
+give 80.
 
 | Quota day ends | Videos (requests) | Total / 40 (first key) |
 |---|---|---|
 | Mon | Topic Sun (6), Week ahead Sun (5), Asia news Sun (5), News (5), Health (6), Earnings (6), Thai news (5) | 38 |
-| Tue | Topic Mon (6), SET movers Mon (5), Asia news Mon (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), House view (up to 7) | 51 |
-| Wed | Topic Tue (6), SET movers Tue (5), Asia news Tue (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), Quote (6) | 50 |
-| Thu | Topic Wed (6), SET movers Wed (5), Asia news Wed (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), Concept (up to 6) | 50 |
-| Fri | Topic Thu (6), SET movers Thu (5), Asia news Thu (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), House view (up to 7) | 51 |
-| Sat | Topic Fri (6), SET movers Fri (5), Asia news Fri (5), News (5), Market weekly (7), Movers (5), Quote (6) | 39 |
+| Tue | Topic Mon (6), SET movers Mon (5), Asia news Mon (5), Tonight Mon (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), House view (up to 7) | 56 |
+| Wed | Topic Tue (6), SET movers Tue (5), Asia news Tue (5), Tonight Tue (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), Quote (6) | 55 |
+| Thu | Topic Wed (6), SET movers Wed (5), Asia news Wed (5), Tonight Wed (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), Concept (up to 6) | 55 |
+| Fri | Topic Thu (6), SET movers Thu (5), Asia news Thu (5), Tonight Thu (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), House view (up to 7) | 56 |
+| Sat | Topic Fri (6), SET movers Fri (5), Asia news Fri (5), Tonight Fri (5), News (5), Market weekly (7), Movers (5), Quote (6) | 44 |
 | Sun | Topic Sat (6), Asia news Sat (5), News (5), Proof (6) | 22 |
 
 Earnings is only the day's first preview video, and House view only runs on days a firm has
 a new outlook. SET movers (17:10, after the reset, so it counts toward the next day) and Thai
-news only run on SET trading days. The spare requests also cover clips the code rejects (it then retries on the
+news only run on SET trading days; Tonight only on nights with data or earnings. The spare requests also cover clips the code rejects (it then retries on the
 next model, and the rejected request still counts), the market video's fallback of reading
 the whole script in one more request, and manual re-runs.
 

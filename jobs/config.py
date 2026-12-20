@@ -318,6 +318,9 @@ TONIGHT_TAGS = _get("TONIGHT_TAGS", "#ข่าวการลงทุน #ห�
 TONIGHT_THREADS_TOPIC = _get("TONIGHT_THREADS_TOPIC", "การลงทุน")  # Thai for "investing"
 TONIGHT_EVENTS = _get_int("TONIGHT_EVENTS", 6)      # economic events at most (a US holiday not counted)
 TONIGHT_EARNINGS = _get_int("TONIGHT_EARNINGS", 6)  # companies at most (largest revenue first)
+# Tonight's watchlist as a short video (jobs/tonight_video.py): TikTok and YouTube Shorts only
+# (comma-separated; each skipped while its settings are empty). 5 TTS requests.
+TONIGHT_VIDEO_DESTINATIONS = _get("TONIGHT_VIDEO_DESTINATIONS", "tiktok,youtube")
 # Topic of the day post (jobs/topic_post.py; .github/workflows/topic_post.yml, every day
 # 16:00 Thai time via QStash): the news topic most publishers covered, in Thai, with the AI's view.
 TOPIC_SERIES = _get("TOPIC_SERIES", "เจาะประเด็นร้อน")  # Thai for "hot topic, explained"

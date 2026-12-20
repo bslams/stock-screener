@@ -1,4 +1,4 @@
-name: Tonight Watchlist Post (Facebook + Threads)
+name: Tonight Watchlist Post (Facebook + Threads, TikTok, YouTube Short)
 
 on:
   # Scheduled externally by an Upstash QStash schedule (GitHub's own cron
@@ -10,7 +10,8 @@ on:
   # Posts tonight's watchlist: the evening's economic data (Forex Factory feed),
   # today's big S&P 500 earnings (data/screener.json) and where US markets last
   # closed (data/markets.json). Each day is posted once; no post on a night with
-  # no event and no earnings.
+  # no event and no earnings. Then tonight goes out as a short video
+  # (jobs/tonight_video.py) to TikTok and YouTube Shorts only.
   workflow_dispatch:
     inputs:
       dry_run:
@@ -19,7 +20,17 @@ on:
         required: false
         default: false
       force:
-        description: "Post even if today's post is already up"
+        description: "Post even if today's post (or video) is already up"
+        type: boolean
+        required: false
+        default: false
+      allow_silent:
+        description: "Post the video even without a voice-over (voice quota used up)"
+        type: boolean
+        required: false
+        default: false
+      video_only:
+        description: "Only the video (TikTok, YouTube Shorts); no new post"
         type: boolean
         required: false
         default: false
@@ -41,7 +52,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -56,6 +67,7 @@ jobs:
           pip install -r jobs/requirements.txt
 
       - name: Write tonight's watchlist post and publish it
+        if: ${{ !inputs.video_only }}
         env:
           # repository secret or variable (Settings -> Secrets and variables -> Actions)
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
@@ -82,3 +94,53 @@ jobs:
           ${TONIGHT_DAY:+--date "$TONIGHT_DAY"}
           ${{ inputs.dry_run && '--dry-run' || '' }}
           ${{ inputs.force && '--force' || '' }}
+
+      # Tonight as a short video (jobs/tonight_video.py), for TikTok and YouTube Shorts only
+      # (no Reel, Story or Instagram): tonight's data read again from the same sources, one
+      # Gemini request for the script (checked against the data), 5 text-to-speech requests
+      # (after the 15:00 quota reset, so they count toward the next day). Runs even when a
+      # platform above failed; skips where the video is up; no video on a night with no event
+      # and no earnings. Turn it off with the repository variable TONIGHT_VIDEO=off.
+      - name: Make tonight's video and post it (TikTok, YouTube)
+        if: ${{ !cancelled() && vars.TONIGHT_VIDEO != 'off' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
+          TONIGHT_SERIES: ${{ vars.TONIGHT_SERIES }}
+          TONIGHT_TAGS: ${{ vars.TONIGHT_TAGS }}
+          TONIGHT_EVENTS: ${{ vars.TONIGHT_EVENTS }}
+          TONIGHT_EARNINGS: ${{ vars.TONIGHT_EARNINGS }}
+          # optional: where it goes (default tiktok,youtube)
+          TONIGHT_VIDEO_DESTINATIONS: ${{ vars.TONIGHT_VIDEO_DESTINATIONS }}
+          VIDEO_TTS_VOICE: ${{ vars.VIDEO_TTS_VOICE }}
+          VIDEO_TTS_SPEED: ${{ vars.VIDEO_TTS_SPEED }}
+          VIDEO_SLIDE_CLICK: ${{ vars.VIDEO_SLIDE_CLICK }}
+          VIDEO_TTS_MODEL: ${{ vars.VIDEO_TTS_MODEL }}
+          # TikTok (skipped while empty); refreshed tokens and the repeat marks in Upstash Redis
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_ACCESS_TOKEN: ${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_PRIVACY_LEVEL: ${{ vars.TIKTOK_PRIVACY_LEVEL }}
+          # YouTube Shorts (skipped while empty): OAuth client + the channel's refresh token
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY }}
+          YOUTUBE_CATEGORY_ID: ${{ vars.YOUTUBE_CATEGORY_ID }}
+          YOUTUBE_SYNTHETIC: ${{ vars.YOUTUBE_SYNTHETIC }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+          # passed through the environment, not pasted into the command
+          TONIGHT_DAY: ${{ inputs.day }}
+        run: |
+          # the runner has Google Chrome; ffmpeg from pip when the image has none
+          command -v ffmpeg >/dev/null || pip install imageio-ffmpeg
+          python -m jobs.tonight_video \
+            --out "$RUNNER_TEMP/video/tonight.mp4" \
+            ${TONIGHT_DAY:+--date "$TONIGHT_DAY"} \
+            ${{ (inputs.allow_silent || vars.VIDEO_ALLOW_SILENT == 'on') && '--allow-silent' || '' }} \
+            ${{ inputs.dry_run && '--dry-run' || '' }} \
+            ${{ inputs.force && '--force' || '' }}
