@@ -639,6 +639,10 @@ def _social(raw, stories: List[Dict], region: Optional[str] = None) -> Optional[
         # for the post's card image (jobs/post_card.news_card)
         "card": {"hook": hook, "points": [p[1] for p in points],
                  "sources": "{}: {}".format(_TH_SOURCES, ", ".join(sources[:3]))},
+        # for the news post's short video (jobs/news_video.py), most critical point first
+        "video": {"hook": hook, "subhook": subhook, "screen": _clean_line(raw.get("tiktok_hook")),
+                  "question": question, "sources": sources[:5], "tags": tags,
+                  "points": [{"text": p[1], "detail": p[2], "why": p[3]} for p in points]},
     }
 
 

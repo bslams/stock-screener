@@ -42,12 +42,17 @@ the points of those posts on the Page so it doesn't pick the same events in
 other words. Headlines of the other region are removed too, and stories are
 ranked by market impact + coverage (jobs/news_rank.impact).
 
+--save-parts FILE writes the post's pieces (hook, news points, sources, hashtags) as
+JSON, also in a dry run, for its short video (jobs/news_video.py: TikTok and
+YouTube). Nothing is written when no post is made (e.g. it is already up everywhere).
+
 Usage:
     python -m jobs.fb_post            # fetch news, write the post, publish it
     python -m jobs.fb_post --dry-run  # fetch news, write the post, only print it
     python -m jobs.fb_post --force    # publish even if today's post is already up
     python -m jobs.fb_post --region asia [--dry-run]  # the Asia + Europe post
     python -m jobs.fb_post --region th [--dry-run]    # the Thai stock market post
+    python -m jobs.fb_post --save-parts parts.json    # also the pieces for jobs/news_video.py
 """
 import argparse
 import json
@@ -397,6 +402,8 @@ def main(argv=None) -> int:
     ap.add_argument("--region", choices=["asia", "th"],
                     help="the regional post instead of the 07:30 one: asia = Asia + Europe "
                          "(17:30), th = the Thai stock market (09:30)")
+    ap.add_argument("--save-parts", metavar="FILE",
+                    help="write the post's pieces (JSON) for its video (jobs/news_video.py)")
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -430,6 +437,8 @@ def main(argv=None) -> int:
     thread = [t.strip() for t in social.get("threads") or [] if t.strip()]
     image = news_card(social.get("card") or {}, args.region)
     print("[fb_post] image: {}".format(image or "none (text only)"))
+    if args.save_parts:
+        save_parts(Path(args.save_parts), social, args.region)
 
     if args.dry_run:
         show(message, thread, "dry run ({}); this would be posted".format(social.get("model")))
@@ -441,6 +450,19 @@ def main(argv=None) -> int:
     if posted:
         news_rank.remember(social.get("picked") or [], args.region)
     return 1 if failed else 0
+
+
+def save_parts(path: Path, social: dict, region: Optional[str]) -> None:
+    """Write the post's pieces for its video (jobs/news_video.py); a failure is only logged."""
+    from . import ai_news
+    parts = dict(social.get("video") or {}, region=region, series=ai_news._profile(region)["series"],
+                 day=datetime.now(timezone(timedelta(hours=7))).date().isoformat())
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(parts, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("[fb_post] the post's pieces for its video: {}".format(path))
+    except OSError as exc:
+        print("[fb_post] can't write the pieces for the video ({})".format(exc))
 
 
 def fetch_news(region: Optional[str]) -> dict:

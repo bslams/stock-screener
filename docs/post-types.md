@@ -20,7 +20,8 @@ Thailand time.
 - **Short videos** (🎬): a vertical video of the post with a Gemini TTS voice-over, posted as a
   Facebook Reel and Story, on TikTok and as a YouTube Short. Each destination is skipped while
   its settings are empty. With no voice (TTS quota used up) the video isn't posted, and the next
-  run tries again.
+  run tries again. 📱 is the same kind of video for TikTok and YouTube Shorts only (no Reel or
+  Story): the [world news](#world-news) video.
 - **Long videos** (📺): a 4–10 minute horizontal video (1920x1080) with chapters and a
   thumbnail, on YouTube's main Videos tab (not Shorts) and as a normal Facebook Page video. The
   [story videos](#story-videos) and the [weekly recap](#weekly-recap-video) also get a vertical
@@ -29,11 +30,13 @@ Thailand time.
   `short,reel,tiktok` out of their `*_DESTINATIONS` for no teaser). Theirs is the opening's first
   scene and then the findings chapter's scenes while they fit, with the long video's voice, then a
   "watch the full clip" card, up to `LONG_TEASER_SECONDS` (59), as a YouTube Short, a Reel and on
-  TikTok, adding 1,600 YouTube units that day. Each slide is redrawn at phone width between the
+  TikTok, adding 1 YouTube upload that day. Each slide is redrawn at phone width between the
   title and the subtitles, so its text is about 1.6x the size of the wide slide shrunk to fit;
   one that still doesn't fit is drawn smaller (to 60% at least). Their voice is edge-tts, so they
   don't use the Gemini TTS quota. When YouTube's quota is used up, the failed upload's log says so
-  and when it resets (15:00 in Thailand); a rerun after that posts only where the video isn't up.
+  and when it resets (midnight Pacific: 15:00 in Thailand in winter, 14:00 in summer); a rerun
+  after that posts only where the video isn't up. See
+  [post-schedule.md](post-schedule.md#youtube-quota) for the quota and the uploads per day.
 
 ## Summary
 
@@ -44,7 +47,7 @@ thumbnail (*link*).
 
 | Post | When | Text post | Video | Long video | Workflow | Code |
 |---|---|---|:---:|:---:|---|---|
-| [World news](#world-news) | Daily 07:30 | FB + Threads | | | `fb_post.yml` | `jobs/fb_post.py` |
+| [World news](#world-news) | Daily 07:30 | FB + Threads | 📱 | | `fb_post.yml` | `jobs/fb_post.py`, `jobs/news_video.py` |
 | [World market summary](#world-market-summary) | Daily 08:00 (once per US session) | FB + Threads | 🎬 | | `market_post.yml` | `jobs/market_post.py` |
 | [US market health check](#us-market-health-check) | Mon 08:00 | FB + Threads | 🎬 | | `health_post.yml` | `jobs/health_post.py` |
 | [S&P 500 movers](#sp-500-movers) | Daily 08:30 (once per US session) | FB + Threads | | | `movers_post.yml` | `jobs/movers_post.py` |
@@ -77,6 +80,17 @@ thumbnail (*link*).
   Threads replies).
 - **No repeats:** stories used in news posts in the last 48 hours are left out (remembered in
   Upstash Redis).
+- **Short video (📱, TikTok and YouTube Shorts only):** the post's top 3 news points as a vertical
+  video under 60 seconds (`jobs/news_video.py`): the hook, one slide per point (the headline big,
+  its details and why it matters read aloud and shown as the caption), then the post's question.
+  No Facebook Reel or Story and no Instagram (the Page has the post). It reads the post's own
+  text, so there is no second AI request; 5 Gemini TTS requests. Lines with buy / sell / hold
+  advice (e.g. ควร, ทยอยสะสม, เร่งขาย, ราคาเป้า) are left out of the video and its description: the
+  line alone, a point whose headline is advice, or the question. Settings: `NEWS_VIDEO_POINTS`,
+  `NEWS_VIDEO_DESTINATIONS` (default `tiktok,youtube`), `NEWS_VIDEO_YOUTUBE_DAYS` (default `all`;
+  Thai weekdays such as `tue,thu,sat` limit YouTube to those days); `NEWS_VIDEO=off` turns it off.
+  When the post was already up (or with the workflow's `video_only` input: no new post), the video
+  is made from today's post read back from the Facebook Page, so it tells the same news.
 
 ### Thai stock market news
 **Mon–Fri 09:30, before the SET opens.** The same layout as World news, from Thai market news feeds.
@@ -219,10 +233,8 @@ chapter timestamps, then a Threads post with the link and the thumbnail.
 - **Voice:** edge-tts (`STORY_VOICE`), so no Gemini TTS quota.
 - **Teaser:** up to 59 seconds as a YouTube Short, a Reel and on TikTok, every time: the
   question, then the results (the first results slide shows only its rows, not the card, big
-  enough to read on a phone). Saturday 15:00 to Sunday 15:00 comes to 9,600 YouTube units:
-  Saturday's topic Short, the proof Short, this video and its teaser, and the weekly recap video
-  with its Short. That leaves no room for a rerun; a `PROOF_LONG_DESTINATIONS` variable without
-  `short` takes the Short out.
+  enough to read on a phone). A `PROOF_LONG_DESTINATIONS` variable without `short` takes the
+  Short out.
 - **Settings:** `PROOF_LONG_DESTINATIONS` (youtube, facebook; also threads, short, reel, tiktok), `PROOF_LONG_MIN_SECONDS`
   / `PROOF_LONG_MAX_SECONDS` (180 / 540), `PROOF_LONG_LETTERS` (4000), `PROOF_LONG_PRIVACY`,
   `PROOF_LONG_TAGS`, `PROOF_LONG_SERIES`. No schedule of its own: `proof_post.yml` runs it; its
@@ -316,9 +328,8 @@ Threads post with its link.
 - **Description:** chapter timestamps and each firm's document link.
 - **Voice:** edge-tts (`STORY_VOICE`), so no Gemini TTS quota.
 - **Teaser:** up to 59 seconds as a YouTube Short, a Reel and on TikTok, every time: the
-  outlooks brought together, then where the firms agree. Friday's
-  YouTube quota up to 15:00 comes to 9,600 units with the video and its teaser, no room for a rerun;
-  a `HOUSE_ROUNDUP_DESTINATIONS` variable without `short` takes the Short out.
+  outlooks brought together, then where the firms agree. A `HOUSE_ROUNDUP_DESTINATIONS`
+  variable without `short` takes the Short out.
 - **Settings:** `HOUSE_ROUNDUP_DESTINATIONS` (youtube, facebook, threads, short, reel, tiktok), `HOUSE_ROUNDUP_MIN` /
   `HOUSE_ROUNDUP_DAYS` / `HOUSE_ROUNDUP_GAP_DAYS`, `HOUSE_ROUNDUP_MIN_SECONDS` /
   `HOUSE_ROUNDUP_MAX_SECONDS` (240 / 600), `HOUSE_ROUNDUP_LETTERS` (5000), `HOUSE_ROUNDUP_PRIVACY`,
@@ -354,9 +365,8 @@ Threads post with its link.
 - **No repeats:** each run tells the next story not up yet. A mark in Upstash Redis keeps every
   destination a story reached, so a rerun with `story` posts only the missing ones.
 - **Voice:** edge-tts (`STORY_VOICE`, default `th-TH-NiwatNeural`), not Gemini TTS.
-- **YouTube quota:** 10,000 units a day (reset 15:00 Thailand time), 1,600 per upload. A story's 2
-  uploads (the video and the Short) are why the series runs on Mon / Wed / Sat only (see
-  [post-schedule.md](post-schedule.md)).
+- **YouTube quota:** a story is 2 uploads (the video and the Short) of the default 100 a day (see
+  [post-schedule.md](post-schedule.md#youtube-quota)).
 - **Settings:** set `STORY_CONTACT` so Wikimedia allows the photo downloads. The schedules are made with
   `scripts/qstash_story_schedule.ps1 -Series investor|crash|company`.
 

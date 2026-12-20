@@ -23,7 +23,7 @@ Every video has a Gemini TTS voice-over.
 | 05:00       | Every day           | Screener data refresh (no post) |    |         |      |       |        |         | `daily.yml`           |
 | 05:00       | Tue–Sat             | eToro bot (no post)           |    |         |      |       |        |         | `etoro_bot.yml`       |
 | 07:00       | Sun                 | Weekly movers email (no post) |    |         |      |       |        |         | `weekly.yml`          |
-| 07:30       | Every day           | World news post               | ✅  | ✅       |      |       |        |         | `fb_post.yml`         |
+| 07:30       | Every day           | World news post ¹¹            | ✅  | ✅       |      |       | ✅     | ✅      | `fb_post.yml`         |
 | 08:00       | Every day ¹         | World market summary          | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `market_post.yml`     |
 | 08:00       | Mon                 | US market health check        | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `health_post.yml`     |
 | 08:30       | Every day ¹         | S&P 500 top gainers / losers  | ✅  | ✅       |      |       |        |         | `movers_post.yml`     |
@@ -65,9 +65,7 @@ Every video has a Gemini TTS voice-over.
    on Threads (5-7 insights and a link to the full video). A vertical teaser of up to 88
    seconds goes out as a YouTube Short, a Facebook Reel, on TikTok and as an Instagram Reel. The voice is edge-tts, not
    Gemini TTS. Schedules: `scripts/qstash_story_schedule.ps1` (`-Series crash` / `-Series company` / `-Series investor`).
-   YouTube quota: 10,000 units a day, reset at 15:00 Thailand time, 1,600 per upload. With the
-   story's 2 uploads (the video and the Short), the day up to 15:00 comes to at most 9,600 on
-   Monday and Wednesday and 8,000 on Saturday. Monday and Wednesday have no room for a rerun.
+   A story is 2 YouTube uploads (the video and the Short); see [YouTube quota](#youtube-quota).
 7. **Weekly recap video:** the week's markets, news, S&P 500 movers and the week ahead as a
    5-10 minute video on YouTube and as a Facebook Page video, with a Threads post. No teaser by
    default (add `short,reel,tiktok` to `WEEKLY_VIDEO_DESTINATIONS` for one of up to 59 seconds). The voice is edge-tts. Schedule:
@@ -79,29 +77,26 @@ Every video has a Gemini TTS voice-over.
    seconds as a YouTube Short, a Reel and on TikTok (off by default: `PROOF_LONG_DESTINATIONS` is
    `youtube,facebook`; add `threads`, `short`, `reel`, `tiktok` to turn them on). The voice is edge-tts. The last step of `proof_post.yml`, after the
    post and the short video (no schedule of its own).
-   YouTube quota from Saturday 15:00 to Sunday 15:00: Saturday's topic Short, the proof Short,
-   this video and its teaser, and the weekly recap video and its Short: 9,600 units, no room for a
-   rerun.
 9. **Investing concept, long video:** the concept post as a 5-10 minute explainer on YouTube and
    as a Facebook Page video, with a Threads post and its link. No vertical teaser by default (add
    `short,reel,tiktok` to `CONCEPT_LONG_DESTINATIONS` for one of up to 59 seconds). The voice is
    edge-tts. The last step of `concept_post.yml`, after the post and the short video.
-   YouTube quota from Wednesday 15:00 to Thursday 15:00: Wednesday's topic Short, Thursday's
-   market, earnings and concept Shorts, and this video: 8,000 units.
 10. **House view roundup, long video:** the outlooks posted lately in one 5-10 minute video on
     YouTube and as a Facebook Page video, with a Threads post and its link. No vertical teaser by default
     (add `short,reel,tiktok` to `HOUSE_ROUNDUP_DESTINATIONS` for one of up to 59 seconds). The last
     step of `house_view_post.yml`; it makes one only on a Friday at least 25 days after the last
     roundup with at least 3 outlooks posted since (about monthly from late November to January and
-    in July). The voice is edge-tts. YouTube quota from Thursday 15:00 to Friday 15:00: Thursday's
-    topic Short, Friday's market, earnings and house view Shorts, and this video and its teaser:
-    9,600 units, no room for a rerun.
+    in July). The voice is edge-tts.
+11. **World news video:** the post's top 3 news points as a short video (`jobs/news_video.py`),
+    to TikTok and YouTube Shorts only (no Reel, Story or Instagram). YouTube on
+    `NEWS_VIDEO_YOUTUBE_DAYS`, default `all` (every day); set Thai weekdays such as
+    `tue,thu,sat` to limit it.
 
 ## Week at a glance
 
 | Time        | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |-------------|-----|-----|-----|-----|-----|-----|-----|
-| 07:30       | News | News | News | News | News | News | News |
+| 07:30       | News 📱▶ | News 📱▶ | News 📱▶ | News 📱▶ | News 📱▶ | News 📱▶ | News 📱▶ |
 | 08:00       | Health 🎬 | Market 🎬 | Market 🎬 | Market 🎬 | Market 🎬 | Market weekly 🎬 | – |
 | 08:30       | – | Movers | Movers | Movers | Movers | Movers | Proof 🎬 + long 📺 |
 | 09:00–15:00 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | Earnings 🎬 | – | – |
@@ -114,6 +109,7 @@ Every video has a Gemini TTS voice-over.
 | 19:00       | Tonight | Tonight | Tonight | Tonight | Tonight | – | Week ahead 🎬 |
 
 🎬 = also posted as video (Reel + Story + TikTok + YouTube Short)
+📱▶ = a short video on TikTok and as a YouTube Short (no Reel or Story)
 📺 = a long video only (YouTube Videos tab + Facebook Page video)
 
 ## On demand only (no schedule)
@@ -128,6 +124,32 @@ Start these from GitHub: Actions -> workflow -> Run workflow.
 The scheduled posts can also be run by hand. Each skips a post that is already up unless
 `force` is ticked.
 
+## YouTube quota
+
+From Google's YouTube Data API quota page (checked 2026-12-20): an upload (`videos.insert`) has
+its own quota, by default 100 uploads a day (and 100 a minute) per Google Cloud project, 1 unit
+each. The 10,000 units a day are for the other calls (a custom thumbnail costs 50). Quotas reset
+at midnight Pacific: 15:00 Thailand time in winter, 14:00 in summer, so an upload at 16:00 or
+later counts toward the next day. The project's own limits are in Google Cloud Console: APIs &
+Services -> YouTube Data API v3 -> Quotas & System Limits. Apart from the API, YouTube also limits
+how many videos a channel can upload in 24 hours; it does not publish the number.
+
+Uploads per quota day (winter; defaults, so no long-video teasers):
+
+| Quota day ends | Uploads | Total |
+|---|---|---|
+| Mon | Topic Sun, Week ahead Sun, News, Health, Earnings, Investor story + Short | 7 |
+| Tue | Topic Mon, SET movers Mon, News, Market, Earnings, House view | 6 |
+| Wed | Topic Tue, SET movers Tue, News, Market, Earnings, Company story + Short, Quote | 8 |
+| Thu | Topic Wed, SET movers Wed, News, Market, Earnings, Concept, Concept long | 7 |
+| Fri | Topic Thu, SET movers Thu, News, Market, Earnings, House view (+ roundup monthly) | 6-7 |
+| Sat | Topic Fri, SET movers Fri, News, Market weekly, Crash story + Short, Quote | 8 |
+| Sun | Topic Sat, News, Proof, Proof long, Weekly recap | 5 |
+
+House view only posts when a firm has a new outlook, and SET movers only on SET trading days.
+Turning on a long video's teaser (`short` in its `*_DESTINATIONS`) adds 1 upload. Every day
+stays far under 100, with room for reruns.
+
 ## Video TTS budget (Gemini free tier: 10 requests a day per TTS model)
 
 There are 4 free TTS models (`TTS_MODELS` in `jobs/market_video.py`), so 40 requests per
@@ -141,13 +163,13 @@ fits the first key alone.
 
 | Quota day ends | Videos (requests) | Total / 40 |
 |---|---|---|
-| Mon | Topic Sun (6), Week ahead Sun (5), Health (6), Earnings (6) | 23 |
-| Tue | Topic Mon (6), Market (7), Earnings (6), House view (up to 7) | 26 |
-| Wed | Topic Tue (6), Market (7), Earnings (6), Quote (6) | 25 |
-| Thu | Topic Wed (6), Market (7), Earnings (6), Concept (up to 6) | 25 |
-| Fri | Topic Thu (6), Market (7), Earnings (6), House view (up to 7) | 26 |
-| Sat | Topic Fri (6), Market weekly (7), Quote (6) | 19 |
-| Sun | Topic Sat (6), Proof (6) | 12 |
+| Mon | Topic Sun (6), Week ahead Sun (5), News (5), Health (6), Earnings (6) | 28 |
+| Tue | Topic Mon (6), News (5), Market (7), Earnings (6), House view (up to 7) | 31 |
+| Wed | Topic Tue (6), News (5), Market (7), Earnings (6), Quote (6) | 30 |
+| Thu | Topic Wed (6), News (5), Market (7), Earnings (6), Concept (up to 6) | 30 |
+| Fri | Topic Thu (6), News (5), Market (7), Earnings (6), House view (up to 7) | 31 |
+| Sat | Topic Fri (6), News (5), Market weekly (7), Quote (6) | 24 |
+| Sun | Topic Sat (6), News (5), Proof (6) | 17 |
 
 Earnings is only the day's first preview video, and House view only runs on days a firm has
 a new outlook. The spare requests also cover clips the code rejects (it then retries on the

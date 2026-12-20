@@ -16,8 +16,9 @@ be "In production": in "Testing", Google drops the refresh token after 7 days.
 Repeat check: each posted video leaves a mark in Upstash Redis (POSTED_KEY +
 date line), written once YouTube has the video (no quota used, unlike a search).
 
-Quota: 10,000 units a day per Google Cloud project; an upload costs 1,600, so
-about 6 videos a day.
+Quota: uploads have their own quota, by default 100 a day per Google Cloud project
+(1 unit each); the other calls (a thumbnail: 50) share 10,000 units a day. Both reset
+at midnight Pacific. See docs/post-schedule.md ("YouTube quota").
 
 Privacy: YOUTUBE_PRIVACY (public / unlisted / private), default public. Until
 Google has audited the API project, YouTube locks every API upload to private
@@ -83,8 +84,9 @@ def _mark(date_line: str, video_id: str) -> None:
 def _hint(reasons: str) -> str:
     """What to do about a refusal that isn't the video's fault."""
     if "quotaExceeded" in reasons:
-        return (" (the day's API quota, 10,000 units at 1,600 an upload, is used up; it resets at midnight "
-                "Pacific time, 15:00 in Thailand: a rerun after that posts only where the video isn't up)")
+        return (" (the day's API quota is used up: see Google Cloud Console, YouTube Data API v3, Quotas; "
+                "it resets at midnight Pacific time, 15:00 in Thailand in winter, 14:00 in summer: "
+                "a rerun after that posts only where the video isn't up)")
     if "uploadLimitExceeded" in reasons:
         return " (the channel's own daily upload limit; try again tomorrow)"
     return ""

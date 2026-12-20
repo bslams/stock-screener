@@ -150,6 +150,14 @@ AI_SOCIAL_SERIES = _get("AI_SOCIAL_SERIES", "สรุปข่าวการ�
 # US feeds (no world feeds); the NEWS_POST_STORIES biggest go to the AI, which picks the points.
 NEWS_POST_LOOKBACK_HOURS = _get_int("NEWS_POST_LOOKBACK_HOURS", 24)
 NEWS_POST_STORIES = _get_int("NEWS_POST_STORIES", 25)
+# The news post's short video (jobs/news_video.py, after the 07:30 post): its top
+# NEWS_VIDEO_POINTS news points, read aloud (one TTS request per slide: points + 2).
+# Only TikTok and YouTube (no Facebook Reel / Story, no Instagram). YouTube on
+# NEWS_VIDEO_YOUTUBE_DAYS: "all" (every day, the default) or Thai weekdays, e.g. "tue,thu,sat".
+# The upload quota (100 a day by default) has room for it every day (docs/post-schedule.md).
+NEWS_VIDEO_POINTS = _get_int("NEWS_VIDEO_POINTS", 3)
+NEWS_VIDEO_DESTINATIONS = _get("NEWS_VIDEO_DESTINATIONS", "tiktok,youtube")
+NEWS_VIDEO_YOUTUBE_DAYS = _get("NEWS_VIDEO_YOUTUBE_DAYS", "all")
 # Facebook Page + Threads posting (jobs/fb_post.py; .github/workflows/fb_post.yml, 07:30
 # Thai time via QStash): fetches the news, writes a post and publishes it. Unset = skipped.
 FACEBOOK_PAGE_ID = _get("FACEBOOK_PAGE_ID", "")
