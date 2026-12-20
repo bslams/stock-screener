@@ -1,6 +1,8 @@
 """Tell the 07:30 news post (jobs/fb_post.py) as a short vertical video (1080x1920 MP4,
 under 60 seconds) and post it to TikTok and YouTube (a Short) only: no Facebook Reel or
-Story, no Instagram (the Page already has the post).
+Story, no Instagram (the Page already has the post). With --region th: the 09:30 Thai
+stock market post's video (.github/workflows/th_post.yml); --region asia: the 17:30 Asia +
+Europe post's (.github/workflows/asia_post.yml); each under its own date line.
 
 Run by .github/workflows/fb_post.yml right after the post, from the pieces it saved
 (python -m jobs.fb_post --save-parts FILE). Without them (no post in this run: it was
@@ -40,6 +42,8 @@ Usage:
     python -m jobs.news_video --parts parts.json               # make it and post it
     python -m jobs.news_video --parts parts.json --no-voice --dry-run
     python -m jobs.news_video --dry-run          # from today's post on the Facebook Page
+    python -m jobs.news_video --region th --dry-run   # today's Thai post, from the Page
+    python -m jobs.news_video --region asia --dry-run # today's Asia + Europe post, from the Page
 """
 import argparse
 import json

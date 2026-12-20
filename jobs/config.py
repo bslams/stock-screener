@@ -150,7 +150,9 @@ AI_SOCIAL_SERIES = _get("AI_SOCIAL_SERIES", "สรุปข่าวการ�
 # US feeds (no world feeds); the NEWS_POST_STORIES biggest go to the AI, which picks the points.
 NEWS_POST_LOOKBACK_HOURS = _get_int("NEWS_POST_LOOKBACK_HOURS", 24)
 NEWS_POST_STORIES = _get_int("NEWS_POST_STORIES", 25)
-# The news post's short video (jobs/news_video.py, after the 07:30 post): its top
+# The news post's short video (jobs/news_video.py, after the 07:30 post; with --region th / asia
+# the 09:30 Thai and 17:30 Asia + Europe posts' too, with the same settings; TH_VIDEO=off /
+# ASIA_VIDEO=off turn those off): its top
 # NEWS_VIDEO_POINTS news points, read aloud (one TTS request per slide: points + 2).
 # Only TikTok and YouTube (no Facebook Reel / Story, no Instagram). YouTube on
 # NEWS_VIDEO_YOUTUBE_DAYS: "all" (every day, the default) or Thai weekdays, e.g. "tue,thu,sat".
