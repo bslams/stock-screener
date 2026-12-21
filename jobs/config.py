@@ -276,6 +276,27 @@ SET_MOVERS_MIN_CAP = _get_float("SET_MOVERS_MIN_CAP", 10e9)
 SET_MOVERS_SERIES = _get("SET_MOVERS_SERIES", "หุ้นเด่น SET")  # Thai for "SET standout stocks"
 SET_MOVERS_TAGS = _get("SET_MOVERS_TAGS", "#หุ้นไทย #SET #ตลาดหุ้นไทย #ThaiStocks #Stocks #Investment")
 SET_MOVERS_THREADS_TOPIC = _get("SET_MOVERS_THREADS_TOPIC", "หุ้นไทย")  # Thai for "Thai stocks"
+# Weekly SET100 52-week movers post and video (jobs/set_52w_post.py, jobs/set_52w_video.py;
+# .github/workflows/set_52w_post.yml, Sunday 14:00 Thai time via QStash): the SET100 stocks that
+# rose / fell the most over 52 weeks (Friday's close vs the close 52 weeks before, Yahoo's daily
+# closes), with each one's 52-week high / low and a reason from its Thai headlines of the year.
+SET_52W_TOP = _get_int("SET_52W_TOP", 5)  # gainers and losers each (max 10)
+# The SET100: the SET's official list can't be read by a script (its website blocks them), so by
+# default the SET_52W_UNIVERSE largest SET stocks by market cap (Yahoo's screener; the SET100 is
+# picked mostly by market cap), leaving out REITs / funds and stocks trading under
+# SET_52W_MIN_VALUE baht a day (3-month average), which the SET100 doesn't take either.
+# SET_52W_SYMBOLS (comma list, e.g. "ADVANC,AOT,BBL,...") is the exact list instead: paste the
+# SET100 there after each half-yearly review (January, July).
+SET_52W_UNIVERSE = _get_int("SET_52W_UNIVERSE", 100)
+SET_52W_MIN_VALUE = _get_float("SET_52W_MIN_VALUE", 10e6)
+SET_52W_SYMBOLS = _get("SET_52W_SYMBOLS", "")
+SET_52W_SERIES = _get("SET_52W_SERIES", "หุ้นเด่นรอบ 52 สัปดาห์ SET100")  # "SET100 standouts over 52 weeks"
+SET_52W_TAGS = _get("SET_52W_TAGS", "#หุ้นไทย #SET100 #ตลาดหุ้นไทย #ThaiStocks #52WeekHigh #Investment")
+SET_52W_THREADS_TOPIC = _get("SET_52W_THREADS_TOPIC", "หุ้นไทย")  # Thai for "Thai stocks"
+# where the video goes (comma list of jobs/video_post.py's destinations / platforms: Facebook Reel
+# and Story, TikTok, YouTube Short, Instagram Reel and Story; each skipped while its settings are
+# empty). 5 TTS requests. The post goes to Facebook, Threads and Instagram (POST_PLATFORMS).
+SET_52W_VIDEO_DESTINATIONS = _get("SET_52W_VIDEO_DESTINATIONS", "reel,story,tiktok,youtube,ig_reel,ig_story")
 # World market summary post (jobs/market_post.py; .github/workflows/market_post.yml, 08:00
 # Thai time via QStash): data/markets.json, daily (1D) and after Friday weekly (1W).
 MARKETS_SERIES = _get("MARKETS_SERIES", "สรุปตลาดโลก")  # Thai for "world market summary"

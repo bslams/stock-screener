@@ -58,6 +58,7 @@ the performance dataset and the eToro bot log all stop persisting. Budget:
 | Keys | Size |
 |------|------|
 | `perf:v1:meta` + `perf:v1:c:{0..20}` | ~9.5 MB total (8-day TTL) |
+| `perf:set:v1:meta` + `perf:set:v1:c:{0..1}` (SET100, 2 years, `jobs/set_prices.py`) | ~0.32 MB total (8-day TTL) |
 | `chart:v2:{SYM}:{1d,1wk,1mo}` | ~0.15–0.6 MB each (6-hour TTL) |
 | `etoro:bot:log` | a few KB |
 
@@ -75,7 +76,8 @@ python -m jobs.redis_cleanup --purge perf:   # drop a specific prefix
 ```
 
 Purging is always safe: chart entries are rebuilt from Yahoo on the next
-request, and the performance dataset is rebuilt by `python -m jobs.performance`.
+request, the performance dataset is rebuilt by `python -m jobs.performance`, and the
+SET100 dataset by `python -m jobs.set_prices --force` (until then the SET100 post asks Yahoo).
 
 ## Prerequisites
 

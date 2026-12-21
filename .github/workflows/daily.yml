@@ -83,3 +83,18 @@ jobs:
           VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         if: ${{ env.VERCEL_DEPLOY_HOOK != '' }}
         run: curl -s -X POST "$VERCEL_DEPLOY_HOOK"
+
+      # The SET100's daily closes (2 years) in Redis for the Sunday SET100 52-week movers post
+      # (jobs/set_prices.py). Saturday only (Friday's close; other days it does nothing), so Yahoo
+      # is asked once a week. Last, and never fails the run: the post falls back to Yahoo.
+      - name: SET100 prices to Redis
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+          SET_52W_UNIVERSE: ${{ vars.SET_52W_UNIVERSE }}
+          SET_52W_MIN_VALUE: ${{ vars.SET_52W_MIN_VALUE }}
+          SET_52W_SYMBOLS: ${{ vars.SET_52W_SYMBOLS }}
+        run: |
+          python -m jobs.set_prices

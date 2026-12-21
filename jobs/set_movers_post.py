@@ -246,11 +246,13 @@ def save(path: str, movers: Dict) -> None:
 
 
 # --- Post ----------------------------------------------------------------------
-def _headlines(r: Dict, since: datetime, most: int = 5) -> List[Dict]:
-    """Recent headlines about the company (Google News Thailand, by ticker and Thai name), newest first."""
+def _headlines(r: Dict, since: datetime, most: int = 5, when: str = "3d", newest: bool = True) -> List[Dict]:
+    """Recent headlines about the company (Google News Thailand, by ticker and Thai name, the
+    last `when`), newest first. `newest=False`: the `most` most relevant (Google's order) rather
+    than the newest, for a longer window (jobs/set_52w_post.py: a year)."""
     from . import news
     names = [r["symbol"]] + ([r["name_th"]] if r.get("name_th") else [])
-    q = "({}) หุ้น when:3d".format(" OR ".join('"{}"'.format(n) for n in names))
+    q = "({}) หุ้น when:{}".format(" OR ".join('"{}"'.format(n) for n in names), when)
     url = "https://news.google.com/rss/search?" + urlencode({"q": q, "hl": "th", "gl": "TH", "ceid": "TH:th"})
     out, seen = [], set()
     for e in news._parse_feed(url, retries=2).entries:
@@ -262,6 +264,8 @@ def _headlines(r: Dict, since: datetime, most: int = 5) -> List[Dict]:
             continue
         seen.add(title.lower())
         out.append({"title": title, "time": dt, "publisher": (e.get("source") or {}).get("title") or ""})
+    if not newest:
+        out = out[:most]
     out.sort(key=lambda h: h["time"] or since, reverse=True)
     return out[:most]
 

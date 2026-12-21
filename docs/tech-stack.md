@@ -67,7 +67,7 @@ These routes use the `@upstash/redis` client.
 **Upstash Redis** (free tier, 256 MB) holds:
 
 - the chart cache (`chart:v2:*`)
-- the sharded performance dataset (`perf:v1:*`)
+- the sharded performance dataset (`perf:v1:*`) and the SET100 one (`perf:set:v1:*`)
 - the eToro bot log
 - posting state
 

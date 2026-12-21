@@ -62,6 +62,7 @@ thumbnail (*link*).
 | [Investing concept](#investing-concept) | Thu 11:45 | FB + Threads | 🎬 | 📺 | `concept_post.yml` | `jobs/concept_post.py` |
 | [Weekly recap video](#weekly-recap-video) | Sun 12:15 | Threads only (link) | 🎬 | 📺 | `weekly_video.yml` | `jobs/weekly_video.py` |
 | [S&P 500 52-week movers](#sp-500-52-week-movers) | Sat 14:00 (once per week) | FB + Threads + IG | 🎬 | | `movers_52w_post.yml` | `jobs/movers_52w_post.py`, `jobs/movers_52w_video.py` |
+| [SET100 52-week movers](#set100-52-week-movers) | Sun 14:00 (once per week) | FB + Threads + IG | 🎬 | | `set_52w_post.yml` | `jobs/set_52w_post.py`, `jobs/set_52w_video.py` |
 | [Topic of the day](#topic-of-the-day) | Daily 16:00 | FB + Threads | 🎬 | | `topic_post.yml` | `jobs/topic_post.py` |
 | [SET movers](#set-movers) | Mon–Fri 17:10 (once per SET session) | FB + Threads | 🎬 | | `set_movers_post.yml` | `jobs/set_movers_post.py` |
 | [Asia + Europe news](#asia--europe-news) | Daily 17:30 | FB + Threads | 📱 | | `asia_post.yml` | `jobs/fb_post.py --region asia`, `jobs/news_video.py --region asia` |
@@ -195,6 +196,35 @@ fell the most over 52 weeks: Friday's close vs the close 52 weeks before.
   `MOVERS_52W_THREADS_TOPIC`, `MOVERS_52W_VIDEO_DESTINATIONS`.
 - Not posted when the prices were saved before the US close or are more than 5 days old. The
   date line is the latest session's date, so a rerun the same week skips what is already up.
+
+### SET100 52-week movers
+**Sunday 14:00, one post per week. 🎬** The 5 SET100 stocks that rose the most and the 5 that fell
+the most over 52 weeks: Friday's SET close vs the close 52 weeks before. The same template as the
+S&P 500 52-week movers, with prices in baht.
+- **Source:** the SET100 members: `SET_52W_SYMBOLS` when set (a comma list of the official
+  members, e.g. `ADVANC,AOT,BBL,...`; update it after the SET's half-yearly review in January and
+  July), else the 100 largest SET stocks by market cap from Yahoo's screener. The SET's own
+  website blocks scripts, so the official list can't be read automatically. NVDRs, DRs, warrants,
+  ETFs, REITs and funds, stocks trading under `SET_52W_MIN_VALUE` baht a day (10 million,
+  3-month average) and stocks with no trade for a week are left out, as the SET100 has none of
+  them. Their daily closes of the past 2 years are kept in Redis (`perf:set:v1:*`, ~320 KB) by
+  the 05:00 daily run (`jobs/set_prices.py`, Saturday only: Friday's close), so the post
+  reads them there. It asks Yahoo directly (about 100 requests, a minute) only when Redis has
+  none, they are more than 5 days old or were read during a session, or with `--fetch`. Then
+  each mover's Yahoo sector (10 requests) and its most relevant Thai headlines of the past year
+  from Google News Thailand (by ticker and Thai company name). Stocks listed less than 52 weeks ago are left out.
+- **Content:** each stock's 52-week change, its close and 52-week range in baht, how far it is
+  from the high and the low, and a one-line reason taken only from its headlines. The card shows
+  both sides. Posted to Facebook and Threads, and to Instagram as the card with the post as its caption.
+- **Video** (`jobs/set_52w_video.py`): the hook, the gainers and the losers (each with its card)
+  and what the year's moves show, using the post's numbers and reasons. A Facebook Reel and
+  Story, TikTok, a YouTube Short and an Instagram Reel and Story (`SET_52W_VIDEO_DESTINATIONS`,
+  default `reel,story,tiktok,youtube,ig_reel,ig_story`). One Gemini request for the script, 5 Gemini TTS requests.
+- **Settings:** `SET_52W_TOP` (5), `SET_52W_SYMBOLS`, `SET_52W_UNIVERSE` (100),
+  `SET_52W_MIN_VALUE`, `SET_52W_SERIES`, `SET_52W_TAGS`, `SET_52W_THREADS_TOPIC`,
+  `SET_52W_VIDEO_DESTINATIONS`.
+- Not posted when the prices were read before the SET's close (16:40) or are more than 5 days
+  old. The date line is the latest session's date, so a rerun the same week skips what is already up.
 
 ### SET movers
 **Mon–Fri 17:10, one post per SET session. 🎬** The top 5 gainers and top 5 losers of the SET
