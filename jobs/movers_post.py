@@ -10,8 +10,12 @@ schedule, 08:30 Thai time). It reads data/movers.json, which the daily
     a summary, a question and hashtags. All prices and % changes come from the
     data, never from the AI. Without Gemini (no key / no answer) the post goes
     up with the numbers only.
+  - takes the S&P 500's close of the session from data/markets.json (same daily run;
+    left out when that file has another session) for the line under the date line,
+    the card and the AI's data,
   - draws a card image of the moves (jobs/post_card.py: headline, price and %
-    change of each stock; skipped when Chrome is missing),
+    change of each stock, the S&P 500's close next to the date; skipped when
+    Chrome is missing),
   - posts it with jobs/fb_post.py (Facebook: one photo post; Threads: a main post
     with the moves and the image, replies with the reasons).
 
@@ -65,6 +69,7 @@ _TH_NEWS = "ข่าว"                                        # "news"
 _TH_HOOK = "{} {} นำกลุ่มหุ้นที่ขึ้นแรง ขณะที่ {} {} ลงมากที่สุด"   # "<A> <+x%> leads the gainers, <B> <-y%> falls the most"
 _TH_SUBHOOK = "หุ้นใน S&P 500 ที่ปรับตัวขึ้นและลงมากที่สุดเมื่อคืนนี้"  # "the S&P 500 stocks that rose and fell the most last night"
 _UP, _DOWN = "\U0001f7e2", "\U0001f534"                  # green / red circle
+INDEX_NAME = "S&P 500"
 _ICON = "\U0001f4ca"                                     # bar chart
 
 MOVERS_PROMPT = """You write a social media post about the biggest moves among S&P 500
@@ -94,6 +99,8 @@ A headline that only says the stock rose / fell / outperformed / is moving, or i
 trading, is NOT a reason: then "why" is "". Say no more than the headline (no causes or numbers
 it doesn't give); don't repeat the stock's % change (it is shown already). Write "why" fully in
 {lang}; English only for names, tickers and well-known terms such as AI or FDA.
+The S&P 500's own move is given first (when known): the hook / subhook / takeaway may set the
+stocks' moves against it (e.g. "rose while the S&P 500 fell").
 Numbers in hook / subhook / takeaway: only the % changes given below, written the same way.
 Keep tickers and company names in English; no emoji in the texts (they are added); no
 engagement bait ("like / share / type 1 if..."); no "buy" / "sell" or price targets.
@@ -104,6 +111,63 @@ engagement bait ("like / share / type 1 if..."); no "buy" / "sell" or price targ
 
 def _pct(v) -> str:
     return "{:+.2f}%".format(v) if isinstance(v, (int, float)) else "-"
+
+
+# --- The index's close (this post: the S&P 500; jobs/set_movers_post.py: the SET) ----
+# an index row: {"close", "change_pct"} and, when known, "change" (points)
+def index_close(as_of: str) -> Optional[Dict]:
+    """The S&P 500's close in the session `as_of`, from data/markets.json (written by the
+    same daily run as movers.json), with its points change (d1_change) when the file has
+    it; None when that file has no row of that session."""
+    try:
+        rows = json.loads(config.MARKETS_JSON.read_text(encoding="utf-8")).get("markets") or []
+    except (OSError, ValueError) as exc:
+        print("[movers_post] can't read data/markets.json ({}); no S&P 500 close".format(exc))
+        return None
+    us = next((r for r in rows if r.get("key") == "us"), None) or {}
+    close, pct = us.get("close"), us.get("d1_pct")
+    if us.get("date") != as_of or not isinstance(close, (int, float)) or not isinstance(pct, (int, float)):
+        print("[movers_post] data/markets.json has no S&P 500 close of {} (it has {}); left out".format(
+            as_of, us.get("date")))
+        return None
+    out = {"close": round(float(close), 2), "change_pct": round(float(pct), 2)}
+    if isinstance(us.get("d1_change"), (int, float)):
+        out["change"] = round(float(us["d1_change"]), 2)
+    return out
+
+
+def index_text(name: str, idx: Optional[Dict]) -> str:
+    """'<name> ปิด 7,301.33 จุด +104.97 จุด (+1.46%)' (the points when known); "" without `idx`."""
+    if not idx:
+        return ""
+    pts = " {:+,.2f} จุด".format(idx["change"]) if isinstance(idx.get("change"), (int, float)) else ""
+    return "{} ปิด {:,.2f} จุด{} ({})".format(name, idx["close"], pts, _pct(idx["change_pct"]))
+
+
+def index_line(name: str, idx: Optional[Dict]) -> str:
+    """index_text with 📈 / 📉 in front: the line under the post's date line."""
+    if not idx:
+        return ""
+    return "{} {}".format("\U0001f4c8" if idx["change_pct"] >= 0 else "\U0001f4c9", index_text(name, idx))
+
+
+def card_date(as_of: date, name: str, idx: Optional[Dict]) -> str:
+    """The card's date line: 'ปิดตลาด <date> · <name> 7,301.33 (+1.46%)'."""
+    when = "{} {}".format(_TH_CLOSE, ai.th_date(as_of))
+    return "{} · {} {:,.2f} ({})".format(when, name, idx["close"], _pct(idx["change_pct"])) if idx else when
+
+
+def index_data(name: str, idx: Optional[Dict]) -> str:
+    """The index's line in the AI prompts' data (English), "" without `idx`."""
+    if not idx:
+        return ""
+    pts = " ({:+,.2f} points)".format(idx["change"]) if isinstance(idx.get("change"), (int, float)) else ""
+    return "{}: closed at {:,.2f} points | 1 day: {}{}".format(name, idx["close"], _pct(idx["change_pct"]), pts)
+
+
+def with_index(prompt_text: str, name: str, idx: Optional[Dict]) -> str:
+    """The post's prompt with the index's line above the stocks."""
+    return prompt_text.replace("{stocks}", index_data(name, idx) + "\n\n{stocks}") if idx else prompt_text
 
 
 def _short_name(name: str) -> str:
@@ -285,7 +349,9 @@ def build_post(movers: Dict, screener: Dict, with_news: bool = True, with_card: 
         raise RuntimeError("movers.json has no gainers or losers")
     rows = [r for _, g in groups for r in g]
 
-    got = _ask_ai(groups, as_of) or {}
+    idx = movers["index"] if "index" in movers else index_close(movers["as_of"])
+    got = _ask_ai(groups, as_of, with_index(MOVERS_PROMPT, INDEX_NAME, idx),
+                  allowed=_allowed(rows + ([idx] if idx else []))) or {}
     first = {k: g[0] for k, g in zip(("up", "down"), (movers.get("gainers"), movers.get("losers"))) if g}
     if got.get("hook"):
         icon, hook_text, subhook = got["hook_icon"], got["hook"], got.get("subhook") or ""
@@ -322,9 +388,10 @@ def build_post(movers: Dict, screener: Dict, with_news: bool = True, with_card: 
     _tags([g[0]["symbol"] for _, g in groups], 2, tags)
     _tags(got.get("hashtags_en"), 3, tags)
     line = date_line(as_of)
+    index = index_line(INDEX_NAME, idx)
 
     # Facebook: blocks split by "." lines (Facebook drops plain empty lines)
-    fb = [hook] + ([subhook] if subhook else []) + [ai._SEP, line]
+    fb = [hook] + ([subhook] if subhook else []) + [ai._SEP, line] + ([index] if index else [])
     blocks = []  # the same stock blocks for the Threads replies
     for title, g in groups:
         emoji = _UP if g[0]["change_pct"] > 0 else _DOWN
@@ -349,26 +416,28 @@ def build_post(movers: Dict, screener: Dict, with_news: bool = True, with_card: 
                             " | ".join("{} {}".format(r["symbol"], _pct(r["change_pct"])) for r in g))
              for _, g in groups]
     tail = ["", "\U0001f447 " + _TH_MORE] + ([topic] if topic else tags[:1])
-    main = "\n".join([hook] + ([subhook] if subhook else []) + ["", line, ""] + moves + tail)
+    head = [line] + ([index] if index else [])
+    main = "\n".join([hook] + ([subhook] if subhook else []) + [""] + head + [""] + moves + tail)
     if ai._tlen(main) > ai._THREADS_MAX:
-        main = ai._cut("\n".join([hook, "", line, ""] + moves + tail), ai._THREADS_MAX)
+        main = ai._cut("\n".join([hook, ""] + head + [""] + moves + tail), ai._THREADS_MAX)
     last = "\n".join(end + ["", "\U0001f514 " + ai._TH_OUTRO, "⚠️ " + _TH_DISCLAIMER, sources]).strip()
     blocks.append(ai.tag_line(ai._cut(last, ai._THREADS_MAX), ([topic] if topic else []) + tags))
-    card = post_card.movers_card(config.MOVERS_SERIES, "{} {}".format(_TH_CLOSE, ai.th_date(as_of)),
+    card = post_card.movers_card(config.MOVERS_SERIES, card_date(as_of, INDEX_NAME, idx),
                                  hook_text, groups, _TH_PRICES) if with_card else None
     pieces = {"hook": hook_text, "subhook": subhook, "why": why, "takeaway": takeaway, "question": question,
               "hashtags": got.get("hashtags") or [], "hashtags_en": got.get("hashtags_en") or [],
               "model": got.get("model")}
     return {"facebook": "\n".join(fb), "threads": [main] + ai.pack_replies(blocks),
-            "model": got.get("model"), "reasons": len(why), "image": card, "sides": sides, "pieces": pieces}
+            "model": got.get("model"), "reasons": len(why), "image": card, "sides": sides, "pieces": pieces,
+            "index": idx}
 
 
 def save(path: str, movers: Dict, post: Dict) -> None:
-    """Write movers.json's session with the posted rows (names, sectors) and the AI's
-    pieces, for jobs/movers_video.py."""
+    """Write movers.json's session with the posted rows (names, sectors), the S&P 500's
+    close and the AI's pieces, for jobs/movers_video.py."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    Path(path).write_text(json.dumps(dict(movers, **post["sides"], post=post["pieces"]), ensure_ascii=False,
-                                      indent=2), encoding="utf-8")
+    Path(path).write_text(json.dumps(dict(movers, **post["sides"], index=post["index"], post=post["pieces"]),
+                                      ensure_ascii=False, indent=2), encoding="utf-8")
     print("[movers_post] saved the movers to {}".format(path))
 
 
@@ -410,8 +479,10 @@ def main(argv=None) -> int:
         print("[movers_post] {}; nothing posted".format(problem))
         return 1
     line = date_line(date.fromisoformat(movers["as_of"]))
-    print("[movers_post] session {} vs {} ({} stocks)".format(
-        movers["as_of"], movers.get("prev_date"), movers.get("count_total")))
+    movers["index"] = index_close(movers["as_of"])
+    print("[movers_post] session {} vs {} ({} stocks; {})".format(
+        movers["as_of"], movers.get("prev_date"), movers.get("count_total"),
+        index_text(INDEX_NAME, movers["index"]) or "no S&P 500 close"))
 
     todo, failed = [], False
     if not args.dry_run:

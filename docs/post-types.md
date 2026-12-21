@@ -162,11 +162,14 @@ Bloomberg, CNBC and others), skipping topics posted recently.
 
 ### S&P 500 movers
 **Daily 08:30, one post per US session.** The top gainers and losers of the S&P 500.
-- **Source:** `data/movers.json` (from the 05:00 run), plus each stock's recent headlines from
+- **Source:** `data/movers.json` (from the 05:00 run), the S&P 500's close from `data/markets.json`
+  (same run; left out when it has another session), plus each stock's recent headlines from
   Google News.
-- **Content:** each stock's move, its 1-week and year-to-date change, and a one-line reason taken
-  only from its headlines.
-- **Short video (📱, TikTok and YouTube Shorts only):** the hook, the gainers and the losers (each
+- **Content:** the S&P 500's close (points, %) under the date line, then each stock's move, its
+  1-week and year-to-date change, and a one-line reason taken only from its headlines. The card
+  shows the index's close next to the date.
+- **Short video (📱, TikTok and YouTube Shorts only):** the hook (starting with the S&P 500's
+  close; the description has the index line too), the gainers and the losers (each
   with its card) and what the session's moves show, as a vertical video under 60 seconds
   (`jobs/movers_video.py`), using the post's numbers and reasons (saved by `movers_post --save`).
   No Facebook Reel or Story and no Instagram (the Page has the post). One Gemini request for the

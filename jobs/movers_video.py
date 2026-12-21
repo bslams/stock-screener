@@ -9,10 +9,10 @@ workflow's "video_only" input) it reads data/movers.json again and asks for the 
 (the post's news and AI step).
 
 How it works:
-  1. One Gemini request turns the movers into four parts: the hook, the gainers, the
-     losers and what the session's moves show together, each with a spoken text and a
-     short line for the screen. A part with a number that isn't in the data, an advice
-     or opinion word or no Thai is replaced by the one written by code
+  1. One Gemini request turns the movers into four parts: the hook (with the S&P 500's
+     close), the gainers, the losers and what the session's moves show together, each
+     with a spoken text and a short line for the screen. A part with a number that isn't
+     in the data, an advice or opinion word or no Thai is replaced by the one written by code
      (jobs/short_video.py); "what the moves show" has none (then it is left out).
      Reasons with buy / sell / hold advice (jobs/news_video.py's check) are not given
      to the AI.
@@ -65,14 +65,15 @@ you may say is in them. Return JSON:
   "gainers": {{"say": "...", "screen": "..."}},
   "losers": {{"say": "...", "screen": "..."}},
   "summary": {{"say": "...", "screen": "..."}}}}
-- hook: the most striking move or pattern below with its number, as one sentence (max ~100 letters).
+- hook: first how the S&P 500 closed (its level in points and its % change), when given below,
+  then the most striking move or pattern below with its number (max ~150 letters).
 - gainers: the stocks that rose the most, biggest first, each with its % change; a stock's reason
   only where one is given below. No prices (the screen shows them) (max ~200 letters).
 - losers: the same for the stocks that fell the most (max ~200 letters).
 - summary: what the session's moves show together (e.g. which sectors led or lagged), only from
   the data and reasons below (max ~130 letters).
 - "say" is read aloud: natural spoken {lang}, linking words between the parts so it sounds like
-  one story. Numbers as digits, but units as words: "เปอร์เซ็นต์" not "%".
+  one story. Numbers as digits, but units as words: "เปอร์เซ็นต์" not "%", "จุด" for the index.
 - "screen" is that part's line on screen: max ~45 letters, its key fact or number, no full stop.
 - The hook's "screen" is shown big in the video's first 2 seconds: max ~30 letters, built around
   its most striking number (e.g. "APP พุ่ง 9.25%"), a fact, not a question.
@@ -126,6 +127,8 @@ def data_lines(movers: Dict) -> List[str]:
     why = _reasons(movers)
     as_of = date.fromisoformat(movers["as_of"])
     out = ["SESSION: {} ({})".format(ai.th_date(as_of), as_of.isoformat())]
+    if movers.get("index"):
+        out.append(mp.index_data("S&P 500 INDEX", movers["index"]))
     for kind, title, rows in _sides(movers):
         out.append("{} ({}):".format(kind.upper(), title))
         for r in rows:
@@ -152,6 +155,11 @@ def _own(movers: Dict) -> Dict[str, Tuple[str, str]]:
         out["hook"] = ("เมื่อคืน {} {}ที่สุดใน S&P 500 {}".format(
             r["symbol"], "ขึ้นแรง" if r is g else "ลงแรง", _say_pc(r["change_pct"])),
             "{} {}".format(r["symbol"], mp._pct(r["change_pct"])))
+    idx = movers.get("index")
+    if idx and "hook" in out:
+        # "last night the S&P 500 closed at x points, +y percent; <A> rose the most ..."
+        out["hook"] = ("เมื่อคืน S&P 500 ปิดที่ {:,.2f} จุด {}{}".format(
+            idx["close"], _say_pc(idx["change_pct"]), out["hook"][0][len("เมื่อคืน"):]), out["hook"][1])
     for kind, title, rows in _sides(movers):
         out[kind] = ("{} ได้แก่ {}".format(title, " ".join(
             "{} {}".format(r["symbol"], _say_pc(r["change_pct"])) for r in rows)),
@@ -181,7 +189,7 @@ def caption(movers: Dict, hook: str, line: str) -> str:
     disclaimer, source, hashtags (max 2,200 characters)."""
     post = movers.get("post") or {}
     tags = ht.pick(config.MOVERS_TAGS, post.get("hashtags"), post.get("hashtags_en"))
-    text = [hook, line]
+    text = [hook, line] + ([mp.index_line(mp.INDEX_NAME, movers["index"])] if movers.get("index") else [])
     for kind, title, rows in _sides(movers):
         text += ["", "{} {}".format(mp._UP if kind == "gainers" else mp._DOWN, title)]
         text += ["{} {} · {}".format(r["symbol"], mp._pct(r["change_pct"]), r.get("name") or r["symbol"])
@@ -198,7 +206,7 @@ def make(movers: Dict, out: Path, with_voice: bool = True, with_ai: bool = True,
     if not parts:
         raise RuntimeError("no usable text for the video")
     as_of = date.fromisoformat(movers["as_of"])
-    when = "{} {}".format(mp._TH_CLOSE, ai.th_date(as_of))
+    when = mp.card_date(as_of, mp.INDEX_NAME, movers.get("index"))   # the date and the S&P 500's close
     for kind, title, rows in _sides(movers):
         target = next((b for b in parts if b["kind"] == kind), None)
         if target:
@@ -242,6 +250,7 @@ def get_movers(path: Optional[str]) -> Tuple[Dict, bool]:
         movers[kind] = [dict(r, name=mp._short_name((info.get(r["symbol"]) or {}).get("name") or r["symbol"]),
                              sector=(info.get(r["symbol"]) or {}).get("sector") or "")
                         for r in (movers.get(kind) or [])[:top_n()]]
+    movers["index"] = mp.index_close(movers["as_of"])
     return movers, False
 
 

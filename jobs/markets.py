@@ -1,8 +1,9 @@
 """Market index overview -> data/markets.json (+ two small history files).
 
-One row per index: latest close, % change (1D / 1W / 1M / YTD / 1Y), distance
-from its all-time and 52-week highs, RSI(14), distance from EMA200, the CDC
-Action Zone colour, and a valuation snapshot (P/E, P/BV, dividend yield).
+One row per index: latest close, the day's change in points (d1_change), %
+change (1D / 1W / 1M / YTD / 1Y), distance from its all-time and 52-week
+highs, RSI(14), distance from EMA200, the CDC Action Zone colour, and a
+valuation snapshot (P/E, P/BV, dividend yield).
 Rows with group="macro" (USD/THB, US 10Y yield, dollar index, VIX, Brent,
 gold, copper, bitcoin) get the same price/trend stats but no valuation.
 Two macro rows are calculated rather than quoted, so they have no chart:
@@ -272,6 +273,8 @@ def index_stats(df: pd.DataFrame, change_unit: Optional[str] = None) -> Dict:
     return {
         "date": dates[-1],
         "close": round(last, 2),
+        # the day's change in the row's own units (index points, price)
+        "d1_change": round(last - vals[-2], 2) if len(vals) >= 2 else None,
         **changes,
         "ath": round(vals[ath_i], 2),
         "ath_date": dates[ath_i],
@@ -364,6 +367,8 @@ def quote_stats(q: Dict, bars: List[Dict], old_high: Optional[Tuple[float, str]]
     out = {"date": _quote_date(q), "close": round(last, 2),
            "d1_pct": round(q["regularMarketChangePercent"], 2)
            if isinstance(q.get("regularMarketChangePercent"), (int, float)) else None,
+           "d1_change": round(q["regularMarketChange"], 2)
+           if isinstance(q.get("regularMarketChange"), (int, float)) else None,
            "wow_pct": None, "mom_pct": None, "ytd_pct": None,
            "yoy_pct": round(q["fiftyTwoWeekChangePercent"], 2)
            if isinstance(q.get("fiftyTwoWeekChangePercent"), (int, float)) else None}

@@ -109,10 +109,8 @@ def data_lines(movers: Dict) -> List[str]:
     why = (movers.get("post") or {}).get("why") or {}
     as_of = date.fromisoformat(movers["as_of"])
     out = ["SESSION: {} ({})".format(ai.th_date(as_of), as_of.isoformat())]
-    idx = movers.get("index")
-    if idx:
-        out.append("SET INDEX: close {:,.2f} points | 1 day {} ({:+,.2f} points)".format(
-            idx["close"], mp._pct(idx["change_pct"]), idx["change"]))
+    if movers.get("index"):
+        out.append(mp.index_data("SET INDEX", movers["index"]))
     for kind, title, rows in _sides(movers):
         out.append("{} ({}):".format(kind.upper(), title))
         for r in rows:

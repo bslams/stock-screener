@@ -73,7 +73,7 @@ _SECTOR_TH = {  # Yahoo Finance sectors in Thai
 }
 _TH_SUBHOOK = "หุ้นใน SET ที่ปรับตัวขึ้นและลงมากที่สุดวันนี้"   # "the SET stocks that rose and fell the most today"
 _TH_CLOSED_AT = "ปิด {:,.2f} บาท"                             # "closed at x baht"
-_TH_INDEX = "ดัชนี SET ปิด {:,.2f} จุด {:+,.2f} จุด ({})"     # "the SET index closed at x points, +y points (+z%)"
+_TH_INDEX = "ดัชนี SET"                                       # "the SET index"
 
 SET_MOVERS_PROMPT = """You write a social media post about the biggest moves among the larger stocks
 of the SET (the Stock Exchange of Thailand) in the session of {date} (close vs the previous close),
@@ -110,7 +110,7 @@ Numbers in hook / subhook / takeaway: only the % changes given below, written th
 Keep tickers in English as given (PTT, not PTT.BK); no emoji in the texts (they are added); no
 engagement bait ("like / share / type 1 if..."); no "buy" / "sell" or price targets.
 
-{index}{stocks}
+{stocks}
 """
 
 
@@ -209,21 +209,17 @@ def _index(session, crumb: str, as_of: str) -> Optional[Dict]:
 
 def index_text(movers: Dict) -> str:
     """'ดัชนี SET ปิด 1,234.56 จุด +5.67 จุด (+0.46%)'; "" when the movers have no index."""
-    i = movers.get("index")
-    return _TH_INDEX.format(i["close"], i["change"], mp._pct(i["change_pct"])) if i else ""
+    return mp.index_text(_TH_INDEX, movers.get("index"))
 
 
 def index_line(movers: Dict) -> str:
     """index_text with 📈 / 📉 in front; "" when the movers have no index."""
-    i = movers.get("index")
-    return "{} {}".format("\U0001f4c8" if i["change_pct"] >= 0 else "\U0001f4c9", index_text(movers)) if i else ""
+    return mp.index_line(_TH_INDEX, movers.get("index"))
 
 
 def card_date(movers: Dict) -> str:
     """The card's date line: 'ปิดตลาด <date> · SET 1,234.56 (+0.46%)'."""
-    when = "{} {}".format(mp._TH_CLOSE, ai.th_date(date.fromisoformat(movers["as_of"])))
-    i = movers.get("index")
-    return "{} · SET {:,.2f} ({})".format(when, i["close"], mp._pct(i["change_pct"])) if i else when
+    return mp.card_date(date.fromisoformat(movers["as_of"]), "SET", movers.get("index"))
 
 
 def fetch_movers(top: int) -> Dict:
@@ -344,9 +340,7 @@ def build_post(movers: Dict, with_news: bool = True, with_card: bool = True) -> 
     rows = [r for _, g in groups for r in g]
 
     idx = movers.get("index")
-    prompt = SET_MOVERS_PROMPT.replace("{index}", "SET INDEX: closed at {:,.2f} points | 1 day: {} ({:+,.2f} points)\n\n".format(
-        idx["close"], mp._pct(idx["change_pct"]), idx["change"]) if idx else "")
-    got = mp._ask_ai(groups, as_of, prompt, _SECTOR_TH, WHO,
+    got = mp._ask_ai(groups, as_of, mp.with_index(SET_MOVERS_PROMPT, "SET INDEX", idx), _SECTOR_TH, WHO,
                      allowed=mp._allowed(rows + ([idx] if idx else []))) or {}
     first = {k: g[0] for k, g in zip(("up", "down"), (movers.get("gainers"), movers.get("losers"))) if g}
     if got.get("hook"):
