@@ -1,0 +1,9 @@
+{
+  "_how": "Photos of people added by hand, for the story videos (jobs/story_video.py: manual_photos). Use it for a person with no free photo found automatically. Key: the person's name, as in the story's \"person\" or their English Wikipedia title (\"Peter Lynch\"); it is used for the investor of the story and for anyone a scene is about, in every series. Each photo: \"file\" (a .jpg or .png in jobs/assets/people/) or \"url\" (a direct link to the image), \"license\" (required: e.g. \"CC BY 2.0\", \"CC0\", \"Public domain\", \"Licensed: Getty Images #123456\", \"Permission from Fidelity press office\"), \"author\" (required for CC BY), \"source\" (the site or agency) and \"page\" (where you found it). The credit shows on screen as: ขอบคุณภาพจาก <author> / <source>. Only add a photo whose license allows use in a monetized YouTube / Facebook video. These photos come first, before the ones found automatically, and Gemini does not check them. Keys starting with _ are notes, not people.",
+  "_example": {
+    "Person Name": [
+      {"file": "person-name-1.jpg", "author": "Jane Doe", "source": "Flickr", "license": "CC BY 2.0",
+       "page": "https://www.flickr.com/photos/..."}
+    ]
+  }
+}

@@ -451,8 +451,15 @@ Threads post with its link.
     searched as such (it finds namesakes, places and old documents). The investor series shows
     the investor's photos in the opening, in the scenes about them, and on the thumbnail. Other
     people a scene is about (Gemini names them) get their photo the same way.
-  - **No free photo anywhere** (e.g. Peter Lynch): the opening shows a name card instead (their
-    Thai and English name and what they are known for). Copyrighted photos are never used.
+  - **Photos added by hand:** `jobs/people_photos.json` maps a person's name to photos you add
+    yourself: a file in `jobs/assets/people/` or a `url`, with its `license` (required),
+    `author` (required for CC BY) and `source` for the on-screen credit. They come first, for
+    the investor and for anyone a scene is about, in every series. Add only photos whose
+    license allows a monetized video (a CC BY Flickr photo, a press photo cleared for media use,
+    a licensed agency photo). Gemini does not check them.
+  - **No photo at all** (none free, none added by hand; e.g. Peter Lynch): the opening shows a
+    name card instead (their Thai and English name and what they are known for). Copyrighted
+    photos are never searched for.
   - The photos move slowly (Ken Burns), with optional quiet music from `jobs/assets/music/`
     (`STORY_MUSIC_VOLUME`).
 - **Where it goes:**

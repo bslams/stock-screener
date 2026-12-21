@@ -66,6 +66,10 @@ from . import fb_post as fbp, ig_post as ig, tiktok_post as tt, video_post as vp
 
 WHO = "story_video"
 MUSIC_DIR = Path(__file__).resolve().parent / "assets" / "music"
+# photos of people added by hand (a person with no free photo anywhere): people_photos.json
+# names them, their files are in assets/people/ (or a "url")
+PEOPLE_FILE = Path(__file__).resolve().parent / "people_photos.json"
+PEOPLE_DIR = Path(__file__).resolve().parent / "assets" / "people"
 W, H = 1920, 1080
 SCALE = 1.25         # backgrounds drawn at 2400x1350: room for the 12% zoom, still sharp
 FPS = 25
@@ -1287,6 +1291,63 @@ def _wiki_page(title: str, words: List[str], context: set, check: bool) -> Dict:
     return {}
 
 
+def _people_key(name: str) -> str:
+    """A person's name to look up in people_photos.json ("Howard Marks (investor)" -> "howard marks")."""
+    return " ".join(_name_words(re.sub(r"\(.*?\)", " ", name or "")))
+
+
+def manual_photos(title: str, folder: Path, tag: str = "person") -> List[Dict]:
+    """The photos of a person added by hand in people_photos.json (by their name, or their
+    Wikipedia title), copied to folder/<tag>m<n>. Each photo: "file" (in assets/people/) or
+    "url", "license" (required: its license or the permission; who adds a photo answers for
+    it), "author" and "source" (the on-screen credit), "page" (where it came from). They are
+    trusted as they are: no filter, no look by Gemini. [] when the person has none."""
+    if not PEOPLE_FILE.exists():
+        return []
+    try:
+        book = json.loads(PEOPLE_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        _log("{} unreadable ({}): no photos added by hand".format(PEOPLE_FILE.name, exc))
+        return []
+    key = _people_key(title)
+    entries = next((v for k, v in book.items() if not k.startswith("_") and _people_key(k) == key), [])
+    from PIL import Image
+    out = []
+    for n, e in enumerate(entries if isinstance(entries, list) else []):
+        if not isinstance(e, dict):
+            continue
+        lic = str(e.get("license") or "").strip()
+        if not lic or not (e.get("file") or e.get("url")):
+            _log("{}: a photo of {} has no license or no file / url: left out".format(PEOPLE_FILE.name, title))
+            continue
+        if re.match(r"(?i)cc[ -]by", lic) and not e.get("author"):   # CC BY requires the credit
+            _log("{}: a {} photo of {} has no author: left out".format(PEOPLE_FILE.name, lic, title))
+            continue
+        path = folder / "{}m{}".format(tag, n)
+        if e.get("file"):
+            src = PEOPLE_DIR / str(e["file"])
+            if not src.is_file():
+                _log("{}: {} not found in {}".format(PEOPLE_FILE.name, e["file"], PEOPLE_DIR))
+                continue
+            path.write_bytes(src.read_bytes())
+        elif not _download(str(e["url"]), path):
+            _log("{}: could not download {}".format(PEOPLE_FILE.name, e["url"]))
+            continue
+        try:
+            with Image.open(path) as im:
+                w, h = im.size
+        except (OSError, ValueError):
+            _log("{}: {} is no picture".format(PEOPLE_FILE.name, e.get("file") or e.get("url")))
+            continue
+        out.append({"path": path, "url": str(e.get("url") or ""), "page": str(e.get("page") or e.get("url") or ""),
+                    "title": str(e.get("title") or title), "author": str(e.get("author") or ""),
+                    "source": str(e.get("source") or ""), "license": lic, "aspect": w / h, "how": "manual",
+                    "digest": hashlib.sha1(path.read_bytes()).hexdigest()})
+    if out:
+        _log("photos of {} added by hand: {}".format(title, len(out)))
+    return out
+
+
 def person_photos(title: str, folder: Path, context: set, most: int = 10, tag: str = "person",
                   check: bool = False) -> List[Dict]:
     """Photos of a real person (`title`: their English Wikipedia article, or their name),
@@ -1298,17 +1359,22 @@ def person_photos(title: str, folder: Path, context: set, most: int = 10, tag: s
         (investor, fund, the story's companies...) in the file's text;
     never a namesake's ("Peter Lynch (meteorologist)"), a signature, grave, house, or
     anything _unsafe; portraits before group photos. `check`: see _wiki_page (a scene's
-    other person: no photo rather than a namesake's). [] when there is none (a person
-    with no free photo anywhere, such as Peter Lynch)."""
+    other person: no photo rather than a namesake's). The photos added by hand
+    (manual_photos) come first. [] when there is none (a person with no free photo
+    anywhere, such as Peter Lynch, and none added by hand)."""
     name = re.sub(r"\s*\(.*?\)\s*", " ", title).strip()
     words = _name_words(name)
     if not words:
         return []
+    manual = manual_photos(title, folder, tag)
+    if len(manual) >= most:
+        return manual[:most]
     surname = words[-1]
     page = _wiki_page(title, words, context, check)
     if check and not page:
-        _log("no Wikipedia article sure to be {}: no photo".format(name))
-        return []
+        _log("no Wikipedia article sure to be {}: {}".format(name, "only the photos added by hand"
+                                                             if manual else "no photo"))
+        return manual
     title = page.get("title") or title
     found: List[Dict] = []
     if page.get("pageimage"):   # not on Commons (a non-free enwiki file) or not free: []
@@ -1350,7 +1416,7 @@ def person_photos(title: str, folder: Path, context: set, most: int = 10, tag: s
     # (a title without their full name is often a crowd: "Msc2012 Monti Ackermann ... Soros")
     pool.sort(key=lambda c: (c["how"] != "lead", bool(_GROUP.search(re.sub(r"\(.*?\)", "", c["title"]))),
                              not all(w in _name_words(c["title"]) for w in words)))
-    out = []
+    out = list(manual)          # the photos added by hand first
     for n, c in enumerate(pool):
         if len(out) >= most:
             break
@@ -1361,7 +1427,8 @@ def person_photos(title: str, folder: Path, context: set, most: int = 10, tag: s
         if any(p["digest"] == digest for p in out):
             continue
         out.append(dict(c, path=path, digest=digest))
-    _log("photos of {}: {} (of {} candidates)".format(name, len(out), len(pool)))
+    _log("photos of {}: {} (of {} candidates){}".format(name, len(out) - len(manual), len(pool),
+                                                        ", {} added by hand".format(len(manual)) if manual else ""))
     return out
 
 
@@ -1924,8 +1991,8 @@ def chunks(say: str, most: int = 90) -> List[str]:
 
 
 def credit_line(pic: Optional[Dict]) -> str:
-    if not pic or pic.get("card"):     # the person's name card is drawn here: no credit
-        return ""
+    if not pic or pic.get("card") or not (pic.get("source") or pic.get("author")):
+        return ""                      # the person's name card is drawn here: no credit
     # "ขอบคุณภาพจาก <creator> / <site>", the only credit (none in the description); a
     # Creative Commons BY / BY-SA picture also names its license, as that license requires
     site = pic["source"].split(" / ")[-1] if pic["source"].startswith("Openverse") else pic["source"]

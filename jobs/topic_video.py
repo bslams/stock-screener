@@ -21,8 +21,10 @@ How it works:
      facts, an opinion word or no Thai is dropped (the post's own text is used
      instead where it has one). When the story is mainly about one listed company,
      the AI names it and its ticker: when Yahoo's name for that ticker matches, the
-     "what happened" slide shows its 1-year price chart (our own drawing, last
-     finished close).
+     "what happened" slide shows its price chart (our own drawing, last finished
+     close) over the story's own timeline: 1 year, or as far back as the story goes
+     (the AI's chart_years, or a period in the facts like "over the past five years"
+     / "since 2020" / "ในรอบ 5 ปี"; at most 10 years).
   2. Gemini text-to-speech reads each part in its own request (6 requests; the
      free tier allows 10 a day per model), played TOPIC_VIDEO_SPEED times faster
      (empty: VIDEO_TTS_SPEED, default 1.5). When the video would be longer than a
@@ -73,7 +75,8 @@ _ICON = "\U0001f3ac"                                            # clapper board
 _TH_HEAD = {"what": "เกิดอะไรขึ้น", "detail": "รายละเอียดสำคัญ",  # "what happened", "the details"
             "background": "เบื้องหลัง", "watch": "ติดตามต่อ"}      # "background", "what to watch"
 _TH_SOURCE = "ข่าวต้นฉบับ"                                       # "original news"
-_TH_PRICE_1Y = "ราคาปิด 1 ปี"                                    # "1-year close"
+_TH_PRICE_YEARS = "ราคาปิด {} ปี"                                # "N-year close"
+_TH_PRICE_SINCE = "ราคาปิดตั้งแต่ {}"                             # "close since <month yy>"
 _TH_LAST = "ล่าสุด"                                              # "latest"
 _TH_FOLLOW = "กดติดตาม ลงทุนยังไง"                               # "follow ลงทุนยังไง"
 _TH_FOLLOW_SUB = "เล่าข่าวการลงทุนสำคัญให้ฟังทุกวัน"                  # "the key investment news, told daily"
@@ -105,7 +108,7 @@ Return JSON:
   "detail": {{"say": "...", "screen": "..."}},
   "background": {{"say": "...", "screen": "..."}},
   "watch": {{"say": "...", "screen": "..."}},
-  "company": "...", "ticker": "..."}}
+  "company": "...", "ticker": "...", "chart_years": 1}}
 - hook: the most striking fact of the story in one short sentence (max ~70 letters) that makes
   people keep watching; a fact, not a riddle or clickbait.
 - what: what happened: who, what, when, with the key number (max ~250 letters).
@@ -123,6 +126,10 @@ Return JSON:
 - All "say" texts together: about {letters} letters.
 - company / ticker: when the story is mainly about one listed company, its name as written in
   FACTS and its Yahoo Finance ticker (e.g. NVDA, 7203.T, PTT.BK); else empty strings.
+- chart_years: the company's price chart is shown over this many years, so it must cover the
+  timeline the story tells: how far back FACTS go for the company or its shares (a whole number,
+  1-10). "Shares up 400% over the past five years" -> 5; "the worst run since its 2020 listing"
+  -> the years since 2020, rounded up; a 52-week high, this year's moves or only today's news -> 1.
 Facts only: no opinion, no analysis of what it may mean, no prediction, nothing is "good" or
 "bad" for investors, no buy / sell, no advice. Only numbers written in FACTS, written the same
 way. No emoji, hashtags, greetings or "ครับ" / "ค่ะ" (the closing line is added). English only
@@ -189,6 +196,10 @@ def script(parts: Dict, with_ai: bool = True) -> Tuple[List[Dict], Dict, Optiona
             beats.append({"kind": k, "say": say, "screen": screen})
     pick = {"company": mv._plain(str(raw.get("company") or "")),
             "ticker": str(raw.get("ticker") or "").strip().upper()}
+    try:
+        pick["years"] = int(float(raw.get("chart_years") or 0))
+    except (TypeError, ValueError):
+        pick["years"] = 0
     return beats, pick, model if raw else None
 
 
@@ -219,18 +230,69 @@ def find_company(parts: Dict) -> Dict:
     return {}
 
 
-def chart(pick: Dict, facts: str) -> Optional[Dict]:
-    """The 1-year daily closes of the story's company, or None: the company must be
-    named in the facts and Yahoo's name for the ticker must start the same way.
-    A session still trading is left out (its bar is the live price, not a close)."""
+MAX_CHART_YEARS = 10
+_CHART_POINTS = 520   # at most this many closes drawn (the chart is 620 wide)
+_NUM_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+              "nine": 9, "ten": 10}
+_N = r"(\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)"
+# a span looking back (not "in five years" / "over the next five years": those look ahead)
+_SPAN_RES = [re.compile(p, re.I) for p in (
+    r"\b(?:past|last|over)\s+(?:the\s+)?(?:past\s+|last\s+)?" + _N + r"\s+years\b",
+    r"\b" + _N + r"[- ]year\s+(?:high|low|peak|rally|run|gain|rise|surge|climb|slump|decline|drop|fall|"
+    r"return|performance|bull|bear|streak)",
+    r"\b(?:highest|lowest|best|worst|biggest|strongest|weakest)\b[^.]{0,40}?\b(?:in|since)\s+" + _N + r"\s+years\b",
+    r"(?:ในรอบ|ตลอด|ช่วง|กว่า|ย้อนหลัง)\s*(\d{1,2})\s*ปี(?!\s*(?:ข้างหน้า|ต่อจากนี้|นับจากนี้|หน้า))",
+    r"(\d{1,2})\s*ปีที่ผ่านมา")]
+_SINCE_RES = [re.compile(p, re.I) for p in (r"\bsince\s+(?:early\s+|late\s+|mid-?)?((?:19|20)\d\d)\b",
+                                           r"ตั้งแต่(?:ปี|ต้นปี|ปลายปี|กลางปี)?\s*((?:19|20|25)\d\d)")]
+
+
+def story_years(facts: str, today: Optional[date] = None) -> int:
+    """How many years back the facts reach ("over the past five years" -> 5, "since
+    2020" -> the years since then, "ในรอบ 5 ปี" -> 5), at most MAX_CHART_YEARS; 0 when
+    they name no such span."""
+    today = today or date.today()
+    found = [0]
+    for rx in _SPAN_RES:
+        for m in rx.finditer(facts):
+            w = m.group(1).lower()
+            found.append(_NUM_WORDS.get(w) or int(w))
+    for rx in _SINCE_RES:
+        for m in rx.finditer(facts):
+            y = int(m.group(1))
+            y = y - 543 if y > 2400 else y   # a Buddhist-era year (2563)
+            if today.year - MAX_CHART_YEARS <= y < today.year:
+                found.append(today.year - y + 1)   # from the start of that year
+    return min(max(found), MAX_CHART_YEARS)
+
+
+def chart_years(pick: Dict, facts: str) -> int:
+    """The chart's span: the AI's chart_years or the facts' own span, whichever is
+    longer (a story about five years shows five), 1 to MAX_CHART_YEARS."""
+    return max(1, min(max(pick.get("years") or 0, story_years(facts)), MAX_CHART_YEARS))
+
+
+def chart(pick: Dict, facts: str, years: int = 1) -> Optional[Dict]:
+    """The daily closes of the story's company over the last `years` years, or None:
+    the company must be named in the facts and Yahoo's name for the ticker must start
+    the same way. A session still trading is left out (its bar is the live price, not
+    a close)."""
     t, company = pick.get("ticker") or "", pick.get("company") or ""
     if not t or not _TICKER.match(t) or not company or company.lower() not in facts.lower():
         if t or company:
             print("[topic_video] company {!r} / ticker {!r} not usable; no chart".format(company, t))
         return None
+    years = max(1, min(int(years or 1), MAX_CHART_YEARS))
+    today = date.today()
     try:
-        r = fetch_data._get(fetch_data.CHART_URL.format(symbol=t), headers=fetch_data.HEADERS,
-                            params={"range": "1y", "interval": "1d"}, timeout=20)
+        since = today.replace(year=today.year - years)
+    except ValueError:   # 29 February
+        since = today.replace(year=today.year - years, day=28)
+    try:
+        r = fetch_data._get(fetch_data.CHART_URL.format(symbol=t), headers=fetch_data.HEADERS, timeout=20,
+                            params={"period1": int(datetime(since.year, since.month, since.day,
+                                                            tzinfo=timezone.utc).timestamp()),
+                                    "period2": int(time.time()) + 86400, "interval": "1d"})
         res = r.json()["chart"]["result"][0]
         meta, stamps = res["meta"], res["timestamp"]
         closes = res["indicators"]["quote"][0]["close"]
@@ -254,18 +316,34 @@ def chart(pick: Dict, facts: str) -> Optional[Dict]:
         pass
     if len(rows) < 60:
         return None
-    return {"symbol": re.sub(r"\.BK$", "", t), "currency": meta.get("currency") or "",
+    if len(rows) > _CHART_POINTS:   # thinned out evenly, the first and last close kept
+        k = len(rows) / (_CHART_POINTS - 1)
+        rows = [rows[min(round(i * k), len(rows) - 1)] for i in range(_CHART_POINTS - 1)] + [rows[-1]]
+    # the label: "N ปี", or "since <month yy>" when the stock's history is shorter
+    label = _TH_PRICE_YEARS.format(years) if (rows[0][0] - since).days <= 45 else \
+        _TH_PRICE_SINCE.format("{} {}".format(ai._TH_MONTHS[rows[0][0].month - 1], (rows[0][0].year + 543) % 100))
+    print("[topic_video] chart of {}: {} ({} to {})".format(t, label, rows[0][0], rows[-1][0]))
+    return {"symbol": re.sub(r"\.BK$", "", t), "currency": meta.get("currency") or "", "label": label,
             "dates": [d for d, _ in rows], "close": [c for _, c in rows]}
 
 
 def _chart_html(c: Dict) -> str:
+    # x labels: every 3 months on a year's chart, 6 on two, yearly (January) up to six,
+    # every other year beyond
+    dates = c["dates"]
+    months = (dates[-1].year - dates[0].year) * 12 + dates[-1].month - dates[0].month
+    step = 3 if months <= 15 else 6 if months <= 30 else 12 if months <= 78 else 24
     ticks, seen = [], set()
-    for i, d in enumerate(c["dates"]):
+    for i, d in enumerate(dates):
         if (d.year, d.month) not in seen:
             seen.add((d.year, d.month))
-            if i > 8 and d.month % 3 == c["dates"][-1].month % 3:
+            if step < 12:
+                ok = d.month % step == dates[-1].month % step
+            else:
+                ok = d.month == 1 and (step == 12 or d.year % 2 == dates[-1].year % 2)
+            if i > 8 and ok:
                 ticks.append((i, ai._TH_MONTHS[d.month - 1] + (
-                    " {}".format((d.year + 543) % 100) if d.month == 1 else "")))
+                    " {}".format((d.year + 543) % 100) if d.month == 1 or step >= 6 else "")))
     last = c["close"][-1]
     digits = 0 if last >= 100 else 2
     svg = post_card._line_svg([{"values": c["close"], "color": "#5b8def", "width": 4, "area": True}],
@@ -274,7 +352,7 @@ def _chart_html(c: Dict) -> str:
     cls = "up" if pct > 0 else "down" if pct < 0 else "flat"
     return ('<div class="ch"><div class="t"><span><b>{}</b> · {}</span><span class="{}">{}{:.1f}%</span></div>'
             '{}<div class="t"><span>{} {} ({})</span></div></div>').format(
-        html.escape(c["symbol"]), _TH_PRICE_1Y, cls, "+" if pct > 0 else "", pct, svg,
+        html.escape(c["symbol"]), html.escape(c.get("label") or _TH_PRICE_YEARS.format(1)), cls, "+" if pct > 0 else "", pct, svg,
         _TH_LAST, html.escape(_money(last, c["currency"], 2)), _short(c["dates"][-1]))
 
 
@@ -413,10 +491,10 @@ def make(parts: Dict, out: Path, with_voice: bool = True, with_ai: bool = True,
     if not beats:
         raise RuntimeError("no usable text for the video")
     if not pick.get("ticker"):
-        pick = find_company(parts)
+        pick = dict(find_company(parts), years=pick.get("years") or 0)
         print("[topic_video] company from the hashtags: {}".format(
-            "{} ({})".format(pick["company"], pick["ticker"]) if pick else "none; no chart"))
-    c = chart(pick, _facts(parts))
+            "{} ({})".format(pick["company"], pick["ticker"]) if pick.get("ticker") else "none; no chart"))
+    c = chart(pick, _facts(parts), chart_years(pick, _facts(parts)))
     if c:
         target = next((b for b in beats if b["kind"] == "what"), None) or \
             next((b for b in beats if b["kind"] != "hook"), None)
