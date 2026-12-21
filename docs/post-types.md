@@ -285,7 +285,11 @@ S&P 500 52-week movers, with prices in baht.
   billion dollars), largest first, up to `EARNINGS_MAX` a day (default 7). A company whose report
   date has moved is skipped.
 - **Content:** the report day, the analysts' EPS and revenue estimates, the last 4 quarters' EPS
-  against the estimate, then the One stock post (price, valuation, fundamentals, news).
+  against the estimate, how far the price moved on the first session after each of those reports,
+  then the One stock post (price, valuation, fundamentals, news).
+- **Card:** the 1-year price chart, with a dot on each past report day (green: EPS beat the
+  estimate, red: missed), beside the EPS chart. The report days and times come from the 8-K
+  "Results of Operations" filings on SEC EDGAR. The results post's card has the same dots.
 
 ---
 

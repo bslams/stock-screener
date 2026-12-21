@@ -73,7 +73,8 @@ _SECTOR_TH = {  # Yahoo's sector names in Thai
     "Utilities": "สาธารณูปโภค", "Real Estate": "อสังหาฯ", "Communication Services": "สื่อสาร",
 }
 _TH_CLOSE = "ราคาปิด"                                  # "close"
-_TH_PRICE = "ราคาปิด"                                  # legend: the close
+_TH_PRICE = "ราคาปิด 1 ปี"                             # legend: the close, 1 year (the chart's span)
+_TH_REPORT_DAY = "ประกาศงบ"                             # legend: a report day's dot
 _TH_SMA = "เส้นเฉลี่ย {} วัน"                          # "{n}-day average"
 _TH_LOW52, _TH_HIGH52 = "ต่ำสุด 52 สัปดาห์", "สูงสุด 52 สัปดาห์"   # 52-week low / high
 _TH_AVG = "เฉลี่ย {} ปี {}"                             # "{n}-year average {v}"
@@ -694,6 +695,9 @@ def preview_lines(f: Dict, nxt: Dict) -> Tuple[str, List[str]]:
             s += " ({} จาก {} ใน{})".format(_pct(ya["rev_pct"]), _big(ya["rev"], cur), _TH_YEAR_AGO)
         rows.append(s)
     rows += _record_lines(f)
+    moves = _moves_line(f)
+    if moves:
+        rows.append(moves)
     return _TH_WATCH, rows
 
 
@@ -710,6 +714,91 @@ def _record_lines(f: Dict) -> List[str]:
             _mark(h["surprise"]), _th_month(h["end"]), *_eps_pair(h["actual"], h["estimate"], cur),
             _pct(h["surprise"])))
     return rows
+
+
+_SEC_SUBMISSIONS = "https://data.sec.gov/submissions/CIK{:010d}.json"
+_sec_ciks: Optional[Dict[str, int]] = None
+
+
+def _sec_cik(symbol: str) -> Optional[int]:
+    """The company's SEC number (CIK) from SEC's ticker list (fetched once a run)."""
+    global _sec_ciks
+    from . import edgar_fundamentals as ef
+    if _sec_ciks is None:
+        _sec_ciks = {}
+        try:
+            r = fetch_data._get(ef.TICKERS_URL, headers=ef.HEADERS, timeout=30)
+            _sec_ciks = {str(v["ticker"]).upper().replace(".", "-"): int(v["cik_str"]) for v in r.json().values()}
+        except Exception as exc:  # noqa: BLE001 - no report days on the chart
+            print("[stock_post] SEC's ticker list failed ({})".format(type(exc).__name__))
+    return _sec_ciks.get(symbol.upper().replace(".", "-"))
+
+
+def report_days(f: Dict) -> List[Dict]:
+    """The company's reports on the price chart (f["chart"]), oldest first: [{"filed" (the
+    US date), "day" (the first session that traded on it: the report's own day when it came
+    before the close, the next one after the close), "index" (that day's place in the chart),
+    "pct" (that session's close against the one before), "beat" (EPS against the estimate:
+    True / False / None), "end" (the quarter's end)}]. Each is a quarter of the EPS record
+    (f["eps_hist"]), matched to the 8-K with item 2.02 ("Results of Operations") the company
+    filed at SEC EDGAR after it, with the time it was filed. [] for a company that isn't
+    listed in the US or when EDGAR fails. Kept in f."""
+    if "reports" in f:
+        return f["reports"]
+    f["reports"] = []
+    hist = f.get("eps_hist") or []
+    if f.get("currency") != "USD" or "." in f["symbol"] or not hist:
+        return f["reports"]
+    import pandas as pd
+    from . import edgar_fundamentals as ef
+    try:
+        cik = _sec_cik(f["symbol"])
+        if not cik:
+            print("[stock_post] {}: not in SEC's ticker list; no report days".format(f["symbol"]))
+            return f["reports"]
+        r = fetch_data._get(_SEC_SUBMISSIONS.format(cik), headers=ef.HEADERS, timeout=30)
+        rec = r.json()["filings"]["recent"]
+    except Exception as exc:  # noqa: BLE001 - no report days on the chart
+        print("[stock_post] {}: SEC filings failed ({}); no report days".format(f["symbol"], type(exc).__name__))
+        return f["reports"]
+    filed = []   # (US time) of each 8-K with item 2.02, oldest first
+    for form, items, at in zip(rec.get("form") or [], rec.get("items") or [], rec.get("acceptanceDateTime") or []):
+        if form == "8-K" and "2.02" in str(items).split(","):
+            try:
+                filed.append(pd.Timestamp(at).tz_convert("America/New_York"))
+            except (TypeError, ValueError):
+                continue
+    filed.sort()
+    dates, closes = f["chart"]["dates"], f["chart"]["close"]
+    out = []
+    for h in hist:
+        # the first 8-K filed after the quarter's end (a second one for it is a correction)
+        et = next((t for t in filed if 0 < (t.date() - h["end"]).days <= 100), None)
+        if et is None:
+            continue
+        after = (et.hour, et.minute) >= (16, 0)
+        i = next((j for j, d in enumerate(dates) if (d > et.date() if after else d >= et.date())), None)
+        if not i or (dates[i] - et.date()).days > 5:   # not in the chart (or a gap in it)
+            continue
+        a, b = closes[i], closes[i - 1]
+        pct = (a / b - 1) * 100 if isinstance(a, (int, float)) and isinstance(b, (int, float)) and b else None
+        out.append({"filed": et.date(), "day": dates[i], "index": i, "pct": pct, "end": h["end"],
+                    "beat": h["surprise"] > 0 if h["surprise"] else None})
+    print("[stock_post] {} report days: {}".format(f["symbol"], ", ".join(
+        "{} ({})".format(x["day"], _pct(x["pct"])) for x in out) or "none in the chart"))
+    f["reports"] = out
+    return out
+
+
+def _moves_line(f: Dict) -> Optional[str]:
+    """'• ราคาหุ้นวันแรกหลังประกาศงบ 4 ครั้งล่าสุด: ขยับเฉลี่ย ±5.2% (+3.1%, -8.3%, ...)' (newest
+    first): how far the price moved on each report's first session."""
+    rs = [r for r in report_days(f) if r["pct"] is not None][-4:]
+    if len(rs) < 2:
+        return None
+    avg = sum(abs(r["pct"]) for r in rs) / len(rs)
+    return "• ราคาหุ้นวันแรกหลังประกาศงบ {} ครั้งล่าสุด: ขยับเฉลี่ย ±{:.1f}% ({})".format(
+        len(rs), avg, ", ".join(_pct(r["pct"]) for r in reversed(rs)))
 
 
 def _preview_hook(f: Dict, nxt: Dict) -> str:
@@ -830,6 +919,10 @@ def _card(f: Dict, facts: Dict, nxt: Optional[Dict] = None, rep: Optional[Dict] 
                         {"name": sma.format(50), "values": c["sma50"], "color": "#e08020", "width": 3.5},
                         {"name": sma.format(200), "values": c["sma200"], "color": "#c25bd9", "width": 3.5}],
              "ticks": ticks, "fmt": lambda v: _money(v, cur, digits)}
+    if earn:   # the past reports on the price, coloured like the EPS bars beside it
+        chart["marks"] = [(r["index"], {True: post_card._GREEN, False: post_card._RED}.get(r["beat"], "#c6d3f5"))
+                          for r in report_days(f)]
+        chart["marks_label"] = _TH_REPORT_DAY
     eps = None
     groups = eps_groups(f, nxt) if earn else []
     if len(groups) >= 2:

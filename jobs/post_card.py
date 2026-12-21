@@ -136,9 +136,12 @@ body{font-family:K,sans-serif;color:#eef3ff;background:
 .cht svg{display:block;margin-top:6px}
 .cht2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .cht2 .cht{margin-top:0;padding:14px 16px 6px;min-width:0}
-.cht2 .lg{gap:14px;font-size:20px;white-space:nowrap}
-.cht2 .lg span{gap:6px}
+.cht2 .lg{gap:11px;font-size:19px;white-space:nowrap}
+.cht2 .lg span{gap:5px}
+.cht2 .lg i{width:24px}
+.cht2 .lg i.sq,.cht2 .lg i.dt{width:16px;height:16px}
 .lg i.sq{width:18px;height:18px;border-radius:4px}
+.lg i.dt{width:16px;height:16px;border-radius:50%;background:linear-gradient(90deg,#34d399 50%,#fb7185 50%)}
 .kp .mk{display:inline-flex;gap:7px;margin-left:14px;vertical-align:middle;position:relative;top:-3px}
 .kp .mk i{display:block;width:15px;height:15px;border-radius:50%;background:#9fb4e6}
 .kp .mk i.y{background:#34d399}.kp .mk i.n{background:#fb7185}
@@ -531,11 +534,12 @@ def _nice_step(span: float, most: int = 5) -> float:
 
 
 def _line_svg(series: Sequence[Dict], ticks: Sequence[Tuple[int, str]], fmt, w: int = 1000,
-              h: int = 400, right: int = 118) -> str:
+              h: int = 400, right: int = 118, marks: Sequence[Tuple[int, str]] = ()) -> str:
     """A price chart as inline SVG: series [{"values" (None = gap), "color", "width",
     "area" (fill under it)}] on one y-scale, round grid lines labelled on the right
     (a `right`-wide margin) with fmt(v), x labels at ticks [(index, text)], a dot at the
-    first series' last value."""
+    first series' last value. marks [(index, colour)]: a dot of that colour on the first
+    series at each index, over a faint dashed line down the chart (e.g. report days)."""
     n = max(len(s["values"]) for s in series)
     vals = [v for s in series for v in s["values"] if isinstance(v, (int, float))]
     if n < 2 or not vals:
@@ -567,6 +571,11 @@ def _line_svg(series: Sequence[Dict], ticks: Sequence[Tuple[int, str]], fmt, w: 
         out.append('<text x="{:.1f}" y="{}" fill="#9fb4e6" font-size="22" font-family="K" '
                    'text-anchor="middle">{}</text>'.format(min(max(x(i), 24), pw - 24), h - 8,
                                                           html.escape(label)))
+    first = series[0]["values"]
+    marks = [(i, c) for i, c in marks if 0 <= i < len(first) and isinstance(first[i], (int, float))]
+    for i, _ in marks:
+        out.append('<line x1="{:.1f}" x2="{:.1f}" y1="{}" y2="{}" stroke="rgba(255,255,255,.28)" '
+                   'stroke-width="2" stroke-dasharray="5 6"/>'.format(x(i), x(i), top, top + ph))
     for s in reversed(series):   # the first series (the price) on top
         runs, cur = [], []
         for i, v in enumerate(s["values"]):
@@ -584,6 +593,9 @@ def _line_svg(series: Sequence[Dict], ticks: Sequence[Tuple[int, str]], fmt, w: 
                     r[0][0], top + ph, pts, r[-1][0], top + ph))
             out.append('<polyline points="{}" fill="none" stroke="{}" stroke-width="{}" '
                        'stroke-linejoin="round" stroke-linecap="round"/>'.format(pts, s["color"], s.get("width", 3)))
+    for i, c in marks:
+        out.append('<circle cx="{:.1f}" cy="{:.1f}" r="8" fill="{}" stroke="#081633" stroke-width="3"/>'.format(
+            x(i), y(first[i]), c))
     last = next((v for v in reversed(series[0]["values"]) if isinstance(v, (int, float))), None)
     if last is not None:
         out.append('<circle cx="{:.1f}" cy="{:.1f}" r="9" fill="{}" stroke="#081633" stroke-width="4"/>'.format(
@@ -646,7 +658,8 @@ def stock_card(label: str, date_text: str, symbol: str, name_line: str, price_te
     """The stock card: label pill, date, the ticker (name / sector under it) with
     its price and change, a 1-year price chart with its moving averages
     (chart: {"series": [{"name", "values", "color", "width", "area"}], "ticks",
-    "fmt"}), the 52-week range with today's place in it (range52: {"pos" 0..1,
+    "fmt", "marks" (optional [(index, colour)]: dots on the price, see _line_svg),
+    "marks_label" (their legend text)}), the 52-week range with today's place in it (range52: {"pos" 0..1,
     "low", "high", "lo_label", "hi_label"}) and up to 6 tiles (name, value,
     note: the stock's own average[, marks: a dot each, True green / False red /
     None grey]). `eps` ({"groups" (see _eps_svg), "fmt", "legend" [(colour, text)],
@@ -655,11 +668,13 @@ def stock_card(label: str, date_text: str, symbol: str, name_line: str, price_te
     e = html.escape
     half = bool(eps)
     svg = _line_svg(chart["series"], chart.get("ticks") or [], chart["fmt"],
-                    *((434, 330, 96) if half else (950, 330)))
+                    *((434, 330, 96) if half else (950, 330)), marks=chart.get("marks") or ())
     if not svg:
         return None
     legend = "".join('<span><i style="background:{}"></i>{}</span>'.format(s["color"], e(s["name"]))
                      for s in chart["series"])
+    if chart.get("marks") and chart.get("marks_label"):
+        legend += '<span><i class="dt"></i>{}</span>'.format(e(chart["marks_label"]))
     charts = '<div class="cht"><div class="lg">{}</div>{}</div>'.format(legend, svg)
     if half:
         bars = _eps_svg(eps["groups"], eps["fmt"], 434, 330)
