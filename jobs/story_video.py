@@ -944,6 +944,8 @@ def _license(name: str) -> Optional[str]:
         return None
     if "public domain" in n or n.startswith(("pd", "cc0", "cc zero")) or n in ("no restrictions", "pdm"):
         return "Public domain" if "cc0" not in n else "CC0"
+    if n.startswith("godl"):      # Government Open Data License - India: any use, credit given
+        return "GODL-India"
     words = n.split()
     if "nc" in words or "nd" in words:
         return None
@@ -1185,7 +1187,9 @@ def _person_name(story: Dict) -> str:
 _NOT_PORTRAIT = re.compile(r"signature|autograph|grave|tomb|memorial|plaque|house|home|residence|building|"
                            r"headquarter|office|logo|book|cover|letter|document|map|stamp|coin|statue|bust|"
                            r"car\b|boat|yacht|ranch|estate|street|sign\b|billboard|poster|cartoon|caricature|"
-                           r"protest|graffiti|mural|depot|railroad|railway|bank of|chronicle|newspaper", re.I)
+                           r"protest|graffiti|mural|depot|railroad|railway|bank of|chronicle|newspaper|"
+                           # a place named after them ("Griffin Applied Economics Incubator")
+                           r"\b(?:incubator|institute|library|museum|stadium|arena|pavilion|auditorium|hall)s?\b", re.I)
 _GROUP = re.compile(r"\b(?:and|with|meets?|meeting|visits?)\b|&|,.*,", re.I)
 
 
@@ -1206,9 +1210,21 @@ def _other_person(title: str, name_words: List[str]) -> bool:
     return False
 
 
+def _longer_name(title: str, name_words: List[str]) -> bool:
+    """The file names someone with a longer name ("John Templeton Lucas", a Victorian artist,
+    for John Templeton): a capitalised word right after their full name."""
+    toks = re.findall(r"[A-Za-zÀ-ÿ][\w'À-ÿ-]*|\d+", title)
+    low = [t.lower() for t in toks]
+    k = len(name_words)
+    for n in range(len(low) - k):
+        if low[n:n + k] == name_words and toks[n + k].istitle() and toks[n + k].isalpha() and len(toks[n + k]) > 2:
+            return True
+    return False
+
+
 def _commons_files(params: Dict) -> List[Dict]:
     """Commons file pages for a generator query, as wikimedia() gives them (licensed for the
-    video, jpeg / png, at least 500 x 500, nothing _unsafe); "text": the file's title,
+    video, jpeg / png, at least 400 x 400, nothing _unsafe); "text": the file's title,
     description and categories, "cats": its categories."""
     j = _wm_api(dict(params, prop="imageinfo", iiprop="url|extmetadata|size|mime", iiurlwidth=int(W * SCALE)))
     pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
@@ -1219,7 +1235,9 @@ def _commons_files(params: Dict) -> List[Dict]:
         lic = _license(_md(md, "LicenseShortName"))
         if not lic or ii.get("mime") not in ("image/jpeg", "image/png"):
             continue
-        if (ii.get("width") or 0) < 500 or (ii.get("height") or 0) < 500:
+        # 400 px: old portraits are small (Benjamin Graham's, 1950: 485 x 600); a portrait
+        # sits on a blurred copy of itself, so it needn't fill the frame
+        if (ii.get("width") or 0) < 400 or (ii.get("height") or 0) < 400:
             continue
         title = p.get("title", "").replace("File:", "")
         cats = _md(md, "Categories")
@@ -1409,7 +1427,8 @@ def person_photos(title: str, folder: Path, context: set, most: int = 10, tag: s
         if c.get("need") and (not all(w in _name_words(c["title"]) for w in c["need"])
                               or _other_person(c["title"], words)):
             continue
-        if c["how"] == "name" and not context & set(_name_words(c.get("text", ""))):
+        if c["how"] == "name" and (not context & set(_name_words(c.get("text", "")))
+                                   or _longer_name(c["title"], words)):
             continue
         pool.append(c)
     # the article's picture first (the best portrait), then single portraits, then group photos
