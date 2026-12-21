@@ -231,11 +231,14 @@ S&P 500 52-week movers, with prices in baht.
 (Thai stocks) after the 16:30 close.
 - **Source:** Yahoo Finance's screener, SET stocks of at least `SET_MOVERS_MIN_CAP` baht market
   cap (default 10 billion, about 150 stocks; NVDRs, DRs and warrants left out), plus each stock's
-  recent Thai headlines from Google News.
-- **Content:** each stock's move, closing price, 1-week and year-to-date change, and a one-line
-  reason taken only from its headlines. The card shows prices in baht.
-- **Video** (`jobs/set_movers_video.py`): the hook, the gainers and the losers (each with its
-  card) and what the day's moves show, using the post's numbers and reasons.
+  recent Thai headlines from Google News, and the SET index's close (Yahoo's `^SET.BK` quote; left
+  out when it isn't that session's).
+- **Content:** the SET index's close (points, change, %) under the date line, then each stock's
+  move, closing price, 1-week and year-to-date change, and a one-line reason taken only from its
+  headlines. The card shows prices in baht and the index's close next to the date.
+- **Video** (`jobs/set_movers_video.py`): the hook (starting with the SET index's close), the
+  gainers and the losers (each with its card) and what the day's moves show, using the post's
+  numbers and reasons; the description has the index line too.
 - Skipped on SET holidays (`jobs/th_calendar.json`); not posted when the prices were read before
   the close (16:40), are not today's session (no trading today, or Yahoo not updated yet;
   `force` posts the latest session) or are more than 5 days old.

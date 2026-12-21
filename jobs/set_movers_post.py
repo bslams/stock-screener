@@ -6,24 +6,26 @@ Run by .github/workflows/set_movers_post.yml (started by an Upstash QStash
 schedule, Monday to Friday 17:10 Thai time, after the SET's 16:30 close):
   - asks Yahoo Finance's screener for the day's biggest % moves among SET stocks
     of at least SET_MOVERS_MIN_CAP baht market cap (NVDRs "-R", DRs, warrants and
-    ETFs left out), then each mover's 1W / YTD change (chart) and sector,
+    ETFs left out), then each mover's 1W / YTD change (chart) and sector, and the
+    SET index's close (Yahoo's ^SET.BK quote; left out when it isn't that session's),
   - looks up each mover's recent headlines (Google News Thailand, by ticker and
     Thai company name),
   - asks Gemini for the hook, a one-line reason per stock (only from those
     headlines), a summary, a question and hashtags (jobs/movers_post.py's checks).
     All prices and % changes come from Yahoo, never from the AI. Without Gemini
     (no key / no answer) the post goes up with the numbers only.
-  - draws the movers card (jobs/post_card.py, prices in baht; skipped when Chrome
-    is missing),
+  - draws the movers card (jobs/post_card.py, prices in baht, the SET index's close
+    next to the date; skipped when Chrome is missing),
   - posts it with jobs/fb_post.py (Facebook: one photo post; Threads: a main post
     with the moves and the image, replies with the reasons).
 --save writes the movers and the AI's pieces for jobs/set_movers_video.py, so the
 same run's video tells the same numbers and reasons.
 
 The post's date line is the session's date ("📊 <series> | ปิดตลาด <date>"), so each
-session is posted once. Skipped on weekends and SET holidays (jobs/th_calendar.json)
-unless --force. Refuses prices read before the session was over (16:40 Thai time)
-or older than 5 days (exit 1); a dry run shows them anyway.
+session is posted once; the SET index's close is the line under it. Skipped on
+weekends and SET holidays (jobs/th_calendar.json) unless --force. Refuses prices read
+before the session was over (16:40 Thai time) or older than 5 days (exit 1); a dry
+run shows them anyway.
 
 Usage:
     python -m jobs.set_movers_post            # write the post and publish it
@@ -48,6 +50,7 @@ from . import movers_post as mp
 WHO = "set_movers_post"
 TH_TZ = timezone(timedelta(hours=7))
 SCREENER_URL = "https://query1.finance.yahoo.com/v1/finance/screener"
+INDEX_SYMBOL = "^SET.BK"   # the SET index (Yahoo's live quote; it has no daily history)
 # the SET closes at 16:30 (closing auction, random end by 16:35): the day's prices are final
 SESSION_END = time(16, 40)
 _SCREEN_SIZE = 60   # rows asked for per side: room for the NVDRs, DRs and stale quotes left out
@@ -70,6 +73,7 @@ _SECTOR_TH = {  # Yahoo Finance sectors in Thai
 }
 _TH_SUBHOOK = "หุ้นใน SET ที่ปรับตัวขึ้นและลงมากที่สุดวันนี้"   # "the SET stocks that rose and fell the most today"
 _TH_CLOSED_AT = "ปิด {:,.2f} บาท"                             # "closed at x baht"
+_TH_INDEX = "ดัชนี SET ปิด {:,.2f} จุด {:+,.2f} จุด ({})"     # "the SET index closed at x points, +y points (+z%)"
 
 SET_MOVERS_PROMPT = """You write a social media post about the biggest moves among the larger stocks
 of the SET (the Stock Exchange of Thailand) in the session of {date} (close vs the previous close),
@@ -100,11 +104,13 @@ A headline that only says the stock rose / fell / is hot / is moving (e.g. "ห�
 only gives a technical view is NOT a reason: then "why" is "". Say no more than the headline (no
 causes or numbers it doesn't give); don't repeat the stock's % change (it is shown already).
 Write "why" fully in {lang}; English only for names, tickers and well-known terms.
+The SET index's own move is given first (when known): the hook / subhook / takeaway may set the
+stocks' moves against it (e.g. "rose while the SET fell").
 Numbers in hook / subhook / takeaway: only the % changes given below, written the same way.
 Keep tickers in English as given (PTT, not PTT.BK); no emoji in the texts (they are added); no
 engagement bait ("like / share / type 1 if..."); no "buy" / "sell" or price targets.
 
-{stocks}
+{index}{stocks}
 """
 
 
@@ -183,10 +189,48 @@ def _sector(session, crumb: str, ysym: str) -> str:
         return ""
 
 
+def _index(session, crumb: str, as_of: str) -> Optional[Dict]:
+    """The SET index's close in the session `as_of`: {"close", "change", "change_pct"}; None
+    when Yahoo has no quote of that session (the post then goes up without it)."""
+    from . import markets
+    q = markets.fetch_quotes(session, crumb, [INDEX_SYMBOL]).get(INDEX_SYMBOL) or {}
+    close, change, pct, t = (q.get(k) for k in ("regularMarketPrice", "regularMarketChange",
+                                                "regularMarketChangePercent", "regularMarketTime"))
+    if not all(isinstance(v, (int, float)) for v in (close, change, pct, t)):
+        print("[{}] no SET index quote; left out".format(WHO))
+        return None
+    day = datetime.fromtimestamp(int(t), TH_TZ).date().isoformat()
+    if day != as_of:
+        print("[{}] the SET index quote is of {}, not {}; left out".format(WHO, day, as_of))
+        return None
+    return {"close": round(float(close), 2), "change": round(float(change), 2),
+            "change_pct": round(float(pct), 2)}
+
+
+def index_text(movers: Dict) -> str:
+    """'ดัชนี SET ปิด 1,234.56 จุด +5.67 จุด (+0.46%)'; "" when the movers have no index."""
+    i = movers.get("index")
+    return _TH_INDEX.format(i["close"], i["change"], mp._pct(i["change_pct"])) if i else ""
+
+
+def index_line(movers: Dict) -> str:
+    """index_text with 📈 / 📉 in front; "" when the movers have no index."""
+    i = movers.get("index")
+    return "{} {}".format("\U0001f4c8" if i["change_pct"] >= 0 else "\U0001f4c9", index_text(movers)) if i else ""
+
+
+def card_date(movers: Dict) -> str:
+    """The card's date line: 'ปิดตลาด <date> · SET 1,234.56 (+0.46%)'."""
+    when = "{} {}".format(mp._TH_CLOSE, ai.th_date(date.fromisoformat(movers["as_of"])))
+    i = movers.get("index")
+    return "{} · SET {:,.2f} ({})".format(when, i["close"], mp._pct(i["change_pct"])) if i else when
+
+
 def fetch_movers(top: int) -> Dict:
     """The session's top gainers / losers: {"as_of", "generated_at" (Thai time), "min_cap",
-    "gainers", "losers"}; each row {"symbol", "yahoo", "name", "name_th", "price",
-    "change_pct", "wow_pct", "ytd_pct", "sector", ...}. Raises when Yahoo gives none."""
+    "index" (the SET's close, see _index; None when unknown), "gainers", "losers"}; each row
+    {"symbol", "yahoo", "name", "name_th", "price", "change_pct", "wow_pct", "ytd_pct",
+    "sector", ...}. Raises when Yahoo gives none."""
     from . import markets
     session, crumb = markets._yahoo_session()
     if not session or not crumb:
@@ -199,7 +243,7 @@ def fetch_movers(top: int) -> Dict:
         raise RuntimeError("Yahoo's screener returned no SET stocks")
     as_of = max(days)   # a stock whose last trade is older (suspended) is left out
     out = {"as_of": as_of, "generated_at": datetime.now(TH_TZ).strftime("%Y-%m-%d %H:%M"),
-           "min_cap": config.SET_MOVERS_MIN_CAP}
+           "min_cap": config.SET_MOVERS_MIN_CAP, "index": _index(session, crumb, as_of)}
     for key, rows in sides.items():
         sign = 1 if key == "gainers" else -1
         keep = [r for r in rows if r["day"] == as_of and r["change_pct"] * sign > 0][:top]
@@ -299,7 +343,11 @@ def build_post(movers: Dict, with_news: bool = True, with_card: bool = True) -> 
         raise RuntimeError("no SET gainers or losers")
     rows = [r for _, g in groups for r in g]
 
-    got = mp._ask_ai(groups, as_of, SET_MOVERS_PROMPT, _SECTOR_TH, WHO) or {}
+    idx = movers.get("index")
+    prompt = SET_MOVERS_PROMPT.replace("{index}", "SET INDEX: closed at {:,.2f} points | 1 day: {} ({:+,.2f} points)\n\n".format(
+        idx["close"], mp._pct(idx["change_pct"]), idx["change"]) if idx else "")
+    got = mp._ask_ai(groups, as_of, prompt, _SECTOR_TH, WHO,
+                     allowed=mp._allowed(rows + ([idx] if idx else []))) or {}
     first = {k: g[0] for k, g in zip(("up", "down"), (movers.get("gainers"), movers.get("losers"))) if g}
     if got.get("hook"):
         icon, hook_text, subhook = got["hook_icon"], got["hook"], got.get("subhook") or ""
@@ -337,9 +385,10 @@ def build_post(movers: Dict, with_news: bool = True, with_card: bool = True) -> 
     mp._tags([g[0]["symbol"] for _, g in groups], 2, tags)
     mp._tags(got.get("hashtags_en"), 3, tags)
     line = date_line(as_of)
+    index = index_line(movers)
 
     # Facebook: blocks split by "." lines (Facebook drops plain empty lines)
-    fb = [hook] + ([subhook] if subhook else []) + [ai._SEP, line]
+    fb = [hook] + ([subhook] if subhook else []) + [ai._SEP, line] + ([index] if index else [])
     blocks = []  # the same stock blocks for the Threads replies
     for title, g in groups:
         emoji = mp._UP if g[0]["change_pct"] > 0 else mp._DOWN
@@ -364,13 +413,14 @@ def build_post(movers: Dict, with_news: bool = True, with_card: bool = True) -> 
                             " | ".join("{} {}".format(r["symbol"], mp._pct(r["change_pct"])) for r in g))
              for _, g in groups]
     tail = ["", "\U0001f447 " + mp._TH_MORE] + ([topic] if topic else tags[:1])
-    main = "\n".join([hook] + ([subhook] if subhook else []) + ["", line, ""] + moves + tail)
+    head = [line] + ([index] if index else [])
+    main = "\n".join([hook] + ([subhook] if subhook else []) + [""] + head + [""] + moves + tail)
     if ai._tlen(main) > ai._THREADS_MAX:
-        main = ai._cut("\n".join([hook, "", line, ""] + moves + tail), ai._THREADS_MAX)
+        main = ai._cut("\n".join([hook, ""] + head + [""] + moves + tail), ai._THREADS_MAX)
     last = "\n".join(end + ["", "\U0001f514 " + ai._TH_OUTRO, "⚠️ " + mp._TH_DISCLAIMER, sources]).strip()
     blocks.append(ai.tag_line(ai._cut(last, ai._THREADS_MAX), ([topic] if topic else []) + tags))
-    card = post_card.movers_card(config.SET_MOVERS_SERIES, "{} {}".format(mp._TH_CLOSE, ai.th_date(as_of)),
-                                 hook_text, groups, mp._TH_PRICES, PRICE_FMT) if with_card else None
+    card = post_card.movers_card(config.SET_MOVERS_SERIES, card_date(movers), hook_text, groups,
+                                 mp._TH_PRICES, PRICE_FMT) if with_card else None
     pieces = {"hook": got.get("hook") or "", "why": why, "takeaway": takeaway,
               "hashtags": got.get("hashtags") or [], "hashtags_en": got.get("hashtags_en") or [],
               "model": got.get("model")}
@@ -419,9 +469,9 @@ def main(argv=None) -> int:
     if args.save:
         save(args.save, movers)
     line = date_line(date.fromisoformat(movers["as_of"]))
-    print("[{}] session {} ({} gainers, {} losers, market cap >= {:,.0f} baht)".format(
+    print("[{}] session {} ({} gainers, {} losers, market cap >= {:,.0f} baht; {})".format(
         WHO, movers["as_of"], len(movers.get("gainers") or []), len(movers.get("losers") or []),
-        config.SET_MOVERS_MIN_CAP))
+        config.SET_MOVERS_MIN_CAP, index_text(movers) or "no SET index"))
 
     todo, failed = [], False
     if not args.dry_run:
