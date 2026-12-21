@@ -428,12 +428,27 @@ Threads post with its link.
   is 8–10 minutes (`STORY_MIN_SECONDS` / `STORY_MAX_SECONDS`).
 - **Facts:** every number comes from the story's checked facts and price data. A phrase with any
   other number is left out. The chart uses real daily closes from Yahoo Finance.
-- **Wording:** titles use gentle words, never harsh ones like ล่มสลาย or เจ๊ง.
-- **Pictures:** free-licensed photos matched to each scene, from Wikimedia Commons, Openverse and
-  Pixabay (optional `PIXABAY_API_KEY`), each credited on screen. Never images from a web search.
-  The investor series also shows the investor's own photos: in the opening, in the scenes about
-  them, and on the thumbnail. The photos move slowly (Ken Burns), with optional quiet music from
-  `jobs/assets/music/` (`STORY_MUSIC_VOLUME`).
+- **Wording:** titles use gentle words, never harsh ones like ล่มสลาย or เจ๊ง. After the hook the
+  story goes in time order, with the year at each step, in a positive tone (hard times as lessons).
+- **Pictures:** free-licensed photos matched to each scene and to its time (the year or decade
+  goes into the search), from Wikimedia Commons, Openverse and Pixabay (optional
+  `PIXABAY_API_KEY`), each credited on screen. Never images from a web search.
+  - **Safe and positive only:** a word filter on each picture's title, tags, description and
+    Commons categories (nudity, violence, death, hate, drugs, graffiti, political murals,
+    kissing). Then Gemini looks at the pictures and turns down any that is unsafe (nude
+    paintings too), gloomy or off the subject (a random street or car). The picture is replaced
+    by another search's, or by one already passed. When Gemini is busy it tries again a minute
+    later.
+  - **People:** a person's photo is used only when it surely shows them: their Wikipedia
+    article's picture, Commons files that "depict" them, their own Commons category, or a file
+    with their full name and the story's context. A search phrase with a person's name is never
+    searched as such (it finds namesakes, places and old documents). The investor series shows
+    the investor's photos in the opening, in the scenes about them, and on the thumbnail. Other
+    people a scene is about (Gemini names them) get their photo the same way.
+  - **No free photo anywhere** (e.g. Peter Lynch): the opening shows a name card instead (their
+    Thai and English name and what they are known for). Copyrighted photos are never used.
+  - The photos move slowly (Ken Burns), with optional quiet music from `jobs/assets/music/`
+    (`STORY_MUSIC_VOLUME`).
 - **Where it goes:**
   - the full video on YouTube (chapters as timestamps in the description, category Education)
     and as a Facebook Page video;
@@ -446,7 +461,8 @@ Threads post with its link.
 - **Voice:** edge-tts (`STORY_VOICE`, default `th-TH-NiwatNeural`), not Gemini TTS.
 - **YouTube quota:** a story is 2 uploads (the video and the Short) of the default 100 a day (see
   [post-schedule.md](post-schedule.md#youtube-quota)).
-- **Settings:** set `STORY_CONTACT` so Wikimedia allows the photo downloads. The schedules are made with
+- **Settings:** set `STORY_CONTACT` so Wikimedia allows the photo downloads (without it,
+  Wikimedia often answers "busy" or 429). The schedules are made with
   `scripts/qstash_story_schedule.ps1 -Series investor|crash|company`.
 
 ---

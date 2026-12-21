@@ -20,7 +20,9 @@ How a video is made, all with free services:
     Not Gemini TTS: its 10 free requests a day go to the Shorts.
   - the pictures: freely licensed photos from Wikimedia Commons and Openverse (no
     key) and Pixabay (PIXABAY_API_KEY, optional); each credited on screen. Never
-    images from a web search.
+    images from a web search. Nothing unsafe or gloomy: a word filter (_unsafe), then
+    Gemini looks at them (vet_pictures). A person only on photos sure to show them
+    (person_photos); one with no free photo anywhere gets a name card (person_card).
   - music (optional): a track from jobs/assets/music/ (e.g. from YouTube's Audio
     Library), quietly under the voice.
   - the video: headless Chrome draws each picture, chart, card and subtitle;
@@ -38,8 +40,10 @@ Usage:
 """
 import argparse
 import asyncio
+import base64
 import hashlib
 import html
+import io
 import json
 import math
 import os
@@ -444,18 +448,17 @@ settlement or a court's ruling, in those words; never call anyone a fraud, liar 
 beyond that, and never guess at their motives or private life. No greeting, no channel name, no "subscribe"
 (the end card is added separately). No predictions, no buy or sell recommendations.
 
+TIMELINE: after the hook, tell the story in time order, from the beginning to today; when the
+FACTS give the year (or the age) of a step, say it, so the viewer always knows when we are.
+
+TONE: positive and inspiring: what people built, learned and how they came back; losses and
+hard times are told calmly, as lessons, never with shocking or gruesome detail.
+
 {wording}
 
 {chart_rule}
 
-PICTURES: for each scene give "image": an English search phrase for a real photo (2-6
-words, concrete, e.g. "New York Stock Exchange 1929 crowd", "Bangkok skyline night",
-"worried trader stock screen"); "kind": "specific" when it names a real place, person,
-building or event, else "generic"; "image_alt": a broader generic phrase as a backup.
-The picture must show what THAT scene's narration talks about: the person, company, building,
-city, document, product or event it names; never a mood or an abstract idea ("success",
-"risk", "thinking"). When the scene is about a real person, "image" is their full English
-name, plus a year or place when it helps ("Warren Buffett", "Benjamin Graham Columbia").
+{pictures}
 
 Answer only with JSON:
 {{"title": "YouTube title in Thai, max 90 characters, specific and intriguing, true, no emoji",
@@ -463,18 +466,39 @@ Answer only with JSON:
  "summary": "2-3 Thai sentences for the video description",
  "tags": ["8-15 tags, Thai and English"],
  "chapters": [{{"heading": "short Thai chapter name",
-   "scenes": [{{"say": "...", "image": "...", "image_alt": "...", "kind": "specific", "chart": false}}]}}]}}
+   "scenes": [{{"say": "...", "image": "...", "image_alt": "...", "kind": "specific", "person": "", "chart": false}}]}}]}}
 """
 
+# what each scene's picture shows (the script and the added scenes): what the scene names,
+# at the time it is set, never anything nude, violent, sad or shocking
+PICTURES_RULE = """PICTURES: for each scene give "image": an English search phrase for a real photo (2-6
+words, concrete, e.g. "New York Stock Exchange 1929 crowd", "Bangkok skyline night",
+"Fidelity Investments office Boston"); "kind": "specific" when it names a real place, person,
+building or event, else "generic"; "image_alt": a broader generic phrase as a backup.
+The picture must show what THAT scene's narration talks about: the person, company, building,
+city, document, product or event it names; never a mood or an abstract idea ("success",
+"risk", "thinking"). It follows the story's timeline: a scene set in the past has its year or
+decade in "image" ("Boston street 1960s", "New York Stock Exchange 1980s"). Positive or neutral
+pictures only: people at work, offices, buildings, cities, products, books, documents, stock
+screens. Never nudity, violence, death, weapons, war, disasters, victims, crime, protests,
+alcohol or anything sad or shocking, even when the scene tells of a loss (then a calm picture:
+an empty trading floor, a stock chart on a screen). "person": the full English name of the one
+real person the scene is mainly about, as their English Wikipedia article is titled
+("Warren Buffett", "Edward C. Johnson III"), else "". The person's photo is found from
+"person"; "image" then shows the place, company or thing of the scene ("Columbia University
+1950s"), never just a surname."""
 
-def _gemini(prompt: str) -> Tuple[Optional[Dict], Optional[str]]:
-    """(JSON answer, model) of the first model that answers, else (None, None)."""
+
+def _gemini(prompt: str, parts: Optional[List[Dict]] = None,
+            temperature: float = 0.8) -> Tuple[Optional[Dict], Optional[str]]:
+    """(JSON answer, model) of the first model that answers, else (None, None); `parts`:
+    more of the request after the prompt (pictures, for vet_pictures)."""
     key = config.GEMINI_API_KEY
     if not key:
         _log("GEMINI_API_KEY not set")
         return None, None
-    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.8, "responseMimeType": "application/json",
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}] + (parts or [])}],
+            "generationConfig": {"temperature": temperature, "responseMimeType": "application/json",
                                  "maxOutputTokens": 32768}}
     for model in ai._model_chain(key):
         for attempt in range(2):
@@ -526,7 +550,7 @@ def write_script(story: Dict, data: Optional[Dict]) -> Optional[Dict]:
     prompt = PROMPT.format(about=ABOUT, structure=STRUCTURE, name_en=story["name_en"], name_th=story["name_th"],
                            facts="\n".join("- " + f for f in story["facts"]), data=data_lines(data),
                            lmin=lmin, lmax=int(lmin * 1.15), minutes="{}-{}".format(round(config.STORY_MIN_SECONDS / 60), round(config.STORY_MAX_SECONDS / 60)),
-                           chart_rule=chart_rule, wording=WORDING)
+                           chart_rule=chart_rule, wording=WORDING, pictures=PICTURES_RULE)
     best, model = None, None
     for attempt in range(2):
         raw, m = _gemini(prompt)
@@ -608,6 +632,7 @@ def build_scenes(raw: Dict, story: Dict, data: Optional[Dict]) -> List[Dict]:
                 continue
             s = {"type": "say", "chapter": ci, "heading": heading, "say": say,
                  "image": _clean(sc.get("image")), "image_alt": _clean(sc.get("image_alt")),
+                 "person": _clean(sc.get("person")),
                  "kind": "specific" if sc.get("kind") == "specific" else "generic"}
             if data and sc.get("chart") and chart_at is None:
                 s["type"], chart_at = "chart", len(scenes)
@@ -731,13 +756,14 @@ THE NARRATION NOW (n: the scene's number, chapter: its chapter):
 {scenes}
 
 Put each new scene where it fits the story best: "after" is the number n of the scene it
-follows (any scene except those of the first chapter, the hook). "image" shows what that
-scene talks about (the person, company, place or object it names, never a mood); a scene
-about a real person: their full English name.
+follows (any scene except those of the first chapter, the hook), keeping the story in time
+order. A calm, positive tone: hard times are told as lessons.
+
+{pictures}
 
 Answer only with JSON:
 {{"scenes": [{{"after": 12, "say": "...", "image": "English photo search phrase, 2-6 concrete words",
-  "image_alt": "a broader generic phrase", "kind": "generic"}}]}}"""
+  "image_alt": "a broader generic phrase", "kind": "generic", "person": ""}}]}}"""
 
 
 def expand(scenes: List[Dict], story: Dict, data: Optional[Dict], short: float) -> int:
@@ -753,7 +779,7 @@ def expand(scenes: List[Dict], story: Dict, data: Optional[Dict], short: float) 
     _log("asking for {} more scenes (about {:.0f}s short)".format(n, short))
     raw, _ = _gemini(EXPAND_PROMPT.format(
         name_en=story["name_en"], name_th=story["name_th"], short=int(round(short)), n=n,
-        facts="\n".join("- " + f for f in story["facts"]), data=data_lines(data),
+        facts="\n".join("- " + f for f in story["facts"]), data=data_lines(data), pictures=PICTURES_RULE,
         scenes=json.dumps([{"n": k, "chapter": s["heading"], "say": s["say"]} for k, (_, s) in enumerate(told)],
                           ensure_ascii=False, indent=0)))
     new = []
@@ -781,7 +807,7 @@ def expand(scenes: List[Dict], story: Dict, data: Optional[Dict], short: float) 
                 continue
             scenes.insert(at + 1, {"type": "say", "chapter": anchor["chapter"], "heading": anchor["heading"],
                                    "say": say, "image": _clean(x.get("image")),
-                                   "image_alt": _clean(x.get("image_alt")),
+                                   "image_alt": _clean(x.get("image_alt")), "person": _clean(x.get("person")),
                                    "kind": "specific" if x.get("kind") == "specific" else "generic",
                                    "added": True})
             known.add(say)
@@ -928,15 +954,78 @@ def _strip_html(s: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
 
+# A picture never shown, whatever its source says: nudity and sex, violence and death, hate,
+# drugs, street art and political murals; matched on its title, description, tags and
+# (Commons) categories. Wikimedia Commons
+# has no safe search at all (a phrase like "Peter Lynch" finds lynching records and nude art)
+_UNSAFE = re.compile(
+    r"\b(?:nud(?:e|es|ity|ist|ists|ism)|naked|topless|bare[- ]?breast\w*|breasts?|nipples?|genital\w*|penis|"
+    r"vagina|vulva|buttocks?|erotic\w*|sex|sexual\w*|sexy|porn\w*|lingerie|underwear|bikinis?|striptease|"
+    r"strippers?|prostitut\w*|brothels?|fetish\w*|bdsm|playboy|bathers|bathing|baigneuses|odalisques?|"
+    r"lynch(?:ing|ings|ed)|corpses?|cadavers?|dead bod(?:y|ies)|murder\w*|massacres?|genocide|holocaust|"
+    r"executions?|executed|torture\w*|suicide\w*|atrocit\w*|blood\w*|gore|gory|wounded|wounds?|injur\w*|"
+    r"victims?|mutilat\w*|autopsy|skulls?|skeletons?|war crimes?|concentration camps?|slave\w*|slavery|"
+    r"negro\w*|ku klux|kkk|nazi\w*|swastikas?|hitler|terroris\w*|bomb(?:s|ing|ings|ed)?|explosions?|"
+    r"weapons?|guns?|rifles?|pistols?|riots?|funerals?|coffins?|cemeter(?:y|ies)|graves?|tombs?|"
+    r"disasters?|wreck\w*|crash site|cocaine|heroin|narcotic\w*|cigarettes?|drunk\w*|"
+    r"hanged|gallows|noose|"
+    # off the theme of a money story, and often charged: street art, political murals, kissing
+    r"graffiti|murals?|street art|east side gallery|kiss(?:es|ing|ed)?|tattoo\w*|propaganda|protest\w*|"
+    r"demonstrators?)\b", re.I)
+
+
+def _unsafe(text: str) -> bool:
+    return bool(_UNSAFE.search(re.sub(r"[_-]", " ", text or "")))
+
+
+_WM_FAILS: Dict[str, int] = {}     # API URL (its search apart) -> give-ups in a row
+_WM_BUSY = ("cirrussearch-too-busy-error", "maxlag", "ratelimited", "toomanyvalues", "internal_api_error_DBQueryError")
+
+
+def _wm_api(params: Dict, url: str = "https://commons.wikimedia.org/w/api.php") -> Dict:
+    """A Wikimedia API answer ({} when it failed), retried while the site is busy: Commons'
+    search often answers "too busy", and taking that for "no pictures" left a person's photos
+    and a whole video's Commons pictures out."""
+    params = dict({"action": "query"}, **params, format="json")
+    # given up 3 times running: down for this run, don't wait on it (search apart: it is often
+    # "too busy" while the rest of the API works)
+    key = url + ("#search" if "search" in (params.get("generator"), params.get("list")) else "")
+    if _WM_FAILS.get(key, 0) >= 3:
+        return {}
+    why = ""
+    for attempt in range(4):
+        if attempt:
+            time.sleep(why.isdigit() and min(30, int(why)) or 4 * attempt)   # Retry-After, else 4/8/12s
+        try:
+            r = requests.get(url, headers=UA, timeout=30, params=params)
+        except requests.RequestException as exc:
+            why = type(exc).__name__
+            continue
+        try:
+            j = r.json() if r.status_code == 200 else {}
+        except ValueError:
+            j = {}
+        code = (j.get("error") or {}).get("code", "")
+        if r.status_code in (429, 503) or code in _WM_BUSY:
+            why = r.headers.get("Retry-After", "") or "HTTP {} {}".format(r.status_code, code)
+            continue
+        _WM_FAILS[key] = 0
+        return j
+    _WM_FAILS[key] = _WM_FAILS.get(key, 0) + 1
+    _log("Wikimedia gave up: {}{}".format(why[:80], " (left out for the rest of this run)"
+                                          if _WM_FAILS[key] >= 3 else ""))
+    return {}
+
+
+def _md(md: Dict, key: str) -> str:
+    return _strip_html((md.get(key) or {}).get("value", ""))
+
+
 def wikimedia(q: str) -> List[Dict]:
-    try:
-        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
-            "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
-            "gsrsearch": "{} filetype:bitmap".format(q), "gsrlimit": 15, "prop": "imageinfo",
-            "iiprop": "url|extmetadata|size|mime", "iiurlwidth": int(W * SCALE)})
-        pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
-    except (requests.RequestException, ValueError):
-        return []
+    j = _wm_api({"generator": "search", "gsrnamespace": 6, "gsrsearch": "{} filetype:bitmap".format(q),
+                 "gsrlimit": 15, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mime",
+                 "iiurlwidth": int(W * SCALE)})
+    pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     out = []
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]
@@ -955,6 +1044,8 @@ def wikimedia(q: str) -> List[Dict]:
         if ws and sum(w in tw for w in ws) < max(1, (len(ws) + 1) // 2):
             continue
         if _JUNK.search(title) or "internet archive book" in author.lower():
+            continue
+        if _unsafe(" ".join((title, _md(md, "ImageDescription"), _md(md, "ObjectName"), _md(md, "Categories")))):
             continue
         out.append({"url": ii.get("thumburl") or ii.get("url"), "page": ii.get("descriptionurl", ""),
                     "author": author[:60] or "Unknown",
@@ -980,7 +1071,8 @@ def openverse(q: str) -> List[Dict]:
             continue
         if x["width"] < 900 or x["height"] < 500:
             continue
-        if not _relevant("{} {}".format(x.get("title") or "", " ".join(t.get("name", "") for t in x.get("tags") or [])), q):
+        about = "{} {}".format(x.get("title") or "", " ".join(t.get("name", "") for t in x.get("tags") or []))
+        if x.get("mature") or _unsafe(about) or not _relevant(about, q):
             continue
         out.append({"url": x["url"], "page": x.get("foreign_landing_url") or "", "license": lic.strip(),
                     "author": (x.get("creator") or "Unknown")[:60], "title": (x.get("title") or "")[:70],
@@ -1009,7 +1101,7 @@ def pixabay(q: str) -> List[Dict]:
     return [{"url": h["largeImageURL"], "page": h.get("pageURL", ""), "license": "Pixabay License",
              "author": h.get("user") or "Pixabay", "title": h.get("tags") or "", "source": "Pixabay",
              "aspect": (h.get("imageWidth") or 16) / (h.get("imageHeight") or 9)} for h in hits
-            if h.get("largeImageURL") and fits(h.get("tags"))]
+            if h.get("largeImageURL") and fits(h.get("tags")) and not _unsafe(h.get("tags"))]
 
 
 def _download(url: str, path: Path) -> bool:
@@ -1049,13 +1141,16 @@ def _shorter(q: Optional[str]) -> Optional[str]:
 
 
 def find_image(scene: Dict, used: set, path: Path, extra: Optional[List[str]] = None,
-               cache: Optional[Dict] = None) -> Optional[Dict]:
+               cache: Optional[Dict] = None, skip: Optional[set] = None) -> Optional[Dict]:
     """A freely licensed picture for the scene, downloaded to `path`, never one used
     before in this video (same page, link, file name or the same bytes): the scene's
-    phrases, then shorter ones, then `extra` (broader phrases); None when all come up empty."""
+    phrases, then shorter ones, then `extra` (broader phrases); None when all come up empty.
+    `skip`: surnames of real people; a phrase with one is not searched (a search for a name
+    finds namesakes, documents and places: their photos come from person_photos only)."""
     order = (wikimedia, openverse, pixabay) if scene["kind"] == "specific" else (pixabay, wikimedia, openverse)
     own = [scene.get("image"), scene.get("image_alt")]
-    queries = list(dict.fromkeys(q for q in own + [_shorter(q) for q in own] + (extra or []) if q))
+    queries = list(dict.fromkeys(q for q in own + [_shorter(q) for q in own] + (extra or [])
+                                 if q and not (skip and skip & set(_name_words(q)))))
     cache = {} if cache is None else cache
     for q in queries:
         for source in order:
@@ -1109,104 +1204,286 @@ def _other_person(title: str, name_words: List[str]) -> bool:
 
 def _commons_files(params: Dict) -> List[Dict]:
     """Commons file pages for a generator query, as wikimedia() gives them (licensed for the
-    video, jpeg / png, at least 500 x 500)."""
-    try:
-        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params=dict(
-            params, action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|size|mime",
-            iiurlwidth=int(W * SCALE)))
-        pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
-    except (requests.RequestException, ValueError):
-        return []
+    video, jpeg / png, at least 500 x 500, nothing _unsafe); "text": the file's title,
+    description and categories, "cats": its categories."""
+    j = _wm_api(dict(params, prop="imageinfo", iiprop="url|extmetadata|size|mime", iiurlwidth=int(W * SCALE)))
+    pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     out = []
     for p in pages:
         ii = (p.get("imageinfo") or [{}])[0]
         md = ii.get("extmetadata") or {}
-        lic = _license((md.get("LicenseShortName") or {}).get("value", ""))
+        lic = _license(_md(md, "LicenseShortName"))
         if not lic or ii.get("mime") not in ("image/jpeg", "image/png"):
             continue
         if (ii.get("width") or 0) < 500 or (ii.get("height") or 0) < 500:
             continue
         title = p.get("title", "").replace("File:", "")
+        cats = _md(md, "Categories")
+        text = " ".join((title, _md(md, "ImageDescription"), _md(md, "ObjectName"), cats))
+        if _unsafe(text):
+            continue
         out.append({"url": ii.get("thumburl") or ii.get("url"), "page": ii.get("descriptionurl", ""),
-                    "author": _strip_html((md.get("Artist") or {}).get("value", ""))[:60] or "Unknown",
+                    "author": _md(md, "Artist")[:60] or "Unknown",
                     "title": title.rsplit(".", 1)[0][:70], "license": lic, "source": "Wikimedia Commons",
-                    "aspect": ii["width"] / ii["height"],
-                    "text": title + " " + _strip_html((md.get("ImageDescription") or {}).get("value", ""))})
+                    "aspect": ii["width"] / ii["height"], "text": text, "cats": cats})
     return out
 
 
-def person_pictures(story: Optional[Dict], folder: Path, most: int = 10) -> List[Dict]:
-    """Photos of the story's person (its "person": their English Wikipedia article), downloaded:
-    the article's own picture, the files of their Wikimedia Commons category, then a Commons
-    search for their name; only photos whose title or description names them, portraits
-    before group photos, no signature / grave / house. [] for a story without "person"."""
-    name = _person_name(story or {})
+_WIKI = "https://en.wikipedia.org/w/api.php"
+_WIKIDATA = "https://www.wikidata.org/w/api.php"
+
+# words that tie a file or a Wikipedia article to the money world: a search hit for a name is
+# only taken as that person when its text has one of them (or one of the story's own names)
+_CONTEXT = {"investor", "investors", "investment", "investments", "investing", "fund", "funds", "finance",
+            "financial", "financier", "banker", "banking", "bank", "business", "businessman", "businesswoman",
+            "businessperson", "entrepreneur", "executive", "ceo", "chairman", "chairwoman", "founder",
+            "economist", "economics", "billionaire", "capital", "hedge", "stock", "stocks", "trader",
+            "trading", "speculator", "market", "markets", "exchange", "company", "corporation", "industrialist",
+            "philanthropist", "politician", "minister", "governor", "president", "treasury", "reserve"}
+_CONTEXT_STOP = {"this", "that", "when", "then", "after", "before", "under", "their", "they", "with", "from",
+                 "into", "during", "while", "since", "about", "over", "later", "also", "only", "most", "first",
+                 "years", "year", "street", "book", "world", "million", "billion", "dollars", "today", "there"}
+
+
+def _context(story: Optional[Dict]) -> set:
+    """_CONTEXT plus the story's own names (the capitalised words of its facts: Fidelity,
+    Magellan...), less the person's names."""
+    text = " ".join((story or {}).get("facts") or [])
+    words = {w.lower() for w in re.findall(r"\b[A-Z][A-Za-z]{3,}", text)}
+    return (_CONTEXT | words) - _CONTEXT_STOP - set(_name_words(_person_name(story or {})))
+
+
+def _namesake(cats: str, name: str, theirs: set) -> bool:
+    """The file is in the category of someone else of that name ("Peter Lynch (meteorologist)"
+    for the investor Peter Lynch); `theirs`: the person's own names, lower case (their article's
+    title, their Commons categories)."""
+    return any(m.group(0).lower() not in theirs
+               for m in re.finditer(re.escape(name) + r" \([^)|]*\)", cats or "", re.I))
+
+
+def _wiki_page(title: str, words: List[str], context: set, check: bool) -> Dict:
+    """The person's English Wikipedia page (pageimage, wikibase_item, description). `check`:
+    the title is only a name the AI gave; the page (or a search's) must be no disambiguation
+    page, have the name in its title and a `context` word in its description, else {}."""
+    props = {"prop": "pageimages|pageprops|description", "piprop": "name",
+             "ppprop": "wikibase_item|disambiguation"}
+    j = _wm_api(dict(props, titles=title, redirects=1), _WIKI)
+    page = next(iter((j.get("query") or {}).get("pages", {}).values()), {})
+    if not check:
+        return page
+
+    def fits(p: Dict, redirected: bool = False) -> bool:
+        # a redirect from the name is Wikipedia's own word for who it is ("Ned Johnson" ->
+        # "Edward C. Johnson III"); else the name must be in the article's title
+        return ("missing" not in p and "disambiguation" not in (p.get("pageprops") or {})
+                and (redirected or all(w in _name_words(re.sub(r"\(.*?\)", " ", p.get("title", ""))) for w in words))
+                and bool(context & set(_name_words(p.get("description", "")))))
+    if fits(page, bool((j.get("query") or {}).get("redirects"))):
+        return page
+    j = _wm_api(dict(props, generator="search", gsrsearch=" ".join(words), gsrlimit=5), _WIKI)
+    for p in sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99)):
+        if fits(p):
+            return p
+    return {}
+
+
+def person_photos(title: str, folder: Path, context: set, most: int = 10, tag: str = "person",
+                  check: bool = False) -> List[Dict]:
+    """Photos of a real person (`title`: their English Wikipedia article, or their name),
+    downloaded as folder/<tag><n>; only photos that surely show them:
+      - their Wikipedia article's own picture;
+      - Commons files that depict them (structured data: P180 = their Wikidata item);
+      - the files of their Commons category (Wikidata P373) with their surname in the title;
+      - a Commons search for their name: the full name in the title AND a `context` word
+        (investor, fund, the story's companies...) in the file's text;
+    never a namesake's ("Peter Lynch (meteorologist)"), a signature, grave, house, or
+    anything _unsafe; portraits before group photos. `check`: see _wiki_page (a scene's
+    other person: no photo rather than a namesake's). [] when there is none (a person
+    with no free photo anywhere, such as Peter Lynch)."""
+    name = re.sub(r"\s*\(.*?\)\s*", " ", title).strip()
     words = _name_words(name)
     if not words:
         return []
     surname = words[-1]
+    page = _wiki_page(title, words, context, check)
+    if check and not page:
+        _log("no Wikipedia article sure to be {}: no photo".format(name))
+        return []
+    title = page.get("title") or title
     found: List[Dict] = []
-    try:   # the article's picture and its Wikidata Commons category (P373)
-        r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=30, params={
-            "action": "query", "format": "json", "titles": story["person"], "redirects": 1,
-            "prop": "pageimages|pageprops", "piprop": "name", "ppprop": "wikibase_item"})
-        page = next(iter((r.json().get("query") or {}).get("pages", {}).values()), {})
-    except (requests.RequestException, ValueError):
-        page = {}
     if page.get("pageimage"):   # not on Commons (a non-free enwiki file) or not free: []
-        found += _commons_files({"titles": "File:" + page["pageimage"]})
-    lead = found[0]["page"] if found else None
-    cats = []
+        found += [dict(c, how="lead") for c in _commons_files({"titles": "File:" + page["pageimage"]})]
     item = (page.get("pageprops") or {}).get("wikibase_item")
+    cats: List[str] = []
     if item:
-        try:
-            r = requests.get("https://www.wikidata.org/w/api.php", headers=UA, timeout=30, params={
-                "action": "wbgetclaims", "format": "json", "entity": item, "property": "P373"})
-            cats = [c["mainsnak"]["datavalue"]["value"] for c in (r.json().get("claims") or {}).get("P373", [])
-                    if (c.get("mainsnak") or {}).get("datavalue")]
-        except (requests.RequestException, ValueError, KeyError):
-            pass
-    for cat in dict.fromkeys(cats + [story["person"], name]):
-        # their own category: the surname in the file's title is enough ("Msc2012 Soros Frank Plitt")
-        found += [dict(c, need=[surname]) for c in _commons_files(
+        found += [dict(c, how="depicts") for c in _commons_files(
+            {"generator": "search", "gsrnamespace": 6, "gsrlimit": 30,
+             "gsrsearch": "haswbstatement:P180={} filetype:bitmap".format(item)})]
+        j = _wm_api({"action": "wbgetclaims", "entity": item, "property": "P373"}, _WIKIDATA)
+        cats = [c["mainsnak"]["datavalue"]["value"] for c in (j.get("claims") or {}).get("P373", [])
+                if (c.get("mainsnak") or {}).get("datavalue")]
+    for cat in cats:     # their own category: the surname in the title is enough ("Msc2012 Soros Frank Plitt")
+        found += [dict(c, how="category", need=[surname]) for c in _commons_files(
             {"generator": "categorymembers", "gcmtitle": "Category:" + cat, "gcmtype": "file", "gcmlimit": 50})]
-    # a search finds namesakes ("Gregory Soros", "Graham's Castle"): the full name in the title
-    found += [dict(c, need=words) for c in _commons_files(
+    # a category named like them but not theirs on Wikidata, and a search, may be a namesake's
+    for cat in dict.fromkeys(c for c in (title, name) if c not in cats):
+        found += [dict(c, how="name", need=words) for c in _commons_files(
+            {"generator": "categorymembers", "gcmtitle": "Category:" + cat, "gcmtype": "file", "gcmlimit": 50})]
+    found += [dict(c, how="name", need=words) for c in _commons_files(
         {"generator": "search", "gsrnamespace": 6, "gsrlimit": 30, "gsrsearch": '"{}" filetype:bitmap'.format(name)})]
+    theirs = {x.lower() for x in [title] + cats}
     pool, seen = [], set()
     for c in found:
         keys = _image_keys(c)      # "X (cropped)" is X again: one of them only
         if keys & seen:
             continue
         seen |= keys
-        if c["page"] != lead and (not all(w in _name_words(c["title"]) for w in c.get("need", words))
-                                  or _NOT_PORTRAIT.search(c["title"]) or _other_person(c["title"], words)):
+        if c["how"] != "lead" and (_NOT_PORTRAIT.search(c["title"]) or _namesake(c.get("cats"), name, theirs)):
+            continue
+        if c.get("need") and (not all(w in _name_words(c["title"]) for w in c["need"])
+                              or _other_person(c["title"], words)):
+            continue
+        if c["how"] == "name" and not context & set(_name_words(c.get("text", ""))):
             continue
         pool.append(c)
     # the article's picture first (the best portrait), then single portraits, then group photos
-    pool.sort(key=lambda c: (c["page"] != lead, bool(_GROUP.search(re.sub(r"\(.*?\)", "", c["title"])))))
+    # (a title without their full name is often a crowd: "Msc2012 Monti Ackermann ... Soros")
+    pool.sort(key=lambda c: (c["how"] != "lead", bool(_GROUP.search(re.sub(r"\(.*?\)", "", c["title"]))),
+                             not all(w in _name_words(c["title"]) for w in words)))
     out = []
     for n, c in enumerate(pool):
         if len(out) >= most:
             break
-        path = folder / "person{}".format(n)
+        path = folder / "{}{}".format(tag, n)
         if not _download(c["url"], path):
             continue
         digest = hashlib.sha1(path.read_bytes()).hexdigest()
         if any(p["digest"] == digest for p in out):
             continue
-        out.append(dict(c, path=path, digest=digest, person=True))
+        out.append(dict(c, path=path, digest=digest))
     _log("photos of {}: {} (of {} candidates)".format(name, len(out), len(pool)))
     return out
 
 
+def person_pictures(story: Optional[Dict], folder: Path, most: int = 10) -> List[Dict]:
+    """Photos of the story's person (its "person": their English Wikipedia article), as
+    person_photos finds them; [] for a story without "person"."""
+    if not (story or {}).get("person"):
+        return []
+    return [dict(p, person=True) for p in person_photos(story["person"], folder, _context(story), most)]
+
+
+_SILHOUETTE = ('<svg viewBox="0 0 100 100"><circle cx="50" cy="37" r="18" fill="#c6d3f5"/>'
+               '<path d="M12 108c1-30 17-46 38-46s37 16 38 46z" fill="#c6d3f5"/></svg>')
+
+
+def person_card(story: Dict, folder: Path) -> Optional[Dict]:
+    """For a person with no free photo anywhere (Peter Lynch): a card with their name and
+    what they are known for, shown where their photo would be (the video's first picture);
+    no credit, never the thumbnail. None for a story without "person"."""
+    en = _person_name(story)
+    if not en:
+        return None
+    th, _, role = (story.get("name_th") or "").partition(":")
+    page = _page('<div class="w"><div class="ph">{}</div><div class="n">{}</div><div class="e">{}</div>'
+                 '<div class="r">{}</div></div>'.format(_SILHOUETTE, html.escape(th.strip() or en),
+                                                         html.escape(en if th.strip() else ""),
+                                                         html.escape(role.strip())),
+                 "body{" + _GRADIENT + "}.w{position:absolute;left:0;right:0;top:120px;display:flex;"
+                 "flex-direction:column;align-items:center;text-align:center;padding:0 240px}"
+                 ".ph{width:260px;height:260px;border-radius:50%;border:8px solid #ffd43b;overflow:hidden;"
+                 "background:rgba(255,255,255,.08);box-shadow:0 0 80px rgba(255,212,59,.25)}"
+                 ".ph svg{width:100%;height:100%;display:block}"
+                 ".n{font-size:96px;font-weight:700;margin-top:30px;line-height:1.2}"
+                 ".e{font-size:44px;font-weight:500;color:#ffd43b;margin-top:4px;letter-spacing:1px}"
+                 ".r{font-size:38px;color:#c6d3f5;margin-top:18px;line-height:1.4}")
+    png = folder / "person_card.png"
+    try:
+        _shoot((page, png, W, H, SCALE, False))
+    except (subprocess.SubprocessError, OSError) as exc:
+        _log("no card for {}: {}".format(en, type(exc).__name__))
+        return None
+    return {"path": png, "aspect": W / H, "url": "", "page": "", "title": en, "author": "", "license": "",
+            "source": "", "card": True, "person": True, "digest": hashlib.sha1(png.read_bytes()).hexdigest()}
+
+
 def _about_person(s: Dict, story: Dict) -> bool:
-    """The scene talks about the story's person: their Thai surname in the narration, or
-    their English surname in its picture phrases."""
+    """The scene talks about the story's person: the AI named them as its "person", their
+    Thai surname is in the narration, or their English surname in its picture phrases."""
     en = _name_words(_person_name(story))
     th = (story.get("name_th") or "").split(":")[0].split()
-    return bool((th and th[-1] in s["say"]) or
+    who = _name_words(re.sub(r"\(.*?\)", " ", s.get("person") or ""))
+    return bool((en and who and who[-1] == en[-1]) or (th and th[-1] in s["say"]) or
                 (en and en[-1] in _name_words("{} {}".format(s.get("image") or "", s.get("image_alt") or ""))))
+
+
+VET_PROMPT = """You check the pictures of a family-friendly Thai YouTube documentary about investing
+({about}); this video: {name_en}.
+Each picture below follows a line with its number and the phrase it was found for (what the
+scene talks about). For each picture answer "ok": false when it shows ANY of these:
+- nudity or partial nudity (paintings and statues too), sexual or suggestive content, people
+  in underwear or swimwear;
+- violence, blood, injury, death, dead bodies, graves, weapons, war, disasters, accidents,
+  hate symbols, drugs, alcohol;
+- anything gloomy, sad, scary, disgusting or shocking;
+- graffiti, murals, street art, political or propaganda art, kissing, tattoos, protests;
+- something that does not show what its phrase names and is no plain money or business
+  picture either (a random street, car, landscape, animal, toy, meme or band).
+Otherwise "ok": true. When unsure, answer false.
+Answer only with JSON: {{"pictures": [{{"i": 0, "ok": true, "why": "a few English words"}}]}}"""
+
+
+def _small_jpeg(path: Path) -> Optional[str]:
+    """The picture at most 512 px, as base64 JPEG (a light request), or None."""
+    from PIL import Image
+    try:
+        im = Image.open(path).convert("RGB")
+        im.thumbnail((512, 512))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=70)
+    except (OSError, ValueError):
+        return None
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def vet_pictures(items: List[Tuple[Dict, str]], story: Optional[Dict]) -> Dict[int, Optional[bool]]:
+    """{id(pic): ok} for each (picture, its phrase): Gemini looks at the pictures, 12 a
+    request, and turns down nudity (in art too), violence, death, gloom and pictures off the
+    subject, which no title or tag filter catches (Commons' "Bathers" is a nude painting).
+    None: not looked at (no answer from Gemini); the word filter (_unsafe) still applied."""
+    out: Dict[int, Optional[bool]] = {}
+    for at in range(0, len(items), 12):
+        batch, parts = items[at:at + 12], []
+        for n, (pic, phrase) in enumerate(batch):
+            data = _small_jpeg(pic["path"])
+            if data is None:
+                out[id(pic)] = False
+                continue
+            parts += [{"text": "Picture {}: {}".format(n, phrase or pic.get("title") or "-")},
+                      {"inline_data": {"mime_type": "image/jpeg", "data": data}}]
+        if not parts:
+            continue
+        prompt = VET_PROMPT.format(about=ABOUT, name_en=(story or {}).get("name_en", ""))
+        raw, _ = _gemini(prompt, parts, temperature=0.1)
+        if not (raw or {}).get("pictures"):     # every model busy: once more, a minute later
+            time.sleep(60)
+            raw, _ = _gemini(prompt, parts, temperature=0.1)
+        answers = {}
+        for x in (raw or {}).get("pictures") or []:
+            try:
+                answers[int(x["i"])] = (x.get("ok") is not False, str(x.get("why") or ""))
+            except (KeyError, TypeError, ValueError):
+                continue
+        if not answers:
+            _log("pictures not looked at (no answer from Gemini): {} kept".format(len(batch)))
+        for n, (pic, phrase) in enumerate(batch):
+            if id(pic) in out:
+                continue
+            ok, why = answers.get(n, (None, ""))
+            out[id(pic)] = ok
+            if not ok:
+                _log("picture turned down ({}): {} [{}]".format(why[:60], (pic.get("title") or "")[:60], phrase[:40]))
+    return out
 
 
 def pictures(scenes: List[Dict], folder: Path, story: Optional[Dict] = None) -> List[Dict]:
@@ -1216,34 +1493,61 @@ def pictures(scenes: List[Dict], folder: Path, story: Optional[Dict] = None) -> 
     A story about a person (its "person"): their photos (person_pictures) open the video
     and go on every scene that talks about them, and on any scene that has gone 4 scenes
     without them; a scene whose own phrases find nothing shows them again instead of a
-    broad money photo. Returns the person's photos ([] for other stories)."""
+    broad money photo. A person with no free photo anywhere: their name card (person_card)
+    opens the video instead. A scene about another real person (its "person"): their photo
+    when one surely shows them (person_photos). A phrase with a person's surname is never
+    searched (it finds namesakes). Returns the story person's photos ([] for other stories)."""
     subject = re.split(r"[:(]", story["name_en"])[0].strip() if story else ""
     own = person_pictures(story, folder) if story else []
+    card = person_card(story, folder) if story and story.get("person") and not own else None
+    faces = own or ([card] if card else [])     # what shows the story's person
+    context = _context(story)
     extra = ([subject] if subject else []) + ([] if own else _FALLBACK_QUERIES)
-    used, cache, got, uses = set(), {}, [], {}
-    for p in own:
+    skip = set(_name_words(_person_name(story or {}))[-1:])
+    used, cache, got, uses, others = set(), {}, [], {}, {}
+    for p in faces:
         used |= _image_keys(p) | {p["digest"]}
-    fresh = list(own)                       # the person's photos not shown yet
+    fresh = list(faces)                     # the person's photos not shown yet
     prev, found, reused, since = None, 0, 0, 0
 
     def least_used(pics):
         return min((p for p in pics if p is not prev), key=lambda p: uses.get(id(p), 0), default=pics[0])
+
+    def other_photo(name: str) -> Optional[Dict]:
+        """A photo of another real person, not shown before; their photos are looked up once."""
+        words = _name_words(re.sub(r"\(.*?\)", " ", name))
+        if not words:
+            return None
+        skip.add(words[-1])
+        key = " ".join(words)
+        if key not in others:      # at most 8 other people a video (each lookup is ~6 requests)
+            others[key] = person_photos(name, folder, context, most=3, tag="who{}_".format(len(others)),
+                                        check=True) if len(others) < 8 else []
+        while others[key]:
+            p = others[key].pop(0)
+            if _image_keys(p) & used or p["digest"] in used:
+                continue
+            used.update(_image_keys(p) | {p["digest"]})
+            return dict(p, who=name)
+        return None
+
     for i, s in enumerate(scenes):
         if s["type"] != "say":
             continue
+        about = bool(story) and _about_person(s, story)
         pic = None
-        if own and (prev is None or _about_person(s, story) or since >= 4):
+        if faces and (prev is None or about or since >= 4):
             pic = fresh.pop(0) if fresh else None
+        if pic is None and s.get("person") and not about:
+            pic = other_photo(s["person"])
         if pic is None:
-            pic = find_image(s, used, folder / "img{}".format(i), extra, cache)
+            pic = find_image(s, used, folder / "img{}".format(i), extra, cache, skip)
             if pic:
                 found += 1
                 got.append(pic)
-                if own and all(w in _name_words(pic.get("title") or "") for w in _name_words(_person_name(story))):
-                    pic["person"] = True     # a photo of them found by the scene's own phrase
-        if pic is None and any(p is not prev for p in own):   # nothing for this scene: the person again
+        if pic is None and any(p is not prev for p in faces):   # nothing for this scene: the person again
             reused += 1
-            pic = least_used(own)
+            pic = least_used(faces)
         if pic is None and got:
             reused += 1
             pic = least_used(got)
@@ -1251,11 +1555,55 @@ def pictures(scenes: List[Dict], folder: Path, story: Optional[Dict] = None) -> 
             uses[id(pic)] = uses.get(id(pic), 0) + 1
         since = 0 if pic and pic.get("person") else since + 1
         s["pic"] = prev = pic
+    # Gemini looks at the searched pictures (the people's verified photos and the card need no
+    # look): one turned down is replaced by a new search's picture, looked at in turn; one
+    # turned down again, by a picture already passed
+    checked: Dict[int, Optional[bool]] = {}
+    turned = 0
+    for rnd in range(2):
+        todo: Dict[int, Tuple[Dict, str]] = {}
+        for s in scenes:
+            p = s.get("pic")
+            if s["type"] == "say" and p and not p.get("person") and not p.get("who") and id(p) not in checked:
+                todo.setdefault(id(p), (p, s.get("image") or s.get("image_alt") or ""))
+        if not todo:
+            break
+        # not looked at (Gemini busy): the first pictures are kept, a replacement is not (a
+        # picture already passed takes its place)
+        checked.update({k: ((rnd == 0) if ok is None else ok)
+                        for k, ok in vet_pictures(list(todo.values()), story).items()})
+        bad = {k for k, ok in checked.items() if not ok}
+        if not any(id(s.get("pic")) in bad for s in scenes if s.get("pic")):
+            break
+        passed = [p for p in got if checked.get(id(p))] + faces
+        prev = None
+        for i, s in enumerate(scenes):
+            if s["type"] != "say":
+                continue
+            if s.get("pic") and id(s["pic"]) in bad:
+                turned += 1
+                new = find_image(s, used, folder / "img{}_{}".format(i, rnd + 1), extra, cache, skip) \
+                    if rnd == 0 else None
+                if new:
+                    got.append(new)
+                else:
+                    shown_n = {}
+                    for x in scenes:
+                        if x.get("pic"):
+                            shown_n[id(x["pic"])] = shown_n.get(id(x["pic"]), 0) + 1
+                    new = min((p for p in passed if p is not prev), key=lambda p: shown_n.get(id(p), 0),
+                              default=None)
+                s["pic"] = new
+            prev = s.get("pic")
+    if turned:
+        _log("pictures: {} turned down by the look and replaced".format(turned))
     n = sum(1 for s in scenes if s["type"] == "say")
     shown = sum(1 for s in scenes if s["type"] == "say" and (s.get("pic") or {}).get("person"))
-    _log("pictures: {} new for {} scenes{}{}".format(
+    who = sorted({s["pic"]["who"] for s in scenes if (s.get("pic") or {}).get("who")})
+    _log("pictures: {} new for {} scenes{}{}{}".format(
         found, n, ", {} reused (no new picture anywhere)".format(reused) if reused else "",
-        ", {} of them show {}".format(shown, _person_name(story)) if own else ""))
+        ", {} of them show {}{}".format(shown, _person_name(story), " (name card: no free photo)" if card else "")
+        if faces else "", ", photos of {}".format(", ".join(who)) if who else ""))
     return own
 
 
@@ -1576,7 +1924,7 @@ def chunks(say: str, most: int = 90) -> List[str]:
 
 
 def credit_line(pic: Optional[Dict]) -> str:
-    if not pic:
+    if not pic or pic.get("card"):     # the person's name card is drawn here: no credit
         return ""
     # "ขอบคุณภาพจาก <creator> / <site>", the only credit (none in the description); a
     # Creative Commons BY / BY-SA picture also names its license, as that license requires
@@ -2078,10 +2426,12 @@ def make(story: Dict, out: Path, max_scenes: int = 0, teaser: bool = True,
             short = out.with_name(out.stem + "_teaser.mp4")
             short_len = make_teaser(scenes, data, folder, short, story["name_th"], max(1, round(seconds / 60)))
         thumb = out.with_suffix(".jpg")
-        # a story about a person: their best portrait (the Threads post shows the thumbnail too)
+        # a story about a person: their best portrait (the Threads post shows the thumbnail too);
+        # never their name card (the thumbnail has its own big title)
+        pics = [s["pic"] for s in scenes if s.get("pic") and not s["pic"].get("card")]
         pic = (own[0] if own else None) \
-            or next((s["pic"] for s in scenes if s.get("pic") and 1.3 <= s["pic"].get("aspect", 0) <= 2.2), None) \
-            or next((s["pic"] for s in scenes if s.get("pic")), None)
+            or next((p for p in pics if 1.3 <= p.get("aspect", 0) <= 2.2), None) \
+            or next(iter(pics), None)
         year = re.search(r"\d{4}", story["name_th"] + story["name_en"])
         png = folder / "thumb.png"
         _shoot((thumbnail_page(pic, _clean(raw.get("thumb")) or story["name_th"], data,
