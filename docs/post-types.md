@@ -61,6 +61,7 @@ thumbnail (*link*).
 | [Investor quote](#investor-quote) | Wed, Sat 11:45 | FB + Threads | 🎬 | | `quote_post.yml` | `jobs/quote_post.py` |
 | [Investing concept](#investing-concept) | Thu 11:45 | FB + Threads | 🎬 | 📺 | `concept_post.yml` | `jobs/concept_post.py` |
 | [Weekly recap video](#weekly-recap-video) | Sun 12:15 | Threads only (link) | 🎬 | 📺 | `weekly_video.yml` | `jobs/weekly_video.py` |
+| [S&P 500 52-week movers](#sp-500-52-week-movers) | Sat 14:00 (once per week) | FB + Threads + IG | 🎬 | | `movers_52w_post.yml` | `jobs/movers_52w_post.py`, `jobs/movers_52w_video.py` |
 | [Topic of the day](#topic-of-the-day) | Daily 16:00 | FB + Threads | 🎬 | | `topic_post.yml` | `jobs/topic_post.py` |
 | [SET movers](#set-movers) | Mon–Fri 17:10 (once per SET session) | FB + Threads | 🎬 | | `set_movers_post.yml` | `jobs/set_movers_post.py` |
 | [Asia + Europe news](#asia--europe-news) | Daily 17:30 | FB + Threads | 📱 | | `asia_post.yml` | `jobs/fb_post.py --region asia`, `jobs/news_video.py --region asia` |
@@ -174,6 +175,26 @@ Bloomberg, CNBC and others), skipping topics posted recently.
   off. When the post was already up (or with the workflow's `video_only` input: no new post), the
   video is made from `data/movers.json` and the reasons are asked for again. Each session's video
   goes up once (a mark in Upstash Redis).
+
+### S&P 500 52-week movers
+**Saturday 14:00, one post per week. 🎬** The 5 S&P 500 stocks that rose the most and the 5 that
+fell the most over 52 weeks: Friday's close vs the close 52 weeks before.
+- **Source:** the daily closes of every S&P 500 stock (the performance dataset the 05:00 run
+  stores in Upstash Redis; Yahoo when Redis has none or it is stale), names and sectors from
+  `data/screener.json`, plus each stock's most relevant headlines of the past year from Google News.
+  Stocks listed less than 52 weeks ago are left out.
+- **Content:** the same template as the daily movers post: each stock's 52-week change, its
+  close and 52-week range (low – high of the daily closes), how far it is from the high and the
+  low, and a one-line reason taken only from its headlines. The card shows both sides. Posted to
+  Facebook and Threads, and to Instagram as the card with the post as its caption.
+- **Video** (`jobs/movers_52w_video.py`): the hook, the gainers and the losers (each with its
+  card) and what the year's moves show, using the post's numbers and reasons. A Facebook Reel and
+  Story, TikTok, a YouTube Short and an Instagram Reel and Story (`MOVERS_52W_VIDEO_DESTINATIONS`,
+  default `reel,story,tiktok,youtube,ig_reel,ig_story`). One Gemini request for the script, 5 Gemini TTS requests.
+- **Settings:** `MOVERS_52W_TOP` (5), `MOVERS_52W_SERIES`, `MOVERS_52W_TAGS`,
+  `MOVERS_52W_THREADS_TOPIC`, `MOVERS_52W_VIDEO_DESTINATIONS`.
+- Not posted when the prices were saved before the US close or are more than 5 days old. The
+  date line is the latest session's date, so a rerun the same week skips what is already up.
 
 ### SET movers
 **Mon–Fri 17:10, one post per SET session. 🎬** The top 5 gainers and top 5 losers of the SET

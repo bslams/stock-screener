@@ -40,6 +40,7 @@ Every video has a Gemini TTS voice-over.
 | 11:45       | Thu                 | Investing concept of the week | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `concept_post.yml`    |
 | 11:45       | Thu                 | Investing concept, long video ⁹ | ✅  | ✅       | ✅   |       | ✅     | ✅      | `concept_post.yml`    |
 | 12:15       | Sun                 | Weekly recap video ⁷          | ✅  | ✅       | ✅   |       | ✅     | ✅      | `weekly_video.yml`    |
+| 14:00       | Sat                 | S&P 500 52-week gainers / losers ¹⁶ | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `movers_52w_post.yml` |
 | 16:00       | Every day           | Topic of the day (news story) | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `topic_post.yml`      |
 | 17:00       | Mon–Fri ³           | SET top gainers / losers      | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `set_movers_post.yml` |
 | 17:30       | Every day           | Asia + Europe news ¹⁴         | ✅  | ✅       |      |       | ✅     | ✅      | `asia_post.yml`       |
@@ -105,6 +106,13 @@ Every video has a Gemini TTS voice-over.
     markets closed as a short video (`jobs/tonight_video.py`), to TikTok and YouTube Shorts only
     (no Reel, Story or Instagram). Set `TONIGHT_VIDEO_DESTINATIONS` to change where it goes, or
     `TONIGHT_VIDEO=off` to turn it off.
+16. **S&P 500 52-week movers:** the 5 stocks that rose and the 5 that fell the most over 52
+    weeks (Friday's close vs the close 52 weeks before), each with its 52-week high / low
+    (`jobs/movers_52w_post.py`, also on Instagram), then the video (`jobs/movers_52w_video.py`,
+    also as an Instagram Reel and Story). Once per week, on Saturday: the same Friday session as
+    the 08:30 daily movers post, but over 52 weeks.
+    Schedule: `scripts/qstash_movers_52w_schedule.ps1`. Set `MOVERS_52W_VIDEO_DESTINATIONS`
+    to change where the video goes.
 
 ## Week at a glance
 
@@ -118,6 +126,7 @@ Every video has a Gemini TTS voice-over.
 | 11:30       | Investor story 🎬 | – | Company story 🎬 | – | – | Crash story 🎬 | – |
 | 11:45       | – | House view 🎬 | Quote 🎬 | Concept 🎬 + long 📺 | House view 🎬 (+ roundup 📺 monthly) | Quote 🎬 | – |
 | 12:15       | – | – | – | – | – | – | Weekly recap 🎬 |
+| 14:00       | – | – | – | – | – | 52-week movers 🎬 | – |
 | 16:00       | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 |
 | 17:30       | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ |
 | 19:00       | Tonight 📱▶ | Tonight 📱▶ | Tonight 📱▶ | Tonight 📱▶ | Tonight 📱▶ | – | Week ahead 🎬 |
@@ -157,7 +166,7 @@ Uploads per quota day (winter; defaults, so no long-video teasers):
 | Wed | Topic Tue, SET movers Tue, Asia news Tue, Tonight Tue, News, Market, Movers, Earnings, Thai news, Company story + Short, Quote | 12 |
 | Thu | Topic Wed, SET movers Wed, Asia news Wed, Tonight Wed, News, Market, Movers, Earnings, Thai news, Concept, Concept long | 11 |
 | Fri | Topic Thu, SET movers Thu, Asia news Thu, Tonight Thu, News, Market, Movers, Earnings, Thai news, House view (+ roundup monthly) | 10-11 |
-| Sat | Topic Fri, SET movers Fri, Asia news Fri, Tonight Fri, News, Market weekly, Movers, Crash story + Short, Quote | 11 |
+| Sat | Topic Fri, SET movers Fri, Asia news Fri, Tonight Fri, News, Market weekly, Movers, Crash story + Short, Quote, 52-week movers | 12 |
 | Sun | Topic Sat, Asia news Sat, News, Proof, Proof long, Weekly recap | 6 |
 
 House view only posts when a firm has a new outlook, and SET movers and Thai news only on SET
@@ -185,8 +194,12 @@ give 80.
 | Wed | Topic Tue (6), SET movers Tue (5), Asia news Tue (5), Tonight Tue (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), Quote (6) | 55 |
 | Thu | Topic Wed (6), SET movers Wed (5), Asia news Wed (5), Tonight Wed (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), Concept (up to 6) | 55 |
 | Fri | Topic Thu (6), SET movers Thu (5), Asia news Thu (5), Tonight Thu (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), House view (up to 7) | 56 |
-| Sat | Topic Fri (6), SET movers Fri (5), Asia news Fri (5), Tonight Fri (5), News (5), Market weekly (7), Movers (5), Quote (6) | 44 |
+| Sat | Topic Fri (6), SET movers Fri (5), Asia news Fri (5), Tonight Fri (5), News (5), Market weekly (7), Movers (5), Quote (6), 52-week movers (5) † | 49 |
 | Sun | Topic Sat (6), Asia news Sat (5), News (5), Proof (6) | 22 |
+
+† The 52-week movers video (Saturday 14:00) runs just before the 15:00 winter reset, so it counts
+toward Saturday's quota day. In summer the reset is at 14:00, so it may count toward Sunday's
+(then Sat 44, Sun 27).
 
 Earnings is only the day's first preview video, and House view only runs on days a firm has
 a new outlook. SET movers (17:10, after the reset, so it counts toward the next day) and Thai

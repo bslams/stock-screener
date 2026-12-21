@@ -141,10 +141,13 @@ _NO_REASON = re.compile(
     r"(?: \S+)?(?: today| on \w+day)?\s*$", re.I)
 
 
-def _headlines(sym: str, name: str, since: datetime, most: int = 4) -> List[Dict]:
-    """Recent headlines about the company (Google News search), newest first."""
+def _headlines(sym: str, name: str, since: datetime, most: int = 4, when: str = "3d",
+               newest: bool = True) -> List[Dict]:
+    """Recent headlines about the company (Google News search, the last `when`), newest
+    first. `newest=False`: the `most` most relevant (Google's order) rather than the newest,
+    for a longer window (jobs/movers_52w_post.py: a year)."""
     from . import news
-    q = '"{}" (stock OR shares OR {}) when:3d'.format(name, sym)
+    q = '"{}" (stock OR shares OR {}) when:{}'.format(name, sym, when)
     url = "https://news.google.com/rss/search?" + urlencode(
         {"q": q, "hl": "en-US", "gl": "US", "ceid": "US:en"})
     out, seen = [], set()
@@ -156,6 +159,8 @@ def _headlines(sym: str, name: str, since: datetime, most: int = 4) -> List[Dict
             continue
         seen.add(title.lower())
         out.append({"title": title, "time": dt, "publisher": (e.get("source") or {}).get("title") or ""})
+    if not newest:
+        out = out[:most]
     out.sort(key=lambda h: h["time"] or since, reverse=True)
     return out[:most]
 
@@ -175,12 +180,21 @@ def _allowed(rows: List[Dict]) -> set:
     return out
 
 
+def _row_line(r: Dict, sector: str) -> str:
+    """A stock's line in the AI prompt (1-day movers)."""
+    return "### {} | {} | sector: {} | 1 day: {} | 1 week: {} | YTD: {}".format(
+        r["symbol"], r["name"], sector or "-", _pct(r.get("change_pct")),
+        _pct(r.get("wow_pct")), _pct(r.get("ytd_pct")))
+
+
 def _ask_ai(groups, as_of: date, prompt_text: str = MOVERS_PROMPT, sectors: Optional[Dict[str, str]] = None,
-            who: str = "movers_post"):
+            who: str = "movers_post", row_line=None, allowed: Optional[set] = None):
     """The AI's pieces ({"hook", "subhook", "why": {symbol: text}, ...}) or None.
     `prompt_text` / `sectors` / `who`: another market's prompt, sector names and log name
-    (jobs/set_movers_post.py)."""
+    (jobs/set_movers_post.py); `row_line(row, sector)` / `allowed`: another period's stock
+    line and the numbers the texts may use (jobs/movers_52w_post.py)."""
     sectors = _SECTOR_TH if sectors is None else sectors
+    row_line = row_line or _row_line
     key = config.GEMINI_API_KEY
     if not key:
         print("[{}] GEMINI_API_KEY not set; numbers only".format(who))
@@ -189,9 +203,7 @@ def _ask_ai(groups, as_of: date, prompt_text: str = MOVERS_PROMPT, sectors: Opti
     for title, rows in groups:
         parts.append(title.upper() + ":")
         for r in rows:
-            parts.append("### {} | {} | sector: {} | 1 day: {} | 1 week: {} | YTD: {}".format(
-                r["symbol"], r["name"], sectors.get(r["sector"], r["sector"]) or "-", _pct(r.get("change_pct")),
-                _pct(r.get("wow_pct")), _pct(r.get("ytd_pct"))))
+            parts.append(row_line(r, sectors.get(r["sector"], r["sector"])))
             parts += ["- [{}{}] {}".format(h["time"].strftime("%b %d %H:%M UTC") if h["time"] else "no date",
                                            ", " + h["publisher"] if h["publisher"] else "", h["title"])
                       for h in r["headlines"]] or ["(no headlines found)"]
@@ -200,7 +212,7 @@ def _ask_ai(groups, as_of: date, prompt_text: str = MOVERS_PROMPT, sectors: Opti
         date=as_of.strftime("%A %d %B %Y"), lang=config.AI_SOCIAL_LANG,
         icons=", ".join(ai._ICONS), stocks="\n".join(parts))
     rows = [r for _, g in groups for r in g]
-    allowed = _allowed(rows)
+    allowed = _allowed(rows) if allowed is None else allowed
     for attempt in (1, 2):
         out, model = ai._ask(key, prompt)
         raw = ai._social_in_lang(key, model, out.get("social", out)) if isinstance(out, dict) else None

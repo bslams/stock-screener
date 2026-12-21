@@ -253,6 +253,18 @@ MOVERS_THREADS_TOPIC = _get("MOVERS_THREADS_TOPIC", "หุ้นอเมริ
 # The movers as a short video (jobs/movers_video.py): TikTok and YouTube Shorts only
 # (comma-separated; each skipped while its settings are empty). 5 TTS requests.
 MOVERS_VIDEO_DESTINATIONS = _get("MOVERS_VIDEO_DESTINATIONS", "tiktok,youtube")
+# Weekly 52-week movers post and video (jobs/movers_52w_post.py, jobs/movers_52w_video.py;
+# .github/workflows/movers_52w_post.yml, Saturday 14:00 Thai time via QStash): the S&P 500 stocks
+# that rose / fell the most over 52 weeks (latest close vs the close 52 weeks before), with each
+# one's 52-week high / low and a reason from its headlines of the year, then a short video.
+MOVERS_52W_TOP = _get_int("MOVERS_52W_TOP", 5)  # gainers and losers each (max 10)
+MOVERS_52W_SERIES = _get("MOVERS_52W_SERIES", "หุ้นเด่นรอบ 52 สัปดาห์ S&P 500")  # "S&P 500 standouts over 52 weeks"
+MOVERS_52W_TAGS = _get("MOVERS_52W_TAGS", "#หุ้นอเมริกา #หุ้นUS #SP500 #USStocks #52WeekHigh #Investment")
+MOVERS_52W_THREADS_TOPIC = _get("MOVERS_52W_THREADS_TOPIC", "หุ้นอเมริกา")  # Thai for "US stocks"
+# where the video goes (comma list of jobs/video_post.py's destinations / platforms: Facebook Reel
+# and Story, TikTok, YouTube Short, Instagram Reel and Story; each skipped while its settings are
+# empty). 5 TTS requests. The post goes to Facebook, Threads and Instagram (POST_PLATFORMS).
+MOVERS_52W_VIDEO_DESTINATIONS = _get("MOVERS_52W_VIDEO_DESTINATIONS", "reel,story,tiktok,youtube,ig_reel,ig_story")
 # Daily SET movers post and video (jobs/set_movers_post.py, jobs/set_movers_video.py;
 # .github/workflows/set_movers_post.yml, Mon-Fri 17:10 Thai time via QStash): the SET's top
 # gainers / losers of the day (Yahoo's screener, after the 16:30 close), with a reason from
