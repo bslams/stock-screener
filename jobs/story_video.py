@@ -493,10 +493,31 @@ real person the scene is mainly about, as their English Wikipedia article is tit
 1950s"), never just a surname."""
 
 
-def _gemini(prompt: str, parts: Optional[List[Dict]] = None,
-            temperature: float = 0.8) -> Tuple[Optional[Dict], Optional[str]]:
+def _as_dict(got, rows: Optional[str] = None) -> Dict:
+    """Gemini's JSON answer as the object the prompt asked for. The small models sometimes
+    leave the object out and answer with its list alone ([{...}, {...}] for {"scenes": [...]}),
+    or put the object in a list ([{"scenes": [...]}]). `rows`: the name of that list, when the
+    answer is only a list. Raises ValueError when the answer can't be read as the object."""
+    if isinstance(got, list):
+        if rows:
+            if got and all(isinstance(x, dict) and isinstance(x.get(rows), list) for x in got):
+                got = {rows: [y for x in got for y in x[rows]]}
+            else:
+                got = {rows: got}
+        elif len(got) == 1:
+            got = got[0]
+    if not isinstance(got, dict):
+        raise ValueError("not a JSON object")
+    if rows and not isinstance(got.get(rows) or [], list):
+        raise ValueError("{} is not a list".format(rows))
+    return got
+
+
+def _gemini(prompt: str, parts: Optional[List[Dict]] = None, temperature: float = 0.8,
+            rows: Optional[str] = None) -> Tuple[Optional[Dict], Optional[str]]:
     """(JSON answer, model) of the first model that answers, else (None, None); `parts`:
-    more of the request after the prompt (pictures, for vet_pictures)."""
+    more of the request after the prompt (pictures, for vet_pictures); `rows`: the answer's
+    one list, for a prompt that asks for {rows: [...]} (see _as_dict)."""
     key = config.GEMINI_API_KEY
     if not key:
         _log("GEMINI_API_KEY not set")
@@ -513,7 +534,7 @@ def _gemini(prompt: str, parts: Optional[List[Dict]] = None,
                 cand = (r.json().get("candidates") or [{}])[0]
                 text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
                 text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-                return json.loads(text), model
+                return _as_dict(json.loads(text), rows), model
             except RuntimeError as exc:
                 _log("Gemini error ({}): {}".format(model, exc))
                 if str(exc).startswith(("HTTP 429", "HTTP 500", "HTTP 503")) and attempt == 0:
@@ -535,7 +556,8 @@ def _clean(s) -> str:
 
 
 def _script_letters(raw: Dict) -> int:
-    return sum(_letters(sc.get("say")) for ch in raw.get("chapters") or [] for sc in ch.get("scenes") or [])
+    return sum(_letters(_clean(sc.get("say"))) for ch in raw.get("chapters") or [] if isinstance(ch, dict)
+               for sc in ch.get("scenes") or [] if isinstance(sc, dict))
 
 
 def write_script(story: Dict, data: Optional[Dict]) -> Optional[Dict]:
@@ -599,7 +621,7 @@ def repair_numbers(says: List[str], story: Dict, data: Optional[Dict], allowed: 
     raw, _ = _gemini(REPAIR_PROMPT.format(spacing="with a space between phrases" if spaced else
                                           "written as normal Thai text (no extra spaces between words)",
                                           facts="\n".join("- " + f for f in story["facts"]),
-                                          data=data_lines(data), scenes=json.dumps(bad, ensure_ascii=False)))
+                                          data=data_lines(data), scenes=json.dumps(bad, ensure_ascii=False)), rows="scenes")
     out = list(says)
     for x in (raw or {}).get("scenes") or []:
         try:
@@ -785,7 +807,7 @@ def expand(scenes: List[Dict], story: Dict, data: Optional[Dict], short: float) 
         name_en=story["name_en"], name_th=story["name_th"], short=int(round(short)), n=n,
         facts="\n".join("- " + f for f in story["facts"]), data=data_lines(data), pictures=PICTURES_RULE,
         scenes=json.dumps([{"n": k, "chapter": s["heading"], "say": s["say"]} for k, (_, s) in enumerate(told)],
-                          ensure_ascii=False, indent=0)))
+                          ensure_ascii=False, indent=0)), rows="scenes")
     new = []
     for x in (raw or {}).get("scenes") or []:
         try:
@@ -1550,10 +1572,10 @@ def vet_pictures(items: List[Tuple[Dict, str]], story: Optional[Dict]) -> Dict[i
         if not parts:
             continue
         prompt = VET_PROMPT.format(about=ABOUT, name_en=(story or {}).get("name_en", ""))
-        raw, _ = _gemini(prompt, parts, temperature=0.1)
+        raw, _ = _gemini(prompt, parts, temperature=0.1, rows="pictures")
         if not (raw or {}).get("pictures"):     # every model busy: once more, a minute later
             time.sleep(60)
-            raw, _ = _gemini(prompt, parts, temperature=0.1)
+            raw, _ = _gemini(prompt, parts, temperature=0.1, rows="pictures")
         answers = {}
         for x in (raw or {}).get("pictures") or []:
             try:
