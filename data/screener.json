@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25 22:07 UTC",
+  "generated_at": "2026-12-26 22:06 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -6161,7 +6161,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.0134,
+          "current": 22.183,
           "avg5": 16.6521
         },
         "pbv": {
@@ -10255,7 +10255,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.2664,
+          "current": 22.1134,
           "avg5": 20.4938
         },
         "pbv": {
@@ -10650,7 +10650,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.4765,
+          "current": 20.8601,
           "avg5": 26.0454
         },
         "pbv": {
@@ -13412,7 +13412,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.7726,
+          "current": 31.8403,
           "avg5": 40.5816
         },
         "pbv": {
@@ -16442,7 +16442,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 7.8525,
+          "current": 7.8082,
           "avg5": 8.8982
         },
         "pbv": {
@@ -17450,7 +17450,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.0805,
+          "current": 23.5464,
           "avg5": 13.8462
         },
         "pbv": {
@@ -17845,7 +17845,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.1978,
+          "current": 11.2609,
           "avg5": 12.3929
         },
         "pbv": {
@@ -28306,7 +28306,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.5758,
+          "current": 25.8851,
           "avg5": 19.4666
         },
         "pbv": {
@@ -29699,7 +29699,7 @@
       }
     }
   ],
-  "previous_generated_at": "2026-12-24 22:08 UTC",
+  "previous_generated_at": "2026-12-25 22:07 UTC",
   "previous_matches": [
     "AIG",
     "SKYD",

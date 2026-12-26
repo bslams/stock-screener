@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25 22:10 UTC",
+  "generated_at": "2026-12-26 22:09 UTC",
   "markets": [
     {
       "key": "th",
@@ -34,7 +34,7 @@
         "pb": 1.49,
         "div_yield": 3.79,
         "source": "THD",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -67,7 +67,7 @@
         "pb": 2.48,
         "div_yield": 1.3,
         "source": "1321.T",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -100,7 +100,7 @@
         "pb": 1.4,
         "div_yield": 1.4,
         "source": "EWY",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -133,7 +133,7 @@
         "pb": 6.7,
         "div_yield": 1.65,
         "source": "0050.TW",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -166,7 +166,7 @@
         "pb": 3.22,
         "div_yield": null,
         "source": "INDA",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -199,7 +199,7 @@
         "pb": 2.31,
         "div_yield": null,
         "source": "E1VFVN30.VN",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -232,7 +232,7 @@
         "pb": 1.22,
         "div_yield": 3.78,
         "source": "EIDO",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -265,7 +265,7 @@
         "pb": 1.49,
         "div_yield": 3.77,
         "source": "EWM",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -298,7 +298,7 @@
         "pb": 1.58,
         "div_yield": 3.5,
         "source": "ES3.SI",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -331,7 +331,7 @@
         "pb": 1.59,
         "div_yield": 2.44,
         "source": "ASHR",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -364,7 +364,7 @@
         "pb": 3.89,
         "div_yield": 0.22,
         "source": "CNXT",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -397,7 +397,7 @@
         "pb": 1.18,
         "div_yield": 3.3,
         "source": "2800.HK",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -430,7 +430,7 @@
         "pb": 2.35,
         "div_yield": 2.9,
         "source": "FEZ",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -463,7 +463,7 @@
         "pb": 4.89,
         "div_yield": 1.03,
         "source": "SPY",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -496,7 +496,7 @@
         "pb": 5.25,
         "div_yield": 1.41,
         "source": "DIA",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -529,7 +529,7 @@
         "pb": 7.51,
         "div_yield": 0.47,
         "source": "QQQ",
-        "date": "2026-12-25"
+        "date": "2026-12-26"
       }
     },
     {
@@ -542,13 +542,13 @@
       "proxy": false,
       "group": "macro",
       "hint": "Weaker baht; foreigners usually selling Thai stocks",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "close": 34.02,
       "d1_change": -0.02,
       "d1_pct": -0.06,
       "wow_pct": -0.03,
-      "mom_pct": 0.35,
-      "yoy_pct": 9.35,
+      "mom_pct": -0.05,
+      "yoy_pct": 9.6,
       "ytd_pct": 8.17,
       "ath": 42.1,
       "ath_date": "2005-07-19",
@@ -840,21 +840,21 @@
       "proxy": false,
       "group": "macro",
       "hint": "Risk appetite; tends to move with tech and growth stocks",
-      "date": "2026-12-25",
-      "close": 50119.71,
-      "d1_change": 932.21,
-      "d1_pct": 1.9,
-      "wow_pct": 9.66,
-      "mom_pct": -16.99,
-      "yoy_pct": -42.55,
-      "ytd_pct": -42.73,
+      "date": "2026-12-26",
+      "close": 49329.07,
+      "d1_change": -527.06,
+      "d1_pct": -1.06,
+      "wow_pct": 4.85,
+      "mom_pct": -18.46,
+      "yoy_pct": -43.5,
+      "ytd_pct": -43.63,
       "ath": 124752.53,
       "ath_date": "2025-10-06",
-      "from_ath_pct": -59.82,
-      "from_52w_high_pct": -48.29,
-      "rsi": 49.8,
-      "vs_ema200_pct": -26.45,
-      "cdc_zone": "blue",
+      "from_ath_pct": -60.46,
+      "from_52w_high_pct": -49.11,
+      "rsi": 47.8,
+      "vs_ema200_pct": -27.41,
+      "cdc_zone": "aqua",
       "history_start": "2014-09-17",
       "valuation": null
     }
