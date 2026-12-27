@@ -170,6 +170,10 @@ Rules:
   mean reversion, survivorship), introduced as "คำอธิบายหนึ่งคือ ..." right before it, at most
   once per insight; never start an insight with that phrase. No made-up psychology (panic, fear).
 - limits: one scene: the LIMITS in plain words.
+- Averages: the first time the narration mentions an average or a median, and again when an
+  insight builds on one, it says what is averaged and over how many years or cases, as the study
+  has it (e.g. "ค่าเฉลี่ยของเดือน... จาก ... ปี"), so nobody takes one month's average for a full
+  year's return.
 - Numbers as digits ("63.2 เปอร์เซ็นต์", "ปี 1987"); "%" spoken as "เปอร์เซ็นต์". Past results in the
   past tense ("ในอดีต"). No forecast, no buy / sell / hold, no advice, no market timing, no
   "should". Keep index names in English (S&P 500, VIX, Nikkei 225).

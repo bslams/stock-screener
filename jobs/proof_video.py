@@ -89,6 +89,9 @@ is in it. Return JSON:
 - "screen" is that part's line on screen: max ~45 letters, its key fact or number, no full stop.
 - The hook's "screen" is shown big in the video's first 2 seconds: max ~30 letters, built around its most striking number (e.g. "Bitcoin กลับเหนือ 48,000 ดอลลาร์"), a fact, not a question.
 - All "say" texts together: about {letters} letters.
+- The first "say" that mentions an average or a median says what is averaged and over how many
+  years or cases, in a few words, as the study has it (e.g. "เดือน... เฉลี่ยจาก ... ปี"), so nobody
+  takes one month's average for a full year's return. A "screen" with an average names what it is of.
 Only numbers written in the study, written the same way (same rounding); the years shown may be
 used too. Past results in the past tense. No forecast, no buy / sell, no advice, no market timing.
 Keep index names in English (S&P 500, VIX, Nikkei 225). No emoji, hashtags, greetings or
