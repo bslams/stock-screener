@@ -528,7 +528,7 @@ def _gemini(prompt: str, parts: Optional[List[Dict]] = None, temperature: float 
     for model in ai._model_chain(key):
         for attempt in range(2):
             try:
-                r = ai.gemini_post(key, model, body, 300)   # the backup key when the first is out
+                r = ai.gemini_post(key, model, body, 300)   # a backup key when the first is out
                 if r.status_code != 200:
                     raise RuntimeError("HTTP {}: {}".format(r.status_code, " ".join(r.text.split())[:200]))
                 cand = (r.json().get("candidates") or [{}])[0]

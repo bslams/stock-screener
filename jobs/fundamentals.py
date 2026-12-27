@@ -150,6 +150,7 @@ def _fetch_series(symbol: str, types: List[str], years: int
 _QUARTERLY_TYPES = [
     "quarterlyNetIncome", "trailingNetIncome",
     "quarterlyTotalRevenue", "trailingTotalRevenue",
+    "quarterlyOperatingRevenue", "trailingOperatingRevenue",
     "quarterlyDilutedEPS", "trailingDilutedEPS",
     "quarterlyStockholdersEquity", "quarterlyTotalAssets", "quarterlyTotalDebt",
     "quarterlyOrdinarySharesNumber", "quarterlyShareIssued",
@@ -160,10 +161,11 @@ _QUARTERLY_TYPES = [
 def _timeseries(symbol: str, years: int) -> Dict[str, List[Tuple[str, float]]]:
     """Fetch annual statement series for the last `years`+ years plus the
     latest quarterly / trailing-twelve-month lines."""
-    return _fetch_series(symbol, [
+    ts = _fetch_series(symbol, [
         "annualNetIncome",
         "annualNetIncomeCommonStockholders",
         "annualTotalRevenue",
+        "annualOperatingRevenue",
         "annualStockholdersEquity",
         "annualTotalAssets",
         "annualTotalDebt",
@@ -172,6 +174,13 @@ def _timeseries(symbol: str, years: int) -> Dict[str, List[Tuple[str, float]]]:
         "annualShareIssued",
         "annualFreeCashFlow",
     ] + _QUARTERLY_TYPES, years)
+    # Yahoo stopped returning the TotalRevenue series in December 2026;
+    # OperatingRevenue is the same figure for nearly every company.
+    for period in ("annual", "quarterly", "trailing"):
+        operating = ts.pop(period + "OperatingRevenue", None)
+        if operating and not ts.get(period + "TotalRevenue"):
+            ts[period + "TotalRevenue"] = operating
+    return ts
 
 
 # --- stock splits ------------------------------------------------------------

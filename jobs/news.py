@@ -145,6 +145,18 @@ TH_FEEDS = [
     ("Google News Thailand", config.TH_GOOGLE_RSS),
 ]
 
+# Feeds of the technology news post (jobs/fb_post.py --region tech, 12:30 Thai time).
+TECH_FEEDS = [
+    ("CNBC Tech", config.TECH_CNBC_RSS),
+    ("TechCrunch", config.TECH_TECHCRUNCH_RSS),
+    ("SCMP Tech", config.TECH_SCMP_RSS),
+    ("The Verge", config.TECH_VERGE_RSS),
+    ("Ars Technica", config.TECH_ARS_RSS),
+    ("Google News Technology", config.TECH_TOPIC_RSS),
+    ("Google News Reuters", config.TECH_REUTERS_RSS),
+    ("Google News Tech", config.TECH_GOOGLE_RSS),
+]
+
 # Alternate feed per source, used when the primary returns no items.
 FEED_FALLBACKS = {
     "Yahoo Finance": config.YAHOO_FALLBACK_RSS,
@@ -273,15 +285,16 @@ def _clean_title(entry, strip_suffix: str = "") -> str:
 
 def fetch_feed(url: str, source: str, limit: int,
                df: Dict[str, int], lookback_hours: int,
-               strip_suffix: str = "") -> List[Dict]:
-    """Fetch a feed, keep same-day items, rank by popularity, take top `limit`."""
+               strip_suffix: str = "", keep=None) -> List[Dict]:
+    """Fetch a feed, keep same-day items, rank by popularity, take top `limit`.
+    `keep` (headline -> bool): other headlines are left out before the limit."""
     feed = _parse_feed(url)
     candidates = []
     for entry in feed.entries:
         if not _within_lookback(entry, lookback_hours):
             continue
         title = _clean_title(entry, strip_suffix)
-        if not title:
+        if not title or (keep and not keep(_scoring_title(title, source))):
             continue
         dt = _entry_time(entry)
         candidates.append({
@@ -296,7 +309,7 @@ def fetch_feed(url: str, source: str, limit: int,
     if not candidates:
         for entry in feed.entries[: limit * 2]:
             title = _clean_title(entry, strip_suffix)
-            if title:
+            if title and not (keep and not keep(_scoring_title(title, source))):
                 candidates.append({"entry": entry, "title": title,
                                    "score": _popularity_score(_scoring_title(title, source), df),
                                    "ts": 0.0})
@@ -338,10 +351,10 @@ def fetch_feed(url: str, source: str, limit: int,
     return items
 
 
-def gather_news(feeds=None, lookback=None, per_source=None) -> Dict:
+def gather_news(feeds=None, lookback=None, per_source=None, keep=None) -> Dict:
     """News of the feeds (default NAMED_FEEDS) from the last `lookback` hours
     (default NEWS_LOOKBACK_HOURS), each feed's `per_source` (default
-    NEWS_PER_SOURCE) most popular stories."""
+    NEWS_PER_SOURCE) most popular stories (only headlines `keep` accepts, when given)."""
     _ensure_nltk()
     lookback = lookback or config.NEWS_LOOKBACK_HOURS
     per_source = per_source or config.NEWS_PER_SOURCE
@@ -349,12 +362,12 @@ def gather_news(feeds=None, lookback=None, per_source=None) -> Dict:
 
     sections = []
     for name, url in feeds or NAMED_FEEDS:
-        items = fetch_feed(url, name, per_source, df, lookback)
+        items = fetch_feed(url, name, per_source, df, lookback, keep=keep)
         fallback = FEED_FALLBACKS.get(name)
         if not items and fallback:
             print("[news] {} feed empty; using fallback feed.".format(name))
             items = fetch_feed(fallback, name, per_source, df, lookback,
-                               strip_suffix=" - " + name)
+                               strip_suffix=" - " + name, keep=keep)
         sections.append({"source": name, "category": FEED_CATEGORY.get(name, "stocks"),
                          "items": items})
 

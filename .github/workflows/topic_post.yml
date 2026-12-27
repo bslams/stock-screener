@@ -10,15 +10,16 @@ on:
   # Posts the news topic most publishers covered in the last 24 hours, in Thai,
   # with the AI's view. Each day is posted once (its date line), and a topic of
   # a recent topic post is not posted again.
-  # On demand: Actions -> Topic Post -> Run workflow with an article link (url)
-  # or search words (topic) posts that story now (Thai news too: a Thai article link,
-  # or Thai words the English feeds don't have; a Thai source is rewritten in the
-  # AI's own words, not translated). It doesn't count as the day's
-  # post: the 16:00 post still goes up (about another topic). "kind" person suits a
+  # On demand: Actions -> Topic Post -> Run workflow with an article link (url): that
+  # page only, translated whole (no other source, no analysis; nothing is posted when it
+  # can't be read), or search words (topic): that story, from the news, with the AI's
+  # view (Thai news too: a Thai article link, or Thai words the English feeds don't have;
+  # a Thai source is rewritten in the AI's own words, not translated). It doesn't count as the day's
+  # post: the 16:00 post still goes up (about another topic). "kind" person (with a topic) suits a
   # story about a person (their path / what comes next / impact instead of upside /
   # risk); "video" also tells it as a video (its own repeat line: the day's video
   # still goes up); "alert" posts a breaking alert instead (🚨 ข่าวด่วน: the
-  # translated headline and, with a url, the whole article; the source; no analysis, no video).
+  # translated headline and article; the source; no analysis, no video).
   # The day's post (an on-demand one with "video") is then told as a ~60 s story video, facts
   # only (jobs/topic_video.py): a Facebook Reel and Story, and TikTok. What goes on
   # Facebook: the "output" input, else the repository variable TOPIC_OUTPUT (all /
@@ -36,28 +37,33 @@ on:
         required: false
         default: false
       url:
-        description: "On demand: the article's link to post now, English or Thai news (empty: the day's top topic)"
+        description: "On demand: the link of the page to translate and post now, English or Thai news. Only that page: no other source, no analysis (empty: the day's top topic)"
         type: string
         required: false
         default: ""
       topic:
-        description: "On demand: search words for the story to post now, e.g. Nvidia earnings; Thai words also search Thai news, e.g. TISA ลดหย่อนภาษี (with a url: used only when that link can't be read)"
+        description: "On demand: search words for the story to post now, e.g. Nvidia earnings; Thai words also search Thai news, e.g. TISA ลดหย่อนภาษี (not used with a url)"
         type: string
         required: false
         default: ""
       kind:
-        description: "On demand: news = upside / risk / impact; person = a story about a person (a death, retirement, new CEO...): their path, what comes next, impact (respectful tone)"
+        description: "On demand, with a topic (not used with a url): news = upside / risk / impact; person = a story about a person (a death, retirement, new CEO...): their path, what comes next, impact (respectful tone)"
         type: choice
         options: [news, person]
         required: false
         default: news
       alert:
-        description: "On demand: a breaking alert (🚨 ข่าวด่วน: the translated headline and, with a url, the whole article; the source), no analysis; a video only with \"video\" ticked"
+        description: "On demand: a breaking alert (🚨 ข่าวด่วน: the translated headline and article; the source), no analysis; a video only with \"video\" ticked"
         type: boolean
         required: false
         default: false
       video:
         description: "On demand: also tell it as a video (Reel, Story, TikTok; 6 more text-to-speech requests). The day's post gets its video anyway."
+        type: boolean
+        required: false
+        default: false
+      video_only:
+        description: "On demand (url or topic): make only the video, no text post, e.g. when the article's post is up but its video failed. Run it the same day: videos already up are then skipped."
         type: boolean
         required: false
         default: false
@@ -111,6 +117,7 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
           AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
@@ -127,22 +134,23 @@ jobs:
           # the inputs as env values, not in the script (a link can't inject commands)
           INPUT_URL: ${{ inputs.url }}
           INPUT_TOPIC: ${{ inputs.topic }}
-          # person only with a url / topic (the day's post is always news)
-          INPUT_KIND: ${{ (inputs.url != '' || inputs.topic != '') && inputs.kind || 'news' }}
+          # person only with a topic (the day's post is always news)
+          INPUT_KIND: ${{ (inputs.url == '' && inputs.topic != '') && inputs.kind || 'news' }}
         run: |
           python -m jobs.topic_post --url "$INPUT_URL" --topic "$INPUT_TOPIC" --kind "${INPUT_KIND:-news}" \
             --save-parts "$RUNNER_TEMP/topic_parts.json" \
             ${{ inputs.alert && '--alert' || '' }} \
+            ${{ inputs.video_only && '--video-only' || '' }} \
             ${{ inputs.dry_run && '--dry-run' || '' }} \
             ${{ inputs.force && '--force' || '' }}
 
       # The day's post as a story video (jobs/topic_video.py), from the facts the step
       # above saved (none when its post was already up: then no video). Runs even when
       # the post above failed; skips where the video is up. An on-demand post only with
-      # the "video" input (then always the Reel, Story and TikTok). Where the day's video
+      # the "video" or "video_only" input (then always the Reel, Story and TikTok). Where the day's video
       # goes follows the output (post: no video).
       - name: Make the story video and post it (Reel, Story, TikTok, YouTube)
-        if: ${{ !cancelled() && inputs.output != 'ig_post' && (inputs.video || (!inputs.alert && inputs.url == '' && inputs.topic == '')) }}
+        if: ${{ !cancelled() && inputs.output != 'ig_post' && (inputs.video || inputs.video_only || (!inputs.alert && inputs.url == '' && inputs.topic == '')) }}
         env:
           TOPIC_OUTPUT: ${{ (inputs.output && inputs.output != 'default') && inputs.output || vars.TOPIC_OUTPUT }}
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}
@@ -152,6 +160,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
           AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}

@@ -67,6 +67,7 @@ jobs:
           AI_SOCIAL_SERIES: ${{ vars.AI_SOCIAL_SERIES }}
           ASIA_SERIES: ${{ vars.ASIA_SERIES }}
           TH_SERIES: ${{ vars.TH_SERIES }}
+          TECH_SERIES: ${{ vars.TECH_SERIES }}
           MOVERS_SERIES: ${{ vars.MOVERS_SERIES }}
           SET_MOVERS_SERIES: ${{ vars.SET_MOVERS_SERIES }}
           MARKETS_SERIES: ${{ vars.MARKETS_SERIES }}

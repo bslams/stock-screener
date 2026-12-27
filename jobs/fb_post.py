@@ -35,7 +35,10 @@ the last ASIA_LOOKBACK_HOURS, the same layout under its own series line
 the Thai stock market post (Monday to Friday 09:30 Thai time, before the SET opens,
 .github/workflows/th_post.yml): news.TH_FEEDS from the last TH_LOOKBACK_HOURS
 (Monday: +48 for the weekend), TH_POINTS stories under TH_SERIES; skipped on
-weekends and SET holidays (jobs/th_calendar.json) unless --force.
+weekends and SET holidays (jobs/th_calendar.json) unless --force. With --region tech
+it makes the technology news post (every day 12:30 Thai time,
+.github/workflows/tech_post.yml): news.TECH_FEEDS from the last TECH_LOOKBACK_HOURS,
+the TECH_POINTS (8) biggest technology stories in the world under TECH_SERIES.
 No repeats: the stories of the news posts of the last 48 hours (kept in Upstash
 Redis, jobs/news_rank.py) are removed before ranking, and the AI is also given
 the points of those posts on the Page so it doesn't pick the same events in
@@ -52,6 +55,7 @@ Usage:
     python -m jobs.fb_post --force    # publish even if today's post is already up
     python -m jobs.fb_post --region asia [--dry-run]  # the Asia + Europe post
     python -m jobs.fb_post --region th [--dry-run]    # the Thai stock market post
+    python -m jobs.fb_post --region tech [--dry-run]  # the technology news post
     python -m jobs.fb_post --save-parts parts.json    # also the pieces for jobs/news_video.py
 """
 import argparse
@@ -114,12 +118,13 @@ def _fb_todays_post(date_line: str, day=None, limit: int = 10) -> Optional[str]:
 
 
 def recent_points(hours: int = 48) -> List[str]:
-    """The numbered points ("1️⃣ ...") of the 07:30, 09:30 and 17:30 posts on
-    the Page in the last `hours` (empty when Facebook isn't set or on an error)."""
+    """The numbered points ("1️⃣ ...") of the 07:30, 09:30, 12:30 and 17:30
+    posts on the Page in the last `hours` (empty when Facebook isn't set or on an error)."""
     if not (config.FACEBOOK_PAGE_ID and config.FACEBOOK_PAGE_ACCESS_TOKEN):
         return []
     from .ai_news import _NUM_EMOJI
-    series = [s for s in (config.AI_SOCIAL_SERIES, config.ASIA_SERIES, config.TH_SERIES) if s]
+    series = [s for s in (config.AI_SOCIAL_SERIES, config.ASIA_SERIES, config.TH_SERIES,
+                          config.TECH_SERIES) if s]
     since = datetime.now(timezone.utc) - timedelta(hours=hours)
     try:
         r = requests.get("{}/{}/posts".format(GRAPH_URL, config.FACEBOOK_PAGE_ID),
@@ -399,9 +404,9 @@ def main(argv=None) -> int:
     ap.add_argument("--dry-run", action="store_true", help="only print the post")
     ap.add_argument("--force", action="store_true",
                     help="post even if today's post is already up")
-    ap.add_argument("--region", choices=["asia", "th"],
-                    help="the regional post instead of the 07:30 one: asia = Asia + Europe "
-                         "(17:30), th = the Thai stock market (09:30)")
+    ap.add_argument("--region", choices=["asia", "th", "tech"],
+                    help="another news post instead of the 07:30 one: asia = Asia + Europe "
+                         "(17:30), th = the Thai stock market (09:30), tech = technology (12:30)")
     ap.add_argument("--save-parts", metavar="FILE",
                     help="write the post's pieces (JSON) for its video (jobs/news_video.py)")
     args = ap.parse_args(argv)
@@ -467,14 +472,17 @@ def save_parts(path: Path, social: dict, region: Optional[str]) -> None:
 
 def fetch_news(region: Optional[str]) -> dict:
     """The news of the post's feeds (US, or the region's), from its lookback."""
-    from . import news as news_job
+    from . import news as news_job, news_rank
     print("[fb_post] fetching the {} news...".format(
-        {"asia": "Asia + Europe", "th": "Thai stock market"}.get(region, "US")))
+        {"asia": "Asia + Europe", "th": "Thai stock market", "tech": "technology"}.get(region, "US")))
     if region == "asia":
         news = news_job.gather_news(news_job.ASIA_FEEDS, config.ASIA_LOOKBACK_HOURS,
                                     config.ASIA_PER_SOURCE)
     elif region == "th":
         news = news_job.gather_news(news_job.TH_FEEDS, th_lookback(), config.TH_PER_SOURCE)
+    elif region == "tech":
+        news = news_job.gather_news(news_job.TECH_FEEDS, config.TECH_LOOKBACK_HOURS,
+                                    config.TECH_PER_SOURCE, keep=news_rank.tech_ok)
     else:
         news = news_job.gather_news(news_job.US_FEEDS, config.NEWS_POST_LOOKBACK_HOURS)
     print("[fb_post] news: " + ", ".join(

@@ -19,7 +19,7 @@ import math
 from datetime import datetime, timedelta
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
-from typing import Dict, Optional, Tuple
+from typing import Dict, Iterable, Optional, Tuple
 
 from . import config
 
@@ -114,23 +114,6 @@ def _calculate_duration(date_str):
 
 
 STALE_STATEMENT_DAYS = 200   # older than ~2 quarters -> highlighted
-EARNINGS_SOON_DAYS = 14      # next report within 2 weeks -> highlighted
-
-
-def _earnings_cell(f: Optional[Dict]) -> str:
-    """<td> with the next earnings date ("~" = Yahoo's estimate); orange when
-    it is within EARNINGS_SOON_DAYS (beaten-down stocks often gap on the day)."""
-    f = f or {}
-    d = f.get("next_earnings")
-    parsed = _parse_date(d)
-    if not parsed:
-        return "<td style='color:#888'>-</td>"
-    days = (parsed - datetime.now().date()).days
-    title = "Next earnings report in {} day(s); {}".format(
-        days, "estimated by Yahoo" if f.get("earnings_estimate") else "confirmed")
-    style = "color:#d97706;font-weight:600" if days <= EARNINGS_SOON_DAYS else ""
-    return "<td style='{}' title='{}'>{}{}</td>".format(
-        style, html.escape(title), "~" if f.get("earnings_estimate") else "", html.escape(d))
 
 
 def _stmt_cell(f: Optional[Dict]) -> str:
@@ -201,9 +184,9 @@ def _table_header() -> str:
     """Return the HTML header row for the screener table."""
     return (
         "<tr style='background:#f0f0f0'><th>Symbol</th><th>Name</th><th>Score</th>"
-        "<th>Drawdown</th><th>Price</th><th>P/E (5y)</th><th>P/BV (5y)</th>"
+        "<th>Drawdown</th><th>Duration</th><th>Price</th><th>P/E (5y)</th><th>P/BV (5y)</th>"
         "<th>D/E (5y)</th><th>ROE% (5y)</th><th>FCF yield (5y)</th>"
-        "<th>Revenue (5y)</th><th>Net profit (5y)</th><th>Statement</th><th>Earnings</th></tr>"
+        "<th>Revenue (5y)</th><th>Net profit (5y)</th><th>Statement</th></tr>"
     )
 
 
@@ -213,14 +196,15 @@ NEW_BADGE = ("<span style='background:#2962ff;color:#fff;font-size:10px;padding:
 
 def _render_row(m: Dict, f: Dict, new: bool = False) -> str:
     """One screener row; `new` = joined the list since the previous run.
-    Hover the score for its rationale, the drawdown for the high and its date."""
+    Hover the score for its rationale, the drawdown or duration for the high
+    and its date."""
     score_val, rationale = score_stock(m, f)
-    peak_title = "High {} on {} ({} ago)".format(
-        m.get("peak", "-"), m.get("peak_date", "-"), _calculate_duration(m.get("peak_date")))
+    peak_title = "High {} on {}".format(m.get("peak", "-"), m.get("peak_date", "-"))
     return (
         "<tr><td><b>{symbol}</b>{badge}</td><td" + WRAP + ">{name}</td>"
         "<td style='text-align:right'>{score}</td>"
         "<td style='color:#c00;text-align:right' title='{peak_title}'>{dd}%</td>"
+        "<td style='text-align:right' title='{peak_title}'>{duration}</td>"
         "<td style='text-align:right'>{price}</td>"
         "<td style='text-align:right'>{pe}</td>"
         "<td style='text-align:right'>{pbv}</td>"
@@ -228,7 +212,7 @@ def _render_row(m: Dict, f: Dict, new: bool = False) -> str:
         "<td style='text-align:right'>{roe}</td>"
         "<td style='text-align:right'>{fcf}</td>"
         "<td style='text-align:right'>{rev}</td>"
-        "<td style='text-align:right'>{np}</td>{stmt}{earn}</tr>"
+        "<td style='text-align:right'>{np}</td>{stmt}</tr>"
     ).format(
         symbol=html.escape(str(m.get("symbol", ""))),
         badge=NEW_BADGE if new else "",
@@ -236,6 +220,7 @@ def _render_row(m: Dict, f: Dict, new: bool = False) -> str:
         score=format_score_html(score_val, rationale),
         peak_title=html.escape(peak_title),
         dd=m.get("drawdown_pct", ""),
+        duration=_calculate_duration(m.get("peak_date")),
         price=m.get("current", ""),
         pe=_cell(f.get("pe"), higher_is_better=False),
         pbv=_cell(f.get("pbv"), higher_is_better=False),
@@ -245,111 +230,104 @@ def _render_row(m: Dict, f: Dict, new: bool = False) -> str:
         rev=_cell(f.get("revenue"), money=True, higher_is_better=True),
         np=_cell(f.get("net_profit"), money=True, higher_is_better=True),
         stmt=_stmt_cell(f),
-        earn=_earnings_cell(f),
     )
 
 
-def _normalize(value, min_v, max_v):
-    """Clamp then normalize value to 0..1"""
-    try:
-        v = float(value)
-    except Exception:
-        return 0.0
-    if math.isnan(v) or math.isinf(v):
-        return 0.0
-    if v <= min_v:
-        return 0.0
-    if v >= max_v:
-        return 1.0
-    return (v - min_v) / (max_v - min_v)
+# Summary score. Mirrored in frontend/src/lib/score.js: change both together.
+SCORE_WEIGHTS = {"quality": 0.30, "value": 0.25, "trend": 0.20, "safety": 0.15, "drop": 0.10}
+# Metric -> True when higher is better. Trend = share better than the 5y average.
+TREND_RULES = {"pe": False, "pbv": False, "de": False, "roe": True, "roa": True,
+               "revenue": True, "net_profit": True, "fcf_yield": True}
+TREND_MIN_METRICS = 5
+
+
+def _num(v) -> Optional[float]:
+    ok = isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    return float(v) if ok else None
+
+
+def _scale(v: Optional[float], lo: float, hi: float) -> Optional[float]:
+    """None stays None (unknown); otherwise clamp to 0..1 between lo and hi."""
+    return None if v is None else max(0.0, min(1.0, (v - lo) / (hi - lo)))
+
+
+def _inverse(v: Optional[float], lo: float, hi: float) -> Optional[float]:
+    return None if v is None else 1.0 - _scale(v, lo, hi)
+
+
+def _weighted(pairs) -> Optional[float]:
+    """Weighted mean of the known (weight, value) pairs; None when none is known."""
+    total = weight = 0.0
+    for w, v in pairs:
+        if v is not None:
+            total += w * v
+            weight += w
+    return total / weight if weight else None
+
+
+def score_factors(m: Dict, f: Dict) -> Dict[str, Optional[float]]:
+    """The five parts of the summary score, each 0..1 (None = unknown):
+
+      quality  ROE (30%+ is full marks) and ROA (10%+)
+      value    P/E, P/BV and free-cash-flow yield (cash backs up a low P/E)
+      trend    share of the metrics that beat the stock's own 5-year average
+      safety   low debt / equity and positive free cash flow
+      drop     best at 50% below the high, fading to 0 at 100%
+    """
+    f = f or {}
+
+    def get(k, field="current"):
+        return _num((f.get(k) or {}).get(field))
+
+    pe, profit, fcf = get("pe"), get("net_profit"), get("fcf_yield")
+    # P/E is blank for loss-makers: that counts as expensive, not as unknown.
+    loss = profit <= 0 if profit is not None else pe is None
+
+    better = []
+    for k, higher in TREND_RULES.items():
+        cur, avg = get(k), get(k, "avg5")
+        if loss and k in ("pe", "net_profit"):
+            better.append(0)
+        elif cur is not None and avg is not None:
+            better.append(int(cur > avg if higher else cur < avg))
+
+    dd = _num(m.get("drawdown_pct"))
+    if dd is None:
+        drop = None
+    elif dd <= 10:
+        drop = max(0.0, dd) / 50.0
+    elif dd <= 50:
+        drop = 0.2 + (dd - 10) / 40.0 * 0.8
+    else:
+        drop = max(0.0, 1.0 - (dd - 50) / 50.0)
+
+    return {
+        "quality": _weighted([(0.5, _scale(get("roe"), 0, 30)), (0.5, _scale(get("roa"), 0, 10))]),
+        "value": _weighted([(0.4, 0.0 if loss else _inverse(pe, 5, 50)),
+                            (0.2, _inverse(get("pbv"), 0, 5)),
+                            (0.4, _scale(fcf, 0, 10))]),
+        "trend": sum(better) / len(better) if len(better) >= TREND_MIN_METRICS else None,
+        "safety": _weighted([(0.5, 0.0 if f.get("negative_equity") else _inverse(get("de"), 0, 3)),
+                             (0.5, None if fcf is None else float(fcf > 0))]),
+        "drop": drop,
+    }
 
 
 def score_stock(m: Dict, f: Dict) -> Tuple[float, str]:
-    """
-    Internal heuristic scoring returning (score_0_10, short_rationale).
+    """(summary score 0..10, its five parts as a short text for the tooltip)."""
+    parts = score_factors(m, f)
+    # Trend and safety are skipped when unknown; a stock without any quality or
+    # value figures must not score high on its drop alone.
+    known = dict(parts, quality=parts["quality"] or 0.0, value=parts["value"] or 0.0)
+    total = _weighted([(w, known[k]) for k, w in SCORE_WEIGHTS.items()])
 
-    We combine several components:
-      - fundamentals (ROE, ROA, revenue, net profit): weight 0.5
-      - valuation & balance (P/E, P/BV, D/E low is better; free-cash-flow
-        yield high is better): weight 0.25
-      - drawdown opportunity (bigger drawdown up to a point is more attractive): weight 0.25
+    def ten(v):                    # 0..1 -> 0..10, rounded like the website
+        return math.floor(v * 100 + 0.5) / 10
 
-    Returns:
-        (score, rationale) where score is float 0..10 and rationale is a short text.
-    """
-    # Safely extract numbers from fundamentals dicts
-    def cur(k):
-        try:
-            v = (f.get(k) or {}).get("current")
-            return float(v) if v is not None else None
-        except Exception:
-            return None
-
-    roe = cur("roe")  # percent
-    roa = cur("roa")  # percent
-    rev = cur("revenue")  # absolute (money)
-    npf = cur("net_profit")  # absolute (money)
-    pe = cur("pe")  # absolute
-    de = cur("de")  # ratio
-
-    # Fundamentals sub-score (0..1)
-    roe_score = _normalize(roe if roe is not None else 0.0, 0.0, 30.0)
-    roa_score = _normalize(roa if roa is not None else 0.0, 0.0, 10.0)
-    rev_score = 1.0 if (isinstance(rev, (int, float)) and rev > 0) else 0.0
-    np_score = 1.0 if (isinstance(npf, (int, float)) and npf > 0) else 0.0
-    fundamentals = (0.5 * roe_score + 0.3 * roa_score + 0.1 * rev_score + 0.1 * np_score)
-
-    # Valuation sub-score (0..1): lower PE and lower P/BV better up to some max; D/E lower better
-    pe_score = 1.0 - _normalize(pe if pe is not None else 100.0, 5.0, 50.0)
-    # P/BV: lower is better; normalize against 0..5 (values >5 considered poor)
-    pbv = cur("pbv")
-    pbv_score = 1.0 - _normalize(pbv if pbv is not None else 5.0, 0.0, 5.0)
-    de_for_norm = de if (isinstance(de, (int, float)) and not math.isnan(de)) else 5.0
-    de_score = 1.0 - _normalize(de_for_norm, 0.0, 3.0)
-    # FCF yield: 0% (or cash burn / unknown) -> 0, 10%+ -> 1. Cash backs up
-    # the profit behind a low P/E (a cheap P/E with no cash is a value trap).
-    fcfy = cur("fcf_yield")
-    fcf_score = _normalize(fcfy if fcfy is not None else 0.0, 0.0, 10.0)
-    # Combine PE, P/BV, D/E and FCF yield with weights (PE heavier)
-    valuation = max(0.0, min(1.0, 0.45 * pe_score + 0.25 * pbv_score + 0.1 * de_score
-                             + 0.2 * fcf_score))
-
-    # Drawdown: prefer some drawdown as opportunity but penalize extremely large drawdowns
-    try:
-        dd = float(m.get("drawdown_pct", 0.0))
-    except Exception:
-        dd = 0.0
-    dd_clamped = max(0.0, min(100.0, dd))
-    if dd_clamped <= 10:
-        dd_score = dd_clamped / 50.0
-    elif dd_clamped <= 50:
-        dd_score = 0.2 + (dd_clamped - 10) / 40.0 * 0.6
-    elif dd_clamped <= 80:
-        dd_score = 0.8 + (80 - dd_clamped) / 30.0 * 0.2
-    else:
-        dd_score = 0.2 * max(0.0, (100.0 - dd_clamped) / 20.0)
-    dd_score = max(0.0, min(1.0, dd_score))
-
-    # Combine with weights
-    total = 0.50 * fundamentals + 0.25 * valuation + 0.25 * dd_score
-    score_0_10 = round(total * 10.0, 1)
-
-    # Short rationale
-    rationale_parts = []
-    if roe is not None:
-        try:
-            rationale_parts.append(f"ROE {roe:.0f}%")
-        except Exception:
-            rationale_parts.append(f"ROE {roe}")
-    if pe is not None:
-        try:
-            rationale_parts.append(f"PE {pe:.0f}")
-        except Exception:
-            rationale_parts.append(f"PE {pe}")
-    rationale_parts.append(f"DD {dd:.0f}%")
-    rationale = ", ".join(rationale_parts[:3])
-
-    return float(score_0_10), rationale
+    rationale = ", ".join("{} {}".format(
+        k.capitalize(), "n/a" if parts[k] is None else "{:.1f}".format(ten(parts[k])))
+        for k in SCORE_WEIGHTS)
+    return ten(total), rationale
 
 
 def format_score_html(score: float, rationale: str) -> str:
@@ -748,7 +726,8 @@ def build_screener_html(screener: Dict, top: Optional[int] = None) -> str:
     top = top or config.EMAIL_SCREENER_TOP
     parts = ["<hr><h2>S&amp;P 500 Drawdown Screener</h2>", _desc(
         "{} S&amp;P 500 stocks trading &ge; {:g}% below their all-time high. Score "
-        "(0&ndash;10) rates fundamentals, valuation and the size of the drop. "
+        "(0&ndash;10) = quality 30%, value 25%, trend vs its own 5-year average 20%, "
+        "safety 15%, size of the drop 10%. "
         "Data as of {}.".format(len(matches), float(threshold),
                                 html.escape(str(screener.get("generated_at", "")))))]
     if not matches:
@@ -776,11 +755,11 @@ def build_screener_html(screener: Dict, top: Optional[int] = None) -> str:
             "{} (now &minus;{:.0f}%)".format(html.escape(str(r["symbol"])), r["drawdown_pct"])
             if isinstance(r.get("drawdown_pct"), (int, float)) else html.escape(str(r["symbol"]))
             for r in left) + ".")
-    notes.append("Current = latest quarterly statement (Statement = quarter end; orange = "
+    notes.append("Duration = time since the high. "
+                 "Current = latest quarterly statement (Statement = quarter end; orange = "
                  "over 6 months old) at today's price; (5y) = average of the last 4&ndash;5 "
                  "annual reports. Revenue and net profit = last 12 months. D/E = debt / equity. "
-                 "FCF yield = free cash flow / market cap. Earnings = next "
-                 "report (~ = estimated; orange = within 2 weeks). "
+                 "FCF yield = free cash flow / market cap. "
                  "Green = better than the average, red = worse. P/E is blank "
                  "for loss-makers.")
     parts.append(_note(" ".join(notes)))
@@ -898,12 +877,13 @@ def story_category(title: str, feed_category: str) -> str:
 def _outlet(feed: str) -> str:
     """'CNBC World' / 'Investing.com Crypto' / 'CNBC Asia' -> the outlet, so one
     newsroom's feeds count as one source when ranking by coverage."""
-    return re.sub(r"\s+(World|Crypto|Asia|Europe)$", "", feed or "")
+    return re.sub(r"\s+(World|Crypto|Asia|Europe|Tech)$", "", feed or "")
 
 
 def top_news(news: Dict, n: int, reserve_within: Optional[int] = None,
              per_feed_max: int = NEWS_PER_FEED, by_impact: bool = False,
-             mins: Optional[Dict[str, int]] = None) -> list:
+             mins: Optional[Dict[str, int]] = None,
+             theme_skip: Iterable[str] = ()) -> list:
     """The `n` biggest stories across every source. Near-duplicate headlines
     are merged into one story; stories are ranked by how many different outlets
     carried them, then by keyword popularity (news.json). At most
@@ -917,6 +897,7 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None,
     `mins` ({"world": 0, "crypto": 1}) overrides those numbers.
     With by_impact, stories rank by outlets + market impact of the headline
     (jobs/news_rank.rank_key) instead of outlets, then keyword popularity.
+    `theme_skip`: more words that make no theme (the technology post: "ai", "chip"...).
     Each: {title, link, links (every outlet's link), sources, popularity, category,
     related [{title, link}]}."""
     sections = news.get("sections") or [
@@ -959,7 +940,8 @@ def top_news(news: Dict, n: int, reserve_within: Optional[int] = None,
             freq[w] = freq.get(w, 0) + 1
     picked, per_feed, per_theme = [], {}, {}
     for st in stories:
-        st["hot"] = {w for w in st["words"] if freq[w] >= NEWS_THEME_MIN and w not in _THEME_SKIP}
+        st["hot"] = {w for w in st["words"] if freq[w] >= NEWS_THEME_MIN
+                     and w not in _THEME_SKIP and w not in theme_skip}
         if per_feed.get(st["feed"], 0) >= per_feed_max:
             continue
         # its theme already has its places: fold it into the closest kept story

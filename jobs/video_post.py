@@ -20,7 +20,9 @@ is no voice-over (the TTS quota is used up), so the next run tries again, unless
 --allow-silent: then the video goes up without sound.
 
 A Story may be at most 60 seconds: the full video when it fits, else its short
-version (title, US and closing slide).
+version (title, US and closing slide). publish() measures the file right before the
+upload (every video job posts through it); one that is still too long is played up to
+STORY_SPEED_MAX times faster to fit, for the Story only.
 
 Usage:
     python -m jobs.video_post                     # make the video, post it everywhere it isn't yet
@@ -33,6 +35,8 @@ Usage:
 """
 import argparse
 import json
+import re
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -48,6 +52,7 @@ RUPLOAD_URL = "https://rupload.facebook.com/video-upload/" + GRAPH_URL.rsplit("/
 _NAMES = {"reel": "Reel", "story": "Story", "tiktok": "TikTok", "youtube": "YouTube",
           "ig_reel": "Instagram Reel", "ig_story": "Instagram Story"}
 DESTINATIONS = ["reel", "story", "tiktok", "youtube", "ig_reel", "ig_story"]
+STORY_SPEED_MAX = 1.3   # a longer video is played at most this much faster for the Story (77 s fits)
 # platform name (as in POST_PLATFORMS) -> its video destinations; Threads has no video post
 _PLATFORMS = {"facebook": ["reel", "story"], "instagram": ["ig_reel", "ig_story"], "ig": ["ig_reel", "ig_story"],
               "tiktok": ["tiktok"], "youtube": ["youtube"], "threads": []}
@@ -210,6 +215,48 @@ def post_story(path: Path) -> str:
     return got.get("post_id") or got["video_id"]
 
 
+# --- Story length --------------------------------------------------------------
+def duration(path: Path) -> Optional[float]:
+    """The video file's length in seconds, None when it can't be read."""
+    r = subprocess.run([mv._ffmpeg(), "-hide_banner", "-i", str(path)], stdin=subprocess.DEVNULL,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)   # exit 1: no output file asked
+    m = re.search(r"Duration: (\d+):(\d+):(\d+(?:\.\d+)?)", r.stderr.decode("utf-8", "replace"))
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else None
+
+
+def story_file(got: dict) -> Optional[Path]:
+    """The file for the Story, measured: got["story"] (else the full video) when it is at most
+    mv.STORY_MAX seconds, else a copy played just fast enough to fit (<name>_fit.mp4); None when
+    that would take more than STORY_SPEED_MAX. Raises RuntimeError when the length can't be read
+    or ffmpeg fails."""
+    src = Path(got.get("story") or got["video"])
+    seconds = duration(src)
+    if seconds is None:
+        raise RuntimeError("can't read the length of {}; not posted".format(src.name))
+    if seconds <= mv.STORY_MAX:
+        return src
+    speed = seconds / (mv.STORY_MAX - 0.5)   # half a second of room for rounding to whole frames
+    if speed > STORY_SPEED_MAX:
+        print("[video_post] {} is {:.1f}s: too long to speed up for a Story".format(src.name, seconds))
+        return None
+    out = src.with_name(src.stem + "_fit.mp4")
+    try:
+        # -filter:a is ignored when the video is silent (no audio stream)
+        subprocess.run([mv._ffmpeg(), "-y", "-hide_banner", "-loglevel", "error", "-i", str(src),
+                        "-filter:v", "setpts=PTS/{:.5f}".format(speed), "-filter:a", "atempo={:.5f}".format(speed),
+                        "-r", str(mv.FPS), "-t", str(mv.STORY_MAX), "-c:v", "libx264", "-preset", "medium",
+                        "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+                        "-movflags", "+faststart", str(out)], check=True, stdin=subprocess.DEVNULL)
+    except (subprocess.CalledProcessError, OSError) as exc:
+        raise RuntimeError("can't shorten the video for the Story ({})".format(type(exc).__name__))
+    fits = duration(out)
+    if fits is None or fits > mv.STORY_MAX + 0.1:
+        raise RuntimeError("the shortened Story is {}s; not posted".format(fits))
+    print("[video_post] {} is {:.1f}s: played {:.2f}x faster for the Story ({:.1f}s)".format(
+        src.name, seconds, speed, fits))
+    return out
+
+
 # --- Job -----------------------------------------------------------------------
 def destinations(want: List[str], line: str, force: bool) -> Tuple[List[str], bool]:
     """(where the video still has to go, whether a check failed)."""
@@ -367,17 +414,19 @@ def publish(todo: List[str], got: dict, line: str, done: Optional[List[str]] = N
     `done` (when given) gets the names of the ones posted."""
     failed = False
     done = [] if done is None else done
+    story = None   # the Story's file, made once for Facebook and Instagram
+
     def ig_step(kind: str, fn):
         media, link = fn()
         ig.mark(kind, line, media, link)
         return link
 
     steps = {"reel": lambda: post_reel(got["video"], got["caption"]),
-             "story": lambda: post_story(got["story"]),
+             "story": lambda: post_story(story),
              "tiktok": lambda: tt.publish(got["video"], got["caption"], line),
              "youtube": lambda: yt.publish(got["video"], got["caption"], line),
              "ig_reel": lambda: ig_step("reel", lambda: ig.post_reel(got["video"], got["caption"])),
-             "ig_story": lambda: ig_step("story", lambda: ig.post_story(got["story"]))}
+             "ig_story": lambda: ig_step("story", lambda: ig.post_story(story))}
     for name in todo:
         if name == "story" and "reel" in todo and "reel" not in done:
             # a Story without its Reel would go up again with the next run's Reel
@@ -386,10 +435,17 @@ def publish(todo: List[str], got: dict, line: str, done: Optional[List[str]] = N
         if name == "ig_story" and "ig_reel" in todo and "ig_reel" not in done:
             print("[video_post] Instagram Story: skipped (the Instagram Reel didn't go up)")
             continue
-        if name in ("story", "ig_story") and not got.get("story"):
-            print("[video_post] {}: no version short enough (max 60s); skipped".format(_NAMES[name]))
-            failed = True
-            continue
+        if name in ("story", "ig_story") and not story:
+            try:
+                story = story_file(got)
+            except RuntimeError as exc:
+                print("[video_post] {}: {}".format(_NAMES[name], exc))
+                failed = True
+                continue
+            if not story:
+                print("[video_post] {}: no version short enough (max 60s); skipped".format(_NAMES[name]))
+                failed = True
+                continue
         try:
             link = steps[name]()
         except (requests.RequestException, redis_store.RedisError) as exc:

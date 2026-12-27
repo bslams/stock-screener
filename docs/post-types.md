@@ -61,6 +61,7 @@ thumbnail (*link*).
 | [Investor quote](#investor-quote) | Wed, Sat 11:45 | FB + Threads | 🎬 | | `quote_post.yml` | `jobs/quote_post.py` |
 | [Investing concept](#investing-concept) | Thu 11:45 | FB + Threads | 🎬 | 📺 | `concept_post.yml` | `jobs/concept_post.py` |
 | [Weekly recap video](#weekly-recap-video) | Sun 12:15 | Threads only (link) | 🎬 | 📺 | `weekly_video.yml` | `jobs/weekly_video.py` |
+| [Technology news](#technology-news) | Daily 12:30 | FB + Threads | 📱 | | `tech_post.yml` | `jobs/fb_post.py --region tech`, `jobs/news_video.py --region tech` |
 | [S&P 500 52-week movers](#sp-500-52-week-movers) | Sat 14:00 (once per week) | FB + Threads + IG | 🎬 | | `movers_52w_post.yml` | `jobs/movers_52w_post.py`, `jobs/movers_52w_video.py` |
 | [SET100 52-week movers](#set100-52-week-movers) | Sun 14:00 (once per week) | FB + Threads + IG | 🎬 | | `set_52w_post.yml` | `jobs/set_52w_post.py`, `jobs/set_52w_video.py` |
 | [Topic of the day](#topic-of-the-day) | Daily 16:00 | FB + Threads | 🎬 | | `topic_post.yml` | `jobs/topic_post.py` |
@@ -104,6 +105,23 @@ On Monday it also covers the weekend. Skipped on SET holidays (`jobs/th_calendar
   news video; `TH_VIDEO=off` turns it off. The workflow's `video_only` input makes only the video,
   from today's post on the Page.
 
+### Technology news
+**Daily 12:30.** The 8 biggest technology stories in the world: AI, chips, big tech's products and
+deals, software, cybersecurity, robots and space. No geopolitics or government policy (export
+controls, tariffs, new laws), economics or stock market news. On a quiet day it can have fewer. The same layout as World news, under its own
+series line ("💻 สรุปข่าวเทคโนโลยี | <date>"), so it doesn't block the other news posts.
+- **Source:** CNBC Tech, TechCrunch, SCMP Tech, The Verge, Ars Technica, Google News' Technology
+  section, and Google News searches of Reuters, Bloomberg, CNBC, WSJ and FT, from the last 36 hours. Only headlines that name a technology
+  subject or company count (`tech_ok` in `jobs/news_rank.py`); politics, economics, stock market
+  news, crypto, reviews, shopping deals, games and stock tips are left out.
+- **No repeats:** stories the other news posts had in the last 48 hours are left out, and theirs
+  leave out this post's.
+- **Short video (📱, TikTok and YouTube Shorts only):** the same as the World news video
+  (`jobs/news_video.py --region tech`), 5 Gemini TTS requests; `TECH_VIDEO=off` turns it off.
+- **Settings:** `TECH_POINTS` (default 8), `TECH_LOOKBACK_HOURS`, `TECH_STORIES`,
+  `TECH_PER_SOURCE`, `TECH_SERIES`, `TECH_TAGS`, `TECH_THREADS_TOPIC`. The schedule is made with
+  `scripts/qstash_tech_schedule.ps1`.
+
 ### Asia + Europe news
 **Daily 17:30.** The same layout as World news, from Asian and European news feeds. It has its own
 series line, so it doesn't block the morning post.
@@ -120,8 +138,17 @@ Bloomberg, CNBC and others), skipping topics posted recently.
   mean for investors), what to watch next, and a question.
 - **Rules:** no post without Gemini. A translation that leaves out a number from the original is
   refused.
-- **On demand:** give a `url` or `topic` to post a story you pick, labelled "เจาะข่าว". It doesn't
-  replace the 16:00 post.
+- **On demand:** two ways to post a story you pick, labelled "เจาะข่าว". Neither replaces the
+  16:00 post.
+  - `url`: translates that page only, whole, with the source named. No other source, no analysis.
+    If the page can't be read (paywall, bots blocked), nothing is posted. A page over about 800
+    words is translated in parts (one Gemini request per ~600 words); a part that fails is asked
+    again, and nothing is posted unless every part is complete. Flash-Lite is not used (too many
+    wording mistakes): when Gemini Flash is busy, the run fails; run it again later. The same goes for its
+    video: no script from Gemini Flash, no video.
+  - `topic`: search words; finds the story in the news and posts it with the analysis.
+  - `video_only`: with a `url` or `topic`, makes only the video, no text post. Use it when the post
+    is up but its video failed. Run it the same day, so videos that are already up are skipped.
 
 ---
 

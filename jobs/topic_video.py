@@ -173,17 +173,28 @@ def _clean(s, allowed, what: str) -> str:
 
 def script(parts: Dict, with_ai: bool = True) -> Tuple[List[Dict], Dict, Optional[str]]:
     """([{"kind", "say", "screen"}] of the story's parts, {"company", "ticker"}, model).
-    A part the AI gave no usable text for gets the post's own text, where it has one."""
+    A part the AI gave no usable text for gets the post's own text, where it has one.
+    A --url post (its text is a whole article): no Flash-Lite, as for the post, and
+    RuntimeError when the AI gives no script (the article is too long to read out)."""
+    page = bool(parts.get("page_only"))
     facts = _facts(parts)
     allowed = _numbers(facts)
     raw, model = {}, None
     if with_ai and config.GEMINI_API_KEY:
-        out, model = ai._ask(config.GEMINI_API_KEY, STORY_PROMPT.format(
-            lang=config.AI_SOCIAL_LANG, letters=LETTERS, facts=facts))
+        prompt = STORY_PROMPT.format(lang=config.AI_SOCIAL_LANG, letters=LETTERS, facts=facts)
+        out, model = ai._ask(config.GEMINI_API_KEY, prompt, lite=not page)
+        if page and not isinstance(out, dict):
+            print("[topic_video] no script from Gemini Flash; asking once more in a minute")
+            time.sleep(60)
+            out, model = ai._ask(config.GEMINI_API_KEY, prompt, lite=False)
         raw = out if isinstance(out, dict) else {}
+        if page and not raw:
+            raise RuntimeError("no script from Gemini Flash (busy or out of quota; Flash-Lite isn't "
+                               "used for a url post)")
         print("[topic_video] story script: {}".format(model if raw else "no answer; the post's own text"))
     points = parts.get("points") or []
-    own = {"hook": parts["headline"], "what": parts["what"], "detail": " ".join(points[:2]),
+    what = parts["what"].split("\n\n")[0] if page else parts["what"]   # a page: its first paragraph
+    own = {"hook": parts["headline"], "what": what, "detail": " ".join(points[:2]),
            "background": parts.get("background") or "", "watch": parts.get("watch") or ""}
     beats = []
     for k in _PARTS:

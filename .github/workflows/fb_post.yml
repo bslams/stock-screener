@@ -79,15 +79,17 @@ jobs:
           THREADS_TOPIC: ${{ vars.THREADS_TOPIC }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
           AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
           AI_SOCIAL_POINTS: ${{ vars.AI_SOCIAL_POINTS }}
           AI_SOCIAL_TAGS: ${{ vars.AI_SOCIAL_TAGS }}
           AI_SOCIAL_SERIES: ${{ vars.AI_SOCIAL_SERIES }}
-          # the 17:30 and 09:30 series names (their points on the Page count as already posted)
+          # the 17:30, 09:30 and 12:30 series names (their points on the Page count as already posted)
           ASIA_SERIES: ${{ vars.ASIA_SERIES }}
           TH_SERIES: ${{ vars.TH_SERIES }}
+          TECH_SERIES: ${{ vars.TECH_SERIES }}
           NEWS_MIN_WORLD: ${{ vars.NEWS_MIN_WORLD }}
           NEWS_MIN_CRYPTO: ${{ vars.NEWS_MIN_CRYPTO }}
           NEWS_POST_LOOKBACK_HOURS: ${{ vars.NEWS_POST_LOOKBACK_HOURS }}
@@ -113,6 +115,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           AI_SOCIAL_SERIES: ${{ vars.AI_SOCIAL_SERIES }}
           # to read today's post from the Page when the step above saved no pieces
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}

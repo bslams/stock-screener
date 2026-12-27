@@ -78,6 +78,7 @@ jobs:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           AI_SOCIAL_STYLE: ${{ vars.AI_SOCIAL_STYLE }}
           AI_SOCIAL_LANG: ${{ vars.AI_SOCIAL_LANG }}
@@ -88,9 +89,10 @@ jobs:
           ASIA_LOOKBACK_HOURS: ${{ vars.ASIA_LOOKBACK_HOURS }}
           ASIA_STORIES: ${{ vars.ASIA_STORIES }}
           ASIA_PER_SOURCE: ${{ vars.ASIA_PER_SOURCE }}
-          # the 07:30 and 09:30 series names (their points on the Page count as already posted)
+          # the 07:30, 09:30 and 12:30 series names (their points on the Page count as already posted)
           AI_SOCIAL_SERIES: ${{ vars.AI_SOCIAL_SERIES }}
           TH_SERIES: ${{ vars.TH_SERIES }}
+          TECH_SERIES: ${{ vars.TECH_SERIES }}
           # the stories of the last news posts (07:30 + 17:30), so none is posted twice
           UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
@@ -113,6 +115,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           ASIA_SERIES: ${{ vars.ASIA_SERIES }}
           # to read today's post from the Page when the step above saved no pieces
           FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID || vars.FACEBOOK_PAGE_ID }}

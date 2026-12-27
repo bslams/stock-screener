@@ -40,6 +40,7 @@ Every video has a Gemini TTS voice-over.
 | 11:45       | Thu                 | Investing concept of the week | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `concept_post.yml`    |
 | 11:45       | Thu                 | Investing concept, long video ⁹ | ✅  | ✅       | ✅   |       | ✅     | ✅      | `concept_post.yml`    |
 | 12:15       | Sun                 | Weekly recap video ⁷          | ✅  | ✅       | ✅   |       | ✅     | ✅      | `weekly_video.yml`    |
+| 12:30       | Every day           | Technology news ¹⁸            | ✅  | ✅       |      |       | ✅     | ✅      | `tech_post.yml`       |
 | 14:00       | Sat                 | S&P 500 52-week gainers / losers ¹⁶ | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `movers_52w_post.yml` |
 | 14:00       | Sun                 | SET100 52-week gainers / losers ¹⁷ | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `set_52w_post.yml`    |
 | 16:00       | Every day           | Topic of the day (news story) | ✅  | ✅       | ✅   | ✅    | ✅     | ✅      | `topic_post.yml`      |
@@ -124,6 +125,11 @@ Every video has a Gemini TTS voice-over.
     come from Redis, where the Saturday 05:00 daily run puts them (`jobs/set_prices.py`).
     Schedule: `scripts/qstash_set_52w_schedule.ps1`. Set `SET_52W_VIDEO_DESTINATIONS` to
     change where the video goes.
+18. **Technology news:** the 8 biggest technology stories in the world (`TECH_POINTS`), in the same
+    layout as the world news post (`jobs/fb_post.py --region tech`), then its top 3 points as a
+    short video (`jobs/news_video.py --region tech`), to TikTok and YouTube Shorts only. Same video
+    settings as the world news video; set `TECH_VIDEO=off` to turn the video off.
+    Schedule: `scripts/qstash_tech_schedule.ps1`.
 
 ## Week at a glance
 
@@ -137,6 +143,7 @@ Every video has a Gemini TTS voice-over.
 | 11:30       | Investor story 🎬 | – | Company story 🎬 | – | – | Crash story 🎬 | – |
 | 11:45       | – | House view 🎬 | Quote 🎬 | Concept 🎬 + long 📺 | House view 🎬 (+ roundup 📺 monthly) | Quote 🎬 | – |
 | 12:15       | – | – | – | – | – | – | Weekly recap 🎬 |
+| 12:30       | Tech news 📱▶ | Tech news 📱▶ | Tech news 📱▶ | Tech news 📱▶ | Tech news 📱▶ | Tech news 📱▶ | Tech news 📱▶ |
 | 14:00       | – | – | – | – | – | 52-week movers 🎬 | SET100 52-week movers 🎬 |
 | 16:00       | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 | Topic 🎬 |
 | 17:30       | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ | Asia news 📱▶ |
@@ -172,13 +179,13 @@ Uploads per quota day (winter; defaults, so no long-video teasers):
 
 | Quota day ends | Uploads | Total |
 |---|---|---|
-| Mon | Topic Sun, Week ahead Sun, Asia news Sun, News, Health, Earnings, Thai news, Investor story + Short | 9 |
-| Tue | Topic Mon, SET movers Mon, Asia news Mon, Tonight Mon, News, Market, Movers, Earnings, Thai news, House view | 10 |
-| Wed | Topic Tue, SET movers Tue, Asia news Tue, Tonight Tue, News, Market, Movers, Earnings, Thai news, Company story + Short, Quote | 12 |
-| Thu | Topic Wed, SET movers Wed, Asia news Wed, Tonight Wed, News, Market, Movers, Earnings, Thai news, Concept, Concept long | 11 |
-| Fri | Topic Thu, SET movers Thu, Asia news Thu, Tonight Thu, News, Market, Movers, Earnings, Thai news, House view (+ roundup monthly) | 10-11 |
-| Sat | Topic Fri, SET movers Fri, Asia news Fri, Tonight Fri, News, Market weekly, Movers, Crash story + Short, Quote, 52-week movers | 12 |
-| Sun | Topic Sat, Asia news Sat, News, Proof, Proof long, Weekly recap, SET100 52-week movers | 7 |
+| Mon | Topic Sun, Week ahead Sun, Asia news Sun, News, Health, Earnings, Thai news, Investor story + Short, Tech news | 10 |
+| Tue | Topic Mon, SET movers Mon, Asia news Mon, Tonight Mon, News, Market, Movers, Earnings, Thai news, House view, Tech news | 11 |
+| Wed | Topic Tue, SET movers Tue, Asia news Tue, Tonight Tue, News, Market, Movers, Earnings, Thai news, Company story + Short, Quote, Tech news | 13 |
+| Thu | Topic Wed, SET movers Wed, Asia news Wed, Tonight Wed, News, Market, Movers, Earnings, Thai news, Concept, Concept long, Tech news | 12 |
+| Fri | Topic Thu, SET movers Thu, Asia news Thu, Tonight Thu, News, Market, Movers, Earnings, Thai news, House view (+ roundup monthly), Tech news | 11-12 |
+| Sat | Topic Fri, SET movers Fri, Asia news Fri, Tonight Fri, News, Market weekly, Movers, Crash story + Short, Quote, 52-week movers, Tech news | 13 |
+| Sun | Topic Sat, Asia news Sat, News, Proof, Proof long, Weekly recap, SET100 52-week movers, Tech news | 8 |
 
 House view only posts when a firm has a new outlook, and SET movers and Thai news only on SET
 trading days.
@@ -193,27 +200,27 @@ quota resets at midnight Pacific: 15:00 Thailand time in winter, 14:00 in summer
 video after the reset counts toward the next day's quota: the daily 16:00 Topic video, the
 17:10 SET movers video, the daily 17:30 Asia news video, the weekday 19:00 Tonight video and
 Sunday's 19:00 Week ahead video. Story videos use edge-tts and don't count. With the
-backup key `GEMINI_API_KEY_2` (a second Google account's project) set, a request the first
-key's quota refuses goes again with it: up to 40 more a day. The plan below no longer fits the
-first key alone (up to 56 of 40), so the backup key is needed Tue–Sat; together the two keys
-give 80.
+backup keys `GEMINI_API_KEY_2` and `GEMINI_API_KEY_3` (other Google accounts' projects) set, a
+request the first key's quota refuses goes again with key 2, then key 3: up to 40 more a day
+each. The plan below no longer fits the first key alone (up to 61 of 40), so a backup key is
+needed Mon–Sat; together the three keys give 120.
 
 | Quota day ends | Videos (requests) | Total / 40 (first key) |
 |---|---|---|
-| Mon | Topic Sun (6), Week ahead Sun (5), Asia news Sun (5), News (5), Health (6), Earnings (6), Thai news (5) | 38 |
-| Tue | Topic Mon (6), SET movers Mon (5), Asia news Mon (5), Tonight Mon (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), House view (up to 7) | 56 |
-| Wed | Topic Tue (6), SET movers Tue (5), Asia news Tue (5), Tonight Tue (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), Quote (6) | 55 |
-| Thu | Topic Wed (6), SET movers Wed (5), Asia news Wed (5), Tonight Wed (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), Concept (up to 6) | 55 |
-| Fri | Topic Thu (6), SET movers Thu (5), Asia news Thu (5), Tonight Thu (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), House view (up to 7) | 56 |
-| Sat | Topic Fri (6), SET movers Fri (5), Asia news Fri (5), Tonight Fri (5), News (5), Market weekly (7), Movers (5), Quote (6), 52-week movers (5) † | 49 |
-| Sun | Topic Sat (6), Asia news Sat (5), News (5), Proof (6), SET100 52-week movers (5) ‡ | 27 |
+| Mon | Topic Sun (6), Week ahead Sun (5), Asia news Sun (5), News (5), Health (6), Earnings (6), Thai news (5), Tech news (5) | 43 |
+| Tue | Topic Mon (6), SET movers Mon (5), Asia news Mon (5), Tonight Mon (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), House view (up to 7), Tech news (5) | 61 |
+| Wed | Topic Tue (6), SET movers Tue (5), Asia news Tue (5), Tonight Tue (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), Quote (6), Tech news (5) | 60 |
+| Thu | Topic Wed (6), SET movers Wed (5), Asia news Wed (5), Tonight Wed (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), Concept (up to 6), Tech news (5) | 60 |
+| Fri | Topic Thu (6), SET movers Thu (5), Asia news Thu (5), Tonight Thu (5), News (5), Market (7), Movers (5), Earnings (6), Thai news (5), House view (up to 7), Tech news (5) | 61 |
+| Sat | Topic Fri (6), SET movers Fri (5), Asia news Fri (5), Tonight Fri (5), News (5), Market weekly (7), Movers (5), Quote (6), 52-week movers (5) †, Tech news (5) | 54 |
+| Sun | Topic Sat (6), Asia news Sat (5), News (5), Proof (6), SET100 52-week movers (5) ‡, Tech news (5) | 32 |
 
 † The 52-week movers video (Saturday 14:00) runs just before the 15:00 winter reset, so it counts
 toward Saturday's quota day. In summer the reset is at 14:00, so it may count toward Sunday's
-(then Sat 44, Sun 32).
+(then Sat 49, Sun 37).
 
 ‡ The SET100 52-week movers video (Sunday 14:00) also runs before the 15:00 winter reset, so it
-counts toward Sunday's quota day. In summer it may count toward Monday's (then Mon 43, over the
+counts toward Sunday's quota day. In summer it may count toward Monday's (then Mon 48, over the
 first key's 40: the backup key takes the rest).
 
 Earnings is only the day's first preview video, and House view only runs on days a firm has

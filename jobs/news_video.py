@@ -2,7 +2,8 @@
 under 60 seconds) and post it to TikTok and YouTube (a Short) only: no Facebook Reel or
 Story, no Instagram (the Page already has the post). With --region th: the 09:30 Thai
 stock market post's video (.github/workflows/th_post.yml); --region asia: the 17:30 Asia +
-Europe post's (.github/workflows/asia_post.yml); each under its own date line.
+Europe post's (.github/workflows/asia_post.yml); --region tech: the 12:30 technology
+post's (.github/workflows/tech_post.yml); each under its own date line.
 
 Run by .github/workflows/fb_post.yml right after the post, from the pieces it saved
 (python -m jobs.fb_post --save-parts FILE). Without them (no post in this run: it was
@@ -67,7 +68,8 @@ _TH_ASK = "บอกกันในคอมเมนต์"                    
 # under the follow line, and spoken at the end ("follow the Page: ... This is not investment advice.")
 _TH_FOLLOW_SUB = {None: "สรุปข่าวการลงทุนให้ทุกเช้า",                 # "the investment news, every morning"
                   "asia": "สรุปข่าวเอเชีย-ยุโรปให้ทุกเย็น",            # "the Asia-Europe news, every evening"
-                  "th": "สรุปข่าวหุ้นไทยก่อนตลาดเปิด"}                 # "the Thai stock news before the open"
+                  "th": "สรุปข่าวหุ้นไทยก่อนตลาดเปิด",                 # "the Thai stock news before the open"
+                  "tech": "สรุปข่าวเทคโนโลยีให้ทุกวัน"}                # "the technology news, every day"
 _TH_END_SAY = "ติดตามเพจลงทุนยังไงไว้ เรา{} ข้อมูลนี้ไม่ใช่คำแนะนำการลงทุนครับ"
 MAX_LETTERS = 1150
 # advice in news wording, besides proof_video._ADVICE: "should", accumulate / buy / sell

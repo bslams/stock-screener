@@ -111,11 +111,12 @@ SUMMARY_MAX_WORDS = _get_int("SUMMARY_MAX_WORDS", 100)
 # AI news summaries (jobs/ai_news.py, Google Gemini free tier). Without the key
 # the email / site keep the plain headline list.
 GEMINI_API_KEY = _get("GEMINI_API_KEY", "")
-# A backup key from a second Google account (another Google Cloud project, so its own free
-# quota: a second key in the same project shares the first one's). A request the first key's
-# quota refuses (HTTP 429) goes again with this one: the scripts, the posts and the TTS voice
+# Backup keys, each from another Google account (another Google Cloud project, so its own free
+# quota: keys of the same project share one). A request the first key's quota refuses (HTTP 429)
+# goes again with the second, then the third: the scripts, the posts and the TTS voice
 # (ai_news.gemini_post). Optional.
 GEMINI_API_KEY_2 = _get("GEMINI_API_KEY_2", "")
+GEMINI_API_KEY_3 = _get("GEMINI_API_KEY_3", "")
 # "-latest" follows Google's current Flash; when busy or retired, ai_news falls
 # back to the newest Flash, then Flash-Lite.
 GEMINI_MODEL = _get("GEMINI_MODEL", "gemini-flash-latest")
@@ -151,8 +152,8 @@ AI_SOCIAL_SERIES = _get("AI_SOCIAL_SERIES", "สรุปข่าวการ�
 NEWS_POST_LOOKBACK_HOURS = _get_int("NEWS_POST_LOOKBACK_HOURS", 24)
 NEWS_POST_STORIES = _get_int("NEWS_POST_STORIES", 25)
 # The news post's short video (jobs/news_video.py, after the 07:30 post; with --region th / asia
-# the 09:30 Thai and 17:30 Asia + Europe posts' too, with the same settings; TH_VIDEO=off /
-# ASIA_VIDEO=off turn those off): its top
+# the 09:30 Thai and 17:30 Asia + Europe posts' too, with --region tech the 12:30 technology
+# post's, with the same settings; TH_VIDEO=off / ASIA_VIDEO=off / TECH_VIDEO=off turn those off): its top
 # NEWS_VIDEO_POINTS news points, read aloud (one TTS request per slide: points + 2).
 # Only TikTok and YouTube (no Facebook Reel / Story, no Instagram). YouTube on
 # NEWS_VIDEO_YOUTUBE_DAYS: "all" (every day, the default) or Thai weekdays, e.g. "tue,thu,sat".
@@ -425,6 +426,39 @@ TH_GOOGLE_RSS = _get(
     "https://news.google.com/rss/search?q=(%22SET+index%22+OR+%22Thai+stocks%22+OR+%22Thai+shares%22"
     "+OR+%22Stock+Exchange+of+Thailand%22+OR+%22Bank+of+Thailand%22+OR+%22Thai+baht%22"
     "+OR+%22Thai+economy%22+OR+%22Thai+government%22+OR+%22Thai+exports%22)+when:1d"
+    "&hl=en-US&gl=US&ceid=US:en",
+)
+# Technology news post (jobs/fb_post.py --region tech; .github/workflows/tech_post.yml, every
+# day 12:30 Thai time via QStash): the TECH_POINTS biggest technology stories in the world, same
+# layout as the 07:30 post; no geopolitics, economics or stock market news (jobs/news_rank.py). Stories the other news posts had are left out (jobs/news_rank.py), so
+# the lookback can be longer than a day (quiet weekends) without repeating yesterday's post.
+TECH_SERIES = _get("TECH_SERIES", "สรุปข่าวเทคโนโลยี")  # Thai for "technology news summary"
+TECH_TAGS = _get("TECH_TAGS", "#ข่าวเทคโนโลยี #เทคโนโลยี #ข่าวไอที #AI #TechNews #Technology")
+TECH_THREADS_TOPIC = _get("TECH_THREADS_TOPIC", "เทคโนโลยี")  # Thai for "technology"
+TECH_POINTS = _get_int("TECH_POINTS", 8)  # news in the post
+TECH_LOOKBACK_HOURS = _get_int("TECH_LOOKBACK_HOURS", 36)
+TECH_STORIES = _get_int("TECH_STORIES", 35)  # top stories the AI picks the post's points from
+TECH_PER_SOURCE = _get_int("TECH_PER_SOURCE", 25)  # most popular stories taken from each feed
+TECH_CNBC_RSS = _get("TECH_CNBC_RSS", "https://www.cnbc.com/id/19854910/device/rss/rss.html")
+TECH_TECHCRUNCH_RSS = _get("TECH_TECHCRUNCH_RSS", "https://techcrunch.com/feed/")
+TECH_SCMP_RSS = _get("TECH_SCMP_RSS", "https://www.scmp.com/rss/36/feed")  # SCMP Tech
+TECH_VERGE_RSS = _get("TECH_VERGE_RSS", "https://www.theverge.com/rss/index.xml")
+TECH_ARS_RSS = _get("TECH_ARS_RSS", "https://feeds.arstechnica.com/arstechnica/index")  # Ars Technica
+TECH_TOPIC_RSS = _get(  # Google News' own Technology section
+    "TECH_TOPIC_RSS",
+    "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+)
+TECH_REUTERS_RSS = _get(
+    "TECH_REUTERS_RSS",
+    "https://news.google.com/rss/search?q=site:reuters.com+(AI+OR+chip+OR+chips+OR+semiconductor"
+    "+OR+Nvidia+OR+OpenAI+OR+Apple+OR+Microsoft+OR+Google+OR+cyber)+when:2d"
+    "&hl=en-US&gl=US&ceid=US:en",
+)
+TECH_GOOGLE_RSS = _get(
+    "TECH_GOOGLE_RSS",
+    "https://news.google.com/rss/search?q=(site:bloomberg.com+OR+site:cnbc.com+OR+site:wsj.com"
+    "+OR+site:ft.com)+(AI+OR+chip+OR+semiconductor+OR+Nvidia+OR+OpenAI"
+    "+OR+Apple+OR+Microsoft+OR+Google+OR+Meta+OR+Tesla)+when:2d"
     "&hl=en-US&gl=US&ceid=US:en",
 )
 

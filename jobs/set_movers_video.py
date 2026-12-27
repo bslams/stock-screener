@@ -15,7 +15,8 @@ How it works:
      "what the moves show" has none (then it is left out).
   2. Gemini text-to-speech reads each part (5 with the closing line), played
      VIDEO_TTS_SPEED times faster. When the video would be longer than a Story allows
-     (60 s), the summary is left out.
+     (60 s), the summary is left out; still too long, the Story plays a little faster
+     (jobs/video_post.py story_file).
   3. The gainers and losers slides each show their card (jobs/post_card.py, one column).
 
 Each session's video goes up once: the Reel's description has the date line
@@ -256,7 +257,7 @@ def main(argv=None) -> int:
         print("[{}] can't make the video: {}: {}".format(WHO, type(exc).__name__, exc))
         return 1
     print("[{}] video {:.0f}s ({}); Story: {}".format(
-        WHO, video["seconds"], video["voice"] or "no voice", "yes" if video["story"] else "too long"))
+        WHO, video["seconds"], video["voice"] or "no voice", "yes" if video["story"] else "too long, to be sped up"))
     if args.dry_run:
         print("[{}] dry run; nothing posted. Description:\n{}".format(WHO, video["caption"]))
         return 0

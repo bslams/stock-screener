@@ -57,6 +57,7 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           AI_NEWS_STYLE: ${{ vars.AI_NEWS_STYLE }}
           AI_SOCIAL: ${{ vars.AI_SOCIAL }}

@@ -36,10 +36,15 @@ On demand (--url / --topic, the workflow's inputs): a story you pick, posted at
 once in the same format, labelled "เจาะข่าว" instead. It doesn't count as the
 day's post (the 16:00 post still goes up, about another topic, since this one is
 then a recent topic) and is posted unless the same article is in a recent post.
-  - --url: that article (robots.txt respected; a site that refuses bots or a
-    paywall can't be read: then --topic, when given, else the words of the
-    link's path are searched in the feeds' headlines). The feeds' headlines
-    about it add context. A Thai news site's article works too.
+  - --url: that page only, translated whole: the headline, the text and the source,
+    no key points, analysis or question. A long page (over about 800 words) is
+    translated in parts, one Gemini request each; a part with a wrong number or
+    something left out is asked again, and nothing is posted unless every part is
+    fine. Flash-Lite isn't used: when Gemini Flash is busy or out of quota on every
+    key, nothing is posted (exit 1; run it again later). No feeds' headlines, other article or
+    search: a page that can't be read (robots.txt, a site that refuses bots, a
+    paywall) posts nothing (exit 1). --topic and --kind are not used with it. A
+    Thai news site's article works too.
   - --topic: words (English, or Thai: then translated for the search) searched
     in the feeds' headlines of the last 48 hours or more; the best-covered
     matching story with a readable text is posted. Thai words that the English
@@ -49,11 +54,11 @@ then a recent topic) and is posted unless the same article is in a recent post.
   - a Thai source (a Thai article or Thai news) isn't translated: the AI writes its
     headline and opening again in its own words (every fact and number kept; a text
     that mostly copies the source is refused), the rest of the post as usual.
-  - --kind person: a story about a person (a death, illness, retirement, new CEO,
+  - --kind person (with --topic): a story about a person (a death, illness, retirement, new CEO,
     arrest...). The analysis is their path and what they built, what comes next
     and the impact on investors (no upside / risk), in a respectful tone.
   - --alert: a breaking alert instead, labelled "🚨 ข่าวด่วน": the translated
-    headline and, with --url, the whole article (with --topic its opening), the source and a card image, no key points, analysis or
+    headline and article, the source and a card image, no key points, analysis or
     video. Like any topic post it then counts as a recent topic, so a full post of
     the same article later needs --force.
   - the workflow's "video" input also tells it as a video (jobs/topic_video.py
@@ -65,10 +70,12 @@ Usage:
     python -m jobs.topic_post --dry-run  # only print it
     python -m jobs.topic_post --topics   # only print the ranked topics (no AI)
     python -m jobs.topic_post --force    # publish even if today's post is up
-    python -m jobs.topic_post --url URL  # post this article now
+    python -m jobs.topic_post --url URL  # translate this page (only) and post it now
     python -m jobs.topic_post --topic "Nvidia earnings"   # post the story about it now
-    python -m jobs.topic_post --url URL --kind person     # a story about a person (path / next / impact)
-    python -m jobs.topic_post --url URL --alert           # a short breaking alert (translation only)
+    python -m jobs.topic_post --topic "Warren Buffett" --kind person   # a story about a person (path / next / impact)
+    python -m jobs.topic_post --url URL --alert           # the same, labelled as breaking news
+    python -m jobs.topic_post --url URL --video-only --save-parts F   # only the video's facts, no text
+                                              # post (the article's post is up, its video failed)
     python -m jobs.topic_post --save-parts F  # also save the post's facts for the video
                                               # (jobs/topic_video.py; the AI's view left out)
     python -m jobs.topic_post --output reel   # what the day's post is on Facebook (TOPIC_OUTPUT):
@@ -628,56 +635,27 @@ def _page_title(title: str, site: str) -> str:
     return title
 
 
-def _slug_words(url: str) -> str:
-    """The words of an article link's path ("/markets/fed-holds-rates-2026-11-30/" ->
-    "fed holds rates"): its longest part, without numbers and ids."""
-    parts = [p for p in urlparse(url).path.split("/") if p]
-    best = max(parts, key=lambda p: len(re.findall(r"[A-Za-z]{2,}", p)), default="")
-    words = [w for w in re.split(r"[-_+.]", re.sub(r"\.\w+$", "", best))
-             if re.fullmatch(r"[A-Za-z]{2,}", w)]
-    return " ".join(words[:10])
-
-
-def from_url(url: str, heads: List[Dict], query: str = "", hours: int = PICK_HOURS):
-    """(topic, articles, source) of the article at url (the feeds' headlines
-    about it add context; a Thai article is written again in the AI's words, not
-    translated), or, when it can't be read, of a search (from_topic) for `query`
-    or else the link's words; None when neither works."""
-    got = ai.fetch_article(url)
+def from_url(url: str):
+    """(topic, articles, source) of the page at url, or None when it can't be read. The
+    page is the only source: its whole text is translated (a Thai one written again in
+    the AI's words), with no feeds' headlines, no other article and no search."""
+    got = ai.fetch_article(url, whole=True)
     print("[topic_post] article {}: {}".format(url, got["status"]))
+    if got["status"] != "ok":
+        return None
     # the site's name without its tagline ("มิติหุ้น | ชี้ชัดทุกการลงทุน")
     site = re.split(r"\s+[|–—]\s+", got.get("site") or "")[0].strip()
     title = _page_title(got.get("title") or "", site)
-    if got["status"] == "ok" and title:
-        publisher = site or re.sub(r"^www\.", "", urlparse(url).netloc)
-        lead = {"title": title, "publisher": publisher, "link": url, "time": datetime.now(timezone.utc),
-                "kws": _keywords(title), "desc": "", "google": False}
-        related = [h for h in heads if h["link"] != url and h["title"].lower() != title.lower()
-                   and _same(h["kws"], lead["kws"])]
-        topic = _topic([lead] + related, lead)
-        articles = _articles(topic, [{"publisher": publisher, "title": title, "text": got["text"],
-                                      "link": url}])
-        print("[topic_post] {} related headlines in the feeds".format(len(related)))
-        excerpt = _excerpt(_body({"text": got["text"], "title": title}))
-        if excerpt:
-            return topic, articles, {"title": title, "publisher": publisher, "excerpt": excerpt,
-                                     "rank": 0, "plain": True, "link": url}
-        print("[topic_post] the article's opening has no whole sentences to translate")
-        source = _source(topic, articles)
-        if source:
-            return topic, articles, source
-    elif got["status"] == "ok":
+    if not title:
         print("[topic_post] the page has no headline")
-    if query:
-        print("[topic_post] can't use the article; searching the feeds for the topic: " + query)
-        return from_topic(query, heads, hours)
-    words = _slug_words(url)
-    if not words:
-        print("[topic_post] can't read the article, and its link has no words to search; "
-              "try --topic instead")
         return None
-    print("[topic_post] can't use the article; searching the feeds for its link's words: " + words)
-    return from_topic(words, heads, hours)
+    publisher = site or re.sub(r"^www\.", "", urlparse(url).netloc)
+    lead = {"title": title, "publisher": publisher, "link": url, "time": datetime.now(timezone.utc),
+            "kws": _keywords(title), "desc": "", "google": False}
+    text = _TICKER.sub("", _body({"text": got["text"], "title": title})).strip()
+    source = {"title": title, "publisher": publisher, "excerpt": text, "link": url, "rank": 0, "plain": True, "page_only": True}
+    print("[topic_post] translating the whole page, the only source ({} characters)".format(len(text)))
+    return _topic([lead], lead), [], source
 
 
 # --- On demand: Thai news (Thai search words that the English feeds don't have) ----
@@ -874,6 +852,17 @@ _OPENER = re.compile(
 _TICKER = re.compile(r"\s*\(\s*[A-Z]{2,12}\s*[+\-\u2212\u25b2\u25bc]?\s*\d[\d.,]*%\s*\)")
 
 
+def _sentences(text: str) -> List[str]:
+    """An English text's sentences."""
+    parts = []
+    for p in _SENTENCE_END.split(text):
+        if parts and _ABBREV.search(parts[-1]):  # "U.S." / "Nov." doesn't end a sentence
+            parts[-1] += " " + p
+        else:
+            parts.append(p)
+    return parts
+
+
 def _excerpt(text: str, starts=None, goes_on=None) -> str:
     """The text's first 2-3 whole sentences (about 50-80 words), without a dateline
     ("NEW YORK, Nov 28 (Reuters) -") or a newsletter's greeting ("Hello, this is ...
@@ -884,12 +873,7 @@ def _excerpt(text: str, starts=None, goes_on=None) -> str:
     if ai.is_thai(text):
         return _thai_excerpt(text)
     text = _DATELINE.sub("", _TICKER.sub("", re.sub(r"\s+", " ", text or "")).strip())
-    parts = []
-    for p in _SENTENCE_END.split(text):
-        if parts and _ABBREV.search(parts[-1]):  # "U.S." / "Nov." doesn't end a sentence
-            parts[-1] += " " + p
-        else:
-            parts.append(p)
+    parts = _sentences(text)
     while parts and _OPENER.search(parts[0]):
         parts.pop(0)   # the greeting, not the news
     if starts:
@@ -986,6 +970,9 @@ def _source(topic: Dict, articles: List[Dict]) -> Optional[Dict]:
 
 
 def _context(topic: Dict, articles: List[Dict], source: Dict) -> str:
+    if source.get("page_only"):   # --url: the page itself, nothing else
+        return "\n".join(["TO TRANSLATE (from {}):".format(source["publisher"]),
+                          "HEADLINE: " + source["title"], "TEXT: " + source["excerpt"]])
     parts = ["TOPIC: covered by {} publishers: {}".format(
         len(topic["publishers"]), ", ".join(topic["publishers"])), "", "HEADLINES (newest first):"]
     for n, h in enumerate(topic["items"][:_MAX_HEADLINES], 1):
@@ -1248,8 +1235,11 @@ _WHAT_PARAGRAPHS = '''["a list of short paragraphs (2-3 sentences each, one idea
            of the text is its own short item) that together are: {}"]'''
 
 
-ALERT_PROMPT = """You write a breaking-news flash for Thai investors: a financial news story the
-Page's editor picked to post right now. Everything you know about it is below.
+_ABOUT_ALERT = ("You write a breaking-news flash for Thai investors: a financial news story the\n"
+                "Page's editor picked to post right now.")
+_ABOUT_PAGE = ("You translate a news article for Thai investors: a page the Page's editor picked to\n"
+               "post. The post is the translation of that page only.")
+ALERT_PROMPT = """{about} Everything you know about it is below.
 Return JSON with only the "social" key, written in {lang} in the "social" style:
 {{"social": {{
   "headline": {headline_rule},
@@ -1269,7 +1259,8 @@ or nudges to trade.
 
 
 def _ask_alert(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict]:
-    """The breaking alert's translated headline and opening, checked, or None."""
+    """The translated headline and text of a --topic breaking alert, checked, or None
+    (a --url page: _ask_page)."""
     key = config.GEMINI_API_KEY
     if not key:
         print("[topic_post] GEMINI_API_KEY not set")
@@ -1281,8 +1272,8 @@ def _ask_alert(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict
     rules = _rules(source)
     if full:
         rules["what_rule"] = _WHAT_PARAGRAPHS.format(rules["what_rule"].strip().strip('"'))
-    prompt = ALERT_PROMPT.format(lang=config.AI_SOCIAL_LANG, topic=_context(topic, articles, source),
-                                 **rules, focus=_FOCUS.format(query=focus) if focus else "")
+    prompt = ALERT_PROMPT.format(about=_ABOUT_ALERT, lang=config.AI_SOCIAL_LANG,
+                                 topic=_context(topic, articles, source), **rules, focus=_FOCUS.format(query=focus) if focus else "")
     for attempt in (1, 2):
         out, model = ai._ask(key, prompt)
         raw = ai._social_in_lang(key, model, out.get("social", out)) if isinstance(out, dict) else None
@@ -1310,8 +1301,163 @@ def _ask_alert(topic: Dict, articles: List[Dict], source: Dict) -> Optional[Dict
     return None
 
 
+PART_PROMPT = """{about} It is long, so it is translated in {n} parts, one at a time; this is part {i}.
+Return JSON with only the "social" key, written in {lang} in the "social" style:
+{{"social": {{"what": {what_rule}}}}}
+The post's headline and the paragraph before this part are already translated (below), only so
+that names, terms and tone stay the same: never repeat or translate them. Start right with this
+part's first sentence and stop after its last one: no introduction, summary or closing line.
+Facts only: no analysis, opinion or anything that isn't in the text.
+Numbers: only numbers written in the text below, written the same way ({year_rule}).
+Write fully in {lang}; English only for names, tickers and well-known terms such as AI, Fed or
+CPI. No emoji.
+
+ALREADY TRANSLATED, HEADLINE: {headline}
+ALREADY TRANSLATED, THE PARAGRAPH BEFORE: {before}
+
+TO TRANSLATE (from {publisher}, part {i} of {n}):
+TEXT: {text}
+"""
+# A page (--url) longer than _SPLIT_OVER characters (about 800 English words) is translated in
+# parts of about _PART_CHARS (600 words): shorter requests, and only a part that fails is asked
+# again. Thai text is about as long in characters. Each part is one request of the day's quota.
+_SPLIT_OVER, _PART_CHARS = 4800, 3600
+_PART_TRIES = 3       # requests for a part: the first and two more that say what was wrong
+# a Thai vowel or tone mark with no letter under it ("ผู้เพาะ ูก"): a slip of a lighter model
+_BROKEN_THAI = re.compile("(?:^|[^\u0e01-\u0e4e])[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]")
+_MIN_LENGTH = 0.4     # a translation shorter than this share of its text left something out
+
+
+def _page_parts(text: str) -> List[str]:
+    """A page's text (a paragraph a line) in parts to translate: whole when it is short, else
+    cut between paragraphs, and inside a very long one between sentences (Thai has no full
+    stops: at a space between two Thai words, so a number keeps its unit)."""
+    if len(text) <= _SPLIT_OVER:
+        return [text]
+    most = len(text) / -(-len(text) // _PART_CHARS) * 1.1   # parts of about the same length
+    bits = []   # (what joins it to the one before, text)
+    for para in text.split("\n"):
+        if len(para) <= most:
+            bits.append(("\n", para))
+            continue
+        inside = (re.split(r"(?<=[ก-๛]) (?=[ก-๛])", para) if ai.is_thai(para) else _sentences(para))
+        bits += [("\n" if i == 0 else " ", s) for i, s in enumerate(inside)]
+    parts = []
+    for join, bit in bits:
+        if parts and len(parts[-1]) + len(bit) < most:
+            parts[-1] += join + bit
+        else:
+            parts.append(bit)
+    if len(parts) > 1 and len(parts[-1]) < _PART_CHARS // 4:   # a few last lines: no request of their own
+        last = parts.pop()
+        parts[-1] += "\n" + last
+    return parts
+
+
+def _part_paragraphs(raw, text: str, source: Dict, first: bool):
+    """(the translated paragraphs of a part, what is wrong with them). Nothing is dropped
+    quietly: any problem refuses the answer, so a part is whole or asked again."""
+    # every number of the part must be there: one swapped for another of the text ("45%"
+    # written as an "80%" from the next line) shows only as the missing one
+    allowed, must = _news_numbers({"items": []}, [], {"title": source["title"], "excerpt": text})
+    vals = raw.get("what")
+    vals = [v for v in (vals if isinstance(vals, list) else [vals]) if str(v or "").strip()]
+    paras, wrong = [], []
+    for v in vals:
+        s = ai._social_line(v)
+        bad = _bad_numbers(s, allowed)
+        if not s:
+            wrong.append("garbled text (stray letters): " + str(v)[:60])
+        elif _BROKEN_THAI.search(s):
+            wrong.append("a broken Thai word: " + s[max(0, _BROKEN_THAI.search(s).start() - 20):][:50])
+        elif bad:
+            wrong.append("numbers that are not written in the text: " + ", ".join(bad))
+        elif not ai._lang_ok(s) and len(s) > 40:   # a short one may be only a name
+            wrong.append("a paragraph not in {}: {}".format(config.AI_SOCIAL_LANG, s[:60]))
+        paras.append(s)
+    what = " ".join(paras)
+    if not wrong:
+        left = _left_out(must, what + " " + (ai._social_line(raw.get("headline")) if first else ""))
+        if len(what) < _MIN_LENGTH * len(text):
+            wrong.append("it is much shorter than the text: translate every sentence")
+        elif left:
+            wrong.append("numbers of the text left out: " + ", ".join(left))
+        elif not _what_ok(what, set(), dict(source, excerpt=text)):
+            wrong.append("sentences copied from the text: write them in your own words")
+    if len(paras) == 1 and ai._tlen(paras[0]) > _PARA_MAX * 3 // 2:
+        paras = _split(paras[0], _PARA_MAX)   # one block anyway: cut at spaces
+    return paras, wrong
+
+
+def _ask_page(source: Dict, alert: bool = False) -> Optional[Dict]:
+    """The translated headline and whole text of a page (--url), or None. A long page is
+    translated part by part (_page_parts), each checked and asked again alone; when one
+    part fails every time, nothing is posted (never a page with a piece missing). Only the
+    full Flash models are asked: when they are busy or out of quota, nothing is posted."""
+    key = config.GEMINI_API_KEY
+    if not key:
+        print("[topic_post] GEMINI_API_KEY not set")
+        return None
+    parts = _page_parts(source["excerpt"])
+    if len(parts) > 1:
+        print("[topic_post] a long page: translating it in {} parts ({} characters)".format(
+            len(parts), " + ".join(str(len(p)) for p in parts)))
+    rules = _rules(source)
+    rules["what_rule"] = _WHAT_PARAGRAPHS.format(rules["what_rule"].strip().strip('"'))
+    about = _ABOUT_ALERT if alert else _ABOUT_PAGE
+    got, paras = {}, []
+    for i, text in enumerate(parts, 1):
+        if i == 1:
+            prompt = ALERT_PROMPT.format(
+                about=about, lang=config.AI_SOCIAL_LANG, topic=_context({}, [], dict(source, excerpt=text)), **rules,
+                focus="TEXT below is the first of {} parts: translate all of it and only it.\n".format(len(parts))
+                if len(parts) > 1 else "")
+        else:
+            prompt = PART_PROMPT.format(about=about, lang=config.AI_SOCIAL_LANG, i=i, n=len(parts), text=text,
+                                        what_rule=rules["what_rule"], year_rule=rules["year_rule"],
+                                        headline=got["headline"], before=paras[-1], publisher=source["publisher"])
+        name = "part {} of {}".format(i, len(parts)) if len(parts) > 1 else "the page"
+        done, wrong, silent = None, [], 0
+        for attempt in range(1, _PART_TRIES + 1):
+            again = ("\nYour last answer was refused. Fix this and answer again in full: {}\n".format(
+                "; ".join(dict.fromkeys(wrong))) if wrong else "")
+            # no Flash-Lite: it garbles words the checks can't see ("การนำตาล" for "การนำเข้า")
+            out, model = ai._ask(key, prompt + again, lite=False)
+            raw = out.get("social", out) if isinstance(out, dict) else None
+            if not isinstance(raw, dict):
+                print("[topic_post] {}, attempt {}: no answer".format(name, attempt))
+                silent += 1
+                if silent == 2:   # every model busy or out of quota, twice
+                    break
+                continue
+            new, wrong = _part_paragraphs(raw, text, source, i == 1)
+            if wrong:
+                print("[topic_post] {}, attempt {} refused: {}".format(name, attempt, "; ".join(wrong)[:300]))
+                continue
+            if i == 1:
+                allowed = _news_numbers({"items": []}, [], source)[0]
+                headline = _checked(raw.get("headline"), "headline", allowed) or _checked(
+                    _translate_headline(key, model, source["title"], _rewrite(source)), "headline", allowed)
+                if not headline:
+                    print("[topic_post] {}, attempt {}: no usable headline".format(name, attempt))
+                    wrong = ["the headline was not usable"]
+                    continue
+                got = {"headline": headline, "hashtags": raw.get("hashtags") or [],
+                       "hashtags_en": raw.get("hashtags_en") or [], "model": model,
+                       "kind": "alert" if alert else "news"}
+            done = new
+            break
+        if not done:
+            print("[topic_post] {} could not be translated; nothing is posted".format(name))
+            return None
+        if len(parts) > 1:
+            print("[topic_post] {} translated ({})".format(name, model))
+        paras += done
+    return dict(got, what="\n\n".join(paras))
+
+
 def _full_source(source: Dict, articles: List[Dict]) -> None:
-    """With a link, the alert translates the whole article, not only its opening."""
+    """A --topic alert translates the whole article when it is readable, not only its opening."""
     art = next((a for a in articles if source.get("plain") and a["link"] == source.get("link")), None)
     if not art:
         return
@@ -1323,10 +1469,12 @@ def _full_source(source: Dict, articles: List[Dict]) -> None:
         print("[topic_post] alert: translating the whole article ({} words)".format(len(full.split())))
 
 
-def build_alert(got: Dict, source: Dict) -> Dict:
-    """The breaking alert: the translated headline and opening, the source, no
-    analysis. Its "original news" line makes it a recent topic like any topic post."""
-    head = "{} {}: {}".format(_ALERT_ICON, _TH_ALERT, got["headline"])
+def build_alert(got: Dict, source: Dict, alert: bool = True) -> Dict:
+    """The breaking alert (or, not `alert`, a --url post: the same without the breaking
+    label): the translated headline and text, the source, no analysis. Its "original
+    news" line makes it a recent topic like any topic post."""
+    head = ("{} {}: {}".format(_ALERT_ICON, _TH_ALERT, got["headline"]) if alert
+            else "\U0001f4cc " + got["headline"])
     original = "\U0001f4c4 {}: \"{}\" ({})".format(_TH_ORIGINAL, source["title"].replace('"', "'"),
                                                    source["publisher"])
     sources = [original] + (["\U0001f517 {}: {}".format(_TH_LINK, _clean_link(source["link"]))]
@@ -1341,7 +1489,7 @@ def build_alert(got: Dict, source: Dict) -> Dict:
     if tags:
         fb += [ai._SEP, " ".join(tags)]
 
-    # Threads: the flash in the main post (the translation in a reply when it doesn't
+    # Threads: the text in the main post (the translation in a reply when it doesn't
     # fit), the source in the last reply
     topic_tag = ai.topic_tag(config.TOPIC_THREADS_TOPIC)
     tail = [topic_tag] if topic_tag else tags[:1]
@@ -1355,10 +1503,11 @@ def build_alert(got: Dict, source: Dict) -> Dict:
     return {"facebook": _fb_text(fb), "threads": [main] + ai.pack_replies(replies)}
 
 
-def alert_card(got: Dict, source: Dict):
-    """The alert's card image (the topic card with the alert label), or None."""
+def alert_card(got: Dict, source: Dict, alert: bool = True):
+    """The card image of an alert (the topic card with the alert label) or, not
+    `alert`, of a --url post, or None."""
     return post_card.topic_card(
-        "{} {}".format(_ALERT_ICON, _TH_ALERT), ai.th_date(datetime.now(timezone(timedelta(hours=7))).date()),
+        "{} {}".format(_ALERT_ICON, _TH_ALERT) if alert else _TH_DEEP, ai.th_date(datetime.now(timezone(timedelta(hours=7))).date()),
         got["headline"], "", _TH_READ_ON, "{}: {}".format(_TH_ORIGINAL, source["publisher"]))
 
 
@@ -1480,6 +1629,7 @@ def save_parts(path: str, got: Dict, source: Dict, picked: bool) -> None:
     the question are left out: the video tells the facts only."""
     parts = {"day": datetime.now(timezone(timedelta(hours=7))).date().isoformat(), "picked": picked,
              "model": got.get("model"), "kind": got.get("kind") or "news",
+             "page_only": bool(source.get("page_only")),   # --url: the video's script without Flash-Lite too
              "source": {k: source.get(k) or "" for k in ("title", "publisher", "link", "excerpt")}}
     parts.update({k: got.get(k) or ([] if k in ("points", "hashtags", "hashtags_en") else "")
                   for k in ("headline", "what", "points", "background", "watch", "hashtags", "hashtags_en")})
@@ -1503,16 +1653,20 @@ def main(argv=None) -> int:
     ap.add_argument("--topics", action="store_true", help="only print the ranked topics (no AI)")
     ap.add_argument("--force", action="store_true",
                     help="post even if today's post (with --url / --topic: this article) is already up")
-    ap.add_argument("--url", default="", help="post this article now (on demand)")
+    ap.add_argument("--url", default="", help="translate this page and post it now (on demand): the page is the only "
+                         "source, no analysis")
     ap.add_argument("--topic", default="", help="post the story about these words now (on demand)")
     ap.add_argument("--kind", choices=KINDS, default="news",
-                    help="with --url / --topic: person = a story about a person (a death, retirement, "
+                    help="with --topic: person = a story about a person (a death, retirement, "
                          "new CEO...): their path, what comes next and the impact instead of upside / risk")
     ap.add_argument("--alert", action="store_true",
-                    help="with --url / --topic: a short breaking alert (the translated headline and "
-                         "opening, the source), no analysis and no video")
+                    help="with --url / --topic: a breaking alert (the translated headline and "
+                         "text, the source), no analysis and no video")
     ap.add_argument("--save-parts", metavar="FILE",
                     help="also save the post's facts (JSON) for the video (jobs/topic_video.py)")
+    ap.add_argument("--video-only", action="store_true",
+                    help="with --url / --topic and --save-parts: only save the facts for the video "
+                         "(jobs/topic_video.py), no text post, also when the article is already posted")
     ap.add_argument("--output", choices=OUTPUTS, default=None,
                     help="the day's post on Facebook: all / post (with the post) or reel / story / "
                          "reel_story (the video only); ig_post = the Instagram post only (on-demand "
@@ -1525,8 +1679,12 @@ def main(argv=None) -> int:
         return 1
     on_demand = bool(url or query)
     if args.kind != "news" and not on_demand:
-        print("[topic_post] --kind {} is for an on-demand post (--url / --topic)".format(args.kind))
+        print("[topic_post] --kind {} is for an on-demand post (--topic)".format(args.kind))
         return 1
+    if url and query:
+        print("[topic_post] --url translates that page only; --topic is not used")
+    if url and args.kind != "news":
+        print("[topic_post] --url translates that page only (no analysis); --kind is not used")
     if args.alert and not on_demand:
         print("[topic_post] --alert needs the story: give --url or --topic")
         return 1
@@ -1535,6 +1693,10 @@ def main(argv=None) -> int:
     except ValueError as exc:
         print("[topic_post] {}".format(exc))
         return 1
+    if args.video_only and not (on_demand and args.save_parts and output != "ig_post"):
+        print("[topic_post] --video-only needs the story (--url or --topic) and --save-parts, and "
+              "an output other than ig_post")
+        return 1
     # the day's post as a video only: no text post on Facebook (Threads still gets it)
     video_only = not on_demand and output in VIDEO_ONLY
     if video_only:
@@ -1542,7 +1704,7 @@ def main(argv=None) -> int:
               "the video)".format(output))
 
     todo, failed = [], False
-    if not (args.dry_run or args.topics):
+    if not (args.dry_run or args.topics or args.video_only):
         # today's topic post: one from today (Thai date) with the analysis heading
         # (Facebook) or the "analysis in the thread below" line (Threads). An
         # on-demand post isn't the day's post: only the settings are checked.
@@ -1562,15 +1724,18 @@ def main(argv=None) -> int:
             return 1 if failed else 0
 
     hours = max(config.TOPIC_LOOKBACK_HOURS, PICK_HOURS) if on_demand else config.TOPIC_LOOKBACK_HOURS
-    heads = headlines(hours)
-    print("[topic_post] {} headlines of the last {}h".format(len(heads), hours))
+    heads = []
+    if args.topics or not url:   # --url: the page is the only source
+        heads = headlines(hours)
+        print("[topic_post] {} headlines of the last {}h".format(len(heads), hours))
     if args.topics:
         _show_topics(topics(heads))
         return 0
     if on_demand:
-        picked = from_url(url, heads, query, hours) if url else from_topic(query, heads, hours)
+        picked = from_url(url) if url else from_topic(query, heads, hours)
         if not picked:
-            print("[topic_post] no readable story found for {!r}; nothing posted".format(url or query))
+            print("[topic_post] {} {!r}; nothing posted".format(
+                "can't read the page" if url else "no readable story found for", url or query))
             return 1
     else:
         ranked = topics(heads)
@@ -1587,13 +1752,16 @@ def main(argv=None) -> int:
         source["publisher"], source["title"]))
     print("[topic_post] text{}: {}".format(" (Thai: written again, not translated)" if _rewrite(source) else "",
                                           source["excerpt"]))
-    if on_demand and not (args.dry_run or args.force) and \
+    if on_demand and not (args.dry_run or args.force or args.video_only) and \
             source["title"].replace('"', "'").lower() in [t.lower() for t in posted_titles()]:
         print("[topic_post] this article is already in a recent post; nothing posted. "
               "Use --force to post it again.")
         return 0
 
-    if args.alert:
+    translate_only = args.alert or bool(url)   # no key points, no analysis
+    if url:
+        got = _ask_page(source, alert=args.alert)
+    elif args.alert:
         _full_source(source, articles)
         got = _ask_alert(topic, articles, source)
     else:
@@ -1601,8 +1769,14 @@ def main(argv=None) -> int:
     if not got:
         print("[topic_post] the AI gave no usable post; nothing posted")
         return 1
-    if args.alert:   # the video (with "video" ticked) tells the headline and what happened
-        post, image = build_alert(got, source), alert_card(got, source)
+    if args.video_only:
+        save_parts(args.save_parts, got, source, on_demand)
+        print("[topic_post] video only: no text post; the video's facts are saved\n{}\n\n{}".format(
+            got["headline"], got["what"]))
+        return 0
+    if translate_only:   # the video (with "video" ticked) tells the headline and what happened
+        post = build_alert(got, source, alert=args.alert)
+        image = alert_card(got, source, alert=args.alert)
         if args.save_parts:
             save_parts(args.save_parts, got, source, on_demand)
     else:

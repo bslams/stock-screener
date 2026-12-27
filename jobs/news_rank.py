@@ -1,10 +1,12 @@
-"""What the news posts (jobs/fb_post.py: 07:30 US, 09:30 Thailand, 17:30 Asia +
-Europe) may pick, how big a story is, and which stories were posted already.
+"""What the news posts (jobs/fb_post.py: 07:30 US, 09:30 Thailand, 12:30 technology,
+17:30 Asia + Europe) may pick, how big a story is, and which stories were posted already.
 
 - region_ok(): the 07:30 post is US news only, the 09:30 post Thailand only, the
   17:30 post Asia (without Thailand) + Europe only (by the places / markets a
   headline names; a headline that names none is left to the AI's rules). The
-  Thai post also drops the general news of its feeds (crime, sport...).
+  Thai post also drops the general news of its feeds (crime, sport...). The 12:30
+  post ("tech") is technology news from anywhere, without geopolitics, economics,
+  stock market news, gadget reviews, games and shopping deals.
 - impact(): a headline's market impact + reader interest from its words (central
   banks, key data, index / bond / oil moves, tariffs, results and deals, big
   names), minus features, tips and general news. top_news(by_impact=True) ranks
@@ -63,6 +65,57 @@ _TH_GENERAL = re.compile(
 # Kaohoon's daily data lists ("Top 30 Short-Selling Thai Stocks on 3 December 2026")
 _TH_LISTS = re.compile(r"^top \d+\b", _I)
 
+# Technology: the 12:30 post (region "tech") only carries headlines that name a technology
+# subject or company (its Google News searches also match unrelated stories).
+_TECH = re.compile(
+    r"\b(tech|technolog\w*|ai|a\.i\.|artificial intelligence|chatbots?|chatgpt|gpt-?\d*|llms?|"
+    r"chips?|chipmak\w*|semiconductors?|memory|dram|hbm\w*|gpus?|processors?|foundry|quantum|"
+    r"data cent(?:er|re)s?|cloud|software|saas|cyber\w*|hack\w*|ransomware|malware|data breach|"
+    r"robots?|robotics?|robotaxis?|humanoids?|self-driving|autonomous|satellites?|"
+    r"smartphones?|iphones?|android|smart glasses|wearables?|app store|apps?|social media|"
+    r"internet|broadband|5g|6g|startups?|evs?|electric vehicles?|"
+    r"nvidia|apple|microsoft|alphabet|google|amazon|aws|meta|tesla|broadcom|amd|intel|qualcomm|"
+    r"micron|arm|asml|tsmc|samsung|sk hynix|softbank|sony|foxconn|oracle|salesforce|adobe|ibm|"
+    r"cisco|palantir|netflix|spotify|uber|openai|anthropic|xai|deepseek|mistral|perplexity|"
+    r"hugging face|coreweave|spacex|starlink|tiktok|bytedance|tencent|alibaba|baidu|huawei|"
+    r"xiaomi|byd|waymo|crowdstrike|cloudflare|snowflake|databricks|dell|super micro|supermicro|"
+    r"musk|altman|zuckerberg|jensen huang|nadella|pichai)\b", _I)
+# never in the technology post: reviews, shopping, games, leaks, event promotion, stock tips
+_TECH_GENERAL = re.compile(
+    r"\b(reviews?|reviewed|hands-on|unboxing|gifts?|best deals?|discounts?|cheapest|on sale|"
+    r"xbox|playstation|nintendo|steam deck|fortnite|gta|game pass|wallpapers?|leaks?|rumou?rs?|"
+    r"settings|best (?:tech|features?|apps?|phones?|laptops?)|(?:its|the) best features|how to get|"
+    r"get the most out of|does the work of|upgrade to|wild predictions|"
+    r"stock price & latest|market talk|etf|crossword|startup battlefield|techcrunch disrupt|newsletter|playlist|"
+    r"price targets?|stocks? to (?:buy|watch|own)|prediction|motley fool|cramer\w*|"
+    r"(?:buy|sell|own) (?:this|these|now|the dip)|better buy|time to (?:buy|sell)|our stocks)\b"
+    r"|^i (?:tried|tested|used|spent)\b", _I)
+
+# nor geopolitics and government policy, economics, or stock market news: the other news
+# posts have those ("price war" / "talent war" between companies are fine)
+_TECH_POLITICS = re.compile(
+    r"\b(geopolit\w*|tariffs?|trade (?:war|truce|deal|talks?|curbs?|tensions?)|sanctions?|"
+    r"(?:chip|export|ai|tech) (?:controls?|curbs?|bans?|bills?|restrictions?)|export\w*|"
+    r"u\.?s\.?[-–/ ]china|china[-–/ ]u\.?s|trump\w*|biden|vance|xi jinping|putin|modi|white house|"
+    r"congress|senat\w*|house passes|regulations?|lawmakers?|parliament|ministers?|governments?|elections?|"
+    r"democrats?|republicans?|national security|pentagon|military|army|navy|troops|missiles?|"
+    r"weapons?|warfare|warship|(?<!price )(?<!talent )(?<!streaming )wars?|ukrain\w*|russia\w*|"
+    r"israel\w*|iran\w*|gaza|houthis?|north korea\w*|kremlin|embassy|"
+    r"inflation|the fed|federal reserve|(?:interest )?rate (?:cuts?|hikes?)|interest rates?|"
+    r"central banks?|gdp|recession|econom\w*|jobs report|payrolls?|unemployment|imf|"
+    r"stocks?|wall street|nasdaq|s&p|dow jones|kospi|nikkei|hang seng|sell-?off|market cap|"
+    r"share price|shares (?:of|in|fall|fell|rise|rose|jump\w*|drop\w*|slid\w*|sink|sank|surge\w*|"
+    r"soar\w*|plunge\w*|tumble\w*|gain\w*|climb\w*|slump\w*|hit)|hedge funds?|billionaire investor)\b", _I)
+
+
+def tech_ok(title: str) -> bool:
+    """The headline is technology news for the 12:30 post: it names a technology subject
+    or company, and isn't about geopolitics, economics, the stock market or crypto (the
+    other posts have those), nor a review, shopping deal..."""
+    title = title or ""
+    return bool(_TECH.search(title)) and not any(
+        rx.search(title) for rx in (_CRYPTO, _TECH_POLITICS, _TECH_GENERAL))
+
 
 def thai(title: str) -> bool:
     """The headline is about Thailand."""
@@ -84,13 +137,16 @@ def regions(title: str) -> Dict[str, int]:
 
 def region_ok(title: str, region: Optional[str]) -> bool:
     """May the post of `region` (None: the 07:30 US post, "asia": the 17:30
-    Asia + Europe post, "th": the 09:30 Thai post) carry this headline? A
+    Asia + Europe post, "th": the 09:30 Thai post, "tech": the 12:30 technology
+    post, news from anywhere) carry this headline? A
     headline naming both the US and Asia / Europe belongs to the one named first
     ("Nvidia ... amid China curbs": US; "China hits back at US tariffs": Asia).
     Trump, the dollar... alone don't make a story American ("Trump praises
     India's economy": Asia). A headline about Thailand goes to the Thai post
     whatever else it names ("US tariffs hit Thai exports"), and to the 17:30
     post only when it also names another Asian / European place (a regional wrap)."""
+    if region == "tech":
+        return tech_ok(title)
     r = regions(title)
     if region == "th":
         if thai(title):

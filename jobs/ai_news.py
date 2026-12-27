@@ -37,7 +37,7 @@ from . import config
 # skipped (their story uses the RSS description instead).
 USER_AGENT = "news-digest-bot/1.0 (+personal daily news summary; respects robots.txt)"
 FETCH_TIMEOUT = 8
-MAX_ARTICLE_WORDS = 1200      # per article sent to the AI
+MAX_ARTICLE_WORDS = 1200      # per article sent to the AI (several in one request)
 MIN_ARTICLE_WORDS = 80        # less than this = not a real article body
 # Thai puts spaces only between phrases (a 2,000-character article has ~70 "words"),
 # so a Thai text is measured in characters
@@ -120,9 +120,11 @@ def _meta(html_text: str, *names: str) -> str:
     return ""
 
 
-def fetch_article(url: str) -> Dict:
+def fetch_article(url: str, whole: bool = False) -> Dict:
     """{"text": str, "status": "ok" | why it was skipped, "title": the page's
-    headline, "site": its publisher name} ("" when unknown). Never raises."""
+    headline, "site": its publisher name} ("" when unknown). The text is cut at
+    MAX_ARTICLE_WORDS / MAX_THAI_CHARS, on one line, unless `whole` (then one
+    paragraph a line). Never raises."""
     if not url or not url.startswith("http"):
         return {"text": "", "status": "no link"}
     host = urlparse(url).netloc.lower()
@@ -143,12 +145,18 @@ def fetch_article(url: str) -> Dict:
         return {"text": "", "status": "HTTP {}".format(r.status_code)}
     if "html" not in r.headers.get("Content-Type", "html"):
         return {"text": "", "status": "not html"}
-    text = re.sub(r"\s+", " ", _extract_text(r.text, r.url)).strip()
+    text = _extract_text(r.text, r.url)
+    if whole:   # its paragraphs stay on their own lines
+        text = "\n".join(p for p in (re.sub(r"\s+", " ", ln).strip() for ln in text.splitlines()) if p)
+    else:
+        text = re.sub(r"\s+", " ", text).strip()
     words = text.split()
     thai = is_thai(text)
     if (len(text) < MIN_THAI_CHARS) if thai else (len(words) < MIN_ARTICLE_WORDS):
         return {"text": "", "status": "too short (blocked or paywalled?)"}
-    if thai:   # cut at a space
+    if whole:
+        pass
+    elif thai:   # cut at a space
         text = text if len(text) <= MAX_THAI_CHARS else text[:MAX_THAI_CHARS].rsplit(" ", 1)[0]
     else:
         text = " ".join(words[:MAX_ARTICLE_WORDS])
@@ -168,11 +176,11 @@ _SPENT_KEYS: Dict[str, set] = {}
 
 def gemini_post(key: str, model: str, body: Dict, timeout: int) -> requests.Response:
     """POST `body` to `model`'s generateContent with `key`; when that key's quota refuses it
-    (HTTP 429), the same request with the backup key (config.GEMINI_API_KEY_2: a second
-    Google account's project, its own quota). A key whose day's quota ran out for this
+    (HTTP 429), the same request with the backup keys in turn (config.GEMINI_API_KEY_2, then
+    GEMINI_API_KEY_3: other Google accounts' projects, each its own quota). A key whose day's quota ran out for this
     model is skipped for the rest of the run. The last answer (a 429 when every key is
     refused); a network error raises, as requests does."""
-    keys = list(dict.fromkeys(k for k in (key, config.GEMINI_API_KEY_2) if k))
+    keys = list(dict.fromkeys(k for k in (key, config.GEMINI_API_KEY_2, config.GEMINI_API_KEY_3) if k))
     spent = _SPENT_KEYS.setdefault(model, set())
     todo = [k for k in keys if k not in spent] or keys[-1:]
     r = None
@@ -474,8 +482,37 @@ says). Leave out single-stock tips, broker recommendations and price targets, da
 No repeats: at most one SET market wrap or outlook, and no point that only repeats what
 another point (or the wrap) already says."""
 
-# Regional posts of jobs/fb_post.py (--region).
-REGIONS = ("asia", "th")
+# Which stories the technology post picks (jobs/fb_post.py --region tech, 12:30).
+_PICK_TECH = """This is the technology news post at 12:30 Thai time: points only about technology itself, from
+anywhere in the world - AI (new models, products, research), chips and computers, products and
+services of technology companies (Nvidia, Apple, Microsoft, Alphabet, Amazon, Meta, Tesla, TSMC,
+Samsung, Tencent, Alibaba, OpenAI...), software, cloud and data centers, cybersecurity (attacks,
+data leaks, serious flaws), robots and self-driving cars, electric cars, space, telecoms, science
+behind them, and the technology business (large deals, funding, results, court cases of a
+technology company). This replaces the rules above on investment news: a point needs no market
+effect, and "impact" is how much the story changes technology or the people and companies that
+use it (5 = a major launch or breakthrough, a very large deal, an attack or outage that hits
+millions; 1 = minor), "interest" how much Thai readers care about it.
+Never pick, whatever their impact: geopolitics and government policy (export controls, tariffs,
+trade disputes, sanctions, wars, elections, politicians, new laws), economics (growth, inflation,
+interest rates, jobs, central banks) and the stock market (share prices, chip or tech stocks
+falling or rising, investors buying or selling, analysts, ratings). Keep them out of the hook,
+subhook, details, "why", question and hashtags too, even when the story's text mentions them.
+"why" says what the news means for users, companies or the technology's future, not for share
+prices or portfolios. The question is about the technology (e.g. would you use it), not investing.
+Also leave out product reviews, shopping deals, games, rumours and leaks of gadgets, tips, opinion,
+interviews, predictions, year-end lists and features. A "basis: headline" story counts as much as
+one with article text (its point then says only what the headline says). A deal or plan that is
+only being discussed is written as talks (e.g. "กำลังเจรจา"), never as done, in the title too.
+Each event once: if two stories are about the same event, law, product or deal, use only one. At
+most two points about the same company; cover different parts of technology (not only AI) when the
+list has them. If the list has too few stories that fit, give fewer points: never fill a place
+with a story from the "never pick" list."""
+
+# Regional and topic posts of jobs/fb_post.py (--region).
+REGIONS = ("asia", "th", "tech")
+# words in most technology headlines: no theme of their own in the technology post's ranking
+_TECH_THEME_SKIP = ("ai", "tech", "technology", "chip", "semiconductor", "startup", "openai's")
 
 
 def _profile(region: Optional[str] = None) -> Dict:
@@ -484,7 +521,8 @@ def _profile(region: Optional[str] = None) -> Dict:
     hashtags, the AI's rules for picking stories, how many top stories it
     picks from and how many of those one feed may give (None: notify's default;
     a regional Google News search spans many publishers, so it gets more), the
-    reserved world / crypto places among them and the news points in the post."""
+    reserved world / crypto places among them, the news points in the post and
+    (optional) the words that make no theme in its ranking."""
     if region == "asia":
         return {"icon": "\U0001f30f", "series": config.ASIA_SERIES,
                 "topic": config.ASIA_THREADS_TOPIC, "tags": str(config.ASIA_TAGS).split(),
@@ -495,6 +533,12 @@ def _profile(region: Optional[str] = None) -> Dict:
                 "topic": config.TH_THREADS_TOPIC, "tags": str(config.TH_TAGS).split(),
                 "pick": _PICK_TH, "stories": config.TH_STORIES, "per_feed": 6,
                 "mins": {"world": 0, "crypto": 0}, "points": config.TH_POINTS}
+    if region == "tech":
+        return {"icon": "\U0001f4bb", "series": config.TECH_SERIES,
+                "topic": config.TECH_THREADS_TOPIC, "tags": str(config.TECH_TAGS).split(),
+                "pick": _PICK_TECH, "stories": config.TECH_STORIES, "per_feed": 8,
+                "mins": {"world": 0, "crypto": 0}, "points": config.TECH_POINTS,
+                "theme_skip": _TECH_THEME_SKIP}
     if region:
         raise ValueError("unknown region: {}".format(region))
     return {"icon": "\U0001f5de️", "series": config.AI_SOCIAL_SERIES,
@@ -513,8 +557,8 @@ def post_date_line(region: Optional[str] = None) -> str:
 
 
 def _points_wanted(region: Optional[str] = None) -> int:
-    """News points in the Facebook post (the region's: AI_SOCIAL_POINTS or
-    TH_POINTS, 2 to 10)."""
+    """News points in the Facebook post (the region's: AI_SOCIAL_POINTS,
+    TH_POINTS or TECH_POINTS, 2 to 10)."""
     return max(2, min(len(_NUM_EMOJI), _profile(region)["points"]))
 
 
@@ -746,7 +790,7 @@ def _social_prompt(region: Optional[str] = None, posted: Optional[List[str]] = N
     if posted:
         done = ("ALREADY POSTED in our last posts (don't pick these events again, in any words; "
                 "only a big new development of one may be a point, and then it says what is new):\n"
-                + "\n".join("- " + t for t in posted[:40]) + "\n")
+                + "\n".join("- " + t for t in posted[:60]) + "\n")
     return SOCIAL_PROMPT.format(
         lang=config.AI_SOCIAL_LANG, n_points=_points_wanted(region),
         icons=", ".join(_ICONS), pick_rules=_profile(region)["pick"], posted=done)
@@ -767,7 +811,8 @@ def build_social(news: Dict, region: Optional[str] = None,
         return None
     profile = _profile(region)
     stories = _prepare_stories(news, profile["stories"], profile["per_feed"],
-                               by_impact=True, mins=profile["mins"])
+                               by_impact=True, mins=profile["mins"],
+                               theme_skip=profile.get("theme_skip") or ())
     if not stories:
         print("[ai_news] no news stories; no social post.")
         return None
@@ -787,14 +832,14 @@ def build_social(news: Dict, region: Optional[str] = None,
 
 def _prepare_stories(news: Dict, n: Optional[int] = None,
                      per_feed: Optional[int] = None, by_impact: bool = False,
-                     mins: Optional[Dict[str, int]] = None) -> List[Dict]:
+                     mins: Optional[Dict[str, int]] = None, theme_skip=()) -> List[Dict]:
     """Today's top `n` stories (default AI_NEWS_STORIES; the email's Top News
     ranking, at most `per_feed` from one feed when given), each with its article
     text when it can be read (basis "article") or else "headline"."""
     from .notify import top_news  # same ranking as the email's Top News
     # reserved world / crypto stories land inside the detailed top 10
     stories = top_news(news, n or config.AI_NEWS_STORIES, reserve_within=config.AI_NEWS_DETAILED,
-                       by_impact=by_impact, mins=mins,
+                       by_impact=by_impact, mins=mins, theme_skip=theme_skip,
                        **({"per_feed_max": per_feed} if per_feed else {}))
     if not stories:
         return []
@@ -878,11 +923,11 @@ def build(news: Dict) -> Optional[Dict]:
     }
 
 
-def _ask(key: str, prompt: str):
+def _ask(key: str, prompt: str, lite: bool = True):
     """(JSON answer, model) from the first model in the chain that answers,
-    or (None, last model tried)."""
+    or (None, last model tried). Not `lite`: no Flash-Lite model is asked."""
     out, model = None, None
-    for model in _model_chain(key):
+    for model in [m for m in _model_chain(key) if lite or "lite" not in m]:
         for attempt in range(2):
             try:
                 out = _generate(key, model, prompt)
