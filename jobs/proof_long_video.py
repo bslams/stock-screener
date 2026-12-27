@@ -291,13 +291,21 @@ def _fs(lines: List[str], wide: bool) -> str:
     return "{}px".format(size + (4 if wide else 0))
 
 
+def _rows_look(lines: List[str], wide: bool, gap: str) -> Dict[str, str]:
+    """_page's text size, gap (`gap` up to 6 lines) and row padding for a list; 8 lines or
+    more get tighter rows, or they run over the heading."""
+    if len(lines) > 7:
+        return {"fs": "28px", "gap": "10px", "css": ".li{padding:8px 26px}"}
+    return {"fs": _fs(lines, wide), "gap": gap if len(lines) <= 6 else "14px" if wide else "12px"}
+
+
 def list_slide(heading: str, lines: List[str], on: Optional[List[int]] = None) -> str:
     """A heading and lines; `on` (1-based): the lines highlighted, the others dimmed."""
     e = html.escape
     items = "".join('<div class="li{}">{}</div>'.format(
         "" if not on else (" on" if i in on else " off"), e(x)) for i, x in enumerate(lines, 1))
     return _page('<div class="t">{}</div><div class="list">{}</div>'.format(e(heading), items),
-                 fs=_fs(lines, True), gap="14px" if len(lines) > 6 else "20px")
+                 **_rows_look(lines, True, "20px"))
 
 
 # the slides at phone width (the teaser's, wv.tall_page): the chart's columns are narrower
@@ -317,7 +325,7 @@ def results_slide(st: Dict, on: List[int], card: Optional[Path]) -> str:
     items = "".join('<div class="li{}">{}</div>'.format(
         "" if not on else (" on" if i in on else " off"), e(x)) for i, x in enumerate(st["results"], 1))
     return _page('<div class="res"><img src="{}"><div class="list">{}</div></div>'.format(card.as_uri(), items),
-                 tall=True, fs=_fs(st["results"], False), gap="12px" if len(st["results"]) > 6 else "18px")
+                 tall=True, **_rows_look(st["results"], False, "18px"))
 
 
 def chart_slide(st: Dict) -> Optional[str]:

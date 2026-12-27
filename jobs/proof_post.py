@@ -115,6 +115,9 @@ Each insight must connect at least two of the results and explain what they mean
 one number is higher or lower than another, what the gap between them tells), not restate a result
 line. Readers see the method, results and limits in the post already: don't repeat them, interpret
 them. The hook names one specific finding with its number.
+Averages: the first time a text mentions an average or a median, it says what is averaged and over how
+many years or cases, as the study has it (e.g. "ค่าเฉลี่ยของเดือน... จาก ... ปี"), so nobody takes one
+month's average for a full year's return.
 Numbers: use only numbers that appear below, copied exactly as written (same rounding, same sign);
 the years shown may be used too. No other numbers or dates, no forecasts of what happens next, no
 "buy" / "sell", no targets. Keep index names in English (S&P 500, VIX, Nikkei 225); no emoji in the texts.
@@ -365,6 +368,21 @@ def _bars(rows) -> List[Dict]:
             for r in rows]
 
 
+def _split_take(pos: pd.Series, neg: pd.Series, before: str) -> str:
+    """What the split by the time before (`before`) says about the chance of a rise:
+    no real gap (under 5 points), a gap that chance could explain (under 2 standard
+    errors), or a clear one."""
+    a, b = (pos > 0).mean(), (neg > 0).mean()
+    p = ((pos > 0).sum() + (neg > 0).sum()) / (len(pos) + len(neg))
+    se = (p * (1 - p) * (1 / len(pos) + 1 / len(neg))) ** 0.5
+    if abs(a - b) < 0.05:
+        return "สรุป: โอกาสปิดบวกแทบไม่ต่างกัน ไม่ว่า{}ตลาดจะขึ้นหรือลง".format(before)
+    side = "ขึ้น" if a > b else "ลง"
+    if abs(a - b) < 2 * se:
+        return "สรุป: โอกาสปิดบวกสูงกว่าเมื่อ{}ตลาด{} แต่จำนวนครั้งยังน้อย จึงอาจเป็นเรื่องบังเอิญ".format(before, side)
+    return "สรุป: ในอดีต โอกาสปิดบวกสูงกว่าชัดเจนเมื่อ{}ตลาด{}".format(before, side)
+
+
 # --- the studies -------------------------------------------------------------
 # Each returns {"key", "question" (Thai), "question_en", "method", "results",
 # "limits" (Thai lines), "answer" (Thai), "card", "source" (the card's footer)}.
@@ -408,17 +426,21 @@ def s_month(mk: Market, month: int) -> Dict:
         judge = "อยู่ระดับกลางเมื่อเทียบกับเดือนอื่น"
     results = [
         "เดือน{}ปิดบวก {} จาก {} ปี ({})".format(name, up, n, share(up / n)),
-        "ผลตอบแทนเฉลี่ย {} · {} {}".format(pc(x.mean()), _TH_MEDIAN, pc(x.median())),
-        "เทียบกับทุกเดือนรวมกัน: เฉลี่ย {} · ปิดบวก {}".format(pc(r.mean()), share((r > 0).mean())),
+        "ผลตอบแทนเฉพาะเดือน{} (จาก {} ปี): เฉลี่ย {} ต่อเดือน · {} {}".format(
+            name, n, pc(x.mean()), _TH_MEDIAN, pc(x.median())),
+        "เทียบกับเดือนทั่วไป (เฉลี่ยจากทั้ง 12 เดือน): ปิดบวก {} · เฉลี่ย {}".format(share((r > 0).mean()), pc(r.mean())),
         "อันดับ {} จาก 12 เดือนเมื่อวัดจากผลตอบแทนเฉลี่ย · อันดับ {} เมื่อวัดจากโอกาสปิดบวก".format(rank_avg, rank_up),
         "ปีที่ดีที่สุด {} ({}) · ปีที่แย่ที่สุด {} ({})".format(pc(x.max()), best.year, pc(x.min()), worst.year),
         "10 ปีล่าสุด ({}–{}): ปิดบวก {} จาก 10 ปี · เฉลี่ย {}".format(
             last10.index[0].year, last10.index[-1].year, int((last10 > 0).sum()), pc(last10.mean())),
     ]
-    for label, part in (("เป็นบวก", pos), ("ติดลบ", neg)):
+    when = "ถ้าปีก่อนหน้าตลาด{}" if month == 1 else "ถ้าตลาด{}" + before_txt
+    for label, part in (("ขึ้น", pos), ("ลง", neg)):
         if len(part):
-            results.append("ตลาด{}{} ({} ปี): เดือน{}ปิดบวก {} · เฉลี่ย {}".format(
-                label, before_txt, len(part), name, share((part > 0).mean()), pc(part.mean())))
+            results.append("{} (เกิดขึ้น {} ครั้ง): เดือน{}ปิดบวก {} ของครั้ง · เฉลี่ย {}".format(
+                when.format(label), len(part), name, share((part > 0).mean()), pc(part.mean())))
+    if len(pos) and len(neg):
+        results.append(_split_take(pos, neg, "ปีก่อนหน้า" if month == 1 else "ช่วงก่อนหน้า"))
     def month_ex(p):
         a, q = mm[p - 1], p - 1
         return ["S&P 500 จาก {:,.0f} (สิ้น{} {}) ปิดที่ {:,.0f} ({})".format(
@@ -442,7 +464,7 @@ def s_month(mk: Market, month: int) -> Dict:
                    "ค่าเฉลี่ยรายเดือนอาจถูกดึงขึ้นหรือลงได้ง่ายจากปีที่ผิดปกติเพียงปีเดียว จึงควรดูค่ามัธยฐานและโอกาสปิดบวกประกอบ",
                    _TH_PAST],
         "card": {"qa": [("ปิดบวกบ่อยแค่ไหน?", share(up / n),
-                         "{} จาก {} ปี · ทุกเดือนรวมกัน {}".format(up, n, share((r > 0).mean()))),
+                         "{} จาก {} ปี · เดือนทั่วไป {}".format(up, n, share((r > 0).mean()))),
                         ("อันดับเท่าไรใน 12 เดือน?", "อันดับ {}".format(rank_avg),
                          "วัดจากผลตอบแทนเฉลี่ย {} · ทุกเดือนเฉลี่ย {}".format(pc(x.mean()), pc(r.mean())))],
                  "bars_title": "S&P 500 เดือน{} ใน {} ปีล่าสุด".format(name, len(last10)),
