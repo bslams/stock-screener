@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26 22:06 UTC",
+  "generated_at": "2026-12-28 02:33 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -22,7 +22,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.5089,
+          "current": 12.5291,
           "avg5": 10.7049
         },
         "pbv": {
@@ -42,8 +42,8 @@
           "avg5": 0.9209
         },
         "revenue": {
-          "current": 27790999552.0,
-          "avg5": null
+          "current": 27712000000.0,
+          "avg5": 27989250000.0
         },
         "net_profit": {
           "current": 3290000000.0,
@@ -99,7 +99,7 @@
         },
         "revenue": {
           "current": 29432999936.0,
-          "avg5": null
+          "avg5": 29401250000.0
         },
         "net_profit": {
           "current": null,
@@ -154,8 +154,8 @@
           "avg5": -8.2867
         },
         "revenue": {
-          "current": 12938000384.0,
-          "avg5": null
+          "current": 12938000000.0,
+          "avg5": 10088750000.0
         },
         "net_profit": {
           "current": 3464000000.0,
@@ -210,8 +210,8 @@
           "avg5": 5.0098
         },
         "revenue": {
-          "current": 34294999040.0,
-          "avg5": null
+          "current": 34295000000.0,
+          "avg5": 30564500000.0
         },
         "net_profit": {
           "current": 4727000000.0,
@@ -266,8 +266,8 @@
           "avg5": 11.3393
         },
         "revenue": {
-          "current": 44487000064.0,
-          "avg5": null
+          "current": 45891000000.0,
+          "avg5": 48821500000.0
         },
         "net_profit": {
           "current": 3093000000.0,
@@ -322,8 +322,8 @@
           "avg5": 19.9109
         },
         "revenue": {
-          "current": 10871429120.0,
-          "avg5": null
+          "current": 11093955000.0,
+          "avg5": 9855130500.0
         },
         "net_profit": {
           "current": 1417977000.0,
@@ -378,8 +378,8 @@
           "avg5": 0.5186
         },
         "revenue": {
-          "current": 83299000320.0,
-          "avg5": null
+          "current": 93123000000.0,
+          "avg5": 79613750000.0
         },
         "net_profit": {
           "current": 19332000000.0,
@@ -434,8 +434,8 @@
           "avg5": 6.6893
         },
         "revenue": {
-          "current": 4158603008.0,
-          "avg5": null
+          "current": 4158603000.0,
+          "avg5": 3907717750.0
         },
         "net_profit": {
           "current": 491869000.0,
@@ -490,8 +490,8 @@
           "avg5": 5.7661
         },
         "revenue": {
-          "current": 20590000128.0,
-          "avg5": null
+          "current": 20590000000.0,
+          "avg5": 19412750000.0
         },
         "net_profit": {
           "current": 769000000.0,
@@ -546,8 +546,8 @@
           "avg5": 3.698
         },
         "revenue": {
-          "current": null,
-          "avg5": null
+          "current": 20799000000.0,
+          "avg5": 19619750000.0
         },
         "net_profit": {
           "current": -3932000000.0,
@@ -602,8 +602,8 @@
           "avg5": 5.0318
         },
         "revenue": {
-          "current": 6997000192.0,
-          "avg5": null
+          "current": 6997000000.0,
+          "avg5": 7971750000.0
         },
         "net_profit": {
           "current": 453000000.0,
@@ -638,7 +638,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.3248,
+          "current": 17.3374,
           "avg5": 9.487
         },
         "pbv": {
@@ -658,8 +658,8 @@
           "avg5": 3.3039
         },
         "revenue": {
-          "current": 55645999104.0,
-          "avg5": null
+          "current": 51846000000.0,
+          "avg5": 51766250000.0
         },
         "net_profit": {
           "current": 1390000000.0,
@@ -714,8 +714,8 @@
           "avg5": 3.3516
         },
         "revenue": {
-          "current": 5441357824.0,
-          "avg5": null
+          "current": 5441358000.0,
+          "avg5": 4813009750.0
         },
         "net_profit": {
           "current": -701621000.0,
@@ -750,7 +750,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.0995,
+          "current": 19.8345,
           "avg5": 10.1111
         },
         "pbv": {
@@ -770,8 +770,8 @@
           "avg5": 3.9488
         },
         "revenue": {
-          "current": 6153171968.0,
-          "avg5": null
+          "current": 6153172000.0,
+          "avg5": 6864391500.0
         },
         "net_profit": {
           "current": 681626000.0,
@@ -826,8 +826,8 @@
           "avg5": 0.4328
         },
         "revenue": {
-          "current": 24778000384.0,
-          "avg5": null
+          "current": 24778000000.0,
+          "avg5": 25978250000.0
         },
         "net_profit": {
           "current": -3467000000.0,
@@ -882,8 +882,8 @@
           "avg5": 2.7892
         },
         "revenue": {
-          "current": 6466490880.0,
-          "avg5": null
+          "current": 6020894000.0,
+          "avg5": 4200918000.0
         },
         "net_profit": {
           "current": 654410000.0,
@@ -938,8 +938,8 @@
           "avg5": -1.6771
         },
         "revenue": {
-          "current": 14726899712.0,
-          "avg5": null
+          "current": 23842900000.0,
+          "avg5": 25498325000.0
         },
         "net_profit": {
           "current": -607800000.0,
@@ -974,7 +974,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.2542,
+          "current": 15.0041,
           "avg5": 25.6054
         },
         "pbv": {
@@ -997,8 +997,8 @@
           "avg5": 7.0846
         },
         "revenue": {
-          "current": 13603999744.0,
-          "avg5": null
+          "current": 13604000000.0,
+          "avg5": 9699250000.0
         },
         "net_profit": {
           "current": 1612000000.0,
@@ -1033,7 +1033,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.4882,
+          "current": 17.1343,
           "avg5": 56.3761
         },
         "pbv": {
@@ -1056,8 +1056,8 @@
           "avg5": 33.0614
         },
         "revenue": {
-          "current": 2534873088.0,
-          "avg5": null
+          "current": 2534873000.0,
+          "avg5": 1939206250.0
         },
         "net_profit": {
           "current": 834967000.0,
@@ -1112,8 +1112,8 @@
           "avg5": 2.371
         },
         "revenue": {
-          "current": 25646370816.0,
-          "avg5": null
+          "current": 25646371000.0,
+          "avg5": 21940486500.0
         },
         "net_profit": {
           "current": 461149000.0,
@@ -1168,8 +1168,8 @@
           "avg5": 3.3499
         },
         "revenue": {
-          "current": 23128000512.0,
-          "avg5": null
+          "current": 23128000000.0,
+          "avg5": 15206250000.0
         },
         "net_profit": {
           "current": 1647000000.0,
@@ -1224,8 +1224,8 @@
           "avg5": 0.3302
         },
         "revenue": {
-          "current": 15283000320.0,
-          "avg5": null
+          "current": 15283000000.0,
+          "avg5": 15223250000.0
         },
         "net_profit": {
           "current": 368000000.0,
@@ -1280,8 +1280,8 @@
           "avg5": -1.6243
         },
         "revenue": {
-          "current": 11610999808.0,
-          "avg5": null
+          "current": 11611000000.0,
+          "avg5": 10574250000.0
         },
         "net_profit": {
           "current": -723000000.0,
@@ -1336,8 +1336,8 @@
           "avg5": -1.2358
         },
         "revenue": {
-          "current": 10162927616.0,
-          "avg5": null
+          "current": 10162928000.0,
+          "avg5": 8175231750.0
         },
         "net_profit": {
           "current": 832938000.0,
@@ -1372,7 +1372,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 6.6209,
+          "current": 6.8146,
           "avg5": 6.1649
         },
         "pbv": {
@@ -1392,8 +1392,8 @@
           "avg5": 14.5905
         },
         "revenue": {
-          "current": 9237000192.0,
-          "avg5": null
+          "current": 9460000000.0,
+          "avg5": 9502750000.0
         },
         "net_profit": {
           "current": 2170000000.0,
@@ -1430,7 +1430,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.5089,
+          "current": 12.5291,
           "avg5": 10.7049
         },
         "pbv": {
@@ -1450,8 +1450,8 @@
           "avg5": 0.9209
         },
         "revenue": {
-          "current": 27790999552.0,
-          "avg5": null
+          "current": 27712000000.0,
+          "avg5": 27989250000.0
         },
         "net_profit": {
           "current": 3290000000.0,
@@ -1507,7 +1507,7 @@
         },
         "revenue": {
           "current": 29432999936.0,
-          "avg5": null
+          "avg5": 29401250000.0
         },
         "net_profit": {
           "current": null,
@@ -1562,8 +1562,8 @@
           "avg5": -8.2867
         },
         "revenue": {
-          "current": 12938000384.0,
-          "avg5": null
+          "current": 12938000000.0,
+          "avg5": 10088750000.0
         },
         "net_profit": {
           "current": 3464000000.0,
@@ -1618,8 +1618,8 @@
           "avg5": 5.0098
         },
         "revenue": {
-          "current": 34294999040.0,
-          "avg5": null
+          "current": 34295000000.0,
+          "avg5": 30564500000.0
         },
         "net_profit": {
           "current": 4727000000.0,
@@ -1674,8 +1674,8 @@
           "avg5": 11.3393
         },
         "revenue": {
-          "current": 44487000064.0,
-          "avg5": null
+          "current": 45891000000.0,
+          "avg5": 48821500000.0
         },
         "net_profit": {
           "current": 3093000000.0,
@@ -1730,8 +1730,8 @@
           "avg5": 19.9109
         },
         "revenue": {
-          "current": 10871429120.0,
-          "avg5": null
+          "current": 11093955000.0,
+          "avg5": 9855130500.0
         },
         "net_profit": {
           "current": 1417977000.0,
@@ -1786,8 +1786,8 @@
           "avg5": 0.5186
         },
         "revenue": {
-          "current": 83299000320.0,
-          "avg5": null
+          "current": 93123000000.0,
+          "avg5": 79613750000.0
         },
         "net_profit": {
           "current": 19332000000.0,
@@ -1842,8 +1842,8 @@
           "avg5": 6.6893
         },
         "revenue": {
-          "current": 4158603008.0,
-          "avg5": null
+          "current": 4158603000.0,
+          "avg5": 3907717750.0
         },
         "net_profit": {
           "current": 491869000.0,
@@ -1898,8 +1898,8 @@
           "avg5": 5.7661
         },
         "revenue": {
-          "current": 20590000128.0,
-          "avg5": null
+          "current": 20590000000.0,
+          "avg5": 19412750000.0
         },
         "net_profit": {
           "current": 769000000.0,
@@ -1954,8 +1954,8 @@
           "avg5": 3.698
         },
         "revenue": {
-          "current": null,
-          "avg5": null
+          "current": 20799000000.0,
+          "avg5": 19619750000.0
         },
         "net_profit": {
           "current": -3932000000.0,
@@ -2010,8 +2010,8 @@
           "avg5": 5.0318
         },
         "revenue": {
-          "current": 6997000192.0,
-          "avg5": null
+          "current": 6997000000.0,
+          "avg5": 7971750000.0
         },
         "net_profit": {
           "current": 453000000.0,
@@ -2046,7 +2046,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.3248,
+          "current": 17.3374,
           "avg5": 9.487
         },
         "pbv": {
@@ -2066,8 +2066,8 @@
           "avg5": 3.3039
         },
         "revenue": {
-          "current": 55645999104.0,
-          "avg5": null
+          "current": 51846000000.0,
+          "avg5": 51766250000.0
         },
         "net_profit": {
           "current": 1390000000.0,
@@ -2122,8 +2122,8 @@
           "avg5": 3.3516
         },
         "revenue": {
-          "current": 5441357824.0,
-          "avg5": null
+          "current": 5441358000.0,
+          "avg5": 4813009750.0
         },
         "net_profit": {
           "current": -701621000.0,
@@ -2158,7 +2158,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.0995,
+          "current": 19.8345,
           "avg5": 10.1111
         },
         "pbv": {
@@ -2178,8 +2178,8 @@
           "avg5": 3.9488
         },
         "revenue": {
-          "current": 6153171968.0,
-          "avg5": null
+          "current": 6153172000.0,
+          "avg5": 6864391500.0
         },
         "net_profit": {
           "current": 681626000.0,
@@ -2234,8 +2234,8 @@
           "avg5": 0.4328
         },
         "revenue": {
-          "current": 24778000384.0,
-          "avg5": null
+          "current": 24778000000.0,
+          "avg5": 25978250000.0
         },
         "net_profit": {
           "current": -3467000000.0,
@@ -2290,8 +2290,8 @@
           "avg5": 2.7892
         },
         "revenue": {
-          "current": 6466490880.0,
-          "avg5": null
+          "current": 6020894000.0,
+          "avg5": 4200918000.0
         },
         "net_profit": {
           "current": 654410000.0,
@@ -2346,8 +2346,8 @@
           "avg5": -1.6771
         },
         "revenue": {
-          "current": 14726899712.0,
-          "avg5": null
+          "current": 23842900000.0,
+          "avg5": 25498325000.0
         },
         "net_profit": {
           "current": -607800000.0,
@@ -2382,7 +2382,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.2542,
+          "current": 15.0041,
           "avg5": 25.6054
         },
         "pbv": {
@@ -2405,8 +2405,8 @@
           "avg5": 7.0846
         },
         "revenue": {
-          "current": 13603999744.0,
-          "avg5": null
+          "current": 13604000000.0,
+          "avg5": 9699250000.0
         },
         "net_profit": {
           "current": 1612000000.0,
@@ -2441,7 +2441,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.4882,
+          "current": 17.1343,
           "avg5": 56.3761
         },
         "pbv": {
@@ -2464,8 +2464,8 @@
           "avg5": 33.0614
         },
         "revenue": {
-          "current": 2534873088.0,
-          "avg5": null
+          "current": 2534873000.0,
+          "avg5": 1939206250.0
         },
         "net_profit": {
           "current": 834967000.0,
@@ -2520,8 +2520,8 @@
           "avg5": 2.371
         },
         "revenue": {
-          "current": 25646370816.0,
-          "avg5": null
+          "current": 25646371000.0,
+          "avg5": 21940486500.0
         },
         "net_profit": {
           "current": 461149000.0,
@@ -2576,8 +2576,8 @@
           "avg5": 3.3499
         },
         "revenue": {
-          "current": 23128000512.0,
-          "avg5": null
+          "current": 23128000000.0,
+          "avg5": 15206250000.0
         },
         "net_profit": {
           "current": 1647000000.0,
@@ -2632,8 +2632,8 @@
           "avg5": 0.3302
         },
         "revenue": {
-          "current": 15283000320.0,
-          "avg5": null
+          "current": 15283000000.0,
+          "avg5": 15223250000.0
         },
         "net_profit": {
           "current": 368000000.0,
@@ -2688,8 +2688,8 @@
           "avg5": -1.6243
         },
         "revenue": {
-          "current": 11610999808.0,
-          "avg5": null
+          "current": 11611000000.0,
+          "avg5": 10574250000.0
         },
         "net_profit": {
           "current": -723000000.0,
@@ -2744,8 +2744,8 @@
           "avg5": -1.2358
         },
         "revenue": {
-          "current": 10162927616.0,
-          "avg5": null
+          "current": 10162928000.0,
+          "avg5": 8175231750.0
         },
         "net_profit": {
           "current": 832938000.0,
@@ -2780,7 +2780,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 6.6209,
+          "current": 6.8146,
           "avg5": 6.1649
         },
         "pbv": {
@@ -2800,8 +2800,8 @@
           "avg5": 14.5905
         },
         "revenue": {
-          "current": 9237000192.0,
-          "avg5": null
+          "current": 9460000000.0,
+          "avg5": 9502750000.0
         },
         "net_profit": {
           "current": 2170000000.0,
@@ -2856,8 +2856,8 @@
           "avg5": 19.5751
         },
         "revenue": {
-          "current": 26641999872.0,
-          "avg5": null
+          "current": 25970000000.0,
+          "avg5": 20572250000.0
         },
         "net_profit": {
           "current": 7284000000.0,
@@ -2915,8 +2915,8 @@
           "avg5": 11.5092
         },
         "revenue": {
-          "current": 6444344832.0,
-          "avg5": null
+          "current": 6374966000.0,
+          "avg5": 5813103750.0
         },
         "net_profit": {
           "current": 954413000.0,
@@ -2951,7 +2951,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 5.5921,
+          "current": 5.8502,
           "avg5": 22.2837
         },
         "pbv": {
@@ -2971,8 +2971,8 @@
           "avg5": 11.0614
         },
         "revenue": {
-          "current": 28970999808.0,
-          "avg5": null
+          "current": 28971000000.0,
+          "avg5": 10088000000.0
         },
         "net_profit": {
           "current": 19422000000.0,
@@ -3030,8 +3030,8 @@
           "avg5": 2.5424
         },
         "revenue": {
-          "current": 3673999872.0,
-          "avg5": null
+          "current": 3674000000.0,
+          "avg5": 2655100000.0
         },
         "net_profit": {
           "current": 179000000.0,
@@ -3089,8 +3089,8 @@
           "avg5": 2.1036
         },
         "revenue": {
-          "current": 7268730880.0,
-          "avg5": null
+          "current": 7268731000.0,
+          "avg5": 6138651750.0
         },
         "net_profit": {
           "current": 377865000.0,
@@ -3145,8 +3145,8 @@
           "avg5": 5.7072
         },
         "revenue": {
-          "current": 18095699968.0,
-          "avg5": null
+          "current": 18330400000.0,
+          "avg5": 19465650000.0
         },
         "net_profit": {
           "current": -894800000.0,
@@ -3201,8 +3201,8 @@
           "avg5": 10.6031
         },
         "revenue": {
-          "current": 3894000128.0,
-          "avg5": null
+          "current": 5072000000.0,
+          "avg5": 5209500000.0
         },
         "net_profit": {
           "current": 721000000.0,
@@ -3257,8 +3257,8 @@
           "avg5": 2.0463
         },
         "revenue": {
-          "current": 17722869760.0,
-          "avg5": null
+          "current": 17722869000.0,
+          "avg5": 16017490500.0
         },
         "net_profit": {
           "current": 694073000.0,
@@ -3313,8 +3313,8 @@
           "avg5": 9.4352
         },
         "revenue": {
-          "current": 30251612160.0,
-          "avg5": null
+          "current": 31973076000.0,
+          "avg5": 34383190500.0
         },
         "net_profit": {
           "current": 1308268000.0,
@@ -3369,8 +3369,8 @@
           "avg5": 16.3288
         },
         "revenue": {
-          "current": 9493999616.0,
-          "avg5": null
+          "current": 9494000000.0,
+          "avg5": 8836750000.0
         },
         "net_profit": {
           "current": 2507000000.0,
@@ -3425,8 +3425,8 @@
           "avg5": 5.7445
         },
         "revenue": {
-          "current": 12063194112.0,
-          "avg5": null
+          "current": 12146911000.0,
+          "avg5": 12148943250.0
         },
         "net_profit": {
           "current": 342711000.0,
@@ -3461,7 +3461,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.1691,
+          "current": 9.944,
           "avg5": 21.1012
         },
         "pbv": {
@@ -3481,8 +3481,8 @@
           "avg5": 24.8178
         },
         "revenue": {
-          "current": 5577003008.0,
-          "avg5": null
+          "current": 5577003000.0,
+          "avg5": 4593239250.0
         },
         "net_profit": {
           "current": 1059823000.0,
@@ -3537,8 +3537,8 @@
           "avg5": 6.526
         },
         "revenue": {
-          "current": 15431000064.0,
-          "avg5": null
+          "current": 15431000000.0,
+          "avg5": 10119500000.0
         },
         "net_profit": {
           "current": 1445000000.0,
@@ -3593,8 +3593,8 @@
           "avg5": 0.012
         },
         "revenue": {
-          "current": 186965000192.0,
-          "avg5": null
+          "current": 186965000000.0,
+          "avg5": 176626750000.0
         },
         "net_profit": {
           "current": -7794000000.0,
@@ -3649,8 +3649,8 @@
           "avg5": 10.171
         },
         "revenue": {
-          "current": 21916999680.0,
-          "avg5": null
+          "current": 21917000000.0,
+          "avg5": 17733000000.0
         },
         "net_profit": {
           "current": 4815000000.0,
@@ -3705,8 +3705,8 @@
           "avg5": 5.1614
         },
         "revenue": {
-          "current": 4390164992.0,
-          "avg5": null
+          "current": 4390165000.0,
+          "avg5": 3906979250.0
         },
         "net_profit": {
           "current": 387899000.0,
@@ -3761,8 +3761,8 @@
           "avg5": -2.8626
         },
         "revenue": {
-          "current": 94913003520.0,
-          "avg5": null
+          "current": 94913000000.0,
+          "avg5": 75095500000.0
         },
         "net_profit": {
           "current": 7656000000.0,
@@ -3817,8 +3817,8 @@
           "avg5": 1.5108
         },
         "revenue": {
-          "current": 42612998144.0,
-          "avg5": null
+          "current": 42613000000.0,
+          "avg5": 46114000000.0
         },
         "net_profit": {
           "current": -897000000.0,
@@ -3873,8 +3873,8 @@
           "avg5": 4.5006
         },
         "revenue": {
-          "current": 31964000256.0,
-          "avg5": null
+          "current": 31959000000.0,
+          "avg5": 36833500000.0
         },
         "net_profit": {
           "current": 1295000000.0,
@@ -3909,7 +3909,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.0798,
+          "current": 22.8301,
           "avg5": 17.4168
         },
         "pbv": {
@@ -3929,8 +3929,8 @@
           "avg5": 8.0017
         },
         "revenue": {
-          "current": 36886999040.0,
-          "avg5": null
+          "current": 36887000000.0,
+          "avg5": 33305750000.0
         },
         "net_profit": {
           "current": 3097000000.0,
@@ -3965,7 +3965,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.3859,
+          "current": 22.1382,
           "avg5": 623.2675
         },
         "pbv": {
@@ -3985,8 +3985,8 @@
           "avg5": -4.8767
         },
         "revenue": {
-          "current": 5831461888.0,
-          "avg5": null
+          "current": 5831462000.0,
+          "avg5": 4376380500.0
         },
         "net_profit": {
           "current": 1272651000.0,
@@ -4041,8 +4041,8 @@
           "avg5": 6.677
         },
         "revenue": {
-          "current": 3959600128.0,
-          "avg5": null
+          "current": 3959600000.0,
+          "avg5": 4249225000.0
         },
         "net_profit": {
           "current": 172100000.0,
@@ -4077,7 +4077,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.9506,
+          "current": 23.5131,
           "avg5": 1161.8453
         },
         "pbv": {
@@ -4097,8 +4097,8 @@
           "avg5": 7.3669
         },
         "revenue": {
-          "current": 3189199872.0,
-          "avg5": null
+          "current": 3189200000.0,
+          "avg5": 1945525000.0
         },
         "net_profit": {
           "current": 428700000.0,
@@ -4153,8 +4153,8 @@
           "avg5": 8.0879
         },
         "revenue": {
-          "current": 22475999232.0,
-          "avg5": null
+          "current": 22476000000.0,
+          "avg5": 22110750000.0
         },
         "net_profit": {
           "current": 2001000000.0,
@@ -4209,8 +4209,8 @@
           "avg5": 1.6732
         },
         "revenue": {
-          "current": 3064825088.0,
-          "avg5": null
+          "current": 3064825000.0,
+          "avg5": 2441285500.0
         },
         "net_profit": {
           "current": 377682000.0,
@@ -4265,8 +4265,8 @@
           "avg5": 14.5222
         },
         "revenue": {
-          "current": 7703399936.0,
-          "avg5": null
+          "current": 7703400000.0,
+          "avg5": 6839325000.0
         },
         "net_profit": {
           "current": 2187800000.0,
@@ -4321,8 +4321,8 @@
           "avg5": 4.2536
         },
         "revenue": {
-          "current": 45309001728.0,
-          "avg5": null
+          "current": 43938000000.0,
+          "avg5": 36407250000.0
         },
         "net_profit": {
           "current": 9662000000.0,
@@ -4377,8 +4377,8 @@
           "avg5": 1.3376
         },
         "revenue": {
-          "current": 3235976960.0,
-          "avg5": null
+          "current": 3539653000.0,
+          "avg5": 3301514000.0
         },
         "net_profit": {
           "current": 532956000.0,
@@ -4433,8 +4433,8 @@
           "avg5": -4.9931
         },
         "revenue": {
-          "current": 3088880128.0,
-          "avg5": null
+          "current": 2923014000.0,
+          "avg5": 1172320000.0
         },
         "net_profit": {
           "current": 991696000.0,
@@ -4489,8 +4489,8 @@
           "avg5": 0.6074
         },
         "revenue": {
-          "current": 7575000064.0,
-          "avg5": null
+          "current": 7753000000.0,
+          "avg5": 6230500000.0
         },
         "net_profit": {
           "current": 2120000000.0,
@@ -4545,8 +4545,8 @@
           "avg5": 4.5064
         },
         "revenue": {
-          "current": 21070000128.0,
-          "avg5": null
+          "current": 21070000000.0,
+          "avg5": 15935750000.0
         },
         "net_profit": {
           "current": 3501000000.0,
@@ -4605,7 +4605,7 @@
         },
         "revenue": {
           "current": 4084000000.0,
-          "avg5": null
+          "avg5": 5111000000.0
         },
         "net_profit": {
           "current": 822000000.0,
@@ -4663,8 +4663,8 @@
           "avg5": 7.368
         },
         "revenue": {
-          "current": 7196000256.0,
-          "avg5": null
+          "current": 7196000000.0,
+          "avg5": 7076500000.0
         },
         "net_profit": {
           "current": 677000000.0,
@@ -4699,7 +4699,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 38.1571,
+          "current": 38.7101,
           "avg5": 30.7674
         },
         "pbv": {
@@ -4719,8 +4719,8 @@
           "avg5": 6.0851
         },
         "revenue": {
-          "current": 63623999488.0,
-          "avg5": null
+          "current": 63625000000.0,
+          "avg5": 71733750000.0
         },
         "net_profit": {
           "current": 4033000000.0,
@@ -4775,8 +4775,8 @@
           "avg5": 25.1046
         },
         "revenue": {
-          "current": 26127935488.0,
-          "avg5": null
+          "current": 26127935000.0,
+          "avg5": 18500545750.0
         },
         "net_profit": {
           "current": 8449874000.0,
@@ -4831,8 +4831,8 @@
           "avg5": -13.5094
         },
         "revenue": {
-          "current": 4538999808.0,
-          "avg5": null
+          "current": 4539000000.0,
+          "avg5": 4450750000.0
         },
         "net_profit": {
           "current": 895000000.0,
@@ -4887,8 +4887,8 @@
           "avg5": 5.6251
         },
         "revenue": {
-          "current": 7685700096.0,
-          "avg5": null
+          "current": 7685700000.0,
+          "avg5": 6644175000.0
         },
         "net_profit": {
           "current": 1490500000.0,
@@ -4943,8 +4943,8 @@
           "avg5": 1.5457
         },
         "revenue": {
-          "current": 15223300096.0,
-          "avg5": null
+          "current": 15223300000.0,
+          "avg5": 15806150000.0
         },
         "net_profit": {
           "current": 841200000.0,
@@ -4999,8 +4999,8 @@
           "avg5": 17.2071
         },
         "revenue": {
-          "current": 4122647040.0,
-          "avg5": null
+          "current": 4168736000.0,
+          "avg5": 3542848000.0
         },
         "net_profit": {
           "current": 576137000.0,
@@ -5055,8 +5055,8 @@
           "avg5": 5.3289
         },
         "revenue": {
-          "current": 123005001728.0,
-          "avg5": null
+          "current": 123005000000.0,
+          "avg5": 122609250000.0
         },
         "net_profit": {
           "current": 11316000000.0,
@@ -5111,8 +5111,8 @@
           "avg5": 21.7156
         },
         "revenue": {
-          "current": 34446000128.0,
-          "avg5": null
+          "current": 30837000000.0,
+          "avg5": 26961500000.0
         },
         "net_profit": {
           "current": 9267000000.0,
@@ -5167,8 +5167,8 @@
           "avg5": 2.3199
         },
         "revenue": {
-          "current": 2197420032.0,
-          "avg5": null
+          "current": 2197420000.0,
+          "avg5": 1922053500.0
         },
         "net_profit": {
           "current": 748429000.0,
@@ -5203,7 +5203,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.4967,
+          "current": 11.7016,
           "avg5": 16.1353
         },
         "pbv": {
@@ -5223,8 +5223,8 @@
           "avg5": 7.7519
         },
         "revenue": {
-          "current": 24974000128.0,
-          "avg5": null
+          "current": 24716000000.0,
+          "avg5": 25935750000.0
         },
         "net_profit": {
           "current": 8230000000.0,
@@ -5259,7 +5259,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 47.2485,
+          "current": 46.2452,
           "avg5": 34.2323
         },
         "pbv": {
@@ -5279,8 +5279,8 @@
           "avg5": 4.9979
         },
         "revenue": {
-          "current": 4619158016.0,
-          "avg5": null
+          "current": 4619158000.0,
+          "avg5": 4273096250.0
         },
         "net_profit": {
           "current": 301258000.0,
@@ -5335,8 +5335,8 @@
           "avg5": 7.4021
         },
         "revenue": {
-          "current": 5014151168.0,
-          "avg5": null
+          "current": 5014151000.0,
+          "avg5": 3840896500.0
         },
         "net_profit": {
           "current": 1861134000.0,
@@ -5391,8 +5391,8 @@
           "avg5": 17.5529
         },
         "revenue": {
-          "current": 14481999872.0,
-          "avg5": null
+          "current": 14482000000.0,
+          "avg5": 8752750000.0
         },
         "net_profit": {
           "current": 9895000000.0,
@@ -5427,7 +5427,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.9988,
+          "current": 32.7664,
           "avg5": 43.525
         },
         "pbv": {
@@ -5447,8 +5447,8 @@
           "avg5": 37.9947
         },
         "revenue": {
-          "current": 967846016.0,
-          "avg5": null
+          "current": 967846000.0,
+          "avg5": 700757500.0
         },
         "net_profit": {
           "current": 587546000.0,
@@ -5483,7 +5483,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 43.5407,
+          "current": 43.3644,
           "avg5": 48.3911
         },
         "pbv": {
@@ -5503,8 +5503,8 @@
           "avg5": 3.3691
         },
         "revenue": {
-          "current": 17718999040.0,
-          "avg5": null
+          "current": 17719000000.0,
+          "avg5": 13881000000.0
         },
         "net_profit": {
           "current": 2150000000.0,
@@ -5559,8 +5559,8 @@
           "avg5": 25.9563
         },
         "revenue": {
-          "current": 9413880832.0,
-          "avg5": null
+          "current": 9339068000.0,
+          "avg5": 10239648000.0
         },
         "net_profit": {
           "current": 1047237000.0,
@@ -5615,8 +5615,8 @@
           "avg5": 15.2933
         },
         "revenue": {
-          "current": 5000771072.0,
-          "avg5": null
+          "current": 4464031000.0,
+          "avg5": 2960311750.0
         },
         "net_profit": {
           "current": 1150219000.0,
@@ -5671,8 +5671,8 @@
           "avg5": 0.1755
         },
         "revenue": {
-          "current": 24177999872.0,
-          "avg5": null
+          "current": 24178000000.0,
+          "avg5": 19165750000.0
         },
         "net_profit": {
           "current": -3462000000.0,
@@ -5707,7 +5707,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.9866,
+          "current": 12.0189,
           "avg5": 21.3206
         },
         "pbv": {
@@ -5727,8 +5727,8 @@
           "avg5": 3.4403
         },
         "revenue": {
-          "current": 9208699904.0,
-          "avg5": null
+          "current": 9831200000.0,
+          "avg5": 10400150000.0
         },
         "net_profit": {
           "current": 1924200000.0,
@@ -5763,7 +5763,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.0213,
+          "current": 14.4649,
           "avg5": 23.0252
         },
         "pbv": {
@@ -5786,8 +5786,8 @@
           "avg5": 11.3726
         },
         "revenue": {
-          "current": 5180599808.0,
-          "avg5": null
+          "current": 5180600000.0,
+          "avg5": 4467425000.0
         },
         "net_profit": {
           "current": 961600000.0,
@@ -5845,8 +5845,8 @@
           "avg5": 6.2392
         },
         "revenue": {
-          "current": 2852218112.0,
-          "avg5": null
+          "current": 2852218000.0,
+          "avg5": 2709952750.0
         },
         "net_profit": {
           "current": 985206000.0,
@@ -5901,8 +5901,8 @@
           "avg5": 14.0841
         },
         "revenue": {
-          "current": 49734631424.0,
-          "avg5": null
+          "current": 49734633000.0,
+          "avg5": 37380712250.0
         },
         "net_profit": {
           "current": 14766653000.0,
@@ -5937,7 +5937,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 37.259,
+          "current": 34.6822,
           "avg5": 63.5111
         },
         "pbv": {
@@ -5957,8 +5957,8 @@
           "avg5": 5.7939
         },
         "revenue": {
-          "current": 13116600320.0,
-          "avg5": null
+          "current": 13116600000.0,
+          "avg5": 7699100000.0
         },
         "net_profit": {
           "current": 2098000000.0,
@@ -6013,8 +6013,8 @@
           "avg5": -3.5301
         },
         "revenue": {
-          "current": 10853999616.0,
-          "avg5": null
+          "current": 10854000000.0,
+          "avg5": 11573250000.0
         },
         "net_profit": {
           "current": 182000000.0,
@@ -6069,8 +6069,8 @@
           "avg5": 9.2623
         },
         "revenue": {
-          "current": 5104399872.0,
-          "avg5": null
+          "current": 5104400000.0,
+          "avg5": 3806775000.0
         },
         "net_profit": {
           "current": 991000000.0,
@@ -6125,8 +6125,8 @@
           "avg5": 4.3992
         },
         "revenue": {
-          "current": 28739999744.0,
-          "avg5": null
+          "current": 28740000000.0,
+          "avg5": 25556000000.0
         },
         "net_profit": {
           "current": 2898000000.0,
@@ -6181,8 +6181,8 @@
           "avg5": 10.3947
         },
         "revenue": {
-          "current": 91367997440.0,
-          "avg5": null
+          "current": 91368000000.0,
+          "avg5": 92756750000.0
         },
         "net_profit": {
           "current": 4422000000.0,
@@ -6237,8 +6237,8 @@
           "avg5": 0.7127
         },
         "revenue": {
-          "current": 5081999872.0,
-          "avg5": null
+          "current": 4616000000.0,
+          "avg5": 2462500000.0
         },
         "net_profit": {
           "current": 1984000000.0,
@@ -6293,8 +6293,8 @@
           "avg5": 0.6196
         },
         "revenue": {
-          "current": 10531000320.0,
-          "avg5": null
+          "current": 9450300000.0,
+          "avg5": 6347300000.0
         },
         "net_profit": {
           "current": 2639900000.0,
@@ -6349,8 +6349,8 @@
           "avg5": 3.0226
         },
         "revenue": {
-          "current": 4246299904.0,
-          "avg5": null
+          "current": 4236900000.0,
+          "avg5": 3722350000.0
         },
         "net_profit": {
           "current": 570300000.0,
@@ -6405,8 +6405,8 @@
           "avg5": 5.1288
         },
         "revenue": {
-          "current": 3417011968.0,
-          "avg5": null
+          "current": 3417012000.0,
+          "avg5": 1902476000.0
         },
         "net_profit": {
           "current": 258490000.0,
@@ -6461,8 +6461,8 @@
           "avg5": 5.4389
         },
         "revenue": {
-          "current": 6141000192.0,
-          "avg5": null
+          "current": 6141000000.0,
+          "avg5": 5185500000.0
         },
         "net_profit": {
           "current": 602000000.0,
@@ -6497,7 +6497,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 34.3921,
+          "current": 34.8241,
           "avg5": 38.3733
         },
         "pbv": {
@@ -6517,8 +6517,8 @@
           "avg5": 23.5385
         },
         "revenue": {
-          "current": 14505794560.0,
-          "avg5": null
+          "current": 14505795000.0,
+          "avg5": 11510985250.0
         },
         "net_profit": {
           "current": 5258319000.0,
@@ -6553,7 +6553,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.983,
+          "current": 16.1275,
           "avg5": 23.1095
         },
         "pbv": {
@@ -6573,7 +6573,7 @@
           "avg5": 20.6587
         },
         "revenue": {
-          "current": 5447900160.0,
+          "current": 5447900000.0,
           "avg5": null
         },
         "net_profit": {
@@ -6629,8 +6629,8 @@
           "avg5": 16.1823
         },
         "revenue": {
-          "current": 4722122752.0,
-          "avg5": null
+          "current": 4666209000.0,
+          "avg5": 4354877000.0
         },
         "net_profit": {
           "current": 1484270000.0,
@@ -6685,8 +6685,8 @@
           "avg5": 5.55
         },
         "revenue": {
-          "current": 44121079808.0,
-          "avg5": null
+          "current": 43637998000.0,
+          "avg5": 39968287250.0
         },
         "net_profit": {
           "current": 1703399000.0,
@@ -6721,7 +6721,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.0153,
+          "current": 15.934,
           "avg5": 20.342
         },
         "pbv": {
@@ -6741,8 +6741,8 @@
           "avg5": 2.192
         },
         "revenue": {
-          "current": 9415300096.0,
-          "avg5": null
+          "current": 9362000000.0,
+          "avg5": 8581200000.0
         },
         "net_profit": {
           "current": 1075300000.0,
@@ -6797,8 +6797,8 @@
           "avg5": 4.6705
         },
         "revenue": {
-          "current": 2224538112.0,
-          "avg5": null
+          "current": 2224538000.0,
+          "avg5": 2142118750.0
         },
         "net_profit": {
           "current": 387678000.0,
@@ -6853,8 +6853,8 @@
           "avg5": 12.377
         },
         "revenue": {
-          "current": 74877714432.0,
-          "avg5": null
+          "current": 74183445000.0,
+          "avg5": 68216157750.0
         },
         "net_profit": {
           "current": 8367056000.0,
@@ -6909,8 +6909,8 @@
           "avg5": -1.0974
         },
         "revenue": {
-          "current": 59891998720.0,
-          "avg5": null
+          "current": 59892000000.0,
+          "avg5": 55809000000.0
         },
         "net_profit": {
           "current": -12032000000.0,
@@ -6965,8 +6965,8 @@
           "avg5": 3.1082
         },
         "revenue": {
-          "current": 10428999680.0,
-          "avg5": null
+          "current": 10155000000.0,
+          "avg5": 7868250000.0
         },
         "net_profit": {
           "current": 1251000000.0,
@@ -7021,8 +7021,8 @@
           "avg5": 2.3548
         },
         "revenue": {
-          "current": 128852000768.0,
-          "avg5": null
+          "current": 128852000000.0,
+          "avg5": 122788250000.0
         },
         "net_profit": {
           "current": 13135000000.0,
@@ -7077,8 +7077,8 @@
           "avg5": 1.711
         },
         "revenue": {
-          "current": 16044999680.0,
-          "avg5": null
+          "current": 15242000000.0,
+          "avg5": 12964250000.0
         },
         "net_profit": {
           "current": 1201000000.0,
@@ -7133,8 +7133,8 @@
           "avg5": -10.3245
         },
         "revenue": {
-          "current": 2524999936.0,
-          "avg5": null
+          "current": 4122000000.0,
+          "avg5": 8614750000.0
         },
         "net_profit": {
           "current": -2789000000.0,
@@ -7189,8 +7189,8 @@
           "avg5": 1.147
         },
         "revenue": {
-          "current": 7135300096.0,
-          "avg5": null
+          "current": 6939100000.0,
+          "avg5": 5850675000.0
         },
         "net_profit": {
           "current": -78700000.0,
@@ -7225,7 +7225,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 30.1449,
+          "current": 30.687,
           "avg5": 15.4951
         },
         "pbv": {
@@ -7245,8 +7245,8 @@
           "avg5": 4.4407
         },
         "revenue": {
-          "current": 30954000384.0,
-          "avg5": null
+          "current": 30954000000.0,
+          "avg5": 27161000000.0
         },
         "net_profit": {
           "current": 1037000000.0,
@@ -7301,8 +7301,8 @@
           "avg5": 11.8917
         },
         "revenue": {
-          "current": 13799000064.0,
-          "avg5": null
+          "current": 13799000000.0,
+          "avg5": 8806750000.0
         },
         "net_profit": {
           "current": 4396000000.0,
@@ -7337,7 +7337,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.6188,
+          "current": 26.7557,
           "avg5": 38.3847
         },
         "pbv": {
@@ -7357,8 +7357,8 @@
           "avg5": 0.6048
         },
         "revenue": {
-          "current": 23821225984.0,
-          "avg5": null
+          "current": 20098467000.0,
+          "avg5": 15183939500.0
         },
         "net_profit": {
           "current": 3413224000.0,
@@ -7393,7 +7393,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.7945,
+          "current": 28.0648,
           "avg5": 45.2832
         },
         "pbv": {
@@ -7413,8 +7413,8 @@
           "avg5": 5.293
         },
         "revenue": {
-          "current": 6592099840.0,
-          "avg5": null
+          "current": 6592100000.0,
+          "avg5": 5535750000.0
         },
         "net_profit": {
           "current": 742900000.0,
@@ -7449,7 +7449,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 42.0671,
+          "current": 40.8225,
           "avg5": 58.3924
         },
         "pbv": {
@@ -7469,8 +7469,8 @@
           "avg5": 11.1333
         },
         "revenue": {
-          "current": 6369200128.0,
-          "avg5": null
+          "current": 6369200000.0,
+          "avg5": 7414225000.0
         },
         "net_profit": {
           "current": 689100000.0,
@@ -7525,8 +7525,8 @@
           "avg5": 15.4987
         },
         "revenue": {
-          "current": 12713477120.0,
-          "avg5": null
+          "current": 12713477000.0,
+          "avg5": 10436438750.0
         },
         "net_profit": {
           "current": 1377177000.0,
@@ -7581,8 +7581,8 @@
           "avg5": 6.2722
         },
         "revenue": {
-          "current": 450059010048.0,
-          "avg5": null
+          "current": 449662000000.0,
+          "avg5": 385907250000.0
         },
         "net_profit": {
           "current": 15884000000.0,
@@ -7637,8 +7637,8 @@
           "avg5": -27.7575
         },
         "revenue": {
-          "current": 3742799872.0,
-          "avg5": null
+          "current": 3742800000.0,
+          "avg5": 1946300000.0
         },
         "net_profit": {
           "current": -6579000000.0,
@@ -7693,8 +7693,8 @@
           "avg5": 5.0694
         },
         "revenue": {
-          "current": 15467870208.0,
-          "avg5": null
+          "current": 13784998000.0,
+          "avg5": 9369958250.0
         },
         "net_profit": {
           "current": 3556491000.0,
@@ -7749,8 +7749,8 @@
           "avg5": 10.3263
         },
         "revenue": {
-          "current": 77772996608.0,
-          "avg5": null
+          "current": 77773000000.0,
+          "avg5": 64721250000.0
         },
         "net_profit": {
           "current": 11831000000.0,
@@ -7805,8 +7805,8 @@
           "avg5": 11.5324
         },
         "revenue": {
-          "current": 15942134784.0,
-          "avg5": null
+          "current": 15942135000.0,
+          "avg5": 14791933750.0
         },
         "net_profit": {
           "current": 977317000.0,
@@ -7861,8 +7861,8 @@
           "avg5": 9.0415
         },
         "revenue": {
-          "current": 3966200064.0,
-          "avg5": null
+          "current": 3966200000.0,
+          "avg5": 4121275000.0
         },
         "net_profit": {
           "current": 612200000.0,
@@ -7917,8 +7917,8 @@
           "avg5": 16.86
         },
         "revenue": {
-          "current": 3987582976.0,
-          "avg5": null
+          "current": 3988040000.0,
+          "avg5": 3229714750.0
         },
         "net_profit": {
           "current": 526116000.0,
@@ -7953,7 +7953,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.7474,
+          "current": 25.7307,
           "avg5": 26.1213
         },
         "pbv": {
@@ -7973,8 +7973,8 @@
           "avg5": 11.5542
         },
         "revenue": {
-          "current": 12543356928.0,
-          "avg5": null
+          "current": 12543357000.0,
+          "avg5": 6369060250.0
         },
         "net_profit": {
           "current": 1631830000.0,
@@ -8029,8 +8029,8 @@
           "avg5": 4.9535
         },
         "revenue": {
-          "current": 6814000128.0,
-          "avg5": null
+          "current": 6814000000.0,
+          "avg5": 4557500000.0
         },
         "net_profit": {
           "current": 1218000000.0,
@@ -8085,8 +8085,8 @@
           "avg5": 6.4993
         },
         "revenue": {
-          "current": 109501997056.0,
-          "avg5": null
+          "current": 107705000000.0,
+          "avg5": 106969500000.0
         },
         "net_profit": {
           "current": 4392000000.0,
@@ -8141,8 +8141,8 @@
           "avg5": 44.8117
         },
         "revenue": {
-          "current": 361808003072.0,
-          "avg5": null
+          "current": 302969000000.0,
+          "avg5": 108582750000.0
         },
         "net_profit": {
           "current": 192879000000.0,
@@ -8197,8 +8197,8 @@
           "avg5": 7.4646
         },
         "revenue": {
-          "current": 3848499968.0,
-          "avg5": null
+          "current": 3848500000.0,
+          "avg5": 3686400000.0
         },
         "net_profit": {
           "current": -157100000.0,
@@ -8253,8 +8253,8 @@
           "avg5": 3.7354
         },
         "revenue": {
-          "current": 23889999872.0,
-          "avg5": null
+          "current": 23890000000.0,
+          "avg5": 16712250000.0
         },
         "net_profit": {
           "current": 1086000000.0,
@@ -8309,8 +8309,8 @@
           "avg5": 3.2864
         },
         "revenue": {
-          "current": 8570399744.0,
-          "avg5": null
+          "current": 8494300000.0,
+          "avg5": 7561050000.0
         },
         "net_profit": {
           "current": 767400000.0,
@@ -8365,8 +8365,8 @@
           "avg5": 2.5863
         },
         "revenue": {
-          "current": 2856811008.0,
-          "avg5": null
+          "current": 2898190000.0,
+          "avg5": 2504659250.0
         },
         "net_profit": {
           "current": 682396000.0,
@@ -8421,8 +8421,8 @@
           "avg5": 9.1577
         },
         "revenue": {
-          "current": 22791999488.0,
-          "avg5": null
+          "current": 22792000000.0,
+          "avg5": 20118000000.0
         },
         "net_profit": {
           "current": -1801000000.0,
@@ -8457,7 +8457,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 37.1506,
+          "current": 36.2765,
           "avg5": 32.8123
         },
         "pbv": {
@@ -8477,8 +8477,8 @@
           "avg5": 2.9768
         },
         "revenue": {
-          "current": 56526000128.0,
-          "avg5": null
+          "current": 56526000000.0,
+          "avg5": 41288250000.0
         },
         "net_profit": {
           "current": 3465000000.0,
@@ -8536,8 +8536,8 @@
           "avg5": 4.6173
         },
         "revenue": {
-          "current": 179129008128.0,
-          "avg5": null
+          "current": 151197000000.0,
+          "avg5": 99957750000.0
         },
         "net_profit": {
           "current": 11378000000.0,
@@ -8592,8 +8592,8 @@
           "avg5": 1.3425
         },
         "revenue": {
-          "current": 7331999744.0,
-          "avg5": null
+          "current": 7674000000.0,
+          "avg5": 7337500000.0
         },
         "net_profit": {
           "current": 2294000000.0,
@@ -8648,8 +8648,8 @@
           "avg5": 12.9541
         },
         "revenue": {
-          "current": 2512390912.0,
-          "avg5": null
+          "current": 2476256000.0,
+          "avg5": 2271642000.0
         },
         "net_profit": {
           "current": 533481000.0,
@@ -8684,7 +8684,7 @@
       "dilution_date": "2026-06-30",
       "fundamentals": {
         "pe": {
-          "current": 6.0305,
+          "current": 5.8397,
           "avg5": 24.514
         },
         "pbv": {
@@ -8704,8 +8704,8 @@
           "avg5": 11.0193
         },
         "revenue": {
-          "current": 53991112704.0,
-          "avg5": null
+          "current": 53991114000.0,
+          "avg5": 20786961750.0
         },
         "net_profit": {
           "current": 3656373000.0,
@@ -8760,8 +8760,8 @@
           "avg5": 13.5621
         },
         "revenue": {
-          "current": 12258003968.0,
-          "avg5": null
+          "current": 12258004000.0,
+          "avg5": 11119781250.0
         },
         "net_profit": {
           "current": 1793601000.0,
@@ -8816,8 +8816,8 @@
           "avg5": 4.7682
         },
         "revenue": {
-          "current": 84062003200.0,
-          "avg5": null
+          "current": 84062000000.0,
+          "avg5": 90322500000.0
         },
         "net_profit": {
           "current": 2483000000.0,
@@ -8852,7 +8852,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.9872,
+          "current": 11.0438,
           "avg5": 11.7477
         },
         "pbv": {
@@ -8872,8 +8872,8 @@
           "avg5": 0.7
         },
         "revenue": {
-          "current": 18276999168.0,
-          "avg5": null
+          "current": 19410000000.0,
+          "avg5": 18398000000.0
         },
         "net_profit": {
           "current": 5187000000.0,
@@ -8928,8 +8928,8 @@
           "avg5": 7.5676
         },
         "revenue": {
-          "current": 35828998144.0,
-          "avg5": null
+          "current": 35829000000.0,
+          "avg5": 32477750000.0
         },
         "net_profit": {
           "current": 3319000000.0,
@@ -8984,8 +8984,8 @@
           "avg5": 4.8719
         },
         "revenue": {
-          "current": 5489999872.0,
-          "avg5": null
+          "current": 5490000000.0,
+          "avg5": 4469750000.0
         },
         "net_profit": {
           "current": 558000000.0,
@@ -9040,8 +9040,8 @@
           "avg5": 4.4316
         },
         "revenue": {
-          "current": 2481344000.0,
-          "avg5": null
+          "current": 2481491000.0,
+          "avg5": 2068024500.0
         },
         "net_profit": {
           "current": 335297000.0,
@@ -9096,8 +9096,8 @@
           "avg5": 4.8756
         },
         "revenue": {
-          "current": 25332613120.0,
-          "avg5": null
+          "current": 25332614000.0,
+          "avg5": 23243323250.0
         },
         "net_profit": {
           "current": 31042000.0,
@@ -9132,7 +9132,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.6721,
+          "current": 17.0335,
           "avg5": 32.9921
         },
         "pbv": {
@@ -9152,8 +9152,8 @@
           "avg5": 3.9236
         },
         "revenue": {
-          "current": 93815996416.0,
-          "avg5": null
+          "current": 92704000000.0,
+          "avg5": 80887750000.0
         },
         "net_profit": {
           "current": 11301000000.0,
@@ -9208,8 +9208,8 @@
           "avg5": 6.7362
         },
         "revenue": {
-          "current": 10297299968.0,
-          "avg5": null
+          "current": 10297300000.0,
+          "avg5": 9772600000.0
         },
         "net_profit": {
           "current": 347500000.0,
@@ -9244,7 +9244,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.4298,
+          "current": 16.2925,
           "avg5": 23.7108
         },
         "pbv": {
@@ -9264,8 +9264,8 @@
           "avg5": 5.9219
         },
         "revenue": {
-          "current": 16691999744.0,
-          "avg5": null
+          "current": 16692000000.0,
+          "avg5": 15894000000.0
         },
         "net_profit": {
           "current": 1570000000.0,
@@ -9320,8 +9320,8 @@
           "avg5": 2.2695
         },
         "revenue": {
-          "current": 1750148992.0,
-          "avg5": null
+          "current": 1712435000.0,
+          "avg5": 1632261500.0
         },
         "net_profit": {
           "current": 697862000.0,
@@ -9376,8 +9376,8 @@
           "avg5": -7.7779
         },
         "revenue": {
-          "current": 3829938944.0,
-          "avg5": null
+          "current": 3829939000.0,
+          "avg5": 1507611250.0
         },
         "net_profit": {
           "current": 518306000.0,
@@ -9412,7 +9412,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.7704,
+          "current": 17.6397,
           "avg5": 17.6077
         },
         "pbv": {
@@ -9432,8 +9432,8 @@
           "avg5": 5.602
         },
         "revenue": {
-          "current": 6253000192.0,
-          "avg5": null
+          "current": 5644000000.0,
+          "avg5": 4977500000.0
         },
         "net_profit": {
           "current": 936000000.0,
@@ -9468,7 +9468,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 49.1525,
+          "current": 49.2918,
           "avg5": null
         },
         "pbv": {
@@ -9491,8 +9491,8 @@
           "avg5": 13.394
         },
         "revenue": {
-          "current": 18026000384.0,
-          "avg5": null
+          "current": 18026000000.0,
+          "avg5": 15546333333.3333
         },
         "net_profit": {
           "current": 1121000000.0,
@@ -9547,8 +9547,8 @@
           "avg5": 0.7381
         },
         "revenue": {
-          "current": 56419000320.0,
-          "avg5": null
+          "current": 56419000000.0,
+          "avg5": 54262500000.0
         },
         "net_profit": {
           "current": 453000000.0,
@@ -9603,8 +9603,8 @@
           "avg5": 3.864
         },
         "revenue": {
-          "current": 1352390016.0,
-          "avg5": null
+          "current": 1316592000.0,
+          "avg5": 1142307250.0
         },
         "net_profit": {
           "current": 440714000.0,
@@ -9659,8 +9659,8 @@
           "avg5": 4.7668
         },
         "revenue": {
-          "current": 9059000320.0,
-          "avg5": null
+          "current": 9059000000.0,
+          "avg5": 7620750000.0
         },
         "net_profit": {
           "current": 1082000000.0,
@@ -9695,7 +9695,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 45.5465,
+          "current": 43.5222,
           "avg5": 34.2869
         },
         "pbv": {
@@ -9715,8 +9715,8 @@
           "avg5": 3.9683
         },
         "revenue": {
-          "current": 31484000256.0,
-          "avg5": null
+          "current": 31484000000.0,
+          "avg5": 19472500000.0
         },
         "net_profit": {
           "current": 473000000.0,
@@ -9771,8 +9771,8 @@
           "avg5": 2.7654
         },
         "revenue": {
-          "current": 34956001280.0,
-          "avg5": null
+          "current": 34602000000.0,
+          "avg5": 29653500000.0
         },
         "net_profit": {
           "current": 1258000000.0,
@@ -9827,8 +9827,8 @@
           "avg5": 12.0336
         },
         "revenue": {
-          "current": 16565999616.0,
-          "avg5": null
+          "current": 16566000000.0,
+          "avg5": 17643250000.0
         },
         "net_profit": {
           "current": 3302000000.0,
@@ -9883,8 +9883,8 @@
           "avg5": -3.3447
         },
         "revenue": {
-          "current": 17061000192.0,
-          "avg5": null
+          "current": 17061000000.0,
+          "avg5": 9914250000.0
         },
         "net_profit": {
           "current": 1063000000.0,
@@ -9939,8 +9939,8 @@
           "avg5": 9.2853
         },
         "revenue": {
-          "current": 8096999936.0,
-          "avg5": null
+          "current": 7357000000.0,
+          "avg5": 5605000000.0
         },
         "net_profit": {
           "current": 1642000000.0,
@@ -9995,8 +9995,8 @@
           "avg5": 0.7041
         },
         "revenue": {
-          "current": 30493999104.0,
-          "avg5": null
+          "current": 30795000000.0,
+          "avg5": 25292000000.0
         },
         "net_profit": {
           "current": -918000000.0,
@@ -10051,8 +10051,8 @@
           "avg5": 16.503
         },
         "revenue": {
-          "current": 43120001024.0,
-          "avg5": null
+          "current": 43120000000.0,
+          "avg5": 40546500000.0
         },
         "net_profit": {
           "current": 13628000000.0,
@@ -10107,8 +10107,8 @@
           "avg5": 0.44
         },
         "revenue": {
-          "current": 7907126784.0,
-          "avg5": null
+          "current": 7907127000.0,
+          "avg5": 5699021000.0
         },
         "net_profit": {
           "current": 963322000.0,
@@ -10143,7 +10143,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.1062,
+          "current": 11.0657,
           "avg5": 16.1854
         },
         "pbv": {
@@ -10163,8 +10163,8 @@
           "avg5": 11.5816
         },
         "revenue": {
-          "current": 21891000320.0,
-          "avg5": null
+          "current": 21891000000.0,
+          "avg5": 19906250000.0
         },
         "net_profit": {
           "current": 2573000000.0,
@@ -10219,8 +10219,8 @@
           "avg5": 1.4234
         },
         "revenue": {
-          "current": 31545999360.0,
-          "avg5": null
+          "current": 29060000000.0,
+          "avg5": 24064500000.0
         },
         "net_profit": {
           "current": 1053000000.0,
@@ -10275,8 +10275,8 @@
           "avg5": 0.0172
         },
         "revenue": {
-          "current": 180409008128.0,
-          "avg5": null
+          "current": 178862000000.0,
+          "avg5": 148915000000.0
         },
         "net_profit": {
           "current": 1460000000.0,
@@ -10331,8 +10331,8 @@
           "avg5": 2.1641
         },
         "revenue": {
-          "current": 9656000512.0,
-          "avg5": null
+          "current": 9656000000.0,
+          "avg5": 8429500000.0
         },
         "net_profit": {
           "current": 1315000000.0,
@@ -10367,7 +10367,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.5528,
+          "current": 32.8832,
           "avg5": 16.8625
         },
         "pbv": {
@@ -10387,8 +10387,8 @@
           "avg5": 8.6705
         },
         "revenue": {
-          "current": 15134999552.0,
-          "avg5": null
+          "current": 15135000000.0,
+          "avg5": 12597500000.0
         },
         "net_profit": {
           "current": 532000000.0,
@@ -10443,8 +10443,8 @@
           "avg5": 1.5962
         },
         "revenue": {
-          "current": 4980667904.0,
-          "avg5": null
+          "current": 5763366000.0,
+          "avg5": 4043397500.0
         },
         "net_profit": {
           "current": 432802000.0,
@@ -10499,8 +10499,8 @@
           "avg5": 4.3851
         },
         "revenue": {
-          "current": 26442000384.0,
-          "avg5": null
+          "current": 26442000000.0,
+          "avg5": 24251250000.0
         },
         "net_profit": {
           "current": 3445000000.0,
@@ -10558,8 +10558,8 @@
           "avg5": 17.3431
         },
         "revenue": {
-          "current": 28125999104.0,
-          "avg5": null
+          "current": 28126000000.0,
+          "avg5": 22277750000.0
         },
         "net_profit": {
           "current": 7178000000.0,
@@ -10614,8 +10614,8 @@
           "avg5": 11.433
         },
         "revenue": {
-          "current": 183157997568.0,
-          "avg5": null
+          "current": 133188000000.0,
+          "avg5": 52804250000.0
         },
         "net_profit": {
           "current": 84969000000.0,
@@ -10650,7 +10650,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.8601,
+          "current": 20.9968,
           "avg5": 26.0454
         },
         "pbv": {
@@ -10669,26 +10669,26 @@
           "note": "neg. equity"
         },
         "roa": {
-          "current": 36.042,
+          "current": 33.8295,
           "avg5": 31.9767
         },
         "revenue": {
-          "current": 5066358784.0,
-          "avg5": null
+          "current": 5027815000.0,
+          "avg5": 4665731500.0
         },
         "net_profit": {
-          "current": null,
+          "current": 596523000.0,
           "avg5": 539313750.0
         },
         "fcf_yield": {
-          "current": null,
+          "current": 5.2173,
           "avg5": 3.6647
         },
         "next_earnings": "2027-02-22",
         "earnings_estimate": true,
         "years": 4,
         "negative_equity": true,
-        "statement_date": "2026-03-31",
+        "statement_date": "2026-06-30",
         "avg_period": "2022-12-31..2025-12-31",
         "split": null,
         "currency": "USD",
@@ -10709,7 +10709,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 269.6301,
+          "current": 273.375,
           "avg5": 511.5932
         },
         "pbv": {
@@ -10729,8 +10729,8 @@
           "avg5": 1.0906
         },
         "revenue": {
-          "current": 4278163968.0,
-          "avg5": null
+          "current": 4278164000.0,
+          "avg5": 2478723000.0
         },
         "net_profit": {
           "current": 262015000.0,
@@ -10765,7 +10765,7 @@
       "dilution_date": "2025-12-31",
       "fundamentals": {
         "pe": {
-          "current": null,
+          "current": 34.0209,
           "avg5": 36.9511
         },
         "pbv": {
@@ -10785,8 +10785,8 @@
           "avg5": 0.0386
         },
         "revenue": {
-          "current": 11832000512.0,
-          "avg5": null
+          "current": 10435000000.0,
+          "avg5": 5129974250.0
         },
         "net_profit": {
           "current": 1304000000.0,
@@ -10844,8 +10844,8 @@
           "avg5": 13.5467
         },
         "revenue": {
-          "current": 15134999552.0,
-          "avg5": null
+          "current": 15135000000.0,
+          "avg5": 14146500000.0
         },
         "net_profit": {
           "current": 1556000000.0,
@@ -10900,8 +10900,8 @@
           "avg5": 7.0983
         },
         "revenue": {
-          "current": 38959001600.0,
-          "avg5": null
+          "current": 38959000000.0,
+          "avg5": 35172750000.0
         },
         "net_profit": {
           "current": 3556000000.0,
@@ -10959,8 +10959,8 @@
           "avg5": 16.2234
         },
         "revenue": {
-          "current": 3176699904.0,
-          "avg5": null
+          "current": 3176700000.0,
+          "avg5": 2783200000.0
         },
         "net_profit": {
           "current": 879200000.0,
@@ -10995,7 +10995,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 50.6015,
+          "current": 48.7681,
           "avg5": 114.9998
         },
         "pbv": {
@@ -11015,8 +11015,8 @@
           "avg5": 6.82
         },
         "revenue": {
-          "current": 5603400192.0,
-          "avg5": null
+          "current": 5603400000.0,
+          "avg5": 6296950000.0
         },
         "net_profit": {
           "current": 838100000.0,
@@ -11071,8 +11071,8 @@
           "avg5": 11.5363
         },
         "revenue": {
-          "current": 33043400704.0,
-          "avg5": null
+          "current": 33043400000.0,
+          "avg5": 34888900000.0
         },
         "net_profit": {
           "current": 2889400000.0,
@@ -11127,8 +11127,8 @@
           "avg5": 3.1423
         },
         "revenue": {
-          "current": 11009500160.0,
-          "avg5": null
+          "current": 11009500000.0,
+          "avg5": 10107350000.0
         },
         "net_profit": {
           "current": 3313500000.0,
@@ -11163,7 +11163,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.2713,
+          "current": 15.0876,
           "avg5": 11.7748
         },
         "pbv": {
@@ -11183,8 +11183,8 @@
           "avg5": 5.4474
         },
         "revenue": {
-          "current": 93468000256.0,
-          "avg5": null
+          "current": 93465000000.0,
+          "avg5": 62549500000.0
         },
         "net_profit": {
           "current": 1159000000.0,
@@ -11239,8 +11239,8 @@
           "avg5": 14.5601
         },
         "revenue": {
-          "current": 3802899968.0,
-          "avg5": null
+          "current": 3802900000.0,
+          "avg5": 3813750000.0
         },
         "net_profit": {
           "current": 494600000.0,
@@ -11295,8 +11295,8 @@
           "avg5": 7.7073
         },
         "revenue": {
-          "current": 42765000704.0,
-          "avg5": null
+          "current": 42201000000.0,
+          "avg5": 43242250000.0
         },
         "net_profit": {
           "current": 1272000000.0,
@@ -11331,7 +11331,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.1528,
+          "current": 11.257,
           "avg5": 15.9006
         },
         "pbv": {
@@ -11351,8 +11351,8 @@
           "avg5": 5.131
         },
         "revenue": {
-          "current": 4155599872.0,
-          "avg5": null
+          "current": 4079934000.0,
+          "avg5": 3445037500.0
         },
         "net_profit": {
           "current": 2346212000.0,
@@ -11407,8 +11407,8 @@
           "avg5": 2.3046
         },
         "revenue": {
-          "current": 25940000768.0,
-          "avg5": null
+          "current": 25940000000.0,
+          "avg5": 22022750000.0
         },
         "net_profit": {
           "current": 2638000000.0,
@@ -11463,8 +11463,8 @@
           "avg5": 10.608
         },
         "revenue": {
-          "current": 9773958144.0,
-          "avg5": null
+          "current": 9416465000.0,
+          "avg5": 5778835500.0
         },
         "net_profit": {
           "current": 1076559000.0,
@@ -11522,8 +11522,8 @@
           "avg5": 4.2733
         },
         "revenue": {
-          "current": 14167544832.0,
-          "avg5": null
+          "current": 13446672000.0,
+          "avg5": 12004741500.0
         },
         "net_profit": {
           "current": 920075000.0,
@@ -11558,7 +11558,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.5319,
+          "current": 10.5642,
           "avg5": 25.6131
         },
         "pbv": {
@@ -11578,8 +11578,8 @@
           "avg5": 0.9935
         },
         "revenue": {
-          "current": 48893001728.0,
-          "avg5": null
+          "current": 63008000000.0,
+          "avg5": 40895750000.0
         },
         "net_profit": {
           "current": 10867000000.0,
@@ -11634,8 +11634,8 @@
           "avg5": 3.6903
         },
         "revenue": {
-          "current": 102343999488.0,
-          "avg5": null
+          "current": 102344000000.0,
+          "avg5": 94257000000.0
         },
         "net_profit": {
           "current": 9899000000.0,
@@ -11690,8 +11690,8 @@
           "avg5": 2.1892
         },
         "revenue": {
-          "current": 46739001344.0,
-          "avg5": null
+          "current": 41871000000.0,
+          "avg5": 30513500000.0
         },
         "net_profit": {
           "current": 2791000000.0,
@@ -11746,8 +11746,8 @@
           "avg5": 5.2521
         },
         "revenue": {
-          "current": 201832005632.0,
-          "avg5": null
+          "current": 201831000000.0,
+          "avg5": 175967500000.0
         },
         "net_profit": {
           "current": 5139000000.0,
@@ -11802,8 +11802,8 @@
           "avg5": 3.2849
         },
         "revenue": {
-          "current": 50033000448.0,
-          "avg5": null
+          "current": 48881000000.0,
+          "avg5": 46064750000.0
         },
         "net_profit": {
           "current": 9243000000.0,
@@ -11858,8 +11858,8 @@
           "avg5": 20.8837
         },
         "revenue": {
-          "current": 8113517056.0,
-          "avg5": null
+          "current": 8005156000.0,
+          "avg5": 7985856500.0
         },
         "net_profit": {
           "current": 1179083000.0,
@@ -11914,8 +11914,8 @@
           "avg5": 4.6158
         },
         "revenue": {
-          "current": 37944999936.0,
-          "avg5": null
+          "current": 37542000000.0,
+          "avg5": 33373000000.0
         },
         "net_profit": {
           "current": 5231000000.0,
@@ -11970,8 +11970,8 @@
           "avg5": 22.8152
         },
         "revenue": {
-          "current": 5786721792.0,
-          "avg5": null
+          "current": 5783496000.0,
+          "avg5": 5859357000.0
         },
         "net_profit": {
           "current": 1162078000.0,
@@ -12026,8 +12026,8 @@
           "avg5": 19.052
         },
         "revenue": {
-          "current": 7608893952.0,
-          "avg5": null
+          "current": 7608894000.0,
+          "avg5": 3340898750.0
         },
         "net_profit": {
           "current": 5013322000.0,
@@ -12082,8 +12082,8 @@
           "avg5": 13.1521
         },
         "revenue": {
-          "current": 12949999616.0,
-          "avg5": null
+          "current": 13970000000.0,
+          "avg5": 8907000000.0
         },
         "net_profit": {
           "current": 2753000000.0,
@@ -12118,7 +12118,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 32.2126,
+          "current": 32.3435,
           "avg5": 32.7864
         },
         "pbv": {
@@ -12138,8 +12138,8 @@
           "avg5": 4.0725
         },
         "revenue": {
-          "current": 3520550912.0,
-          "avg5": null
+          "current": 3477438000.0,
+          "avg5": 2779714500.0
         },
         "net_profit": {
           "current": 1039602000.0,
@@ -12174,7 +12174,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.0892,
+          "current": 12.4781,
           "avg5": 31.5721
         },
         "pbv": {
@@ -12194,8 +12194,8 @@
           "avg5": 6.7946
         },
         "revenue": {
-          "current": 17795000320.0,
-          "avg5": null
+          "current": 17795000000.0,
+          "avg5": 15917500000.0
         },
         "net_profit": {
           "current": 1419000000.0,
@@ -12250,8 +12250,8 @@
           "avg5": 2.5246
         },
         "revenue": {
-          "current": 20587999232.0,
-          "avg5": null
+          "current": 20351000000.0,
+          "avg5": 16343000000.0
         },
         "net_profit": {
           "current": 2707000000.0,
@@ -12306,8 +12306,8 @@
           "avg5": 10.6033
         },
         "revenue": {
-          "current": 18217725952.0,
-          "avg5": null
+          "current": 18217726000.0,
+          "avg5": 19062696750.0
         },
         "net_profit": {
           "current": 668809000.0,
@@ -12362,8 +12362,8 @@
           "avg5": 12.9834
         },
         "revenue": {
-          "current": 6670900224.0,
-          "avg5": null
+          "current": 6389400000.0,
+          "avg5": 5437600000.0
         },
         "net_profit": {
           "current": 1806000000.0,
@@ -12421,8 +12421,8 @@
           "avg5": 14.0296
         },
         "revenue": {
-          "current": 20671459328.0,
-          "avg5": null
+          "current": 20338555000.0,
+          "avg5": 18806187250.0
         },
         "net_profit": {
           "current": 2572777000.0,
@@ -12477,8 +12477,8 @@
           "avg5": 0.9157
         },
         "revenue": {
-          "current": 44039999488.0,
-          "avg5": null
+          "current": 44040000000.0,
+          "avg5": 33974000000.0
         },
         "net_profit": {
           "current": 10368000000.0,
@@ -12533,8 +12533,8 @@
           "avg5": 4.0298
         },
         "revenue": {
-          "current": 16225999872.0,
-          "avg5": null
+          "current": 16226000000.0,
+          "avg5": 13232500000.0
         },
         "net_profit": {
           "current": 2107000000.0,
@@ -12592,8 +12592,8 @@
           "avg5": 22.4992
         },
         "revenue": {
-          "current": 8794999808.0,
-          "avg5": null
+          "current": 9072000000.0,
+          "avg5": 9298750000.0
         },
         "net_profit": {
           "current": 481000000.0,
@@ -12648,8 +12648,8 @@
           "avg5": 1.9373
         },
         "revenue": {
-          "current": 418157985792.0,
-          "avg5": null
+          "current": 420614000000.0,
+          "avg5": 363779750000.0
         },
         "net_profit": {
           "current": 11037000000.0,
@@ -12704,8 +12704,8 @@
           "avg5": 5.0332
         },
         "revenue": {
-          "current": 9149624320.0,
-          "avg5": null
+          "current": 9326318000.0,
+          "avg5": 7696503000.0
         },
         "net_profit": {
           "current": 2654444000.0,
@@ -12761,7 +12761,7 @@
         },
         "revenue": {
           "current": 6132096000.0,
-          "avg5": null
+          "avg5": 4397431750.0
         },
         "net_profit": {
           "current": 1380619000.0,
@@ -12816,8 +12816,8 @@
           "avg5": 8.999
         },
         "revenue": {
-          "current": 98241003520.0,
-          "avg5": null
+          "current": 98241000000.0,
+          "avg5": 90910500000.0
         },
         "net_profit": {
           "current": 10896000000.0,
@@ -12872,8 +12872,8 @@
           "avg5": 5.1702
         },
         "revenue": {
-          "current": 13530000384.0,
-          "avg5": null
+          "current": 13530000000.0,
+          "avg5": 11537250000.0
         },
         "net_profit": {
           "current": 733000000.0,
@@ -12928,8 +12928,8 @@
           "avg5": 3.5037
         },
         "revenue": {
-          "current": 286316986368.0,
-          "avg5": null
+          "current": 267371000000.0,
+          "avg5": 209563250000.0
         },
         "net_profit": {
           "current": 5990000000.0,
@@ -12964,7 +12964,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.0939,
+          "current": 15.1018,
           "avg5": 23.7999
         },
         "pbv": {
@@ -12984,8 +12984,8 @@
           "avg5": 19.7992
         },
         "revenue": {
-          "current": 471097999360.0,
-          "avg5": null
+          "current": 471098000000.0,
+          "avg5": 335771000000.0
         },
         "net_profit": {
           "current": 235694000000.0,
@@ -13040,8 +13040,8 @@
           "avg5": 1.4648
         },
         "revenue": {
-          "current": 13756639232.0,
-          "avg5": null
+          "current": 13755844000.0,
+          "avg5": 12412023500.0
         },
         "net_profit": {
           "current": 1427842000.0,
@@ -13076,7 +13076,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.3116,
+          "current": 15.2956,
           "avg5": 23.6761
         },
         "pbv": {
@@ -13096,8 +13096,8 @@
           "avg5": 19.7992
         },
         "revenue": {
-          "current": 471097999360.0,
-          "avg5": null
+          "current": 471098000000.0,
+          "avg5": 335771000000.0
         },
         "net_profit": {
           "current": 235694000000.0,
@@ -13132,7 +13132,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.2497,
+          "current": 22.0211,
           "avg5": 21.7266
         },
         "pbv": {
@@ -13152,8 +13152,8 @@
           "avg5": 7.6993
         },
         "revenue": {
-          "current": 24517500928.0,
-          "avg5": null
+          "current": 24394600000.0,
+          "avg5": 22020300000.0
         },
         "net_profit": {
           "current": 1099100000.0,
@@ -13208,8 +13208,8 @@
           "avg5": 0.8627
         },
         "revenue": {
-          "current": 114874998784.0,
-          "avg5": null
+          "current": 120155000000.0,
+          "avg5": 104168000000.0
         },
         "net_profit": {
           "current": 32238000000.0,
@@ -13264,7 +13264,7 @@
           "avg5": null
         },
         "revenue": {
-          "current": 11578000384.0,
+          "current": 11578000000.0,
           "avg5": null
         },
         "net_profit": {
@@ -13320,8 +13320,8 @@
           "avg5": 2.6752
         },
         "revenue": {
-          "current": 9783000064.0,
-          "avg5": null
+          "current": 15027000000.0,
+          "avg5": 13834500000.0
         },
         "net_profit": {
           "current": 3333000000.0,
@@ -13356,7 +13356,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 6.8905,
+          "current": 6.9052,
           "avg5": 22.9585
         },
         "pbv": {
@@ -13376,8 +13376,8 @@
           "avg5": 2.3957
         },
         "revenue": {
-          "current": 18559000576.0,
-          "avg5": null
+          "current": 18559000000.0,
+          "avg5": 17618500000.0
         },
         "net_profit": {
           "current": 3805000000.0,
@@ -13412,7 +13412,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.8403,
+          "current": 32.6754,
           "avg5": 40.5816
         },
         "pbv": {
@@ -13432,8 +13432,8 @@
           "avg5": 7.0182
         },
         "revenue": {
-          "current": 26300000256.0,
-          "avg5": null
+          "current": 26300000000.0,
+          "avg5": 21664500000.0
         },
         "net_profit": {
           "current": 3623000000.0,
@@ -13488,8 +13488,8 @@
           "avg5": 8.7994
         },
         "revenue": {
-          "current": 31984001024.0,
-          "avg5": null
+          "current": 31984000000.0,
+          "avg5": 24068500000.0
         },
         "net_profit": {
           "current": 3897000000.0,
@@ -13524,7 +13524,7 @@
       "dilution_date": "2026-03-31",
       "fundamentals": {
         "pe": {
-          "current": 11.2314,
+          "current": 11.1393,
           "avg5": 11.5306
         },
         "pbv": {
@@ -13544,8 +13544,8 @@
           "avg5": 1.0465
         },
         "revenue": {
-          "current": 9815000064.0,
-          "avg5": null
+          "current": 10372000000.0,
+          "avg5": 7530500000.0
         },
         "net_profit": {
           "current": 2490000000.0,
@@ -13600,8 +13600,8 @@
           "avg5": 9.6305
         },
         "revenue": {
-          "current": 7556100096.0,
-          "avg5": null
+          "current": 7556100000.0,
+          "avg5": 6733400000.0
         },
         "net_profit": {
           "current": 1053700000.0,
@@ -13656,8 +13656,8 @@
           "avg5": 0.7752
         },
         "revenue": {
-          "current": 71036002304.0,
-          "avg5": null
+          "current": 69698000000.0,
+          "avg5": 51353500000.0
         },
         "net_profit": {
           "current": 22169000000.0,
@@ -13692,7 +13692,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.2515,
+          "current": 11.297,
           "avg5": 12.4164
         },
         "pbv": {
@@ -13712,8 +13712,8 @@
           "avg5": 0.7853
         },
         "revenue": {
-          "current": 8393999872.0,
-          "avg5": null
+          "current": 8930000000.0,
+          "avg5": 8075250000.0
         },
         "net_profit": {
           "current": 2268000000.0,
@@ -13748,7 +13748,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 20.0433,
+          "current": 19.779,
           "avg5": 19.3195
         },
         "pbv": {
@@ -13768,8 +13768,8 @@
           "avg5": 10.9197
         },
         "revenue": {
-          "current": 19837765632.0,
-          "avg5": null
+          "current": 19837766000.0,
+          "avg5": 13802882750.0
         },
         "net_profit": {
           "current": 1543715000.0,
@@ -13804,7 +13804,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.8889,
+          "current": 22.1056,
           "avg5": 27.2595
         },
         "pbv": {
@@ -13824,8 +13824,8 @@
           "avg5": 1.8772
         },
         "revenue": {
-          "current": 19209000960.0,
-          "avg5": null
+          "current": 19349000000.0,
+          "avg5": 14686000000.0
         },
         "net_profit": {
           "current": 2688000000.0,
@@ -13880,8 +13880,8 @@
           "avg5": 3.3965
         },
         "revenue": {
-          "current": 23332999168.0,
-          "avg5": null
+          "current": 23333000000.0,
+          "avg5": 19917750000.0
         },
         "net_profit": {
           "current": 2044000000.0,
@@ -13916,7 +13916,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 41.331,
+          "current": 41.0479,
           "avg5": 51.0723
         },
         "pbv": {
@@ -13936,8 +13936,8 @@
           "avg5": 1.4912
         },
         "revenue": {
-          "current": 6216386048.0,
-          "avg5": null
+          "current": 5750668000.0,
+          "avg5": 4434721750.0
         },
         "net_profit": {
           "current": 1355748000.0,
@@ -13972,7 +13972,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.4016,
+          "current": 21.8132,
           "avg5": 28.6002
         },
         "pbv": {
@@ -13992,8 +13992,8 @@
           "avg5": 14.3072
         },
         "revenue": {
-          "current": 2601147904.0,
-          "avg5": null
+          "current": 2601148000.0,
+          "avg5": 2303218000.0
         },
         "net_profit": {
           "current": 519202000.0,
@@ -14048,8 +14048,8 @@
           "avg5": -8.1651
         },
         "revenue": {
-          "current": 12167277568.0,
-          "avg5": null
+          "current": 12167278000.0,
+          "avg5": 16620087250.0
         },
         "net_profit": {
           "current": 9890553000.0,
@@ -14084,7 +14084,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.3751,
+          "current": 13.3434,
           "avg5": 16.2057
         },
         "pbv": {
@@ -14104,8 +14104,8 @@
           "avg5": 0.9962
         },
         "revenue": {
-          "current": 79794003968.0,
-          "avg5": null
+          "current": 74841000000.0,
+          "avg5": 56116000000.0
         },
         "net_profit": {
           "current": 20454000000.0,
@@ -14160,8 +14160,8 @@
           "avg5": 1.2218
         },
         "revenue": {
-          "current": 9464000512.0,
-          "avg5": null
+          "current": 9873000000.0,
+          "avg5": 9068500000.0
         },
         "net_profit": {
           "current": 3016000000.0,
@@ -14216,8 +14216,8 @@
           "avg5": 6.9176
         },
         "revenue": {
-          "current": 77808001024.0,
-          "avg5": null
+          "current": 71776000000.0,
+          "avg5": 56917750000.0
         },
         "net_profit": {
           "current": 18920000000.0,
@@ -14272,8 +14272,8 @@
           "avg5": 2.8043
         },
         "revenue": {
-          "current": 45435998208.0,
-          "avg5": null
+          "current": 45436000000.0,
+          "avg5": 26676250000.0
         },
         "net_profit": {
           "current": 7619000000.0,
@@ -14328,8 +14328,8 @@
           "avg5": 13.0502
         },
         "revenue": {
-          "current": 25166804992.0,
-          "avg5": null
+          "current": 24511798000.0,
+          "avg5": 20738137000.0
         },
         "net_profit": {
           "current": 2659063000.0,
@@ -14387,8 +14387,8 @@
           "avg5": 15.4107
         },
         "revenue": {
-          "current": 92374999040.0,
-          "avg5": null
+          "current": 88831000000.0,
+          "avg5": 87008750000.0
         },
         "net_profit": {
           "current": 6643000000.0,
@@ -14423,7 +14423,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.673,
+          "current": 12.172,
           "avg5": 7.5
         },
         "pbv": {
@@ -14443,8 +14443,8 @@
           "avg5": 15.9789
         },
         "revenue": {
-          "current": 15976123392.0,
-          "avg5": null
+          "current": 15976123000.0,
+          "avg5": 16830865000.0
         },
         "net_profit": {
           "current": 1796341000.0,
@@ -14499,8 +14499,8 @@
           "avg5": 9.1485
         },
         "revenue": {
-          "current": 175398993920.0,
-          "avg5": null
+          "current": 174800000000.0,
+          "avg5": 149348750000.0
         },
         "net_profit": {
           "current": 14631000000.0,
@@ -14555,8 +14555,8 @@
           "avg5": 10.279
         },
         "revenue": {
-          "current": 48228999168.0,
-          "avg5": null
+          "current": 48229000000.0,
+          "avg5": 42510000000.0
         },
         "net_profit": {
           "current": 4701000000.0,
@@ -14611,8 +14611,8 @@
           "avg5": 3.7157
         },
         "revenue": {
-          "current": 18343999488.0,
-          "avg5": null
+          "current": 18142000000.0,
+          "avg5": 16454250000.0
         },
         "net_profit": {
           "current": 3603000000.0,
@@ -14667,8 +14667,8 @@
           "avg5": 7.7865
         },
         "revenue": {
-          "current": 8434599936.0,
-          "avg5": null
+          "current": 8434600000.0,
+          "avg5": 6622825000.0
         },
         "net_profit": {
           "current": 2590500000.0,
@@ -14723,8 +14723,8 @@
           "avg5": 8.8361
         },
         "revenue": {
-          "current": 13325219840.0,
-          "avg5": null
+          "current": 13325220000.0,
+          "avg5": 12932491000.0
         },
         "net_profit": {
           "current": 676074000.0,
@@ -14759,7 +14759,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.3788,
+          "current": 17.9206,
           "avg5": 21.8447
         },
         "pbv": {
@@ -14779,8 +14779,8 @@
           "avg5": 8.0508
         },
         "revenue": {
-          "current": 43591000064.0,
-          "avg5": null
+          "current": 43591000000.0,
+          "avg5": 39719750000.0
         },
         "net_profit": {
           "current": 4520000000.0,
@@ -14815,7 +14815,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 58.6429,
+          "current": 57.7588,
           "avg5": 126.1731
         },
         "pbv": {
@@ -14835,8 +14835,8 @@
           "avg5": 8.4336
         },
         "revenue": {
-          "current": 6010754048.0,
-          "avg5": null
+          "current": 6010754000.0,
+          "avg5": 4118185750.0
         },
         "net_profit": {
           "current": 403411000.0,
@@ -14871,7 +14871,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.0833,
+          "current": 23.3263,
           "avg5": 24.2733
         },
         "pbv": {
@@ -14891,8 +14891,8 @@
           "avg5": 17.759
         },
         "revenue": {
-          "current": 171222007808.0,
-          "avg5": null
+          "current": 171222000000.0,
+          "avg5": 158567250000.0
         },
         "net_profit": {
           "current": 14339000000.0,
@@ -14947,8 +14947,8 @@
           "avg5": 3.5884
         },
         "revenue": {
-          "current": 6274907136.0,
-          "avg5": null
+          "current": 6274907000.0,
+          "avg5": 5611665000.0
         },
         "net_profit": {
           "current": 1185463000.0,
@@ -15003,8 +15003,8 @@
           "avg5": 7.9634
         },
         "revenue": {
-          "current": 9364100096.0,
-          "avg5": null
+          "current": 9364100000.0,
+          "avg5": 8753700000.0
         },
         "net_profit": {
           "current": 708300000.0,
@@ -15059,8 +15059,8 @@
           "avg5": 4.888
         },
         "revenue": {
-          "current": 40194998272.0,
-          "avg5": null
+          "current": 35954000000.0,
+          "avg5": 32335250000.0
         },
         "net_profit": {
           "current": 1042000000.0,
@@ -15115,8 +15115,8 @@
           "avg5": 4.2079
         },
         "revenue": {
-          "current": 154185007104.0,
-          "avg5": null
+          "current": 154185000000.0,
+          "avg5": 111667250000.0
         },
         "net_profit": {
           "current": 1246000000.0,
@@ -15171,8 +15171,8 @@
           "avg5": 2.5752
         },
         "revenue": {
-          "current": 3976867072.0,
-          "avg5": null
+          "current": 3976867000.0,
+          "avg5": 4042710000.0
         },
         "net_profit": {
           "current": 40187000.0,
@@ -15207,7 +15207,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.452,
+          "current": 16.5252,
           "avg5": 11.1831
         },
         "pbv": {
@@ -15227,8 +15227,8 @@
           "avg5": 15.3077
         },
         "revenue": {
-          "current": 22219882496.0,
-          "avg5": null
+          "current": 22219882000.0,
+          "avg5": 19193265250.0
         },
         "net_profit": {
           "current": 1959556000.0,
@@ -15283,8 +15283,8 @@
           "avg5": 3.6007
         },
         "revenue": {
-          "current": 9893700608.0,
-          "avg5": null
+          "current": 9363405000.0,
+          "avg5": 7747224500.0
         },
         "net_profit": {
           "current": 4261053000.0,
@@ -15339,8 +15339,8 @@
           "avg5": 3.3254
         },
         "revenue": {
-          "current": 2941761024.0,
-          "avg5": null
+          "current": 2941761000.0,
+          "avg5": 2918367500.0
         },
         "net_profit": {
           "current": 253201000.0,
@@ -15395,8 +15395,8 @@
           "avg5": -2.4973
         },
         "revenue": {
-          "current": 3164999936.0,
-          "avg5": null
+          "current": 3073000000.0,
+          "avg5": 2412500000.0
         },
         "net_profit": {
           "current": 296000000.0,
@@ -15451,8 +15451,8 @@
           "avg5": 1.0845
         },
         "revenue": {
-          "current": 24944001024.0,
-          "avg5": null
+          "current": 25213000000.0,
+          "avg5": 21627250000.0
         },
         "net_profit": {
           "current": 7901000000.0,
@@ -15507,8 +15507,8 @@
           "avg5": 3.3532
         },
         "revenue": {
-          "current": 65552998400.0,
-          "avg5": null
+          "current": 61400000000.0,
+          "avg5": 50383250000.0
         },
         "net_profit": {
           "current": 3577000000.0,
@@ -15563,8 +15563,8 @@
           "avg5": 4.352
         },
         "revenue": {
-          "current": 1981277056.0,
-          "avg5": null
+          "current": 1946121000.0,
+          "avg5": 1734501000.0
         },
         "net_profit": {
           "current": 347290000.0,
@@ -15619,8 +15619,8 @@
           "avg5": -1.2005
         },
         "revenue": {
-          "current": 9109999616.0,
-          "avg5": null
+          "current": 9156900000.0,
+          "avg5": 8621225000.0
         },
         "net_profit": {
           "current": 229500000.0,
@@ -15675,8 +15675,8 @@
           "avg5": 10.0497
         },
         "revenue": {
-          "current": 7157000192.0,
-          "avg5": null
+          "current": 6582000000.0,
+          "avg5": 5309500000.0
         },
         "net_profit": {
           "current": 1260000000.0,
@@ -15711,7 +15711,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.9893,
+          "current": 17.1361,
           "avg5": 22.8999
         },
         "pbv": {
@@ -15731,8 +15731,8 @@
           "avg5": 2.7207
         },
         "revenue": {
-          "current": 13592000512.0,
-          "avg5": null
+          "current": 13592000000.0,
+          "avg5": 14511500000.0
         },
         "net_profit": {
           "current": 3069000000.0,
@@ -15787,8 +15787,8 @@
           "avg5": 11.2142
         },
         "revenue": {
-          "current": 8193200128.0,
-          "avg5": null
+          "current": 8193200000.0,
+          "avg5": 7086750000.0
         },
         "net_profit": {
           "current": 1612700000.0,
@@ -15843,8 +15843,8 @@
           "avg5": 3.4598
         },
         "revenue": {
-          "current": 72851996672.0,
-          "avg5": null
+          "current": 77588000000.0,
+          "avg5": 62889000000.0
         },
         "net_profit": {
           "current": 12256000000.0,
@@ -15899,8 +15899,8 @@
           "avg5": 7.0407
         },
         "revenue": {
-          "current": 17681000448.0,
-          "avg5": null
+          "current": 17697000000.0,
+          "avg5": 14701750000.0
         },
         "net_profit": {
           "current": 3932000000.0,
@@ -15955,8 +15955,8 @@
           "avg5": 10.7822
         },
         "revenue": {
-          "current": 6593699840.0,
-          "avg5": null
+          "current": 6593700000.0,
+          "avg5": 5448475000.0
         },
         "net_profit": {
           "current": 908900000.0,
@@ -16011,8 +16011,8 @@
           "avg5": 5.6418
         },
         "revenue": {
-          "current": 91699003392.0,
-          "avg5": null
+          "current": 91699000000.0,
+          "avg5": 68662500000.0
         },
         "net_profit": {
           "current": 11622000000.0,
@@ -16070,8 +16070,8 @@
           "avg5": 7.4433
         },
         "revenue": {
-          "current": 10556999680.0,
-          "avg5": null
+          "current": 10557000000.0,
+          "avg5": 8478250000.0
         },
         "net_profit": {
           "current": 2107000000.0,
@@ -16126,8 +16126,8 @@
           "avg5": 8.8162
         },
         "revenue": {
-          "current": 29080500224.0,
-          "avg5": null
+          "current": 29080500000.0,
+          "avg5": 31513925000.0
         },
         "net_profit": {
           "current": 2761700000.0,
@@ -16182,8 +16182,8 @@
           "avg5": 7.111
         },
         "revenue": {
-          "current": 12394000384.0,
-          "avg5": null
+          "current": 12394000000.0,
+          "avg5": 10322500000.0
         },
         "net_profit": {
           "current": 2099000000.0,
@@ -16238,8 +16238,8 @@
           "avg5": -22.4256
         },
         "revenue": {
-          "current": 6409699840.0,
-          "avg5": null
+          "current": 6409700000.0,
+          "avg5": 5747375000.0
         },
         "net_profit": {
           "current": -240500000.0,
@@ -16294,8 +16294,8 @@
           "avg5": 9.7243
         },
         "revenue": {
-          "current": 3600297984.0,
-          "avg5": null
+          "current": 3458098000.0,
+          "avg5": 2615165750.0
         },
         "net_profit": {
           "current": 1014772000.0,
@@ -16330,7 +16330,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.4885,
+          "current": 14.736,
           "avg5": 16.512
         },
         "pbv": {
@@ -16350,8 +16350,8 @@
           "avg5": 5.7247
         },
         "revenue": {
-          "current": 43186999296.0,
-          "avg5": null
+          "current": 43187000000.0,
+          "avg5": 23847750000.0
         },
         "net_profit": {
           "current": 4067000000.0,
@@ -16406,8 +16406,8 @@
           "avg5": 3.667
         },
         "revenue": {
-          "current": 1715857024.0,
-          "avg5": null
+          "current": 1649215000.0,
+          "avg5": 1388479000.0
         },
         "net_profit": {
           "current": 525330000.0,
@@ -16462,8 +16462,8 @@
           "avg5": 13.7786
         },
         "revenue": {
-          "current": 7939999744.0,
-          "avg5": null
+          "current": 7940000000.0,
+          "avg5": 7709250000.0
         },
         "net_profit": {
           "current": 2182000000.0,
@@ -16498,7 +16498,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.1117,
+          "current": 21.3503,
           "avg5": 21.0589
         },
         "pbv": {
@@ -16518,8 +16518,8 @@
           "avg5": 3.5192
         },
         "revenue": {
-          "current": 12337000448.0,
-          "avg5": null
+          "current": 12337000000.0,
+          "avg5": 10873750000.0
         },
         "net_profit": {
           "current": 1766000000.0,
@@ -16574,8 +16574,8 @@
           "avg5": 5.8859
         },
         "revenue": {
-          "current": 25607999488.0,
-          "avg5": null
+          "current": 25608000000.0,
+          "avg5": 24744000000.0
         },
         "net_profit": {
           "current": 4331000000.0,
@@ -16610,7 +16610,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 8.5514,
+          "current": 8.1738,
           "avg5": 12.0532
         },
         "pbv": {
@@ -16630,8 +16630,8 @@
           "avg5": 6.9067
         },
         "revenue": {
-          "current": 18352594944.0,
-          "avg5": null
+          "current": 18352594000.0,
+          "avg5": 15218527500.0
         },
         "net_profit": {
           "current": 1461754000.0,
@@ -16686,8 +16686,8 @@
           "avg5": 1.1342
         },
         "revenue": {
-          "current": 11157000192.0,
-          "avg5": null
+          "current": 11452000000.0,
+          "avg5": 8406500000.0
         },
         "net_profit": {
           "current": 2563000000.0,
@@ -16742,8 +16742,8 @@
           "avg5": 3.1007
         },
         "revenue": {
-          "current": 5343000064.0,
-          "avg5": null
+          "current": 5343000000.0,
+          "avg5": 4462500000.0
         },
         "net_profit": {
           "current": 1136000000.0,
@@ -16798,8 +16798,8 @@
           "avg5": 4.7373
         },
         "revenue": {
-          "current": 45006999552.0,
-          "avg5": null
+          "current": 45007000000.0,
+          "avg5": 34773500000.0
         },
         "net_profit": {
           "current": 1381000000.0,
@@ -16834,7 +16834,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.8437,
+          "current": 27.6115,
           "avg5": 28.1977
         },
         "pbv": {
@@ -16854,8 +16854,8 @@
           "avg5": 11.6306
         },
         "revenue": {
-          "current": 23227099136.0,
-          "avg5": null
+          "current": 23227100000.0,
+          "avg5": 18707350000.0
         },
         "net_profit": {
           "current": 3150100000.0,
@@ -16910,8 +16910,8 @@
           "avg5": 0.7849
         },
         "revenue": {
-          "current": 15495000064.0,
-          "avg5": null
+          "current": 15515000000.0,
+          "avg5": 12738500000.0
         },
         "net_profit": {
           "current": 3685000000.0,
@@ -16946,7 +16946,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.2776,
+          "current": 12.1916,
           "avg5": 14.1307
         },
         "pbv": {
@@ -16966,8 +16966,8 @@
           "avg5": 0.9707
         },
         "revenue": {
-          "current": 9332200448.0,
-          "avg5": null
+          "current": 8747100000.0,
+          "avg5": 7477875000.0
         },
         "net_profit": {
           "current": 2426600000.0,
@@ -17022,8 +17022,8 @@
           "avg5": 5.1806
         },
         "revenue": {
-          "current": 15448000512.0,
-          "avg5": null
+          "current": 15448000000.0,
+          "avg5": 13763250000.0
         },
         "net_profit": {
           "current": 973000000.0,
@@ -17058,7 +17058,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 42.808,
+          "current": 44.704,
           "avg5": 40.7386
         },
         "pbv": {
@@ -17078,8 +17078,8 @@
           "avg5": 14.195
         },
         "revenue": {
-          "current": 3396699904.0,
-          "avg5": null
+          "current": 3396700000.0,
+          "avg5": 2951000000.0
         },
         "net_profit": {
           "current": 638900000.0,
@@ -17134,8 +17134,8 @@
           "avg5": 0.9259
         },
         "revenue": {
-          "current": 27886000128.0,
-          "avg5": null
+          "current": 30231000000.0,
+          "avg5": 27018000000.0
         },
         "net_profit": {
           "current": 8369000000.0,
@@ -17170,7 +17170,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 62.0585,
+          "current": 61.6977,
           "avg5": 29.7708
         },
         "pbv": {
@@ -17190,8 +17190,8 @@
           "avg5": 18.286
         },
         "revenue": {
-          "current": 6674699776.0,
-          "avg5": null
+          "current": 6674700000.0,
+          "avg5": 5245275000.0
         },
         "net_profit": {
           "current": 1021300000.0,
@@ -17246,8 +17246,8 @@
           "avg5": 4.2331
         },
         "revenue": {
-          "current": 8052100096.0,
-          "avg5": null
+          "current": 8052100000.0,
+          "avg5": 6919575000.0
         },
         "net_profit": {
           "current": 1384900000.0,
@@ -17302,8 +17302,8 @@
           "avg5": 5.2312
         },
         "revenue": {
-          "current": 39898001408.0,
-          "avg5": null
+          "current": 39898000000.0,
+          "avg5": 35622500000.0
         },
         "net_profit": {
           "current": 4078000000.0,
@@ -17358,8 +17358,8 @@
           "avg5": 10.3925
         },
         "revenue": {
-          "current": 146528993280.0,
-          "avg5": null
+          "current": 160125000000.0,
+          "avg5": 149332750000.0
         },
         "net_profit": {
           "current": 12945000000.0,
@@ -17414,8 +17414,8 @@
           "avg5": 15.5687
         },
         "revenue": {
-          "current": 5732675072.0,
-          "avg5": null
+          "current": 5732675000.0,
+          "avg5": 4927015000.0
         },
         "net_profit": {
           "current": 1593170000.0,
@@ -17470,8 +17470,8 @@
           "avg5": 8.7186
         },
         "revenue": {
-          "current": 17661999104.0,
-          "avg5": null
+          "current": 18466000000.0,
+          "avg5": 10964250000.0
         },
         "net_profit": {
           "current": 2052000000.0,
@@ -17526,8 +17526,8 @@
           "avg5": 2.2938
         },
         "revenue": {
-          "current": 15768000512.0,
-          "avg5": null
+          "current": 15223000000.0,
+          "avg5": 10267025000.0
         },
         "net_profit": {
           "current": 1699000000.0,
@@ -17582,8 +17582,8 @@
           "avg5": 3.1843
         },
         "revenue": {
-          "current": 26606000128.0,
-          "avg5": null
+          "current": 26606000000.0,
+          "avg5": 16269500000.0
         },
         "net_profit": {
           "current": 9240000000.0,
@@ -17618,7 +17618,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.0842,
+          "current": 13.0178,
           "avg5": 10.2659
         },
         "pbv": {
@@ -17638,8 +17638,8 @@
           "avg5": 4.3628
         },
         "revenue": {
-          "current": 139386994688.0,
-          "avg5": null
+          "current": 139387000000.0,
+          "avg5": 135947000000.0
         },
         "net_profit": {
           "current": 16420000000.0,
@@ -17697,8 +17697,8 @@
           "avg5": 7.4906
         },
         "revenue": {
-          "current": 60527001600.0,
-          "avg5": null
+          "current": 59162000000.0,
+          "avg5": 56370500000.0
         },
         "net_profit": {
           "current": 2451000000.0,
@@ -17753,8 +17753,8 @@
           "avg5": 5.093
         },
         "revenue": {
-          "current": 15179046912.0,
-          "avg5": null
+          "current": 13881744000.0,
+          "avg5": 11191589000.0
         },
         "net_profit": {
           "current": 4135004000.0,
@@ -17809,8 +17809,8 @@
           "avg5": 14.515
         },
         "revenue": {
-          "current": 63197999104.0,
-          "avg5": null
+          "current": 62363000000.0,
+          "avg5": 55221250000.0
         },
         "net_profit": {
           "current": 6067000000.0,
@@ -17845,7 +17845,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.2609,
+          "current": 11.1978,
           "avg5": 12.3929
         },
         "pbv": {
@@ -17865,8 +17865,8 @@
           "avg5": 0.9332
         },
         "revenue": {
-          "current": 83112001536.0,
-          "avg5": null
+          "current": 87230000000.0,
+          "avg5": 80740000000.0
         },
         "net_profit": {
           "current": 22972000000.0,
@@ -17901,7 +17901,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.048,
+          "current": 20.9491,
           "avg5": 21.1699
         },
         "pbv": {
@@ -17921,8 +17921,8 @@
           "avg5": 10.3455
         },
         "revenue": {
-          "current": 13797999616.0,
-          "avg5": null
+          "current": 13766000000.0,
+          "avg5": 12841000000.0
         },
         "net_profit": {
           "current": 3228000000.0,
@@ -17957,7 +17957,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.009,
+          "current": 27.5061,
           "avg5": 26.7772
         },
         "pbv": {
@@ -17980,8 +17980,8 @@
           "avg5": 16.373
         },
         "revenue": {
-          "current": 18988156928.0,
-          "avg5": null
+          "current": 19031139000.0,
+          "avg5": 16178145250.0
         },
         "net_profit": {
           "current": 2710099000.0,
@@ -18016,7 +18016,7 @@
       "dilution_date": "2026-06-30",
       "fundamentals": {
         "pe": {
-          "current": 10.2084,
+          "current": 9.9748,
           "avg5": 7.7298
         },
         "pbv": {
@@ -18036,8 +18036,8 @@
           "avg5": 14.6251
         },
         "revenue": {
-          "current": 22112000000.0,
-          "avg5": null
+          "current": 22205000000.0,
+          "avg5": 16888750000.0
         },
         "net_profit": {
           "current": 3601000000.0,
@@ -18092,8 +18092,8 @@
           "avg5": 12.2003
         },
         "revenue": {
-          "current": 8576562176.0,
-          "avg5": null
+          "current": 8576562000.0,
+          "avg5": 7841782500.0
         },
         "net_profit": {
           "current": 1166085000.0,
@@ -18148,8 +18148,8 @@
           "avg5": 1.778
         },
         "revenue": {
-          "current": 25774999552.0,
-          "avg5": null
+          "current": 25775000000.0,
+          "avg5": 23865500000.0
         },
         "net_profit": {
           "current": 3092000000.0,
@@ -18207,8 +18207,8 @@
           "avg5": 14.1551
         },
         "revenue": {
-          "current": 27782000640.0,
-          "avg5": null
+          "current": 27055000000.0,
+          "avg5": 24942000000.0
         },
         "net_profit": {
           "current": 8995000000.0,
@@ -18263,8 +18263,8 @@
           "avg5": 10.2512
         },
         "revenue": {
-          "current": 8988999680.0,
-          "avg5": null
+          "current": 8989000000.0,
+          "avg5": 8663250000.0
         },
         "net_profit": {
           "current": 1409000000.0,
@@ -18299,7 +18299,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 10.923,
+          "current": 10.8375,
           "avg5": 13.2737
         },
         "pbv": {
@@ -18319,8 +18319,8 @@
           "avg5": 1.7956
         },
         "revenue": {
-          "current": 20137000960.0,
-          "avg5": null
+          "current": 19829000000.0,
+          "avg5": 16384250000.0
         },
         "net_profit": {
           "current": 4162000000.0,
@@ -18355,7 +18355,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.1275,
+          "current": 11.078,
           "avg5": 15.441
         },
         "pbv": {
@@ -18375,8 +18375,8 @@
           "avg5": 0.6719
         },
         "revenue": {
-          "current": 16627999744.0,
-          "avg5": null
+          "current": 16628000000.0,
+          "avg5": 15738775000.0
         },
         "net_profit": {
           "current": 1976900000.0,
@@ -18411,7 +18411,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.1697,
+          "current": 18.151,
           "avg5": 15.7751
         },
         "pbv": {
@@ -18431,8 +18431,8 @@
           "avg5": 12.9459
         },
         "revenue": {
-          "current": 5265299968.0,
-          "avg5": null
+          "current": 5231400000.0,
+          "avg5": 5025100000.0
         },
         "net_profit": {
           "current": 1011300000.0,
@@ -18467,7 +18467,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 47.1947,
+          "current": 48.2624,
           "avg5": 37.5133
         },
         "pbv": {
@@ -18490,8 +18490,8 @@
           "avg5": 10.1764
         },
         "revenue": {
-          "current": 37910601728.0,
-          "avg5": null
+          "current": 35556000000.0,
+          "avg5": 34724300000.0
         },
         "net_profit": {
           "current": 2526700000.0,
@@ -18546,8 +18546,8 @@
           "avg5": 5.8647
         },
         "revenue": {
-          "current": 21636999168.0,
-          "avg5": null
+          "current": 21637000000.0,
+          "avg5": 19547500000.0
         },
         "net_profit": {
           "current": 2153000000.0,
@@ -18602,8 +18602,8 @@
           "avg5": 1.3426
         },
         "revenue": {
-          "current": 27061000192.0,
-          "avg5": null
+          "current": 27061000000.0,
+          "avg5": 20781500000.0
         },
         "net_profit": {
           "current": 10644000000.0,
@@ -18658,8 +18658,8 @@
           "avg5": -1.0613
         },
         "revenue": {
-          "current": 20396099584.0,
-          "avg5": null
+          "current": 20049400000.0,
+          "avg5": 17284375000.0
         },
         "net_profit": {
           "current": 1612500000.0,
@@ -18714,8 +18714,8 @@
           "avg5": 4.1158
         },
         "revenue": {
-          "current": 19135000576.0,
-          "avg5": null
+          "current": 19133000000.0,
+          "avg5": 14289750000.0
         },
         "net_profit": {
           "current": 4552000000.0,
@@ -18770,8 +18770,8 @@
           "avg5": 9.6309
         },
         "revenue": {
-          "current": 388231987200.0,
-          "avg5": null
+          "current": 388232000000.0,
+          "avg5": 349131000000.0
         },
         "net_profit": {
           "current": 40622000000.0,
@@ -18826,8 +18826,8 @@
           "avg5": 2.2487
         },
         "revenue": {
-          "current": 15808000000.0,
-          "avg5": null
+          "current": 15000000000.0,
+          "avg5": 12200000000.0
         },
         "net_profit": {
           "current": 2306000000.0,
@@ -18882,8 +18882,8 @@
           "avg5": 1.2641
         },
         "revenue": {
-          "current": 190732992512.0,
-          "avg5": null
+          "current": 198653000000.0,
+          "avg5": 158491250000.0
         },
         "net_profit": {
           "current": 65979000000.0,
@@ -18938,8 +18938,8 @@
           "avg5": 0.2347
         },
         "revenue": {
-          "current": 61794000896.0,
-          "avg5": null
+          "current": 61414000000.0,
+          "avg5": 60723250000.0
         },
         "net_profit": {
           "current": 3875000000.0,
@@ -18974,7 +18974,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.6604,
+          "current": 15.7298,
           "avg5": 14.1236
         },
         "pbv": {
@@ -18994,8 +18994,8 @@
           "avg5": 0.9248
         },
         "revenue": {
-          "current": 22001999872.0,
-          "avg5": null
+          "current": 21662000000.0,
+          "avg5": 17886750000.0
         },
         "net_profit": {
           "current": 6544000000.0,
@@ -19050,8 +19050,8 @@
           "avg5": 7.1542
         },
         "revenue": {
-          "current": 85148999680.0,
-          "avg5": null
+          "current": 85149000000.0,
+          "avg5": 80273000000.0
         },
         "net_profit": {
           "current": 1807000000.0,
@@ -19107,7 +19107,7 @@
         },
         "revenue": {
           "current": 168192000000.0,
-          "avg5": null
+          "avg5": 148229500000.0
         },
         "net_profit": {
           "current": 12576000000.0,
@@ -19162,8 +19162,8 @@
           "avg5": 0.4462
         },
         "revenue": {
-          "current": 7057999872.0,
-          "avg5": null
+          "current": 11158000000.0,
+          "avg5": 7641250000.0
         },
         "net_profit": {
           "current": 1177000000.0,
@@ -19198,7 +19198,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 48.7018,
+          "current": 48.9882,
           "avg5": 39.9915
         },
         "pbv": {
@@ -19218,8 +19218,8 @@
           "avg5": 9.0948
         },
         "revenue": {
-          "current": 9731000320.0,
-          "avg5": null
+          "current": 9731000000.0,
+          "avg5": 6996250000.0
         },
         "net_profit": {
           "current": 2053000000.0,
@@ -19274,8 +19274,8 @@
           "avg5": 4.4216
         },
         "revenue": {
-          "current": 25247000576.0,
-          "avg5": null
+          "current": 25247000000.0,
+          "avg5": 25073500000.0
         },
         "net_profit": {
           "current": 3536000000.0,
@@ -19330,8 +19330,8 @@
           "avg5": 3.443
         },
         "revenue": {
-          "current": 9164999680.0,
-          "avg5": null
+          "current": 8491000000.0,
+          "avg5": 7788750000.0
         },
         "net_profit": {
           "current": 620000000.0,
@@ -19366,7 +19366,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.0448,
+          "current": 15.1261,
           "avg5": 25.7724
         },
         "pbv": {
@@ -19386,8 +19386,8 @@
           "avg5": 3.3985
         },
         "revenue": {
-          "current": 28824999936.0,
-          "avg5": null
+          "current": 28825000000.0,
+          "avg5": 25308750000.0
         },
         "net_profit": {
           "current": 11637000000.0,
@@ -19442,8 +19442,8 @@
           "avg5": 4.3007
         },
         "revenue": {
-          "current": 37288607744.0,
-          "avg5": null
+          "current": 37288609000.0,
+          "avg5": 22527150250.0
         },
         "net_profit": {
           "current": 1682315000.0,
@@ -19498,8 +19498,8 @@
           "avg5": 3.443
         },
         "revenue": {
-          "current": 9164999680.0,
-          "avg5": null
+          "current": 8491000000.0,
+          "avg5": 7788750000.0
         },
         "net_profit": {
           "current": 620000000.0,
@@ -19554,8 +19554,8 @@
           "avg5": 14.7389
         },
         "revenue": {
-          "current": 13932999680.0,
-          "avg5": null
+          "current": 13933000000.0,
+          "avg5": 10414750000.0
         },
         "net_profit": {
           "current": 3207000000.0,
@@ -19610,8 +19610,8 @@
           "avg5": 11.4458
         },
         "revenue": {
-          "current": 7985999872.0,
-          "avg5": null
+          "current": 7391000000.0,
+          "avg5": 6531750000.0
         },
         "net_profit": {
           "current": 1418000000.0,
@@ -19646,7 +19646,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.2432,
+          "current": 16.0253,
           "avg5": 30.99
         },
         "pbv": {
@@ -19666,8 +19666,8 @@
           "avg5": -5.0763
         },
         "revenue": {
-          "current": 5181000192.0,
-          "avg5": null
+          "current": 5181000000.0,
+          "avg5": 4924200000.0
         },
         "net_profit": {
           "current": 955400000.0,
@@ -19703,11 +19703,11 @@
       "fundamentals": {
         "pe": {
           "current": 24.3544,
-          "avg5": 32.6952
+          "avg5": 32.6941
         },
         "pbv": {
           "current": 7.3658,
-          "avg5": 10.5006
+          "avg5": 10.5003
         },
         "de": {
           "current": 0.1216,
@@ -19722,8 +19722,8 @@
           "avg5": 17.215
         },
         "revenue": {
-          "current": 346444988416.0,
-          "avg5": null
+          "current": 346445000000.0,
+          "avg5": 267650000000.0
         },
         "net_profit": {
           "current": 142631000000.0,
@@ -19731,7 +19731,7 @@
         },
         "fcf_yield": {
           "current": 1.73,
-          "avg5": 2.2049
+          "avg5": 2.205
         },
         "next_earnings": "2027-01-27",
         "earnings_estimate": true,
@@ -19781,8 +19781,8 @@
           "avg5": 1.538
         },
         "revenue": {
-          "current": 7798994944.0,
-          "avg5": null
+          "current": 7798995000.0,
+          "avg5": 5908877250.0
         },
         "net_profit": {
           "current": 458505000.0,
@@ -19796,6 +19796,62 @@
         "earnings_estimate": true,
         "years": 4,
         "negative_equity": true,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "DLR",
+      "name": "Digital Realty",
+      "sector": "Real Estate",
+      "peak": 200.15,
+      "peak_date": "2026-08-10",
+      "current": 174.65,
+      "drawdown_pct": 12.74,
+      "dilution_date": "2026-06-30",
+      "fundamentals": {
+        "pe": {
+          "current": 73.692,
+          "avg5": 70.9333
+        },
+        "pbv": {
+          "current": 2.329,
+          "avg5": 2.261
+        },
+        "de": {
+          "current": 0.7359,
+          "avg5": 0.9302
+        },
+        "roe": {
+          "current": 3.2959,
+          "avg5": 3.9106
+        },
+        "roa": {
+          "current": 1.6392,
+          "avg5": 1.7601
+        },
+        "revenue": {
+          "current": 7096302000.0,
+          "avg5": 5459138750.0
+        },
+        "net_profit": {
+          "current": 926556000.0,
+          "avg5": 809400250.0
+        },
+        "fcf_yield": {
+          "current": 4.1183,
+          "avg5": 4.4519
+        },
+        "next_earnings": "2027-02-11",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
         "statement_date": "2026-09-30",
         "avg_period": "2022-12-31..2025-12-31",
         "split": null,
@@ -19837,8 +19893,8 @@
           "avg5": 10.1525
         },
         "revenue": {
-          "current": 24912099328.0,
-          "avg5": null
+          "current": 24912100000.0,
+          "avg5": 22968400000.0
         },
         "net_profit": {
           "current": 2676100000.0,
@@ -19893,8 +19949,8 @@
           "avg5": 5.5594
         },
         "revenue": {
-          "current": 8008900096.0,
-          "avg5": null
+          "current": 6955500000.0,
+          "avg5": 6623925000.0
         },
         "net_profit": {
           "current": 1103200000.0,
@@ -19949,8 +20005,8 @@
           "avg5": 12.3987
         },
         "revenue": {
-          "current": 16896199680.0,
-          "avg5": null
+          "current": 15983100000.0,
+          "avg5": 12929050000.0
         },
         "net_profit": {
           "current": 4817400000.0,
@@ -20005,8 +20061,8 @@
           "avg5": 7.5194
         },
         "revenue": {
-          "current": 20045322240.0,
-          "avg5": null
+          "current": 18040712000.0,
+          "avg5": 15468560750.0
         },
         "net_profit": {
           "current": 772813000.0,
@@ -20064,8 +20120,8 @@
           "avg5": 22.134
         },
         "revenue": {
-          "current": 20633999360.0,
-          "avg5": null
+          "current": 23469000000.0,
+          "avg5": 24219000000.0
         },
         "net_profit": {
           "current": 8116000000.0,
@@ -20100,7 +20156,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.6412,
+          "current": 19.6643,
           "avg5": 20.0694
         },
         "pbv": {
@@ -20120,8 +20176,8 @@
           "avg5": 4.1787
         },
         "revenue": {
-          "current": 4980252160.0,
-          "avg5": null
+          "current": 4980252000.0,
+          "avg5": 4530887750.0
         },
         "net_profit": {
           "current": 1426530000.0,
@@ -20156,7 +20212,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 78.688,
+          "current": 79.1655,
           "avg5": 50.2374
         },
         "pbv": {
@@ -20176,8 +20232,8 @@
           "avg5": 24.7285
         },
         "revenue": {
-          "current": 3738391040.0,
-          "avg5": null
+          "current": 3738391000.0,
+          "avg5": 2153194750.0
         },
         "net_profit": {
           "current": 893247000.0,
@@ -20212,7 +20268,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 16.9107,
+          "current": 16.8373,
           "avg5": 15.9216
         },
         "pbv": {
@@ -20235,8 +20291,8 @@
           "avg5": 16.3006
         },
         "revenue": {
-          "current": 7667999744.0,
-          "avg5": null
+          "current": 7668000000.0,
+          "avg5": 8009250000.0
         },
         "net_profit": {
           "current": 926000000.0,
@@ -20294,8 +20350,8 @@
           "avg5": 13.6144
         },
         "revenue": {
-          "current": 43137998848.0,
-          "avg5": null
+          "current": 96349000000.0,
+          "avg5": 87149500000.0
         },
         "net_profit": {
           "current": 10709000000.0,
@@ -20350,8 +20406,8 @@
           "avg5": 4.2978
         },
         "revenue": {
-          "current": 12990900224.0,
-          "avg5": null
+          "current": 12990900000.0,
+          "avg5": 12432200000.0
         },
         "net_profit": {
           "current": 532100000.0,
@@ -20386,7 +20442,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.9431,
+          "current": 25.4199,
           "avg5": 24.6256
         },
         "pbv": {
@@ -20406,8 +20462,8 @@
           "avg5": 7.252
         },
         "revenue": {
-          "current": 28458999808.0,
-          "avg5": null
+          "current": 28534000000.0,
+          "avg5": 23776250000.0
         },
         "net_profit": {
           "current": 4041000000.0,
@@ -20442,7 +20498,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.3562,
+          "current": 14.0454,
           "avg5": 12.2874
         },
         "pbv": {
@@ -20462,8 +20518,8 @@
           "avg5": 11.3529
         },
         "revenue": {
-          "current": 68965998592.0,
-          "avg5": null
+          "current": 67749000000.0,
+          "avg5": 62081000000.0
         },
         "net_profit": {
           "current": 11557000000.0,
@@ -20518,8 +20574,8 @@
           "avg5": 20.5622
         },
         "revenue": {
-          "current": 13179385856.0,
-          "avg5": null
+          "current": 12955517000.0,
+          "avg5": 11276089250.0
         },
         "net_profit": {
           "current": 1210027000.0,
@@ -20574,8 +20630,8 @@
           "avg5": 2.5725
         },
         "revenue": {
-          "current": 6957799936.0,
-          "avg5": null
+          "current": 6738600000.0,
+          "avg5": 5723025000.0
         },
         "net_profit": {
           "current": 905100000.0,
@@ -20630,8 +20686,8 @@
           "avg5": 10.1113
         },
         "revenue": {
-          "current": 22407000064.0,
-          "avg5": null
+          "current": 22407000000.0,
+          "avg5": 20086000000.0
         },
         "net_profit": {
           "current": 3724000000.0,
@@ -20666,7 +20722,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.3987,
+          "current": 15.0994,
           "avg5": 15.6139
         },
         "pbv": {
@@ -20686,8 +20742,8 @@
           "avg5": 8.1497
         },
         "revenue": {
-          "current": 227179003904.0,
-          "avg5": null
+          "current": 225779000000.0,
+          "avg5": 202619000000.0
         },
         "net_profit": {
           "current": 26976000000.0,
@@ -20742,8 +20798,8 @@
           "avg5": 13.0239
         },
         "revenue": {
-          "current": 106530996224.0,
-          "avg5": null
+          "current": 89104000000.0,
+          "avg5": 46120750000.0
         },
         "net_profit": {
           "current": 38265000000.0,
@@ -20778,7 +20834,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.9964,
+          "current": 19.9061,
           "avg5": 22.1575
         },
         "pbv": {
@@ -20798,8 +20854,8 @@
           "avg5": 10.5772
         },
         "revenue": {
-          "current": 19885000704.0,
-          "avg5": null
+          "current": 19885000000.0,
+          "avg5": 17256500000.0
         },
         "net_profit": {
           "current": 3253000000.0,
@@ -20834,7 +20890,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.2311,
+          "current": 20.8773,
           "avg5": 18.81
         },
         "pbv": {
@@ -20854,8 +20910,8 @@
           "avg5": 2.8093
         },
         "revenue": {
-          "current": 16664999936.0,
-          "avg5": null
+          "current": 16665000000.0,
+          "avg5": 15061000000.0
         },
         "net_profit": {
           "current": 1368000000.0,
@@ -20890,7 +20946,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 9.5365,
+          "current": 9.3553,
           "avg5": 10.4144
         },
         "pbv": {
@@ -20910,8 +20966,8 @@
           "avg5": 14.8135
         },
         "revenue": {
-          "current": 29173999616.0,
-          "avg5": null
+          "current": 29086000000.0,
+          "avg5": 24658500000.0
         },
         "net_profit": {
           "current": 8186000000.0,
@@ -20966,8 +21022,8 @@
           "avg5": 5.8233
         },
         "revenue": {
-          "current": 16293000192.0,
-          "avg5": null
+          "current": 16293000000.0,
+          "avg5": 13305500000.0
         },
         "net_profit": {
           "current": 4986000000.0,
@@ -21022,8 +21078,8 @@
           "avg5": 14.1094
         },
         "revenue": {
-          "current": 21284999168.0,
-          "avg5": null
+          "current": 21285000000.0,
+          "avg5": 19476750000.0
         },
         "net_profit": {
           "current": 2053000000.0,
@@ -21078,8 +21134,8 @@
           "avg5": 2.6974
         },
         "revenue": {
-          "current": 8974999552.0,
-          "avg5": null
+          "current": 8975000000.0,
+          "avg5": 8028000000.0
         },
         "net_profit": {
           "current": 872000000.0,
@@ -21134,8 +21190,8 @@
           "avg5": 4.3503
         },
         "revenue": {
-          "current": 1572696064.0,
-          "avg5": null
+          "current": 1553572000.0,
+          "avg5": 1520542250.0
         },
         "net_profit": {
           "current": 1117666000.0,
@@ -21190,8 +21246,8 @@
           "avg5": 3.4977
         },
         "revenue": {
-          "current": 34250000384.0,
-          "avg5": null
+          "current": 34250000000.0,
+          "avg5": 24614750000.0
         },
         "net_profit": {
           "current": 4370000000.0,
@@ -21226,7 +21282,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 11.8942,
+          "current": 12.0497,
           "avg5": 19.0188
         },
         "pbv": {
@@ -21246,8 +21302,8 @@
           "avg5": 0.5333
         },
         "revenue": {
-          "current": 82560000000.0,
-          "avg5": null
+          "current": 80742000000.0,
+          "avg5": 70282000000.0
         },
         "net_profit": {
           "current": 5127000000.0,
@@ -21302,8 +21358,8 @@
           "avg5": 11.7921
         },
         "revenue": {
-          "current": 33046900736.0,
-          "avg5": null
+          "current": 33046900000.0,
+          "avg5": 15873775000.0
         },
         "net_profit": {
           "current": 5932000000.0,
@@ -21358,8 +21414,8 @@
           "avg5": 5.5627
         },
         "revenue": {
-          "current": 18777999360.0,
-          "avg5": null
+          "current": 18071000000.0,
+          "avg5": 14783500000.0
         },
         "net_profit": {
           "current": 4377000000.0,
@@ -21394,7 +21450,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 29.2294,
+          "current": 31.3226,
           "avg5": 39.8759
         },
         "pbv": {
@@ -21415,7 +21471,7 @@
         },
         "revenue": {
           "current": 8176000000.0,
-          "avg5": null
+          "avg5": 6547500000.0
         },
         "net_profit": {
           "current": 2883000000.0,
@@ -21470,8 +21526,8 @@
           "avg5": 12.9549
         },
         "revenue": {
-          "current": 99334995968.0,
-          "avg5": null
+          "current": 99335000000.0,
+          "avg5": 87040750000.0
         },
         "net_profit": {
           "current": 16095000000.0,
@@ -21526,8 +21582,8 @@
           "avg5": 1.6387
         },
         "revenue": {
-          "current": 18781999104.0,
-          "avg5": null
+          "current": 18520000000.0,
+          "avg5": 16285750000.0
         },
         "net_profit": {
           "current": 1489000000.0,
@@ -21562,7 +21618,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 8.6533,
+          "current": 8.6302,
           "avg5": 10.7736
         },
         "pbv": {
@@ -21582,8 +21638,8 @@
           "avg5": 3.5145
         },
         "revenue": {
-          "current": 29585999872.0,
-          "avg5": null
+          "current": 29079000000.0,
+          "avg5": 25159750000.0
         },
         "net_profit": {
           "current": 4608000000.0,
@@ -21638,8 +21694,8 @@
           "avg5": 6.0379
         },
         "revenue": {
-          "current": 25666000896.0,
-          "avg5": null
+          "current": 25666000000.0,
+          "avg5": 23636250000.0
         },
         "net_profit": {
           "current": 2853000000.0,
@@ -21694,8 +21750,8 @@
           "avg5": 2.41
         },
         "revenue": {
-          "current": 9822999552.0,
-          "avg5": null
+          "current": 9823000000.0,
+          "avg5": 9004250000.0
         },
         "net_profit": {
           "current": 1155000000.0,
@@ -21750,8 +21806,8 @@
           "avg5": 9.5032
         },
         "revenue": {
-          "current": 9822900224.0,
-          "avg5": null
+          "current": 9822900000.0,
+          "avg5": 8413250000.0
         },
         "net_profit": {
           "current": 727100000.0,
@@ -21806,8 +21862,8 @@
           "avg5": 2.6108
         },
         "revenue": {
-          "current": 17652000768.0,
-          "avg5": null
+          "current": 10318000000.0,
+          "avg5": 9694666666.6667
         },
         "net_profit": {
           "current": 41000000.0,
@@ -21862,8 +21918,8 @@
           "avg5": 4.7058
         },
         "revenue": {
-          "current": 71799996416.0,
-          "avg5": null
+          "current": 57426000000.0,
+          "avg5": 48821000000.0
         },
         "net_profit": {
           "current": 3289000000.0,
@@ -21918,8 +21974,8 @@
           "avg5": 20.0642
         },
         "revenue": {
-          "current": 20765999104.0,
-          "avg5": null
+          "current": 20766000000.0,
+          "avg5": 17717500000.0
         },
         "net_profit": {
           "current": 7113000000.0,
@@ -21954,7 +22010,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 140.2626,
+          "current": 138.86,
           "avg5": 201.1562
         },
         "pbv": {
@@ -21974,8 +22030,8 @@
           "avg5": 10.3992
         },
         "revenue": {
-          "current": 67377999872.0,
-          "avg5": null
+          "current": 67378000000.0,
+          "avg5": 62144250000.0
         },
         "net_profit": {
           "current": 2453000000.0,
@@ -22030,8 +22086,8 @@
           "avg5": 2.6145
         },
         "revenue": {
-          "current": 4757488128.0,
-          "avg5": null
+          "current": 4262150000.0,
+          "avg5": 3103765500.0
         },
         "net_profit": {
           "current": 253285000.0,
@@ -22086,8 +22142,8 @@
           "avg5": 3.6976
         },
         "revenue": {
-          "current": 16600000512.0,
-          "avg5": null
+          "current": 16866000000.0,
+          "avg5": 18618750000.0
         },
         "net_profit": {
           "current": 3526000000.0,
@@ -22142,8 +22198,8 @@
           "avg5": 2.1368
         },
         "revenue": {
-          "current": 5706258944.0,
-          "avg5": null
+          "current": 5700661000.0,
+          "avg5": 4871307500.0
         },
         "net_profit": {
           "current": 661137000.0,
@@ -22198,8 +22254,8 @@
           "avg5": 17.4579
         },
         "revenue": {
-          "current": 9584870400.0,
-          "avg5": null
+          "current": 9584870000.0,
+          "avg5": 7309532250.0
         },
         "net_profit": {
           "current": 2171642000.0,
@@ -22254,8 +22310,8 @@
           "avg5": 2.69
         },
         "revenue": {
-          "current": 23612000256.0,
-          "avg5": null
+          "current": 23104000000.0,
+          "avg5": 19586075000.0
         },
         "net_profit": {
           "current": 3356000000.0,
@@ -22310,8 +22366,8 @@
           "avg5": 3.2479
         },
         "revenue": {
-          "current": 4504000000.0,
-          "avg5": null
+          "current": 4407000000.0,
+          "avg5": 4053250000.0
         },
         "net_profit": {
           "current": 934000000.0,
@@ -22366,8 +22422,8 @@
           "avg5": 3.9764
         },
         "revenue": {
-          "current": 150340993024.0,
-          "avg5": null
+          "current": 149326000000.0,
+          "avg5": 148265500000.0
         },
         "net_profit": {
           "current": 1084000000.0,
@@ -22402,7 +22458,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.0152,
+          "current": 22.8846,
           "avg5": 19.1896
         },
         "pbv": {
@@ -22423,7 +22479,7 @@
         },
         "revenue": {
           "current": 32227201024.0,
-          "avg5": null
+          "avg5": 29674250000.0
         },
         "net_profit": {
           "current": null,
@@ -22478,8 +22534,8 @@
           "avg5": 9.0713
         },
         "revenue": {
-          "current": 2733431040.0,
-          "avg5": null
+          "current": 2733431000.0,
+          "avg5": 2467045500.0
         },
         "net_profit": {
           "current": 1033284000.0,
@@ -22534,8 +22590,8 @@
           "avg5": 2.4834
         },
         "revenue": {
-          "current": 14035376128.0,
-          "avg5": null
+          "current": 13981933000.0,
+          "avg5": 12534358000.0
         },
         "net_profit": {
           "current": 2064722000.0,
@@ -22590,8 +22646,8 @@
           "avg5": 7.7939
         },
         "revenue": {
-          "current": 37743001600.0,
-          "avg5": null
+          "current": 37743000000.0,
+          "avg5": 35158500000.0
         },
         "net_profit": {
           "current": 7052000000.0,
@@ -22646,8 +22702,8 @@
           "avg5": 14.3433
         },
         "revenue": {
-          "current": 7886612992.0,
-          "avg5": null
+          "current": 7886613000.0,
+          "avg5": 5907740000.0
         },
         "net_profit": {
           "current": 2017341000.0,
@@ -22702,8 +22758,8 @@
           "avg5": 4.5503
         },
         "revenue": {
-          "current": 69868003328.0,
-          "avg5": null
+          "current": 69870000000.0,
+          "avg5": 63169750000.0
         },
         "net_profit": {
           "current": 11171000000.0,
@@ -22759,7 +22815,7 @@
         },
         "revenue": {
           "current": 94720000000.0,
-          "avg5": null
+          "avg5": 90123500000.0
         },
         "net_profit": {
           "current": null,
@@ -22814,8 +22870,8 @@
           "avg5": 10.0471
         },
         "revenue": {
-          "current": 8537800192.0,
-          "avg5": null
+          "current": 8537800000.0,
+          "avg5": 7067125000.0
         },
         "net_profit": {
           "current": 1072000000.0,
@@ -22870,8 +22926,8 @@
           "avg5": 7.9049
         },
         "revenue": {
-          "current": 30987999232.0,
-          "avg5": null
+          "current": 30987000000.0,
+          "avg5": 28148250000.0
         },
         "net_profit": {
           "current": -3862000000.0,
@@ -22927,7 +22983,7 @@
         },
         "revenue": {
           "current": 41082000.0,
-          "avg5": null
+          "avg5": 25389000.0
         },
         "net_profit": {
           "current": -344353000.0,
@@ -22982,8 +23038,8 @@
           "avg5": 7.2615
         },
         "revenue": {
-          "current": 47649001472.0,
-          "avg5": null
+          "current": 46884000000.0,
+          "avg5": 51678250000.0
         },
         "net_profit": {
           "current": 4873000000.0,
@@ -23038,8 +23094,8 @@
           "avg5": 4.5936
         },
         "revenue": {
-          "current": 15776850944.0,
-          "avg5": null
+          "current": 14219216000.0,
+          "avg5": 11041304500.0
         },
         "net_profit": {
           "current": 338427000.0,
@@ -23074,7 +23130,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 8.5092,
+          "current": 8.4098,
           "avg5": 12.092
         },
         "pbv": {
@@ -23094,8 +23150,8 @@
           "avg5": 2.8927
         },
         "revenue": {
-          "current": 16197000192.0,
-          "avg5": null
+          "current": 15788000000.0,
+          "avg5": 15185750000.0
         },
         "net_profit": {
           "current": 1891000000.0,
@@ -23150,8 +23206,8 @@
           "avg5": 0.2147
         },
         "revenue": {
-          "current": 6741898240.0,
-          "avg5": null
+          "current": 6739035000.0,
+          "avg5": 4804582750.0
         },
         "net_profit": {
           "current": 262064000.0,
@@ -23206,8 +23262,8 @@
           "avg5": 2.0433
         },
         "revenue": {
-          "current": 11493521408.0,
-          "avg5": null
+          "current": 11493521000.0,
+          "avg5": 7949286750.0
         },
         "net_profit": {
           "current": -1288495000.0,
@@ -23262,8 +23318,8 @@
           "avg5": 7.2534
         },
         "revenue": {
-          "current": 36238000128.0,
-          "avg5": null
+          "current": 36238000000.0,
+          "avg5": 33302250000.0
         },
         "net_profit": {
           "current": 7007000000.0,
@@ -23298,7 +23354,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.7865,
+          "current": 26.1958,
           "avg5": 18.7816
         },
         "pbv": {
@@ -23318,8 +23374,8 @@
           "avg5": 8.3083
         },
         "revenue": {
-          "current": 14942000128.0,
-          "avg5": null
+          "current": 14415000000.0,
+          "avg5": 13906750000.0
         },
         "net_profit": {
           "current": 3581000000.0,
@@ -23374,8 +23430,8 @@
           "avg5": 10.5025
         },
         "revenue": {
-          "current": 79116001280.0,
-          "avg5": null
+          "current": 79116000000.0,
+          "avg5": 69911500000.0
         },
         "net_profit": {
           "current": 6513000000.0,
@@ -23430,8 +23486,8 @@
           "avg5": 1.8302
         },
         "revenue": {
-          "current": 13754200064.0,
-          "avg5": null
+          "current": 13754200000.0,
+          "avg5": 11504100000.0
         },
         "net_profit": {
           "current": 1073100000.0,
@@ -23486,8 +23542,8 @@
           "avg5": 6.5227
         },
         "revenue": {
-          "current": 745178988544.0,
-          "avg5": null
+          "current": 735840000000.0,
+          "avg5": 663390500000.0
         },
         "net_profit": {
           "current": 22076000000.0,
@@ -23542,8 +23598,8 @@
           "avg5": 4.1822
         },
         "revenue": {
-          "current": 28541999104.0,
-          "avg5": null
+          "current": 28542000000.0,
+          "avg5": 20088750000.0
         },
         "net_profit": {
           "current": 6912000000.0,
@@ -23598,8 +23654,8 @@
           "avg5": 4.0255
         },
         "revenue": {
-          "current": 13274999808.0,
-          "avg5": null
+          "current": 13275000000.0,
+          "avg5": 10136000000.0
         },
         "net_profit": {
           "current": 2664000000.0,
@@ -23654,8 +23710,8 @@
           "avg5": 13.1523
         },
         "revenue": {
-          "current": 86461997056.0,
-          "avg5": null
+          "current": 86462000000.0,
+          "avg5": 43221850000.0
         },
         "net_profit": {
           "current": 27580000000.0,
@@ -23710,8 +23766,8 @@
           "avg5": 8.7346
         },
         "revenue": {
-          "current": 7256142848.0,
-          "avg5": null
+          "current": 6429805000.0,
+          "avg5": 4512061750.0
         },
         "net_profit": {
           "current": 844851000.0,
@@ -23766,8 +23822,8 @@
           "avg5": 10.0999
         },
         "revenue": {
-          "current": 26363000832.0,
-          "avg5": null
+          "current": 24983000000.0,
+          "avg5": 22940250000.0
         },
         "net_profit": {
           "current": 7618000000.0,
@@ -23802,7 +23858,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 35.0,
+          "current": 34.8915,
           "avg5": 27.3728
         },
         "pbv": {
@@ -23822,8 +23878,8 @@
           "avg5": 9.7012
         },
         "revenue": {
-          "current": 3416668928.0,
-          "avg5": null
+          "current": 3416669000.0,
+          "avg5": 3033507500.0
         },
         "net_profit": {
           "current": 722149000.0,
@@ -23878,8 +23934,8 @@
           "avg5": 20.2163
         },
         "revenue": {
-          "current": 16645999616.0,
-          "avg5": null
+          "current": 16646000000.0,
+          "avg5": 15995250000.0
         },
         "net_profit": {
           "current": 3228000000.0,
@@ -23934,8 +23990,8 @@
           "avg5": 17.1565
         },
         "revenue": {
-          "current": 241605001216.0,
-          "avg5": null
+          "current": 237818000000.0,
+          "avg5": 152701500000.0
         },
         "net_profit": {
           "current": 75249000000.0,
@@ -23970,7 +24026,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 29.9407,
+          "current": 30.0119,
           "avg5": 74.0986
         },
         "pbv": {
@@ -23990,8 +24046,8 @@
           "avg5": 4.4381
         },
         "revenue": {
-          "current": 6165799936.0,
-          "avg5": null
+          "current": 6166000000.0,
+          "avg5": 5267591500.0
         },
         "net_profit": {
           "current": 827000000.0,
@@ -24046,8 +24102,8 @@
           "avg5": 11.8164
         },
         "revenue": {
-          "current": 12951600128.0,
-          "avg5": null
+          "current": 12951600000.0,
+          "avg5": 10447650000.0
         },
         "net_profit": {
           "current": 3975900000.0,
@@ -24102,8 +24158,8 @@
           "avg5": 4.0396
         },
         "revenue": {
-          "current": 14866676736.0,
-          "avg5": null
+          "current": 14882299000.0,
+          "avg5": 12914886500.0
         },
         "net_profit": {
           "current": 1862994000.0,
@@ -24158,8 +24214,8 @@
           "avg5": -1.0501
         },
         "revenue": {
-          "current": 5745319936.0,
-          "avg5": null
+          "current": 5396145000.0,
+          "avg5": 3515605000.0
         },
         "net_profit": {
           "current": 58460000.0,
@@ -24194,7 +24250,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 52.9164,
+          "current": 52.189,
           "avg5": 17.8559
         },
         "pbv": {
@@ -24214,8 +24270,8 @@
           "avg5": 3.3987
         },
         "revenue": {
-          "current": 7061000192.0,
-          "avg5": null
+          "current": 7061000000.0,
+          "avg5": 8299750000.0
         },
         "net_profit": {
           "current": 301000000.0,
@@ -24270,8 +24326,8 @@
           "avg5": 3.2398
         },
         "revenue": {
-          "current": 48921001984.0,
-          "avg5": null
+          "current": 48921000000.0,
+          "avg5": 43381250000.0
         },
         "net_profit": {
           "current": 8332000000.0,
@@ -24306,7 +24362,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 23.4499,
+          "current": 23.7068,
           "avg5": 21.8571
         },
         "pbv": {
@@ -24326,8 +24382,8 @@
           "avg5": 4.3877
         },
         "revenue": {
-          "current": 13733999616.0,
-          "avg5": null
+          "current": 13734000000.0,
+          "avg5": 12710750000.0
         },
         "net_profit": {
           "current": 421000000.0,
@@ -24382,8 +24438,8 @@
           "avg5": 9.1715
         },
         "revenue": {
-          "current": 8191587840.0,
-          "avg5": null
+          "current": 8191588000.0,
+          "avg5": 6772444000.0
         },
         "net_profit": {
           "current": 1631154000.0,
@@ -24438,8 +24494,8 @@
           "avg5": 11.0825
         },
         "revenue": {
-          "current": 51053998080.0,
-          "avg5": null
+          "current": 51054000000.0,
+          "avg5": 45940000000.0
         },
         "net_profit": {
           "current": 14629000000.0,
@@ -24494,8 +24550,8 @@
           "avg5": 3.0279
         },
         "revenue": {
-          "current": 95986999296.0,
-          "avg5": null
+          "current": 95987000000.0,
+          "avg5": 76333750000.0
         },
         "net_profit": {
           "current": 8403000000.0,
@@ -24550,8 +24606,8 @@
           "avg5": 6.2873
         },
         "revenue": {
-          "current": 12963000320.0,
-          "avg5": null
+          "current": 12963000000.0,
+          "avg5": 12301000000.0
         },
         "net_profit": {
           "current": 2684000000.0,
@@ -24606,8 +24662,8 @@
           "avg5": 8.8184
         },
         "revenue": {
-          "current": 3658299904.0,
-          "avg5": null
+          "current": 3658300000.0,
+          "avg5": 3295525000.0
         },
         "net_profit": {
           "current": 535800000.0,
@@ -24642,7 +24698,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 22.563,
+          "current": 23.0176,
           "avg5": 20.2523
         },
         "pbv": {
@@ -24662,8 +24718,8 @@
           "avg5": 12.4119
         },
         "revenue": {
-          "current": 4390900224.0,
-          "avg5": null
+          "current": 4390900000.0,
+          "avg5": 3690550000.0
         },
         "net_profit": {
           "current": 691100000.0,
@@ -24718,8 +24774,8 @@
           "avg5": 24.7928
         },
         "revenue": {
-          "current": 9079300096.0,
-          "avg5": null
+          "current": 9079300000.0,
+          "avg5": 7518450000.0
         },
         "net_profit": {
           "current": 1418200000.0,
@@ -24774,8 +24830,8 @@
           "avg5": 7.9633
         },
         "revenue": {
-          "current": 7153709056.0,
-          "avg5": null
+          "current": 6771962000.0,
+          "avg5": 5454751250.0
         },
         "net_profit": {
           "current": 4513274000.0,
@@ -24830,8 +24886,8 @@
           "avg5": 4.9253
         },
         "revenue": {
-          "current": 4396199936.0,
-          "avg5": null
+          "current": 4396200000.0,
+          "avg5": 4494900000.0
         },
         "net_profit": {
           "current": 651900000.0,
@@ -24886,8 +24942,8 @@
           "avg5": 10.1338
         },
         "revenue": {
-          "current": 311614013440.0,
-          "avg5": null
+          "current": 303154000000.0,
+          "avg5": 268783000000.0
         },
         "net_profit": {
           "current": 9226000000.0,
@@ -24942,8 +24998,8 @@
           "avg5": 11.2363
         },
         "revenue": {
-          "current": 22671998976.0,
-          "avg5": null
+          "current": 22910000000.0,
+          "avg5": 21795250000.0
         },
         "net_profit": {
           "current": 3038000000.0,
@@ -24978,7 +25034,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 12.7227,
+          "current": 12.6606,
           "avg5": 12.7711
         },
         "pbv": {
@@ -24998,8 +25054,8 @@
           "avg5": 3.524
         },
         "revenue": {
-          "current": 61939998720.0,
-          "avg5": null
+          "current": 62442000000.0,
+          "avg5": 52332250000.0
         },
         "net_profit": {
           "current": 11228000000.0,
@@ -25054,8 +25110,8 @@
           "avg5": 2.5348
         },
         "revenue": {
-          "current": 6380599808.0,
-          "avg5": null
+          "current": 6094800000.0,
+          "avg5": 5585950000.0
         },
         "net_profit": {
           "current": 1063700000.0,
@@ -25090,7 +25146,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 41.2526,
+          "current": 40.2243,
           "avg5": 26.242
         },
         "pbv": {
@@ -25113,8 +25169,8 @@
           "avg5": 10.0065
         },
         "revenue": {
-          "current": 7581000192.0,
-          "avg5": null
+          "current": 7729000000.0,
+          "avg5": 6417750000.0
         },
         "net_profit": {
           "current": 2653000000.0,
@@ -25149,7 +25205,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 29.4528,
+          "current": 28.7731,
           "avg5": 23.1033
         },
         "pbv": {
@@ -25169,8 +25225,8 @@
           "avg5": 4.7053
         },
         "revenue": {
-          "current": 12677000192.0,
-          "avg5": null
+          "current": 12677000000.0,
+          "avg5": 10971500000.0
         },
         "net_profit": {
           "current": 3126000000.0,
@@ -25225,8 +25281,8 @@
           "avg5": 4.415
         },
         "revenue": {
-          "current": 52576002048.0,
-          "avg5": null
+          "current": 52576000000.0,
+          "avg5": 37261000000.0
         },
         "net_profit": {
           "current": 9103000000.0,
@@ -25284,8 +25340,8 @@
           "avg5": 10.2345
         },
         "revenue": {
-          "current": 78701002752.0,
-          "avg5": null
+          "current": 76217000000.0,
+          "avg5": 64954000000.0
         },
         "net_profit": {
           "current": 6776000000.0,
@@ -25340,7 +25396,7 @@
           "avg5": null
         },
         "revenue": {
-          "current": 8584000000.0,
+          "current": 8932000000.0,
           "avg5": null
         },
         "net_profit": {
@@ -25396,8 +25452,8 @@
           "avg5": 3.0454
         },
         "revenue": {
-          "current": 19456999424.0,
-          "avg5": null
+          "current": 20840000000.0,
+          "avg5": 20065000000.0
         },
         "net_profit": {
           "current": 941000000.0,
@@ -25455,8 +25511,8 @@
           "avg5": 8.369
         },
         "revenue": {
-          "current": 5178999808.0,
-          "avg5": null
+          "current": 4904000000.0,
+          "avg5": 4270000000.0
         },
         "net_profit": {
           "current": 1700000000.0,
@@ -25491,7 +25547,7 @@
       "dilution_date": "2026-06-30",
       "fundamentals": {
         "pe": {
-          "current": 437.2444,
+          "current": 432.4395,
           "avg5": 175.4931
         },
         "pbv": {
@@ -25511,8 +25567,8 @@
           "avg5": 9.486
         },
         "revenue": {
-          "current": 103569997824.0,
-          "avg5": null
+          "current": 103570000000.0,
+          "avg5": 92688000000.0
         },
         "net_profit": {
           "current": 3218000000.0,
@@ -25547,7 +25603,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 21.5479,
+          "current": 21.7465,
           "avg5": 21.1354
         },
         "pbv": {
@@ -25567,8 +25623,8 @@
           "avg5": 2.8233
         },
         "revenue": {
-          "current": 31199000576.0,
-          "avg5": null
+          "current": 29883000000.0,
+          "avg5": 26673250000.0
         },
         "net_profit": {
           "current": 4993000000.0,
@@ -25623,8 +25679,8 @@
           "avg5": 4.6647
         },
         "revenue": {
-          "current": 12213999616.0,
-          "avg5": null
+          "current": 12214000000.0,
+          "avg5": 9898250000.0
         },
         "net_profit": {
           "current": 1368000000.0,
@@ -25679,8 +25735,8 @@
           "avg5": 20.8738
         },
         "revenue": {
-          "current": 19369000960.0,
-          "avg5": null
+          "current": 19369000000.0,
+          "avg5": 16704000000.0
         },
         "net_profit": {
           "current": 2163000000.0,
@@ -25735,8 +25791,8 @@
           "avg5": 2.7113
         },
         "revenue": {
-          "current": 14872999936.0,
-          "avg5": null
+          "current": 14817000000.0,
+          "avg5": 14320750000.0
         },
         "net_profit": {
           "current": 2669000000.0,
@@ -25791,8 +25847,8 @@
           "avg5": 6.6854
         },
         "revenue": {
-          "current": 56519999488.0,
-          "avg5": null
+          "current": 56520000000.0,
+          "avg5": 45486250000.0
         },
         "net_profit": {
           "current": 4657000000.0,
@@ -25847,8 +25903,8 @@
           "avg5": 29.2611
         },
         "revenue": {
-          "current": 478833999872.0,
-          "avg5": null
+          "current": 478834000000.0,
+          "avg5": 417328750000.0
         },
         "net_profit": {
           "current": 132175000000.0,
@@ -25903,8 +25959,8 @@
           "avg5": 5.8033
         },
         "revenue": {
-          "current": 6519799808.0,
-          "avg5": null
+          "current": 6519800000.0,
+          "avg5": 5719875000.0
         },
         "net_profit": {
           "current": 1026900000.0,
@@ -25959,8 +26015,8 @@
           "avg5": 5.7905
         },
         "revenue": {
-          "current": 17237999616.0,
-          "avg5": null
+          "current": 16385000000.0,
+          "avg5": 14540000000.0
         },
         "net_profit": {
           "current": 2227000000.0,
@@ -25971,62 +26027,6 @@
           "avg5": 3.7814
         },
         "next_earnings": "2027-02-16",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
-      "symbol": "DLR",
-      "name": "Digital Realty",
-      "sector": "Real Estate",
-      "peak": 180.7,
-      "peak_date": "2026-10-26",
-      "current": 174.65,
-      "drawdown_pct": 3.35,
-      "dilution_date": "2026-09-30",
-      "fundamentals": {
-        "pe": {
-          "current": 73.692,
-          "avg5": 70.9333
-        },
-        "pbv": {
-          "current": 2.329,
-          "avg5": 2.261
-        },
-        "de": {
-          "current": 0.7359,
-          "avg5": 0.9302
-        },
-        "roe": {
-          "current": 3.2959,
-          "avg5": 3.9106
-        },
-        "roa": {
-          "current": 1.6392,
-          "avg5": 1.7601
-        },
-        "revenue": {
-          "current": 7080731136.0,
-          "avg5": null
-        },
-        "net_profit": {
-          "current": 926556000.0,
-          "avg5": 809400250.0
-        },
-        "fcf_yield": {
-          "current": 4.1183,
-          "avg5": 4.4519
-        },
-        "next_earnings": "2027-02-11",
         "earnings_estimate": true,
         "years": 4,
         "negative_equity": false,
@@ -26071,8 +26071,8 @@
           "avg5": 13.7354
         },
         "revenue": {
-          "current": 5043446784.0,
-          "avg5": null
+          "current": 5032604000.0,
+          "avg5": 4554895500.0
         },
         "net_profit": {
           "current": 1900234000.0,
@@ -26127,8 +26127,8 @@
           "avg5": 5.65
         },
         "revenue": {
-          "current": 5228000256.0,
-          "avg5": null
+          "current": 5228000000.0,
+          "avg5": 4013000000.0
         },
         "net_profit": {
           "current": 1206000000.0,
@@ -26163,7 +26163,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 64.442,
+          "current": 65.3845,
           "avg5": 83.6929
         },
         "pbv": {
@@ -26183,8 +26183,8 @@
           "avg5": 2.7449
         },
         "revenue": {
-          "current": 10147000320.0,
-          "avg5": null
+          "current": 10060000000.0,
+          "avg5": 8354000000.0
         },
         "net_profit": {
           "current": 1648000000.0,
@@ -26239,8 +26239,8 @@
           "avg5": 7.1583
         },
         "revenue": {
-          "current": 6245600256.0,
-          "avg5": null
+          "current": 6245600000.0,
+          "avg5": 5888450000.0
         },
         "net_profit": {
           "current": 774800000.0,
@@ -26275,7 +26275,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 5.9939,
+          "current": 6.0281,
           "avg5": 8.1826
         },
         "pbv": {
@@ -26295,8 +26295,8 @@
           "avg5": 2.8174
         },
         "revenue": {
-          "current": 70229999616.0,
-          "avg5": null
+          "current": 69280000000.0,
+          "avg5": 59448000000.0
         },
         "net_profit": {
           "current": 11639000000.0,
@@ -26331,7 +26331,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 18.9355,
+          "current": 18.9078,
           "avg5": 24.3465
         },
         "pbv": {
@@ -26351,8 +26351,8 @@
           "avg5": 2.001
         },
         "revenue": {
-          "current": 33365000192.0,
-          "avg5": null
+          "current": 33812000000.0,
+          "avg5": 30105500000.0
         },
         "net_profit": {
           "current": 5391000000.0,
@@ -26407,8 +26407,8 @@
           "avg5": 2.873
         },
         "revenue": {
-          "current": 18072000512.0,
-          "avg5": null
+          "current": 18072000000.0,
+          "avg5": 15626750000.0
         },
         "net_profit": {
           "current": 2295000000.0,
@@ -26463,8 +26463,8 @@
           "avg5": 9.6717
         },
         "revenue": {
-          "current": 3076099072.0,
-          "avg5": null
+          "current": 2979795000.0,
+          "avg5": 2675129500.0
         },
         "net_profit": {
           "current": 555178000.0,
@@ -26519,8 +26519,8 @@
           "avg5": 7.0561
         },
         "revenue": {
-          "current": 22262900736.0,
-          "avg5": null
+          "current": 22262900000.0,
+          "avg5": 19930775000.0
         },
         "net_profit": {
           "current": 4525700000.0,
@@ -26575,8 +26575,8 @@
           "avg5": 27.3057
         },
         "revenue": {
-          "current": 4662220800.0,
-          "avg5": null
+          "current": 4662221000.0,
+          "avg5": 3807370750.0
         },
         "net_profit": {
           "current": 1182191000.0,
@@ -26611,7 +26611,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 36.6029,
+          "current": 36.3905,
           "avg5": 33.2233
         },
         "pbv": {
@@ -26631,8 +26631,8 @@
           "avg5": 24.6353
         },
         "revenue": {
-          "current": 4198469888.0,
-          "avg5": null
+          "current": 4198470000.0,
+          "avg5": 3901694500.0
         },
         "net_profit": {
           "current": 934071000.0,
@@ -26687,8 +26687,8 @@
           "avg5": 8.9178
         },
         "revenue": {
-          "current": 17496000512.0,
-          "avg5": null
+          "current": 17496000000.0,
+          "avg5": 14354500000.0
         },
         "net_profit": {
           "current": 2857000000.0,
@@ -26743,8 +26743,8 @@
           "avg5": 1.7203
         },
         "revenue": {
-          "current": 10912000000.0,
-          "avg5": null
+          "current": 14049000000.0,
+          "avg5": 10985000000.0
         },
         "net_profit": {
           "current": 4162000000.0,
@@ -26799,8 +26799,8 @@
           "avg5": 2.5179
         },
         "revenue": {
-          "current": 337397284864.0,
-          "avg5": null
+          "current": 332771323000.0,
+          "avg5": 279012958750.0
         },
         "net_profit": {
           "current": 2624793000.0,
@@ -26855,8 +26855,8 @@
           "avg5": 3.6838
         },
         "revenue": {
-          "current": 24757000192.0,
-          "avg5": null
+          "current": 24757000000.0,
+          "avg5": 15485575000.0
         },
         "net_profit": {
           "current": 704900000.0,
@@ -26911,8 +26911,8 @@
           "avg5": -0.6724
         },
         "revenue": {
-          "current": 27726000128.0,
-          "avg5": null
+          "current": 27593000000.0,
+          "avg5": 21351000000.0
         },
         "net_profit": {
           "current": 3137000000.0,
@@ -26967,8 +26967,8 @@
           "avg5": 14.3682
         },
         "revenue": {
-          "current": 5800999936.0,
-          "avg5": null
+          "current": 5801000000.0,
+          "avg5": 5146750000.0
         },
         "net_profit": {
           "current": 1002000000.0,
@@ -27023,8 +27023,8 @@
           "avg5": 7.3019
         },
         "revenue": {
-          "current": 17372299264.0,
-          "avg5": null
+          "current": 17372300000.0,
+          "avg5": 15332650000.0
         },
         "net_profit": {
           "current": 2082700000.0,
@@ -27079,8 +27079,8 @@
           "avg5": 6.556
         },
         "revenue": {
-          "current": 26069999616.0,
-          "avg5": null
+          "current": 26070000000.0,
+          "avg5": 21847750000.0
         },
         "net_profit": {
           "current": 3070000000.0,
@@ -27115,7 +27115,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.7827,
+          "current": 25.6199,
           "avg5": 20.042
         },
         "pbv": {
@@ -27135,8 +27135,8 @@
           "avg5": 18.6301
         },
         "revenue": {
-          "current": 13248900096.0,
-          "avg5": null
+          "current": 13248900000.0,
+          "avg5": 12010229500.0
         },
         "net_profit": {
           "current": 1041055000.0,
@@ -27191,8 +27191,8 @@
           "avg5": 4.7605
         },
         "revenue": {
-          "current": 17311000576.0,
-          "avg5": null
+          "current": 17311000000.0,
+          "avg5": 15277250000.0
         },
         "net_profit": {
           "current": 1394000000.0,
@@ -27247,8 +27247,8 @@
           "avg5": 7.4852
         },
         "revenue": {
-          "current": 38903001088.0,
-          "avg5": null
+          "current": 37005000000.0,
+          "avg5": 29721250000.0
         },
         "net_profit": {
           "current": 9391000000.0,
@@ -27283,7 +27283,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 34.2973,
+          "current": 34.3333,
           "avg5": 39.6052
         },
         "pbv": {
@@ -27306,8 +27306,8 @@
           "avg5": 19.9216
         },
         "revenue": {
-          "current": 3432358912.0,
-          "avg5": null
+          "current": 3432359000.0,
+          "avg5": 2692026250.0
         },
         "net_profit": {
           "current": 1383705000.0,
@@ -27362,8 +27362,8 @@
           "avg5": 8.433
         },
         "revenue": {
-          "current": 8162999808.0,
-          "avg5": null
+          "current": 8162000000.0,
+          "avg5": 8226500000.0
         },
         "net_profit": {
           "current": 156000000.0,
@@ -27398,7 +27398,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 34.3194,
+          "current": 34.4633,
           "avg5": 25.8122
         },
         "pbv": {
@@ -27418,8 +27418,8 @@
           "avg5": 11.8077
         },
         "revenue": {
-          "current": 18982000640.0,
-          "avg5": null
+          "current": 18982000000.0,
+          "avg5": 17413750000.0
         },
         "net_profit": {
           "current": 2691000000.0,
@@ -27474,8 +27474,8 @@
           "avg5": 12.431
         },
         "revenue": {
-          "current": 87921999872.0,
-          "avg5": null
+          "current": 87922000000.0,
+          "avg5": 84340250000.0
         },
         "net_profit": {
           "current": 16027000000.0,
@@ -27510,7 +27510,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 35.3871,
+          "current": 36.0737,
           "avg5": 39.4468
         },
         "pbv": {
@@ -27533,8 +27533,8 @@
           "avg5": 2.1448
         },
         "revenue": {
-          "current": 257752006656.0,
-          "avg5": null
+          "current": 257752000000.0,
+          "avg5": 227158000000.0
         },
         "net_profit": {
           "current": 1818000000.0,
@@ -27589,8 +27589,8 @@
           "avg5": 3.1629
         },
         "revenue": {
-          "current": 10323999744.0,
-          "avg5": null
+          "current": 10176500000.0,
+          "avg5": 9144175000.0
         },
         "net_profit": {
           "current": 1810700000.0,
@@ -27645,8 +27645,8 @@
           "avg5": 2.971
         },
         "revenue": {
-          "current": 10273999872.0,
-          "avg5": null
+          "current": 9568000000.0,
+          "avg5": 8901750000.0
         },
         "net_profit": {
           "current": 1564000000.0,
@@ -27681,7 +27681,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 28.1883,
+          "current": 28.4747,
           "avg5": 21.2802
         },
         "pbv": {
@@ -27704,8 +27704,8 @@
           "avg5": 5.0833
         },
         "revenue": {
-          "current": 418790014976.0,
-          "avg5": null
+          "current": 418790000000.0,
+          "avg5": 337035750000.0
         },
         "net_profit": {
           "current": 4700000000.0,
@@ -27760,8 +27760,8 @@
           "avg5": 4.9464
         },
         "revenue": {
-          "current": 395362009088.0,
-          "avg5": null
+          "current": 438990000000.0,
+          "avg5": 377053000000.0
         },
         "net_profit": {
           "current": 77084000000.0,
@@ -27796,7 +27796,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 13.5278,
+          "current": 13.5169,
           "avg5": 25.4534
         },
         "pbv": {
@@ -27819,8 +27819,8 @@
           "avg5": 22.3511
         },
         "revenue": {
-          "current": 8796999680.0,
-          "avg5": null
+          "current": 8797000000.0,
+          "avg5": 7420250000.0
         },
         "net_profit": {
           "current": 3443000000.0,
@@ -27855,7 +27855,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 50.2783,
+          "current": 50.714,
           "avg5": 62.2627
         },
         "pbv": {
@@ -27878,8 +27878,8 @@
           "avg5": 4.6142
         },
         "revenue": {
-          "current": 66013999104.0,
-          "avg5": null
+          "current": 66014000000.0,
+          "avg5": 57466500000.0
         },
         "net_profit": {
           "current": 10342000000.0,
@@ -27935,7 +27935,7 @@
         },
         "revenue": {
           "current": 5278400000.0,
-          "avg5": null
+          "avg5": 4135175000.0
         },
         "net_profit": {
           "current": 1480500000.0,
@@ -27970,7 +27970,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 136.9474,
+          "current": 139.7047,
           "avg5": 277.1004
         },
         "pbv": {
@@ -27990,8 +27990,8 @@
           "avg5": 4.8475
         },
         "revenue": {
-          "current": 7288260096.0,
-          "avg5": null
+          "current": 7288260000.0,
+          "avg5": 2867959000.0
         },
         "net_profit": {
           "current": 3669105000.0,
@@ -28026,7 +28026,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 14.0191,
+          "current": 14.0787,
           "avg5": 11.3679
         },
         "pbv": {
@@ -28046,8 +28046,8 @@
           "avg5": 7.4373
         },
         "revenue": {
-          "current": 17959000064.0,
-          "avg5": null
+          "current": 16230000000.0,
+          "avg5": 14733750000.0
         },
         "net_profit": {
           "current": 2029000000.0,
@@ -28082,7 +28082,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 15.7055,
+          "current": 15.7723,
           "avg5": 12.3502
         },
         "pbv": {
@@ -28102,8 +28102,8 @@
           "avg5": 7.4373
         },
         "revenue": {
-          "current": 17959000064.0,
-          "avg5": null
+          "current": 16230000000.0,
+          "avg5": 14733750000.0
         },
         "net_profit": {
           "current": 2029000000.0,
@@ -28158,8 +28158,8 @@
           "avg5": 6.2415
         },
         "revenue": {
-          "current": 11841000448.0,
-          "avg5": null
+          "current": 11841000000.0,
+          "avg5": 10010500000.0
         },
         "net_profit": {
           "current": 1129000000.0,
@@ -28214,8 +28214,8 @@
           "avg5": 9.0958
         },
         "revenue": {
-          "current": 13551699968.0,
-          "avg5": null
+          "current": 13366500000.0,
+          "avg5": 11791350000.0
         },
         "net_profit": {
           "current": 1182300000.0,
@@ -28270,8 +28270,8 @@
           "avg5": 4.4175
         },
         "revenue": {
-          "current": 14594499584.0,
-          "avg5": null
+          "current": 14617500000.0,
+          "avg5": 12766775000.0
         },
         "net_profit": {
           "current": 1004000000.0,
@@ -28326,8 +28326,8 @@
           "avg5": 5.6897
         },
         "revenue": {
-          "current": 5229953024.0,
-          "avg5": null
+          "current": 5229953000.0,
+          "avg5": 3921960000.0
         },
         "net_profit": {
           "current": 1241279000.0,
@@ -28382,8 +28382,8 @@
           "avg5": 17.5883
         },
         "revenue": {
-          "current": 11826695168.0,
-          "avg5": null
+          "current": 8825294000.0,
+          "avg5": 7740006500.0
         },
         "net_profit": {
           "current": 2060539000.0,
@@ -28438,8 +28438,8 @@
           "avg5": 6.0379
         },
         "revenue": {
-          "current": 797455024128.0,
-          "avg5": null
+          "current": 797455000000.0,
+          "avg5": 610912750000.0
         },
         "net_profit": {
           "current": 134779000000.0,
@@ -28494,8 +28494,8 @@
           "avg5": 15.5286
         },
         "revenue": {
-          "current": 5610286080.0,
-          "avg5": null
+          "current": 5610286000.0,
+          "avg5": 3013011250.0
         },
         "net_profit": {
           "current": 98629000.0,
@@ -28550,8 +28550,8 @@
           "avg5": 11.1367
         },
         "revenue": {
-          "current": 7551000064.0,
-          "avg5": null
+          "current": 7372000000.0,
+          "avg5": 6784750000.0
         },
         "net_profit": {
           "current": 1440000000.0,
@@ -28586,7 +28586,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 61.0781,
+          "current": 62.8794,
           "avg5": 40.3801
         },
         "pbv": {
@@ -28606,8 +28606,8 @@
           "avg5": 19.8221
         },
         "revenue": {
-          "current": 11890100224.0,
-          "avg5": null
+          "current": 11890100000.0,
+          "avg5": 6562577500.0
         },
         "net_profit": {
           "current": 4752000000.0,
@@ -28642,7 +28642,7 @@
       "dilution_date": "2026-06-30",
       "fundamentals": {
         "pe": {
-          "current": 38.774,
+          "current": 37.8639,
           "avg5": 55.4433
         },
         "pbv": {
@@ -28662,8 +28662,8 @@
           "avg5": 0.313
         },
         "revenue": {
-          "current": 27451000832.0,
-          "avg5": null
+          "current": 25346000000.0,
+          "avg5": 13498000000.0
         },
         "net_profit": {
           "current": 1706000000.0,
@@ -28718,8 +28718,8 @@
           "avg5": 9.8092
         },
         "revenue": {
-          "current": 66958999552.0,
-          "avg5": null
+          "current": 66959000000.0,
+          "avg5": 57695000000.0
         },
         "net_profit": {
           "current": 14959000000.0,
@@ -28754,7 +28754,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 25.7981,
+          "current": 25.9227,
           "avg5": 23.6383
         },
         "pbv": {
@@ -28774,8 +28774,8 @@
           "avg5": 2.1624
         },
         "revenue": {
-          "current": 6956100096.0,
-          "avg5": null
+          "current": 6514400000.0,
+          "avg5": 5447100000.0
         },
         "net_profit": {
           "current": 4415900000.0,
@@ -28830,8 +28830,8 @@
           "avg5": 16.3232
         },
         "revenue": {
-          "current": 7880900096.0,
-          "avg5": null
+          "current": 7880900000.0,
+          "avg5": 5619400000.0
         },
         "net_profit": {
           "current": 2282300000.0,
@@ -28866,7 +28866,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 19.6717,
+          "current": 20.0591,
           "avg5": 9.9514
         },
         "pbv": {
@@ -28886,8 +28886,8 @@
           "avg5": 2.6443
         },
         "revenue": {
-          "current": 186952007680.0,
-          "avg5": null
+          "current": 186951000000.0,
+          "avg5": 175259500000.0
         },
         "net_profit": {
           "current": 3957000000.0,
@@ -28942,8 +28942,8 @@
           "avg5": 2.8184
         },
         "revenue": {
-          "current": 27878426624.0,
-          "avg5": null
+          "current": 27878427000.0,
+          "avg5": 21941150500.0
         },
         "net_profit": {
           "current": 151077000.0,
@@ -28998,8 +28998,8 @@
           "avg5": 7.6419
         },
         "revenue": {
-          "current": 7210999808.0,
-          "avg5": null
+          "current": 7211000000.0,
+          "avg5": 5956000000.0
         },
         "net_profit": {
           "current": 2299000000.0,
@@ -29055,7 +29055,7 @@
         },
         "revenue": {
           "current": 36288000000.0,
-          "avg5": null
+          "avg5": 27073250000.0
         },
         "net_profit": {
           "current": 16958000000.0,
@@ -29110,8 +29110,8 @@
           "avg5": 11.3416
         },
         "revenue": {
-          "current": 12602999808.0,
-          "avg5": null
+          "current": 12603000000.0,
+          "avg5": 10397250000.0
         },
         "net_profit": {
           "current": 2084000000.0,
@@ -29166,8 +29166,8 @@
           "avg5": 4.5258
         },
         "revenue": {
-          "current": 5779999744.0,
-          "avg5": null
+          "current": 9134000000.0,
+          "avg5": 6928750000.0
         },
         "net_profit": {
           "current": 2084000000.0,
@@ -29202,7 +29202,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 17.7452,
+          "current": 17.5643,
           "avg5": 12.3585
         },
         "pbv": {
@@ -29222,8 +29222,8 @@
           "avg5": 11.7914
         },
         "revenue": {
-          "current": 38828998656.0,
-          "avg5": null
+          "current": 38829000000.0,
+          "avg5": 34863500000.0
         },
         "net_profit": {
           "current": 3596000000.0,
@@ -29278,8 +29278,8 @@
           "avg5": 5.3429
         },
         "revenue": {
-          "current": 12451000320.0,
-          "avg5": null
+          "current": 12451000000.0,
+          "avg5": 8905175000.0
         },
         "net_profit": {
           "current": 455000000.0,
@@ -29334,8 +29334,8 @@
           "avg5": 6.5048
         },
         "revenue": {
-          "current": 18188900352.0,
-          "avg5": null
+          "current": 18188900000.0,
+          "avg5": 17599975000.0
         },
         "net_profit": {
           "current": 2447400000.0,
@@ -29390,8 +29390,8 @@
           "avg5": 6.4527
         },
         "revenue": {
-          "current": 47351001088.0,
-          "avg5": null
+          "current": 47350000000.0,
+          "avg5": 43802000000.0
         },
         "net_profit": {
           "current": 7072000000.0,
@@ -29426,7 +29426,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 60.3856,
+          "current": 60.7086,
           "avg5": 655.7271
         },
         "pbv": {
@@ -29446,8 +29446,8 @@
           "avg5": 3.4749
         },
         "revenue": {
-          "current": 5542104064.0,
-          "avg5": null
+          "current": 5542104000.0,
+          "avg5": 3496083750.0
         },
         "net_profit": {
           "current": 287243000.0,
@@ -29505,8 +29505,8 @@
           "avg5": 50.9388
         },
         "revenue": {
-          "current": 1731800064.0,
-          "avg5": null
+          "current": 1731800000.0,
+          "avg5": 1533000000.0
         },
         "net_profit": {
           "current": 849800000.0,
@@ -29541,7 +29541,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 36.3157,
+          "current": 35.9365,
           "avg5": 29.6035
         },
         "pbv": {
@@ -29561,8 +29561,8 @@
           "avg5": 21.2545
         },
         "revenue": {
-          "current": 45902999552.0,
-          "avg5": null
+          "current": 58543000000.0,
+          "avg5": 49801250000.0
         },
         "net_profit": {
           "current": 23504000000.0,
@@ -29617,8 +29617,8 @@
           "avg5": 4.9845
         },
         "revenue": {
-          "current": 3504992000.0,
-          "avg5": null
+          "current": 3511386000.0,
+          "avg5": 2828959250.0
         },
         "net_profit": {
           "current": -88966000.0,
@@ -29673,8 +29673,8 @@
           "avg5": 1.1004
         },
         "revenue": {
-          "current": 13793300480.0,
-          "avg5": null
+          "current": 13655082000.0,
+          "avg5": 7693763250.0
         },
         "net_profit": {
           "current": 1666702000.0,
@@ -29699,7 +29699,7 @@
       }
     }
   ],
-  "previous_generated_at": "2026-12-25 22:07 UTC",
+  "previous_generated_at": "2026-12-26 22:06 UTC",
   "previous_matches": [
     "AIG",
     "SKYD",
