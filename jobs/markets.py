@@ -40,6 +40,7 @@ import urllib3
 
 from . import config
 from . import fetch_data
+from . import fundamentals
 from . import indicators
 from .performance import _pct, _reference_indexes
 
@@ -139,21 +140,18 @@ def _yahoo_session():
     """(session, crumb), or (None, None) if Yahoo refuses."""
     s = requests.Session()
     s.headers["User-Agent"] = BROWSER_UA
-    try:
+
+    def get(url):
         try:
-            s.get("https://fc.yahoo.com", timeout=20)
+            return s.get(url, timeout=20)
         except requests.exceptions.SSLError:
             # Same fallback as fetch_data._get for TLS-intercepting proxies.
             urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
             s.verify = False
-            s.get("https://fc.yahoo.com", timeout=20)
-        except requests.RequestException:
-            pass  # fc.yahoo.com often 404s but still sets the cookie
-        crumb = s.get("https://query1.finance.yahoo.com/v1/test/getcrumb", timeout=20).text.strip()
-    except requests.RequestException as exc:
-        print("[markets] Yahoo crumb failed: {}".format(exc))
-        return None, None
-    if not crumb or "<" in crumb or len(crumb) > 40:
+            return s.get(url, timeout=20)
+
+    crumb = fundamentals.yahoo_crumb(get)
+    if not crumb:
         print("[markets] Yahoo returned no crumb; quotes and valuation skipped.")
         return None, None
     return s, crumb

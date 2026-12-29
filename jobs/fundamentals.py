@@ -31,6 +31,8 @@ except ImportError:  # pragma: no cover
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; StockScreener/1.0)"}
 
+CRUMB_WAITS = (0, 5, 20)   # seconds before each try for a crumb
+
 _SESSION = None
 _CRUMB = None
 # Verify TLS by default; auto-fall back to unverified if a corporate MITM proxy
@@ -50,6 +52,30 @@ def _get(session: requests.Session, url: str, **kwargs):
         return session.get(url, timeout=timeout, verify=False, **kwargs)
 
 
+def yahoo_crumb(get) -> str:
+    """Yahoo's crumb for the session behind get(url), "" when Yahoo refuses. Yahoo limits
+    GitHub's shared runner IPs now and then: its answer is then an error text ("Too Many
+    Requests"), which used as a crumb makes every quote fail with HTTP 401. So only an
+    HTTP 200 counts; else the other host, then again after a wait."""
+    for wait in CRUMB_WAITS:
+        time.sleep(wait)
+        try:
+            get("https://fc.yahoo.com")   # often 404s but still sets the cookie
+        except requests.RequestException:
+            pass
+        for host in ("query1", "query2"):
+            try:
+                r = get("https://{}.finance.yahoo.com/v1/test/getcrumb".format(host))
+            except requests.RequestException as exc:
+                print("[yahoo] no crumb ({}): {}".format(host, type(exc).__name__))
+                continue
+            crumb = (r.text or "").strip()
+            if r.status_code == 200 and crumb and "<" not in crumb and len(crumb) <= 40:
+                return crumb
+            print("[yahoo] no crumb ({} HTTP {}): {}".format(host, r.status_code, crumb[:80]))
+    return ""
+
+
 def _session_and_crumb() -> Tuple[requests.Session, str]:
     """Create (once) an authenticated Yahoo session with a crumb."""
     global _SESSION, _CRUMB
@@ -57,19 +83,7 @@ def _session_and_crumb() -> Tuple[requests.Session, str]:
         return _SESSION, _CRUMB
     s = requests.Session()
     s.headers.update(HEADERS)
-    # Prime cookies.
-    for url in ("https://fc.yahoo.com", "https://finance.yahoo.com/quote/AAPL"):
-        try:
-            _get(s, url)
-        except Exception:  # noqa: BLE001
-            pass
-    crumb = ""
-    try:
-        r = _get(s, "https://query1.finance.yahoo.com/v1/test/getcrumb")
-        if r.status_code == 200 and r.text and "<" not in r.text:
-            crumb = r.text.strip()
-    except Exception:  # noqa: BLE001
-        pass
+    crumb = yahoo_crumb(lambda url: _get(s, url))
     _SESSION, _CRUMB = s, crumb
     return s, crumb
 
