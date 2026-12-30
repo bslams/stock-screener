@@ -1,217 +1,217 @@
 {
-  "generated_at": "2026-12-29 22:12 UTC",
-  "as_of": "2026-12-29",
-  "prev_date": "2026-12-28",
+  "generated_at": "2026-12-30 22:13 UTC",
+  "as_of": "2026-12-30",
+  "prev_date": "2026-12-29",
   "period": "1d",
   "reference_dates": {
-    "wow": "2026-12-22",
-    "mom": "2026-11-27",
-    "yoy": "2025-12-29",
+    "wow": "2026-12-23",
+    "mom": "2026-11-30",
+    "yoy": "2025-12-30",
     "ytd": "2025-12-31"
   },
   "count_total": 503,
   "gainers": [
     {
-      "symbol": "MRNA",
-      "price": 251.0,
-      "prev_close": 234.82,
-      "change_pct": 6.89,
-      "wow_pct": 0.68,
-      "mom_pct": 9.78,
-      "yoy_pct": 705.78,
-      "ytd_pct": 751.14
-    },
-    {
       "symbol": "OKTA",
-      "price": 242.5,
-      "prev_close": 230.97,
-      "change_pct": 4.99,
-      "wow_pct": 7.32,
-      "mom_pct": 16.89,
-      "yoy_pct": 175.32,
-      "ytd_pct": 180.44
-    },
-    {
-      "symbol": "AKAM",
-      "price": 122.0,
-      "prev_close": 117.29,
-      "change_pct": 4.02,
-      "wow_pct": 2.88,
-      "mom_pct": 34.63,
-      "yoy_pct": 38.26,
-      "ytd_pct": 39.83
-    },
-    {
-      "symbol": "VLO",
-      "price": 377.71,
-      "prev_close": 366.07,
-      "change_pct": 3.18,
-      "wow_pct": 3.29,
-      "mom_pct": 14.67,
-      "yoy_pct": 128.0,
-      "ytd_pct": 132.02
-    },
-    {
-      "symbol": "PSX",
-      "price": 261.85,
-      "prev_close": 253.96,
-      "change_pct": 3.11,
-      "wow_pct": 4.19,
-      "mom_pct": 8.15,
-      "yoy_pct": 103.63,
-      "ytd_pct": 102.92
-    },
-    {
-      "symbol": "MPC",
-      "price": 376.57,
-      "prev_close": 365.38,
-      "change_pct": 3.06,
-      "wow_pct": 2.54,
-      "mom_pct": 4.66,
-      "yoy_pct": 130.18,
-      "ytd_pct": 131.55
-    },
-    {
-      "symbol": "FTNT",
-      "price": 208.01,
-      "prev_close": 202.79,
-      "change_pct": 2.57,
-      "wow_pct": 5.73,
-      "mom_pct": 49.13,
-      "yoy_pct": 157.37,
-      "ytd_pct": 161.94
-    },
-    {
-      "symbol": "FLEX",
-      "price": 87.39,
-      "prev_close": 85.35,
-      "change_pct": 2.39,
-      "wow_pct": 3.38,
-      "mom_pct": 25.25,
-      "yoy_pct": 39.69,
-      "ytd_pct": 44.64
+      "price": 254.05,
+      "prev_close": 242.5,
+      "change_pct": 4.76,
+      "wow_pct": 9.95,
+      "mom_pct": 17.51,
+      "yoy_pct": 190.58,
+      "ytd_pct": 193.8
     },
     {
       "symbol": "GEN",
-      "price": 33.33,
-      "prev_close": 32.56,
-      "change_pct": 2.36,
-      "wow_pct": 2.59,
-      "mom_pct": 9.39,
-      "yoy_pct": 20.85,
-      "ytd_pct": 22.58
+      "price": 34.86,
+      "prev_close": 33.33,
+      "change_pct": 4.59,
+      "wow_pct": 8.16,
+      "mom_pct": 16.2,
+      "yoy_pct": 26.95,
+      "ytd_pct": 28.21
     },
     {
-      "symbol": "TPR",
-      "price": 133.83,
-      "prev_close": 130.84,
-      "change_pct": 2.29,
-      "wow_pct": 9.28,
-      "mom_pct": 4.54,
-      "yoy_pct": 2.68,
-      "ytd_pct": 4.74
+      "symbol": "ABT",
+      "price": 111.44,
+      "prev_close": 106.98,
+      "change_pct": 4.17,
+      "wow_pct": 4.37,
+      "mom_pct": 4.9,
+      "yoy_pct": -11.4,
+      "ytd_pct": -11.05
+    },
+    {
+      "symbol": "DDOG",
+      "price": 202.44,
+      "prev_close": 195.04,
+      "change_pct": 3.79,
+      "wow_pct": 3.71,
+      "mom_pct": 18.48,
+      "yoy_pct": 47.25,
+      "ytd_pct": 48.86
+    },
+    {
+      "symbol": "MRNA",
+      "price": 259.88,
+      "prev_close": 251.0,
+      "change_pct": 3.54,
+      "wow_pct": 3.08,
+      "mom_pct": 6.6,
+      "yoy_pct": 754.59,
+      "ytd_pct": 781.25
+    },
+    {
+      "symbol": "CRWD",
+      "price": 272.1,
+      "prev_close": 263.13,
+      "change_pct": 3.41,
+      "wow_pct": 5.85,
+      "mom_pct": 15.67,
+      "yoy_pct": 128.83,
+      "ytd_pct": 132.19
+    },
+    {
+      "symbol": "FTNT",
+      "price": 214.82,
+      "prev_close": 208.01,
+      "change_pct": 3.27,
+      "wow_pct": 7.73,
+      "mom_pct": 48.75,
+      "yoy_pct": 167.49,
+      "ytd_pct": 170.52
+    },
+    {
+      "symbol": "PANW",
+      "price": 522.92,
+      "prev_close": 507.71,
+      "change_pct": 3.0,
+      "wow_pct": 5.3,
+      "mom_pct": 29.45,
+      "yoy_pct": 179.86,
+      "ytd_pct": 183.89
+    },
+    {
+      "symbol": "AKAM",
+      "price": 125.32,
+      "prev_close": 122.0,
+      "change_pct": 2.72,
+      "wow_pct": 6.67,
+      "mom_pct": 33.18,
+      "yoy_pct": 42.46,
+      "ytd_pct": 43.63
+    },
+    {
+      "symbol": "P",
+      "price": 139.17,
+      "prev_close": 135.64,
+      "change_pct": 2.6,
+      "wow_pct": -0.01,
+      "mom_pct": 31.11,
+      "yoy_pct": 105.3,
+      "ytd_pct": 107.69
     }
   ],
   "losers": [
     {
-      "symbol": "MU",
-      "price": 712.35,
-      "prev_close": 746.26,
-      "change_pct": -4.54,
-      "wow_pct": -7.96,
-      "mom_pct": 10.11,
-      "yoy_pct": 141.99,
-      "ytd_pct": 149.59
-    },
-    {
-      "symbol": "RDDT",
-      "price": 107.67,
-      "prev_close": 112.08,
-      "change_pct": -3.93,
-      "wow_pct": -5.74,
-      "mom_pct": 14.75,
-      "yoy_pct": -54.11,
-      "ytd_pct": -53.16
-    },
-    {
-      "symbol": "TER",
-      "price": 220.31,
-      "prev_close": 228.06,
-      "change_pct": -3.4,
-      "wow_pct": -1.61,
-      "mom_pct": -1.19,
-      "yoy_pct": 11.63,
-      "ytd_pct": 13.82
-    },
-    {
-      "symbol": "UBER",
-      "price": 58.86,
-      "prev_close": 60.86,
-      "change_pct": -3.29,
-      "wow_pct": -3.38,
-      "mom_pct": -11.66,
-      "yoy_pct": -27.78,
-      "ytd_pct": -27.96
-    },
-    {
-      "symbol": "PODD",
-      "price": 139.4,
-      "prev_close": 143.86,
-      "change_pct": -3.1,
-      "wow_pct": 0.48,
-      "mom_pct": 0.36,
-      "yoy_pct": -51.49,
-      "ytd_pct": -50.96
-    },
-    {
-      "symbol": "XYZ",
-      "price": 72.64,
-      "prev_close": 74.79,
-      "change_pct": -2.87,
-      "wow_pct": -2.19,
-      "mom_pct": -6.49,
-      "yoy_pct": 10.19,
-      "ytd_pct": 11.6
-    },
-    {
       "symbol": "SKYD",
-      "price": 8.68,
-      "prev_close": 8.92,
-      "change_pct": -2.69,
-      "wow_pct": 0.46,
-      "mom_pct": 31.12,
-      "yoy_pct": -35.7,
-      "ytd_pct": -35.22
+      "price": 8.13,
+      "prev_close": 8.68,
+      "change_pct": -6.34,
+      "wow_pct": -4.13,
+      "mom_pct": 24.31,
+      "yoy_pct": -39.82,
+      "ytd_pct": -39.33
     },
     {
-      "symbol": "ROIV",
-      "price": 42.67,
-      "prev_close": 43.85,
-      "change_pct": -2.69,
-      "wow_pct": 0.9,
-      "mom_pct": -1.34,
-      "yoy_pct": 96.64,
-      "ytd_pct": 96.64
-    },
-    {
-      "symbol": "BE",
-      "price": 208.51,
-      "prev_close": 214.14,
-      "change_pct": -2.63,
-      "wow_pct": 0.72,
-      "mom_pct": 27.9,
-      "yoy_pct": 135.84,
-      "ytd_pct": 139.97
+      "symbol": "LEN",
+      "price": 60.63,
+      "prev_close": 63.29,
+      "change_pct": -4.2,
+      "wow_pct": -4.25,
+      "mom_pct": -26.31,
+      "yoy_pct": -41.64,
+      "ytd_pct": -41.02
     },
     {
       "symbol": "RKT",
-      "price": 15.22,
-      "prev_close": 15.63,
-      "change_pct": -2.62,
-      "wow_pct": -2.93,
-      "mom_pct": 1.06,
-      "yoy_pct": -21.42,
-      "ytd_pct": -21.38
+      "price": 14.61,
+      "prev_close": 15.22,
+      "change_pct": -4.01,
+      "wow_pct": -4.88,
+      "mom_pct": 0.0,
+      "yoy_pct": -27.17,
+      "ytd_pct": -24.54
+    },
+    {
+      "symbol": "FIS",
+      "price": 23.96,
+      "prev_close": 24.95,
+      "change_pct": -3.97,
+      "wow_pct": -2.6,
+      "mom_pct": -13.19,
+      "yoy_pct": -64.33,
+      "ytd_pct": -63.95
+    },
+    {
+      "symbol": "FICO",
+      "price": 604.73,
+      "prev_close": 629.72,
+      "change_pct": -3.97,
+      "wow_pct": -3.28,
+      "mom_pct": -14.49,
+      "yoy_pct": -65.36,
+      "ytd_pct": -64.23
+    },
+    {
+      "symbol": "FISV",
+      "price": 48.39,
+      "prev_close": 50.21,
+      "change_pct": -3.62,
+      "wow_pct": -4.33,
+      "mom_pct": -17.41,
+      "yoy_pct": -28.35,
+      "ytd_pct": -27.96
+    },
+    {
+      "symbol": "EBAY",
+      "price": 95.34,
+      "prev_close": 98.86,
+      "change_pct": -3.56,
+      "wow_pct": -3.01,
+      "mom_pct": -12.84,
+      "yoy_pct": 9.46,
+      "ytd_pct": 9.46
+    },
+    {
+      "symbol": "COIN",
+      "price": 93.3,
+      "prev_close": 96.4,
+      "change_pct": -3.22,
+      "wow_pct": -5.02,
+      "mom_pct": -10.21,
+      "yoy_pct": -59.72,
+      "ytd_pct": -58.74
+    },
+    {
+      "symbol": "VYLR",
+      "price": 65.01,
+      "prev_close": 67.09,
+      "change_pct": -3.1,
+      "wow_pct": -3.57,
+      "mom_pct": -3.8,
+      "yoy_pct": null,
+      "ytd_pct": null
+    },
+    {
+      "symbol": "LYB",
+      "price": 46.95,
+      "prev_close": 48.41,
+      "change_pct": -3.02,
+      "wow_pct": 0.32,
+      "mom_pct": -18.18,
+      "yoy_pct": 7.54,
+      "ytd_pct": 8.43
     }
   ]
 }
