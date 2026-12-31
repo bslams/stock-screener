@@ -23,6 +23,8 @@ How a video is made, all with free services:
     images from a web search. Nothing unsafe or gloomy: a word filter (_unsafe), then
     Gemini looks at them (vet_pictures). A person only on photos sure to show them
     (person_photos); one with no free photo anywhere gets a name card (person_card).
+    A company: its own logo opens the video and is on the thumbnail (company_card); a
+    picture that names another company is never used (_brand_ok).
   - music (optional): a track from jobs/assets/music/ (e.g. from YouTube's Audio
     Library), quietly under the voice.
   - the video: headless Chrome draws each picture, chart, card and subtitle;
@@ -70,6 +72,7 @@ MUSIC_DIR = Path(__file__).resolve().parent / "assets" / "music"
 # names them, their files are in assets/people/ (or a "url")
 PEOPLE_FILE = Path(__file__).resolve().parent / "people_photos.json"
 PEOPLE_DIR = Path(__file__).resolve().parent / "assets" / "people"
+LOGO_DIR = Path(__file__).resolve().parent / "assets" / "companies"   # <story id>.png: the company's logo
 W, H = 1920, 1080
 SCALE = 1.25         # backgrounds drawn at 2400x1350: room for the 12% zoom, still sharp
 FPS = 25
@@ -486,7 +489,10 @@ decade in "image" ("Boston street 1960s", "New York Stock Exchange 1980s"). Posi
 pictures only: people at work, offices, buildings, cities, products, books, documents, stock
 screens. Never nudity, violence, death, weapons, war, disasters, victims, crime, protests,
 alcohol or anything sad or shocking, even when the scene tells of a loss (then a calm picture:
-an empty trading floor, a stock chart on a screen). "person": the full English name of the one
+an empty trading floor, a stock chart on a screen). A scene about a company
+has that company's name in "image" ("Nvidia headquarters Santa Clara", "Nokia 3310 phone"),
+never a vague phrase such as "tech company headquarters" or "Silicon Valley office": that finds
+another company's building. "person": the full English name of the one
 real person the scene is mainly about, as their English Wikipedia article is titled
 ("Warren Buffett", "Edward C. Johnson III"), else "". The person's photo is found from
 "person"; "image" then shows the place, company or thing of the scene ("Columbia University
@@ -959,6 +965,71 @@ _JUNK = re.compile(r"\(\d{4}\) \(\d{8,}\)|star wars|lego|toy\b|toys|cosplay|disn
                    r"funko|anime|manga|video game", re.I)
 
 
+# Well-known companies and the words that name them in a picture's title, tags or categories.
+# A picture of one of them is only shown when the story or the scene is about that company:
+# "Silicon Valley headquarters" finds Google's offices, which are no picture for an Nvidia story.
+# Left out: names that are mostly everyday words (Visa, Target, Shell, Gap).
+_BRANDS = {
+    "google": ["google", "googleplex", "alphabet inc", "youtube"],
+    "apple": ["apple", "iphone", "ipad", "ipod", "macbook", "imac", "macintosh"],
+    "microsoft": ["microsoft", "xbox"], "nvidia": ["nvidia", "geforce"], "amd": ["amd", "radeon", "ryzen"],
+    "intel": ["intel"], "meta": ["meta platforms", "facebook", "instagram", "whatsapp", "oculus"],
+    "amazon": ["amazon", "amazon com"], "netflix": ["netflix"], "tesla": ["tesla"], "nokia": ["nokia"],
+    "kodak": ["kodak"], "blockbuster": ["blockbuster"], "myspace": ["myspace"],
+    "general electric": ["general electric"], "boeing": ["boeing"], "airbus": ["airbus"],
+    "toys r us": ["toys r us", "toysrus"], "blackberry": ["blackberry"], "wework": ["wework"],
+    "sears": ["sears"], "theranos": ["theranos"], "yahoo": ["yahoo"], "lego": ["lego", "legoland"],
+    "luckin coffee": ["luckin"], "starbucks": ["starbucks"], "pan am": ["pan am", "pan american world airways"],
+    "peloton": ["peloton"], "toshiba": ["toshiba"], "polaroid": ["polaroid"], "samsung": ["samsung"],
+    "sony": ["sony", "playstation"], "ibm": ["ibm"], "oracle": ["oracle"], "cisco": ["cisco"],
+    "qualcomm": ["qualcomm"], "tsmc": ["tsmc"], "huawei": ["huawei"], "xiaomi": ["xiaomi"],
+    "motorola": ["motorola"], "ericsson": ["ericsson"], "dell": ["dell"], "hp": ["hewlett packard"],
+    "openai": ["openai", "chatgpt"], "twitter": ["twitter"], "linkedin": ["linkedin"], "tiktok": ["tiktok"],
+    "uber": ["uber"], "airbnb": ["airbnb"], "spotify": ["spotify"], "paypal": ["paypal"], "ebay": ["ebay"],
+    "alibaba": ["alibaba"], "tencent": ["tencent"], "walmart": ["walmart"], "ikea": ["ikea"],
+    "mcdonalds": ["mcdonalds", "mcdonald s"], "coca cola": ["coca cola"], "pepsi": ["pepsi", "pepsico"],
+    "toyota": ["toyota"], "bmw": ["bmw"], "volkswagen": ["volkswagen"], "general motors": ["general motors"],
+    "canon": ["canon"], "nikon": ["nikon"], "fujifilm": ["fujifilm"], "enron": ["enron"],
+    "goldman sachs": ["goldman sachs"], "morgan stanley": ["morgan stanley"],
+    "jpmorgan": ["jpmorgan", "jp morgan", "j p morgan"], "lehman": ["lehman"], "citigroup": ["citigroup", "citibank"],
+    "bank of america": ["bank of america"], "wells fargo": ["wells fargo"], "hsbc": ["hsbc"],
+    "silicon valley bank": ["silicon valley bank"], "credit suisse": ["credit suisse"],
+}
+
+
+def _brand_text(text: str) -> str:
+    return " {} ".format(re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()).replace(" big apple ", " ")
+
+
+def _brands_in(text: str) -> set:
+    """The companies (keys of _BRANDS) that the text names, as whole words."""
+    t = _brand_text(text)
+    return {b for b, names in _BRANDS.items() if any(" {} ".format(n) in t for n in names)}
+
+
+def _own_brands(story: Optional[Dict]) -> set:
+    """The companies the story is about: its "company", else those in its name's first part."""
+    company = (story or {}).get("company")
+    own = _brands_in(company or re.split(r"[:(]", (story or {}).get("name_en") or "")[0])
+    key = _brand_text(company).strip()
+    if key and (key in _BRANDS or not own):    # "Meta" alone, or a new story's company: known from here on
+        own = own | {key}
+        if key not in _BRANDS.setdefault(key, []):
+            _BRANDS[key].append(key)
+    return own
+
+
+def _brand_ok(cand: Dict, q: str, allowed: set) -> bool:
+    """The picture names no company but the `allowed` ones, and when the phrase `q` names a
+    company, the picture names it too ("Nvidia headquarters" never takes "Google headquarters")."""
+    theirs, asked = _brands_in(cand.get("about") or cand.get("title") or ""), _brands_in(q)
+    return theirs <= allowed and (not asked or bool(asked & theirs))
+
+
+# Commons categories that name a brand without showing it: the camera, the uploader, the source
+_CAMERA = re.compile(r"taken with|uploaded|google art|files? from|images? from|photographs? by|flickr|pixel", re.I)
+
+
 def _license(name: str) -> Optional[str]:
     """The license's short name when it allows use in a video (credit given), else None."""
     n = re.sub(r"[-_]", " ", (name or "").lower()).strip()
@@ -1071,14 +1142,17 @@ def wikimedia(q: str) -> List[Dict]:
         ws = _words(q)
         if ws and sum(w in tw for w in ws) < max(1, (len(ws) + 1) // 2):
             continue
-        if _JUNK.search(title) or "internet archive book" in author.lower():
+        junk = _JUNK.search(title)      # "lego" is no junk in the LEGO story's searches
+        if (junk and junk.group(0).lower() not in q.lower()) or "internet archive book" in author.lower():
             continue
         if _unsafe(" ".join((title, _md(md, "ImageDescription"), _md(md, "ObjectName"), _md(md, "Categories")))):
             continue
         out.append({"url": ii.get("thumburl") or ii.get("url"), "page": ii.get("descriptionurl", ""),
                     "author": author[:60] or "Unknown",
                     "title": title.rsplit(".", 1)[0][:70], "license": lic, "source": "Wikimedia Commons",
-                    "aspect": ii["width"] / ii["height"]})
+                    "aspect": ii["width"] / ii["height"],
+                    "about": " | ".join([title.rsplit(".", 1)[0], _md(md, "ImageDescription")] + [
+                        c for c in _md(md, "Categories").split("|") if not _CAMERA.search(c)])})
     return out
 
 
@@ -1104,7 +1178,8 @@ def openverse(q: str) -> List[Dict]:
             continue
         out.append({"url": x["url"], "page": x.get("foreign_landing_url") or "", "license": lic.strip(),
                     "author": (x.get("creator") or "Unknown")[:60], "title": (x.get("title") or "")[:70],
-                    "source": "Openverse / {}".format(x.get("source") or "?"), "aspect": x["width"] / x["height"]})
+                    "source": "Openverse / {}".format(x.get("source") or "?"), "aspect": x["width"] / x["height"],
+                    "about": about})
     return out
 
 
@@ -1128,7 +1203,9 @@ def pixabay(q: str) -> List[Dict]:
         return sum(w in tags for w in ws) >= len(ws) - (1 if len(ws) >= 4 else 0)
     return [{"url": h["largeImageURL"], "page": h.get("pageURL", ""), "license": "Pixabay License",
              "author": h.get("user") or "Pixabay", "title": h.get("tags") or "", "source": "Pixabay",
-             "aspect": (h.get("imageWidth") or 16) / (h.get("imageHeight") or 9)} for h in hits
+             "aspect": (h.get("imageWidth") or 16) / (h.get("imageHeight") or 9),
+             # the page's address has the photo's name ("/photos/google-office-...")
+             "about": "{} {}".format(h.get("tags") or "", h.get("pageURL") or "")} for h in hits
             if h.get("largeImageURL") and fits(h.get("tags")) and not _unsafe(h.get("tags"))]
 
 
@@ -1169,14 +1246,18 @@ def _shorter(q: Optional[str]) -> Optional[str]:
 
 
 def find_image(scene: Dict, used: set, path: Path, extra: Optional[List[str]] = None,
-               cache: Optional[Dict] = None, skip: Optional[set] = None) -> Optional[Dict]:
+               cache: Optional[Dict] = None, skip: Optional[set] = None,
+               brands: Optional[set] = None) -> Optional[Dict]:
     """A freely licensed picture for the scene, downloaded to `path`, never one used
     before in this video (same page, link, file name or the same bytes): the scene's
     phrases, then shorter ones, then `extra` (broader phrases); None when all come up empty.
     `skip`: surnames of real people; a phrase with one is not searched (a search for a name
-    finds namesakes, documents and places: their photos come from person_photos only)."""
+    finds namesakes, documents and places: their photos come from person_photos only).
+    `brands`: the story's own companies; a picture naming any other company is left out,
+    unless the scene's own phrases name it (_brand_ok)."""
     order = (wikimedia, openverse, pixabay) if scene["kind"] == "specific" else (pixabay, wikimedia, openverse)
     own = [scene.get("image"), scene.get("image_alt")]
+    allowed = (brands or set()) | _brands_in(" | ".join(q for q in own if q))
     queries = list(dict.fromkeys(q for q in own + [_shorter(q) for q in own] + (extra or [])
                                  if q and not (skip and skip & set(_name_words(q)))))
     cache = {} if cache is None else cache
@@ -1186,7 +1267,7 @@ def find_image(scene: Dict, used: set, path: Path, extra: Optional[List[str]] = 
                 cache[(source.__name__, q)] = source(q)
             for cand in cache[(source.__name__, q)]:
                 keys = _image_keys(cand)
-                if keys & used:
+                if keys & used or not _brand_ok(cand, q, allowed):
                     continue
                 used.update(keys)                         # tried: not again, downloaded or not
                 if not _download(cand["url"], path):
@@ -1515,6 +1596,44 @@ def person_card(story: Dict, folder: Path) -> Optional[Dict]:
             "source": "", "card": True, "person": True, "digest": hashlib.sha1(png.read_bytes()).hexdigest()}
 
 
+def company_logo(story: Optional[Dict]) -> Optional[Path]:
+    """The logo of the company the story is about (assets/companies/<story id>.png), or None."""
+    path = LOGO_DIR / "{}.png".format((story or {}).get("id"))
+    return path if (story or {}).get("company") and path.is_file() else None
+
+
+def company_card(story: Optional[Dict], folder: Path) -> Optional[Dict]:
+    """The company the story is about: its logo on a white panel (without a logo file: its name
+    in large letters) and what the story tells. The video's first picture, so the brand on
+    screen is surely the right one; no credit. None for a story without "company"."""
+    company = (story or {}).get("company")
+    if not company:
+        return None
+    logo = company_logo(story)
+    mark = '<img src="{}">'.format(logo.as_uri()) if logo else '<div class="x">{}</div>'.format(html.escape(company))
+    tells = (story.get("name_th") or "").partition(":")[2].strip()
+    page = _page('<div class="w"><div class="p">{}</div><div class="n">{}</div><div class="r">{}</div></div>'.format(
+        mark, html.escape(company), html.escape(tells)),
+        "body{" + _GRADIENT + "}.w{position:absolute;left:0;right:0;top:130px;display:flex;"
+        "flex-direction:column;align-items:center;text-align:center;padding:0 300px}"
+        ".p{width:1000px;height:430px;background:#fff;border-radius:36px;display:flex;align-items:center;"
+        "justify-content:center;box-shadow:0 20px 90px rgba(0,0,0,.45)}"
+        ".p img{width:800px;height:310px;object-fit:contain}"
+        ".x{font-size:120px;font-weight:700;color:#081633;line-height:1.1;padding:0 40px}"
+        ".n{font-size:72px;font-weight:700;margin-top:34px;line-height:1.2}"
+        ".r{font-size:40px;color:#c6d3f5;margin-top:8px;line-height:1.4}")
+    png = folder / "company_card.png"
+    try:
+        _shoot((page, png, W, H, SCALE, False))
+    except (subprocess.SubprocessError, OSError) as exc:
+        _log("no card for {}: {}".format(company, type(exc).__name__))
+        return None
+    if not logo:
+        _log("no logo of {} ({}/{}.png): its name is shown".format(company, LOGO_DIR.name, story["id"]))
+    return {"path": png, "aspect": W / H, "url": "", "page": "", "title": company, "author": "", "license": "",
+            "source": "", "card": True, "digest": hashlib.sha1(png.read_bytes()).hexdigest()}
+
+
 def _about_person(s: Dict, story: Dict) -> bool:
     """The scene talks about the story's person: the AI named them as its "person", their
     Thai surname is in the narration, or their English surname in its picture phrases."""
@@ -1536,7 +1655,9 @@ scene talks about). For each picture answer "ok": false when it shows ANY of the
 - anything gloomy, sad, scary, disgusting or shocking;
 - graffiti, murals, street art, political or propaganda art, kissing, tattoos, protests;
 - something that does not show what its phrase names and is no plain money or business
-  picture either (a random street, car, landscape, animal, toy, meme or band).
+  picture either (a random street, car, landscape, animal, toy, meme or band);
+- the logo, sign, building, shop or product of a company that is neither {company} nor named in
+  its phrase (Google's offices in a story about Nvidia), even when it is a fine business picture.
 Otherwise "ok": true. When unsure, answer false.
 Answer only with JSON: {{"pictures": [{{"i": 0, "ok": true, "why": "a few English words"}}]}}"""
 
@@ -1571,7 +1692,8 @@ def vet_pictures(items: List[Tuple[Dict, str]], story: Optional[Dict]) -> Dict[i
                       {"inline_data": {"mime_type": "image/jpeg", "data": data}}]
         if not parts:
             continue
-        prompt = VET_PROMPT.format(about=ABOUT, name_en=(story or {}).get("name_en", ""))
+        prompt = VET_PROMPT.format(about=ABOUT, name_en=(story or {}).get("name_en", ""),
+                                   company=(story or {}).get("company") or "the subject of this video")
         raw, _ = _gemini(prompt, parts, temperature=0.1, rows="pictures")
         if not (raw or {}).get("pictures"):     # every model busy: once more, a minute later
             time.sleep(60)
@@ -1602,13 +1724,15 @@ def pictures(scenes: List[Dict], folder: Path, story: Optional[Dict] = None) -> 
     and go on every scene that talks about them, and on any scene that has gone 4 scenes
     without them; a scene whose own phrases find nothing shows them again instead of a
     broad money photo. A person with no free photo anywhere: their name card (person_card)
-    opens the video instead. A scene about another real person (its "person"): their photo
+    opens the video instead. A story about a company: its logo (company_card) opens the video,
+    and no picture names another company (_brand_ok). A scene about another real person (its "person"): their photo
     when one surely shows them (person_photos). A phrase with a person's surname is never
     searched (it finds namesakes). Returns the story person's photos ([] for other stories)."""
-    subject = re.split(r"[:(]", story["name_en"])[0].strip() if story else ""
+    subject = (story.get("company") or re.split(r"[:(]", story["name_en"])[0].strip()) if story else ""
+    brands = _own_brands(story)
     own = person_pictures(story, folder) if story else []
-    card = person_card(story, folder) if story and story.get("person") and not own else None
-    faces = own or ([card] if card else [])     # what shows the story's person
+    card = person_card(story, folder) if story and story.get("person") and not own else company_card(story, folder)
+    faces = own or ([card] if card else [])     # what shows the story's person (or company)
     context = _context(story)
     extra = ([subject] if subject else []) + ([] if own else _FALLBACK_QUERIES)
     skip = set(_name_words(_person_name(story or {}))[-1:])
@@ -1649,7 +1773,7 @@ def pictures(scenes: List[Dict], folder: Path, story: Optional[Dict] = None) -> 
         if pic is None and s.get("person") and not about:
             pic = other_photo(s["person"])
         if pic is None:
-            pic = find_image(s, used, folder / "img{}".format(i), extra, cache, skip)
+            pic = find_image(s, used, folder / "img{}".format(i), extra, cache, skip, brands)
             if pic:
                 found += 1
                 got.append(pic)
@@ -1672,7 +1796,7 @@ def pictures(scenes: List[Dict], folder: Path, story: Optional[Dict] = None) -> 
         todo: Dict[int, Tuple[Dict, str]] = {}
         for s in scenes:
             p = s.get("pic")
-            if s["type"] == "say" and p and not p.get("person") and not p.get("who") and id(p) not in checked:
+            if s["type"] == "say" and p and not (p.get("person") or p.get("who") or p.get("card")) and id(p) not in checked:
                 todo.setdefault(id(p), (p, s.get("image") or s.get("image_alt") or ""))
         if not todo:
             break
@@ -1690,7 +1814,7 @@ def pictures(scenes: List[Dict], folder: Path, story: Optional[Dict] = None) -> 
                 continue
             if s.get("pic") and id(s["pic"]) in bad:
                 turned += 1
-                new = find_image(s, used, folder / "img{}_{}".format(i, rnd + 1), extra, cache, skip) \
+                new = find_image(s, used, folder / "img{}_{}".format(i, rnd + 1), extra, cache, skip, brands) \
                     if rnd == 0 else None
                 if new:
                     got.append(new)
@@ -1711,7 +1835,7 @@ def pictures(scenes: List[Dict], folder: Path, story: Optional[Dict] = None) -> 
     _log("pictures: {} new for {} scenes{}{}{}".format(
         found, n, ", {} reused (no new picture anywhere)".format(reused) if reused else "",
         ", {} of them show {}{}".format(shown, _person_name(story), " (name card: no free photo)" if card else "")
-        if faces else "", ", photos of {}".format(", ".join(who)) if who else ""))
+        if faces and story.get("person") else "", ", photos of {}".format(", ".join(who)) if who else ""))
     return own
 
 
@@ -1929,7 +2053,9 @@ def overlay(heading: str, text: str, credit: str) -> str:
         transparent=True)
 
 
-def thumbnail_page(pic: Optional[Dict], text: str, data: Optional[Dict], year: str, badge_text: str = "") -> str:
+def thumbnail_page(pic: Optional[Dict], text: str, data: Optional[Dict], year: str, badge_text: str = "",
+                   logo: Optional[Path] = None) -> str:
+    """`logo`: the company's logo, on a white panel at the top right."""
     img = ('<img class="bg" src="{}">'.format(Path(pic["path"]).as_uri()) if pic else "")
     if pic and pic.get("person"):
         # the person whole on the right (a portrait cropped to 16:9 loses their face), on a
@@ -1942,8 +2068,9 @@ def thumbnail_page(pic: Optional[Dict], text: str, data: Optional[Dict], year: s
     # green for a gain (a rise chart, or a badge like "29%/ปี" with no chart); red for a fall
     green = not badge_text.startswith("-") and (not data or bool(data.get("rise")))
     badge = '<div class="pct{}">{}</div>'.format(" up" if green else "", html.escape(badge_text)) if badge_text else ""
-    return _page('{}<div class="shade"></div><div class="yr">{}</div><div class="t">{}</div>{}<div class="br">{}</div>'.format(
-        img, html.escape(year), html.escape(text), badge, html.escape(_TH_BRAND)),
+    mark = '<div class="logo"><img src="{}"></div>'.format(logo.as_uri()) if logo else ""
+    return _page('{}<div class="shade"></div>{}<div class="yr">{}</div><div class="t">{}</div>{}<div class="br">{}</div>'.format(
+        img, mark, html.escape(year), html.escape(text), badge, html.escape(_TH_BRAND)),
         "body{" + _GRADIENT + "}.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}"
         ".shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,13,34,.95) 0%,rgba(5,13,34,.75) 45%,"
         "rgba(5,13,34,.1) 100%)}.yr{position:absolute;left:56px;top:48px;font-size:44px;font-weight:700;color:#081633;"
@@ -1958,7 +2085,10 @@ def thumbnail_page(pic: Optional[Dict], text: str, data: Optional[Dict], year: s
         ".who{position:absolute;right:0;top:0;height:720px;object-fit:cover;object-position:50% 18%;z-index:2}"
         ".fade{position:absolute;top:0;width:160px;height:720px;transform:translateX(80px);z-index:2;"
         "background:linear-gradient(90deg,rgba(5,13,34,.9),rgba(5,13,34,0))}"
-        ".t,.yr,.pct,.br{z-index:3}"
+        ".t,.yr,.pct,.br,.logo{z-index:3}"
+        ".logo{position:absolute;right:50px;top:48px;width:290px;height:170px;background:#fff;border-radius:20px;"
+        "display:flex;align-items:center;justify-content:center;box-shadow:0 10px 40px rgba(0,0,0,.5)}"
+        ".logo img{width:242px;height:126px;object-fit:contain}"
         + (".t{{width:{}px}}.shade{{background:linear-gradient(90deg,rgba(5,13,34,.95) 0%,rgba(5,13,34,.85) 60%,"
            "rgba(5,13,34,.3) 100%)}}".format(1280 - 56 - 40 - int(min(max(pic.get("aspect", 0.8), 0.6), 1.0) * 720) + 60)
            if pic and pic.get("person") else ""), w=1280, h=720)
@@ -2537,13 +2667,17 @@ def make(story: Dict, out: Path, max_scenes: int = 0, teaser: bool = True,
         # a story about a person: their best portrait (the Threads post shows the thumbnail too);
         # never their name card (the thumbnail has its own big title)
         pics = [s["pic"] for s in scenes if s.get("pic") and not s["pic"].get("card")]
+        brands = _own_brands(story)
+        # a company story: first a picture that names the company
         pic = (own[0] if own else None) \
+            or next((p for p in pics if story.get("company") and 1.3 <= p.get("aspect", 0) <= 2.2
+                     and brands & _brands_in(p.get("about") or "")), None) \
             or next((p for p in pics if 1.3 <= p.get("aspect", 0) <= 2.2), None) \
             or next(iter(pics), None)
         year = re.search(r"\d{4}", story["name_th"] + story["name_en"])
         png = folder / "thumb.png"
         _shoot((thumbnail_page(pic, _clean(raw.get("thumb")) or story["name_th"], data,
-                               year.group() if year else "", story.get("thumb_badge", "")),
+                               year.group() if year else "", story.get("thumb_badge", ""), company_logo(story)),
                 png, 1280, 720, 1, False))
         subprocess.run([mv._ffmpeg(), "-y", "-v", "error", "-i", str(png), "-q:v", "3", str(thumb)], check=True)
         for s in scenes:      # the temp folder is going away

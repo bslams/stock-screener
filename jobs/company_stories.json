@@ -1,8 +1,9 @@
 {
-  "_comment": "Weekly long video, company series (python -m jobs.story_video --series company): the rise and fall (or comeback) of one famous company a week, told in this order; each is told once (a mark in Upstash Redis). 'facts' are what the AI may state as numbers (with the chart's own numbers from Yahoo Finance); keep them checked. 'chart': a Yahoo symbol and a date range, or null when there is no price history (private or delisted). Prices on Yahoo are adjusted for later share splits: say so in a fact. 'thumb_badge' (optional): the thumbnail's red badge instead of the chart's fall. Add new stories at the end.",
+  "_comment": "Weekly long video, company series (python -m jobs.story_video --series company): the rise and fall (or comeback) of one famous company a week, told in this order; each is told once (a mark in Upstash Redis). 'facts' are what the AI may state as numbers (with the chart's own numbers from Yahoo Finance); keep them checked. 'chart': a Yahoo symbol and a date range, or null when there is no price history (private or delisted). Prices on Yahoo are adjusted for later share splits: say so in a fact. 'thumb_badge' (optional): the thumbnail's red badge instead of the chart's fall. 'company': the company the story is about; its logo (jobs/assets/companies/<id>.png) opens the video and is on the thumbnail, and pictures naming another company are left out. Add new stories at the end.",
   "stories": [
     {
       "id": "nokia",
+      "company": "Nokia",
       "name_th": "Nokia: จากเบอร์ 1 มือถือโลก สู่การขายกิจการ",
       "name_en": "Nokia: from the world's top phone maker to selling its phone business",
       "chart": {"symbol": "NOK", "start": "2007-01-01", "end": "2013-12-31",
@@ -19,6 +20,7 @@
     },
     {
       "id": "apple-comeback",
+      "company": "Apple",
       "name_th": "Apple: จากวันที่เกือบไปไม่รอด สู่บริษัทล้านล้านดอลลาร์",
       "name_en": "Apple: from near bankruptcy to the first trillion-dollar company",
       "chart": {"symbol": "AAPL", "start": "1995-01-01", "end": "1998-12-31",
@@ -36,6 +38,7 @@
     },
     {
       "id": "kodak",
+      "company": "Kodak",
       "name_th": "Kodak: ผู้คิดค้นกล้องดิจิทัล ที่ปรับตัวสู่ยุคดิจิทัลไม่ทัน",
       "name_en": "Kodak: the company that invented the digital camera and was ruined by it",
       "chart": null,
@@ -50,6 +53,7 @@
     },
     {
       "id": "nvidia",
+      "company": "Nvidia",
       "name_th": "Nvidia: จากการ์ดจอเกม สู่บริษัทมูลค่าสูงสุดในโลก",
       "name_en": "Nvidia: from gaming graphics cards to the world's most valuable company",
       "chart": {"symbol": "NVDA", "start": "2021-09-01", "end": "2023-06-30",
@@ -66,6 +70,7 @@
     },
     {
       "id": "blockbuster",
+      "company": "Blockbuster",
       "name_th": "Blockbuster: ร้านเช่าหนังที่ปฏิเสธซื้อ Netflix",
       "name_en": "Blockbuster: the video rental giant that turned down Netflix",
       "chart": null,
@@ -80,6 +85,7 @@
     },
     {
       "id": "tesla",
+      "company": "Tesla",
       "name_th": "Tesla: จากช่วงเวลาที่ยากที่สุด สู่ค่ายรถมูลค่าสูงสุดในโลก",
       "name_en": "Tesla: from near collapse to the world's most valuable carmaker",
       "chart": {"symbol": "TSLA", "start": "2021-09-01", "end": "2023-03-31",
@@ -96,6 +102,7 @@
     },
     {
       "id": "myspace",
+      "company": "Myspace",
       "name_th": "Myspace: โซเชียลอันดับ 1 ที่แพ้ Facebook",
       "name_en": "Myspace: the number one social network that lost to Facebook",
       "chart": null,
@@ -109,6 +116,7 @@
     },
     {
       "id": "general-electric",
+      "company": "General Electric",
       "name_th": "GE: จากบริษัทมูลค่าสูงสุดในโลก สู่การแยกเป็น 3 บริษัท",
       "name_en": "General Electric: from the world's most valuable company to a break-up",
       "chart": {"symbol": "GE", "start": "2016-06-01", "end": "2018-12-31",
@@ -125,6 +133,7 @@
     },
     {
       "id": "boeing-737-max",
+      "company": "Boeing",
       "name_th": "Boeing 737 MAX: วิกฤตความเชื่อมั่นของยักษ์การบิน",
       "name_en": "Boeing and the 737 MAX crisis",
       "chart": {"symbol": "BA", "start": "2019-01-01", "end": "2020-12-31",
@@ -141,6 +150,7 @@
     },
     {
       "id": "netflix",
+      "company": "Netflix",
       "name_th": "Netflix: จากส่ง DVD ทางไปรษณีย์ สู่ยักษ์สตรีมมิ่ง",
       "name_en": "Netflix: from DVDs by mail to streaming giant",
       "chart": {"symbol": "NFLX", "start": "2011-06-01", "end": "2012-12-31",
@@ -157,6 +167,7 @@
     },
     {
       "id": "toys-r-us",
+      "company": "Toys \"R\" Us",
       "name_th": "Toys \"R\" Us: ร้านของเล่น กับภาระหนี้ที่หนักเกินไป",
       "name_en": "Toys \"R\" Us: the toy store sunk by debt",
       "chart": null,
@@ -170,6 +181,7 @@
     },
     {
       "id": "meta-2022",
+      "company": "Meta",
       "name_th": "Meta 2022: เดิมพัน Metaverse ที่ทำหุ้นหายไป 3 ใน 4",
       "name_en": "Meta's 2022 metaverse bet and its comeback",
       "chart": {"symbol": "META", "start": "2021-08-01", "end": "2023-03-31",
@@ -185,6 +197,7 @@
     },
     {
       "id": "blackberry",
+      "company": "BlackBerry",
       "name_th": "BlackBerry: มือถือของนักธุรกิจที่แพ้จอสัมผัส",
       "name_en": "BlackBerry: the business phone that lost to the touch screen",
       "chart": {"symbol": "BB", "start": "2008-01-01", "end": "2013-12-31",
@@ -200,6 +213,7 @@
     },
     {
       "id": "amazon-dotcom",
+      "company": "Amazon",
       "name_th": "Amazon: หุ้นร่วง 90% แล้วกลับมาเป็นยักษ์",
       "name_en": "Amazon: surviving a 90% share price fall after the dot-com bubble",
       "chart": {"symbol": "AMZN", "start": "1999-09-01", "end": "2002-06-30",
@@ -215,6 +229,7 @@
     },
     {
       "id": "wework",
+      "company": "WeWork",
       "name_th": "WeWork: เกิดอะไรขึ้นกับสตาร์ทอัพ 47,000 ล้านดอลลาร์",
       "name_en": "WeWork: from a 47 billion dollar valuation to bankruptcy",
       "chart": null,
@@ -229,6 +244,7 @@
     },
     {
       "id": "sears",
+      "company": "Sears",
       "name_th": "Sears: ห้างที่ใหญ่ที่สุดในอเมริกา ที่ตามโลกไม่ทัน",
       "name_en": "Sears: the largest retailer in America that went bankrupt",
       "chart": null,
@@ -242,6 +258,7 @@
     },
     {
       "id": "theranos",
+      "company": "Theranos",
       "name_th": "Theranos: สตาร์ทอัพตรวจเลือดหยดเดียวที่เป็นเรื่องโกหก",
       "name_en": "Theranos: the blood test start-up built on a lie",
       "chart": null,
@@ -256,6 +273,7 @@
     },
     {
       "id": "intel",
+      "company": "Intel",
       "name_th": "Intel: ยักษ์ชิปที่ตกขบวน",
       "name_en": "Intel: the chip giant that fell behind",
       "chart": {"symbol": "INTC", "start": "2023-10-01", "end": "2024-12-31",
@@ -271,6 +289,7 @@
     },
     {
       "id": "yahoo",
+      "company": "Yahoo",
       "name_th": "Yahoo: เจ้าแห่งอินเทอร์เน็ตที่พลาดทุกโอกาส",
       "name_en": "Yahoo: the internet king that missed its chances",
       "chart": null,
@@ -285,6 +304,7 @@
     },
     {
       "id": "lego",
+      "company": "LEGO",
       "name_th": "LEGO: จากวิกฤตครั้งใหญ่ สู่ผู้ผลิตของเล่นอันดับ 1",
       "name_en": "LEGO: from near bankruptcy to the world's biggest toy maker",
       "chart": null,
@@ -300,6 +320,7 @@
     },
     {
       "id": "luckin-coffee",
+      "company": "Luckin Coffee",
       "name_th": "Luckin Coffee: จากเรื่องอื้อฉาวยอดขาย สู่การแซง Starbucks",
       "name_en": "Luckin Coffee: fake sales, a collapse and a comeback",
       "chart": {"symbol": "LKNCY", "start": "2019-10-01", "end": "2020-12-31",
@@ -314,6 +335,7 @@
     },
     {
       "id": "pan-am",
+      "company": "Pan Am",
       "name_th": "Pan Am: สายการบินในตำนานที่หายไป",
       "name_en": "Pan Am: the legendary airline that disappeared",
       "chart": null,
@@ -328,6 +350,7 @@
     },
     {
       "id": "peloton",
+      "company": "Peloton",
       "name_th": "Peloton: หุ้นดาวรุ่งยุคโควิดที่ร่วง 95%",
       "name_en": "Peloton: the pandemic star whose shares fell 95%",
       "chart": {"symbol": "PTON", "start": "2020-10-01", "end": "2022-12-31",
@@ -342,6 +365,7 @@
     },
     {
       "id": "toshiba",
+      "company": "Toshiba",
       "name_th": "Toshiba: ตำนานญี่ปุ่น กับบทเรียนเรื่องบัญชีและนิวเคลียร์",
       "name_en": "Toshiba: accounting scandal, a nuclear disaster and a break-up",
       "chart": null,
@@ -355,6 +379,7 @@
     },
     {
       "id": "polaroid",
+      "company": "Polaroid",
       "name_th": "Polaroid: ราชากล้องโพลารอยด์ กับขาลงถึง 2 ครั้ง",
       "name_en": "Polaroid: the instant camera king that went bankrupt twice",
       "chart": null,
