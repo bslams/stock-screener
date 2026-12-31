@@ -178,11 +178,28 @@ def build_slides(parts: Dict) -> List[Dict]:
 
 # ---------- the voice ----------
 
+# how every voice says these, letter by letter with a space between (the audio only: slides, subtitles and
+# captions keep the usual spelling). Longer names first.
+_SAY_AS = [(re.compile(rx, re.I), said) for rx, said in (
+    (r"(?<![A-Za-z])Thai\s?ESGX(?![A-Za-z])", "ไทย อี เอส จี เอ็กซ์"),
+    (r"(?<![A-Za-z])Thai\s?ESG(?![A-Za-z])", "ไทย อี เอส จี"),
+    (r"(?<![A-Za-z])SSF(?![A-Za-z])", "เอส เอส เอฟ"),
+    (r"(?<![A-Za-z])RMF(?![A-Za-z])", "อาร์ เอ็ม เอฟ"),
+    (r"(?<![A-Za-z])VDO(?![A-Za-z])|วิดีโอ|วีดีโอ", "หวิ ดี โอ"))]
+
+
+def say_as(text: str) -> str:
+    """The text as the voice should read it (_SAY_AS)."""
+    for rx, said in _SAY_AS:
+        text = rx.sub(said, text)
+    return text
+
+
 def _tts_one(key: str, text: str, models: List[str]) -> Tuple[Optional[np.ndarray], Optional[str]]:
     """(16-bit samples at 24 kHz, model) of Gemini reading the text, or (None, None).
     A busy model (429 / 5xx) or a timed-out request gets one retry after a short wait,
     then the next model."""
-    body = {"contents": [{"parts": [{"text": text}]}],
+    body = {"contents": [{"parts": [{"text": say_as(text)}]}],
             "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                 "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": TTS_VOICE}}}}}
     for model in [m for m in models if m not in _SPENT]:

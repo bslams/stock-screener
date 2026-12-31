@@ -45,6 +45,11 @@ advice, no single stocks or funds. Without Gemini nothing is posted.
 Memory (Upstash Redis, concept_post:posted): the concepts posted, with the day. Without Redis nothing is
 remembered: the 12-week rule can't apply, so a dry run works but the week's pick may repeat.
 
+A concept about rules, not markets (concepts.json "rules": the tax-saving funds), shows no market numbers. The
+post, its card and both videos show every condition of the table word for word, written by the code; the AI only
+explains around them. After the table's "valid_until" the concept isn't posted until someone checks the rules
+again: tax rules change by the year, and an old limit must never go out as today's.
+
 The series line "📘 <CONCEPT_SERIES>" (no date) is the post's first line; a post with it made on the same
 Thai day is a repeat (--force posts a second one that day).
 """
@@ -107,6 +112,10 @@ _REL_WEEKS = 52
 _TH_FOLLOW = "ติดตามเพจไว้ ทุกสัปดาห์เราอธิบายกลไกการลงทุนหนึ่งเรื่องด้วยตัวเลขจริง"
 _TH_MORE = "กลไกการทำงาน ข้อมูลตลาดล่าสุด และนัยต่อนักลงทุนไทย อยู่ในเธรดด้านล่าง"
 _TH_SRC = "ข้อมูลตลาด Yahoo Finance"                       # "market data: Yahoo Finance"
+# a concept about rules (concepts.json "rules")
+_TH_RULE = "\U0001f4cb"                                    # clipboard: a fund's conditions
+_TH_MORE_RULES = "เงื่อนไขครบทุกข้อของแต่ละกองทุน อยู่ในเธรดด้านล่าง"   # "every condition of each fund, in the thread below"
+_TH_WORKED_RULES = "\U0001f4ca ตัวอย่างให้เห็นภาพ"            # "an example to picture it"
 _TH_EARNINGS = "ฤดูประกาศงบ: บริษัทใน S&P 500 จำนวน {} แห่งประกาศงบใน {} วันข้างหน้า"
 _TH_NEWS = "ข่าวเรื่อง \"{}\" จาก {} สำนักข่าวในช่วง 3 วัน"
 
@@ -123,7 +132,7 @@ WHAT TO EXPLAIN: {about}
 WHY THIS WEEK: {why}
 DATA (this week's real numbers, background):
 {data}
-{relations}{compare}Return JSON only:
+{relations}{compare}{rules}Return JSON only:
 {{"headline": "a Thai headline of at most 90 characters that states this week's finding (with its key number
                when there is a COMPARISON) and makes the reader want to understand the concept",
   "what": "3-4 Thai sentences: what it is, defined precisely in plain words (with its formula, if it has one),
@@ -174,6 +183,25 @@ _RELATIONS_BLOCK = """RELATIONS (worked out by the code from Yahoo Finance histo
 its 10-year range, and how closely two markets moved together week by week over the last year; tendencies only):
 {}
 """
+# a concept about rules: the code shows every condition itself; the AI explains around them
+_RULES_BLOCK = """RULES (checked by hand, in force now; the post lists every one of them itself, word for word, right
+after "what", so never list them all again):
+{}
+This concept is about RULES, not about markets. This changes the fields below:
+- never mention a market, an index (SET, S&P 500), its level, the baht, interest rates or "this week's numbers";
+- "headline": says that the post gives every condition of the funds, with the most a year allows;
+- "what": what these funds are for, how the deduction works in general, who sets the rules;
+- "how": why the rules are made this way and how they work together (the shared limit of the retirement group and
+  the separate one, the holding counted from the first purchase or from each purchase, what returning the tax means);
+- "example": walks through the made-up example of RULES and its result, step by step;
+- "misread": a common misunderstanding of these conditions;
+- "for_us": what a taxpayer has to check by themselves (income, the room left under the limits, age, how long the
+  money can stay), without advice;
+- "watch": the points to be careful about in the conditions (dates, continuity, rules that may change);
+- "card" and "question" are about the conditions too.
+Never contradict RULES, never add a condition that isn't in them, and keep each fund's own exceptions (RMF held 5 years
+but sold before the age of 55 keeps its gain tax-free: never say that every early sale has its gain taxed). Numbers: only those of RULES, copied exactly.
+"""
 _SIGNIFY = ("Then interpret, as an analyst, what the numbers signify (don't recite every number: pick the 2 or 3 "
             "that carry the story): how significant a level is (its place in the 10-year range of RELATIONS); "
             "whether the markets moved this week in line with or against their usual relation and what that may "
@@ -209,6 +237,33 @@ def load() -> Tuple[List[Dict], Dict]:
         seen.add(c["id"])
         out.append(c)
     return out, raw.get("_settings") or {}
+
+
+def expired(c: Dict, day: date) -> bool:
+    """The concept has a table of rules that nobody has checked for this day (past its "valid_until")."""
+    r = c.get("rules")
+    return bool(r) and day > date.fromisoformat(r["valid_until"])
+
+
+def rule_sections(rules: Dict) -> List[Dict]:
+    """The tables of a rules concept: each fund's, then the one for all of them together."""
+    return (rules.get("items") or []) + ([rules["total"]] if rules.get("total") else [])
+
+
+def rule_lines(section: Dict) -> List[str]:
+    """A table's conditions, one line each: "การถือครอง: ครบ 5 ปี ..."."""
+    return ["{}: {}".format(a, b) for a, b in section["rows"]]
+
+
+def rule_head(section: Dict) -> str:
+    """"RMF กองทุนรวมเพื่อการเลี้ยงชีพ (ซื้อในปี 2569 ใช้ลดหย่อนได้)"."""
+    return "{} {}{}".format(section["name"], section["full"],
+                            " ({})".format(section["status"]) if section.get("status") else "")
+
+
+def rules_text(rules: Dict) -> str:
+    """Every condition, as the AI reads them."""
+    return "\n".join("\n".join([rule_head(s)] + ["- " + x for x in rule_lines(s)]) for s in rule_sections(rules))
 
 
 # --- what happened this week ---------------------------------------------------------------
@@ -562,22 +617,23 @@ def ask_ai(c: Dict, why: List[str], th: List[str], en: List[str], cmp: Optional[
     if not key:
         print("[{}] GEMINI_API_KEY not set".format(WHO))
         return None
+    rules = rules_text(c["rules"]) if c.get("rules") else ""
     cmp_th, cmp_en = (cmp or {}).get("th") or [], (cmp or {}).get("en") or []
     rel_th, rel_en = rel or ([], [])
     why_text = "; ".join(why) or "(a concept of the regular rotation)"
     # the numbers of `about` are fixed facts of the definition (the VIX's 30 days, the PMI's 50): without them
     # every definition that names one was dropped, and the post with it (the VIX concept, 11 Dec 2026)
-    allowed = hv._numbers(" ".join(th + en + cmp_th + cmp_en + rel_th + rel_en + why + [c["about"]]))
+    allowed = hv._numbers(" ".join(th + en + cmp_th + cmp_en + rel_th + rel_en + why + [c["about"], rules]))
     block = _COMPARE_BLOCK.format("\n".join("- " + x for x in cmp_th),
                                   "\n".join("- " + x for x in cmp_en)) if cmp_th else ""
     rel_block = _RELATIONS_BLOCK.format("\n".join("- " + x for x in rel_en)) if rel_en else ""
     prompt = CONCEPT_PROMPT.format(en=c["en"], th=c["th"], about=c["about"], why=why_text,
                                    data="\n".join("- " + x for x in en) or "(none)", compare=block,
-                                   relations=rel_block,
+                                   relations=rel_block, rules=_RULES_BLOCK.format(rules) if rules else "",
                                    example=_EXAMPLE_COMPARE if cmp_th else _EXAMPLE_PLAIN,
                                    how=_HOW_COMPARE if cmp_th else _HOW_PLAIN)
     # with no data, the worked example may use round numbers of its own; the comparison may be told per 100
-    loose = allowed | ({"100", "1000", "10", "1", "5", "50", "20", "2", "3"} if not (en or cmp_th) else set()) | (
+    loose = allowed | ({"100", "1000", "10", "1", "5", "50", "20", "2", "3"} if not (en or cmp_th or rules) else set()) | (
         {"100"} if cmp_th else set())
     best = None
     for attempt in (1, 2):
@@ -625,22 +681,27 @@ def build_post(c: Dict, why: List[str], th: List[str], got: Dict, day: date, liv
     line, bullets = series_line(), lambda xs: ["• " + x for x in xs]  # noqa: E731
     name = "\U0001f4da {} ({})".format(c["th"], c["en"])
     head = [got["headline"], name] + (["{}: {}".format(_TH_WHY, why[0])] if why else [])
-    parts = [[_TH_WHAT, got["what"]], [_TH_HOW] + bullets(got["how"])]
+    rules = c.get("rules")
+    # a rules concept: every condition, from the table, right after what the funds are
+    parts = [[_TH_WHAT, got["what"]]] + [["{} {}".format(_TH_RULE, rule_head(s))] + bullets(rule_lines(s))
+                                         for s in (rule_sections(rules) if rules else [])]
+    parts.append([_TH_HOW] + bullets(got["how"]))
     example = [got["example"]] if got.get("example") else []
     if rel:   # the numbers, then how they relate and the reading
         if th:
             parts.append([_TH_DATA if live else _TH_WORKED] + bullets(th))
         parts.append([_TH_READ] + bullets(rel) + example)
     elif th or example:
-        parts.append([_TH_DATA if live else _TH_WORKED] + bullets(th) + example)
+        parts.append([_TH_WORKED_RULES if rules else _TH_DATA if live else _TH_WORKED] + bullets(th) + example)
     if got.get("misread"):
         parts.append([_TH_MISREAD, got["misread"]])
     if got.get("for_us"):
         parts.append([_TH_FOR_US, got["for_us"]])
     if got.get("watch"):
         parts.append([_TH_WATCH] + bullets(got["watch"]))
-    src = "{}: {} ({})".format(ai._TH_SOURCES, _TH_SRC, ai.th_date(day))
-    end = [_TH_FOLLOW, "⚠️ " + op._TH_DISCLAIMER] + ([src] if live else [])
+    src = "{}: {} ({})".format(ai._TH_SOURCES, *((rules["source"], rules["title"]) if rules
+                                                else (_TH_SRC, ai.th_date(day))))
+    end = [_TH_FOLLOW, "⚠️ " + op._TH_DISCLAIMER] + ([src] if live or rules else [])
     tags = ht.pick(config.CONCEPT_TAGS, got.get("hashtags"), got.get("hashtags_en"))
 
     fb = [line, ai._SEP] + head
@@ -653,7 +714,8 @@ def build_post(c: Dict, why: List[str], th: List[str], got: Dict, day: date, liv
         fb += [ai._SEP, " ".join(tags)]
 
     topic = ai.topic_tag(config.CONCEPT_THREADS_TOPIC)
-    main = ai._cut("\n".join([line, ""] + head + ["", "\U0001f447 " + _TH_MORE] + ht.lead(got.get("hashtags"), topic, tags)),
+    main = ai._cut("\n".join([line, ""] + head + ["", "\U0001f447 " + (_TH_MORE_RULES if rules else _TH_MORE)]
+                             + ht.lead(got.get("hashtags"), topic, tags)),
                    ai._THREADS_MAX)
     blocks = hv._fill([x for p in parts for x in p])
     last = "\n".join((["\U0001f4ac " + got["question"], ""] if got.get("question") else []) + end)
@@ -677,7 +739,7 @@ def save_parts(path: str, day: date, c: Dict, why: List[str], th: List[str], got
     short = got.get("short") or {}   # the video is under 60 seconds: the condensed wording where the AI gave it
     parts = {"day": day.isoformat(), "model": got.get("model"),
              "concept": {k: c.get(k, "") for k in ("id", "th", "en", "about")}, "why": why[:1], "data": th,
-             "compare": cmp, "relations": rel or [],
+             "compare": cmp, "relations": rel or [], "rules": c.get("rules"),
              "full": {k: got.get(k) or ([] if k in ("how", "watch") else "")
                       for k in ("headline", "what", "how", "example", "misread", "for_us", "watch", "question")},
              **{k: short.get(k) or got.get(k) or ("" if k not in ("how", "card", "hashtags", "hashtags_en") else [])
@@ -730,6 +792,13 @@ def main(argv=None) -> int:
         if not rows:
             print("[{}] no concept {!r} in {}".format(WHO, args.concept, config.CONCEPTS_JSON.name))
             return 1
+    for r in rows:
+        if expired(r["c"], day):
+            print("[{}] {}: its rules were checked up to {} only; not posted until {} has the new ones".format(
+                WHO, r["c"]["id"], r["c"]["rules"]["valid_until"], config.CONCEPTS_JSON.name))
+    rows = [r for r in rows if not expired(r["c"], day)]
+    if not rows:
+        return 1
     r = rows[0]
     c, why = r["c"], r["why"]
     print("[{}] concept: {} (score {}{}){}".format(WHO, c["id"], r["score"], ", resting" if r["rest"] else "",
@@ -743,6 +812,8 @@ def main(argv=None) -> int:
     if not got:
         print("[{}] the AI gave no usable explanation; nothing posted".format(WHO))
         return 1
+    if c.get("rules"):   # the image's lines and the captions': the table's own
+        got["card"] = list(c["rules"]["card"])
     post = build_post(c, why, th, got, day, live=bool(th) and (not cmp or cmp["live"]), rel=rel[0])
     print("[{}] written by {}".format(WHO, post["model"]))
     if args.save_parts:

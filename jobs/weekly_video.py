@@ -464,14 +464,14 @@ def build_scenes(raw: Dict, f: Dict) -> List[Dict]:
 def fit_length(scenes: List[Dict], lo: int = 0, hi: int = 0) -> float:
     """At most `hi` seconds (default WEEKLY_VIDEO_MAX_SECONDS): the last scene of the
     chapter with the most scenes is left out until it fits (a chapter keeps its first
-    scene). The length; raises when it is under `lo` (default WEEKLY_VIDEO_MIN_SECONDS:
+    scene; one with "keep" is never left out). The length; raises when it is under `lo` (default WEEKLY_VIDEO_MIN_SECONDS:
     a thin script, no video this run)."""
     lo, hi = lo or config.WEEKLY_VIDEO_MIN_SECONDS, hi or config.WEEKLY_VIDEO_MAX_SECONDS
     total = sv.timeline(scenes)
     while total > hi:
         count: Dict[int, List[int]] = {}
         for i, s in enumerate(scenes):
-            if s["type"] == "say":
+            if s["type"] == "say" and not s.get("keep"):
                 count.setdefault(s["chapter"], []).append(i)
         many = [v for v in count.values() if len(v) > 1]
         if not many:

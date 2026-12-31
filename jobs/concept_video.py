@@ -14,6 +14,8 @@ model, then the next model):
      right after slide 2;
   5. what it means for Thai investors;
   6. the closing line (follow the Page, not investment advice), then the logo card.
+For a concept about rules (concepts.json "rules": the tax-saving funds): the title, one slide per fund with every
+condition of its table, one for the limits of all of them together, the closing line; the table's own words.
 The spoken texts are the post's own (each number checked against the data when the post was written), so the
 video makes no AI text request. When the video would be longer than a Facebook Story allows (60 s), slides are
 left out: what it means for Thai investors, then how it works.
@@ -62,6 +64,9 @@ _TH_SRC = "ข้อมูลตลาด Yahoo Finance"
 # not investment advice."
 _TH_END_SAY = ("ติดตามเพจลงทุนยังไงไว้ อธิบายกลไกการลงทุนทุกสัปดาห์ ด้วยตัวเลขจริง "
                "ข้อมูลนี้ไม่ใช่คำแนะนำการลงทุนครับ")
+# the same for a concept about rules: "the rules may change every year; check with the Revenue Department ..."
+_TH_END_RULES = ("เกณฑ์อาจเปลี่ยนได้ทุกปี ตรวจสอบกับกรมสรรพากรก่อนใช้สิทธิ ติดตามเพจลงทุนยังไงไว้ "
+                 "ข้อมูลนี้ไม่ใช่คำแนะนำการลงทุนครับ")
 _DROP = ["for_us", "how"]   # left out in this order when the video is too long
 MAX_LETTERS = 1150
 _MAX_HOW, _MAX_DATA = 3, 4
@@ -74,6 +79,12 @@ def _spoken(s: str) -> str:
                        ("≈", " ประมาณ "), ("^", " ยกกำลัง "), ("→", " เป็น ")):
         s = s.replace(sign, word)
     return hvv._spoken(s)
+
+
+def source(parts: Dict) -> str:
+    """Where the video's facts are from: the rules' own source, else the market data's."""
+    r = parts.get("rules")
+    return "{} ({})".format(r["source"], r["title"]) if r else _TH_SRC
 
 
 def _box(line: str):
@@ -96,6 +107,13 @@ def script(parts: Dict) -> List[Dict]:
     slides = [{"kind": "title", "why": why,
                "say": " ".join(x for x in (clean(c["th"]), clean(parts["headline"]),
                                            "{} {}".format(_TH_WHY, why) if why else "") if x)}]
+    if parts.get("rules"):   # the conditions are the point: every one of them, none left out for time
+        slides += [{"kind": "rules", "section": s, "say": clean(s["say"])}
+                   for s in cp.rule_sections(parts["rules"])]
+        slides[0]["say"] = "{} {}".format(clean(c["th"]), clean(parts["headline"]))   # the reason only on screen
+        for s in slides:
+            s["say"] = _spoken(s["say"])
+        return slides + [{"kind": "end", "say": _TH_END_RULES}]
     if parts.get("what"):
         slides.append({"kind": "what", "say": clean(parts["what"])})
     how = [clean(x) for x in parts.get("how") or [] if clean(x)][:_MAX_HOW]
@@ -143,6 +161,19 @@ _CSS = """
 .bx b{display:block;font-size:52px;color:#ffd43b;line-height:1.2;margin-top:4px}
 .bx small{display:block;font-size:27px;color:#9fb4e6;margin-top:4px}
 .ex{margin-top:26px;font-size:VAR_EX;line-height:1.45;color:#e8eeff}
+.rw .pill{display:inline-block}
+.rn{margin-top:14px;font-size:74px;font-weight:700;color:#ffd43b;line-height:1.15}
+.rf{font-size:36px;color:#c6d3f5;line-height:1.35}
+.rs{margin-top:16px;align-self:flex-start;display:inline-block;background:rgba(255,212,59,.14);
+  border:2px solid rgba(255,212,59,.55);border-radius:18px;padding:8px 22px;font-size:31px;font-weight:600}
+.rr{margin-top:16px;background:rgba(255,255,255,.07);border-left:8px solid #ffd43b;border-radius:16px;
+  padding:14px 26px}
+.rr span{display:block;font-size:28px;color:#ffd43b;font-weight:600;line-height:1.35}
+.rr b{display:block;font-size:34px;font-weight:600;line-height:1.38}
+.tight .rn{margin-top:14px;font-size:64px}
+.tight .rr{margin-top:11px;padding:10px 24px}
+.tight .rr span{font-size:25px}
+.tight .rr b{font-size:31px;line-height:1.34}
 .end{font-size:56px;font-weight:700;line-height:1.3}
 .fx{margin-top:34px;background:rgba(255,255,255,.07);border-radius:22px;padding:22px 30px;font-size:32px;
   color:#c6d3f5;line-height:1.4}
@@ -222,9 +253,16 @@ def _page(slide: Dict, parts: Dict, i: int, n: int) -> str:
             e(a), e(b), "<small>{}</small>".format(e(x)) if x else "") for a, b, x in slide["boxes"])
         body = '<div class="pill">{}</div>{}{}'.format(
             _TH_HEAD["data"], boxes, '<div class="ex">{}</div>'.format(e(slide["show"])) if slide.get("show") else "")
+    elif slide["kind"] == "rules":
+        s = slide["section"]
+        body = ('<div class="{}"><div class="pill">{}</div><div class="rn">{}</div><div class="rf">{}</div>'
+                '{}{}</div>').format(
+            "rw tight" if len(s["rows"]) > 6 else "rw", e(parts["rules"]["title"]), e(s["name"]), e(s["full"]),
+            '<div class="rs">{}</div>'.format(e(s["status"])) if s.get("status") else "",
+            "".join('<div class="rr"><span>{}</span><b>{}</b></div>'.format(e(a), e(b)) for a, b in s["rows"]))
     elif slide["kind"] == "end":
         body = '<div class="end">{}</div><div class="small">{}<br>{}</div>'.format(
-            e(_TH_FOLLOW_SUB), e(_TH_DISCLAIMER), e("{}: {}".format(ai._TH_SOURCES, _TH_SRC)))
+            e(_TH_FOLLOW_SUB), e(_TH_DISCLAIMER), e("{}: {}".format(ai._TH_SOURCES, source(parts))))
     else:   # what / for_us: the post's own wording
         body = '<div class="pill">{}</div><div class="txt">{}</div>'.format(
             _TH_HEAD[slide["kind"]], e(slide.get("show") or slide["say"]))

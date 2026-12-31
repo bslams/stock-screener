@@ -392,6 +392,15 @@ week's real numbers.
   - whether this week followed or broke that pattern.
 
   The AI then interprets them, as tendencies and never as causes.
+- **A concept about rules** (`"rules"` in `jobs/concepts.json`: the tax-saving funds RMF, ThaiESG, SSF)
+  shows no market numbers. Instead:
+  - Every condition is in a table written and checked by hand: the most each fund allows, buying,
+    holding, selling early, the limits together, an example.
+  - The code puts the whole table, word for word, in the post, the short video (one slide per fund)
+    and the long video (its own chapter). The AI only explains around it.
+  - `valid_until` is the last day the rules were checked for. After it the concept isn't posted, on
+    demand either, until someone checks the new rules and updates the table (`title`, `rows`, `say`,
+    `scenes`, `card`, `key`) and that date. The current table is for tax year 2569 (until 31 Dec 2026).
 - **Video:** uses a condensed version of each part, so it stays under 60 seconds.
 - **Long video (📺)**, right after the short one in the same workflow (`jobs/concept_long_video.py`):
   "อธิบายกลไกการลงทุน ฉบับเต็ม", a 5–10 minute explainer (1920×1080) on YouTube (Videos tab, category

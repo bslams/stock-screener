@@ -710,7 +710,7 @@ _RESPELL = {
 def _for_voice(text: str) -> str:
     for word, said in _RESPELL.items():
         text = text.replace(word, said)
-    return text
+    return mv.say_as(text)
 
 
 def voice(scenes: List[Dict], folder: Path, rate: Optional[str] = None, again: bool = False) -> None:

@@ -13,6 +13,9 @@ reached; a rerun posts only where it isn't up yet.
 The chapters:
   - this week's finding and why the concept is timely (the first seconds: no greeting);
   - what it is;
+  - for a concept about rules (concepts.json "rules": the tax-saving funds): every condition of each fund, read
+    out by the code from the table (the conditions being read highlighted), never written or left out by the AI;
+    no market numbers;
   - how it works, step by step (the post's steps on screen, the one being explained highlighted);
   - a worked example with made-up round numbers ("ตัวอย่างสมมติ"), when it helps;
   - this week's real numbers (the post's data or comparison, the lines being read highlighted);
@@ -45,7 +48,7 @@ from typing import Dict, List, Optional, Tuple
 import requests
 
 from . import ai_news as ai, config, fb_post as fbp, market_video as mv, redis_store
-from . import concept_video as cv, proof_long_video as pl, story_video as sv, video_post as vp
+from . import concept_post as cp, concept_video as cv, proof_long_video as pl, story_video as sv, video_post as vp
 from . import weekly_video as wv, youtube_post as yt
 
 WHO = "concept_long_video"
@@ -60,6 +63,7 @@ _EDUCATION = "27"                                     # YouTube category: Educat
 SECTIONS = [
     ("open", "แนวคิดประจำสัปดาห์"),                       # "the concept of the week"
     ("what", "นิยามและสาระสำคัญ"),                        # "definition and essentials"
+    ("rules", "เงื่อนไขของแต่ละกองทุน"),                    # "each fund's conditions" (a rules concept only)
     ("how", "กลไกการทำงาน"),                              # "how it works"
     ("example", "ตัวอย่างให้เห็นภาพ"),                      # "an example to picture it"
     ("data", "ตัวเลขจริงสัปดาห์นี้"),                        # "this week's real numbers"
@@ -81,6 +85,8 @@ _TH_TEASER_SAY = "กลไกเต็ม ๆ พร้อมตัวเลข
 _TH_END_SAY = ("ทั้งหมดนี้คือคำอธิบายกลไกการลงทุนประจำสัปดาห์ ข้อมูลนี้เพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน "
                "ถ้าชอบคลิปแบบนี้ กดติดตามช่องลงทุนยังไงไว้ได้เลยครับ แล้วพบกันใหม่สัปดาห์หน้าครับ")
 _TH_INSIDE = "นิยาม · กลไก · ตัวอย่าง · ตัวเลขจริง · นัยต่อนักลงทุนไทย"   # what is in the video
+_TH_INSIDE_RULES = "วงเงินสูงสุด · การซื้อ · การถือครอง · ขายก่อนกำหนด · ตัวอย่าง"   # the same, for a rules concept
+_RULES_AI_LETTERS = 3000   # a rules concept: the AI's part of the narration (the table is read out besides)
 # a real market in the worked example: then its numbers must be real ones
 _REAL_NAME = re.compile(r"S&P|SET|Nasdaq|Dow|Nikkei|Fed|ธปท|ดอลลาร์|บาท/ดอลลาร์|ทองคำ|บิตคอยน์|Bitcoin", re.I)
 
@@ -97,6 +103,8 @@ def facts_text(p: Dict) -> str:
     out = ["CONCEPT: {} ({})".format(c["en"], c["th"])]
     if c.get("about"):
         out.append("WHAT TO EXPLAIN: " + c["about"])
+    if p.get("rules"):
+        out += ["", "RULES (checked by hand, in force now):", cp.rules_text(p["rules"]), ""]
     out.append("WHY THIS WEEK: " + ((p.get("why") or [""])[0] or "(a concept of the regular rotation)"))
     data = p.get("data") or []
     if data:
@@ -174,8 +182,28 @@ Rules:
   markdown. Plain standard Thai; check the spelling of every word."""
 
 
+# after PROMPT, for a concept about rules
+RULES_PROMPT = """
+
+This concept is about RULES, not about markets. This comes before everything above:
+- The video itself has a chapter right after "what" that reads out every condition of RULES, fund by fund. Never list
+  the conditions again; refer to them and explain them. In "what", say what these funds are for and how a deduction
+  works, and lead into the conditions.
+- Never mention a market, an index (SET, S&P 500), its level, the baht, interest rates or this week's numbers.
+- open: the most a year allows and that each fund has its own conditions; then what the video explains.
+- how: why the conditions are made this way and how they work together, one scene per step of the post's "how".
+- example: an empty object (the chapter of the conditions has its own, checked by hand). No worked example or
+  arithmetic of your own in any other scene either. data and relations: empty lists.
+- misread: a common misunderstanding of these conditions. for_us: what a taxpayer has to check by themselves, without
+  advice. watch: dates, continuity, rules that may change.
+- Never contradict RULES, never add a condition that isn't in them, keep each fund's own exceptions (RMF held 5 years
+  but sold before the age of 55 keeps its gain tax-free: never say that every early sale has its gain taxed), never say when or whether new rules come.
+- title and thumb: about the conditions and limits of the funds."""
+
+
 def write_script(p: Dict, letters: int) -> Optional[Dict]:
-    raw, model = sv._gemini(PROMPT.format(letters=letters, facts=facts_text(p)))
+    raw, model = sv._gemini(PROMPT.format(letters=min(letters, _RULES_AI_LETTERS) if p.get("rules") else letters,
+                                          facts=facts_text(p)) + (RULES_PROMPT if p.get("rules") else ""))
     if not isinstance(raw, dict):
         return None
     raw["model"] = model
@@ -293,10 +321,15 @@ def build_scenes(raw: Dict, p: Dict) -> List[Dict]:
             slide = text_slide(heading, f.get("what") or p.get("what") or "")
             for say in pl._list(raw.get("what"))[:2]:
                 add(ci, say, slide)
+        elif key == "rules" and p.get("rules"):   # the table's own words: no AI, no check, none left out for time
+            for s in cp.rule_sections(p["rules"]):
+                for x in s["scenes"]:
+                    scenes.append({"type": "say", "chapter": ci, "heading": heading, "say": x["say"], "keep": True,
+                                   "slide": pl.list_slide(cp.rule_head(s), cp.rule_lines(s), x["rows"])})
         elif key == "how" and how:
             for x in [x for x in pl._list(raw.get("how")) if isinstance(x, dict)][:5]:
                 add(ci, x.get("say"), pl.list_slide(heading, numbered(how), pl._rows(x.get("step"), len(how))))
-        elif key == "example":
+        elif key == "example" and not p.get("rules"):   # the table has its own; the AI's got a limit wrong (Dec 2026)
             ex = raw.get("example") if isinstance(raw.get("example"), dict) else {}
             lines = [_check_example(x, allowed) for x in pl._list(ex.get("lines")) if isinstance(x, str)]
             lines = [x for x in lines if x][:5]
@@ -378,17 +411,24 @@ def description(raw: Dict, scenes: List[Dict], p: Dict, tags: List[str], questio
              wv._TH_CONTENTS]
     lines += ["{} {}".format(sv._stamp(t), h) for t, h in sv.chapters(scenes)]
     lines += [""] + (["\U0001f4ac " + question, ""] if question else [])
-    if p.get("data"):
-        lines.append("{}: {}".format(wv._TH_SOURCES, cv._TH_SRC))
+    if p.get("rules"):   # the conditions in short, for whoever only reads
+        lines += ["\U0001f4cb " + p["rules"]["title"]] + ["• " + x for x in p["rules"]["card"]] + [""]
+    if p.get("data") or p.get("rules"):
+        lines.append("{}: {}".format(wv._TH_SOURCES, cv.source(p)))
     lines += ["⚠️ " + cv._TH_DISCLAIMER, sv.hashtags(tags)]
     return "\n".join(lines)
+
+
+def inside(p: Dict) -> str:
+    """What is in the video, in a line."""
+    return _TH_INSIDE_RULES if p.get("rules") else _TH_INSIDE
 
 
 def threads_text(got: Dict, p: Dict, link: str) -> str:
     """One Threads post pointing to the full video (max 500 characters; the link and date line stay whole)."""
     watch = "▶️ {} {}".format(wv._TH_WATCH_FULL.format(max(1, round(got["seconds"] / 60))), link) if link else ""
     body = "\n\n".join(x for x in ("\U0001f3ac " + got["title"], got["summary"], watch,
-                                   "\U0001f4d1 " + _TH_INSIDE, date_line(p)) if x)
+                                   "\U0001f4d1 " + inside(p), date_line(p)) if x)
     topic = ai.topic_tag(config.CONCEPT_THREADS_TOPIC)
     tags = [x for x in ("#" + pl._TAG_DROP.sub("", t) for t in got["tags"][:4]) if len(x) > 1]
     keep = "\n\n".join(x for x in (watch, date_line(p)) if x)
@@ -405,7 +445,9 @@ _PCT = re.compile(r"[+-]?\d[\d,]*(?:\.\d+)?%")
 
 def key_number(p: Dict) -> Tuple[str, str]:
     """This week's key number for the thumbnail: the first percent of the data (the comparison's first step
-    when there is one) and the words before it, or ("", "")."""
+    when there is one) and the words before it, or ("", ""); a rules concept's own."""
+    if p.get("rules"):
+        return tuple(p["rules"]["key"])
     for line in p.get("data") or []:
         line = mv._plain(line)
         m = _PCT.search(line)
@@ -479,7 +521,8 @@ def make(p: Dict, out: Path, max_scenes: int = 0, teaser: bool = False) -> Optio
             short = out.with_name(out.stem + "_teaser.mp4")
             head = what_is(p["concept"]["th"])
             short_len = wv.slide_teaser(scenes, folder, short, head, _TH_TEASER_SAY, max(1, round(seconds / 60)),
-                                        _TH_INSIDE, [k for k, _ in SECTIONS].index("how"), _TALL_CSS)
+                                        inside(p), [k for k, _ in SECTIONS].index("rules" if p.get("rules") else "how"),
+                                        _TALL_CSS)
         thumbnail(raw, p, allowed, folder / "thumb.png", thumb)
     question = sv._clean(raw.get("question"))
     if question and sv.bad_numbers(question, allowed):
