@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 22:11 UTC",
+  "generated_at": "2027-01-01 22:09 UTC",
   "threshold": 70.0,
   "interval": "1wk",
   "timeframes": {
@@ -2979,8 +2979,8 @@
           "current": 17.9943,
           "avg5": 1.3703
         },
-        "next_earnings": "2027-02-10",
-        "earnings_estimate": true,
+        "next_earnings": "2027-01-28",
+        "earnings_estimate": false,
         "years": 4,
         "negative_equity": false,
         "statement_date": "2026-10-02",
@@ -20719,7 +20719,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 33.0609,
+          "current": 32.9177,
           "avg5": 32.4256
         },
         "pbv": {
@@ -21282,7 +21282,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 28.5605,
+          "current": 28.9439,
           "avg5": 39.8759
         },
         "pbv": {
@@ -25317,7 +25317,7 @@
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 27.3431,
+          "current": 27.5044,
           "avg5": 25.1055
         },
         "pbv": {
@@ -28007,62 +28007,6 @@
       }
     },
     {
-      "symbol": "TRGP",
-      "name": "Targa Resources",
-      "sector": "Energy",
-      "peak": 318.68,
-      "peak_date": "2026-12-28",
-      "current": 311.31,
-      "drawdown_pct": 2.31,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 27.5496,
-          "avg5": 23.8958
-        },
-        "pbv": {
-          "current": 17.494,
-          "avg5": 10.4995
-        },
-        "de": {
-          "current": 5.2007,
-          "avg5": 5.0753
-        },
-        "roe": {
-          "current": 64.1403,
-          "avg5": 51.816
-        },
-        "roa": {
-          "current": 8.2694,
-          "avg5": 6.5048
-        },
-        "revenue": {
-          "current": 18188900000.0,
-          "avg5": 17599975000.0
-        },
-        "net_profit": {
-          "current": 2447400000.0,
-          "avg5": 1444100000.0
-        },
-        "fcf_yield": {
-          "current": 1.3989,
-          "avg5": 3.4288
-        },
-        "next_earnings": "2027-02-18",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
       "symbol": "COR",
       "name": "Cencora",
       "sector": "Health Care",
@@ -28110,62 +28054,6 @@
         "negative_equity": false,
         "statement_date": "2026-06-30",
         "avg_period": "2022-09-30..2025-09-30",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
-      "symbol": "CSCO",
-      "name": "Cisco",
-      "sector": "Information Technology",
-      "peak": 137.38,
-      "peak_date": "2026-12-28",
-      "current": 134.31,
-      "drawdown_pct": 2.23,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 35.7207,
-          "avg5": 23.9219
-        },
-        "pbv": {
-          "current": 10.2462,
-          "avg5": 5.9283
-        },
-        "de": {
-          "current": 0.5774,
-          "avg5": 0.5144
-        },
-        "roe": {
-          "current": 28.9864,
-          "avg5": 24.8141
-        },
-        "roa": {
-          "current": 11.5551,
-          "avg5": 9.8092
-        },
-        "revenue": {
-          "current": 66959000000.0,
-          "avg5": 57695000000.0
-        },
-        "net_profit": {
-          "current": 14959000000.0,
-          "avg5": 11595000000.0
-        },
-        "fcf_yield": {
-          "current": 2.5971,
-          "avg5": 5.5366
-        },
-        "next_earnings": "2027-02-10",
-        "earnings_estimate": false,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-10-24",
-        "avg_period": "2023-07-31..2026-07-31",
         "split": null,
         "currency": "USD",
         "report_currency": "USD",
@@ -28343,62 +28231,6 @@
       }
     },
     {
-      "symbol": "PANW",
-      "name": "Palo Alto Networks",
-      "sector": "Information Technology",
-      "peak": 522.92,
-      "peak_date": "2026-12-28",
-      "current": 514.17,
-      "drawdown_pct": 1.67,
-      "dilution_date": "2026-04-30",
-      "fundamentals": {
-        "pe": {
-          "current": 902.0526,
-          "avg5": 293.5885
-        },
-        "pbv": {
-          "current": 14.6865,
-          "avg5": 20.5775
-        },
-        "de": {
-          "current": 0.0921,
-          "avg5": 0.4232
-        },
-        "roe": {
-          "current": 1.5873,
-          "avg5": 22.6567
-        },
-        "roa": {
-          "current": 0.9265,
-          "avg5": 5.3429
-        },
-        "revenue": {
-          "current": 12451000000.0,
-          "avg5": 8905175000.0
-        },
-        "net_profit": {
-          "current": 455000000.0,
-          "avg5": 1114675000.0
-        },
-        "fcf_yield": {
-          "current": 1.0138,
-          "avg5": 2.8889
-        },
-        "next_earnings": "2027-02-16",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-10-31",
-        "avg_period": "2023-07-31..2026-07-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
       "symbol": "EXPD",
       "name": "Expeditors International",
       "sector": "Industrials",
@@ -28442,6 +28274,62 @@
         },
         "next_earnings": "2027-02-16",
         "earnings_estimate": false,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "TRGP",
+      "name": "Targa Resources",
+      "sector": "Energy",
+      "peak": 316.52,
+      "peak_date": "2026-12-21",
+      "current": 311.31,
+      "drawdown_pct": 1.65,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 27.5496,
+          "avg5": 23.8958
+        },
+        "pbv": {
+          "current": 17.494,
+          "avg5": 10.4995
+        },
+        "de": {
+          "current": 5.2007,
+          "avg5": 5.0753
+        },
+        "roe": {
+          "current": 64.1403,
+          "avg5": 51.816
+        },
+        "roa": {
+          "current": 8.2694,
+          "avg5": 6.5048
+        },
+        "revenue": {
+          "current": 18188900000.0,
+          "avg5": 17599975000.0
+        },
+        "net_profit": {
+          "current": 2447400000.0,
+          "avg5": 1444100000.0
+        },
+        "fcf_yield": {
+          "current": 1.3989,
+          "avg5": 3.4288
+        },
+        "next_earnings": "2027-02-18",
+        "earnings_estimate": true,
         "years": 4,
         "negative_equity": false,
         "statement_date": "2026-09-30",
@@ -28567,62 +28455,6 @@
       }
     },
     {
-      "symbol": "NUE",
-      "name": "Nucor",
-      "sector": "Materials",
-      "peak": 278.15,
-      "peak_date": "2026-12-28",
-      "current": 273.97,
-      "drawdown_pct": 1.5,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 17.63,
-          "avg5": 12.3585
-        },
-        "pbv": {
-          "current": 2.7017,
-          "avg5": 1.7555
-        },
-        "de": {
-          "current": 0.3109,
-          "avg5": 0.3432
-        },
-        "roe": {
-          "current": 15.7643,
-          "avg5": 20.3093
-        },
-        "roa": {
-          "current": 9.3734,
-          "avg5": 11.7914
-        },
-        "revenue": {
-          "current": 38829000000.0,
-          "avg5": 34863500000.0
-        },
-        "net_profit": {
-          "current": 3596000000.0,
-          "avg5": 3975750000.0
-        },
-        "fcf_yield": {
-          "current": 4.313,
-          "avg5": 9.5796
-        },
-        "next_earnings": "2027-01-27",
-        "earnings_estimate": false,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-10-03",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
       "symbol": "GM",
       "name": "General Motors",
       "sector": "Consumer Discretionary",
@@ -28669,174 +28501,6 @@
         "years": 4,
         "negative_equity": false,
         "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
-      "symbol": "CTAS",
-      "name": "Cintas",
-      "sector": "Industrials",
-      "peak": 228.95,
-      "peak_date": "2026-12-28",
-      "current": 225.65,
-      "drawdown_pct": 1.44,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 43.7512,
-          "avg5": 41.3116
-        },
-        "pbv": {
-          "current": 17.3216,
-          "avg5": 15.3495
-        },
-        "de": {
-          "current": 0.521,
-          "avg5": 0.6005
-        },
-        "roe": {
-          "current": 39.5912,
-          "avg5": 37.2235
-        },
-        "roa": {
-          "current": 19.3428,
-          "avg5": 17.5883
-        },
-        "revenue": {
-          "current": 8825294000.0,
-          "avg5": 7740006500.0
-        },
-        "net_profit": {
-          "current": 2060539000.0,
-          "avg5": 1682962750.0
-        },
-        "fcf_yield": {
-          "current": 2.2556,
-          "avg5": 2.4122
-        },
-        "next_earnings": "2027-03-24",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-08-31",
-        "avg_period": "2023-05-31..2026-05-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
-      "symbol": "DRI",
-      "name": "Darden Restaurants",
-      "sector": "Consumer Discretionary",
-      "peak": 248.3,
-      "peak_date": "2026-12-28",
-      "current": 244.79,
-      "drawdown_pct": 1.41,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 23.4583,
-          "avg5": 20.1961
-        },
-        "pbv": {
-          "current": 13.4088,
-          "avg5": 9.5942
-        },
-        "de": {
-          "current": 3.2032,
-          "avg5": 2.5396
-        },
-        "roe": {
-          "current": 57.1601,
-          "avg5": 47.6251
-        },
-        "roa": {
-          "current": 8.9388,
-          "avg5": 9.0958
-        },
-        "revenue": {
-          "current": 13366500000.0,
-          "avg5": 11791350000.0
-        },
-        "net_profit": {
-          "current": 1182300000.0,
-          "avg5": 1066450000.0
-        },
-        "fcf_yield": {
-          "current": 3.6835,
-          "avg5": 4.766
-        },
-        "next_earnings": "2027-03-25",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-08-31",
-        "avg_period": "2023-05-31..2026-05-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
-      "symbol": "MSI",
-      "name": "Motorola Solutions",
-      "sector": "Information Technology",
-      "peak": 573.65,
-      "peak_date": "2026-12-26",
-      "current": 565.59,
-      "drawdown_pct": 1.41,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 45.502,
-          "avg5": 35.1842
-        },
-        "pbv": {
-          "current": 30.4991,
-          "avg5": 130.8648
-        },
-        "de": {
-          "current": 3.4751,
-          "avg5": 18.355
-        },
-        "roe": {
-          "current": 67.9049,
-          "avg5": 398.2572
-        },
-        "roa": {
-          "current": 9.8576,
-          "avg5": 11.3416
-        },
-        "revenue": {
-          "current": 12603000000.0,
-          "avg5": 10397250000.0
-        },
-        "net_profit": {
-          "current": 2084000000.0,
-          "avg5": 1700750000.0
-        },
-        "fcf_yield": {
-          "current": 2.7072,
-          "avg5": 3.4676
-        },
-        "next_earnings": "2027-02-09",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-10-03",
         "avg_period": "2022-12-31..2025-12-31",
         "split": null,
         "currency": "USD",
@@ -28962,112 +28626,53 @@
       }
     },
     {
-      "symbol": "PLTR",
-      "name": "Palantir Technologies",
-      "sector": "Information Technology",
-      "peak": 212.92,
-      "peak_date": "2026-12-28",
-      "current": 210.54,
-      "drawdown_pct": 1.12,
+      "symbol": "CTAS",
+      "name": "Cintas",
+      "sector": "Industrials",
+      "peak": 228.58,
+      "peak_date": "2026-11-23",
+      "current": 225.65,
+      "drawdown_pct": 1.28,
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 138.5132,
-          "avg5": 277.1004
+          "current": 43.7512,
+          "avg5": 41.3116
         },
         "pbv": {
-          "current": 45.1749,
-          "avg5": 26.9505
+          "current": 17.3216,
+          "avg5": 15.3495
         },
         "de": {
-          "current": 0.0201,
-          "avg5": 0.0605
+          "current": 0.521,
+          "avg5": 0.6005
         },
         "roe": {
-          "current": 32.6782,
-          "avg5": 5.6763
+          "current": 39.5912,
+          "avg5": 37.2235
         },
         "roa": {
-          "current": 27.3549,
-          "avg5": 4.8475
+          "current": 19.3428,
+          "avg5": 17.5883
         },
         "revenue": {
-          "current": 7288260000.0,
-          "avg5": 2867959000.0
+          "current": 8825294000.0,
+          "avg5": 7740006500.0
         },
         "net_profit": {
-          "current": 3669105000.0,
-          "avg5": 480835750.0
+          "current": 2060539000.0,
+          "avg5": 1682962750.0
         },
         "fcf_yield": {
-          "current": 0.7992,
-          "avg5": 1.0857
+          "current": 2.2556,
+          "avg5": 2.4122
         },
-        "next_earnings": "2027-02-01",
+        "next_earnings": "2027-03-24",
         "earnings_estimate": true,
         "years": 4,
         "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
-      "symbol": "MCK",
-      "name": "McKesson",
-      "sector": "Health Care",
-      "peak": 1105.25,
-      "peak_date": "2026-12-28",
-      "current": 1093.0,
-      "drawdown_pct": 1.11,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 28.1919,
-          "avg5": 21.2802
-        },
-        "pbv": {
-          "current": null,
-          "avg5": null,
-          "note": "neg. equity"
-        },
-        "de": {
-          "current": null,
-          "avg5": null,
-          "note": "neg. equity"
-        },
-        "roe": {
-          "current": null,
-          "avg5": null,
-          "note": "neg. equity"
-        },
-        "roa": {
-          "current": 5.0908,
-          "avg5": 5.0833
-        },
-        "revenue": {
-          "current": 418790000000.0,
-          "avg5": 337035750000.0
-        },
-        "net_profit": {
-          "current": 4700000000.0,
-          "avg5": 3654750000.0
-        },
-        "fcf_yield": {
-          "current": 5.464,
-          "avg5": 6.4752
-        },
-        "next_earnings": "2027-02-03",
-        "earnings_estimate": false,
-        "years": 4,
-        "negative_equity": true,
-        "statement_date": "2026-09-30",
-        "avg_period": "2023-03-31..2026-03-31",
+        "statement_date": "2026-08-31",
+        "avg_period": "2023-05-31..2026-05-31",
         "split": null,
         "currency": "USD",
         "report_currency": "USD",
@@ -29245,108 +28850,55 @@
       }
     },
     {
-      "symbol": "NDAQ",
-      "name": "Nasdaq, Inc.",
-      "sector": "Financials",
-      "peak": 115.62,
-      "peak_date": "2026-12-28",
-      "current": 114.59,
+      "symbol": "MCK",
+      "name": "McKesson",
+      "sector": "Health Care",
+      "peak": 1102.8101,
+      "peak_date": "2026-11-09",
+      "current": 1093.0,
       "drawdown_pct": 0.89,
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 31.3087,
-          "avg5": 32.3659
+          "current": 28.1919,
+          "avg5": 21.2802
         },
         "pbv": {
-          "current": 5.367,
-          "avg5": 4.1299
+          "current": null,
+          "avg5": null,
+          "note": "neg. equity"
         },
         "de": {
-          "current": 0.7681,
-          "avg5": 0.9031
+          "current": null,
+          "avg5": null,
+          "note": "neg. equity"
         },
         "roe": {
-          "current": 17.3681,
-          "avg5": 13.1713
+          "current": null,
+          "avg5": null,
+          "note": "neg. equity"
         },
         "roa": {
-          "current": 7.6106,
-          "avg5": 4.5258
+          "current": 5.0908,
+          "avg5": 5.0833
         },
         "revenue": {
-          "current": 9134000000.0,
-          "avg5": 6928750000.0
+          "current": 418790000000.0,
+          "avg5": 337035750000.0
         },
         "net_profit": {
-          "current": 2084000000.0,
-          "avg5": 1272250000.0
+          "current": 4700000000.0,
+          "avg5": 3654750000.0
         },
         "fcf_yield": {
-          "current": 3.5063,
-          "avg5": 4.3033
+          "current": 5.464,
+          "avg5": 6.4752
         },
-        "next_earnings": "2027-01-28",
-        "earnings_estimate": true,
+        "next_earnings": "2027-02-03",
+        "earnings_estimate": false,
         "years": 4,
-        "negative_equity": false,
+        "negative_equity": true,
         "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
-      "symbol": "GEN",
-      "name": "Gen Digital",
-      "sector": "Information Technology",
-      "peak": 34.86,
-      "peak_date": "2026-12-28",
-      "current": 34.59,
-      "drawdown_pct": 0.77,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 17.5584,
-          "avg5": 16.4128
-        },
-        "pbv": {
-          "current": 7.4834,
-          "avg5": 5.5765
-        },
-        "de": {
-          "current": 2.961,
-          "avg5": 3.8339
-        },
-        "roe": {
-          "current": 43.9985,
-          "avg5": 38.6512
-        },
-        "roa": {
-          "current": 7.7566,
-          "avg5": 5.65
-        },
-        "revenue": {
-          "current": 5228000000.0,
-          "avg5": 4013000000.0
-        },
-        "net_profit": {
-          "current": 1206000000.0,
-          "avg5": 889250000.0
-        },
-        "fcf_yield": {
-          "current": 8.5999,
-          "avg5": 10.7968
-        },
-        "next_earnings": "2027-02-04",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-10-02",
         "avg_period": "2023-03-31..2026-03-31",
         "split": null,
         "currency": "USD",
@@ -29360,10 +28912,10 @@
       "symbol": "CAH",
       "name": "Cardinal Health",
       "sector": "Health Care",
-      "peak": 282.94,
-      "peak_date": "2026-12-28",
+      "peak": 282.86,
+      "peak_date": "2026-11-23",
       "current": 280.96,
-      "drawdown_pct": 0.7,
+      "drawdown_pct": 0.67,
       "dilution_date": null,
       "fundamentals": {
         "pe": {
@@ -29416,48 +28968,160 @@
       }
     },
     {
-      "symbol": "FTNT",
-      "name": "Fortinet",
-      "sector": "Information Technology",
-      "peak": 214.82,
-      "peak_date": "2026-12-28",
-      "current": 213.67,
-      "drawdown_pct": 0.54,
+      "symbol": "NUE",
+      "name": "Nucor",
+      "sector": "Materials",
+      "peak": 275.76,
+      "peak_date": "2026-12-21",
+      "current": 273.97,
+      "drawdown_pct": 0.65,
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 69.8268,
-          "avg5": 39.3669
+          "current": 17.63,
+          "avg5": 12.3585
         },
         "pbv": {
-          "current": 69.8602,
-          "avg5": 48.403
+          "current": 2.7017,
+          "avg5": 1.7555
         },
         "de": {
-          "current": 0.2212,
-          "avg5": 0.7354
+          "current": 0.3109,
+          "avg5": 0.3432
         },
         "roe": {
-          "current": 101.58,
-          "avg5": 133.2996
+          "current": 15.7643,
+          "avg5": 20.3093
         },
         "roa": {
-          "current": 19.1103,
-          "avg5": 16.3232
+          "current": 9.3734,
+          "avg5": 11.7914
         },
         "revenue": {
-          "current": 7880900000.0,
-          "avg5": 5619400000.0
+          "current": 38829000000.0,
+          "avg5": 34863500000.0
         },
         "net_profit": {
-          "current": 2282300000.0,
-          "avg5": 1400925000.0
+          "current": 3596000000.0,
+          "avg5": 3975750000.0
         },
         "fcf_yield": {
-          "current": 2.1861,
-          "avg5": 3.5102
+          "current": 4.313,
+          "avg5": 9.5796
         },
-        "next_earnings": "2027-02-04",
+        "next_earnings": "2027-01-27",
+        "earnings_estimate": false,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-10-03",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "MSI",
+      "name": "Motorola Solutions",
+      "sector": "Information Technology",
+      "peak": 568.7,
+      "peak_date": "2026-12-19",
+      "current": 565.59,
+      "drawdown_pct": 0.55,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 45.502,
+          "avg5": 35.1842
+        },
+        "pbv": {
+          "current": 30.4991,
+          "avg5": 130.8648
+        },
+        "de": {
+          "current": 3.4751,
+          "avg5": 18.355
+        },
+        "roe": {
+          "current": 67.9049,
+          "avg5": 398.2572
+        },
+        "roa": {
+          "current": 9.8576,
+          "avg5": 11.3416
+        },
+        "revenue": {
+          "current": 12603000000.0,
+          "avg5": 10397250000.0
+        },
+        "net_profit": {
+          "current": 2084000000.0,
+          "avg5": 1700750000.0
+        },
+        "fcf_yield": {
+          "current": 2.7072,
+          "avg5": 3.4676
+        },
+        "next_earnings": "2027-02-09",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-10-03",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "NDAQ",
+      "name": "Nasdaq, Inc.",
+      "sector": "Financials",
+      "peak": 115.11,
+      "peak_date": "2026-12-21",
+      "current": 114.59,
+      "drawdown_pct": 0.45,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 31.3087,
+          "avg5": 32.3659
+        },
+        "pbv": {
+          "current": 5.367,
+          "avg5": 4.1299
+        },
+        "de": {
+          "current": 0.7681,
+          "avg5": 0.9031
+        },
+        "roe": {
+          "current": 17.3681,
+          "avg5": 13.1713
+        },
+        "roa": {
+          "current": 7.6106,
+          "avg5": 4.5258
+        },
+        "revenue": {
+          "current": 9134000000.0,
+          "avg5": 6928750000.0
+        },
+        "net_profit": {
+          "current": 2084000000.0,
+          "avg5": 1272250000.0
+        },
+        "fcf_yield": {
+          "current": 3.5063,
+          "avg5": 4.3033
+        },
+        "next_earnings": "2027-01-28",
         "earnings_estimate": true,
         "years": 4,
         "negative_equity": false,
@@ -29472,56 +29136,53 @@
       }
     },
     {
-      "symbol": "VRSN",
-      "name": "Verisign",
-      "sector": "Information Technology",
-      "peak": 351.45,
-      "peak_date": "2026-12-28",
-      "current": 349.98,
-      "drawdown_pct": 0.42,
+      "symbol": "DRI",
+      "name": "Darden Restaurants",
+      "sector": "Consumer Discretionary",
+      "peak": 245.37,
+      "peak_date": "2026-12-14",
+      "current": 244.79,
+      "drawdown_pct": 0.24,
       "dilution_date": null,
       "fundamentals": {
         "pe": {
-          "current": 37.1135,
-          "avg5": 27.3142
+          "current": 23.4583,
+          "avg5": 20.1961
         },
         "pbv": {
-          "current": null,
-          "avg5": null,
-          "note": "neg. equity"
+          "current": 13.4088,
+          "avg5": 9.5942
         },
         "de": {
-          "current": null,
-          "avg5": null,
-          "note": "neg. equity"
+          "current": 3.2032,
+          "avg5": 2.5396
         },
         "roe": {
-          "current": null,
-          "avg5": null,
-          "note": "neg. equity"
+          "current": 57.1601,
+          "avg5": 47.6251
         },
         "roa": {
-          "current": 66.3854,
-          "avg5": 50.9388
+          "current": 8.9388,
+          "avg5": 9.0958
         },
         "revenue": {
-          "current": 1731800000.0,
-          "avg5": 1533000000.0
+          "current": 13366500000.0,
+          "avg5": 11791350000.0
         },
         "net_profit": {
-          "current": 849800000.0,
-          "avg5": 775700000.0
+          "current": 1182300000.0,
+          "avg5": 1066450000.0
         },
         "fcf_yield": {
-          "current": 3.2576,
-          "avg5": 4.2244
+          "current": 3.6835,
+          "avg5": 4.766
         },
-        "next_earnings": "2027-02-04",
+        "next_earnings": "2027-03-25",
         "earnings_estimate": true,
         "years": 4,
-        "negative_equity": true,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
+        "negative_equity": false,
+        "statement_date": "2026-08-31",
+        "avg_period": "2023-05-31..2026-05-31",
         "split": null,
         "currency": "USD",
         "report_currency": "USD",
@@ -29587,123 +29248,11 @@
       }
     },
     {
-      "symbol": "CME",
-      "name": "CME Group",
-      "sector": "Financials",
-      "peak": 324.22,
-      "peak_date": "2026-12-28",
-      "current": 323.8,
-      "drawdown_pct": 0.13,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 26.541,
-          "avg5": 23.6383
-        },
-        "pbv": {
-          "current": 4.3574,
-          "avg5": 2.9003
-        },
-        "de": {
-          "current": 0.129,
-          "avg5": 0.1261
-        },
-        "roe": {
-          "current": 16.6259,
-          "avg5": 12.391
-        },
-        "roa": {
-          "current": 2.2988,
-          "avg5": 2.1624
-        },
-        "revenue": {
-          "current": 6514400000.0,
-          "avg5": 5447100000.0
-        },
-        "net_profit": {
-          "current": 4415900000.0,
-          "avg5": 3378800000.0
-        },
-        "fcf_yield": {
-          "current": 3.744,
-          "avg5": 4.5031
-        },
-        "next_earnings": "2027-02-03",
-        "earnings_estimate": false,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
-      "symbol": "DGX",
-      "name": "Quest Diagnostics",
-      "sector": "Health Care",
-      "peak": 273.63,
-      "peak_date": "2026-12-28",
-      "current": 273.58,
-      "drawdown_pct": 0.02,
-      "dilution_date": null,
-      "fundamentals": {
-        "pe": {
-          "current": 27.249,
-          "avg5": 18.8267
-        },
-        "pbv": {
-          "current": 3.9431,
-          "avg5": 2.6336
-        },
-        "de": {
-          "current": 0.8235,
-          "avg5": 0.9089
-        },
-        "roe": {
-          "current": 14.793,
-          "avg5": 14.0698
-        },
-        "roa": {
-          "current": 6.5559,
-          "avg5": 6.2415
-        },
-        "revenue": {
-          "current": 11841000000.0,
-          "avg5": 10010500000.0
-        },
-        "net_profit": {
-          "current": 1129000000.0,
-          "avg5": 915750000.0
-        },
-        "fcf_yield": {
-          "current": 4.569,
-          "avg5": 6.4232
-        },
-        "next_earnings": "2027-02-09",
-        "earnings_estimate": true,
-        "years": 4,
-        "negative_equity": false,
-        "statement_date": "2026-09-30",
-        "avg_period": "2022-12-31..2025-12-31",
-        "split": null,
-        "currency": "USD",
-        "report_currency": "USD",
-        "fx": null,
-        "fx_missing": false,
-        "share_ratio": null
-      }
-    },
-    {
       "symbol": "CBOE",
       "name": "Cboe Global Markets",
       "sector": "Financials",
       "peak": 384.87,
-      "peak_date": "2026-12-31",
+      "peak_date": "2026-12-28",
       "current": 384.87,
       "drawdown_pct": 0.0,
       "dilution_date": null,
@@ -29753,34 +29302,485 @@
         "fx_missing": false,
         "share_ratio": null
       }
+    },
+    {
+      "symbol": "CSCO",
+      "name": "Cisco",
+      "sector": "Information Technology",
+      "peak": 134.31,
+      "peak_date": "2026-12-28",
+      "current": 134.31,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 35.7207,
+          "avg5": 23.9219
+        },
+        "pbv": {
+          "current": 10.2462,
+          "avg5": 5.9283
+        },
+        "de": {
+          "current": 0.5774,
+          "avg5": 0.5144
+        },
+        "roe": {
+          "current": 28.9864,
+          "avg5": 24.8141
+        },
+        "roa": {
+          "current": 11.5551,
+          "avg5": 9.8092
+        },
+        "revenue": {
+          "current": 66959000000.0,
+          "avg5": 57695000000.0
+        },
+        "net_profit": {
+          "current": 14959000000.0,
+          "avg5": 11595000000.0
+        },
+        "fcf_yield": {
+          "current": 2.5971,
+          "avg5": 5.5366
+        },
+        "next_earnings": "2027-02-10",
+        "earnings_estimate": false,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-10-24",
+        "avg_period": "2023-07-31..2026-07-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "CME",
+      "name": "CME Group",
+      "sector": "Financials",
+      "peak": 323.8,
+      "peak_date": "2026-12-28",
+      "current": 323.8,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 26.541,
+          "avg5": 23.6383
+        },
+        "pbv": {
+          "current": 4.3574,
+          "avg5": 2.9003
+        },
+        "de": {
+          "current": 0.129,
+          "avg5": 0.1261
+        },
+        "roe": {
+          "current": 16.6259,
+          "avg5": 12.391
+        },
+        "roa": {
+          "current": 2.2988,
+          "avg5": 2.1624
+        },
+        "revenue": {
+          "current": 6514400000.0,
+          "avg5": 5447100000.0
+        },
+        "net_profit": {
+          "current": 4415900000.0,
+          "avg5": 3378800000.0
+        },
+        "fcf_yield": {
+          "current": 3.744,
+          "avg5": 4.5031
+        },
+        "next_earnings": "2027-02-03",
+        "earnings_estimate": false,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "FTNT",
+      "name": "Fortinet",
+      "sector": "Information Technology",
+      "peak": 213.67,
+      "peak_date": "2026-12-28",
+      "current": 213.67,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 69.8268,
+          "avg5": 39.3669
+        },
+        "pbv": {
+          "current": 69.8602,
+          "avg5": 48.403
+        },
+        "de": {
+          "current": 0.2212,
+          "avg5": 0.7354
+        },
+        "roe": {
+          "current": 101.58,
+          "avg5": 133.2996
+        },
+        "roa": {
+          "current": 19.1103,
+          "avg5": 16.3232
+        },
+        "revenue": {
+          "current": 7880900000.0,
+          "avg5": 5619400000.0
+        },
+        "net_profit": {
+          "current": 2282300000.0,
+          "avg5": 1400925000.0
+        },
+        "fcf_yield": {
+          "current": 2.1861,
+          "avg5": 3.5102
+        },
+        "next_earnings": "2027-02-04",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "GEN",
+      "name": "Gen Digital",
+      "sector": "Information Technology",
+      "peak": 34.59,
+      "peak_date": "2026-12-28",
+      "current": 34.59,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 17.5584,
+          "avg5": 16.4128
+        },
+        "pbv": {
+          "current": 7.4834,
+          "avg5": 5.5765
+        },
+        "de": {
+          "current": 2.961,
+          "avg5": 3.8339
+        },
+        "roe": {
+          "current": 43.9985,
+          "avg5": 38.6512
+        },
+        "roa": {
+          "current": 7.7566,
+          "avg5": 5.65
+        },
+        "revenue": {
+          "current": 5228000000.0,
+          "avg5": 4013000000.0
+        },
+        "net_profit": {
+          "current": 1206000000.0,
+          "avg5": 889250000.0
+        },
+        "fcf_yield": {
+          "current": 8.5999,
+          "avg5": 10.7968
+        },
+        "next_earnings": "2027-02-04",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-10-02",
+        "avg_period": "2023-03-31..2026-03-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir Technologies",
+      "sector": "Information Technology",
+      "peak": 210.54,
+      "peak_date": "2026-12-28",
+      "current": 210.54,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 138.5132,
+          "avg5": 277.1004
+        },
+        "pbv": {
+          "current": 45.1749,
+          "avg5": 26.9505
+        },
+        "de": {
+          "current": 0.0201,
+          "avg5": 0.0605
+        },
+        "roe": {
+          "current": 32.6782,
+          "avg5": 5.6763
+        },
+        "roa": {
+          "current": 27.3549,
+          "avg5": 4.8475
+        },
+        "revenue": {
+          "current": 7288260000.0,
+          "avg5": 2867959000.0
+        },
+        "net_profit": {
+          "current": 3669105000.0,
+          "avg5": 480835750.0
+        },
+        "fcf_yield": {
+          "current": 0.7992,
+          "avg5": 1.0857
+        },
+        "next_earnings": "2027-02-01",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "PANW",
+      "name": "Palo Alto Networks",
+      "sector": "Information Technology",
+      "peak": 514.17,
+      "peak_date": "2026-12-28",
+      "current": 514.17,
+      "drawdown_pct": 0.0,
+      "dilution_date": "2026-04-30",
+      "fundamentals": {
+        "pe": {
+          "current": 902.0526,
+          "avg5": 293.5885
+        },
+        "pbv": {
+          "current": 14.6865,
+          "avg5": 20.5775
+        },
+        "de": {
+          "current": 0.0921,
+          "avg5": 0.4232
+        },
+        "roe": {
+          "current": 1.5873,
+          "avg5": 22.6567
+        },
+        "roa": {
+          "current": 0.9265,
+          "avg5": 5.3429
+        },
+        "revenue": {
+          "current": 12451000000.0,
+          "avg5": 8905175000.0
+        },
+        "net_profit": {
+          "current": 455000000.0,
+          "avg5": 1114675000.0
+        },
+        "fcf_yield": {
+          "current": 1.0138,
+          "avg5": 2.8889
+        },
+        "next_earnings": "2027-02-16",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-10-31",
+        "avg_period": "2023-07-31..2026-07-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "DGX",
+      "name": "Quest Diagnostics",
+      "sector": "Health Care",
+      "peak": 273.58,
+      "peak_date": "2026-12-28",
+      "current": 273.58,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 27.249,
+          "avg5": 18.8267
+        },
+        "pbv": {
+          "current": 3.9431,
+          "avg5": 2.6336
+        },
+        "de": {
+          "current": 0.8235,
+          "avg5": 0.9089
+        },
+        "roe": {
+          "current": 14.793,
+          "avg5": 14.0698
+        },
+        "roa": {
+          "current": 6.5559,
+          "avg5": 6.2415
+        },
+        "revenue": {
+          "current": 11841000000.0,
+          "avg5": 10010500000.0
+        },
+        "net_profit": {
+          "current": 1129000000.0,
+          "avg5": 915750000.0
+        },
+        "fcf_yield": {
+          "current": 4.569,
+          "avg5": 6.4232
+        },
+        "next_earnings": "2027-02-09",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": false,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
+    },
+    {
+      "symbol": "VRSN",
+      "name": "Verisign",
+      "sector": "Information Technology",
+      "peak": 349.98,
+      "peak_date": "2026-12-28",
+      "current": 349.98,
+      "drawdown_pct": 0.0,
+      "dilution_date": null,
+      "fundamentals": {
+        "pe": {
+          "current": 37.1135,
+          "avg5": 27.3142
+        },
+        "pbv": {
+          "current": null,
+          "avg5": null,
+          "note": "neg. equity"
+        },
+        "de": {
+          "current": null,
+          "avg5": null,
+          "note": "neg. equity"
+        },
+        "roe": {
+          "current": null,
+          "avg5": null,
+          "note": "neg. equity"
+        },
+        "roa": {
+          "current": 66.3854,
+          "avg5": 50.9388
+        },
+        "revenue": {
+          "current": 1731800000.0,
+          "avg5": 1533000000.0
+        },
+        "net_profit": {
+          "current": 849800000.0,
+          "avg5": 775700000.0
+        },
+        "fcf_yield": {
+          "current": 3.2576,
+          "avg5": 4.2244
+        },
+        "next_earnings": "2027-02-04",
+        "earnings_estimate": true,
+        "years": 4,
+        "negative_equity": true,
+        "statement_date": "2026-09-30",
+        "avg_period": "2022-12-31..2025-12-31",
+        "split": null,
+        "currency": "USD",
+        "report_currency": "USD",
+        "fx": null,
+        "fx_missing": false,
+        "share_ratio": null
+      }
     }
   ],
-  "previous_generated_at": "2026-12-30 22:10 UTC",
+  "previous_generated_at": "2026-12-31 22:11 UTC",
   "previous_matches": [
     "AIG",
     "SKYD",
     "FIS",
     "PYPL",
     "NKE",
-    "LULU",
     "C",
+    "LULU",
     "ALGN",
     "FISV",
     "APTV",
     "WY",
     "CHTR",
     "COIN",
-    "ALB",
-    "KHC",
     "CIEN",
+    "KHC",
+    "ALB",
     "VTRS",
     "FICO",
     "LVS",
     "XYZ",
+    "NCLH",
     "KDP",
     "EL",
     "BAX",
-    "NCLH",
     "ADBE",
     "APA"
   ]
